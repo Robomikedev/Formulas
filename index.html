@@ -85,6 +85,16 @@
           <span class="hidden sm:inline">Install</span>
         </button>
 
+        <!-- Study Mode Toggle -->
+        <button id="studyModeBtn" title="Active Recall Study Mode (S)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn" aria-pressed="false">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+          <span class="hidden sm:inline">Study</span>
+        </button>
+
         <!-- Index Button -->
         <button id="overviewBtn" title="Slide Index (G)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -158,8 +168,30 @@
         </h2>
 
         <!-- Formula Box -->
-        <div class="nb-well w-full py-5 sm:py-7 px-3 sm:px-6 flex items-center justify-center mb-4 sm:mb-6 overflow-x-auto">
+        <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-7 px-3 sm:px-6 flex items-center justify-center mb-3 sm:mb-4 overflow-x-auto">
           <div id="formulaOutput" class="formula-display shrink-0"></div>
+          <div id="formulaMask" class="formula-mask">
+            <span class="nb-btn px-3.5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Tap or press Space to reveal</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Study Mode Self-Check Bar -->
+        <div id="studyActions" class="hidden study-bar w-full px-3 py-2.5 mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
+          <span id="studyProgressText" class="text-xs font-semibold nb-muted">Mastered: 0 / 36</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="studyAgainBtn" title="Shortcut: 1" class="nb-btn h-8 px-3 text-xs font-semibold">
+              Review Again
+            </button>
+            <button id="studyGotItBtn" title="Shortcut: 2" class="nb-btn-primary h-8 px-3 text-xs font-semibold">
+              Got It
+            </button>
+          </div>
         </div>
 
         <!-- Variable Legend -->
@@ -185,7 +217,7 @@
       <div class="flex items-center gap-3">
         <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 36</span>
         <span class="hidden md:inline-block text-xs nb-muted border-l pl-3" style="border-color: var(--border-muted);">
-          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index
+          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study
         </span>
       </div>
 

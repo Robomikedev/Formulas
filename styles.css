@@ -298,3 +298,48 @@ html, body {
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 999px; }
+/* === STUDY MODE === */
+.nb-btn.is-active {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.formula-box {
+  position: relative;
+  min-height: 92px;
+  transition: background-color 0.15s ease;
+}
+
+.formula-box.is-masked {
+  cursor: pointer;
+}
+
+.formula-box.is-masked:hover {
+  background-color: var(--surface-hover);
+}
+
+.formula-box.is-masked #formulaOutput {
+  filter: blur(12px);
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+
+.formula-mask {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.formula-box.is-masked .formula-mask {
+  display: flex;
+}
+
+.study-bar {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}

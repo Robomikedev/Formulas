@@ -1120,6 +1120,10 @@ const Engine3D = (() => {
 let activeFilter = 'all';
 let filteredSlides = [...ALL_SLIDES];
 let currentIndex = 0;
+let studyMode = false;
+let isFormulaRevealed = true;
+let sessionMastered = new Set();
+let baseDeckCount = ALL_SLIDES.length;
 
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
@@ -1133,6 +1137,80 @@ const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const slideContainer = document.getElementById('slideContainer');
 const themeColorMeta = document.getElementById('themeColorMeta');
+const studyModeBtn = document.getElementById('studyModeBtn');
+const formulaBox = document.getElementById('formulaBox');
+const studyActions = document.getElementById('studyActions');
+const studyProgressText = document.getElementById('studyProgressText');
+const studyAgainBtn = document.getElementById('studyAgainBtn');
+const studyGotItBtn = document.getElementById('studyGotItBtn');
+
+function updateStudyUI(statusMsg = '') {
+  studyModeBtn.classList.toggle('is-active', studyMode);
+  studyModeBtn.setAttribute('aria-pressed', String(studyMode));
+
+  if (!studyMode) {
+    formulaBox.classList.remove('is-masked');
+    studyActions.classList.add('hidden');
+    return;
+  }
+
+  formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
+  studyActions.classList.toggle('hidden', !isFormulaRevealed);
+
+  const extra = Math.max(0, filteredSlides.length - baseDeckCount);
+  const baseText = `Mastered: ${sessionMastered.size} / ${baseDeckCount}` + (extra > 0 ? ` (+${extra} queued)` : '');
+  studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
+}
+
+function revealFormula() {
+  if (!studyMode || isFormulaRevealed) return;
+  isFormulaRevealed = true;
+  updateStudyUI();
+}
+
+function toggleStudyMode() {
+  studyMode = !studyMode;
+  sessionMastered.clear();
+  const currentId = filteredSlides[currentIndex]?.id;
+  filteredSlides = activeFilter === 'all'
+    ? [...ALL_SLIDES]
+    : ALL_SLIDES.filter(s => s.category === activeFilter);
+  baseDeckCount = filteredSlides.length;
+  const restoredIdx = filteredSlides.findIndex(s => s.id === currentId);
+  currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
+  isFormulaRevealed = !studyMode;
+  renderSlide('fade');
+}
+
+function markReviewAgain() {
+  if (!studyMode || !isFormulaRevealed) return;
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  sessionMastered.delete(slide.id);
+
+  if (currentIndex === filteredSlides.length - 1) {
+    isFormulaRevealed = false;
+    updateStudyUI('Try again');
+    return;
+  }
+  filteredSlides.push(slide);
+  currentIndex++;
+  renderSlide('next');
+}
+
+function markGotIt() {
+  if (!studyMode || !isFormulaRevealed) return;
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  sessionMastered.add(slide.id);
+
+  if (currentIndex < filteredSlides.length - 1) {
+    currentIndex++;
+    renderSlide('next');
+  } else {
+    updateStudyUI(sessionMastered.size >= baseDeckCount ? 'All mastered!' : 'End of deck');
+  }
+}
 
 function renderMath(slide) {
   if (window.katex && typeof window.katex.render === 'function') {
@@ -1169,6 +1247,8 @@ function renderSlide(direction = 'fade') {
 
   slideTitle.textContent = slide.title;
   renderMath(slide);
+  isFormulaRevealed = !studyMode;
+  updateStudyUI();
 
   variableLegend.innerHTML = slide.legend
     .map(([sym, desc]) => `
@@ -1213,9 +1293,11 @@ function goPrev() {
 
 function setFilter(filter) {
   activeFilter = filter;
+  sessionMastered.clear();
   filteredSlides = filter === 'all'
     ? [...ALL_SLIDES]
     : ALL_SLIDES.filter(s => s.category === filter);
+  baseDeckCount = filteredSlides.length;
   currentIndex = 0;
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1295,6 +1377,10 @@ function applyTheme(mode) {
 
 // ==================== EVENTS ====================
 prevBtn.addEventListener('click', goPrev);
+studyModeBtn.addEventListener('click', toggleStudyMode);
+formulaBox.addEventListener('click', revealFormula);
+studyAgainBtn.addEventListener('click', markReviewAgain);
+studyGotItBtn.addEventListener('click', markGotIt);
 nextBtn.addEventListener('click', goNext);
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1344,7 +1430,20 @@ window.addEventListener('keydown', (e) => {
   }
   if (!overviewModal.classList.contains('hidden')) return;
 
-  if (e.key === 'ArrowRight' || e.key === ' ') {
+  if (e.key === 's' || e.key === 'S') {
+    e.preventDefault();
+    toggleStudyMode();
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    if (studyMode && !isFormulaRevealed) revealFormula();
+    else goNext();
+  } else if (e.key === '1' && studyMode && isFormulaRevealed) {
+    e.preventDefault();
+    markReviewAgain();
+  } else if (e.key === '2' && studyMode && isFormulaRevealed) {
+    e.preventDefault();
+    markGotIt();
+  } else if (e.key === 'ArrowRight') {
     e.preventDefault();
     goNext();
   } else if (e.key === 'ArrowLeft') {
