@@ -261,6 +261,27 @@
           </button>
           <div id="intuitionBody" class="hidden px-3.5 pb-3 pt-0.5 text-xs sm:text-sm nb-muted leading-relaxed border-t" style="border-color: var(--border-muted);"></div>
         </div>
+
+        <!-- Mini Sandbox Calculator Drawer -->
+        <div id="calcBox" class="hidden nb-intuition w-full mt-3 overflow-hidden">
+          <button id="calcToggle" type="button" class="nb-intuition-btn" aria-expanded="false" title="Toggle Quick Calculator (K)">
+            <span>Quick Calculator</span>
+            <svg class="nb-intuition-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="calcBody" class="hidden px-3.5 pb-3.5 pt-2.5 border-t space-y-3" style="border-color: var(--border-muted);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="calcSampleBtn" type="button" class="alt-tab">Example</button>
+                <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
+              </div>
+              <button id="calcUnitToggle" type="button" class="hidden alt-tab">Angle: Rad</button>
+            </div>
+            <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            <div id="calcResult" class="calc-result"></div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -277,7 +298,7 @@
       <div class="flex items-center gap-3">
         <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 36</span>
         <span class="hidden md:inline-block text-xs nb-muted border-l pl-3" style="border-color: var(--border-muted);">
-          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">Q</kbd> sheet &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">/</kbd> search
+          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">Q</kbd> sheet &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">/</kbd> search &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">K</kbd> calc
         </span>
       </div>
 
@@ -367,6 +388,7 @@
 
   <script src="./var-colors.js"></script>
   <script src="./slide-notes.js"></script>
+  <script src="./calc.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

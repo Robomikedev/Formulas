@@ -1281,6 +1281,7 @@ function refreshCurrentSlideColors() {
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
   }
+  if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
 
 function toggleColorMatch() {
@@ -1366,6 +1367,11 @@ function renderSlideNotes(slide) {
     intuitionBox.classList.remove('is-open');
     intuitionBody.classList.add('hidden');
     intuitionToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  // Mini Sandbox Calculator (hidden while masked in Study Mode)
+  if (window.FormulaCalc) {
+    window.FormulaCalc.render(slide, studyMode && !isFormulaRevealed);
   }
 }
 
@@ -2028,6 +2034,9 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'i' || e.key === 'I') {
     e.preventDefault();
     toggleIntuition();
+  } else if (e.key === 'k' || e.key === 'K') {
+    e.preventDefault();
+    if (window.FormulaCalc) window.FormulaCalc.toggle();
   } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
     toggleColorMatch();
@@ -2062,12 +2071,12 @@ window.addEventListener('keydown', (e) => {
 let touchStartX = 0, touchStartY = 0;
 const stage = document.getElementById('slideStage');
 stage.addEventListener('touchstart', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#calcBox')) return;
   touchStartX = e.changedTouches[0].clientX;
   touchStartY = e.changedTouches[0].clientY;
 }, { passive: true });
 stage.addEventListener('touchend', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#calcBox')) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
