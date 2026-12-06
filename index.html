@@ -223,9 +223,14 @@
 
         <!-- Variable Legend -->
         <div class="w-full nb-card p-3.5 sm:p-4 mb-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">
-            Where
-          </p>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">
+              Where
+            </p>
+            <button id="colorMatchBtn" type="button" title="Toggle Variable Color Matching (C)" class="color-toggle-btn is-on" aria-pressed="true">
+              Color Match: On
+            </button>
+          </div>
           <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
         </div>
 
@@ -304,6 +309,7 @@
 
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="./var-colors.js"></script>
   <script src="./slide-notes.js"></script>
   <script src="./app.js"></script>
 </body>

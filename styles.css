@@ -446,3 +446,33 @@ html.dark .nb-trap {
 .nb-intuition.is-open .nb-intuition-chevron {
   transform: rotate(180deg);
 }
+/* === COLOR MATCH VARIABLES === */
+.var-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.color-toggle-btn {
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+  border-radius: 6px;
+  padding: 0.16rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.color-toggle-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.color-toggle-btn.is-on {
+  color: var(--text);
+  border-color: var(--border);
+}

@@ -305,13 +305,14 @@ const ALL_SLIDES = [
 function get2DSVG(id) {
   const dark = document.documentElement.classList.contains('dark');
   const stroke = dark ? '#EAEAEA' : '#1C1C1C';
-  const fill = dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(67, 56, 202, 0.10)';
-  const fillHighlight = dark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(67, 56, 202, 0.22)';
+  const fill = dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(28, 28, 28, 0.04)';
+  const fillHighlight = dark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(67, 56, 202, 0.16)';
   const accent = dark ? '#BDBDBD' : '#4338CA';
   const aux = dark ? '#666666' : '#7A7872';
   const bgHole = dark ? '#0D0D0D' : '#FFFFFF';
   const labelColor = dark ? '#F5F5F5' : '#161616';
-  const accentLabel = dark ? '#D4D4D4' : '#3730A3';
+
+  const vc = (v, fb = accent) => (window.VarColors ? window.VarColors.getColor(id, v, fb) : fb);
 
   const wrap = (inner) => `
     <svg viewBox="0 0 560 420" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
@@ -325,104 +326,139 @@ function get2DSVG(id) {
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" class="svg-label">${base}<tspan dy="6" font-size="${Math.round(size * 0.62)}" class="svg-label-upright">${sub}</tspan></text>`;
 
   switch (id) {
-    case 'triangle-area':
+    case 'triangle-area': {
+      const cb = vc('b'), ch = vc('h');
       return wrap(`
         <polygon points="85,340 475,340 245,75" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="245" y1="75" x2="245" y2="340" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
-        <polyline points="245,322 263,322 263,340" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        ${txt(266, 222, 'h', accentLabel, 28, 'start')}
-        ${txt(280, 378, 'b', labelColor, 28)}
+        <line x1="85" y1="340" x2="475" y2="340" stroke="${cb}" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="245" y1="75" x2="245" y2="340" stroke="${ch}" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <polyline points="245,322 263,322 263,340" fill="none" stroke="${ch}" stroke-width="2"/>
+        ${txt(266, 222, 'h', ch, 28, 'start')}
+        ${txt(280, 378, 'b', cb, 28)}
       `);
+    }
 
-    case 'heron':
+    case 'heron': {
+      const ca = vc('a'), cb = vc('b'), cc = vc('c');
       return wrap(`
-        <polygon points="90,340 470,340 215,80" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        ${txt(132, 200, 'a', labelColor, 28)}
-        ${txt(362, 195, 'b', labelColor, 28)}
-        ${txt(280, 378, 'c', labelColor, 28)}
+        <polygon points="90,340 470,340 215,80" fill="${fill}" stroke="none"/>
+        <line x1="90" y1="340" x2="215" y2="80" stroke="${ca}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="215" y1="80" x2="470" y2="340" stroke="${cb}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="90" y1="340" x2="470" y2="340" stroke="${cc}" stroke-width="3.2" stroke-linecap="round"/>
+        ${txt(132, 200, 'a', ca, 28)}
+        ${txt(362, 195, 'b', cb, 28)}
+        ${txt(280, 378, 'c', cc, 28)}
       `);
+    }
 
-    case 'triangle-sas':
+    case 'triangle-sas': {
+      const ca = vc('a'), cb = vc('b'), ct = vc('θ');
       return wrap(`
         <polygon points="95,340 465,340 265,85" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M 152,340 A 57,57 0 0 0 130,295" fill="none" stroke="${accent}" stroke-width="2"/>
-        <path d="M 95,340 L 152,340 A 57,57 0 0 0 130,295 Z" fill="${fillHighlight}"/>
-        ${txt(165, 205, 'a', labelColor, 28)}
-        ${txt(280, 378, 'b', labelColor, 28)}
-        ${txt(168, 322, '&theta;', accentLabel, 26)}
+        <path d="M 95,340 L 152,340 A 57,57 0 0 0 130,295 Z" fill="${ct}" opacity="0.18"/>
+        <path d="M 152,340 A 57,57 0 0 0 130,295" fill="none" stroke="${ct}" stroke-width="2.8"/>
+        <line x1="95" y1="340" x2="265" y2="85" stroke="${ca}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="95" y1="340" x2="465" y2="340" stroke="${cb}" stroke-width="3.2" stroke-linecap="round"/>
+        ${txt(165, 205, 'a', ca, 28)}
+        ${txt(280, 378, 'b', cb, 28)}
+        ${txt(168, 322, '&theta;', ct, 26)}
       `);
+    }
 
-    case 'equilateral-triangle':
+    case 'equilateral-triangle': {
+      const ca = vc('a');
       return wrap(`
-        <polygon points="110,350 450,350 280,55.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="186" y1="198" x2="202" y2="207" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="374" y1="198" x2="358" y2="207" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="280" y1="341" x2="280" y2="359" stroke="${accent}" stroke-width="2.2"/>
-        ${txt(168, 200, 'a', labelColor, 28)}
-        ${txt(392, 200, 'a', labelColor, 28)}
-        ${txt(280, 388, 'a', labelColor, 28)}
+        <polygon points="110,350 450,350 280,55.5" fill="${fill}" stroke="${ca}" stroke-width="2.8" stroke-linejoin="round"/>
+        <line x1="186" y1="198" x2="202" y2="207" stroke="${ca}" stroke-width="2.4"/>
+        <line x1="374" y1="198" x2="358" y2="207" stroke="${ca}" stroke-width="2.4"/>
+        <line x1="280" y1="341" x2="280" y2="359" stroke="${ca}" stroke-width="2.4"/>
+        ${txt(168, 200, 'a', ca, 28)}
+        ${txt(392, 200, 'a', ca, 28)}
+        ${txt(280, 388, 'a', ca, 28)}
       `);
+    }
 
-    case 'pythagorean':
+    case 'pythagorean': {
+      const ca = vc('a'), cb = vc('b'), cc = vc('c');
       return wrap(`
-        <polygon points="120,340 440,340 120,90" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <polyline points="120,316 144,316 144,340" fill="none" stroke="${accent}" stroke-width="2"/>
-        ${txt(92, 222, 'a', labelColor, 28)}
-        ${txt(280, 376, 'b', labelColor, 28)}
-        ${txt(302, 198, 'c', accentLabel, 28)}
+        <polygon points="120,340 440,340 120,90" fill="${fill}" stroke="none"/>
+        <polyline points="120,316 144,316 144,340" fill="none" stroke="${stroke}" stroke-width="2"/>
+        <line x1="120" y1="90" x2="120" y2="340" stroke="${ca}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="120" y1="340" x2="440" y2="340" stroke="${cb}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="120" y1="90" x2="440" y2="340" stroke="${cc}" stroke-width="3.2" stroke-linecap="round"/>
+        ${txt(92, 222, 'a', ca, 28)}
+        ${txt(280, 376, 'b', cb, 28)}
+        ${txt(302, 198, 'c', cc, 28)}
       `);
+    }
 
-    case 'rectangle':
+    case 'rectangle': {
+      const cl = vc('l'), cw = vc('w');
       return wrap(`
         <rect x="95" y="105" width="370" height="210" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <polyline points="95,295 115,295 115,315" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        <polyline points="445,315 445,295 465,295" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        ${txt(280, 355, 'l', labelColor, 28)}
-        ${txt(492, 218, 'w', labelColor, 28)}
+        <polyline points="95,295 115,295 115,315" fill="none" stroke="${aux}" stroke-width="1.8"/>
+        <polyline points="445,315 445,295 465,295" fill="none" stroke="${aux}" stroke-width="1.8"/>
+        <line x1="95" y1="315" x2="465" y2="315" stroke="${cl}" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="465" y1="105" x2="465" y2="315" stroke="${cw}" stroke-width="3.4" stroke-linecap="round"/>
+        ${txt(280, 355, 'l', cl, 28)}
+        ${txt(492, 218, 'w', cw, 28)}
       `);
+    }
 
-    case 'square':
+    case 'square': {
+      const cs = vc('s');
       return wrap(`
-        <rect x="155" y="85" width="250" height="250" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <polyline points="155,315 175,315 175,335" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        <line x1="280" y1="77" x2="280" y2="93" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="280" y1="327" x2="280" y2="343" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="147" y1="210" x2="163" y2="210" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="397" y1="210" x2="413" y2="210" stroke="${accent}" stroke-width="2.2"/>
-        ${txt(280, 374, 's', labelColor, 28)}
-        ${txt(432, 218, 's', labelColor, 28)}
+        <rect x="155" y="85" width="250" height="250" fill="${fill}" stroke="${cs}" stroke-width="2.8" stroke-linejoin="round"/>
+        <polyline points="155,315 175,315 175,335" fill="none" stroke="${aux}" stroke-width="1.8"/>
+        <line x1="280" y1="77" x2="280" y2="93" stroke="${cs}" stroke-width="2.2"/>
+        <line x1="280" y1="327" x2="280" y2="343" stroke="${cs}" stroke-width="2.2"/>
+        <line x1="147" y1="210" x2="163" y2="210" stroke="${cs}" stroke-width="2.2"/>
+        <line x1="397" y1="210" x2="413" y2="210" stroke="${cs}" stroke-width="2.2"/>
+        ${txt(280, 374, 's', cs, 28)}
+        ${txt(432, 218, 's', cs, 28)}
       `);
+    }
 
-    case 'parallelogram':
+    case 'parallelogram': {
+      const cb = vc('b'), ch = vc('h');
       return wrap(`
         <polygon points="85,325 395,325 475,105 165,105" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="165" y1="105" x2="165" y2="325" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
-        <polyline points="165,307 183,307 183,325" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        ${txt(185, 224, 'h', accentLabel, 28, 'start')}
-        ${txt(240, 362, 'b', labelColor, 28)}
+        <line x1="85" y1="325" x2="395" y2="325" stroke="${cb}" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="165" y1="105" x2="165" y2="325" stroke="${ch}" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <polyline points="165,307 183,307 183,325" fill="none" stroke="${ch}" stroke-width="2"/>
+        ${txt(185, 224, 'h', ch, 28, 'start')}
+        ${txt(240, 362, 'b', cb, 28)}
       `);
+    }
 
-    case 'trapezoid':
+    case 'trapezoid': {
+      const ca = vc('a'), cb = vc('b'), ch = vc('h');
       return wrap(`
         <polygon points="90,330 470,330 390,105 180,105" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="180" y1="105" x2="180" y2="330" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
-        <polyline points="180,312 198,312 198,330" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        ${txt(285, 86, 'a', labelColor, 28)}
-        ${txt(280, 368, 'b', labelColor, 28)}
-        ${txt(200, 228, 'h', accentLabel, 28, 'start')}
+        <line x1="180" y1="105" x2="390" y2="105" stroke="${ca}" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="90" y1="330" x2="470" y2="330" stroke="${cb}" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="180" y1="105" x2="180" y2="330" stroke="${ch}" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <polyline points="180,312 198,312 198,330" fill="none" stroke="${ch}" stroke-width="2"/>
+        ${txt(285, 86, 'a', ca, 28)}
+        ${txt(280, 368, 'b', cb, 28)}
+        ${txt(200, 228, 'h', ch, 28, 'start')}
       `);
+    }
 
-    case 'rhombus':
+    case 'rhombus': {
+      const cd1 = vc('d_1'), cd2 = vc('d_2');
       return wrap(`
         <polygon points="280,55 465,210 280,365 95,210" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="95" y1="210" x2="465" y2="210" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
-        <line x1="280" y1="55" x2="280" y2="365" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
-        <polyline points="280,192 298,192 298,210" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        ${subTxt(372, 198, 'd', '1', accentLabel, 26)}
-        ${subTxt(254, 140, 'd', '2', accentLabel, 26)}
+        <line x1="95" y1="210" x2="465" y2="210" stroke="${cd1}" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <line x1="280" y1="55" x2="280" y2="365" stroke="${cd2}" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <polyline points="280,192 298,192 298,210" fill="none" stroke="${aux}" stroke-width="1.8"/>
+        ${subTxt(372, 198, 'd', '1', cd1, 26)}
+        ${subTxt(254, 140, 'd', '2', cd2, 26)}
       `);
+    }
 
     case 'regular-polygon': {
+      const cP = vc('P'), ca = vc('a');
       const cx = 280, cy = 210, R = 145;
       const pts = [];
       for (let i = 0; i < 6; i++) {
@@ -433,96 +469,111 @@ function get2DSVG(id) {
       const mx = cx + R * (Math.cos(a1) + Math.cos(a2)) / 2;
       const my = cy + R * (Math.sin(a1) + Math.sin(a2)) / 2;
       return wrap(`
-        <polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="${cx}" cy="${cy}" r="4" fill="${accent}"/>
-        <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="${accent}" stroke-width="2" stroke-dasharray="6 5"/>
-        ${txt(328, 256, 'a', accentLabel, 26)}
-        ${txt(444, 145, 'P', labelColor, 26)}
+        <polygon points="${pts.join(' ')}" fill="${fill}" stroke="${cP}" stroke-width="2.8" stroke-linejoin="round"/>
+        <circle cx="${cx}" cy="${cy}" r="4" fill="${ca}"/>
+        <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="${ca}" stroke-width="2.6" stroke-dasharray="6 5"/>
+        ${txt(328, 256, 'a', ca, 26)}
+        ${txt(444, 145, 'P', cP, 26)}
         <text x="444" y="166" fill="${aux}" font-size="13" text-anchor="middle" font-family="Inter, sans-serif">(perimeter)</text>
       `);
     }
 
-    case 'circle-area':
+    case 'circle-area': {
+      const cr = vc('r');
       return wrap(`
         <circle cx="280" cy="210" r="145" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
-        <circle cx="280" cy="210" r="4" fill="${accent}"/>
-        <line x1="280" y1="210" x2="425" y2="210" stroke="${accent}" stroke-width="2.2"/>
-        ${txt(352, 196, 'r', accentLabel, 28)}
+        <circle cx="280" cy="210" r="4.2" fill="${cr}"/>
+        <line x1="280" y1="210" x2="425" y2="210" stroke="${cr}" stroke-width="3" stroke-linecap="round"/>
+        ${txt(352, 196, 'r', cr, 28)}
       `);
+    }
 
-    case 'circle-circumference':
+    case 'circle-circumference': {
+      const cC = vc('C'), cr = vc('r');
       return wrap(`
-        <circle cx="280" cy="210" r="140" fill="${fill}" stroke="${accent}" stroke-width="3.6"/>
-        <circle cx="280" cy="210" r="4" fill="${stroke}"/>
-        <line x1="280" y1="210" x2="420" y2="210" stroke="${stroke}" stroke-width="2" stroke-dasharray="6 5"/>
-        ${txt(350, 196, 'r', labelColor, 26)}
-        ${txt(280, 52, 'C', accentLabel, 28)}
+        <circle cx="280" cy="210" r="140" fill="${fill}" stroke="${cC}" stroke-width="4"/>
+        <circle cx="280" cy="210" r="4.2" fill="${cr}"/>
+        <line x1="280" y1="210" x2="420" y2="210" stroke="${cr}" stroke-width="2.6" stroke-dasharray="6 5"/>
+        ${txt(350, 196, 'r', cr, 26)}
+        ${txt(280, 52, 'C', cC, 28)}
       `);
+    }
 
-    case 'arc-length':
+    case 'arc-length': {
+      const cr = vc('r'), ct = vc('θ'), cs = vc('s');
       return wrap(`
         <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.6"/>
-        <line x1="280" y1="215" x2="422" y2="215" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="280" y1="215" x2="365" y2="101" stroke="${stroke}" stroke-width="2.2"/>
-        <path d="M 422,215 A 142,142 0 0 0 365,101" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M 326,215 A 46,46 0 0 0 307,178" fill="none" stroke="${accent}" stroke-width="2"/>
+        <line x1="280" y1="215" x2="422" y2="215" stroke="${cr}" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="280" y1="215" x2="365" y2="101" stroke="${cr}" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 422,215 A 142,142 0 0 0 365,101" fill="none" stroke="${cs}" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M 326,215 A 46,46 0 0 0 307,178" fill="none" stroke="${ct}" stroke-width="2.6"/>
         <circle cx="280" cy="215" r="4" fill="${stroke}"/>
-        ${txt(348, 240, 'r', labelColor, 26)}
-        ${txt(334, 196, '&theta;', accentLabel, 24)}
-        ${txt(425, 138, 's', accentLabel, 30)}
+        ${txt(348, 240, 'r', cr, 26)}
+        ${txt(334, 196, '&theta;', ct, 24)}
+        ${txt(425, 138, 's', cs, 30)}
       `);
+    }
 
-    case 'circular-sector':
+    case 'circular-sector': {
+      const cr = vc('r'), ct = vc('θ');
       return wrap(`
         <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
         <path d="M 280,215 L 422,215 A 142,142 0 0 0 351,92 Z" fill="${fillHighlight}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M 326,215 A 46,46 0 0 0 303,175" fill="none" stroke="${accent}" stroke-width="2"/>
+        <line x1="280" y1="215" x2="422" y2="215" stroke="${cr}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="280" y1="215" x2="351" y2="92" stroke="${cr}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 326,215 A 46,46 0 0 0 303,175" fill="none" stroke="${ct}" stroke-width="2.6"/>
         <circle cx="280" cy="215" r="4" fill="${stroke}"/>
-        ${txt(352, 242, 'r', labelColor, 26)}
-        ${txt(336, 196, '&theta;', accentLabel, 25)}
+        ${txt(352, 242, 'r', cr, 26)}
+        ${txt(336, 196, '&theta;', ct, 25)}
       `);
+    }
 
-    case 'circular-segment':
+    case 'circular-segment': {
+      const cr = vc('r'), ct = vc('θ');
       return wrap(`
         <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
-        <path d="M 392,129 A 142,142 0 0 0 168,129 Z" fill="${fillHighlight}" stroke="${accent}" stroke-width="2.4" stroke-linejoin="round"/>
-        <line x1="280" y1="215" x2="168" y2="129" stroke="${stroke}" stroke-width="2"/>
-        <line x1="280" y1="215" x2="392" y2="129" stroke="${stroke}" stroke-width="2"/>
-        <path d="M 244,187 A 45,45 0 0 1 316,187" fill="none" stroke="${accent}" stroke-width="2"/>
+        <path d="M 392,129 A 142,142 0 0 0 168,129 Z" fill="${fillHighlight}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="280" y1="215" x2="168" y2="129" stroke="${cr}" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="280" y1="215" x2="392" y2="129" stroke="${cr}" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 244,187 A 45,45 0 0 1 316,187" fill="none" stroke="${ct}" stroke-width="2.6"/>
         <circle cx="280" cy="215" r="4" fill="${stroke}"/>
-        ${txt(214, 192, 'r', labelColor, 26)}
-        ${txt(348, 192, 'r', labelColor, 26)}
-        ${txt(280, 168, '&theta;', accentLabel, 24)}
+        ${txt(214, 192, 'r', cr, 26)}
+        ${txt(348, 192, 'r', cr, 26)}
+        ${txt(280, 168, '&theta;', ct, 24)}
       `);
+    }
 
-    case 'annulus':
+    case 'annulus': {
+      const cR = vc('R'), cr = vc('r');
       return wrap(`
         <circle cx="280" cy="210" r="150" fill="${fillHighlight}" stroke="${stroke}" stroke-width="2.2"/>
         <circle cx="280" cy="210" r="82" fill="${bgHole}" stroke="${stroke}" stroke-width="2.2"/>
-        <circle cx="280" cy="210" r="4" fill="${accent}"/>
-        <line x1="280" y1="210" x2="362" y2="210" stroke="${accent}" stroke-width="2.2"/>
-        <line x1="280" y1="210" x2="174" y2="104" stroke="${stroke}" stroke-width="2.2"/>
-        ${txt(321, 198, 'r', accentLabel, 26)}
-        ${txt(214, 166, 'R', labelColor, 28)}
+        <circle cx="280" cy="210" r="4" fill="${stroke}"/>
+        <line x1="280" y1="210" x2="362" y2="210" stroke="${cr}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="280" y1="210" x2="174" y2="104" stroke="${cR}" stroke-width="3" stroke-linecap="round"/>
+        ${txt(321, 198, 'r', cr, 26)}
+        ${txt(214, 166, 'R', cR, 28)}
       `);
+    }
 
-    case 'ellipse':
+    case 'ellipse': {
+      const ca = vc('a'), cb = vc('b');
       return wrap(`
         <ellipse cx="280" cy="210" rx="185" ry="112" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
         <line x1="95" y1="210" x2="465" y2="210" stroke="${aux}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
         <line x1="280" y1="98" x2="280" y2="322" stroke="${aux}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
-        <line x1="280" y1="210" x2="465" y2="210" stroke="${accent}" stroke-width="2.4"/>
-        <line x1="280" y1="210" x2="280" y2="98" stroke="${accent}" stroke-width="2.4"/>
-        <circle cx="280" cy="210" r="4" fill="${accent}"/>
-        ${txt(372, 196, 'a', accentLabel, 28)}
-        ${txt(262, 156, 'b', accentLabel, 28)}
+        <line x1="280" y1="210" x2="465" y2="210" stroke="${ca}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="280" y1="210" x2="280" y2="98" stroke="${cb}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="280" cy="210" r="4" fill="${stroke}"/>
+        ${txt(372, 196, 'a', ca, 28)}
+        ${txt(262, 156, 'b', cb, 28)}
       `);
+    }
 
     default:
       return wrap('');
   }
 }
-
 /**
  * =========================================================================
  * 3. CUSTOM INTERACTIVE 3D CANVAS ENGINE (18 SOLID MENSURATION DIAGRAMS)
@@ -769,121 +820,143 @@ const Engine3D = (() => {
     const cx = W / 2, cy = H / 2 - 4;
     const scale = Math.min(W, H) * 0.28;
     const pal = getPalette();
+    const vc = (v, fb = pal.accentLabel) => (window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb);
+
+    const drawLoop3D = (pts3, color, width = 2.4, dashed = false) => {
+      for (let i = 0; i < pts3.length; i++) {
+        drawLine3D(pts3[i], pts3[(i + 1) % pts3.length], cx, cy, scale, color, width, dashed);
+      }
+    };
 
     switch (currentId) {
       case 'cube-vol':
       case 'cube-sa': {
+        const ca = vc('a');
         const { verts, faces } = boxGeometry(0.92, 0.92, 0.92);
         drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'cube-sa' ? 1 : -1);
-        drawLabel('a', [0, -0.92, 0.92], cx, cy, scale, pal.label, 0, 16);
-        drawLabel('a', [0.92, 0, 0.92], cx, cy, scale, pal.label, 14, 0);
-        drawLabel('a', [0.92, -0.92, 0], cx, cy, scale, pal.label, 14, 12);
+        drawLine3D([-0.92, -0.92, 0.92], [0.92, -0.92, 0.92], cx, cy, scale, ca, 2.8);
+        drawLine3D([0.92, -0.92, 0.92], [0.92, 0.92, 0.92], cx, cy, scale, ca, 2.8);
+        drawLine3D([0.92, -0.92, 0.92], [0.92, -0.92, -0.92], cx, cy, scale, ca, 2.8);
+        drawLabel('a', [0, -0.92, 0.92], cx, cy, scale, ca, 0, 16);
+        drawLabel('a', [0.92, 0, 0.92], cx, cy, scale, ca, 14, 0);
+        drawLabel('a', [0.92, -0.92, 0], cx, cy, scale, ca, 14, 12);
         break;
       }
 
       case 'rect-prism-vol':
       case 'rect-prism-sa': {
+        const cl = vc('l'), cw = vc('w'), ch = vc('h');
         const { verts, faces } = boxGeometry(1.25, 0.78, 0.68);
         drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'rect-prism-sa' ? 1 : -1);
-        drawLabel('l', [0, -0.78, 0.68], cx, cy, scale, pal.label, 0, 16);
-        drawLabel('w', [1.25, -0.78, 0], cx, cy, scale, pal.label, 14, 12);
-        drawLabel('h', [1.25, 0, 0.68], cx, cy, scale, pal.accentLabel, 14, 0);
+        drawLine3D([-1.25, -0.78, 0.68], [1.25, -0.78, 0.68], cx, cy, scale, cl, 2.8);
+        drawLine3D([1.25, -0.78, 0.68], [1.25, -0.78, -0.68], cx, cy, scale, cw, 2.8);
+        drawLine3D([1.25, -0.78, 0.68], [1.25, 0.78, 0.68], cx, cy, scale, ch, 2.8);
+        drawLabel('l', [0, -0.78, 0.68], cx, cy, scale, cl, 0, 16);
+        drawLabel('w', [1.25, -0.78, 0], cx, cy, scale, cw, 14, 12);
+        drawLabel('h', [1.25, 0, 0.68], cx, cy, scale, ch, 14, 0);
         break;
       }
 
       case 'right-prism-vol': {
+        const cB = vc('B'), ch = vc('h');
         const h = 0.95;
-        const verts = [
-          [-1.0, -h, 0.65], [1.0, -h, 0.65], [0, -h, -0.95],
-          [-1.0,  h, 0.65], [1.0,  h, 0.65], [0,  h, -0.95]
-        ];
+        const bPts = [[-1.0, -h, 0.65], [1.0, -h, 0.65], [0, -h, -0.95]];
+        const tPts = [[-1.0,  h, 0.65], [1.0,  h, 0.65], [0,  h, -0.95]];
+        const verts = [...bPts, ...tPts];
         const faces = [
           [0, 2, 1], [3, 4, 5],
           [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]
         ];
         drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
-        drawLine3D([1.0, -h, 0.65], [1.0, h, 0.65], cx, cy, scale, pal.accent, 2.4);
-        drawLabel('B', [0, -h, 0.1], cx, cy, scale, pal.accentLabel, 0, 4);
-        drawLabel('h', [1.0, 0, 0.65], cx, cy, scale, pal.accentLabel, 16, 0);
+        drawLoop3D(bPts, cB, 2.5);
+        drawLine3D([1.0, -h, 0.65], [1.0, h, 0.65], cx, cy, scale, ch, 2.8);
+        drawLabel('B', [0, -h, 0.1], cx, cy, scale, cB, 0, 4);
+        drawLabel('h', [1.0, 0, 0.65], cx, cy, scale, ch, 16, 0);
         break;
       }
 
       case 'cylinder-vol':
       case 'cylinder-sa': {
+        const cr = vc('r'), ch = vc('h');
         drawLatheSolid(-1.0, 0.88, 1.0, 0.88, cx, cy, scale, pal);
-        drawLine3D([0, -1.0, 0], [0, 1.0, 0], cx, cy, scale, pal.accent, 1.8, true);
-        drawLine3D([0, 1.0, 0], [0.88, 1.0, 0], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, 1.0, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('r', [0.44, 1.0, 0], cx, cy, scale, pal.accentLabel, 0, -13);
-        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        drawLine3D([0, -1.0, 0], [0, 1.0, 0], cx, cy, scale, ch, 2.2, true);
+        drawLine3D([0, 1.0, 0], [0.88, 1.0, 0], cx, cy, scale, cr, 2.6);
+        drawDot3D([0, 1.0, 0], cx, cy, scale, cr, 3.4);
+        drawLabel('r', [0.44, 1.0, 0], cx, cy, scale, cr, 0, -13);
+        drawLabel('h', [0, 0, 0], cx, cy, scale, ch, -14, 0);
         break;
       }
 
       case 'pyramid-vol': {
+        const cB = vc('B'), ch = vc('h');
         const s = 1.0, h = 1.15;
-        const verts = [
-          [-s, -0.85, -s], [s, -0.85, -s], [s, -0.85, s], [-s, -0.85, s],
-          [0, h, 0]
-        ];
+        const basePts = [[-s, -0.85, -s], [s, -0.85, -s], [s, -0.85, s], [-s, -0.85, s]];
+        const verts = [...basePts, [0, h, 0]];
         const faces = [
           [0, 1, 2, 3], [3, 2, 4], [2, 1, 4], [1, 0, 4], [0, 3, 4]
         ];
         drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
-        drawLine3D([0, -0.85, 0], [0, h, 0], cx, cy, scale, pal.accent, 2.0, true);
-        drawDot3D([0, -0.85, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('h', [0, 0.15, 0], cx, cy, scale, pal.accentLabel, 14, 0);
-        drawLabel('B', [0, -0.85, 0.45], cx, cy, scale, pal.accentLabel, 0, 12);
+        drawLoop3D(basePts, cB, 2.3);
+        drawLine3D([0, -0.85, 0], [0, h, 0], cx, cy, scale, ch, 2.3, true);
+        drawDot3D([0, -0.85, 0], cx, cy, scale, ch, 3.3);
+        drawLabel('h', [0, 0.15, 0], cx, cy, scale, ch, 14, 0);
+        drawLabel('B', [0, -0.85, 0.45], cx, cy, scale, cB, 0, 12);
         break;
       }
 
       case 'cone-vol':
       case 'cone-sa': {
+        const cr = vc('r'), ch = vc('h'), cl = vc('l');
         drawLatheSolid(-0.95, 0.98, 1.15, 0, cx, cy, scale, pal);
-        drawLine3D([0, -0.95, 0], [0, 1.15, 0], cx, cy, scale, pal.accent, 2.0, true);
-        drawLine3D([0, -0.95, 0], [0.98, -0.95, 0], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, -0.95, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('r', [0.49, -0.95, 0], cx, cy, scale, pal.accentLabel, 0, 14);
-        drawLabel('h', [0, 0.1, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        drawLine3D([0, -0.95, 0], [0, 1.15, 0], cx, cy, scale, ch, 2.2, true);
+        drawLine3D([0, -0.95, 0], [0.98, -0.95, 0], cx, cy, scale, cr, 2.6);
+        drawDot3D([0, -0.95, 0], cx, cy, scale, cr, 3.3);
+        drawLabel('r', [0.49, -0.95, 0], cx, cy, scale, cr, 0, 14);
+        drawLabel('h', [0, 0.1, 0], cx, cy, scale, ch, -14, 0);
         if (currentId === 'cone-sa') {
-          drawLine3D([0.98, -0.95, 0], [0, 1.15, 0], cx, cy, scale, pal.accent, 2.5);
-          drawLabel('l', [0.55, 0.15, 0], cx, cy, scale, pal.accentLabel, 14, -6);
+          drawLine3D([0.98, -0.95, 0], [0, 1.15, 0], cx, cy, scale, cl, 2.8);
+          drawLabel('l', [0.55, 0.15, 0], cx, cy, scale, cl, 14, -6);
         }
         break;
       }
 
       case 'frustum-cone-vol': {
+        const cR = vc('R'), cr = vc('r'), ch = vc('h');
         drawLatheSolid(-0.9, 1.05, 0.85, 0.56, cx, cy, scale, pal);
-        drawLine3D([0, -0.9, 0], [0, 0.85, 0], cx, cy, scale, pal.accent, 2.0, true);
-        drawLine3D([0, -0.9, 0], [1.05, -0.9, 0], cx, cy, scale, pal.accent, 2.2);
-        drawLine3D([0, 0.85, 0], [0.56, 0.85, 0], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, -0.9, 0], cx, cy, scale, pal.accent, 3.2);
-        drawDot3D([0, 0.85, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('R', [0.52, -0.9, 0], cx, cy, scale, pal.accentLabel, 0, 14);
-        drawLabel('r', [0.28, 0.85, 0], cx, cy, scale, pal.accentLabel, 0, -13);
-        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        drawLine3D([0, -0.9, 0], [0, 0.85, 0], cx, cy, scale, ch, 2.2, true);
+        drawLine3D([0, -0.9, 0], [1.05, -0.9, 0], cx, cy, scale, cR, 2.6);
+        drawLine3D([0, 0.85, 0], [0.56, 0.85, 0], cx, cy, scale, cr, 2.6);
+        drawDot3D([0, -0.9, 0], cx, cy, scale, cR, 3.3);
+        drawDot3D([0, 0.85, 0], cx, cy, scale, cr, 3.3);
+        drawLabel('R', [0.52, -0.9, 0], cx, cy, scale, cR, 0, 14);
+        drawLabel('r', [0.28, 0.85, 0], cx, cy, scale, cr, 0, -13);
+        drawLabel('h', [0, 0, 0], cx, cy, scale, ch, -14, 0);
         break;
       }
 
       case 'frustum-pyramid-vol': {
+        const cB1 = vc('B_1'), cB2 = vc('B_2'), ch = vc('h');
         const s1 = 1.05, s2 = 0.55, y1 = -0.85, y2 = 0.85;
-        const verts = [
-          [-s1, y1, -s1], [s1, y1, -s1], [s1, y1, s1], [-s1, y1, s1],
-          [-s2, y2, -s2], [s2, y2, -s2], [s2, y2, s2], [-s2, y2, s2]
-        ];
+        const b1Pts = [[-s1, y1, -s1], [s1, y1, -s1], [s1, y1, s1], [-s1, y1, s1]];
+        const b2Pts = [[-s2, y2, -s2], [s2, y2, -s2], [s2, y2, s2], [-s2, y2, s2]];
+        const verts = [...b1Pts, ...b2Pts];
         const faces = [
           [0, 1, 2, 3], [4, 7, 6, 5],
           [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
         ];
         drawPolyhedron(verts, faces, cx, cy, scale, pal, 1);
-        drawLine3D([0, y1, 0], [0, y2, 0], cx, cy, scale, pal.accent, 2.0, true);
-        drawLabel('B', [0, y1, 0.35], cx, cy, scale, pal.accentLabel, 0, 10, '1');
-        drawLabel('B', [0, y2, 0], cx, cy, scale, pal.accentLabel, 0, -4, '2');
-        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        drawLoop3D(b1Pts, cB1, 2.3);
+        drawLoop3D(b2Pts, cB2, 2.5);
+        drawLine3D([0, y1, 0], [0, y2, 0], cx, cy, scale, ch, 2.2, true);
+        drawLabel('B', [0, y1, 0.35], cx, cy, scale, cB1, 0, 10, '1');
+        drawLabel('B', [0, y2, 0], cx, cy, scale, cB2, 0, -4, '2');
+        drawLabel('h', [0, 0, 0], cx, cy, scale, ch, -14, 0);
         break;
       }
 
       case 'sphere-vol':
       case 'sphere-sa': {
+        const cr = vc('r');
         const R = 1.15;
         const radPx = R * scale;
         const [r, g, b] = pal.faceBase;
@@ -899,13 +972,14 @@ const Engine3D = (() => {
         ctx.stroke();
 
         drawCircleXZ(0, R, cx, cy, scale, pal, 0.04, true);
-        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.5);
-        drawLabel('r', [R * 0.52, 0, 0], cx, cy, scale, pal.accentLabel, 0, -13);
+        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, cr, 2.6);
+        drawDot3D([0, 0, 0], cx, cy, scale, cr, 3.6);
+        drawLabel('r', [R * 0.52, 0, 0], cx, cy, scale, cr, 0, -13);
         break;
       }
 
       case 'spherical-cap-vol': {
+        const cR = vc('R'), ch = vc('h');
         const R = 1.15;
         const radPx = R * scale;
         const capY = 0.48;
@@ -932,19 +1006,20 @@ const Engine3D = (() => {
         ctx.restore();
 
         drawCircleXZ(capY, capR, cx, cy, scale, pal, pal.dark ? 0.14 : 0.18, true);
-        drawLine3D([0, capY, 0], [0, R, 0], cx, cy, scale, pal.accent, 2.2);
-        drawLine3D([0, 0, 0], [R * 0.72, -R * 0.69, 0], cx, cy, scale, pal.stroke, 1.8, true);
-        drawDot3D([0, 0, 0], cx, cy, scale, pal.stroke, 3.2);
-        drawDot3D([0, capY, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('h', [0, (capY + R) / 2, 0], cx, cy, scale, pal.accentLabel, 14, 0);
-        drawLabel('R', [R * 0.36, -R * 0.35, 0], cx, cy, scale, pal.label, 14, -6);
+        drawLine3D([0, capY, 0], [0, R, 0], cx, cy, scale, ch, 2.6);
+        drawLine3D([0, 0, 0], [R * 0.72, -R * 0.69, 0], cx, cy, scale, cR, 2.2, true);
+        drawDot3D([0, 0, 0], cx, cy, scale, cR, 3.4);
+        drawDot3D([0, capY, 0], cx, cy, scale, ch, 3.4);
+        drawLabel('h', [0, (capY + R) / 2, 0], cx, cy, scale, ch, 14, 0);
+        drawLabel('R', [R * 0.36, -R * 0.35, 0], cx, cy, scale, cR, 14, -6);
         break;
       }
 
       case 'torus-vol': {
+        const cR = vc('R'), cr = vc('r');
         const R = 0.88, tr = 0.36;
         const uSteps = 28, vSteps = 16;
-        const [cr, cg, cb] = pal.faceBase;
+        const [crBase, cgBase, cbBase] = pal.faceBase;
         for (let j = 0; j < vSteps; j += 2) {
           const v = (j / vSteps) * Math.PI * 2;
           ctx.beginPath();
@@ -957,7 +1032,7 @@ const Engine3D = (() => {
             if (i === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           }
-          ctx.strokeStyle = `rgba(${cr},${cg},${cb},${pal.dark ? 0.32 : 0.35})`;
+          ctx.strokeStyle = `rgba(${crBase},${cgBase},${cbBase},${pal.dark ? 0.32 : 0.35})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -979,18 +1054,19 @@ const Engine3D = (() => {
           ctx.stroke();
           ctx.globalAlpha = 1;
         }
-        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, pal.accent, 2.2);
-        drawLine3D([R, 0, 0], [R, tr, 0], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.2);
-        drawDot3D([R, 0, 0], cx, cy, scale, pal.accent, 3.2);
-        drawLabel('R', [R * 0.5, 0, 0], cx, cy, scale, pal.accentLabel, 0, 14);
-        drawLabel('r', [R, tr * 0.55, 0], cx, cy, scale, pal.accentLabel, 13, 0);
+        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, cR, 2.6);
+        drawLine3D([R, 0, 0], [R, tr, 0], cx, cy, scale, cr, 2.6);
+        drawDot3D([0, 0, 0], cx, cy, scale, cR, 3.4);
+        drawDot3D([R, 0, 0], cx, cy, scale, cr, 3.4);
+        drawLabel('R', [R * 0.5, 0, 0], cx, cy, scale, cR, 0, 14);
+        drawLabel('r', [R, tr * 0.55, 0], cx, cy, scale, cr, 13, 0);
         break;
       }
 
       case 'ellipsoid-vol': {
+        const ca = vc('a'), cb = vc('b'), cc = vc('c');
         const a = 1.32, b = 0.82, c = 0.96;
-        const [cr, cg, cb] = pal.faceBase;
+        const [crBase, cgBase, cbBase] = pal.faceBase;
         const drawEllipseCurve = (fn, strokeCol, width) => {
           const N = 64;
           ctx.save();
@@ -1008,30 +1084,32 @@ const Engine3D = (() => {
         };
         drawEllipseCurve(t => [a * Math.cos(t), 0, c * Math.sin(t)], pal.stroke, 1.9);
         drawEllipseCurve(t => [a * Math.cos(t), b * Math.sin(t), 0], pal.stroke, 2.0);
-        drawEllipseCurve(t => [0, b * Math.sin(t), c * Math.cos(t)], `rgba(${cr},${cg},${cb},${pal.dark ? 0.35 : 0.45})`, 1.6);
+        drawEllipseCurve(t => [0, b * Math.sin(t), c * Math.cos(t)], `rgba(${crBase},${cgBase},${cbBase},${pal.dark ? 0.35 : 0.45})`, 1.6);
 
-        drawLine3D([0, 0, 0], [a, 0, 0], cx, cy, scale, pal.accent, 2.2);
-        drawLine3D([0, 0, 0], [0, b, 0], cx, cy, scale, pal.accent, 2.2);
-        drawLine3D([0, 0, 0], [0, 0, c], cx, cy, scale, pal.accent, 2.2);
-        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.5);
-        drawLabel('a', [a * 0.65, 0, 0], cx, cy, scale, pal.accentLabel, 0, 14);
-        drawLabel('b', [0, b * 0.65, 0], cx, cy, scale, pal.accentLabel, -13, 0);
-        drawLabel('c', [0, 0, c * 0.65], cx, cy, scale, pal.accentLabel, 13, 8);
+        drawLine3D([0, 0, 0], [a, 0, 0], cx, cy, scale, ca, 2.6);
+        drawLine3D([0, 0, 0], [0, b, 0], cx, cy, scale, cb, 2.6);
+        drawLine3D([0, 0, 0], [0, 0, c], cx, cy, scale, cc, 2.6);
+        drawDot3D([0, 0, 0], cx, cy, scale, pal.stroke, 3.5);
+        drawLabel('a', [a * 0.65, 0, 0], cx, cy, scale, ca, 0, 14);
+        drawLabel('b', [0, b * 0.65, 0], cx, cy, scale, cb, -13, 0);
+        drawLabel('c', [0, 0, c * 0.65], cx, cy, scale, cc, 13, 8);
         break;
       }
 
       case 'prismoidal': {
+        const cA1 = vc('A_1'), cAm = vc('A_m'), cA2 = vc('A_2'), cL = vc('L');
         const s1 = 1.05, s2 = 0.65, sm = (s1 + s2) / 2;
         const y1 = -0.92, y2 = 0.92, ym = 0;
-        const verts = [
-          [-s1, y1, -s1 * 0.7], [s1, y1, -s1 * 0.7], [s1, y1, s1 * 0.7], [-s1, y1, s1 * 0.7],
-          [-s2, y2, -s2 * 0.7], [s2, y2, -s2 * 0.7], [s2, y2, s2 * 0.7], [-s2, y2, s2 * 0.7]
-        ];
+        const b1Pts = [[-s1, y1, -s1 * 0.7], [s1, y1, -s1 * 0.7], [s1, y1, s1 * 0.7], [-s1, y1, s1 * 0.7]];
+        const b2Pts = [[-s2, y2, -s2 * 0.7], [s2, y2, -s2 * 0.7], [s2, y2, s2 * 0.7], [-s2, y2, s2 * 0.7]];
+        const verts = [...b1Pts, ...b2Pts];
         const faces = [
           [0, 1, 2, 3], [4, 7, 6, 5],
           [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
         ];
         drawPolyhedron(verts, faces, cx, cy, scale, pal, -1);
+        drawLoop3D(b1Pts, cA1, 2.3);
+        drawLoop3D(b2Pts, cA2, 2.5);
 
         const mVerts = [
           [-sm, ym, -sm * 0.7], [sm, ym, -sm * 0.7], [sm, ym, sm * 0.7], [-sm, ym, sm * 0.7]
@@ -1040,24 +1118,23 @@ const Engine3D = (() => {
         ctx.beginPath();
         mVerts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
         ctx.closePath();
-        ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.18 : 0.22})`;
+        ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.16 : 0.18})`;
         ctx.fill();
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = cAm;
+        ctx.lineWidth = 2.2;
         ctx.setLineDash([5, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        drawLine3D([1.28, y1, 0], [1.28, y2, 0], cx, cy, scale, pal.accent, 2.0, true);
-        drawLabel('L', [1.28, 0, 0], cx, cy, scale, pal.accentLabel, 13, 0);
-        drawLabel('A', [0, y1, 0], cx, cy, scale, pal.label, 0, 12, '1');
-        drawLabel('A', [0, ym, 0], cx, cy, scale, pal.accentLabel, 0, 0, 'm');
-        drawLabel('A', [0, y2, 0], cx, cy, scale, pal.label, 0, -10, '2');
+        drawLine3D([1.28, y1, 0], [1.28, y2, 0], cx, cy, scale, cL, 2.2, true);
+        drawLabel('L', [1.28, 0, 0], cx, cy, scale, cL, 13, 0);
+        drawLabel('A', [0, y1, 0], cx, cy, scale, cA1, 0, 12, '1');
+        drawLabel('A', [0, ym, 0], cx, cy, scale, cAm, 0, 0, 'm');
+        drawLabel('A', [0, y2, 0], cx, cy, scale, cA2, 0, -10, '2');
         break;
       }
     }
   }
-
   function loop() {
     if (currentId) {
       if (autoRotate && !isDragging) {
@@ -1159,6 +1236,34 @@ const trapText = document.getElementById('trapText');
 const intuitionBox = document.getElementById('intuitionBox');
 const intuitionToggle = document.getElementById('intuitionToggle');
 const intuitionBody = document.getElementById('intuitionBody');
+const colorMatchBtn = document.getElementById('colorMatchBtn');
+
+function updateColorMatchUI() {
+  if (!colorMatchBtn || !window.VarColors) return;
+  const on = window.VarColors.isEnabled();
+  colorMatchBtn.textContent = `Color Match: ${on ? 'On' : 'Off'}`;
+  colorMatchBtn.classList.toggle('is-on', on);
+  colorMatchBtn.setAttribute('aria-pressed', String(on));
+}
+
+function refreshCurrentSlideColors() {
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  const activeObj = getActiveFormulaObject(slide);
+  renderMath(activeObj, slide.id);
+  renderLegend(slide, activeObj.extraLegend || null);
+  if (slide.category === '2d') {
+    svgContainer.innerHTML = get2DSVG(slide.id);
+  }
+}
+
+function toggleColorMatch() {
+  if (!window.VarColors) return;
+  const on = window.VarColors.toggle();
+  updateColorMatchUI();
+  refreshCurrentSlideColors();
+  showToast(on ? 'Variable colors on' : 'Variable colors off');
+}
 
 function getSlideMeta(slide) {
   return (window.SLIDE_NOTES && slide && window.SLIDE_NOTES[slide.id]) ? window.SLIDE_NOTES[slide.id] : null;
@@ -1175,12 +1280,15 @@ function getActiveFormulaObject(slide) {
 function renderLegend(slide, extraLegend = null) {
   const items = extraLegend ? [...slide.legend, ...extraLegend] : slide.legend;
   variableLegend.innerHTML = items
-    .map(([sym, desc]) => `
-      <div class="flex items-baseline gap-2">
-        <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2rem]">${sym}</span>
-        <span class="nb-muted leading-snug">= ${desc}</span>
-      </div>
-    `)
+    .map(([sym, desc]) => {
+      const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, slide.id) : sym;
+      return `
+        <div class="flex items-baseline gap-2">
+          <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2.4rem]">${formatted}</span>
+          <span class="nb-muted leading-snug">= ${desc}</span>
+        </div>
+      `;
+    })
     .join('');
 }
 
@@ -1205,7 +1313,7 @@ function renderAltTabs(slide) {
     btn.addEventListener('click', () => {
       activeAltIndex = Number(btn.dataset.altIdx);
       const activeObj = getActiveFormulaObject(slide);
-      renderMath(activeObj);
+      renderMath(activeObj, slide.id);
       renderLegend(slide, activeObj.extraLegend || null);
       renderAltTabs(slide);
     });
@@ -1418,19 +1526,22 @@ function markGotIt() {
   }
 }
 
-function renderMath(slide) {
+function renderMath(formulaObj, slideId = null) {
+  const targetId = slideId || formulaObj.id || filteredSlides[currentIndex]?.id;
   if (window.katex && typeof window.katex.render === 'function') {
     try {
-      window.katex.render(slide.latex, formulaOutput, {
+      window.katex.render(formulaObj.latex, formulaOutput, {
         displayMode: true,
         throwOnError: false
       });
+      if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
       return;
     } catch (err) {
       // Fallback below
     }
   }
-  formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
+  formulaOutput.innerHTML = `<div class="math-fallback">${formulaObj.fallbackHtml}</div>`;
+  if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
 }
 
 function renderSlide(direction = 'fade') {
@@ -1589,10 +1700,7 @@ function applyTheme(mode) {
     themeColorMeta.setAttribute('content', isDark ? '#000000' : '#F7F6F2');
   }
   try { localStorage.setItem('formulas-theme', mode); } catch (e) {}
-  const slide = filteredSlides[currentIndex];
-  if (slide && slide.category === '2d') {
-    svgContainer.innerHTML = get2DSVG(slide.id);
-  }
+  refreshCurrentSlideColors();
 }
 
 // ==================== EVENTS ====================
@@ -1604,6 +1712,7 @@ studyGotItBtn.addEventListener('click', markGotIt);
 flagBtn.addEventListener('click', toggleFlagCurrent);
 shuffleBtn.addEventListener('click', toggleShuffle);
 intuitionToggle.addEventListener('click', toggleIntuition);
+if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
 nextBtn.addEventListener('click', goNext);
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1667,6 +1776,9 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'i' || e.key === 'I') {
     e.preventDefault();
     toggleIntuition();
+  } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    toggleColorMatch();
   } else if (e.key === ' ') {
     e.preventDefault();
     if (studyMode && !isFormulaRevealed) revealFormula();
@@ -1755,6 +1867,10 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadFlaggedState();
+  if (window.VarColors) {
+    window.VarColors.load();
+    updateColorMatchUI();
+  }
   if (savedSession && savedSession.shuffle) {
     shuffleMode = true;
   }
@@ -1769,7 +1885,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => {
-  if (filteredSlides[currentIndex]) {
-    renderMath(getActiveFormulaObject(filteredSlides[currentIndex]));
+  const slide = filteredSlides[currentIndex];
+  if (slide) {
+    renderMath(getActiveFormulaObject(slide), slide.id);
   }
 });
