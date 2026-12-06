@@ -49,38 +49,36 @@
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <img src="./icon.svg" alt="Formulas icon" class="w-9 h-9 shrink-0" />
+        <img src="./icon.svg" alt="Formulas icon" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
         <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Formulas</h1>
       </div>
 
       <!-- Desktop Category Tabs -->
       <nav class="hidden lg:flex items-center nb-seg" aria-label="Category Filter">
-        <button data-filter="all" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
+        <button data-filter="all" class="filter-btn nb-seg-btn px-3 py-1.5 text-xs font-semibold">
           All <span id="allTabCount" class="opacity-65 ml-0.5">(48)</span>
         </button>
-        <button data-filter="2d" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
-          2D Geometry <span id="twoDTabCount" class="opacity-65 ml-0.5">(24)</span>
+        <button data-filter="2d" class="filter-btn nb-seg-btn px-3 py-1.5 text-xs font-semibold">
+          2D <span id="twoDTabCount" class="opacity-65 ml-0.5">(24)</span>
         </button>
-        <button data-filter="3d" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
-          3D Solid Mensuration <span id="threeDTabCount" class="opacity-65 ml-0.5">(24)</span>
+        <button data-filter="3d" class="filter-btn nb-seg-btn px-3 py-1.5 text-xs font-semibold">
+          3D <span id="threeDTabCount" class="opacity-65 ml-0.5">(24)</span>
         </button>
-        <button data-filter="flagged" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
+        <button data-filter="flagged" class="filter-btn nb-seg-btn px-3 py-1.5 text-xs font-semibold">
           Flagged <span id="flaggedTabCount" class="opacity-65 ml-0.5">(0)</span>
         </button>
       </nav>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Mobile / Tablet Category Select -->
-        <select id="mobileFilterSelect" aria-label="Filter category" class="lg:hidden nb-select text-xs font-semibold h-9 px-2 sm:px-2.5 outline-none max-w-[125px] sm:max-w-none">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="mobileFilterSelect" aria-label="Filter category" class="lg:hidden nb-select text-xs font-semibold h-9 px-2 outline-none max-w-[116px] sm:max-w-none">
           <option value="all" id="mobileAllOption">All (48)</option>
           <option value="2d" id="mobile2DOption">2D (24)</option>
           <option value="3d" id="mobile3DOption">3D (24)</option>
           <option value="flagged" id="mobileFlaggedOption">Flagged (0)</option>
         </select>
 
-        <!-- Install PWA Button (hidden until browser fires beforeinstallprompt) -->
-        <button id="installBtn" title="Install Formulas App" class="hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn-primary">
+        <button id="installBtn" title="Install App" class="hidden items-center gap-1.5 h-9 px-2.5 text-xs font-semibold nb-btn-primary">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -89,8 +87,7 @@
           <span class="hidden sm:inline">Install</span>
         </button>
 
-        <!-- Shuffle Toggle -->
-        <button id="shuffleBtn" title="Shuffle Order (R)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn" aria-pressed="false">
+        <button id="shuffleBtn" title="Shuffle Order" class="flex items-center justify-center gap-1.5 h-9 w-9 md:w-auto md:px-3 text-xs font-semibold nb-btn" aria-pressed="false" aria-label="Shuffle">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 3 21 3 21 8"></polyline>
             <line x1="4" y1="20" x2="21" y2="3"></line>
@@ -101,8 +98,7 @@
           <span class="hidden md:inline">Shuffle</span>
         </button>
 
-        <!-- Study Mode Toggle -->
-        <button id="studyModeBtn" title="Active Recall Study Mode (S)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn" aria-pressed="false">
+        <button id="studyModeBtn" title="Study Mode" class="flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 text-xs font-semibold nb-btn" aria-pressed="false" aria-label="Study Mode">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
             <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
@@ -111,8 +107,7 @@
           <span class="hidden sm:inline">Study</span>
         </button>
 
-        <!-- Quick Sheet Button (Tablet/Desktop) -->
-        <button id="quickSheetBtn" title="Quick Sheet View (Q)" class="hidden sm:flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn">
+        <button id="quickSheetBtn" title="Quick Sheet" class="hidden sm:flex items-center gap-1.5 h-9 px-2.5 md:px-3 text-xs font-semibold nb-btn">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -122,8 +117,7 @@
           <span class="hidden md:inline">Sheet</span>
         </button>
 
-        <!-- Index Button -->
-        <button id="overviewBtn" title="Slide Index (G)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn">
+        <button id="overviewBtn" title="Formula Index" class="flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 text-xs font-semibold nb-btn" aria-label="Index">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -133,8 +127,7 @@
           <span class="hidden sm:inline">Index</span>
         </button>
 
-        <!-- Theme Toggle -->
-        <button id="themeToggle" title="Toggle Dark/Light Mode" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Toggle theme">
+        <button id="themeToggle" title="Toggle Theme" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Toggle theme">
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -159,127 +152,132 @@
     <div id="slideContainer" class="w-full min-h-full lg:h-full flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-9">
 
       <!-- LEFT HALF: Large Diagram -->
-      <section class="nb-card w-full lg:w-[54%] h-[34dvh] min-h-[210px] max-h-[340px] sm:h-[42dvh] sm:max-h-[430px] lg:h-full lg:max-h-[580px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+      <section class="nb-card w-full lg:w-[52%] h-[34dvh] min-h-[220px] max-h-[340px] sm:h-[42dvh] sm:max-h-[430px] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
         <!-- 2D Vector SVG Container -->
         <div id="svgContainer" class="w-full h-full flex items-center justify-center"></div>
 
         <!-- 3D Interactive Canvas Container -->
         <div id="canvas3dWrapper" class="hidden w-full h-full relative">
           <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
-          <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2 pointer-events-none">
-            <span class="hidden sm:inline-block text-[11px] font-medium nb-pill nb-muted px-2.5 py-1">
-              Drag to rotate 3D
-            </span>
-            <div class="flex items-center gap-1.5 ml-auto pointer-events-auto">
-              <button id="autoRotateBtn" title="Toggle Auto-Rotate" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
-                Rotate: On
-              </button>
-              <button id="resetViewBtn" title="Reset 3D Angle" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
-                Reset
-              </button>
-            </div>
+          <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+            <button id="autoRotateBtn" title="Toggle Auto-Rotate" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
+              Rotate: On
+            </button>
+            <button id="resetViewBtn" title="Reset 3D Angle" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
+              Reset
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT HALF: Title, Formula & Legend -->
-      <section class="w-full lg:w-[46%] lg:max-h-full lg:overflow-y-auto lg:pr-1 flex flex-col justify-start lg:justify-center items-start text-left pb-2 lg:py-1">
-        <!-- Category Pill & Flag Button -->
-        <div class="w-full flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
-          <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
-            2D PLANE GEOMETRY
-          </div>
-          <button id="flagBtn" title="Flag for Review (F)" class="nb-btn h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0" aria-pressed="false">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span id="flagBtnLabel">Flag</span>
-          </button>
-        </div>
-
-        <!-- Slide Title -->
-        <h2 id="slideTitle" class="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight mb-4 sm:mb-6">
-          Area of a Triangle
-        </h2>
-
-        <!-- Formula Box -->
-        <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-7 px-3 sm:px-6 flex items-center justify-center mb-3 sm:mb-4 overflow-x-auto">
-          <div id="formulaOutput" class="formula-display shrink-0"></div>
-          <div id="formulaMask" class="formula-mask">
-            <span class="nb-btn px-3.5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 pointer-events-none">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <span>Tap or press Space to reveal</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Alternative Formula Forms -->
-        <div id="altFormTabs" class="hidden w-full flex-wrap items-center gap-1.5 mb-3 sm:mb-4"></div>
-
-        <!-- Study Mode Self-Check Bar -->
-        <div id="studyActions" class="hidden study-bar w-full px-3 py-2.5 mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
-          <span id="studyProgressText" class="text-xs font-semibold nb-muted">Mastered: 0 / 36</span>
-          <div class="flex items-center gap-2 ml-auto">
-            <button id="studyAgainBtn" title="Shortcut: 1" class="nb-btn h-8 px-3 text-xs font-semibold">
-              Review Again
-            </button>
-            <button id="studyGotItBtn" title="Shortcut: 2" class="nb-btn-primary h-8 px-3 text-xs font-semibold">
-              Got It
-            </button>
-          </div>
-        </div>
-
-        <!-- Variable Legend -->
-        <div class="w-full nb-card p-3.5 sm:p-4 mb-3">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">
-              Where
-            </p>
-            <button id="colorMatchBtn" type="button" title="Toggle Variable Color Matching (C)" class="color-toggle-btn is-on" aria-pressed="true">
-              Color Match: On
-            </button>
-          </div>
-          <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
-        </div>
-
-        <!-- Common Trap Warning -->
-        <div id="trapBox" class="hidden nb-trap w-full px-3.5 py-2.5 mb-3 text-xs sm:text-sm leading-snug">
-          <span class="font-bold uppercase tracking-wider text-[11px] mr-1.5">Watch Out:</span>
-          <span id="trapText"></span>
-        </div>
-
-        <!-- Why It Works / Intuition Drawer -->
-        <div id="intuitionBox" class="hidden nb-intuition w-full overflow-hidden">
-          <button id="intuitionToggle" type="button" class="nb-intuition-btn" aria-expanded="false" title="Toggle Intuition (I)">
-            <span>Why It Works</span>
-            <svg class="nb-intuition-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div id="intuitionBody" class="hidden px-3.5 pb-3 pt-0.5 text-xs sm:text-sm nb-muted leading-relaxed border-t" style="border-color: var(--border-muted);"></div>
-        </div>
-
-        <!-- Mini Sandbox Calculator Drawer -->
-        <div id="calcBox" class="hidden nb-intuition w-full mt-3 overflow-hidden">
-          <button id="calcToggle" type="button" class="nb-intuition-btn" aria-expanded="false" title="Toggle Quick Calculator (K)">
-            <span>Quick Calculator</span>
-            <svg class="nb-intuition-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div id="calcBody" class="hidden px-3.5 pb-3.5 pt-2.5 border-t space-y-3" style="border-color: var(--border-muted);">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button id="calcSampleBtn" type="button" class="alt-tab">Example</button>
-                <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
-              </div>
-              <button id="calcUnitToggle" type="button" class="hidden alt-tab">Angle: Rad</button>
+      <!-- RIGHT HALF: Title, Formula & Unified Tabbed Inspector -->
+      <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[600px] lg:overflow-y-auto lg:pr-1 pb-2 lg:pb-0">
+        <div class="right-pane-inner">
+          <!-- Category Pill & Flag Button -->
+          <div class="w-full flex items-center justify-between gap-2">
+            <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
+              2D PLANE GEOMETRY
             </div>
-            <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-            <div id="calcResult" class="calc-result"></div>
+            <button id="flagBtn" title="Flag for Review" class="nb-btn h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0" aria-pressed="false">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span id="flagBtnLabel">Flag</span>
+            </button>
+          </div>
+
+          <!-- Slide Title -->
+          <h2 id="slideTitle" class="text-xl sm:text-3xl font-bold tracking-tight leading-tight">
+            Area of a Triangle
+          </h2>
+
+          <!-- Formula Box -->
+          <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-6 px-3 sm:px-5 flex flex-col items-center justify-center">
+            <div id="formulaOutput" class="formula-display shrink-0"></div>
+            <div id="formulaMask" class="formula-mask">
+              <span class="nb-btn px-3.5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 pointer-events-none">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Reveal Formula</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Formula Breakdown Strip (populated in Step 2) -->
+          <div id="breakdownStrip" class="hidden nb-card px-3.5 py-2.5 overflow-x-auto">
+            <p class="text-[10px] font-bold uppercase tracking-wider nb-muted mb-1">Formula Breakdown</p>
+            <div id="breakdownOutput" class="breakdown-display flex items-center justify-center"></div>
+          </div>
+
+          <!-- Alternative Formula Forms -->
+          <div id="altFormTabs" class="hidden w-full flex-wrap items-center gap-1.5"></div>
+
+          <!-- Study Mode Self-Check Bar -->
+          <div id="studyActions" class="hidden study-bar w-full px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span id="studyProgressText" class="text-xs font-semibold nb-muted">Mastered: 0 / 48</span>
+            <div class="flex items-center gap-2 ml-auto">
+              <button id="studyAgainBtn" class="nb-btn h-8 px-3 text-xs font-semibold">
+                Review Again
+              </button>
+              <button id="studyGotItBtn" class="nb-btn-primary h-8 px-3 text-xs font-semibold">
+                Got It
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Tabbed Inspector Card (Variables | Guide | Calculator) -->
+          <div id="detailCard" class="nb-card w-full overflow-hidden">
+            <div class="detail-tabs" role="tablist" aria-label="Formula Details">
+              <button id="detailTabVars" type="button" data-detail-tab="vars" class="detail-tab-btn is-active" role="tab" aria-selected="true">
+                Variables
+              </button>
+              <button id="detailTabGuide" type="button" data-detail-tab="guide" class="detail-tab-btn" role="tab" aria-selected="false">
+                <span>Guide</span>
+                <span id="guideTrapDot" class="tab-dot hidden" title="Contains Watch Out tip"></span>
+              </button>
+              <button id="detailTabCalc" type="button" data-detail-tab="calc" class="detail-tab-btn" role="tab" aria-selected="false">
+                Calculator
+              </button>
+            </div>
+
+            <!-- Panel 1: Variables -->
+            <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Where</p>
+                <button id="colorMatchBtn" type="button" class="color-toggle-btn is-on" aria-pressed="true">
+                  Color Match: On
+                </button>
+              </div>
+              <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- Panel 2: Guide (Watch Out + Why It Works) -->
+            <div id="panelGuide" class="hidden p-3.5 sm:p-4 space-y-2.5" role="tabpanel">
+              <div id="trapBox" class="hidden nb-trap w-full px-3 py-2.5 text-xs sm:text-sm leading-snug">
+                <span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Watch Out:</span>
+                <span id="trapText"></span>
+              </div>
+              <div id="intuitionBox" class="hidden nb-guide-block w-full px-3 py-2.5">
+                <p class="text-[10px] font-bold uppercase tracking-wider nb-muted mb-1">Why It Works</p>
+                <p id="intuitionBody" class="text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+              <p id="guideEmptyMsg" class="hidden text-xs nb-muted">No extra guide notes for this formula.</p>
+            </div>
+
+            <!-- Panel 3: Calculator -->
+            <div id="panelCalc" class="hidden p-3.5 sm:p-4 space-y-3" role="tabpanel">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="calcSampleBtn" type="button" class="alt-tab">Example</button>
+                  <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
+                </div>
+                <button id="calcUnitToggle" type="button" class="hidden alt-tab">Angle: Rad</button>
+              </div>
+              <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              <div id="calcResult" class="calc-result"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -290,19 +288,12 @@
   <footer class="nb-bar safe-bottom shrink-0 border-t-[1.5px] z-20">
     <!-- Slim Progress Bar -->
     <div id="progressBarTrack" class="w-full h-1.5 border-b cursor-pointer relative" style="background-color: var(--surface-alt); border-color: var(--border-muted);" title="Click to jump">
-      <div id="progressBarFill" class="h-full transition-all duration-200" style="width: 2.77%; background-color: var(--progress-fill);"></div>
+      <div id="progressBarFill" class="h-full transition-all duration-200" style="width: 2.08%; background-color: var(--progress-fill);"></div>
     </div>
 
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-3 max-w-7xl mx-auto">
-      <!-- Slide Counter -->
-      <div class="flex items-center gap-3">
-        <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 36</span>
-        <span class="hidden md:inline-block text-xs nb-muted border-l pl-3" style="border-color: var(--border-muted);">
-          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">Q</kbd> sheet &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">/</kbd> search &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">K</kbd> calc
-        </span>
-      </div>
+      <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 48</span>
 
-      <!-- Prev / Next Buttons -->
       <div class="flex items-center gap-2">
         <button id="prevBtn" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -325,15 +316,12 @@
     <div class="nb-card w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
       <!-- Modal Header -->
       <div class="no-print px-4 sm:px-5 py-3 border-b-[1.5px] flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--border);">
-        <div class="flex items-center gap-3">
-          <div>
-            <h3 id="overviewModalTitle" class="text-sm sm:text-base font-bold leading-tight">Formula Index</h3>
-            <p id="overviewModalSub" class="text-[11px] sm:text-xs nb-muted">Search or jump directly to any slide</p>
-          </div>
+        <div>
+          <h3 id="overviewModalTitle" class="text-sm sm:text-base font-bold leading-tight">Formula Index</h3>
+          <p id="overviewModalSub" class="text-[11px] sm:text-xs nb-muted">Search or jump directly to any slide</p>
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Index / Quick Sheet Mode Switch -->
           <div class="nb-seg flex items-center" role="tablist" aria-label="Overview View Mode">
             <button id="modeIndexBtn" type="button" data-ov-mode="index" class="ov-mode-btn nb-seg-btn is-active px-2.5 py-1 text-xs font-semibold">
               Index
@@ -343,8 +331,7 @@
             </button>
           </div>
 
-          <!-- Print Quick Sheet -->
-          <button id="printSheetBtn" type="button" title="Print or Save Quick Sheet as PDF" class="hidden items-center gap-1 h-9 px-2.5 text-xs font-semibold nb-btn">
+          <button id="printSheetBtn" type="button" title="Print Quick Sheet" class="hidden items-center gap-1 h-9 px-2.5 text-xs font-semibold nb-btn">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -369,14 +356,14 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="overviewSearchInput" type="search" placeholder="Search title, variable, or keyword (e.g. frustum, radian, slant)..." autocomplete="off" class="nb-input w-full h-9 pl-9 pr-3 text-xs sm:text-sm" />
+          <input id="overviewSearchInput" type="search" placeholder="Search title, variable, or keyword..." autocomplete="off" class="nb-input w-full h-9 pl-9 pr-3 text-xs sm:text-sm" />
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap">
           <button type="button" data-ov-filter="all" class="ov-filter-btn alt-tab is-active">All</button>
           <button type="button" data-ov-filter="2d" class="ov-filter-btn alt-tab">2D</button>
           <button type="button" data-ov-filter="3d" class="ov-filter-btn alt-tab">3D</button>
           <button type="button" data-ov-filter="flagged" class="ov-filter-btn alt-tab">Flagged</button>
-          <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">36 shown</span>
+          <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">48 shown</span>
         </div>
       </div>
 
@@ -384,6 +371,7 @@
       <div id="overviewContent" class="p-4 sm:p-5 overflow-y-auto space-y-5"></div>
     </div>
   </div>
+
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./var-colors.js"></script>

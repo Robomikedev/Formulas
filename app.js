@@ -1287,9 +1287,41 @@ const altFormTabs = document.getElementById('altFormTabs');
 const trapBox = document.getElementById('trapBox');
 const trapText = document.getElementById('trapText');
 const intuitionBox = document.getElementById('intuitionBox');
-const intuitionToggle = document.getElementById('intuitionToggle');
 const intuitionBody = document.getElementById('intuitionBody');
+const guideEmptyMsg = document.getElementById('guideEmptyMsg');
+const guideTrapDot = document.getElementById('guideTrapDot');
 const colorMatchBtn = document.getElementById('colorMatchBtn');
+const detailTabVars = document.getElementById('detailTabVars');
+const detailTabGuide = document.getElementById('detailTabGuide');
+const detailTabCalc = document.getElementById('detailTabCalc');
+const panelVars = document.getElementById('panelVars');
+const panelGuide = document.getElementById('panelGuide');
+const panelCalc = document.getElementById('panelCalc');
+let activeDetailTab = 'vars';
+
+function setDetailTab(tab) {
+  const masked = studyMode && !isFormulaRevealed;
+  const target = (masked && tab !== 'vars') ? 'vars' : tab;
+  activeDetailTab = target;
+
+  const tabs = [
+    [detailTabVars, panelVars, 'vars'],
+    [detailTabGuide, panelGuide, 'guide'],
+    [detailTabCalc, panelCalc, 'calc']
+  ];
+  tabs.forEach(([btn, panel, key]) => {
+    const active = key === target;
+    if (btn) {
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    }
+    if (panel) panel.classList.toggle('hidden', !active);
+  });
+
+  if (target === 'calc' && window.FormulaCalc) {
+    window.FormulaCalc.refreshColors();
+  }
+}
 
 function updateColorMatchUI() {
   if (!colorMatchBtn || !window.VarColors) return;
@@ -1376,231 +1408,48 @@ function renderAltTabs(slide) {
 
 function renderSlideNotes(slide) {
   const meta = getSlideMeta(slide);
+  const masked = studyMode && !isFormulaRevealed;
 
-  // Common trap callout (hidden while formula is masked in Study Mode)
-  if (meta && meta.trap && (!studyMode || isFormulaRevealed)) {
+  if (detailTabGuide) detailTabGuide.disabled = masked;
+  if (detailTabCalc) detailTabCalc.disabled = masked || !(window.FormulaCalc && window.FormulaCalc.hasSpec(slide.id));
+
+  const hasTrap = !!(meta && meta.trap);
+  const hasIntuition = !!(meta && meta.intuition);
+
+  if (guideTrapDot) guideTrapDot.classList.toggle('hidden', !hasTrap || masked);
+
+  if (hasTrap && !masked) {
     trapText.textContent = meta.trap;
     trapBox.classList.remove('hidden');
   } else {
     trapBox.classList.add('hidden');
   }
 
-  // Intuition drawer (collapsed by default on new slide; hidden while masked)
-  if (meta && meta.intuition && (!studyMode || isFormulaRevealed)) {
+  if (hasIntuition && !masked) {
     intuitionBody.textContent = meta.intuition;
     intuitionBox.classList.remove('hidden');
   } else {
     intuitionBox.classList.add('hidden');
-    intuitionBox.classList.remove('is-open');
-    intuitionBody.classList.add('hidden');
-    intuitionToggle.setAttribute('aria-expanded', 'false');
   }
 
-  // Mini Sandbox Calculator (hidden while masked in Study Mode)
+  if (guideEmptyMsg) {
+    guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
+  }
+
   if (window.FormulaCalc) {
-    window.FormulaCalc.render(slide, studyMode && !isFormulaRevealed);
+    window.FormulaCalc.render(slide, masked);
+  }
+
+  if (masked && activeDetailTab !== 'vars') {
+    setDetailTab('vars');
+  } else {
+    setDetailTab(activeDetailTab);
   }
 }
 
 function toggleIntuition() {
-  if (intuitionBox.classList.contains('hidden')) return;
-  const open = intuitionBox.classList.toggle('is-open');
-  intuitionBody.classList.toggle('hidden', !open);
-  intuitionToggle.setAttribute('aria-expanded', String(open));
-}
-
-function showToast(msg) {
-  if (!appToast) return;
-  appToast.textContent = msg;
-  appToast.classList.remove('hidden');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => appToast.classList.add('hidden'), 1800);
-}
-
-function shuffleArray(list) {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function getBaseSlides(filter) {
-  let list;
-  if (filter === 'all') list = [...ALL_SLIDES];
-  else if (filter === 'flagged') list = ALL_SLIDES.filter(s => flaggedIds.has(s.id));
-  else list = ALL_SLIDES.filter(s => s.category === filter);
-  return shuffleMode ? shuffleArray(list) : list;
-}
-
-function loadFlaggedState() {
-  try {
-    const raw = localStorage.getItem('formulas-flagged');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) flaggedIds = new Set(parsed);
-    }
-  } catch (e) {}
-}
-
-function saveFlaggedState() {
-  try {
-    localStorage.setItem('formulas-flagged', JSON.stringify([...flaggedIds]));
-  } catch (e) {}
-}
-
-function saveSessionState() {
-  try {
-    const slideId = filteredSlides[currentIndex]?.id || null;
-    localStorage.setItem('formulas-session', JSON.stringify({
-      filter: activeFilter,
-      slideId,
-      shuffle: shuffleMode
-    }));
-  } catch (e) {}
-}
-
-function updateFlagUI() {
-  const count = flaggedIds.size;
-  if (flaggedTabCount) flaggedTabCount.textContent = `(${count})`;
-  if (mobileFlaggedOption) mobileFlaggedOption.textContent = `Flagged (${count})`;
-
-  const slide = filteredSlides[currentIndex];
-  const isFlagged = !!(slide && flaggedIds.has(slide.id));
-  if (flagBtn) {
-    flagBtn.classList.toggle('is-flagged', isFlagged);
-    flagBtn.setAttribute('aria-pressed', String(isFlagged));
-  }
-  if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
-}
-
-function updateShuffleUI() {
-  if (!shuffleBtn) return;
-  shuffleBtn.classList.toggle('is-active', shuffleMode);
-  shuffleBtn.setAttribute('aria-pressed', String(shuffleMode));
-}
-
-function toggleFlagCurrent() {
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  if (flaggedIds.has(slide.id)) {
-    flaggedIds.delete(slide.id);
-    showToast('Removed from Flagged');
-  } else {
-    flaggedIds.add(slide.id);
-    showToast('Flagged for review');
-  }
-  saveFlaggedState();
-  updateFlagUI();
-}
-
-function toggleShuffle() {
-  shuffleMode = !shuffleMode;
-  sessionMastered.clear();
-  updateShuffleUI();
-  const currentId = filteredSlides[currentIndex]?.id;
-  filteredSlides = getBaseSlides(activeFilter);
-  baseDeckCount = filteredSlides.length;
-  if (!shuffleMode && currentId) {
-    const idx = filteredSlides.findIndex(s => s.id === currentId);
-    currentIndex = idx >= 0 ? idx : 0;
-  } else {
-    currentIndex = 0;
-  }
-  saveSessionState();
-  renderSlide('fade');
-  showToast(shuffleMode ? 'Deck shuffled' : 'Original order');
-}
-
-function updateStudyUI(statusMsg = '') {
-  studyModeBtn.classList.toggle('is-active', studyMode);
-  studyModeBtn.setAttribute('aria-pressed', String(studyMode));
-
-  if (!studyMode) {
-    formulaBox.classList.remove('is-masked');
-    studyActions.classList.add('hidden');
-    return;
-  }
-
-  formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
-  studyActions.classList.toggle('hidden', !isFormulaRevealed);
-
-  const extra = Math.max(0, filteredSlides.length - baseDeckCount);
-  const baseText = `Mastered: ${sessionMastered.size} / ${baseDeckCount}` + (extra > 0 ? ` (+${extra} queued)` : '');
-  studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
-
-  const curSlide = filteredSlides[currentIndex];
-  if (curSlide) {
-    renderAltTabs(curSlide);
-    renderSlideNotes(curSlide);
-  }
-}
-
-function revealFormula() {
-  if (!studyMode || isFormulaRevealed) return;
-  isFormulaRevealed = true;
-  updateStudyUI();
-}
-
-function toggleStudyMode() {
-  studyMode = !studyMode;
-  sessionMastered.clear();
-  const currentId = filteredSlides[currentIndex]?.id;
-  filteredSlides = getBaseSlides(activeFilter);
-  baseDeckCount = filteredSlides.length;
-  const restoredIdx = filteredSlides.findIndex(s => s.id === currentId);
-  currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
-  isFormulaRevealed = !studyMode;
-  renderSlide('fade');
-}
-
-function markReviewAgain() {
-  if (!studyMode || !isFormulaRevealed) return;
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  sessionMastered.delete(slide.id);
-
-  if (currentIndex === filteredSlides.length - 1) {
-    isFormulaRevealed = false;
-    updateStudyUI('Try again');
-    return;
-  }
-  filteredSlides.push(slide);
-  currentIndex++;
-  renderSlide('next');
-}
-
-function markGotIt() {
-  if (!studyMode || !isFormulaRevealed) return;
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  sessionMastered.add(slide.id);
-
-  if (currentIndex < filteredSlides.length - 1) {
-    currentIndex++;
-    renderSlide('next');
-  } else {
-    updateStudyUI(sessionMastered.size >= baseDeckCount ? 'All mastered!' : 'End of deck');
-  }
-}
-
-function renderMath(formulaObj, slideId = null) {
-  const targetId = slideId || formulaObj.id || filteredSlides[currentIndex]?.id;
-  if (window.katex && typeof window.katex.render === 'function') {
-    try {
-      window.katex.render(formulaObj.latex, formulaOutput, {
-        displayMode: true,
-        throwOnError: false
-      });
-      if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
-      return;
-    } catch (err) {
-      // Fallback below
-    }
-  }
-  formulaOutput.innerHTML = `<div class="math-fallback">${formulaObj.fallbackHtml}</div>`;
-  if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
+  if (studyMode && !isFormulaRevealed) return;
+  setDetailTab(activeDetailTab === 'guide' ? 'vars' : 'guide');
 }
 
 function renderSlide(direction = 'fade') {
@@ -1622,9 +1471,6 @@ function renderSlide(direction = 'fade') {
   }
 
   activeAltIndex = -1;
-  intuitionBox.classList.remove('is-open');
-  intuitionBody.classList.add('hidden');
-  intuitionToggle.setAttribute('aria-expanded', 'false');
 
   slideTitle.textContent = slide.title;
   renderMath(slide);
@@ -1960,7 +1806,9 @@ studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
 flagBtn.addEventListener('click', toggleFlagCurrent);
 shuffleBtn.addEventListener('click', toggleShuffle);
-intuitionToggle.addEventListener('click', toggleIntuition);
+document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => setDetailTab(btn.dataset.detailTab));
+});
 if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
 nextBtn.addEventListener('click', goNext);
 
@@ -2063,7 +1911,11 @@ window.addEventListener('keydown', (e) => {
     toggleIntuition();
   } else if (e.key === 'k' || e.key === 'K') {
     e.preventDefault();
-    if (window.FormulaCalc) window.FormulaCalc.toggle();
+    if (!(studyMode && !isFormulaRevealed)) {
+      const nextTab = activeDetailTab === 'calc' ? 'vars' : 'calc';
+      setDetailTab(nextTab);
+      if (nextTab === 'calc' && window.FormulaCalc) window.FormulaCalc.focusFirstInput();
+    }
   } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
     toggleColorMatch();
@@ -2098,12 +1950,12 @@ window.addEventListener('keydown', (e) => {
 let touchStartX = 0, touchStartY = 0;
 const stage = document.getElementById('slideStage');
 stage.addEventListener('touchstart', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#calcBox')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#detailCard')) return;
   touchStartX = e.changedTouches[0].clientX;
   touchStartY = e.changedTouches[0].clientY;
 }, { passive: true });
 stage.addEventListener('touchend', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#calcBox')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#detailCard')) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {

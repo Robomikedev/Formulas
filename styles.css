@@ -17,6 +17,8 @@
   --accent-text: #3730A3;
   --progress-fill: #1C1C1C;
   --modal-backdrop: rgba(22, 22, 22, 0.45);
+  --trap-bg: #FEF3C7;
+  --trap-text: #1C1C1C;
 }
 
 html.dark {
@@ -38,6 +40,8 @@ html.dark {
   --accent-text: #E5E5E5;
   --progress-fill: #F2F2F2;
   --modal-backdrop: rgba(0, 0, 0, 0.72);
+  --trap-bg: #161616;
+  --trap-text: #E5E5E5;
 }
 
 * {
@@ -63,7 +67,7 @@ html, body {
   overflow: hidden;
 }
 
-/* Soft neo-brutalist surfaces: thin crisp outlines, zero shadows */
+/* Soft neo-brutalist surfaces: thin outlines, zero shadows */
 .nb-bar {
   background-color: var(--surface);
   border-color: var(--border);
@@ -86,7 +90,7 @@ html, body {
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
 }
 
 .nb-btn:hover:not(:disabled) {
@@ -97,12 +101,33 @@ html, body {
   transform: translateY(1px);
 }
 
+.nb-btn.is-active {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.nb-btn.is-flagged {
+  background-color: #FEF3C7;
+  color: #161616;
+  border-color: var(--border);
+}
+
+html.dark .nb-btn.is-flagged {
+  background-color: #242424;
+  color: #F2F2F2;
+  border-color: #666666;
+}
+
+.nb-btn.is-flagged svg {
+  fill: currentColor;
+}
+
 .nb-btn-primary {
   background-color: var(--primary-bg);
   color: var(--primary-text);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.08s ease;
+  transition: background-color 0.14s ease, opacity 0.14s ease, transform 0.08s ease;
 }
 
 .nb-btn-primary:hover:not(:disabled) {
@@ -119,13 +144,6 @@ html, body {
   pointer-events: none;
 }
 
-.nb-pill {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
 .nb-seg {
   background-color: var(--surface-alt);
   border: 1.5px solid var(--border);
@@ -137,7 +155,7 @@ html, body {
   color: var(--text-muted);
   border: 1px solid transparent;
   border-radius: 7px;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .nb-seg-btn:hover {
@@ -177,137 +195,49 @@ html, body {
   border-radius: 10px;
 }
 
-.nb-modal-backdrop {
-  background-color: var(--modal-backdrop);
-}
-
-.nb-jump {
+.nb-input {
   background-color: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border-muted);
-  border-radius: 10px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.nb-jump:hover {
-  background-color: var(--surface-alt);
-  border-color: var(--border);
-}
-
-.nb-jump.is-active {
-  background-color: var(--surface-alt);
   border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: background-color 0.14s ease;
 }
 
-.nb-jump-num {
-  background-color: var(--surface-alt);
+.nb-input::placeholder {
   color: var(--text-muted);
-  border: 1px solid var(--border-muted);
 }
 
-.nb-jump.is-active .nb-jump-num {
-  background-color: var(--primary-bg);
-  color: var(--primary-text);
-  border-color: var(--border);
+.nb-input:focus {
+  background-color: var(--surface-alt);
 }
 
-.safe-top {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Slide enter animations */
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(18px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-18px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.99); }
-  to { opacity: 1; transform: scale(1); }
-}
-.anim-next { animation: slideInRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.anim-prev { animation: slideInLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.anim-fade { animation: fadeIn 0.18s ease-out forwards; }
-
-/* Responsive KaTeX & Fallback Math Typography */
-.formula-display .katex {
-  font-size: clamp(1.25rem, 4.4vw, 2.55rem);
-  line-height: 1.35;
-}
-.formula-display .katex-display {
-  margin: 0;
-}
-
-@media (min-width: 1024px) {
-  .formula-display .katex {
-    font-size: clamp(1.65rem, 2.6vw, 2.75rem);
-  }
-}
-
-.math-fallback {
-  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
-  font-size: clamp(1.3rem, 4.4vw, 2.55rem);
-  line-height: 1.4;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.18em;
-}
-.math-var { font-style: italic; }
-.math-op { font-style: normal; margin: 0 0.14em; }
-.math-frac {
-  display: inline-flex;
+/* Right Column: Never squish children, safely center when short, cleanly scroll when tall */
+.right-pane {
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  vertical-align: middle;
-  margin: 0 0.16em;
-  font-size: 0.82em;
-  line-height: 1.1;
-}
-.math-frac .num { padding: 0 0.22em 0.12em; border-bottom: 1.5px solid currentColor; }
-.math-frac .den { padding: 0.14em 0.22em 0; }
-.math-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.08em; }
-.math-sqrt-sign { font-size: 1.18em; line-height: 1; margin-right: -0.05em; transform: translateY(0.06em); }
-.math-sqrt-body { border-top: 1.5px solid currentColor; padding: 0.06em 0.18em 0 0.12em; }
-.math-sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
-.math-sub { font-size: 0.62em; vertical-align: sub; line-height: 0; }
-
-/* SVG mathematical typography */
-.svg-label {
-  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  user-select: none;
-}
-.svg-label-upright {
-  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
-  font-style: normal;
-  font-weight: 600;
-  user-select: none;
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 999px; }
-/* === STUDY MODE === */
-.nb-btn.is-active {
-  background-color: var(--primary-bg);
-  color: var(--primary-text);
+.right-pane-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
+.right-pane-inner > * {
+  flex-shrink: 0;
+}
+
+/* Formula Box & Study Mask */
 .formula-box {
   position: relative;
-  min-height: 92px;
-  transition: background-color 0.15s ease;
+  min-height: 96px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  transition: background-color 0.14s ease;
 }
 
 .formula-box.is-masked {
@@ -338,45 +268,7 @@ html, body {
   display: flex;
 }
 
-.study-bar {
-  background-color: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-}
-/* === BOOKMARKS & SHUFFLE === */
-.nb-btn.is-flagged {
-  background-color: #FEF3C7;
-  color: #161616;
-  border-color: var(--border);
-}
-
-html.dark .nb-btn.is-flagged {
-  background-color: #242424;
-  color: #F2F2F2;
-  border-color: #666666;
-}
-
-.nb-btn.is-flagged svg {
-  fill: currentColor;
-}
-
-.app-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 74px;
-  transform: translateX(-50%);
-  z-index: 60;
-  background-color: var(--primary-bg);
-  color: var(--primary-text);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-}
-/* === ALT FORMS, TRAPS & INTUITION === */
+/* Alt Form Pills */
 .alt-tab {
   background-color: var(--surface);
   color: var(--text-muted);
@@ -399,54 +291,83 @@ html.dark .nb-btn.is-flagged {
   border-color: var(--border);
 }
 
-.nb-trap {
-  background-color: #FEF3C7;
-  color: #1C1C1C;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-}
-
-html.dark .nb-trap {
-  background-color: #161616;
-  color: #E5E5E5;
-  border-color: #525252;
-}
-
-.nb-intuition {
+/* Study Self-Check Bar */
+.study-bar {
   background-color: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 12px;
 }
 
-.nb-intuition-btn {
-  width: 100%;
+/* Unified Tabbed Detail Inspector */
+.detail-tabs {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.65rem 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.nb-intuition-btn:hover {
+  align-items: stretch;
+  border-bottom: 1.5px solid var(--border);
   background-color: var(--surface-alt);
 }
 
-.nb-intuition-chevron {
-  transition: transform 0.16s ease;
+.detail-tab-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.nb-intuition.is-open .nb-intuition-chevron {
-  transform: rotate(180deg);
+.detail-tab-btn:last-child {
+  border-right: 0;
 }
-/* === COLOR MATCH VARIABLES === */
+
+.detail-tab-btn:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--surface-hover);
+}
+
+.detail-tab-btn.is-active {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.detail-tab-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #D97706;
+  flex-shrink: 0;
+}
+
+html.dark .tab-dot {
+  background-color: #E5E5E5;
+}
+
+.nb-trap {
+  background-color: var(--trap-bg);
+  color: var(--trap-text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+
+.nb-guide-block {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+}
+
+/* Variable Color Matching */
 .var-dot {
   display: inline-block;
   width: 7px;
@@ -460,7 +381,7 @@ html.dark .nb-trap {
   color: var(--text-muted);
   border: 1px solid var(--border-muted);
   border-radius: 6px;
-  padding: 0.16rem 0.5rem;
+  padding: 0.18rem 0.52rem;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -476,22 +397,58 @@ html.dark .nb-trap {
   color: var(--text);
   border-color: var(--border);
 }
-/* === INDEX SEARCH & QUICK SHEET === */
-.nb-input {
+
+/* Calculator */
+.calc-result {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+
+.calc-field input::-webkit-outer-spin-button,
+.calc-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calc-field input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Overview & Quick Sheet Modal */
+.nb-modal-backdrop {
+  background-color: var(--modal-backdrop);
+}
+
+.nb-jump {
   background-color: var(--surface);
   color: var(--text);
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border-muted);
   border-radius: 10px;
-  outline: none;
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.nb-input::placeholder {
-  color: var(--text-muted);
-}
-
-.nb-input:focus {
+.nb-jump:hover {
   background-color: var(--surface-alt);
+  border-color: var(--border);
+}
+
+.nb-jump.is-active {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+}
+
+.nb-jump-num {
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+}
+
+.nb-jump.is-active .nb-jump-num {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
 }
 
 .qs-card {
@@ -499,7 +456,7 @@ html.dark .nb-trap {
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 12px;
-  transition: background-color 0.14s ease, transform 0.08s ease;
+  transition: background-color 0.14s ease;
   cursor: pointer;
 }
 
@@ -562,14 +519,123 @@ html.dark .qs-flag-btn.is-flagged {
   fill: currentColor;
 }
 
+/* Toast */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  z-index: 60;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Slide enter animations */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-next { animation: slideInRight 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-prev { animation: slideInLeft 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-fade { animation: fadeIn 0.16s ease-out forwards; }
+
+/* Responsive KaTeX & Fallback Math Typography */
+.formula-display .katex {
+  font-size: clamp(1.25rem, 4.2vw, 2.45rem);
+  line-height: 1.35;
+}
+.formula-display .katex-display {
+  margin: 0;
+  padding: 0.15rem 0;
+}
+
+@media (min-width: 1024px) {
+  .formula-display .katex {
+    font-size: clamp(1.6rem, 2.4vw, 2.6rem);
+  }
+}
+
+.breakdown-display .katex {
+  font-size: clamp(0.98rem, 2.6vw, 1.35rem);
+  line-height: 1.35;
+}
+.breakdown-display .katex-display {
+  margin: 0;
+  padding: 0.1rem 0;
+}
+
+.math-fallback {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-size: clamp(1.3rem, 4.2vw, 2.45rem);
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.18em;
+}
+.math-var { font-style: italic; }
+.math-op { font-style: normal; margin: 0 0.14em; }
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.16em;
+  font-size: 0.82em;
+  line-height: 1.1;
+}
+.math-frac .num { padding: 0 0.22em 0.12em; border-bottom: 1.5px solid currentColor; }
+.math-frac .den { padding: 0.14em 0.22em 0; }
+.math-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.08em; }
+.math-sqrt-sign { font-size: 1.18em; line-height: 1; margin-right: -0.05em; transform: translateY(0.06em); }
+.math-sqrt-body { border-top: 1.5px solid currentColor; padding: 0.06em 0.18em 0 0.12em; }
+.math-sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
+.math-sub { font-size: 0.62em; vertical-align: sub; line-height: 0; }
+
+.svg-label {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  user-select: none;
+}
+.svg-label-upright {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  user-select: none;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 999px; }
+
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  #overviewModal,
-  #overviewModal * {
-    visibility: visible;
-  }
+  body * { visibility: hidden; }
+  #overviewModal, #overviewModal * { visibility: visible; }
   #overviewModal {
     position: static !important;
     display: block !important;
@@ -582,32 +648,7 @@ html.dark .qs-flag-btn.is-flagged {
     border: none !important;
     overflow: visible !important;
   }
-  .no-print {
-    display: none !important;
-  }
-  #overviewContent {
-    overflow: visible !important;
-    padding: 0 !important;
-  }
-  .qs-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-}
-/* === SANDBOX CALCULATOR === */
-.calc-result {
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  border-radius: 10px;
-  padding: 0.6rem 0.75rem;
-}
-
-.calc-field input::-webkit-outer-spin-button,
-.calc-field input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.calc-field input[type="number"] {
-  -moz-appearance: textfield;
+  .no-print { display: none !important; }
+  #overviewContent { overflow: visible !important; padding: 0 !important; }
+  .qs-card { break-inside: avoid; page-break-inside: avoid; }
 }

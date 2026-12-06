@@ -435,24 +435,20 @@ window.FormulaCalc = (() => {
     }
   };
 
-  let boxEl, toggleBtn, bodyEl, inputsEl, resultEl, unitToggleEl, sampleBtn, clearBtn;
+  let inputsEl, resultEl, unitToggleEl, sampleBtn, clearBtn;
   let currentSlideId = null;
   let currentUnit = 'rad';
   let initialized = false;
 
   function initDom() {
     if (initialized) return;
-    boxEl = document.getElementById('calcBox');
-    toggleBtn = document.getElementById('calcToggle');
-    bodyEl = document.getElementById('calcBody');
     inputsEl = document.getElementById('calcInputs');
     resultEl = document.getElementById('calcResult');
     unitToggleEl = document.getElementById('calcUnitToggle');
     sampleBtn = document.getElementById('calcSampleBtn');
     clearBtn = document.getElementById('calcClearBtn');
-    if (!boxEl || !toggleBtn) return;
+    if (!inputsEl || !resultEl) return;
 
-    toggleBtn.addEventListener('click', toggle);
     if (sampleBtn) sampleBtn.addEventListener('click', fillSample);
     if (clearBtn) clearBtn.addEventListener('click', clearInputs);
     if (unitToggleEl) {
@@ -469,23 +465,15 @@ window.FormulaCalc = (() => {
     SPECS[id] = spec;
   }
 
-  function setOpen(open) {
-    initDom();
-    if (!boxEl) return;
-    boxEl.classList.toggle('is-open', open);
-    bodyEl.classList.toggle('hidden', !open);
-    toggleBtn.setAttribute('aria-expanded', String(open));
+  function hasSpec(id) {
+    return !!(id && SPECS[id]);
   }
 
-  function toggle() {
+  function focusFirstInput() {
     initDom();
-    if (!boxEl || boxEl.classList.contains('hidden')) return;
-    const nextOpen = !boxEl.classList.contains('is-open');
-    setOpen(nextOpen);
-    if (nextOpen) {
-      const firstInput = inputsEl.querySelector('input');
-      if (firstInput) firstInput.focus();
-    }
+    if (!inputsEl) return;
+    const firstInput = inputsEl.querySelector('input');
+    if (firstInput) firstInput.focus();
   }
 
   function applyLabelColors() {
@@ -526,7 +514,7 @@ window.FormulaCalc = (() => {
     });
 
     if (!hasAny) {
-      resultEl.innerHTML = `<span class="text-xs nb-muted">Enter values above or click <strong>Example</strong> to test this formula.</span>`;
+      resultEl.innerHTML = `<span class="text-xs nb-muted">Enter values above or click <strong>Example</strong>.</span>`;
       return;
     }
     if (missing) {
@@ -574,16 +562,12 @@ window.FormulaCalc = (() => {
 
   function render(slide, masked = false) {
     initDom();
-    if (!boxEl) return;
+    if (!inputsEl || !resultEl) return;
 
     const spec = slide && SPECS[slide.id];
     if (!spec || masked) {
-      boxEl.classList.add('hidden');
-      setOpen(false);
       return;
     }
-
-    boxEl.classList.remove('hidden');
 
     if (currentSlideId === slide.id) {
       applyLabelColors();
@@ -591,7 +575,6 @@ window.FormulaCalc = (() => {
     }
 
     currentSlideId = slide.id;
-    setOpen(false);
 
     if (unitToggleEl) {
       if (spec.angleUnit) {
@@ -610,7 +593,7 @@ window.FormulaCalc = (() => {
           <span class="font-math italic text-sm">${inp.label}</span>
           <span class="nb-muted font-sans font-normal text-[11px] truncate">(${inp.desc})</span>
         </span>
-        <input type="number" step="any" inputmode="decimal" data-calc-key="${inp.key}" placeholder="${inp.sample}" class="nb-input h-8 px-2.5 text-xs sm:text-sm tabular-nums w-full" />
+        <input type="number" step="any" inputmode="decimal" data-calc-key="${inp.key}" placeholder="${inp.sample}" class="nb-input h-9 px-2.5 text-xs sm:text-sm tabular-nums w-full" />
       </label>
     `).join('');
 
@@ -628,8 +611,9 @@ window.FormulaCalc = (() => {
 
   return {
     register,
+    hasSpec,
     render,
-    toggle,
+    focusFirstInput,
     refreshColors
   };
 })();
