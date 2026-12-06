@@ -1,8 +1,9 @@
-const CACHE_NAME = 'formulas-v5';
+const CACHE_NAME = 'formulas-v6';
 const APP_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './slide-notes.js',
   './app.js',
   './manifest.webmanifest',
   './icon.svg',

@@ -1127,6 +1127,7 @@ let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
 let flaggedIds = new Set();
 let toastTimer = null;
+let activeAltIndex = -1;
 
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
@@ -1152,6 +1153,94 @@ const flagBtnLabel = document.getElementById('flagBtnLabel');
 const flaggedTabCount = document.getElementById('flaggedTabCount');
 const mobileFlaggedOption = document.getElementById('mobileFlaggedOption');
 const appToast = document.getElementById('appToast');
+const altFormTabs = document.getElementById('altFormTabs');
+const trapBox = document.getElementById('trapBox');
+const trapText = document.getElementById('trapText');
+const intuitionBox = document.getElementById('intuitionBox');
+const intuitionToggle = document.getElementById('intuitionToggle');
+const intuitionBody = document.getElementById('intuitionBody');
+
+function getSlideMeta(slide) {
+  return (window.SLIDE_NOTES && slide && window.SLIDE_NOTES[slide.id]) ? window.SLIDE_NOTES[slide.id] : null;
+}
+
+function getActiveFormulaObject(slide) {
+  const meta = getSlideMeta(slide);
+  if (activeAltIndex >= 0 && meta && meta.alts && meta.alts[activeAltIndex]) {
+    return meta.alts[activeAltIndex];
+  }
+  return slide;
+}
+
+function renderLegend(slide, extraLegend = null) {
+  const items = extraLegend ? [...slide.legend, ...extraLegend] : slide.legend;
+  variableLegend.innerHTML = items
+    .map(([sym, desc]) => `
+      <div class="flex items-baseline gap-2">
+        <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2rem]">${sym}</span>
+        <span class="nb-muted leading-snug">= ${desc}</span>
+      </div>
+    `)
+    .join('');
+}
+
+function renderAltTabs(slide) {
+  const meta = getSlideMeta(slide);
+  const alts = meta && Array.isArray(meta.alts) ? meta.alts : [];
+  if (!alts.length || (studyMode && !isFormulaRevealed)) {
+    altFormTabs.classList.add('hidden');
+    altFormTabs.classList.remove('flex');
+    altFormTabs.innerHTML = '';
+    return;
+  }
+
+  const tabs = [{ label: 'Standard', idx: -1 }, ...alts.map((a, i) => ({ label: a.label, idx: i }))];
+  altFormTabs.innerHTML = tabs
+    .map(t => `<button type="button" data-alt-idx="${t.idx}" class="alt-tab ${activeAltIndex === t.idx ? 'is-active' : ''}">${t.label}</button>`)
+    .join('');
+  altFormTabs.classList.remove('hidden');
+  altFormTabs.classList.add('flex');
+
+  altFormTabs.querySelectorAll('.alt-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeAltIndex = Number(btn.dataset.altIdx);
+      const activeObj = getActiveFormulaObject(slide);
+      renderMath(activeObj);
+      renderLegend(slide, activeObj.extraLegend || null);
+      renderAltTabs(slide);
+    });
+  });
+}
+
+function renderSlideNotes(slide) {
+  const meta = getSlideMeta(slide);
+
+  // Common trap callout (hidden while formula is masked in Study Mode)
+  if (meta && meta.trap && (!studyMode || isFormulaRevealed)) {
+    trapText.textContent = meta.trap;
+    trapBox.classList.remove('hidden');
+  } else {
+    trapBox.classList.add('hidden');
+  }
+
+  // Intuition drawer (collapsed by default on new slide; hidden while masked)
+  if (meta && meta.intuition && (!studyMode || isFormulaRevealed)) {
+    intuitionBody.textContent = meta.intuition;
+    intuitionBox.classList.remove('hidden');
+  } else {
+    intuitionBox.classList.add('hidden');
+    intuitionBox.classList.remove('is-open');
+    intuitionBody.classList.add('hidden');
+    intuitionToggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function toggleIntuition() {
+  if (intuitionBox.classList.contains('hidden')) return;
+  const open = intuitionBox.classList.toggle('is-open');
+  intuitionBody.classList.toggle('hidden', !open);
+  intuitionToggle.setAttribute('aria-expanded', String(open));
+}
 
 function showToast(msg) {
   if (!appToast) return;
@@ -1273,6 +1362,12 @@ function updateStudyUI(statusMsg = '') {
   const extra = Math.max(0, filteredSlides.length - baseDeckCount);
   const baseText = `Mastered: ${sessionMastered.size} / ${baseDeckCount}` + (extra > 0 ? ` (+${extra} queued)` : '');
   studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
+
+  const curSlide = filteredSlides[currentIndex];
+  if (curSlide) {
+    renderAltTabs(curSlide);
+    renderSlideNotes(curSlide);
+  }
 }
 
 function revealFormula() {
@@ -1356,6 +1451,11 @@ function renderSlide(direction = 'fade') {
     categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-3d';
   }
 
+  activeAltIndex = -1;
+  intuitionBox.classList.remove('is-open');
+  intuitionBody.classList.add('hidden');
+  intuitionToggle.setAttribute('aria-expanded', 'false');
+
   slideTitle.textContent = slide.title;
   renderMath(slide);
   isFormulaRevealed = !studyMode;
@@ -1363,14 +1463,9 @@ function renderSlide(direction = 'fade') {
   updateFlagUI();
   saveSessionState();
 
-  variableLegend.innerHTML = slide.legend
-    .map(([sym, desc]) => `
-      <div class="flex items-baseline gap-2">
-        <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2rem]">${sym}</span>
-        <span class="nb-muted leading-snug">= ${desc}</span>
-      </div>
-    `)
-    .join('');
+  renderLegend(slide);
+  renderAltTabs(slide);
+  renderSlideNotes(slide);
 
   if (slide.category === '2d') {
     Engine3D.stop();
@@ -1508,6 +1603,7 @@ studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
 flagBtn.addEventListener('click', toggleFlagCurrent);
 shuffleBtn.addEventListener('click', toggleShuffle);
+intuitionToggle.addEventListener('click', toggleIntuition);
 nextBtn.addEventListener('click', goNext);
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1568,6 +1664,9 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'r' || e.key === 'R') {
     e.preventDefault();
     toggleShuffle();
+  } else if (e.key === 'i' || e.key === 'I') {
+    e.preventDefault();
+    toggleIntuition();
   } else if (e.key === ' ') {
     e.preventDefault();
     if (studyMode && !isFormulaRevealed) revealFormula();
@@ -1671,6 +1770,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('load', () => {
   if (filteredSlides[currentIndex]) {
-    renderMath(filteredSlides[currentIndex]);
+    renderMath(getActiveFormulaObject(filteredSlides[currentIndex]));
   }
 });

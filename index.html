@@ -172,7 +172,7 @@
       </section>
 
       <!-- RIGHT HALF: Title, Formula & Legend -->
-      <section class="w-full lg:w-[46%] flex flex-col justify-center items-start text-left pb-2 lg:pb-0">
+      <section class="w-full lg:w-[46%] lg:max-h-full lg:overflow-y-auto lg:pr-1 flex flex-col justify-start lg:justify-center items-start text-left pb-2 lg:py-1">
         <!-- Category Pill & Flag Button -->
         <div class="w-full flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
           <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
@@ -205,6 +205,9 @@
           </div>
         </div>
 
+        <!-- Alternative Formula Forms -->
+        <div id="altFormTabs" class="hidden w-full flex-wrap items-center gap-1.5 mb-3 sm:mb-4"></div>
+
         <!-- Study Mode Self-Check Bar -->
         <div id="studyActions" class="hidden study-bar w-full px-3 py-2.5 mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
           <span id="studyProgressText" class="text-xs font-semibold nb-muted">Mastered: 0 / 36</span>
@@ -219,11 +222,28 @@
         </div>
 
         <!-- Variable Legend -->
-        <div class="w-full nb-card p-3.5 sm:p-4">
+        <div class="w-full nb-card p-3.5 sm:p-4 mb-3">
           <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">
             Where
           </p>
           <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
+        </div>
+
+        <!-- Common Trap Warning -->
+        <div id="trapBox" class="hidden nb-trap w-full px-3.5 py-2.5 mb-3 text-xs sm:text-sm leading-snug">
+          <span class="font-bold uppercase tracking-wider text-[11px] mr-1.5">Watch Out:</span>
+          <span id="trapText"></span>
+        </div>
+
+        <!-- Why It Works / Intuition Drawer -->
+        <div id="intuitionBox" class="hidden nb-intuition w-full overflow-hidden">
+          <button id="intuitionToggle" type="button" class="nb-intuition-btn" aria-expanded="false" title="Toggle Intuition (I)">
+            <span>Why It Works</span>
+            <svg class="nb-intuition-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="intuitionBody" class="hidden px-3.5 pb-3 pt-0.5 text-xs sm:text-sm nb-muted leading-relaxed border-t" style="border-color: var(--border-muted);"></div>
         </div>
       </section>
     </div>
@@ -284,6 +304,7 @@
 
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="./slide-notes.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

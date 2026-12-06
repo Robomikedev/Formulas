@@ -376,3 +376,73 @@ html.dark .nb-btn.is-flagged {
   white-space: nowrap;
   pointer-events: none;
 }
+/* === ALT FORMS, TRAPS & INTUITION === */
+.alt-tab {
+  background-color: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.alt-tab:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.alt-tab.is-active {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
+}
+
+.nb-trap {
+  background-color: #FEF3C7;
+  color: #1C1C1C;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+html.dark .nb-trap {
+  background-color: #161616;
+  color: #E5E5E5;
+  border-color: #525252;
+}
+
+.nb-intuition {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.nb-intuition-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.nb-intuition-btn:hover {
+  background-color: var(--surface-alt);
+}
+
+.nb-intuition-chevron {
+  transition: transform 0.16s ease;
+}
+
+.nb-intuition.is-open .nb-intuition-chevron {
+  transform: rotate(180deg);
+}
