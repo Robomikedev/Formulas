@@ -1367,6 +1367,144 @@ const topicPickerBody = document.getElementById('topicPickerBody');
 const topicSelectAllBtn = document.getElementById('topicSelectAllBtn');
 const topicShuffleBtn = document.getElementById('topicShuffleBtn');
 const topicApplyBtn = document.getElementById('topicApplyBtn');
+const problemsBtn = document.getElementById('problemsBtn');
+const problemsBadgeCount = document.getElementById('problemsBadgeCount');
+const problemsModal = document.getElementById('problemsModal');
+const closeProblemsBtn = document.getElementById('closeProblemsBtn');
+const problemsSubLabel = document.getElementById('problemsSubLabel');
+const problemsCountText = document.getElementById('problemsCountText');
+const problemsBody = document.getElementById('problemsBody');
+
+let problemScope = 'selected';
+
+function getMatchingProblems(scope = problemScope) {
+  if (!window.FormulaRegistry) return [];
+  const topicFilter = (scope === 'selected' && selectedTopics.length > 0) ? selectedTopics : null;
+  return window.FormulaRegistry.getProblems({
+    subjectId: activeSubject,
+    topics: topicFilter
+  });
+}
+
+function updateProblemsBadge() {
+  if (!problemsBadgeCount) return;
+  const scoped = getMatchingProblems('selected');
+  const allSub = getMatchingProblems('all');
+  const count = (selectedTopics.length > 0 && problemScope === 'selected') ? scoped.length : allSub.length;
+  problemsBadgeCount.textContent = String(count);
+}
+
+function renderProblemsModal() {
+  if (!problemsBody) return;
+  document.querySelectorAll('.prob-scope-btn').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.probScope === problemScope);
+  });
+
+  if (problemsSubLabel) {
+    if (problemScope === 'selected' && selectedTopics.length > 0) {
+      const names = selectedTopics.map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t).join(' + ');
+      problemsSubLabel.textContent = `Tagged with: ${names}`;
+    } else {
+      problemsSubLabel.textContent = 'Showing all problems in current subject';
+    }
+  }
+
+  const list = getMatchingProblems(problemScope);
+  if (problemsCountText) {
+    problemsCountText.textContent = `${list.length} problem${list.length === 1 ? '' : 's'}`;
+  }
+
+  if (list.length === 0) {
+    problemsBody.innerHTML = `
+      <div class="nb-well p-6 text-center space-y-2">
+        <p class="text-sm font-bold">No hardcoded problems added yet</p>
+        <p class="text-xs nb-muted leading-relaxed">
+          Your problems list is intentionally empty until you submit problems to add into <code class="font-mono">problems.js</code>.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  problemsBody.innerHTML = list.map((prob, idx) => {
+    const tags = (prob.topics || []).map(t => {
+      const lbl = window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t;
+      return `<span class="prob-tag">${lbl}</span>`;
+    }).join('');
+    const givenHtml = Array.isArray(prob.given) && prob.given.length
+      ? `<p class="text-xs nb-muted"><span class="font-bold uppercase tracking-wider text-[10px] mr-1">Given:</span>${prob.given.join(' · ')}</p>`
+      : '';
+    const stepsHtml = Array.isArray(prob.solutionSteps) && prob.solutionSteps.length
+      ? `<div class="space-y-2 pt-2 border-t" style="border-color: var(--border-muted);">
+          ${prob.solutionSteps.map((st, sIdx) => `
+            <div class="text-xs sm:text-sm space-y-1">
+              <p class="font-semibold">Step ${sIdx + 1}: ${st.text || ''}</p>
+              ${st.latex ? `<div data-prob-latex="${st.latex.replace(/"/g, '&quot;')}" class="prob-step-latex overflow-x-auto"></div>` : ''}
+            </div>
+          `).join('')}
+        </div>`
+      : '';
+
+    return `
+      <article class="prob-card space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Problem ${idx + 1}</p>
+            <h4 class="text-sm sm:text-base font-bold">${prob.title || 'Untitled Problem'}</h4>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap justify-end">${tags}</div>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed">${prob.statement || ''}</p>
+        ${givenHtml}
+        <div class="pt-1 flex items-center gap-2">
+          <button type="button" data-toggle-sol="${prob.id}" class="nb-btn h-8 px-3 text-xs font-semibold">
+            Show Solution
+          </button>
+        </div>
+        <div id="probSol-${prob.id}" class="hidden prob-answer-box space-y-2">
+          <p class="text-xs sm:text-sm font-bold">Answer: ${prob.answer || '—'}</p>
+          ${stepsHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  problemsBody.querySelectorAll('[data-prob-latex]').forEach(el => {
+    const tex = el.getAttribute('data-prob-latex');
+    if (tex && window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(tex, el, { displayMode: false, throwOnError: false });
+      } catch (e) {
+        el.textContent = tex;
+      }
+    } else if (tex) {
+      el.textContent = tex;
+    }
+  });
+
+  problemsBody.querySelectorAll('[data-toggle-sol]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const solEl = document.getElementById(`probSol-${btn.dataset.toggleSol}`);
+      if (!solEl) return;
+      const nowHidden = solEl.classList.toggle('hidden');
+      btn.textContent = nowHidden ? 'Show Solution' : 'Hide Solution';
+    });
+  });
+}
+
+function openProblemsModal() {
+  if (!problemsModal) return;
+  problemScope = selectedTopics.length > 0 ? 'selected' : 'all';
+  renderProblemsModal();
+  problemsModal.classList.remove('hidden');
+  problemsModal.classList.add('flex');
+}
+
+function closeProblemsModal() {
+  if (!problemsModal) return;
+  problemsModal.classList.add('hidden');
+  problemsModal.classList.remove('flex');
+}
 
 const studyModeBtn = document.getElementById('studyModeBtn');
 const studyActions = document.getElementById('studyActions');
@@ -1670,6 +1808,7 @@ function applyDeckSelection({ topics = [], onlyFlagged = false, doShuffle = shuf
   }
 
   updateTopicTriggerUI();
+  updateProblemsBadge();
   renderSlide('fade');
 }
 
@@ -1895,6 +2034,7 @@ function startReviewQueueSession() {
   currentIndex = 0;
   isFormulaRevealed = false;
   updateTopicTriggerUI();
+  updateProblemsBadge();
   renderSlide('up');
   showToast(`Reviewing ${baseDeckCount} missed formula${baseDeckCount === 1 ? '' : 's'}`);
 }
@@ -2288,6 +2428,20 @@ topicShuffleBtn.addEventListener('click', () => {
   draftShuffle = !draftShuffle;
   renderTopicPicker();
 });
+if (problemsBtn) problemsBtn.addEventListener('click', openProblemsModal);
+if (closeProblemsBtn) closeProblemsBtn.addEventListener('click', closeProblemsModal);
+if (problemsModal) {
+  problemsModal.addEventListener('click', (e) => {
+    if (e.target === problemsModal) closeProblemsModal();
+  });
+}
+document.querySelectorAll('.prob-scope-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    problemScope = btn.dataset.probScope;
+    renderProblemsModal();
+  });
+});
+
 topicApplyBtn.addEventListener('click', () => {
   closeTopicModal();
   applyDeckSelection({
@@ -2390,11 +2544,13 @@ window.addEventListener('keydown', (e) => {
   const topicOpen = !topicModal.classList.contains('hidden');
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
+  const problemsOpen = problemsModal && !problemsModal.classList.contains('hidden');
   if (e.key === 'Escape') {
+    if (problemsOpen) { closeProblemsModal(); return; }
     if (topicOpen) { closeTopicModal(); return; }
     if (overviewOpen) { closeOverview(); return; }
   }
-  if (isTyping || topicOpen) return;
+  if (isTyping || topicOpen || problemsOpen) return;
 
   if (e.key === '/') {
     e.preventDefault();

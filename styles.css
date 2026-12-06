@@ -775,3 +775,32 @@ html.dark .qs-flag-btn.is-flagged {
   border: 1px solid var(--border);
   flex-shrink: 0;
 }
+/* === PRACTICE PROBLEMS === */
+.prob-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.prob-tag {
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+  border-radius: 999px;
+  padding: 0.14rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.prob-answer-box {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.prob-step-latex .katex {
+  font-size: 1rem;
+}
