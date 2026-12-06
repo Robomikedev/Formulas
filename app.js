@@ -1253,12 +1253,15 @@ const Engine3D = (() => {
 
 /**
  * =========================================================================
- * 4. SLIDE DECK CONTROLLER, STUDY MODE, INSPECTOR, MODAL & PWA
+ * 4. SLIDE DECK CONTROLLER, MULTI-TOPIC PICKER, STUDY MODE & PWA
  * =========================================================================
  */
-let activeFilter = 'all';
+let activeSubject = 'math';
+let selectedTopics = []; // empty = all topics in activeSubject
+let flaggedOnly = false;
 let filteredSlides = [...ALL_SLIDES];
 let currentIndex = 0;
+
 let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
@@ -1266,8 +1269,12 @@ let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
 let flaggedIds = new Set();
 let toastTimer = null;
-let activeAltIndex = -1;
 let activeDetailTab = 'vars';
+
+// Draft state inside Topic Picker Modal
+let draftTopics = [];
+let draftFlaggedOnly = false;
+let draftShuffle = false;
 
 // DOM Elements
 const svgContainer = document.getElementById('svgContainer');
@@ -1278,7 +1285,6 @@ const formulaBox = document.getElementById('formulaBox');
 const formulaOutput = document.getElementById('formulaOutput');
 const breakdownStrip = document.getElementById('breakdownStrip');
 const breakdownOutput = document.getElementById('breakdownOutput');
-const altFormTabs = document.getElementById('altFormTabs');
 const variableLegend = document.getElementById('variableLegend');
 const slideCounter = document.getElementById('slideCounter');
 const progressBarFill = document.getElementById('progressBarFill');
@@ -1287,17 +1293,24 @@ const nextBtn = document.getElementById('nextBtn');
 const slideContainer = document.getElementById('slideContainer');
 const themeColorMeta = document.getElementById('themeColorMeta');
 
+const topicTriggerBtn = document.getElementById('topicTriggerBtn');
+const topicTriggerLabel = document.getElementById('topicTriggerLabel');
+const topicModal = document.getElementById('topicModal');
+const closeTopicModalBtn = document.getElementById('closeTopicModalBtn');
+const subjectChips = document.getElementById('subjectChips');
+const topicPickerBody = document.getElementById('topicPickerBody');
+const topicSelectAllBtn = document.getElementById('topicSelectAllBtn');
+const topicShuffleBtn = document.getElementById('topicShuffleBtn');
+const topicApplyBtn = document.getElementById('topicApplyBtn');
+
 const studyModeBtn = document.getElementById('studyModeBtn');
 const studyActions = document.getElementById('studyActions');
 const studyProgressText = document.getElementById('studyProgressText');
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
 
-const shuffleBtn = document.getElementById('shuffleBtn');
 const flagBtn = document.getElementById('flagBtn');
 const flagBtnLabel = document.getElementById('flagBtnLabel');
-const flaggedTabCount = document.getElementById('flaggedTabCount');
-const mobileFlaggedOption = document.getElementById('mobileFlaggedOption');
 const appToast = document.getElementById('appToast');
 
 const detailTabVars = document.getElementById('detailTabVars');
@@ -1333,12 +1346,14 @@ function shuffleArray(list) {
   return arr;
 }
 
-function getBaseSlides(filter) {
-  let list;
-  if (filter === 'all') list = [...ALL_SLIDES];
-  else if (filter === 'flagged') list = ALL_SLIDES.filter(s => flaggedIds.has(s.id));
-  else list = ALL_SLIDES.filter(s => s.category === filter);
-  return shuffleMode ? shuffleArray(list) : list;
+function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, onlyFlagged = flaggedOnly, doShuffle = shuffleMode } = {}) {
+  let list = window.FormulaRegistry
+    ? window.FormulaRegistry.getFormulas({ subjectId: subject, topics })
+    : [...ALL_SLIDES];
+  if (onlyFlagged) {
+    list = list.filter(s => flaggedIds.has(s.id));
+  }
+  return doShuffle ? shuffleArray(list) : list;
 }
 
 function loadFlaggedState() {
@@ -1361,18 +1376,37 @@ function saveSessionState() {
   try {
     const slideId = filteredSlides[currentIndex]?.id || null;
     localStorage.setItem('formulas-session', JSON.stringify({
-      filter: activeFilter,
+      subject: activeSubject,
+      topics: selectedTopics,
+      flaggedOnly,
       slideId,
       shuffle: shuffleMode
     }));
   } catch (e) {}
 }
 
-function updateFlagUI() {
-  const count = flaggedIds.size;
-  if (flaggedTabCount) flaggedTabCount.textContent = `(${count})`;
-  if (mobileFlaggedOption) mobileFlaggedOption.textContent = `Flagged (${count})`;
+function updateTopicTriggerUI() {
+  if (!topicTriggerLabel) return;
+  const count = baseDeckCount;
+  if (flaggedOnly) {
+    topicTriggerLabel.textContent = `Flagged (${count})`;
+    return;
+  }
+  if (!selectedTopics.length) {
+    topicTriggerLabel.textContent = `All Formulas (${count})`;
+    return;
+  }
+  const names = selectedTopics.map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t);
+  if (names.length === 1) {
+    topicTriggerLabel.textContent = `${names[0]} (${count})`;
+  } else if (names.length === 2) {
+    topicTriggerLabel.textContent = `${names[0]} + ${names[1]} (${count})`;
+  } else {
+    topicTriggerLabel.textContent = `${names[0]} + ${names.length - 1} more (${count})`;
+  }
+}
 
+function updateFlagUI() {
   const slide = filteredSlides[currentIndex];
   const isFlagged = !!(slide && flaggedIds.has(slide.id));
   if (flagBtn) {
@@ -1380,12 +1414,6 @@ function updateFlagUI() {
     flagBtn.setAttribute('aria-pressed', String(isFlagged));
   }
   if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
-}
-
-function updateShuffleUI() {
-  if (!shuffleBtn) return;
-  shuffleBtn.classList.toggle('is-active', shuffleMode);
-  shuffleBtn.setAttribute('aria-pressed', String(shuffleMode));
 }
 
 function updateColorMatchUI() {
@@ -1410,24 +1438,6 @@ function toggleFlagCurrent() {
   updateFlagUI();
 }
 
-function toggleShuffle() {
-  shuffleMode = !shuffleMode;
-  sessionMastered.clear();
-  updateShuffleUI();
-  const currentId = filteredSlides[currentIndex]?.id;
-  filteredSlides = getBaseSlides(activeFilter);
-  baseDeckCount = filteredSlides.length;
-  if (!shuffleMode && currentId) {
-    const idx = filteredSlides.findIndex(s => s.id === currentId);
-    currentIndex = idx >= 0 ? idx : 0;
-  } else {
-    currentIndex = 0;
-  }
-  saveSessionState();
-  renderSlide('fade');
-  showToast(shuffleMode ? 'Deck shuffled' : 'Original order');
-}
-
 function toggleColorMatch() {
   if (!window.VarColors) return;
   const on = window.VarColors.toggle();
@@ -1436,35 +1446,162 @@ function toggleColorMatch() {
   showToast(on ? 'Variable colors on' : 'Variable colors off');
 }
 
-// ==================== MATH, BREAKDOWNS, ALT FORMS & INSPECTOR ====================
+// ==================== MULTI-SELECT TOPIC PICKER MODAL ====================
+function renderTopicPicker() {
+  if (!window.FormulaRegistry) return;
+
+  // Subjects row
+  const subjects = window.FormulaRegistry.getSubjects();
+  subjectChips.innerHTML = subjects.map(sub => {
+    const isPlanned = sub.status === 'planned';
+    const isActive = sub.id === activeSubject;
+    return `
+      <button type="button" data-sub-id="${sub.id}" class="subject-chip ${isActive ? 'is-active' : ''}" ${isPlanned ? 'disabled' : ''}>
+        ${sub.shortName}${isPlanned ? ' · Soon' : ''}
+      </button>
+    `;
+  }).join('');
+
+  // Group topics by their group header
+  const topics = window.FormulaRegistry.getTopics(activeSubject);
+  const grouped = new Map();
+  topics.forEach(t => {
+    const g = t.group || 'Topics';
+    if (!grouped.has(g)) grouped.set(g, []);
+    grouped.get(g).push(t);
+  });
+
+  const flaggedCount = flaggedIds.size;
+  let html = `
+    <div>
+      <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Quick Set</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="pickFlaggedChip" class="topic-chip ${draftFlaggedOnly ? 'is-selected' : ''}" ${flaggedCount === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
+          <span>&#9733; Flagged Only</span>
+          <span class="topic-chip-count">${flaggedCount}</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  grouped.forEach((items, groupName) => {
+    html += `
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">${groupName}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${items.map(t => {
+            const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
+            const selected = !draftFlaggedOnly && draftTopics.includes(t.id);
+            return `
+              <button type="button" data-pick-topic="${t.id}" class="topic-chip ${selected ? 'is-selected' : ''}">
+                <span class="truncate">${t.name}</span>
+                <span class="topic-chip-count">${cnt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  topicPickerBody.innerHTML = html;
+
+  // Bind chip events
+  const flaggedChip = document.getElementById('pickFlaggedChip');
+  if (flaggedChip && flaggedCount > 0) {
+    flaggedChip.addEventListener('click', () => {
+      draftFlaggedOnly = !draftFlaggedOnly;
+      if (draftFlaggedOnly) draftTopics = [];
+      renderTopicPicker();
+    });
+  }
+
+  topicPickerBody.querySelectorAll('[data-pick-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.pickTopic;
+      draftFlaggedOnly = false;
+      if (draftTopics.includes(id)) {
+        draftTopics = draftTopics.filter(x => x !== id);
+      } else {
+        draftTopics = [...draftTopics, id];
+      }
+      renderTopicPicker();
+    });
+  });
+
+  // Update footer controls & live count
+  const previewCount = queryDeckSlides({
+    subject: activeSubject,
+    topics: draftTopics,
+    onlyFlagged: draftFlaggedOnly,
+    doShuffle: false
+  }).length;
+
+  topicShuffleBtn.classList.toggle('is-active', draftShuffle);
+  topicShuffleBtn.setAttribute('aria-pressed', String(draftShuffle));
+  topicSelectAllBtn.classList.toggle('is-active', !draftFlaggedOnly && draftTopics.length === 0);
+  topicApplyBtn.textContent = `Review ${previewCount} Formula${previewCount === 1 ? '' : 's'}`;
+  topicApplyBtn.disabled = previewCount === 0;
+}
+
+function openTopicModal() {
+  draftTopics = [...selectedTopics];
+  draftFlaggedOnly = flaggedOnly;
+  draftShuffle = shuffleMode;
+  renderTopicPicker();
+  topicModal.classList.remove('hidden');
+  topicModal.classList.add('flex');
+}
+
+function closeTopicModal() {
+  topicModal.classList.add('hidden');
+  topicModal.classList.remove('flex');
+}
+
+function applyDeckSelection({ topics = [], onlyFlagged = false, doShuffle = shuffleMode, targetSlideId = null } = {}) {
+  selectedTopics = [...topics];
+  flaggedOnly = onlyFlagged && flaggedIds.size > 0;
+  shuffleMode = doShuffle;
+  sessionMastered.clear();
+
+  filteredSlides = queryDeckSlides({
+    subject: activeSubject,
+    topics: selectedTopics,
+    onlyFlagged: flaggedOnly,
+    doShuffle: shuffleMode
+  });
+  baseDeckCount = filteredSlides.length;
+
+  if (targetSlideId) {
+    const found = filteredSlides.findIndex(s => s.id === targetSlideId);
+    currentIndex = found >= 0 ? found : 0;
+  } else {
+    currentIndex = 0;
+  }
+
+  updateTopicTriggerUI();
+  renderSlide('fade');
+}
+
+// ==================== MATH, BREAKDOWNS & INSPECTOR (STRICT 1 FORMULA) ====================
 function getSlideMeta(slide) {
   return (window.SLIDE_NOTES && slide && window.SLIDE_NOTES[slide.id]) ? window.SLIDE_NOTES[slide.id] : null;
 }
 
-function getActiveFormulaObject(slide) {
-  const meta = getSlideMeta(slide);
-  if (activeAltIndex >= 0 && meta && meta.alts && meta.alts[activeAltIndex]) {
-    return meta.alts[activeAltIndex];
-  }
-  return slide;
-}
-
-function renderMath(formulaObj, slideId = null) {
-  const targetId = slideId || formulaObj.id || filteredSlides[currentIndex]?.id;
+function renderMath(slide) {
+  if (!slide) return;
   if (window.katex && typeof window.katex.render === 'function') {
     try {
-      window.katex.render(formulaObj.latex, formulaOutput, {
+      window.katex.render(slide.latex, formulaOutput, {
         displayMode: true,
         throwOnError: false
       });
-      if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
+      if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
       return;
-    } catch (err) {
-      // Fallback below
-    }
+    } catch (err) {}
   }
-  formulaOutput.innerHTML = `<div class="math-fallback">${formulaObj.fallbackHtml}</div>`;
-  if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, targetId);
+  formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
+  if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
 }
 
 function renderBreakdown(slide) {
@@ -1476,12 +1613,7 @@ function renderBreakdown(slide) {
     return;
   }
 
-  const meta = getSlideMeta(slide);
-  const altLabel = (activeAltIndex >= 0 && meta && meta.alts && meta.alts[activeAltIndex])
-    ? meta.alts[activeAltIndex].label
-    : null;
-  const bd = window.FormulaBreakdowns.get(slide.id, altLabel);
-
+  const bd = window.FormulaBreakdowns.get(slide.id, null);
   if (!bd) {
     breakdownStrip.classList.add('hidden');
     breakdownOutput.innerHTML = '';
@@ -1502,9 +1634,8 @@ function renderBreakdown(slide) {
   breakdownOutput.innerHTML = `<span class="breakdown-fallback">${bd.fallback}</span>`;
 }
 
-function renderLegend(slide, extraLegend = null) {
-  const items = extraLegend ? [...slide.legend, ...extraLegend] : slide.legend;
-  variableLegend.innerHTML = items
+function renderLegend(slide) {
+  variableLegend.innerHTML = slide.legend
     .map(([sym, desc]) => {
       const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, slide.id) : sym;
       return `
@@ -1515,35 +1646,6 @@ function renderLegend(slide, extraLegend = null) {
       `;
     })
     .join('');
-}
-
-function renderAltTabs(slide) {
-  const meta = getSlideMeta(slide);
-  const alts = meta && Array.isArray(meta.alts) ? meta.alts : [];
-  if (!alts.length || (studyMode && !isFormulaRevealed)) {
-    altFormTabs.classList.add('hidden');
-    altFormTabs.classList.remove('flex');
-    altFormTabs.innerHTML = '';
-    return;
-  }
-
-  const tabs = [{ label: 'Standard', idx: -1 }, ...alts.map((a, i) => ({ label: a.label, idx: i }))];
-  altFormTabs.innerHTML = tabs
-    .map(t => `<button type="button" data-alt-idx="${t.idx}" class="alt-tab ${activeAltIndex === t.idx ? 'is-active' : ''}">${t.label}</button>`)
-    .join('');
-  altFormTabs.classList.remove('hidden');
-  altFormTabs.classList.add('flex');
-
-  altFormTabs.querySelectorAll('.alt-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeAltIndex = Number(btn.dataset.altIdx);
-      const activeObj = getActiveFormulaObject(slide);
-      renderMath(activeObj, slide.id);
-      renderBreakdown(slide);
-      renderLegend(slide, activeObj.extraLegend || null);
-      renderAltTabs(slide);
-    });
-  });
 }
 
 function setDetailTab(tab) {
@@ -1613,18 +1715,12 @@ function renderSlideNotes(slide) {
   }
 }
 
-function toggleIntuition() {
-  if (studyMode && !isFormulaRevealed) return;
-  setDetailTab(activeDetailTab === 'guide' ? 'vars' : 'guide');
-}
-
 function refreshCurrentSlideColors() {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
-  const activeObj = getActiveFormulaObject(slide);
-  renderMath(activeObj, slide.id);
+  renderMath(slide);
   renderBreakdown(slide);
-  renderLegend(slide, activeObj.extraLegend || null);
+  renderLegend(slide);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
   }
@@ -1651,7 +1747,6 @@ function updateStudyUI(statusMsg = '') {
 
   const curSlide = filteredSlides[currentIndex];
   if (curSlide) {
-    renderAltTabs(curSlide);
     renderSlideNotes(curSlide);
   }
 }
@@ -1666,7 +1761,7 @@ function toggleStudyMode() {
   studyMode = !studyMode;
   sessionMastered.clear();
   const currentId = filteredSlides[currentIndex]?.id;
-  filteredSlides = getBaseSlides(activeFilter);
+  filteredSlides = queryDeckSlides();
   baseDeckCount = filteredSlides.length;
   const restoredIdx = filteredSlides.findIndex(s => s.id === currentId);
   currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
@@ -1715,24 +1810,26 @@ function renderSlide(direction = 'fade') {
     direction === 'next' ? 'anim-next' : direction === 'prev' ? 'anim-prev' : 'anim-fade'
   );
 
+  const primaryTopic = (slide.topics && slide.topics[0] && window.FormulaRegistry)
+    ? window.FormulaRegistry.getTopicLabel(slide.topics[0]).toUpperCase()
+    : (slide.category === '2d' ? '2D PLANE GEOMETRY' : '3D SOLID MENSURATION');
+
   if (slide.category === '2d') {
-    categoryBadge.textContent = '2D PLANE GEOMETRY';
+    categoryBadge.textContent = `2D · ${primaryTopic}`;
     categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d';
   } else {
-    categoryBadge.textContent = '3D SOLID MENSURATION';
+    categoryBadge.textContent = `3D · ${primaryTopic}`;
     categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-3d';
   }
 
-  activeAltIndex = -1;
   slideTitle.textContent = slide.title;
-  renderMath(slide, slide.id);
+  renderMath(slide);
   isFormulaRevealed = !studyMode;
   updateStudyUI();
   updateFlagUI();
   saveSessionState();
 
   renderLegend(slide);
-  renderAltTabs(slide);
   renderSlideNotes(slide);
 
   if (slide.category === '2d') {
@@ -1767,32 +1864,6 @@ function goPrev() {
   }
 }
 
-function setFilter(filter, targetSlideId = null) {
-  if (filter === 'flagged' && flaggedIds.size === 0) {
-    showToast('No flagged formulas yet.');
-    document.getElementById('mobileFilterSelect').value = activeFilter;
-    return;
-  }
-
-  activeFilter = filter;
-  sessionMastered.clear();
-  filteredSlides = getBaseSlides(filter);
-  baseDeckCount = filteredSlides.length;
-
-  if (targetSlideId) {
-    const found = filteredSlides.findIndex(s => s.id === targetSlideId);
-    currentIndex = found >= 0 ? found : 0;
-  } else {
-    currentIndex = 0;
-  }
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.filter === filter);
-  });
-  document.getElementById('mobileFilterSelect').value = filter;
-  renderSlide('fade');
-}
-
 // ==================== OVERVIEW & QUICK SHEET MODAL ====================
 const overviewModal = document.getElementById('overviewModal');
 const overviewContent = document.getElementById('overviewContent');
@@ -1801,7 +1872,6 @@ const overviewModalSub = document.getElementById('overviewModalSub');
 const overviewSearchInput = document.getElementById('overviewSearchInput');
 const overviewResultCount = document.getElementById('overviewResultCount');
 const printSheetBtn = document.getElementById('printSheetBtn');
-const quickSheetBtn = document.getElementById('quickSheetBtn');
 
 let overviewMode = 'index';
 let overviewFilter = 'all';
@@ -1809,8 +1879,10 @@ let overviewQuery = '';
 
 function slideMatchesQuery(item, q) {
   if (!q) return true;
+  const topicNames = (item.topics || []).map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t).join(' ');
   const hay = [
     item.title,
+    topicNames,
     item.category === '2d' ? '2d plane geometry' : '3d solid mensuration volume',
     item.legend.map(([s, d]) => `${s} ${d}`).join(' ')
   ];
@@ -1818,9 +1890,6 @@ function slideMatchesQuery(item, q) {
   if (meta) {
     if (meta.intuition) hay.push(meta.intuition);
     if (meta.trap) hay.push(meta.trap);
-    if (Array.isArray(meta.alts)) {
-      hay.push(meta.alts.map(a => a.label).join(' '));
-    }
   }
   return hay.join(' ').toLowerCase().includes(q);
 }
@@ -1838,7 +1907,7 @@ function getOverviewMatches() {
 function jumpToSlideById(targetId) {
   let idx = filteredSlides.findIndex(s => s.id === targetId);
   if (idx === -1) {
-    setFilter('all', targetId);
+    applyDeckSelection({ topics: [], onlyFlagged: false, doShuffle: false, targetSlideId: targetId });
     closeOverview();
     return;
   }
@@ -2051,28 +2120,42 @@ function applyTheme(mode) {
 prevBtn.addEventListener('click', goPrev);
 nextBtn.addEventListener('click', goNext);
 
+topicTriggerBtn.addEventListener('click', openTopicModal);
+closeTopicModalBtn.addEventListener('click', closeTopicModal);
+topicModal.addEventListener('click', (e) => {
+  if (e.target === topicModal) closeTopicModal();
+});
+topicSelectAllBtn.addEventListener('click', () => {
+  draftFlaggedOnly = false;
+  draftTopics = [];
+  renderTopicPicker();
+});
+topicShuffleBtn.addEventListener('click', () => {
+  draftShuffle = !draftShuffle;
+  renderTopicPicker();
+});
+topicApplyBtn.addEventListener('click', () => {
+  closeTopicModal();
+  applyDeckSelection({
+    topics: draftTopics,
+    onlyFlagged: draftFlaggedOnly,
+    doShuffle: draftShuffle
+  });
+});
+
 studyModeBtn.addEventListener('click', toggleStudyMode);
 formulaBox.addEventListener('click', revealFormula);
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
 
 flagBtn.addEventListener('click', toggleFlagCurrent);
-shuffleBtn.addEventListener('click', toggleShuffle);
 if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
 
 document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
   btn.addEventListener('click', () => setDetailTab(btn.dataset.detailTab));
 });
 
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => setFilter(btn.dataset.filter));
-});
-document.getElementById('mobileFilterSelect').addEventListener('change', (e) => {
-  setFilter(e.target.value);
-});
-
 document.getElementById('overviewBtn').addEventListener('click', () => openOverview('index', false));
-if (quickSheetBtn) quickSheetBtn.addEventListener('click', () => openOverview('sheet', false));
 if (printSheetBtn) printSheetBtn.addEventListener('click', () => window.print());
 document.getElementById('closeOverviewBtn').addEventListener('click', closeOverview);
 overviewModal.addEventListener('click', (e) => {
@@ -2123,31 +2206,32 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  const modalOpen = !overviewModal.classList.contains('hidden');
+  const overviewOpen = !overviewModal.classList.contains('hidden');
+  const topicOpen = !topicModal.classList.contains('hidden');
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
-  if (e.key === 'Escape' && modalOpen) {
-    closeOverview();
-    return;
+  if (e.key === 'Escape') {
+    if (topicOpen) { closeTopicModal(); return; }
+    if (overviewOpen) { closeOverview(); return; }
   }
-  if (isTyping) return;
+  if (isTyping || topicOpen) return;
 
   if (e.key === '/') {
     e.preventDefault();
-    openOverview(modalOpen ? overviewMode : 'index', true);
+    openOverview(overviewOpen ? overviewMode : 'index', true);
     return;
   }
   if (e.key === 'g' || e.key === 'G') {
-    if (modalOpen && overviewMode === 'index') closeOverview();
+    if (overviewOpen && overviewMode === 'index') closeOverview();
     else openOverview('index', false);
     return;
   }
   if (e.key === 'q' || e.key === 'Q') {
-    if (modalOpen && overviewMode === 'sheet') closeOverview();
+    if (overviewOpen && overviewMode === 'sheet') closeOverview();
     else openOverview('sheet', false);
     return;
   }
-  if (modalOpen) return;
+  if (overviewOpen) return;
 
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
@@ -2155,12 +2239,9 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'f' || e.key === 'F') {
     e.preventDefault();
     toggleFlagCurrent();
-  } else if (e.key === 'r' || e.key === 'R') {
+  } else if (e.key === 't' || e.key === 'T') {
     e.preventDefault();
-    toggleShuffle();
-  } else if (e.key === 'i' || e.key === 'I') {
-    e.preventDefault();
-    toggleIntuition();
+    openTopicModal();
   } else if (e.key === 'k' || e.key === 'K') {
     e.preventDefault();
     if (!(studyMode && !isFormulaRevealed)) {
@@ -2198,7 +2279,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Touch Swipe Navigation
+// Touch Swipe Navigation (will be upgraded with Recall swipe-left / swipe-up in Step 3)
 let touchStartX = 0, touchStartY = 0;
 const stage = document.getElementById('slideStage');
 stage.addEventListener('touchstart', (e) => {
@@ -2260,44 +2341,30 @@ window.addEventListener('DOMContentLoaded', () => {
 
   loadFlaggedState();
 
-  const countAll = ALL_SLIDES.length;
-  const count2D = ALL_SLIDES.filter(s => s.category === '2d').length;
-  const count3D = ALL_SLIDES.filter(s => s.category === '3d').length;
-  const allTab = document.getElementById('allTabCount');
-  const twoDTab = document.getElementById('twoDTabCount');
-  const threeDTab = document.getElementById('threeDTabCount');
-  const mobAll = document.getElementById('mobileAllOption');
-  const mob2D = document.getElementById('mobile2DOption');
-  const mob3D = document.getElementById('mobile3DOption');
-  if (allTab) allTab.textContent = `(${countAll})`;
-  if (twoDTab) twoDTab.textContent = `(${count2D})`;
-  if (threeDTab) threeDTab.textContent = `(${count3D})`;
-  if (mobAll) mobAll.textContent = `All (${countAll})`;
-  if (mob2D) mob2D.textContent = `2D (${count2D})`;
-  if (mob3D) mob3D.textContent = `3D (${count3D})`;
-
   if (window.VarColors) {
     window.VarColors.load();
     updateColorMatchUI();
   }
-  if (savedSession && savedSession.shuffle) {
-    shuffleMode = true;
-  }
 
   applyTheme(savedTheme);
-  updateShuffleUI();
 
-  const initialFilter = (savedSession && savedSession.filter)
-    ? (savedSession.filter === 'flagged' && flaggedIds.size === 0 ? 'all' : savedSession.filter)
-    : 'all';
+  const initialTopics = (savedSession && Array.isArray(savedSession.topics)) ? savedSession.topics : [];
+  const initialFlaggedOnly = !!(savedSession && savedSession.flaggedOnly && flaggedIds.size > 0);
+  const initialShuffle = !!(savedSession && savedSession.shuffle);
   const initialSlideId = savedSession ? savedSession.slideId : null;
-  setFilter(initialFilter, initialSlideId);
+
+  applyDeckSelection({
+    topics: initialTopics,
+    onlyFlagged: initialFlaggedOnly,
+    doShuffle: initialShuffle,
+    targetSlideId: initialSlideId
+  });
 });
 
 window.addEventListener('load', () => {
   const slide = filteredSlides[currentIndex];
   if (slide) {
-    renderMath(getActiveFormulaObject(slide), slide.id);
+    renderMath(slide);
     renderBreakdown(slide);
   }
 });
