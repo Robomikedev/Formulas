@@ -297,6 +297,16 @@ const ALL_SLIDES = [
   }
 ];
 
+if (window.ExtraSlides) {
+  const first3dIdx = ALL_SLIDES.findIndex(s => s.category === '3d');
+  if (first3dIdx >= 0 && Array.isArray(window.ExtraSlides.slides2D)) {
+    ALL_SLIDES.splice(first3dIdx, 0, ...window.ExtraSlides.slides2D);
+  }
+  if (Array.isArray(window.ExtraSlides.slides3D)) {
+    ALL_SLIDES.push(...window.ExtraSlides.slides3D);
+  }
+}
+
 /**
  * =========================================================================
  * 2. 2D VECTOR SVG DIAGRAM GENERATOR (18 DEDICATED DIAGRAMS)
@@ -571,6 +581,12 @@ function get2DSVG(id) {
     }
 
     default:
+      if (window.ExtraSlides && typeof window.ExtraSlides.get2DSVG === 'function') {
+        const extraSvg = window.ExtraSlides.get2DSVG(id, {
+          dark, stroke, fill, fillHighlight, accent, aux, bgHole, labelColor, vc, wrap, txt, subTxt
+        });
+        if (extraSvg) return extraSvg;
+      }
       return wrap('');
   }
 }
@@ -1133,6 +1149,17 @@ const Engine3D = (() => {
         drawLabel('A', [0, y1, 0], cx, cy, scale, cA1, 0, 12, '1');
         drawLabel('A', [0, ym, 0], cx, cy, scale, cAm, 0, 0, 'm');
         drawLabel('A', [0, y2, 0], cx, cy, scale, cA2, 0, -10, '2');
+        break;
+      }
+
+      default: {
+        if (window.ExtraSlides && typeof window.ExtraSlides.render3D === 'function') {
+          window.ExtraSlides.render3D(currentId, {
+            ctx, cx, cy, scale, pal, vc,
+            proj, rot, drawLabel, drawLine3D, drawDot3D,
+            drawPolyhedron, drawCircleXZ, drawLatheSolid, drawLoop3D
+          });
+        }
         break;
       }
     }
@@ -2128,6 +2155,21 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadFlaggedState();
+  const countAll = ALL_SLIDES.length;
+  const count2D = ALL_SLIDES.filter(s => s.category === '2d').length;
+  const count3D = ALL_SLIDES.filter(s => s.category === '3d').length;
+  const allTab = document.getElementById('allTabCount');
+  const twoDTab = document.getElementById('twoDTabCount');
+  const threeDTab = document.getElementById('threeDTabCount');
+  const mobAll = document.getElementById('mobileAllOption');
+  const mob2D = document.getElementById('mobile2DOption');
+  const mob3D = document.getElementById('mobile3DOption');
+  if (allTab) allTab.textContent = `(${countAll})`;
+  if (twoDTab) twoDTab.textContent = `(${count2D})`;
+  if (threeDTab) threeDTab.textContent = `(${count3D})`;
+  if (mobAll) mobAll.textContent = `All (${countAll})`;
+  if (mob2D) mob2D.textContent = `2D (${count2D})`;
+  if (mob3D) mob3D.textContent = `3D (${count3D})`;
   if (window.VarColors) {
     window.VarColors.load();
     updateColorMatchUI();

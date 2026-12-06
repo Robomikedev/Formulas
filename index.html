@@ -56,13 +56,13 @@
       <!-- Desktop Category Tabs -->
       <nav class="hidden lg:flex items-center nb-seg" aria-label="Category Filter">
         <button data-filter="all" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
-          All <span class="opacity-65 ml-0.5">(36)</span>
+          All <span id="allTabCount" class="opacity-65 ml-0.5">(48)</span>
         </button>
         <button data-filter="2d" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
-          2D Geometry <span class="opacity-65 ml-0.5">(18)</span>
+          2D Geometry <span id="twoDTabCount" class="opacity-65 ml-0.5">(24)</span>
         </button>
         <button data-filter="3d" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
-          3D Solid Mensuration <span class="opacity-65 ml-0.5">(18)</span>
+          3D Solid Mensuration <span id="threeDTabCount" class="opacity-65 ml-0.5">(24)</span>
         </button>
         <button data-filter="flagged" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
           Flagged <span id="flaggedTabCount" class="opacity-65 ml-0.5">(0)</span>
@@ -73,9 +73,9 @@
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Mobile / Tablet Category Select -->
         <select id="mobileFilterSelect" aria-label="Filter category" class="lg:hidden nb-select text-xs font-semibold h-9 px-2 sm:px-2.5 outline-none max-w-[125px] sm:max-w-none">
-          <option value="all">All (36)</option>
-          <option value="2d">2D (18)</option>
-          <option value="3d">3D (18)</option>
+          <option value="all" id="mobileAllOption">All (48)</option>
+          <option value="2d" id="mobile2DOption">2D (24)</option>
+          <option value="3d" id="mobile3DOption">3D (24)</option>
           <option value="flagged" id="mobileFlaggedOption">Flagged (0)</option>
         </select>
 
@@ -389,6 +389,7 @@
   <script src="./var-colors.js"></script>
   <script src="./slide-notes.js"></script>
   <script src="./calc.js"></script>
+  <script src="./extra-slides.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
