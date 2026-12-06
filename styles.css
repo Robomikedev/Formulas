@@ -845,3 +845,84 @@ select {
     overflow-y: visible !important;
   }
 }
+/* === HOME LAUNCHER VIEW === */
+.home-view {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.home-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.home-mode-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border-muted);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  cursor: pointer;
+}
+
+.home-mode-card:hover {
+  border-color: var(--border);
+  background-color: var(--surface-alt);
+}
+
+.home-mode-card.is-selected {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
+}
+
+.home-mode-card.is-selected .home-mode-sub {
+  opacity: 0.78;
+}
+
+.home-mode-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  line-height: 1.3;
+}
+
+.home-mode-card.is-selected .home-mode-sub {
+  color: var(--primary-text);
+}
+
+.home-resume-btn {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: background-color 0.14s ease;
+  cursor: pointer;
+}
+
+.home-resume-btn:hover {
+  background-color: var(--surface-hover);
+}
+
+.home-sticky-bar {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--bg);
+  border-top: 1.5px solid var(--border);
+  padding-top: 0.75rem;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}

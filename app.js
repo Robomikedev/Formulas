@@ -1310,6 +1310,12 @@ const Engine3D = (() => {
  * 4. SLIDE DECK CONTROLLER, MULTI-TOPIC PICKER, STUDY MODE & PWA
  * =========================================================================
  */
+let currentScreen = 'home'; // 'home' | 'slides'
+let homeMode = 'view';      // 'view' | 'recall'
+let homeSelectedTopics = [];
+let homeShuffle = false;
+let lastSavedSession = null;
+
 let activeSubject = 'math';
 let selectedTopics = []; // empty = all topics in activeSubject
 let flaggedOnly = false;
@@ -1377,6 +1383,26 @@ const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const slideContainer = document.getElementById('slideContainer');
 const themeColorMeta = document.getElementById('themeColorMeta');
+
+const homeView = document.getElementById('homeView');
+const slideStageEl = document.getElementById('slideStage');
+const slideFooter = document.getElementById('slideFooter');
+const homeBackBtn = document.getElementById('homeBackBtn');
+const homeBrandBtn = document.getElementById('homeBrandBtn');
+const homeBrandTitle = document.getElementById('homeBrandTitle');
+const homeSubjectChips = document.getElementById('homeSubjectChips');
+const homeResumeBtn = document.getElementById('homeResumeBtn');
+const homeResumeTitle = document.getElementById('homeResumeTitle');
+const homeQuickSetsWrap = document.getElementById('homeQuickSetsWrap');
+const homeQuickSets = document.getElementById('homeQuickSets');
+const homeTopicGroups = document.getElementById('homeTopicGroups');
+const homeClearTopicsBtn = document.getElementById('homeClearTopicsBtn');
+const homeShuffleBtn = document.getElementById('homeShuffleBtn');
+const homeModeViewBtn = document.getElementById('homeModeViewBtn');
+const homeModeRecallBtn = document.getElementById('homeModeRecallBtn');
+const homeStartBtn = document.getElementById('homeStartBtn');
+const homeSolveBtn = document.getElementById('homeSolveBtn');
+const homeSolveLabel = document.getElementById('homeSolveLabel');
 
 const topicTriggerBtn = document.getElementById('topicTriggerBtn');
 const topicTriggerLabel = document.getElementById('topicTriggerLabel');
@@ -1514,6 +1540,9 @@ function renderProblemsModal() {
 
 function openProblemsModal() {
   if (!problemsModal) return;
+  if (currentScreen === 'home') {
+    selectedTopics = [...homeSelectedTopics];
+  }
   problemScope = selectedTopics.length > 0 ? 'selected' : 'all';
   renderProblemsModal();
   problemsModal.classList.remove('hidden');
@@ -1622,15 +1651,19 @@ function saveReviewQueue() {
 }
 
 function saveSessionState() {
+  if (currentScreen !== 'slides') return;
   try {
     const slideId = filteredSlides[currentIndex]?.id || null;
-    localStorage.setItem('formulas-session', JSON.stringify({
+    const payload = {
       subject: activeSubject,
       topics: selectedTopics,
       flaggedOnly,
       slideId,
-      shuffle: shuffleMode
-    }));
+      shuffle: shuffleMode,
+      studyMode
+    };
+    lastSavedSession = payload;
+    localStorage.setItem('formulas-session', JSON.stringify(payload));
   } catch (e) {}
 }
 
@@ -1697,6 +1730,196 @@ function toggleColorMatch() {
   updateColorMatchUI();
   refreshCurrentSlideColors();
   showToast(on ? 'Variable colors on' : 'Variable colors off');
+}
+
+// ==================== HOME LAUNCHER SCREEN ====================
+function syncHeaderForScreen() {
+  const onSlides = currentScreen === 'slides';
+
+  if (homeView) homeView.classList.toggle('hidden', onSlides);
+  if (slideStageEl) slideStageEl.classList.toggle('hidden', !onSlides);
+  if (slideFooter) slideFooter.classList.toggle('hidden', !onSlides);
+
+  if (homeBackBtn) {
+    homeBackBtn.classList.toggle('hidden', !onSlides);
+    homeBackBtn.classList.toggle('flex', onSlides);
+  }
+  if (homeBrandTitle) homeBrandTitle.classList.toggle('hidden', onSlides);
+
+  if (topicTriggerBtn) {
+    topicTriggerBtn.classList.toggle('hidden', !onSlides);
+    topicTriggerBtn.classList.toggle('inline-flex', onSlides);
+  }
+  if (studyModeBtn) {
+    studyModeBtn.classList.toggle('hidden', !onSlides);
+    studyModeBtn.classList.toggle('flex', onSlides);
+  }
+  if (problemsBtn) {
+    problemsBtn.classList.toggle('hidden', !onSlides);
+    problemsBtn.classList.toggle('flex', onSlides);
+  }
+}
+
+function renderHomeView() {
+  if (!homeView || !window.FormulaRegistry) return;
+
+  // Subjects row
+  const subjects = window.FormulaRegistry.getSubjects();
+  homeSubjectChips.innerHTML = subjects.map(sub => {
+    const isPlanned = sub.status === 'planned';
+    const isActive = sub.id === activeSubject;
+    return `
+      <button type="button" data-home-sub="${sub.id}" class="subject-chip ${isActive ? 'is-active' : ''}" ${isPlanned ? 'disabled' : ''}>
+        ${sub.shortName}${isPlanned ? ' · Soon' : ''}
+      </button>
+    `;
+  }).join('');
+
+  // Resume banner if previous slide exists
+  const resumeSlide = (lastSavedSession && lastSavedSession.slideId)
+    ? window.FormulaRegistry.getFormulaById(lastSavedSession.slideId)
+    : null;
+  if (resumeSlide && homeResumeBtn && homeResumeTitle) {
+    const modeTag = lastSavedSession.studyMode ? 'Recall' : 'View';
+    homeResumeTitle.textContent = `${resumeSlide.title} · ${modeTag}`;
+    homeResumeBtn.classList.remove('hidden');
+  } else if (homeResumeBtn) {
+    homeResumeBtn.classList.add('hidden');
+  }
+
+  // Quick Sets (only shown when user has saved Review Set or Flagged items)
+  const revCount = reviewQueue.size;
+  const flagCount = flaggedIds.size;
+  if (revCount > 0 || flagCount > 0) {
+    homeQuickSetsWrap.classList.remove('hidden');
+    let qsHtml = '';
+    if (revCount > 0) {
+      qsHtml += `
+        <button type="button" id="homeQuickReviewBtn" class="topic-chip">
+          <span>&#8634; Review Set (Missed)</span>
+          <span class="topic-chip-count">${revCount}</span>
+        </button>
+      `;
+    }
+    if (flagCount > 0) {
+      qsHtml += `
+        <button type="button" id="homeQuickFlaggedBtn" class="topic-chip">
+          <span>&#9733; Flagged Formulas</span>
+          <span class="topic-chip-count">${flagCount}</span>
+        </button>
+      `;
+    }
+    homeQuickSets.innerHTML = qsHtml;
+
+    const revBtn = document.getElementById('homeQuickReviewBtn');
+    if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
+
+    const flgBtn = document.getElementById('homeQuickFlaggedBtn');
+    if (flgBtn) {
+      flgBtn.addEventListener('click', () => {
+        studyMode = (homeMode === 'recall');
+        showSlideView();
+        applyDeckSelection({ topics: [], onlyFlagged: true, doShuffle: homeShuffle });
+      });
+    }
+  } else {
+    homeQuickSetsWrap.classList.add('hidden');
+  }
+
+  // Topic Groups
+  const topics = window.FormulaRegistry.getTopics(activeSubject);
+  const grouped = new Map();
+  topics.forEach(t => {
+    const g = t.group || 'Topics';
+    if (!grouped.has(g)) grouped.set(g, []);
+    grouped.get(g).push(t);
+  });
+
+  let topicsHtml = '';
+  grouped.forEach((items, groupName) => {
+    topicsHtml += `
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">${groupName}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${items.map(t => {
+            const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
+            const selected = homeSelectedTopics.includes(t.id);
+            return `
+              <button type="button" data-home-topic="${t.id}" class="topic-chip ${selected ? 'is-selected' : ''}">
+                <span class="truncate">${t.name}</span>
+                <span class="topic-chip-count">${cnt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  });
+  homeTopicGroups.innerHTML = topicsHtml;
+
+  homeTopicGroups.querySelectorAll('[data-home-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.homeTopic;
+      if (homeSelectedTopics.includes(id)) {
+        homeSelectedTopics = homeSelectedTopics.filter(x => x !== id);
+      } else {
+        homeSelectedTopics = [...homeSelectedTopics, id];
+      }
+      renderHomeView();
+    });
+  });
+
+  if (homeClearTopicsBtn) {
+    homeClearTopicsBtn.classList.toggle('hidden', homeSelectedTopics.length === 0);
+  }
+
+  // Mode & Shuffle buttons
+  if (homeModeViewBtn) homeModeViewBtn.classList.toggle('is-selected', homeMode === 'view');
+  if (homeModeRecallBtn) homeModeRecallBtn.classList.toggle('is-selected', homeMode === 'recall');
+  if (homeShuffleBtn) {
+    homeShuffleBtn.classList.toggle('is-active', homeShuffle);
+    homeShuffleBtn.setAttribute('aria-pressed', String(homeShuffle));
+  }
+
+  // Live Start & Solve counts
+  const matchCount = queryDeckSlides({
+    subject: activeSubject,
+    topics: homeSelectedTopics,
+    onlyFlagged: false,
+    doShuffle: false
+  }).length;
+
+  const verb = homeMode === 'recall' ? 'Recall' : 'View';
+  const scopeWord = homeSelectedTopics.length === 0 ? 'All ' : '';
+  homeStartBtn.textContent = `${verb} ${scopeWord}${matchCount} Formula${matchCount === 1 ? '' : 's'}`;
+  homeStartBtn.disabled = matchCount === 0;
+
+  const probCount = window.FormulaRegistry.getProblems({
+    subjectId: activeSubject,
+    topics: homeSelectedTopics.length > 0 ? homeSelectedTopics : null
+  }).length;
+  if (homeSolveLabel) {
+    homeSolveLabel.textContent = `Solve Problems (${probCount})`;
+  }
+}
+
+function showHomeView() {
+  currentScreen = 'home';
+  Engine3D.stop();
+  closeRecallSummary();
+  closeTopicModal();
+  try {
+    const rawSession = localStorage.getItem('formulas-session');
+    if (rawSession) lastSavedSession = JSON.parse(rawSession);
+  } catch (e) {}
+  syncHeaderForScreen();
+  renderHomeView();
+  if (homeView) homeView.scrollTop = 0;
+}
+
+function showSlideView() {
+  currentScreen = 'slides';
+  syncHeaderForScreen();
 }
 
 // ==================== MULTI-SELECT TOPIC PICKER MODAL ====================
@@ -2021,6 +2244,7 @@ function renderSlideNotes(slide) {
 }
 
 function refreshCurrentSlideColors() {
+  if (currentScreen !== 'slides') return;
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
   renderMath(slide);
@@ -2107,6 +2331,7 @@ function startReviewQueueSession() {
     return;
   }
   closeRecallSummary();
+  showSlideView();
   studyMode = true;
   inReviewQueueRound = true;
   sessionMastered.clear();
@@ -2282,6 +2507,7 @@ function getOverviewMatches() {
 }
 
 function jumpToSlideById(targetId) {
+  showSlideView();
   let idx = filteredSlides.findIndex(s => s.id === targetId);
   if (idx === -1) {
     applyDeckSelection({ topics: [], onlyFlagged: false, doShuffle: false, targetSlideId: targetId });
@@ -2497,6 +2723,58 @@ function applyTheme(mode) {
 prevBtn.addEventListener('click', goPrev);
 nextBtn.addEventListener('click', goNext);
 
+if (homeBackBtn) homeBackBtn.addEventListener('click', showHomeView);
+if (homeBrandBtn) {
+  homeBrandBtn.addEventListener('click', () => {
+    if (currentScreen !== 'home') showHomeView();
+  });
+}
+if (homeClearTopicsBtn) {
+  homeClearTopicsBtn.addEventListener('click', () => {
+    homeSelectedTopics = [];
+    renderHomeView();
+  });
+}
+if (homeShuffleBtn) {
+  homeShuffleBtn.addEventListener('click', () => {
+    homeShuffle = !homeShuffle;
+    renderHomeView();
+  });
+}
+[homeModeViewBtn, homeModeRecallBtn].forEach(btn => {
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    homeMode = btn.dataset.homeMode;
+    renderHomeView();
+  });
+});
+if (homeStartBtn) {
+  homeStartBtn.addEventListener('click', () => {
+    studyMode = (homeMode === 'recall');
+    showSlideView();
+    applyDeckSelection({
+      topics: homeSelectedTopics,
+      onlyFlagged: false,
+      doShuffle: homeShuffle
+    });
+  });
+}
+if (homeSolveBtn) homeSolveBtn.addEventListener('click', openProblemsModal);
+if (homeResumeBtn) {
+  homeResumeBtn.addEventListener('click', () => {
+    if (!lastSavedSession) return;
+    studyMode = !!lastSavedSession.studyMode;
+    homeMode = studyMode ? 'recall' : 'view';
+    showSlideView();
+    applyDeckSelection({
+      topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics : [],
+      onlyFlagged: !!(lastSavedSession.flaggedOnly && flaggedIds.size > 0),
+      doShuffle: !!lastSavedSession.shuffle,
+      targetSlideId: lastSavedSession.slideId || null
+    });
+  });
+}
+
 topicTriggerBtn.addEventListener('click', openTopicModal);
 closeTopicModalBtn.addEventListener('click', closeTopicModal);
 topicModal.addEventListener('click', (e) => {
@@ -2656,7 +2934,7 @@ window.addEventListener('keydown', (e) => {
     else openOverview('sheet', false);
     return;
   }
-  if (overviewOpen) return;
+  if (overviewOpen || currentScreen !== 'slides') return;
 
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
@@ -2784,11 +3062,10 @@ if ('serviceWorker' in navigator) {
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded', () => {
   let savedTheme = 'light';
-  let savedSession = null;
   try {
     savedTheme = localStorage.getItem('formulas-theme') || 'light';
     const rawSession = localStorage.getItem('formulas-session');
-    if (rawSession) savedSession = JSON.parse(rawSession);
+    if (rawSession) lastSavedSession = JSON.parse(rawSession);
   } catch (e) {}
 
   loadFlaggedState();
@@ -2799,19 +3076,14 @@ window.addEventListener('DOMContentLoaded', () => {
     updateColorMatchUI();
   }
 
+  if (lastSavedSession) {
+    homeSelectedTopics = Array.isArray(lastSavedSession.topics) ? [...lastSavedSession.topics] : [];
+    homeShuffle = !!lastSavedSession.shuffle;
+    homeMode = lastSavedSession.studyMode ? 'recall' : 'view';
+  }
+
   applyTheme(savedTheme);
-
-  const initialTopics = (savedSession && Array.isArray(savedSession.topics)) ? savedSession.topics : [];
-  const initialFlaggedOnly = !!(savedSession && savedSession.flaggedOnly && flaggedIds.size > 0);
-  const initialShuffle = !!(savedSession && savedSession.shuffle);
-  const initialSlideId = savedSession ? savedSession.slideId : null;
-
-  applyDeckSelection({
-    topics: initialTopics,
-    onlyFlagged: initialFlaggedOnly,
-    doShuffle: initialShuffle,
-    targetSlideId: initialSlideId
-  });
+  showHomeView();
 });
 
 if (typeof ResizeObserver !== 'undefined') {
@@ -2827,6 +3099,7 @@ if (document.fonts && document.fonts.ready) {
 }
 
 window.addEventListener('load', () => {
+  if (currentScreen !== 'slides') return;
   const slide = filteredSlides[currentIndex];
   if (slide) {
     renderMath(slide);
