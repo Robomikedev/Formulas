@@ -652,3 +652,16 @@ html.dark .qs-flag-btn.is-flagged {
   #overviewContent { overflow: visible !important; padding: 0 !important; }
   .qs-card { break-inside: avoid; page-break-inside: avoid; }
 }
+/* === FORMULA BREAKDOWN === */
+.breakdown-display .katex .mord.text {
+  color: var(--text-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.78em;
+}
+
+.breakdown-fallback {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+}

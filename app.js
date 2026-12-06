@@ -1284,6 +1284,43 @@ const flaggedTabCount = document.getElementById('flaggedTabCount');
 const mobileFlaggedOption = document.getElementById('mobileFlaggedOption');
 const appToast = document.getElementById('appToast');
 const altFormTabs = document.getElementById('altFormTabs');
+const breakdownStrip = document.getElementById('breakdownStrip');
+const breakdownOutput = document.getElementById('breakdownOutput');
+
+function renderBreakdown(slide) {
+  if (!breakdownStrip || !breakdownOutput || !window.FormulaBreakdowns) return;
+  const masked = studyMode && !isFormulaRevealed;
+  if (!slide || masked) {
+    breakdownStrip.classList.add('hidden');
+    breakdownOutput.innerHTML = '';
+    return;
+  }
+
+  const meta = getSlideMeta(slide);
+  const altLabel = (activeAltIndex >= 0 && meta && meta.alts && meta.alts[activeAltIndex])
+    ? meta.alts[activeAltIndex].label
+    : null;
+  const bd = window.FormulaBreakdowns.get(slide.id, altLabel);
+
+  if (!bd) {
+    breakdownStrip.classList.add('hidden');
+    breakdownOutput.innerHTML = '';
+    return;
+  }
+
+  breakdownStrip.classList.remove('hidden');
+  if (window.katex && typeof window.katex.render === 'function') {
+    try {
+      window.katex.render(bd.latex, breakdownOutput, {
+        displayMode: true,
+        throwOnError: false
+      });
+      if (window.VarColors) window.VarColors.colorizeFormula(breakdownOutput, slide.id);
+      return;
+    } catch (e) {}
+  }
+  breakdownOutput.innerHTML = `<span class="breakdown-fallback">${bd.fallback}</span>`;
+}
 const trapBox = document.getElementById('trapBox');
 const trapText = document.getElementById('trapText');
 const intuitionBox = document.getElementById('intuitionBox');
@@ -1336,6 +1373,7 @@ function refreshCurrentSlideColors() {
   if (!slide) return;
   const activeObj = getActiveFormulaObject(slide);
   renderMath(activeObj, slide.id);
+  renderBreakdown(slide);
   renderLegend(slide, activeObj.extraLegend || null);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
@@ -1400,6 +1438,7 @@ function renderAltTabs(slide) {
       activeAltIndex = Number(btn.dataset.altIdx);
       const activeObj = getActiveFormulaObject(slide);
       renderMath(activeObj, slide.id);
+      renderBreakdown(slide);
       renderLegend(slide, activeObj.extraLegend || null);
       renderAltTabs(slide);
     });
@@ -1436,6 +1475,7 @@ function renderSlideNotes(slide) {
     guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
   }
 
+  renderBreakdown(slide);
   if (window.FormulaCalc) {
     window.FormulaCalc.render(slide, masked);
   }
@@ -2043,5 +2083,6 @@ window.addEventListener('load', () => {
   const slide = filteredSlides[currentIndex];
   if (slide) {
     renderMath(getActiveFormulaObject(slide), slide.id);
+    renderBreakdown(slide);
   }
 });
