@@ -1,8 +1,11 @@
-const CACHE_NAME = 'formulas-v12';
+const CACHE_NAME = 'formulas-v14';
 const APP_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './registry.js',
+  './subjects/math.js',
+  './problems.js',
   './var-colors.js',
   './slide-notes.js',
   './calc.js',

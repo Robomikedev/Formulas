@@ -1,0 +1,106 @@
+(() => {
+  if (!window.FormulaRegistry) return;
+
+  // Active Subject: Mathematics (Geometry & Solid Mensuration)
+  window.FormulaRegistry.registerSubject({
+    id: 'math',
+    name: 'Geometry & Mensuration',
+    shortName: 'Math',
+    status: 'active',
+    topics: [
+      { id: 'triangles',        name: 'Triangles',            group: '2D Plane Geometry' },
+      { id: 'quadrilaterals',   name: 'Quadrilaterals',       group: '2D Plane Geometry' },
+      { id: 'polygons',         name: 'Polygons',             group: '2D Plane Geometry' },
+      { id: 'circles',          name: 'Circles & Curves',     group: '2D Plane Geometry' },
+      { id: 'prisms-cylinders', name: 'Prisms & Cylinders',   group: '3D Solid Mensuration' },
+      { id: 'pyramids-cones',   name: 'Pyramids & Cones',     group: '3D Solid Mensuration' },
+      { id: 'spheres',          name: 'Spheres',              group: '3D Solid Mensuration' },
+      { id: 'solids-general',   name: 'Torus & General 3D',   group: '3D Solid Mensuration' }
+    ]
+  });
+
+  // Future Mechanical Engineering Subject Slots (ready for plug-and-play subject files)
+  window.FormulaRegistry.registerSubject({
+    id: 'mechanics',
+    name: 'Engineering Mechanics',
+    shortName: 'Mechanics',
+    status: 'planned',
+    topics: []
+  });
+  window.FormulaRegistry.registerSubject({
+    id: 'thermo',
+    name: 'Thermodynamics',
+    shortName: 'Thermo',
+    status: 'planned',
+    topics: []
+  });
+  window.FormulaRegistry.registerSubject({
+    id: 'machine-design',
+    name: 'Machine Design',
+    shortName: 'Machine Design',
+    status: 'planned',
+    topics: []
+  });
+
+  // Per-formula topic tags & shaded measure type:
+  // measure: 'area' | 'perimeter' | 'length' | 'angle' | 'volume' | 'surface-area' | 'lateral-area'
+  window.FormulaRegistry.registerMeta({
+    // 2D Plane Geometry
+    'triangle-area':        { subject: 'math', topics: ['triangles'],            measure: 'area' },
+    'heron':                { subject: 'math', topics: ['triangles'],            measure: 'area' },
+    'triangle-sas':         { subject: 'math', topics: ['triangles'],            measure: 'area' },
+    'equilateral-triangle': { subject: 'math', topics: ['triangles'],            measure: 'area' },
+    'pythagorean':          { subject: 'math', topics: ['triangles'],            measure: 'length' },
+    'triangle-inradius':    { subject: 'math', topics: ['triangles', 'circles'], measure: 'length' },
+    'triangle-circumradius':{ subject: 'math', topics: ['triangles', 'circles'], measure: 'length' },
+    'law-of-sines':         { subject: 'math', topics: ['triangles'],            measure: 'length' },
+    'law-of-cosines':       { subject: 'math', topics: ['triangles'],            measure: 'length' },
+
+    'rectangle':            { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
+    'square':               { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
+    'parallelogram':        { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
+    'trapezoid':            { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
+    'rhombus':              { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
+
+    'regular-polygon':      { subject: 'math', topics: ['polygons'],             measure: 'area' },
+    'polygon-angles':       { subject: 'math', topics: ['polygons'],             measure: 'angle' },
+
+    'circle-area':          { subject: 'math', topics: ['circles'],              measure: 'area' },
+    'circle-circumference': { subject: 'math', topics: ['circles'],              measure: 'perimeter' },
+    'arc-length':           { subject: 'math', topics: ['circles'],              measure: 'length' },
+    'circular-sector':      { subject: 'math', topics: ['circles'],              measure: 'area' },
+    'circular-segment':     { subject: 'math', topics: ['circles'],              measure: 'area' },
+    'annulus':              { subject: 'math', topics: ['circles'],              measure: 'area' },
+    'ellipse':              { subject: 'math', topics: ['circles'],              measure: 'area' },
+    'parabolic-segment':    { subject: 'math', topics: ['circles'],              measure: 'area' },
+
+    // 3D Solid Mensuration
+    'cube-vol':             { subject: 'math', topics: ['prisms-cylinders'],     measure: 'volume' },
+    'cube-sa':              { subject: 'math', topics: ['prisms-cylinders'],     measure: 'surface-area' },
+    'rect-prism-vol':       { subject: 'math', topics: ['prisms-cylinders'],     measure: 'volume' },
+    'rect-prism-sa':        { subject: 'math', topics: ['prisms-cylinders'],     measure: 'surface-area' },
+    'right-prism-vol':      { subject: 'math', topics: ['prisms-cylinders'],     measure: 'volume' },
+    'cylinder-vol':         { subject: 'math', topics: ['prisms-cylinders'],     measure: 'volume' },
+    'cylinder-sa':          { subject: 'math', topics: ['prisms-cylinders'],     measure: 'surface-area' },
+    'hollow-cylinder-vol':  { subject: 'math', topics: ['prisms-cylinders'],     measure: 'volume' },
+
+    'pyramid-vol':          { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
+    'cone-vol':             { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
+    'cone-sa':              { subject: 'math', topics: ['pyramids-cones'],       measure: 'surface-area' },
+    'frustum-cone-vol':     { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
+    'frustum-pyramid-vol':  { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
+
+    'sphere-vol':           { subject: 'math', topics: ['spheres'],              measure: 'volume' },
+    'sphere-sa':            { subject: 'math', topics: ['spheres'],              measure: 'surface-area' },
+    'spherical-cap-vol':    { subject: 'math', topics: ['spheres'],              measure: 'volume' },
+    'hemisphere-vol':       { subject: 'math', topics: ['spheres'],              measure: 'volume' },
+    'spherical-zone-sa':    { subject: 'math', topics: ['spheres'],              measure: 'surface-area' },
+    'spherical-sector-vol': { subject: 'math', topics: ['spheres'],              measure: 'volume' },
+    'spherical-segment-2b': { subject: 'math', topics: ['spheres'],              measure: 'volume' },
+
+    'torus-vol':            { subject: 'math', topics: ['solids-general'],       measure: 'volume' },
+    'ellipsoid-vol':        { subject: 'math', topics: ['solids-general'],       measure: 'volume' },
+    'prismoidal':           { subject: 'math', topics: ['solids-general'],       measure: 'volume' },
+    'pappus-guldinus':      { subject: 'math', topics: ['solids-general'],       measure: 'volume' }
+  });
+})();
