@@ -1,0 +1,1426 @@
+/**
+ * =========================================================================
+ * 1. COMPLETE FORMULA DECK DATA (36 SLIDES: 18 2D + 18 3D)
+ * =========================================================================
+ */
+const ALL_SLIDES = [
+  // ==================== 2D PLANE GEOMETRY (1 - 18) ====================
+  {
+    id: 'triangle-area',
+    category: '2d',
+    title: 'Area of a Triangle',
+    latex: String.raw`A = \frac{1}{2}bh`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">bh</span>`,
+    legend: [['b', 'base of the triangle'], ['h', 'perpendicular height (altitude)']]
+  },
+  {
+    id: 'heron',
+    category: '2d',
+    title: "Heron's Formula (Triangle)",
+    latex: String.raw`A = \sqrt{s(s-a)(s-b)(s-c)},\quad s = \frac{a+b+c}{2}`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">s</span>(<span class="math-var">s</span>&minus;<span class="math-var">a</span>)(<span class="math-var">s</span>&minus;<span class="math-var">b</span>)(<span class="math-var">s</span>&minus;<span class="math-var">c</span>)</span></span><span class="math-op">,</span>&nbsp;<span class="math-var">s</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span>+<span class="math-var">c</span></span><span class="den">2</span></span>`,
+    legend: [['a, b, c', 'lengths of the three sides'], ['s', 'semi-perimeter of the triangle']]
+  },
+  {
+    id: 'triangle-sas',
+    category: '2d',
+    title: 'Triangle Area (SAS)',
+    latex: String.raw`A = \frac{1}{2}ab\sin\theta`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">ab</span>&thinsp;sin&thinsp;<span class="math-var">&theta;</span>`,
+    legend: [['a, b', 'lengths of two adjacent sides'], ['&theta;', 'included angle between sides a and b']]
+  },
+  {
+    id: 'equilateral-triangle',
+    category: '2d',
+    title: 'Area of an Equilateral Triangle',
+    latex: String.raw`A = \frac{\sqrt{3}}{4}a^2`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body">3</span></span></span><span class="den">4</span></span><span class="math-var">a</span><sup class="math-sup">2</sup>`,
+    legend: [['a', 'length of each equal side']]
+  },
+  {
+    id: 'pythagorean',
+    category: '2d',
+    title: 'Pythagorean Theorem',
+    latex: String.raw`c^2 = a^2 + b^2`,
+    fallbackHtml: `<span class="math-var">c</span><sup class="math-sup">2</sup><span class="math-op">=</span><span class="math-var">a</span><sup class="math-sup">2</sup><span class="math-op">+</span><span class="math-var">b</span><sup class="math-sup">2</sup>`,
+    legend: [['a, b', 'lengths of the two legs'], ['c', 'length of the hypotenuse']]
+  },
+  {
+    id: 'rectangle',
+    category: '2d',
+    title: 'Area of a Rectangle',
+    latex: String.raw`A = lw`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-var">lw</span>`,
+    legend: [['l', 'length of the rectangle'], ['w', 'width of the rectangle']]
+  },
+  {
+    id: 'square',
+    category: '2d',
+    title: 'Area of a Square',
+    latex: String.raw`A = s^2`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-var">s</span><sup class="math-sup">2</sup>`,
+    legend: [['s', 'length of each equal side']]
+  },
+  {
+    id: 'parallelogram',
+    category: '2d',
+    title: 'Area of a Parallelogram',
+    latex: String.raw`A = bh`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-var">bh</span>`,
+    legend: [['b', 'length of the base'], ['h', 'perpendicular height between bases']]
+  },
+  {
+    id: 'trapezoid',
+    category: '2d',
+    title: 'Area of a Trapezoid',
+    latex: String.raw`A = \frac{a + b}{2}h`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span></span><span class="den">2</span></span><span class="math-var">h</span>`,
+    legend: [['a, b', 'lengths of the two parallel bases'], ['h', 'perpendicular height']]
+  },
+  {
+    id: 'rhombus',
+    category: '2d',
+    title: 'Area of a Rhombus',
+    latex: String.raw`A = \frac{1}{2}d_1 d_2`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">d</span><sub class="math-sub">1</sub><span class="math-var">d</span><sub class="math-sub">2</sub>`,
+    legend: [['d<sub>1</sub>', 'length of the first diagonal'], ['d<sub>2</sub>', 'length of the second diagonal']]
+  },
+  {
+    id: 'regular-polygon',
+    category: '2d',
+    title: 'Area of a Regular Polygon',
+    latex: String.raw`A = \frac{1}{2}Pa`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">Pa</span>`,
+    legend: [['P', 'total perimeter of the polygon'], ['a', 'apothem (center to midpoint of a side)']]
+  },
+  {
+    id: 'circle-area',
+    category: '2d',
+    title: 'Area of a Circle',
+    latex: String.raw`A = \pi r^2`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span>&pi;<span class="math-var">r</span><sup class="math-sup">2</sup>`,
+    legend: [['r', 'radius of the circle'], ['&pi;', 'mathematical constant (&approx; 3.14159)']]
+  },
+  {
+    id: 'circle-circumference',
+    category: '2d',
+    title: 'Circumference of a Circle',
+    latex: String.raw`C = 2\pi r`,
+    fallbackHtml: `<span class="math-var">C</span><span class="math-op">=</span>2&pi;<span class="math-var">r</span>`,
+    legend: [['C', 'circumference (perimeter) of the circle'], ['r', 'radius of the circle']]
+  },
+  {
+    id: 'arc-length',
+    category: '2d',
+    title: 'Arc Length of a Circle',
+    latex: String.raw`s = r\theta`,
+    fallbackHtml: `<span class="math-var">s</span><span class="math-op">=</span><span class="math-var">r&theta;</span>`,
+    legend: [['s', 'length of the circular arc'], ['r', 'radius of the circle'], ['&theta;', 'central angle in radians']]
+  },
+  {
+    id: 'circular-sector',
+    category: '2d',
+    title: 'Area of a Circular Sector',
+    latex: String.raw`A = \frac{1}{2}r^2\theta`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">r</span><sup class="math-sup">2</sup><span class="math-var">&theta;</span>`,
+    legend: [['r', 'radius of the circle'], ['&theta;', 'central angle in radians']]
+  },
+  {
+    id: 'circular-segment',
+    category: '2d',
+    title: 'Area of a Circular Segment',
+    latex: String.raw`A = \frac{1}{2}r^2(\theta - \sin\theta)`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">2</span></span><span class="math-var">r</span><sup class="math-sup">2</sup>(<span class="math-var">&theta;</span>&minus;sin&thinsp;<span class="math-var">&theta;</span>)`,
+    legend: [['r', 'radius of the circle'], ['&theta;', 'central angle in radians']]
+  },
+  {
+    id: 'annulus',
+    category: '2d',
+    title: 'Area of an Annulus',
+    latex: String.raw`A = \pi(R^2 - r^2)`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span>&pi;(<span class="math-var">R</span><sup class="math-sup">2</sup>&minus;<span class="math-var">r</span><sup class="math-sup">2</sup>)`,
+    legend: [['R', 'outer circle radius'], ['r', 'inner circle radius']]
+  },
+  {
+    id: 'ellipse',
+    category: '2d',
+    title: 'Area of an Ellipse',
+    latex: String.raw`A = \pi ab`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span>&pi;<span class="math-var">ab</span>`,
+    legend: [['a', 'semi-major axis length'], ['b', 'semi-minor axis length']]
+  },
+
+  // ==================== 3D SOLID MENSURATION (19 - 36) ====================
+  {
+    id: 'cube-vol',
+    category: '3d',
+    title: 'Volume of a Cube',
+    latex: String.raw`V = a^3`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-var">a</span><sup class="math-sup">3</sup>`,
+    legend: [['a', 'length of each edge of the cube']]
+  },
+  {
+    id: 'cube-sa',
+    category: '3d',
+    title: 'Total Surface Area of a Cube',
+    latex: String.raw`SA = 6a^2`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>6<span class="math-var">a</span><sup class="math-sup">2</sup>`,
+    legend: [['a', 'length of each edge of the cube']]
+  },
+  {
+    id: 'rect-prism-vol',
+    category: '3d',
+    title: 'Volume of a Rectangular Prism',
+    latex: String.raw`V = lwh`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-var">lwh</span>`,
+    legend: [['l', 'length'], ['w', 'width'], ['h', 'height']]
+  },
+  {
+    id: 'rect-prism-sa',
+    category: '3d',
+    title: 'Surface Area of a Rectangular Prism',
+    latex: String.raw`SA = 2(lw + lh + wh)`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>2(<span class="math-var">lw</span>+<span class="math-var">lh</span>+<span class="math-var">wh</span>)`,
+    legend: [['l', 'length'], ['w', 'width'], ['h', 'height']]
+  },
+  {
+    id: 'right-prism-vol',
+    category: '3d',
+    title: 'Volume of a Right Prism',
+    latex: String.raw`V = Bh`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-var">Bh</span>`,
+    legend: [['B', 'area of the polygonal base'], ['h', 'perpendicular height (altitude)']]
+  },
+  {
+    id: 'cylinder-vol',
+    category: '3d',
+    title: 'Volume of a Right Circular Cylinder',
+    latex: String.raw`V = \pi r^2 h`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span>&pi;<span class="math-var">r</span><sup class="math-sup">2</sup><span class="math-var">h</span>`,
+    legend: [['r', 'radius of the circular base'], ['h', 'height of the cylinder']]
+  },
+  {
+    id: 'cylinder-sa',
+    category: '3d',
+    title: 'Total Surface Area of a Cylinder',
+    latex: String.raw`SA = 2\pi r(r + h)`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>2&pi;<span class="math-var">r</span>(<span class="math-var">r</span>+<span class="math-var">h</span>)`,
+    legend: [['r', 'radius of the circular base'], ['h', 'height of the cylinder']]
+  },
+  {
+    id: 'pyramid-vol',
+    category: '3d',
+    title: 'Volume of a Pyramid',
+    latex: String.raw`V = \frac{1}{3}Bh`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span><span class="math-var">Bh</span>`,
+    legend: [['B', 'area of the base'], ['h', 'perpendicular height to the apex']]
+  },
+  {
+    id: 'cone-vol',
+    category: '3d',
+    title: 'Volume of a Right Circular Cone',
+    latex: String.raw`V = \frac{1}{3}\pi r^2 h`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span>&pi;<span class="math-var">r</span><sup class="math-sup">2</sup><span class="math-var">h</span>`,
+    legend: [['r', 'radius of the circular base'], ['h', 'perpendicular height']]
+  },
+  {
+    id: 'cone-sa',
+    category: '3d',
+    title: 'Surface Area of a Right Circular Cone',
+    latex: String.raw`SA = \pi r(r + l),\quad l = \sqrt{r^2 + h^2}`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>&pi;<span class="math-var">r</span>(<span class="math-var">r</span>+<span class="math-var">l</span>)<span class="math-op">,</span>&nbsp;<span class="math-var">l</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">r</span><sup class="math-sup">2</sup>+<span class="math-var">h</span><sup class="math-sup">2</sup></span></span>`,
+    legend: [['r', 'base radius'], ['l', 'slant height'], ['h', 'perpendicular height']]
+  },
+  {
+    id: 'frustum-cone-vol',
+    category: '3d',
+    title: 'Volume of a Frustum of a Cone',
+    latex: String.raw`V = \frac{1}{3}\pi h(R^2 + Rr + r^2)`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span>&pi;<span class="math-var">h</span>(<span class="math-var">R</span><sup class="math-sup">2</sup>+<span class="math-var">Rr</span>+<span class="math-var">r</span><sup class="math-sup">2</sup>)`,
+    legend: [['R', 'lower (larger) base radius'], ['r', 'upper (smaller) base radius'], ['h', 'perpendicular height']]
+  },
+  {
+    id: 'frustum-pyramid-vol',
+    category: '3d',
+    title: 'Volume of a Frustum of a Pyramid',
+    latex: String.raw`V = \frac{1}{3}h\left(B_1 + B_2 + \sqrt{B_1 B_2}\right)`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span><span class="math-var">h</span>(<span class="math-var">B</span><sub class="math-sub">1</sub>+<span class="math-var">B</span><sub class="math-sub">2</sub>+<span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">B</span><sub class="math-sub">1</sub><span class="math-var">B</span><sub class="math-sub">2</sub></span></span>)`,
+    legend: [['B<sub>1</sub>', 'area of the lower base'], ['B<sub>2</sub>', 'area of the upper base'], ['h', 'perpendicular height']]
+  },
+  {
+    id: 'sphere-vol',
+    category: '3d',
+    title: 'Volume of a Sphere',
+    latex: String.raw`V = \frac{4}{3}\pi r^3`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">4</span><span class="den">3</span></span>&pi;<span class="math-var">r</span><sup class="math-sup">3</sup>`,
+    legend: [['r', 'radius of the sphere']]
+  },
+  {
+    id: 'sphere-sa',
+    category: '3d',
+    title: 'Surface Area of a Sphere',
+    latex: String.raw`SA = 4\pi r^2`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>4&pi;<span class="math-var">r</span><sup class="math-sup">2</sup>`,
+    legend: [['r', 'radius of the sphere']]
+  },
+  {
+    id: 'spherical-cap-vol',
+    category: '3d',
+    title: 'Volume of a Spherical Cap',
+    latex: String.raw`V = \frac{1}{3}\pi h^2(3R - h)`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span>&pi;<span class="math-var">h</span><sup class="math-sup">2</sup>(3<span class="math-var">R</span>&minus;<span class="math-var">h</span>)`,
+    legend: [['R', 'radius of the full sphere'], ['h', 'height of the spherical cap']]
+  },
+  {
+    id: 'torus-vol',
+    category: '3d',
+    title: 'Volume of a Torus',
+    latex: String.raw`V = 2\pi^2 R r^2`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span>2&pi;<sup class="math-sup">2</sup><span class="math-var">Rr</span><sup class="math-sup">2</sup>`,
+    legend: [['R', 'major radius (center to tube center)'], ['r', 'minor radius (radius of the tube)']]
+  },
+  {
+    id: 'ellipsoid-vol',
+    category: '3d',
+    title: 'Volume of an Ellipsoid',
+    latex: String.raw`V = \frac{4}{3}\pi abc`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">4</span><span class="den">3</span></span>&pi;<span class="math-var">abc</span>`,
+    legend: [['a', 'semi-axis along x'], ['b', 'semi-axis along y'], ['c', 'semi-axis along z']]
+  },
+  {
+    id: 'prismoidal',
+    category: '3d',
+    title: 'Prismoidal Formula',
+    latex: String.raw`V = \frac{L}{6}(A_1 + 4A_m + A_2)`,
+    fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">L</span></span><span class="den">6</span></span>(<span class="math-var">A</span><sub class="math-sub">1</sub>+4<span class="math-var">A</span><sub class="math-sub">m</sub>+<span class="math-var">A</span><sub class="math-sub">2</sub>)`,
+    legend: [['L', 'perpendicular length / height'], ['A<sub>1</sub>, A<sub>2</sub>', 'areas of the two parallel end bases'], ['A<sub>m</sub>', 'area of the midsection']]
+  }
+];
+
+/**
+ * =========================================================================
+ * 2. 2D VECTOR SVG DIAGRAM GENERATOR (18 DEDICATED DIAGRAMS)
+ * =========================================================================
+ */
+function get2DSVG(id) {
+  const dark = document.documentElement.classList.contains('dark');
+  const stroke = dark ? '#EAEAEA' : '#1C1C1C';
+  const fill = dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(67, 56, 202, 0.10)';
+  const fillHighlight = dark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(67, 56, 202, 0.22)';
+  const accent = dark ? '#BDBDBD' : '#4338CA';
+  const aux = dark ? '#666666' : '#7A7872';
+  const bgHole = dark ? '#0D0D0D' : '#FFFFFF';
+  const labelColor = dark ? '#F5F5F5' : '#161616';
+  const accentLabel = dark ? '#D4D4D4' : '#3730A3';
+
+  const wrap = (inner) => `
+    <svg viewBox="0 0 560 420" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
+      ${inner}
+    </svg>`;
+
+  const txt = (x, y, content, color = labelColor, size = 26, anchor = 'middle') =>
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${content}</text>`;
+
+  const subTxt = (x, y, base, sub, color = labelColor, size = 26) =>
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" class="svg-label">${base}<tspan dy="6" font-size="${Math.round(size * 0.62)}" class="svg-label-upright">${sub}</tspan></text>`;
+
+  switch (id) {
+    case 'triangle-area':
+      return wrap(`
+        <polygon points="85,340 475,340 245,75" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="245" y1="75" x2="245" y2="340" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
+        <polyline points="245,322 263,322 263,340" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        ${txt(266, 222, 'h', accentLabel, 28, 'start')}
+        ${txt(280, 378, 'b', labelColor, 28)}
+      `);
+
+    case 'heron':
+      return wrap(`
+        <polygon points="90,340 470,340 215,80" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${txt(132, 200, 'a', labelColor, 28)}
+        ${txt(362, 195, 'b', labelColor, 28)}
+        ${txt(280, 378, 'c', labelColor, 28)}
+      `);
+
+    case 'triangle-sas':
+      return wrap(`
+        <polygon points="95,340 465,340 265,85" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 152,340 A 57,57 0 0 0 130,295" fill="none" stroke="${accent}" stroke-width="2"/>
+        <path d="M 95,340 L 152,340 A 57,57 0 0 0 130,295 Z" fill="${fillHighlight}"/>
+        ${txt(165, 205, 'a', labelColor, 28)}
+        ${txt(280, 378, 'b', labelColor, 28)}
+        ${txt(168, 322, '&theta;', accentLabel, 26)}
+      `);
+
+    case 'equilateral-triangle':
+      return wrap(`
+        <polygon points="110,350 450,350 280,55.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="186" y1="198" x2="202" y2="207" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="374" y1="198" x2="358" y2="207" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="280" y1="341" x2="280" y2="359" stroke="${accent}" stroke-width="2.2"/>
+        ${txt(168, 200, 'a', labelColor, 28)}
+        ${txt(392, 200, 'a', labelColor, 28)}
+        ${txt(280, 388, 'a', labelColor, 28)}
+      `);
+
+    case 'pythagorean':
+      return wrap(`
+        <polygon points="120,340 440,340 120,90" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <polyline points="120,316 144,316 144,340" fill="none" stroke="${accent}" stroke-width="2"/>
+        ${txt(92, 222, 'a', labelColor, 28)}
+        ${txt(280, 376, 'b', labelColor, 28)}
+        ${txt(302, 198, 'c', accentLabel, 28)}
+      `);
+
+    case 'rectangle':
+      return wrap(`
+        <rect x="95" y="105" width="370" height="210" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <polyline points="95,295 115,295 115,315" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        <polyline points="445,315 445,295 465,295" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        ${txt(280, 355, 'l', labelColor, 28)}
+        ${txt(492, 218, 'w', labelColor, 28)}
+      `);
+
+    case 'square':
+      return wrap(`
+        <rect x="155" y="85" width="250" height="250" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <polyline points="155,315 175,315 175,335" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        <line x1="280" y1="77" x2="280" y2="93" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="280" y1="327" x2="280" y2="343" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="147" y1="210" x2="163" y2="210" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="397" y1="210" x2="413" y2="210" stroke="${accent}" stroke-width="2.2"/>
+        ${txt(280, 374, 's', labelColor, 28)}
+        ${txt(432, 218, 's', labelColor, 28)}
+      `);
+
+    case 'parallelogram':
+      return wrap(`
+        <polygon points="85,325 395,325 475,105 165,105" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="165" y1="105" x2="165" y2="325" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
+        <polyline points="165,307 183,307 183,325" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        ${txt(185, 224, 'h', accentLabel, 28, 'start')}
+        ${txt(240, 362, 'b', labelColor, 28)}
+      `);
+
+    case 'trapezoid':
+      return wrap(`
+        <polygon points="90,330 470,330 390,105 180,105" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="180" y1="105" x2="180" y2="330" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
+        <polyline points="180,312 198,312 198,330" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        ${txt(285, 86, 'a', labelColor, 28)}
+        ${txt(280, 368, 'b', labelColor, 28)}
+        ${txt(200, 228, 'h', accentLabel, 28, 'start')}
+      `);
+
+    case 'rhombus':
+      return wrap(`
+        <polygon points="280,55 465,210 280,365 95,210" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="95" y1="210" x2="465" y2="210" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
+        <line x1="280" y1="55" x2="280" y2="365" stroke="${accent}" stroke-width="2" stroke-dasharray="7 6"/>
+        <polyline points="280,192 298,192 298,210" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        ${subTxt(372, 198, 'd', '1', accentLabel, 26)}
+        ${subTxt(254, 140, 'd', '2', accentLabel, 26)}
+      `);
+
+    case 'regular-polygon': {
+      const cx = 280, cy = 210, R = 145;
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 3) * i - Math.PI / 6;
+        pts.push(`${(cx + R * Math.cos(ang)).toFixed(1)},${(cy + R * Math.sin(ang)).toFixed(1)}`);
+      }
+      const a1 = Math.PI / 6, a2 = Math.PI / 2;
+      const mx = cx + R * (Math.cos(a1) + Math.cos(a2)) / 2;
+      const my = cy + R * (Math.sin(a1) + Math.sin(a2)) / 2;
+      return wrap(`
+        <polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="${cx}" cy="${cy}" r="4" fill="${accent}"/>
+        <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="${accent}" stroke-width="2" stroke-dasharray="6 5"/>
+        ${txt(328, 256, 'a', accentLabel, 26)}
+        ${txt(444, 145, 'P', labelColor, 26)}
+        <text x="444" y="166" fill="${aux}" font-size="13" text-anchor="middle" font-family="Inter, sans-serif">(perimeter)</text>
+      `);
+    }
+
+    case 'circle-area':
+      return wrap(`
+        <circle cx="280" cy="210" r="145" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="280" cy="210" r="4" fill="${accent}"/>
+        <line x1="280" y1="210" x2="425" y2="210" stroke="${accent}" stroke-width="2.2"/>
+        ${txt(352, 196, 'r', accentLabel, 28)}
+      `);
+
+    case 'circle-circumference':
+      return wrap(`
+        <circle cx="280" cy="210" r="140" fill="${fill}" stroke="${accent}" stroke-width="3.6"/>
+        <circle cx="280" cy="210" r="4" fill="${stroke}"/>
+        <line x1="280" y1="210" x2="420" y2="210" stroke="${stroke}" stroke-width="2" stroke-dasharray="6 5"/>
+        ${txt(350, 196, 'r', labelColor, 26)}
+        ${txt(280, 52, 'C', accentLabel, 28)}
+      `);
+
+    case 'arc-length':
+      return wrap(`
+        <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.6"/>
+        <line x1="280" y1="215" x2="422" y2="215" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="280" y1="215" x2="365" y2="101" stroke="${stroke}" stroke-width="2.2"/>
+        <path d="M 422,215 A 142,142 0 0 0 365,101" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 326,215 A 46,46 0 0 0 307,178" fill="none" stroke="${accent}" stroke-width="2"/>
+        <circle cx="280" cy="215" r="4" fill="${stroke}"/>
+        ${txt(348, 240, 'r', labelColor, 26)}
+        ${txt(334, 196, '&theta;', accentLabel, 24)}
+        ${txt(425, 138, 's', accentLabel, 30)}
+      `);
+
+    case 'circular-sector':
+      return wrap(`
+        <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
+        <path d="M 280,215 L 422,215 A 142,142 0 0 0 351,92 Z" fill="${fillHighlight}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 326,215 A 46,46 0 0 0 303,175" fill="none" stroke="${accent}" stroke-width="2"/>
+        <circle cx="280" cy="215" r="4" fill="${stroke}"/>
+        ${txt(352, 242, 'r', labelColor, 26)}
+        ${txt(336, 196, '&theta;', accentLabel, 25)}
+      `);
+
+    case 'circular-segment':
+      return wrap(`
+        <circle cx="280" cy="215" r="142" fill="none" stroke="${aux}" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
+        <path d="M 392,129 A 142,142 0 0 0 168,129 Z" fill="${fillHighlight}" stroke="${accent}" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="280" y1="215" x2="168" y2="129" stroke="${stroke}" stroke-width="2"/>
+        <line x1="280" y1="215" x2="392" y2="129" stroke="${stroke}" stroke-width="2"/>
+        <path d="M 244,187 A 45,45 0 0 1 316,187" fill="none" stroke="${accent}" stroke-width="2"/>
+        <circle cx="280" cy="215" r="4" fill="${stroke}"/>
+        ${txt(214, 192, 'r', labelColor, 26)}
+        ${txt(348, 192, 'r', labelColor, 26)}
+        ${txt(280, 168, '&theta;', accentLabel, 24)}
+      `);
+
+    case 'annulus':
+      return wrap(`
+        <circle cx="280" cy="210" r="150" fill="${fillHighlight}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="280" cy="210" r="82" fill="${bgHole}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="280" cy="210" r="4" fill="${accent}"/>
+        <line x1="280" y1="210" x2="362" y2="210" stroke="${accent}" stroke-width="2.2"/>
+        <line x1="280" y1="210" x2="174" y2="104" stroke="${stroke}" stroke-width="2.2"/>
+        ${txt(321, 198, 'r', accentLabel, 26)}
+        ${txt(214, 166, 'R', labelColor, 28)}
+      `);
+
+    case 'ellipse':
+      return wrap(`
+        <ellipse cx="280" cy="210" rx="185" ry="112" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="95" y1="210" x2="465" y2="210" stroke="${aux}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <line x1="280" y1="98" x2="280" y2="322" stroke="${aux}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <line x1="280" y1="210" x2="465" y2="210" stroke="${accent}" stroke-width="2.4"/>
+        <line x1="280" y1="210" x2="280" y2="98" stroke="${accent}" stroke-width="2.4"/>
+        <circle cx="280" cy="210" r="4" fill="${accent}"/>
+        ${txt(372, 196, 'a', accentLabel, 28)}
+        ${txt(262, 156, 'b', accentLabel, 28)}
+      `);
+
+    default:
+      return wrap('');
+  }
+}
+
+/**
+ * =========================================================================
+ * 3. CUSTOM INTERACTIVE 3D CANVAS ENGINE (18 SOLID MENSURATION DIAGRAMS)
+ * =========================================================================
+ */
+const Engine3D = (() => {
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+  let currentId = null;
+  let yaw = -0.58;
+  let pitch = 0.36;
+  let autoRotate = true;
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let rafId = null;
+
+  function rot(p) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = p[0] * cy - p[2] * sy;
+    const z1 = p[0] * sy + p[2] * cy;
+    const y2 = p[1] * cp - z1 * sp;
+    const z2 = p[1] * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  function proj(p, cx, cy, scale) {
+    const r = rot(p);
+    const fov = 5.2;
+    const d = fov / (fov - r[2] * 0.42);
+    return {
+      x: cx + r[0] * scale * d,
+      y: cy - r[1] * scale * d,
+      z: r[2]
+    };
+  }
+
+  function getPalette() {
+    const dark = document.documentElement.classList.contains('dark');
+    return {
+      stroke: dark ? '#EAEAEA' : '#1C1C1C',
+      hidden: dark ? 'rgba(160, 160, 160, 0.34)' : 'rgba(92, 91, 87, 0.38)',
+      accent: dark ? '#BDBDBD' : '#4338CA',
+      faceBase: dark ? [245, 245, 245] : [67, 56, 202],
+      label: dark ? '#F5F5F5' : '#161616',
+      accentLabel: dark ? '#D4D4D4' : '#3730A3',
+      dark
+    };
+  }
+
+  function drawLabel(text, p3, cx, cy, scale, color, ox = 0, oy = 0, sub = '') {
+    const p = proj(p3, cx, cy, scale);
+    const fontSize = Math.max(16, Math.min(22, Math.round(scale * 0.24)));
+    ctx.save();
+    ctx.font = `italic 600 ${fontSize}px "STIX Two Text", Georgia, serif`;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, p.x + ox, p.y + oy);
+    if (sub) {
+      const w = ctx.measureText(text).width;
+      ctx.font = `600 ${Math.round(fontSize * 0.6)}px "STIX Two Text", Georgia, serif`;
+      ctx.fillText(sub, p.x + ox + w * 0.55 + 2, p.y + oy + 5);
+    }
+    ctx.restore();
+  }
+
+  function drawLine3D(a, b, cx, cy, scale, color, width = 2, dashed = false) {
+    const pa = proj(a, cx, cy, scale);
+    const pb = proj(b, cx, cy, scale);
+    ctx.save();
+    ctx.beginPath();
+    if (dashed) ctx.setLineDash([6, 5]);
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDot3D(p3, cx, cy, scale, color, r = 3.2) {
+    const p = proj(p3, cx, cy, scale);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPolyhedron(verts, faces, cx, cy, scale, pal, highlightFaceIdx = -1) {
+    const rVerts = verts.map(rot);
+    const pVerts = verts.map(v => proj(v, cx, cy, scale));
+
+    const faceInfos = faces.map((f, idx) => {
+      const v0 = rVerts[f[0]], v1 = rVerts[f[1]], v2 = rVerts[f[2]];
+      const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+      const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      const len = Math.hypot(nx, ny, nz) || 1;
+      const avgZ = f.reduce((s, i) => s + rVerts[i][2], 0) / f.length;
+      return { f, idx, nz: nz / len, ny: ny / len, avgZ, front: nz > 0 };
+    });
+
+    faceInfos.sort((a, b) => a.avgZ - b.avgZ);
+
+    const [r, g, b] = pal.faceBase;
+    for (const info of faceInfos) {
+      ctx.beginPath();
+      info.f.forEach((vi, i) => {
+        const p = pVerts[vi];
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      const isHL = info.idx === highlightFaceIdx;
+      const shade = pal.dark
+        ? Math.max(0.03, Math.min(0.14, 0.06 + info.ny * 0.04 + (info.front ? 0.03 : -0.01)))
+        : Math.max(0.05, Math.min(0.24, 0.10 + info.ny * 0.07 + (info.front ? 0.04 : -0.02)));
+      ctx.fillStyle = isHL
+        ? `rgba(${r},${g},${b},${pal.dark ? 0.22 : 0.24})`
+        : `rgba(${r},${g},${b},${shade})`;
+      ctx.fill();
+    }
+
+    const edgeMap = new Map();
+    for (const info of faceInfos) {
+      const f = info.f;
+      for (let i = 0; i < f.length; i++) {
+        const a = f[i], b = f[(i + 1) % f.length];
+        const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+        if (!edgeMap.has(key)) edgeMap.set(key, { a, b, front: false });
+        if (info.front) edgeMap.get(key).front = true;
+      }
+    }
+
+    for (const e of edgeMap.values()) {
+      if (!e.front) drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.hidden, 1.4, true);
+    }
+    for (const e of edgeMap.values()) {
+      if (e.front) drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.stroke, 2.0, false);
+    }
+  }
+
+  function drawCircleXZ(y, rad, cx, cy, scale, pal, fillAlpha = 0.12, dashedBack = true) {
+    const N = 64;
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      pts.push(proj([Math.cos(t) * rad, y, Math.sin(t) * rad], cx, cy, scale));
+    }
+    const [r, g, b] = pal.faceBase;
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${r},${g},${b},${fillAlpha})`;
+    ctx.fill();
+
+    for (let i = 0; i < N; i++) {
+      const p1 = pts[i], p2 = pts[i + 1];
+      const isBack = dashedBack && ((p1.z + p2.z) * 0.5 < 0);
+      ctx.beginPath();
+      ctx.setLineDash(isBack ? [5, 5] : []);
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = isBack ? pal.hidden : pal.stroke;
+      ctx.lineWidth = isBack ? 1.4 : 2.0;
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    return pts;
+  }
+
+  function drawLatheSolid(yBot, rBot, yTop, rTop, cx, cy, scale, pal) {
+    const N = 64;
+    const botPts = [], topPts = [];
+    let minIdx = 0, maxIdx = 0;
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      const bp = proj([Math.cos(t) * rBot, yBot, Math.sin(t) * rBot], cx, cy, scale);
+      const tp = proj([Math.cos(t) * rTop, yTop, Math.sin(t) * rTop], cx, cy, scale);
+      botPts.push(bp);
+      topPts.push(tp);
+      if (bp.x < botPts[minIdx].x) minIdx = i;
+      if (bp.x > botPts[maxIdx].x) maxIdx = i;
+    }
+
+    const [r, g, b] = pal.faceBase;
+    ctx.beginPath();
+    ctx.moveTo(botPts[minIdx].x, botPts[minIdx].y);
+    ctx.lineTo(topPts[minIdx].x, topPts[minIdx].y);
+    ctx.lineTo(topPts[maxIdx].x, topPts[maxIdx].y);
+    ctx.lineTo(botPts[maxIdx].x, botPts[maxIdx].y);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.08 : 0.10})`;
+    ctx.fill();
+
+    drawCircleXZ(yBot, rBot, cx, cy, scale, pal, pal.dark ? 0.12 : 0.14, true);
+
+    ctx.beginPath();
+    ctx.moveTo(botPts[minIdx].x, botPts[minIdx].y);
+    ctx.lineTo(topPts[minIdx].x, topPts[minIdx].y);
+    ctx.moveTo(botPts[maxIdx].x, botPts[maxIdx].y);
+    ctx.lineTo(topPts[maxIdx].x, topPts[maxIdx].y);
+    ctx.strokeStyle = pal.stroke;
+    ctx.lineWidth = 2.1;
+    ctx.stroke();
+
+    if (rTop > 0.01) {
+      drawCircleXZ(yTop, rTop, cx, cy, scale, pal, pal.dark ? 0.15 : 0.18, false);
+    }
+  }
+
+  function boxGeometry(hx, hy, hz) {
+    const verts = [
+      [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+      [-hx, -hy,  hz], [hx, -hy,  hz], [hx, hy,  hz], [-hx, hy,  hz]
+    ];
+    const faces = [
+      [0, 3, 2, 1], [4, 5, 6, 7],
+      [0, 1, 5, 4], [3, 7, 6, 2],
+      [0, 4, 7, 3], [1, 2, 6, 5]
+    ];
+    return { verts, faces };
+  }
+
+  function renderScene() {
+    if (!currentId) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = rect.width, H = rect.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2 - 4;
+    const scale = Math.min(W, H) * 0.28;
+    const pal = getPalette();
+
+    switch (currentId) {
+      case 'cube-vol':
+      case 'cube-sa': {
+        const { verts, faces } = boxGeometry(0.92, 0.92, 0.92);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'cube-sa' ? 1 : -1);
+        drawLabel('a', [0, -0.92, 0.92], cx, cy, scale, pal.label, 0, 16);
+        drawLabel('a', [0.92, 0, 0.92], cx, cy, scale, pal.label, 14, 0);
+        drawLabel('a', [0.92, -0.92, 0], cx, cy, scale, pal.label, 14, 12);
+        break;
+      }
+
+      case 'rect-prism-vol':
+      case 'rect-prism-sa': {
+        const { verts, faces } = boxGeometry(1.25, 0.78, 0.68);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'rect-prism-sa' ? 1 : -1);
+        drawLabel('l', [0, -0.78, 0.68], cx, cy, scale, pal.label, 0, 16);
+        drawLabel('w', [1.25, -0.78, 0], cx, cy, scale, pal.label, 14, 12);
+        drawLabel('h', [1.25, 0, 0.68], cx, cy, scale, pal.accentLabel, 14, 0);
+        break;
+      }
+
+      case 'right-prism-vol': {
+        const h = 0.95;
+        const verts = [
+          [-1.0, -h, 0.65], [1.0, -h, 0.65], [0, -h, -0.95],
+          [-1.0,  h, 0.65], [1.0,  h, 0.65], [0,  h, -0.95]
+        ];
+        const faces = [
+          [0, 2, 1], [3, 4, 5],
+          [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]
+        ];
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
+        drawLine3D([1.0, -h, 0.65], [1.0, h, 0.65], cx, cy, scale, pal.accent, 2.4);
+        drawLabel('B', [0, -h, 0.1], cx, cy, scale, pal.accentLabel, 0, 4);
+        drawLabel('h', [1.0, 0, 0.65], cx, cy, scale, pal.accentLabel, 16, 0);
+        break;
+      }
+
+      case 'cylinder-vol':
+      case 'cylinder-sa': {
+        drawLatheSolid(-1.0, 0.88, 1.0, 0.88, cx, cy, scale, pal);
+        drawLine3D([0, -1.0, 0], [0, 1.0, 0], cx, cy, scale, pal.accent, 1.8, true);
+        drawLine3D([0, 1.0, 0], [0.88, 1.0, 0], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, 1.0, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('r', [0.44, 1.0, 0], cx, cy, scale, pal.accentLabel, 0, -13);
+        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        break;
+      }
+
+      case 'pyramid-vol': {
+        const s = 1.0, h = 1.15;
+        const verts = [
+          [-s, -0.85, -s], [s, -0.85, -s], [s, -0.85, s], [-s, -0.85, s],
+          [0, h, 0]
+        ];
+        const faces = [
+          [0, 1, 2, 3], [3, 2, 4], [2, 1, 4], [1, 0, 4], [0, 3, 4]
+        ];
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
+        drawLine3D([0, -0.85, 0], [0, h, 0], cx, cy, scale, pal.accent, 2.0, true);
+        drawDot3D([0, -0.85, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('h', [0, 0.15, 0], cx, cy, scale, pal.accentLabel, 14, 0);
+        drawLabel('B', [0, -0.85, 0.45], cx, cy, scale, pal.accentLabel, 0, 12);
+        break;
+      }
+
+      case 'cone-vol':
+      case 'cone-sa': {
+        drawLatheSolid(-0.95, 0.98, 1.15, 0, cx, cy, scale, pal);
+        drawLine3D([0, -0.95, 0], [0, 1.15, 0], cx, cy, scale, pal.accent, 2.0, true);
+        drawLine3D([0, -0.95, 0], [0.98, -0.95, 0], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, -0.95, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('r', [0.49, -0.95, 0], cx, cy, scale, pal.accentLabel, 0, 14);
+        drawLabel('h', [0, 0.1, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        if (currentId === 'cone-sa') {
+          drawLine3D([0.98, -0.95, 0], [0, 1.15, 0], cx, cy, scale, pal.accent, 2.5);
+          drawLabel('l', [0.55, 0.15, 0], cx, cy, scale, pal.accentLabel, 14, -6);
+        }
+        break;
+      }
+
+      case 'frustum-cone-vol': {
+        drawLatheSolid(-0.9, 1.05, 0.85, 0.56, cx, cy, scale, pal);
+        drawLine3D([0, -0.9, 0], [0, 0.85, 0], cx, cy, scale, pal.accent, 2.0, true);
+        drawLine3D([0, -0.9, 0], [1.05, -0.9, 0], cx, cy, scale, pal.accent, 2.2);
+        drawLine3D([0, 0.85, 0], [0.56, 0.85, 0], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, -0.9, 0], cx, cy, scale, pal.accent, 3.2);
+        drawDot3D([0, 0.85, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('R', [0.52, -0.9, 0], cx, cy, scale, pal.accentLabel, 0, 14);
+        drawLabel('r', [0.28, 0.85, 0], cx, cy, scale, pal.accentLabel, 0, -13);
+        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        break;
+      }
+
+      case 'frustum-pyramid-vol': {
+        const s1 = 1.05, s2 = 0.55, y1 = -0.85, y2 = 0.85;
+        const verts = [
+          [-s1, y1, -s1], [s1, y1, -s1], [s1, y1, s1], [-s1, y1, s1],
+          [-s2, y2, -s2], [s2, y2, -s2], [s2, y2, s2], [-s2, y2, s2]
+        ];
+        const faces = [
+          [0, 1, 2, 3], [4, 7, 6, 5],
+          [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
+        ];
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 1);
+        drawLine3D([0, y1, 0], [0, y2, 0], cx, cy, scale, pal.accent, 2.0, true);
+        drawLabel('B', [0, y1, 0.35], cx, cy, scale, pal.accentLabel, 0, 10, '1');
+        drawLabel('B', [0, y2, 0], cx, cy, scale, pal.accentLabel, 0, -4, '2');
+        drawLabel('h', [0, 0, 0], cx, cy, scale, pal.accentLabel, -14, 0);
+        break;
+      }
+
+      case 'sphere-vol':
+      case 'sphere-sa': {
+        const R = 1.15;
+        const radPx = R * scale;
+        const [r, g, b] = pal.faceBase;
+        const grad = ctx.createRadialGradient(cx - radPx * 0.3, cy - radPx * 0.3, radPx * 0.1, cx, cy, radPx);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${pal.dark ? 0.22 : 0.20})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},${pal.dark ? 0.04 : 0.04})`);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radPx, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        drawCircleXZ(0, R, cx, cy, scale, pal, 0.04, true);
+        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.5);
+        drawLabel('r', [R * 0.52, 0, 0], cx, cy, scale, pal.accentLabel, 0, -13);
+        break;
+      }
+
+      case 'spherical-cap-vol': {
+        const R = 1.15;
+        const radPx = R * scale;
+        const capY = 0.48;
+        const capR = Math.sqrt(R * R - capY * capY);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.arc(cx, cy, radPx, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.hidden;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+
+        const [r, g, b] = pal.faceBase;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radPx, Math.PI * 1.14, Math.PI * 1.86);
+        ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.18 : 0.22})`;
+        ctx.fill();
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+
+        drawCircleXZ(capY, capR, cx, cy, scale, pal, pal.dark ? 0.14 : 0.18, true);
+        drawLine3D([0, capY, 0], [0, R, 0], cx, cy, scale, pal.accent, 2.2);
+        drawLine3D([0, 0, 0], [R * 0.72, -R * 0.69, 0], cx, cy, scale, pal.stroke, 1.8, true);
+        drawDot3D([0, 0, 0], cx, cy, scale, pal.stroke, 3.2);
+        drawDot3D([0, capY, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('h', [0, (capY + R) / 2, 0], cx, cy, scale, pal.accentLabel, 14, 0);
+        drawLabel('R', [R * 0.36, -R * 0.35, 0], cx, cy, scale, pal.label, 14, -6);
+        break;
+      }
+
+      case 'torus-vol': {
+        const R = 0.88, tr = 0.36;
+        const uSteps = 28, vSteps = 16;
+        const [cr, cg, cb] = pal.faceBase;
+        for (let j = 0; j < vSteps; j += 2) {
+          const v = (j / vSteps) * Math.PI * 2;
+          ctx.beginPath();
+          for (let i = 0; i <= uSteps; i++) {
+            const u = (i / uSteps) * Math.PI * 2;
+            const x = (R + tr * Math.cos(v)) * Math.cos(u);
+            const y = tr * Math.sin(v);
+            const z = (R + tr * Math.cos(v)) * Math.sin(u);
+            const p = proj([x, y, z], cx, cy, scale);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = `rgba(${cr},${cg},${cb},${pal.dark ? 0.32 : 0.35})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+        for (let i = 0; i < uSteps; i += 2) {
+          const u = (i / uSteps) * Math.PI * 2;
+          ctx.beginPath();
+          for (let j = 0; j <= vSteps; j++) {
+            const v = (j / vSteps) * Math.PI * 2;
+            const x = (R + tr * Math.cos(v)) * Math.cos(u);
+            const y = tr * Math.sin(v);
+            const z = (R + tr * Math.cos(v)) * Math.sin(u);
+            const p = proj([x, y, z], cx, cy, scale);
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = pal.stroke;
+          ctx.globalAlpha = 0.42;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        drawLine3D([0, 0, 0], [R, 0, 0], cx, cy, scale, pal.accent, 2.2);
+        drawLine3D([R, 0, 0], [R, tr, 0], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.2);
+        drawDot3D([R, 0, 0], cx, cy, scale, pal.accent, 3.2);
+        drawLabel('R', [R * 0.5, 0, 0], cx, cy, scale, pal.accentLabel, 0, 14);
+        drawLabel('r', [R, tr * 0.55, 0], cx, cy, scale, pal.accentLabel, 13, 0);
+        break;
+      }
+
+      case 'ellipsoid-vol': {
+        const a = 1.32, b = 0.82, c = 0.96;
+        const [cr, cg, cb] = pal.faceBase;
+        const drawEllipseCurve = (fn, strokeCol, width) => {
+          const N = 64;
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const t = (i / N) * Math.PI * 2;
+            const p = proj(fn(t), cx, cy, scale);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = width;
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawEllipseCurve(t => [a * Math.cos(t), 0, c * Math.sin(t)], pal.stroke, 1.9);
+        drawEllipseCurve(t => [a * Math.cos(t), b * Math.sin(t), 0], pal.stroke, 2.0);
+        drawEllipseCurve(t => [0, b * Math.sin(t), c * Math.cos(t)], `rgba(${cr},${cg},${cb},${pal.dark ? 0.35 : 0.45})`, 1.6);
+
+        drawLine3D([0, 0, 0], [a, 0, 0], cx, cy, scale, pal.accent, 2.2);
+        drawLine3D([0, 0, 0], [0, b, 0], cx, cy, scale, pal.accent, 2.2);
+        drawLine3D([0, 0, 0], [0, 0, c], cx, cy, scale, pal.accent, 2.2);
+        drawDot3D([0, 0, 0], cx, cy, scale, pal.accent, 3.5);
+        drawLabel('a', [a * 0.65, 0, 0], cx, cy, scale, pal.accentLabel, 0, 14);
+        drawLabel('b', [0, b * 0.65, 0], cx, cy, scale, pal.accentLabel, -13, 0);
+        drawLabel('c', [0, 0, c * 0.65], cx, cy, scale, pal.accentLabel, 13, 8);
+        break;
+      }
+
+      case 'prismoidal': {
+        const s1 = 1.05, s2 = 0.65, sm = (s1 + s2) / 2;
+        const y1 = -0.92, y2 = 0.92, ym = 0;
+        const verts = [
+          [-s1, y1, -s1 * 0.7], [s1, y1, -s1 * 0.7], [s1, y1, s1 * 0.7], [-s1, y1, s1 * 0.7],
+          [-s2, y2, -s2 * 0.7], [s2, y2, -s2 * 0.7], [s2, y2, s2 * 0.7], [-s2, y2, s2 * 0.7]
+        ];
+        const faces = [
+          [0, 1, 2, 3], [4, 7, 6, 5],
+          [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
+        ];
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, -1);
+
+        const mVerts = [
+          [-sm, ym, -sm * 0.7], [sm, ym, -sm * 0.7], [sm, ym, sm * 0.7], [-sm, ym, sm * 0.7]
+        ].map(v => proj(v, cx, cy, scale));
+        const [r, g, b] = pal.faceBase;
+        ctx.beginPath();
+        mVerts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.18 : 0.22})`;
+        ctx.fill();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawLine3D([1.28, y1, 0], [1.28, y2, 0], cx, cy, scale, pal.accent, 2.0, true);
+        drawLabel('L', [1.28, 0, 0], cx, cy, scale, pal.accentLabel, 13, 0);
+        drawLabel('A', [0, y1, 0], cx, cy, scale, pal.label, 0, 12, '1');
+        drawLabel('A', [0, ym, 0], cx, cy, scale, pal.accentLabel, 0, 0, 'm');
+        drawLabel('A', [0, y2, 0], cx, cy, scale, pal.label, 0, -10, '2');
+        break;
+      }
+    }
+  }
+
+  function loop() {
+    if (currentId) {
+      if (autoRotate && !isDragging) {
+        yaw += 0.0055;
+      }
+      renderScene();
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    yaw += dx * 0.01;
+    pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01));
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  const endDrag = () => { isDragging = false; };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (currentId) renderScene();
+    }).observe(canvas);
+  }
+
+  return {
+    start(id) {
+      currentId = id;
+      if (!rafId) loop();
+    },
+    stop() {
+      currentId = null;
+    },
+    reset() {
+      yaw = -0.58;
+      pitch = 0.36;
+    },
+    toggleAutoRotate() {
+      autoRotate = !autoRotate;
+      return autoRotate;
+    }
+  };
+})();
+
+/**
+ * =========================================================================
+ * 4. SLIDE DECK CONTROLLER, THEME & PWA LOGIC
+ * =========================================================================
+ */
+let activeFilter = 'all';
+let filteredSlides = [...ALL_SLIDES];
+let currentIndex = 0;
+
+const svgContainer = document.getElementById('svgContainer');
+const canvas3dWrapper = document.getElementById('canvas3dWrapper');
+const categoryBadge = document.getElementById('categoryBadge');
+const slideTitle = document.getElementById('slideTitle');
+const formulaOutput = document.getElementById('formulaOutput');
+const variableLegend = document.getElementById('variableLegend');
+const slideCounter = document.getElementById('slideCounter');
+const progressBarFill = document.getElementById('progressBarFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const slideContainer = document.getElementById('slideContainer');
+const themeColorMeta = document.getElementById('themeColorMeta');
+
+function renderMath(slide) {
+  if (window.katex && typeof window.katex.render === 'function') {
+    try {
+      window.katex.render(slide.latex, formulaOutput, {
+        displayMode: true,
+        throwOnError: false
+      });
+      return;
+    } catch (err) {
+      // Fallback below
+    }
+  }
+  formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
+}
+
+function renderSlide(direction = 'fade') {
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+
+  slideContainer.classList.remove('anim-next', 'anim-prev', 'anim-fade');
+  void slideContainer.offsetWidth;
+  slideContainer.classList.add(
+    direction === 'next' ? 'anim-next' : direction === 'prev' ? 'anim-prev' : 'anim-fade'
+  );
+
+  if (slide.category === '2d') {
+    categoryBadge.textContent = '2D PLANE GEOMETRY';
+    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase mb-2.5 sm:mb-3 nb-badge-2d';
+  } else {
+    categoryBadge.textContent = '3D SOLID MENSURATION';
+    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase mb-2.5 sm:mb-3 nb-badge-3d';
+  }
+
+  slideTitle.textContent = slide.title;
+  renderMath(slide);
+
+  variableLegend.innerHTML = slide.legend
+    .map(([sym, desc]) => `
+      <div class="flex items-baseline gap-2">
+        <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2rem]">${sym}</span>
+        <span class="nb-muted leading-snug">= ${desc}</span>
+      </div>
+    `)
+    .join('');
+
+  if (slide.category === '2d') {
+    Engine3D.stop();
+    canvas3dWrapper.classList.add('hidden');
+    svgContainer.classList.remove('hidden');
+    svgContainer.innerHTML = get2DSVG(slide.id);
+  } else {
+    svgContainer.classList.add('hidden');
+    canvas3dWrapper.classList.remove('hidden');
+    Engine3D.start(slide.id);
+  }
+
+  const total = filteredSlides.length;
+  slideCounter.textContent = `${currentIndex + 1} / ${total}`;
+  progressBarFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.disabled = currentIndex === total - 1;
+}
+
+function goNext() {
+  if (currentIndex < filteredSlides.length - 1) {
+    currentIndex++;
+    renderSlide('next');
+  }
+}
+
+function goPrev() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderSlide('prev');
+  }
+}
+
+function setFilter(filter) {
+  activeFilter = filter;
+  filteredSlides = filter === 'all'
+    ? [...ALL_SLIDES]
+    : ALL_SLIDES.filter(s => s.category === filter);
+  currentIndex = 0;
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.filter === filter);
+  });
+  document.getElementById('mobileFilterSelect').value = filter;
+  renderSlide('fade');
+}
+
+// ==================== OVERVIEW MODAL ====================
+const overviewModal = document.getElementById('overviewModal');
+const overviewContent = document.getElementById('overviewContent');
+
+function openOverview() {
+  const currentSlideId = filteredSlides[currentIndex]?.id;
+  const groups = [
+    { label: '2D Plane Geometry (18)', items: ALL_SLIDES.filter(s => s.category === '2d') },
+    { label: '3D Solid Mensuration (18)', items: ALL_SLIDES.filter(s => s.category === '3d') }
+  ];
+
+  overviewContent.innerHTML = groups.map(group => `
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-2.5">${group.label}</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        ${group.items.map(item => {
+          const globalNum = ALL_SLIDES.indexOf(item) + 1;
+          const isActive = item.id === currentSlideId;
+          return `
+            <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
+              <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
+              <span class="text-xs sm:text-sm font-semibold truncate">${item.title}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  overviewContent.querySelectorAll('.jump-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.jump;
+      let idx = filteredSlides.findIndex(s => s.id === targetId);
+      if (idx === -1) {
+        setFilter('all');
+        idx = filteredSlides.findIndex(s => s.id === targetId);
+      }
+      currentIndex = Math.max(0, idx);
+      closeOverview();
+      renderSlide('fade');
+    });
+  });
+
+  overviewModal.classList.remove('hidden');
+  overviewModal.classList.add('flex');
+}
+
+function closeOverview() {
+  overviewModal.classList.add('hidden');
+  overviewModal.classList.remove('flex');
+}
+
+// ==================== THEME ====================
+function applyTheme(mode) {
+  const html = document.documentElement;
+  const isDark = mode === 'dark';
+  html.classList.toggle('dark', isDark);
+  html.classList.toggle('light', !isDark);
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', isDark ? '#000000' : '#F7F6F2');
+  }
+  try { localStorage.setItem('formulas-theme', mode); } catch (e) {}
+  const slide = filteredSlides[currentIndex];
+  if (slide && slide.category === '2d') {
+    svgContainer.innerHTML = get2DSVG(slide.id);
+  }
+}
+
+// ==================== EVENTS ====================
+prevBtn.addEventListener('click', goPrev);
+nextBtn.addEventListener('click', goNext);
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+});
+document.getElementById('mobileFilterSelect').addEventListener('change', (e) => {
+  setFilter(e.target.value);
+});
+
+document.getElementById('overviewBtn').addEventListener('click', openOverview);
+document.getElementById('closeOverviewBtn').addEventListener('click', closeOverview);
+overviewModal.addEventListener('click', (e) => {
+  if (e.target === overviewModal) closeOverview();
+});
+
+document.getElementById('progressBarTrack').addEventListener('click', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const idx = Math.min(filteredSlides.length - 1, Math.floor(ratio * filteredSlides.length));
+  if (idx !== currentIndex) {
+    const dir = idx > currentIndex ? 'next' : 'prev';
+    currentIndex = idx;
+    renderSlide(dir);
+  }
+});
+
+document.getElementById('autoRotateBtn').addEventListener('click', (e) => {
+  const on = Engine3D.toggleAutoRotate();
+  e.currentTarget.textContent = `Rotate: ${on ? 'On' : 'Off'}`;
+});
+document.getElementById('resetViewBtn').addEventListener('click', () => Engine3D.reset());
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !overviewModal.classList.contains('hidden')) {
+    closeOverview();
+    return;
+  }
+  if (e.key === 'g' || e.key === 'G') {
+    if (overviewModal.classList.contains('hidden')) openOverview();
+    else closeOverview();
+    return;
+  }
+  if (!overviewModal.classList.contains('hidden')) return;
+
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    goNext();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goPrev();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    currentIndex = 0;
+    renderSlide('prev');
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    currentIndex = filteredSlides.length - 1;
+    renderSlide('next');
+  }
+});
+
+// Touch Swipe Navigation (ignores 3D canvas drag & horizontal formula scroll)
+let touchStartX = 0, touchStartY = 0;
+const stage = document.getElementById('slideStage');
+stage.addEventListener('touchstart', (e) => {
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display')) return;
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+stage.addEventListener('touchend', (e) => {
+  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display')) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) goNext();
+    else goPrev();
+  }
+}, { passive: true });
+
+// ==================== PWA INSTALL & SERVICE WORKER ====================
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.remove('hidden');
+  installBtn.classList.add('flex');
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.add('hidden');
+  installBtn.classList.remove('flex');
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  installBtn.classList.add('hidden');
+  installBtn.classList.remove('flex');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  let saved = 'light';
+  try { saved = localStorage.getItem('formulas-theme') || 'light'; } catch (e) {}
+  applyTheme(saved);
+  setFilter('all');
+});
+
+window.addEventListener('load', () => {
+  if (filteredSlides[currentIndex]) {
+    renderMath(filteredSlides[currentIndex]);
+  }
+});

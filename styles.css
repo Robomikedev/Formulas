@@ -1,0 +1,300 @@
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-alt: #EFECE6;
+  --surface-hover: #E6E2DA;
+  --border: #1C1C1C;
+  --border-muted: #CFCBC2;
+  --text: #161616;
+  --text-muted: #5C5B57;
+  --primary-bg: #1C1C1C;
+  --primary-text: #FFFFFF;
+  --primary-hover: #333333;
+  --badge-2d-bg: #E3E8FF;
+  --badge-2d-text: #1E1B4B;
+  --badge-3d-bg: #DCF5E5;
+  --badge-3d-text: #14532D;
+  --accent-text: #3730A3;
+  --progress-fill: #1C1C1C;
+  --modal-backdrop: rgba(22, 22, 22, 0.45);
+}
+
+html.dark {
+  --bg: #000000;
+  --surface: #0D0D0D;
+  --surface-alt: #161616;
+  --surface-hover: #222222;
+  --border: #3A3A3A;
+  --border-muted: #262626;
+  --text: #F2F2F2;
+  --text-muted: #9A9A9A;
+  --primary-bg: #F2F2F2;
+  --primary-text: #000000;
+  --primary-hover: #D4D4D4;
+  --badge-2d-bg: #1A1A1A;
+  --badge-2d-text: #E5E5E5;
+  --badge-3d-bg: #1A1A1A;
+  --badge-3d-text: #D4D4D4;
+  --accent-text: #E5E5E5;
+  --progress-fill: #F2F2F2;
+  --modal-backdrop: rgba(0, 0, 0, 0.72);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none !important;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.app-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Soft neo-brutalist surfaces: thin crisp outlines, zero shadows */
+.nb-bar {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+.nb-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+}
+
+.nb-well {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.nb-btn {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.nb-btn:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nb-btn-primary {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.08s ease;
+}
+
+.nb-btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.nb-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nb-btn:disabled,
+.nb-btn-primary:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.nb-pill {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.nb-seg {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.nb-seg-btn {
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nb-seg-btn:hover {
+  color: var(--text);
+}
+
+.nb-seg-btn.is-active {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.nb-badge-2d {
+  background-color: var(--badge-2d-bg);
+  color: var(--badge-2d-text);
+  border: 1px solid var(--border);
+}
+
+.nb-badge-3d {
+  background-color: var(--badge-3d-bg);
+  color: var(--badge-3d-text);
+  border: 1px solid var(--border);
+}
+
+.nb-muted {
+  color: var(--text-muted);
+}
+
+.nb-accent {
+  color: var(--accent-text);
+}
+
+.nb-select {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+
+.nb-modal-backdrop {
+  background-color: var(--modal-backdrop);
+}
+
+.nb-jump {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nb-jump:hover {
+  background-color: var(--surface-alt);
+  border-color: var(--border);
+}
+
+.nb-jump.is-active {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+}
+
+.nb-jump-num {
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+}
+
+.nb-jump.is-active .nb-jump-num {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Slide enter animations */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-next { animation: slideInRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-prev { animation: slideInLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-fade { animation: fadeIn 0.18s ease-out forwards; }
+
+/* Responsive KaTeX & Fallback Math Typography */
+.formula-display .katex {
+  font-size: clamp(1.25rem, 4.4vw, 2.55rem);
+  line-height: 1.35;
+}
+.formula-display .katex-display {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .formula-display .katex {
+    font-size: clamp(1.65rem, 2.6vw, 2.75rem);
+  }
+}
+
+.math-fallback {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-size: clamp(1.3rem, 4.4vw, 2.55rem);
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.18em;
+}
+.math-var { font-style: italic; }
+.math-op { font-style: normal; margin: 0 0.14em; }
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.16em;
+  font-size: 0.82em;
+  line-height: 1.1;
+}
+.math-frac .num { padding: 0 0.22em 0.12em; border-bottom: 1.5px solid currentColor; }
+.math-frac .den { padding: 0.14em 0.22em 0; }
+.math-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.08em; }
+.math-sqrt-sign { font-size: 1.18em; line-height: 1; margin-right: -0.05em; transform: translateY(0.06em); }
+.math-sqrt-body { border-top: 1.5px solid currentColor; padding: 0.06em 0.18em 0 0.12em; }
+.math-sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
+.math-sub { font-size: 0.62em; vertical-align: sub; line-height: 0; }
+
+/* SVG mathematical typography */
+.svg-label {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  user-select: none;
+}
+.svg-label-upright {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  user-select: none;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 999px; }
