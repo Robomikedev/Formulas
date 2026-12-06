@@ -321,18 +321,46 @@ if (window.FormulaRegistry) {
  */
 function get2DSVG(id) {
   const dark = document.documentElement.classList.contains('dark');
+  const meta = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : null;
+  const measure = (meta && meta.measure) ? meta.measure : 'area';
+
   const stroke = dark ? '#EAEAEA' : '#1C1C1C';
-  const fill = dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(28, 28, 28, 0.04)';
-  const fillHighlight = dark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(67, 56, 202, 0.16)';
   const accent = dark ? '#BDBDBD' : '#4338CA';
   const aux = dark ? '#666666' : '#7A7872';
   const bgHole = dark ? '#0D0D0D' : '#FFFFFF';
   const labelColor = dark ? '#F5F5F5' : '#161616';
 
+  const hatchId = `areaHatch-${id}`;
+  const hatchStrongId = `areaHatchStrong-${id}`;
+  const hatchBg = dark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(67, 56, 202, 0.09)';
+  const hatchLine = dark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(67, 56, 202, 0.24)';
+  const hatchStrongBg = dark ? 'rgba(255, 255, 255, 0.13)' : 'rgba(67, 56, 202, 0.17)';
+  const hatchStrongLine = dark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(67, 56, 202, 0.34)';
+
+  const fill = measure === 'area'
+    ? `url(#${hatchId})`
+    : measure === 'perimeter'
+      ? 'none'
+      : (dark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(28, 28, 28, 0.025)');
+
+  const fillHighlight = measure === 'area'
+    ? `url(#${hatchStrongId})`
+    : (dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(67, 56, 202, 0.14)');
+
   const vc = (v, fb = accent) => (window.VarColors ? window.VarColors.getColor(id, v, fb) : fb);
 
   const wrap = (inner) => `
     <svg viewBox="0 0 560 420" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
+      <defs>
+        <pattern id="${hatchId}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="${hatchBg}"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="${hatchLine}" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="${hatchStrongId}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="${hatchStrongBg}"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="${hatchStrongLine}" stroke-width="2"/>
+        </pattern>
+      </defs>
       ${inner}
     </svg>`;
 
@@ -636,15 +664,19 @@ const Engine3D = (() => {
     };
   }
 
-  function getPalette() {
+  function getPalette(measure = 'volume') {
     const dark = document.documentElement.classList.contains('dark');
+    const isSurface = measure === 'surface-area' || measure === 'lateral-area';
     return {
       stroke: dark ? '#EAEAEA' : '#1C1C1C',
       hidden: dark ? 'rgba(160, 160, 160, 0.34)' : 'rgba(92, 91, 87, 0.38)',
-      accent: dark ? '#BDBDBD' : '#4338CA',
-      faceBase: dark ? [245, 245, 245] : [67, 56, 202],
+      accent: dark ? '#BDBDBD' : (isSurface ? '#059669' : '#4338CA'),
+      faceBase: dark
+        ? (isSurface ? [230, 230, 230] : [200, 200, 200])
+        : (isSurface ? [16, 185, 129] : [67, 56, 202]),
       label: dark ? '#F5F5F5' : '#161616',
       accentLabel: dark ? '#D4D4D4' : '#3730A3',
+      isSurface,
       dark
     };
   }
@@ -719,9 +751,10 @@ const Engine3D = (() => {
       });
       ctx.closePath();
       const isHL = info.idx === highlightFaceIdx;
+      const boost = pal.isSurface ? 0.08 : 0.02;
       const shade = pal.dark
-        ? Math.max(0.03, Math.min(0.14, 0.06 + info.ny * 0.04 + (info.front ? 0.03 : -0.01)))
-        : Math.max(0.05, Math.min(0.24, 0.10 + info.ny * 0.07 + (info.front ? 0.04 : -0.02)));
+        ? Math.max(0.04, Math.min(0.24, 0.07 + boost + info.ny * 0.04 + (info.front ? 0.04 : -0.01)))
+        : Math.max(0.07, Math.min(0.32, 0.12 + boost + info.ny * 0.07 + (info.front ? 0.05 : -0.02)));
       ctx.fillStyle = isHL
         ? `rgba(${r},${g},${b},${pal.dark ? 0.22 : 0.24})`
         : `rgba(${r},${g},${b},${shade})`;
@@ -845,7 +878,8 @@ const Engine3D = (() => {
 
     const cx = W / 2, cy = H / 2 - 4;
     const scale = Math.min(W, H) * 0.28;
-    const pal = getPalette();
+    const meta3d = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(currentId) : null;
+    const pal = getPalette(meta3d ? meta3d.measure : 'volume');
     const vc = (v, fb = pal.accentLabel) => (window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb);
 
     const drawLoop3D = (pts3, color, width = 2.4, dashed = false) => {
@@ -1282,6 +1316,35 @@ let draftShuffle = false;
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
 const categoryBadge = document.getElementById('categoryBadge');
+const measurePill = document.getElementById('measurePill');
+const measureSwatch = document.getElementById('measureSwatch');
+const measureLabel = document.getElementById('measureLabel');
+
+function updateMeasurePill(slide) {
+  if (!measurePill || !measureLabel || !measureSwatch || !slide) return;
+  const dark = document.documentElement.classList.contains('dark');
+  const m = slide.measure || (slide.category === '3d' ? 'volume' : 'area');
+  const labels = {
+    'area': 'Shaded: Area',
+    'perimeter': 'Boundary: Perimeter',
+    'length': 'Highlighted: Length',
+    'angle': 'Highlighted: Angle',
+    'volume': 'Shaded: Volume',
+    'surface-area': 'Shaded: Surface Area',
+    'lateral-area': 'Shaded: Lateral Area'
+  };
+  const colors = {
+    'area': dark ? '#A3A3A3' : '#4338CA',
+    'perimeter': dark ? '#EAEAEA' : '#1C1C1C',
+    'length': dark ? '#60A5FA' : '#2563EB',
+    'angle': dark ? '#FBBF24' : '#D97706',
+    'volume': dark ? '#A3A3A3' : '#4338CA',
+    'surface-area': dark ? '#E5E5E5' : '#059669',
+    'lateral-area': dark ? '#E5E5E5' : '#059669'
+  };
+  measureLabel.textContent = labels[m] || 'Shaded Region';
+  measureSwatch.style.backgroundColor = colors[m] || (dark ? '#A3A3A3' : '#4338CA');
+}
 const slideTitle = document.getElementById('slideTitle');
 const formulaBox = document.getElementById('formulaBox');
 const formulaOutput = document.getElementById('formulaOutput');
@@ -1747,10 +1810,12 @@ function refreshCurrentSlideColors() {
   if (!slide) return;
   renderMath(slide);
   renderBreakdown(slide);
+  updateMeasurePill(slide);
   renderLegend(slide);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
   }
+  updateMeasurePill(slide);
   if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
 
@@ -1917,6 +1982,7 @@ function renderSlide(direction = 'fade') {
   updateFlagUI();
   saveSessionState();
 
+  updateMeasurePill(slide);
   renderLegend(slide);
   renderSlideNotes(slide);
 
