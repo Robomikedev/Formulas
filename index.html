@@ -172,9 +172,14 @@
             <div id="breakdownOutput" class="breakdown-display flex items-center justify-center"></div>
           </div>
 
-          <!-- Study Mode Self-Check Bar -->
+          <!-- Recall Mode Self-Check Bar -->
           <div id="studyActions" class="hidden study-bar w-full px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span id="studyProgressText" class="text-xs font-semibold nb-muted">Mastered: 0 / 48</span>
+            <div class="flex items-center gap-2">
+              <span id="studyProgressText" class="text-xs font-semibold nb-muted">Got it: 0 / 48</span>
+              <button id="reviewQueuePill" type="button" class="hidden alt-tab">
+                Review Set (0)
+              </button>
+            </div>
             <div class="flex items-center gap-2 ml-auto">
               <button id="studyAgainBtn" class="nb-btn h-8 px-3 text-xs font-semibold">
                 Review Again
@@ -370,6 +375,48 @@
       </div>
 
       <div id="overviewContent" class="p-4 sm:p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== RECALL SESSION SUMMARY MODAL ==================== -->
+  <div id="recallSummaryModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-4">
+    <div class="nb-card w-full max-w-md p-5 space-y-4 anim-fade">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base sm:text-lg font-bold">Recall Round Complete</h3>
+        <button id="closeRecallSummaryBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close summary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="nb-well p-3 text-center">
+          <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Got It</p>
+          <p id="summaryGotItCount" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
+        </div>
+        <div class="nb-well p-3 text-center">
+          <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Review Set</p>
+          <p id="summaryReviewCount" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
+        </div>
+      </div>
+
+      <p id="summaryMessage" class="text-xs sm:text-sm nb-muted leading-relaxed"></p>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="summaryReviewMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
+          Review Missed Formulas
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="summaryRestartBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">
+            Restart Deck
+          </button>
+          <button id="summaryExitBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">
+            View Mode
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 

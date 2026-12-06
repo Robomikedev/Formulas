@@ -1265,6 +1265,8 @@ let currentIndex = 0;
 let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
+let reviewQueue = new Set();
+let inReviewQueueRound = false;
 let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
 let flaggedIds = new Set();
@@ -1308,6 +1310,15 @@ const studyActions = document.getElementById('studyActions');
 const studyProgressText = document.getElementById('studyProgressText');
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
+const reviewQueuePill = document.getElementById('reviewQueuePill');
+const recallSummaryModal = document.getElementById('recallSummaryModal');
+const closeRecallSummaryBtn = document.getElementById('closeRecallSummaryBtn');
+const summaryGotItCount = document.getElementById('summaryGotItCount');
+const summaryReviewCount = document.getElementById('summaryReviewCount');
+const summaryMessage = document.getElementById('summaryMessage');
+const summaryReviewMissedBtn = document.getElementById('summaryReviewMissedBtn');
+const summaryRestartBtn = document.getElementById('summaryRestartBtn');
+const summaryExitBtn = document.getElementById('summaryExitBtn');
 
 const flagBtn = document.getElementById('flagBtn');
 const flagBtnLabel = document.getElementById('flagBtnLabel');
@@ -1369,6 +1380,22 @@ function loadFlaggedState() {
 function saveFlaggedState() {
   try {
     localStorage.setItem('formulas-flagged', JSON.stringify([...flaggedIds]));
+  } catch (e) {}
+}
+
+function loadReviewQueue() {
+  try {
+    const raw = localStorage.getItem('formulas-review-queue');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) reviewQueue = new Set(parsed);
+    }
+  } catch (e) {}
+}
+
+function saveReviewQueue() {
+  try {
+    localStorage.setItem('formulas-review-queue', JSON.stringify([...reviewQueue]));
   } catch (e) {}
 }
 
@@ -1727,7 +1754,7 @@ function refreshCurrentSlideColors() {
   if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
 
-// ==================== STUDY MODE ====================
+// ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '') {
   studyModeBtn.classList.toggle('is-active', studyMode);
   studyModeBtn.setAttribute('aria-pressed', String(studyMode));
@@ -1741,9 +1768,14 @@ function updateStudyUI(statusMsg = '') {
   formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
   studyActions.classList.toggle('hidden', !isFormulaRevealed);
 
-  const extra = Math.max(0, filteredSlides.length - baseDeckCount);
-  const baseText = `Mastered: ${sessionMastered.size} / ${baseDeckCount}` + (extra > 0 ? ` (+${extra} queued)` : '');
+  const baseText = `Got it: ${sessionMastered.size} / ${baseDeckCount}`;
   studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
+
+  if (reviewQueuePill) {
+    const qSize = reviewQueue.size;
+    reviewQueuePill.textContent = `Review Set (${qSize})`;
+    reviewQueuePill.classList.toggle('hidden', qSize === 0 || inReviewQueueRound);
+  }
 
   const curSlide = filteredSlides[currentIndex];
   if (curSlide) {
@@ -1757,8 +1789,55 @@ function revealFormula() {
   updateStudyUI();
 }
 
+function openRecallSummary() {
+  if (!recallSummaryModal) return;
+  const reviewCount = reviewQueue.size;
+  summaryGotItCount.textContent = String(sessionMastered.size);
+  summaryReviewCount.textContent = String(reviewCount);
+
+  if (reviewCount > 0) {
+    summaryMessage.textContent = `You have ${reviewCount} formula${reviewCount === 1 ? '' : 's'} saved in your Review Set.`;
+    summaryReviewMissedBtn.textContent = `Review Missed (${reviewCount})`;
+    summaryReviewMissedBtn.classList.remove('hidden');
+  } else {
+    summaryMessage.textContent = 'Clean sweep! Every formula in this round was answered correctly.';
+    summaryReviewMissedBtn.classList.add('hidden');
+  }
+
+  recallSummaryModal.classList.remove('hidden');
+  recallSummaryModal.classList.add('flex');
+}
+
+function closeRecallSummary() {
+  if (!recallSummaryModal) return;
+  recallSummaryModal.classList.add('hidden');
+  recallSummaryModal.classList.remove('flex');
+}
+
+function startReviewQueueSession() {
+  if (reviewQueue.size === 0) {
+    showToast('Review Set is empty');
+    return;
+  }
+  closeRecallSummary();
+  studyMode = true;
+  inReviewQueueRound = true;
+  sessionMastered.clear();
+  const ids = [...reviewQueue];
+  filteredSlides = ALL_SLIDES.filter(s => ids.includes(s.id));
+  if (shuffleMode) filteredSlides = shuffleArray(filteredSlides);
+  baseDeckCount = filteredSlides.length;
+  currentIndex = 0;
+  isFormulaRevealed = false;
+  updateTopicTriggerUI();
+  renderSlide('up');
+  showToast(`Reviewing ${baseDeckCount} missed formula${baseDeckCount === 1 ? '' : 's'}`);
+}
+
 function toggleStudyMode() {
+  closeRecallSummary();
   studyMode = !studyMode;
+  inReviewQueueRound = false;
   sessionMastered.clear();
   const currentId = filteredSlides[currentIndex]?.id;
   filteredSlides = queryDeckSlides();
@@ -1767,35 +1846,41 @@ function toggleStudyMode() {
   currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
   isFormulaRevealed = !studyMode;
   renderSlide('fade');
+  showToast(studyMode ? 'Recall Mode: Tap to reveal' : 'View Mode');
 }
 
 function markReviewAgain() {
-  if (!studyMode || !isFormulaRevealed) return;
+  if (!studyMode) return;
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
   sessionMastered.delete(slide.id);
-
-  if (currentIndex === filteredSlides.length - 1) {
-    isFormulaRevealed = false;
-    updateStudyUI('Try again');
-    return;
-  }
-  filteredSlides.push(slide);
-  currentIndex++;
-  renderSlide('next');
-}
-
-function markGotIt() {
-  if (!studyMode || !isFormulaRevealed) return;
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  sessionMastered.add(slide.id);
+  reviewQueue.add(slide.id);
+  saveReviewQueue();
+  showToast(`Saved to Review Set (${reviewQueue.size})`);
 
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
     renderSlide('next');
   } else {
-    updateStudyUI(sessionMastered.size >= baseDeckCount ? 'All mastered!' : 'End of deck');
+    openRecallSummary();
+  }
+}
+
+function markGotIt() {
+  if (!studyMode) return;
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  sessionMastered.add(slide.id);
+  if (reviewQueue.has(slide.id)) {
+    reviewQueue.delete(slide.id);
+    saveReviewQueue();
+  }
+
+  if (currentIndex < filteredSlides.length - 1) {
+    currentIndex++;
+    renderSlide('up');
+  } else {
+    openRecallSummary();
   }
 }
 
@@ -1804,11 +1889,14 @@ function renderSlide(direction = 'fade') {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
 
-  slideContainer.classList.remove('anim-next', 'anim-prev', 'anim-fade');
+  slideContainer.classList.remove('anim-next', 'anim-prev', 'anim-fade', 'anim-up', 'anim-down');
   void slideContainer.offsetWidth;
-  slideContainer.classList.add(
-    direction === 'next' ? 'anim-next' : direction === 'prev' ? 'anim-prev' : 'anim-fade'
-  );
+  const animClass = direction === 'next' ? 'anim-next'
+    : direction === 'prev' ? 'anim-prev'
+    : direction === 'up' ? 'anim-up'
+    : direction === 'down' ? 'anim-down'
+    : 'anim-fade';
+  slideContainer.classList.add(animClass);
 
   const primaryTopic = (slide.topics && slide.topics[0] && window.FormulaRegistry)
     ? window.FormulaRegistry.getTopicLabel(slide.topics[0]).toUpperCase()
@@ -2147,6 +2235,32 @@ studyModeBtn.addEventListener('click', toggleStudyMode);
 formulaBox.addEventListener('click', revealFormula);
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
+if (reviewQueuePill) reviewQueuePill.addEventListener('click', startReviewQueueSession);
+if (closeRecallSummaryBtn) closeRecallSummaryBtn.addEventListener('click', closeRecallSummary);
+if (recallSummaryModal) {
+  recallSummaryModal.addEventListener('click', (e) => {
+    if (e.target === recallSummaryModal) closeRecallSummary();
+  });
+}
+if (summaryReviewMissedBtn) summaryReviewMissedBtn.addEventListener('click', startReviewQueueSession);
+if (summaryRestartBtn) {
+  summaryRestartBtn.addEventListener('click', () => {
+    closeRecallSummary();
+    inReviewQueueRound = false;
+    sessionMastered.clear();
+    filteredSlides = queryDeckSlides();
+    baseDeckCount = filteredSlides.length;
+    currentIndex = 0;
+    isFormulaRevealed = false;
+    renderSlide('fade');
+  });
+}
+if (summaryExitBtn) {
+  summaryExitBtn.addEventListener('click', () => {
+    closeRecallSummary();
+    if (studyMode) toggleStudyMode();
+  });
+}
 
 flagBtn.addEventListener('click', toggleFlagCurrent);
 if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
@@ -2279,21 +2393,48 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Touch Swipe Navigation (will be upgraded with Recall swipe-left / swipe-up in Step 3)
-let touchStartX = 0, touchStartY = 0;
+// Touch Swipe Navigation (View Mode: Left/Right | Recall Mode: Swipe Left = Review Set, Swipe Up = Got It & Next)
+let touchStartX = 0, touchStartY = 0, touchStartScrollTop = 0;
 const stage = document.getElementById('slideStage');
 stage.addEventListener('touchstart', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#detailCard')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
   touchStartX = e.changedTouches[0].clientX;
   touchStartY = e.changedTouches[0].clientY;
+  touchStartScrollTop = stage.scrollTop;
 }, { passive: true });
+
 stage.addEventListener('touchend', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('.formula-display') || e.target.closest('#detailCard')) return;
+  if (e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-    if (dx < 0) goNext();
-    else goPrev();
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+
+  if (studyMode) {
+    // Swipe Left -> Add to Review Set & advance
+    if (dx < -55 && absX > absY * 1.25) {
+      markReviewAgain();
+      return;
+    }
+    // Swipe Up -> Got It & step to next formula (when not actively scrolling down long content)
+    const atBottom = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 8;
+    if (dy < -55 && absY > absX * 1.25 && (atBottom || stage.scrollHeight <= stage.clientHeight + 8)) {
+      markGotIt();
+      return;
+    }
+    // Swipe Down -> Go back to previous formula (when at top)
+    if (dy > 55 && absY > absX * 1.25 && touchStartScrollTop <= 4 && stage.scrollTop <= 4) {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderSlide('down');
+      }
+      return;
+    }
+  } else {
+    if (absX > 50 && absX > absY * 1.35) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
   }
 }, { passive: true });
 
@@ -2340,6 +2481,7 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadFlaggedState();
+  loadReviewQueue();
 
   if (window.VarColors) {
     window.VarColors.load();

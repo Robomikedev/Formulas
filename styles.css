@@ -736,3 +736,14 @@ html.dark .qs-flag-btn.is-flagged {
   opacity: 0.45;
   cursor: not-allowed;
 }
+/* === RECALL GESTURE ANIMATIONS === */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-up { animation: slideInUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-down { animation: slideInDown 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
