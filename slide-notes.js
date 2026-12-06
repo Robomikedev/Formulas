@@ -4,6 +4,10 @@ window.SLIDE_NOTES = {
     intuition: 'Any triangle is exactly half of a parallelogram with the same base b and perpendicular height h.',
     trap: 'Use the perpendicular altitude h, not a slanted side length.'
   },
+  'triangle-semiperimeter': {
+    intuition: 'Adding all three sides gives the full perimeter P = a + b + c; dividing by 2 yields the semi-perimeter s used in Heron and inradius formulas.',
+    trap: 'Do not forget to divide by 2 before plugging s into Heron\'s Formula.'
+  },
   'heron': {
     intuition: 'Eliminates the height by expressing altitude purely in terms of the three side lengths via the Law of Cosines.',
     trap: 'Remember s is the semi-perimeter (half the perimeter), not the full perimeter.'
@@ -263,6 +267,10 @@ window.SLIDE_NOTES = {
         extraLegend: [['d', 'base diameter (2r)']]
       }
     ]
+  },
+  'cone-slant-height': {
+    intuition: 'The base radius r and perpendicular height h form a right triangle whose hypotenuse is the cone\'s slant height l.',
+    trap: 'Use slant height l for lateral surface area and vertical height h for cone volume.'
   },
   'cone-sa': {
     intuition: 'Unrolling the cone forms a circular sector of radius l and arc length 2*pi*r, giving lateral area (1/2)(2*pi*r)l = pi*r*l, plus base pi*r^2.',

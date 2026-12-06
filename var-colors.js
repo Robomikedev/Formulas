@@ -18,7 +18,8 @@ window.VarColors = (() => {
   const SLIDE_MAPS = {
     // 2D Geometry
     'triangle-area':        { b: 'c1', h: 'c2' },
-    'heron':                { a: 'c1', b: 'c2', c: 'c3', s: 'c4' },
+        'heron':                { a: 'c1', b: 'c2', c: 'c3', s: 'c4' },
+    'triangle-semiperimeter':{ a: 'c1', b: 'c2', c: 'c3', s: 'c4' },
     'triangle-sas':         { a: 'c1', b: 'c2', 'θ': 'c3' },
     'equilateral-triangle': { a: 'c1', h: 'c2' },
     'pythagorean':          { a: 'c1', b: 'c2', c: 'c3' },
@@ -46,7 +47,8 @@ window.VarColors = (() => {
     'cylinder-sa':          { r: 'c1', h: 'c2' },
     'pyramid-vol':          { B: 'c1', h: 'c2', P: 'c3', l: 'c4' },
     'cone-vol':             { r: 'c1', h: 'c2', d: 'c1' },
-    'cone-sa':              { r: 'c1', h: 'c2', l: 'c3' },
+        'cone-sa':              { r: 'c1', l: 'c3' },
+    'cone-slant-height':    { r: 'c1', h: 'c2', l: 'c3' },
     'frustum-cone-vol':     { R: 'c1', r: 'c2', h: 'c3', l: 'c4' },
     'frustum-pyramid-vol':  { B_1: 'c1', B_2: 'c2', h: 'c3', P_1: 'c1', P_2: 'c2', l: 'c4' },
     'sphere-vol':           { r: 'c1', d: 'c1' },

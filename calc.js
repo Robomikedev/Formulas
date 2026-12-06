@@ -25,6 +25,21 @@ window.FormulaCalc = (() => {
         ? [{ label: 'Area (A)', value: 0.5 * b * h }]
         : { error: 'Enter positive values for b and h.' }
     },
+    'triangle-semiperimeter': {
+      inputs: [
+        { key: 'a', label: 'a', desc: 'side a', sample: 5 },
+        { key: 'b', label: 'b', desc: 'side b', sample: 6 },
+        { key: 'c', label: 'c', desc: 'side c', sample: 7 }
+      ],
+      compute: ({ a, b, c }) => {
+        if (!pos(a, b, c)) return { error: 'Enter positive side lengths.' };
+        if (a + b <= c || a + c <= b || b + c <= a) return { error: 'Sides violate the triangle inequality.' };
+        return [
+          { label: 'Semi-perimeter (s)', value: (a + b + c) / 2 },
+          { label: 'Perimeter (P)', value: a + b + c }
+        ];
+      }
+    },
     'heron': {
       inputs: [
         { key: 'a', label: 'a', desc: 'side a', sample: 5 },
@@ -323,17 +338,25 @@ window.FormulaCalc = (() => {
     'cone-sa': {
       inputs: [
         { key: 'r', label: 'r', desc: 'radius', sample: 3 },
-        { key: 'h', label: 'h', desc: 'height', sample: 4 }
+        { key: 'l', label: 'l', desc: 'slant height', sample: 5 }
       ],
-      compute: ({ r, h }) => {
-        if (!pos(r, h)) return { error: 'Enter positive radius and height.' };
-        const l = Math.hypot(r, h);
+      compute: ({ r, l }) => {
+        if (!pos(r, l)) return { error: 'Enter positive radius and slant height.' };
+        if (l <= r) return { error: 'Slant height l must be greater than base radius r.' };
         return [
           { label: 'Total SA', value: PI * r * (r + l) },
-          { label: 'Lateral SA', value: PI * r * l },
-          { label: 'Slant (l)', value: l }
+          { label: 'Lateral SA', value: PI * r * l }
         ];
       }
+    },
+    'cone-slant-height': {
+      inputs: [
+        { key: 'r', label: 'r', desc: 'radius', sample: 3 },
+        { key: 'h', label: 'h', desc: 'height', sample: 4 }
+      ],
+      compute: ({ r, h }) => pos(r, h)
+        ? [{ label: 'Slant Height (l)', value: Math.hypot(r, h) }]
+        : { error: 'Enter positive radius and height.' }
     },
     'frustum-cone-vol': {
       inputs: [

@@ -33,8 +33,8 @@ window.ExtraSlides = (() => {
       id: 'triangle-inradius',
       category: '2d',
       title: 'Inradius of a Triangle',
-      latex: String.raw`r = \frac{A}{s},\quad s = \frac{a+b+c}{2}`,
-      fallbackHtml: `<span class="math-var">r</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">A</span></span><span class="den"><span class="math-var">s</span></span></span><span class="math-op">,</span>&nbsp;<span class="math-var">s</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span>+<span class="math-var">c</span></span><span class="den">2</span></span>`,
+      latex: String.raw`r = \frac{A}{s}`,
+      fallbackHtml: `<span class="math-var">r</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">A</span></span><span class="den"><span class="math-var">s</span></span></span>`,
       legend: [['r', 'radius of the inscribed circle'], ['A', 'area of the triangle'], ['s', 'semi-perimeter']]
     },
     {

@@ -47,7 +47,8 @@
   window.FormulaRegistry.registerMeta({
     // 2D Plane Geometry
     'triangle-area':        { subject: 'math', topics: ['triangles'],            measure: 'area' },
-    'heron':                { subject: 'math', topics: ['triangles'],            measure: 'area' },
+        'heron':                { subject: 'math', topics: ['triangles'],            measure: 'area' },
+    'triangle-semiperimeter':{ subject: 'math', topics: ['triangles'],           measure: 'perimeter' },
     'triangle-sas':         { subject: 'math', topics: ['triangles'],            measure: 'area' },
     'equilateral-triangle': { subject: 'math', topics: ['triangles'],            measure: 'area' },
     'pythagorean':          { subject: 'math', topics: ['triangles'],            measure: 'length' },
@@ -86,7 +87,8 @@
 
     'pyramid-vol':          { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
     'cone-vol':             { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
-    'cone-sa':              { subject: 'math', topics: ['pyramids-cones'],       measure: 'surface-area' },
+        'cone-sa':              { subject: 'math', topics: ['pyramids-cones'],       measure: 'surface-area' },
+    'cone-slant-height':    { subject: 'math', topics: ['pyramids-cones'],       measure: 'length' },
     'frustum-cone-vol':     { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
     'frustum-pyramid-vol':  { subject: 'math', topics: ['pyramids-cones'],       measure: 'volume' },
 

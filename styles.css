@@ -235,9 +235,21 @@ html.dark .nb-btn.is-flagged {
 .formula-box {
   position: relative;
   min-height: 96px;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   transition: background-color 0.14s ease;
+}
+
+.formula-display,
+.breakdown-display {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transform-origin: center center;
+}
+
+#breakdownStrip {
+  overflow: hidden;
 }
 
 .formula-box.is-masked {

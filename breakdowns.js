@@ -1,6 +1,10 @@
 window.FormulaBreakdowns = (() => {
   const DATA = {
     // ==================== 2D PLANE GEOMETRY ====================
+    'triangle-semiperimeter': {
+      latex: String.raw`\frac{1}{2} \times \underbrace{(a + b + c)}_{\text{triangle perimeter } P}`,
+      fallback: '1/2 × triangle perimeter (a + b + c)'
+    },
     'triangle-area': {
       latex: String.raw`\frac{1}{2} \times \underbrace{bh}_{\text{parallelogram area}}`,
       fallback: '1/2 × (base × height of bounding parallelogram)'
@@ -134,6 +138,10 @@ window.FormulaBreakdowns = (() => {
     'cone-vol': {
       latex: String.raw`\frac{1}{3} \times \underbrace{(\pi r^2)}_{\text{circle base}} \times \underbrace{h}_{\text{height}}`,
       fallback: '1/3 × bounding cylinder (πr² × h)'
+    },
+    'cone-slant-height': {
+      latex: String.raw`\sqrt{\underbrace{r^2}_{\text{base leg}^2} + \underbrace{h^2}_{\text{height leg}^2}}`,
+      fallback: 'Pythagorean hypotenuse of radius r and height h'
     },
     'cone-sa': {
       latex: String.raw`\underbrace{(\pi r^2)}_{\text{circle base}} + \underbrace{\left(\frac{1}{2} \cdot 2\pi r \cdot l\right)}_{\text{lateral wall } \pi rl}`,

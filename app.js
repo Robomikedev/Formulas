@@ -17,9 +17,17 @@ const ALL_SLIDES = [
     id: 'heron',
     category: '2d',
     title: "Heron's Formula (Triangle)",
-    latex: String.raw`A = \sqrt{s(s-a)(s-b)(s-c)},\quad s = \frac{a+b+c}{2}`,
-    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">s</span>(<span class="math-var">s</span>&minus;<span class="math-var">a</span>)(<span class="math-var">s</span>&minus;<span class="math-var">b</span>)(<span class="math-var">s</span>&minus;<span class="math-var">c</span>)</span></span><span class="math-op">,</span>&nbsp;<span class="math-var">s</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span>+<span class="math-var">c</span></span><span class="den">2</span></span>`,
+    latex: String.raw`A = \sqrt{s(s-a)(s-b)(s-c)}`,
+    fallbackHtml: `<span class="math-var">A</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">s</span>(<span class="math-var">s</span>&minus;<span class="math-var">a</span>)(<span class="math-var">s</span>&minus;<span class="math-var">b</span>)(<span class="math-var">s</span>&minus;<span class="math-var">c</span>)</span></span>`,
     legend: [['a, b, c', 'lengths of the three sides'], ['s', 'semi-perimeter of the triangle']]
+  },
+  {
+    id: 'triangle-semiperimeter',
+    category: '2d',
+    title: 'Semi-Perimeter of a Triangle',
+    latex: String.raw`s = \frac{a + b + c}{2}`,
+    fallbackHtml: `<span class="math-var">s</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span>+<span class="math-var">c</span></span><span class="den">2</span></span>`,
+    legend: [['a, b, c', 'lengths of the three sides'], ['s', 'semi-perimeter (half the perimeter)']]
   },
   {
     id: 'triangle-sas',
@@ -227,9 +235,17 @@ const ALL_SLIDES = [
     id: 'cone-sa',
     category: '3d',
     title: 'Surface Area of a Right Circular Cone',
-    latex: String.raw`SA = \pi r(r + l),\quad l = \sqrt{r^2 + h^2}`,
-    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>&pi;<span class="math-var">r</span>(<span class="math-var">r</span>+<span class="math-var">l</span>)<span class="math-op">,</span>&nbsp;<span class="math-var">l</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">r</span><sup class="math-sup">2</sup>+<span class="math-var">h</span><sup class="math-sup">2</sup></span></span>`,
-    legend: [['r', 'base radius'], ['l', 'slant height'], ['h', 'perpendicular height']]
+    latex: String.raw`SA = \pi r(r + l)`,
+    fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>&pi;<span class="math-var">r</span>(<span class="math-var">r</span>+<span class="math-var">l</span>)`,
+    legend: [['r', 'base radius'], ['l', 'slant height along the cone wall']]
+  },
+  {
+    id: 'cone-slant-height',
+    category: '3d',
+    title: 'Slant Height of a Cone',
+    latex: String.raw`l = \sqrt{r^2 + h^2}`,
+    fallbackHtml: `<span class="math-var">l</span><span class="math-op">=</span><span class="math-sqrt"><span class="math-sqrt-sign">&radic;</span><span class="math-sqrt-body"><span class="math-var">r</span><sup class="math-sup">2</sup>+<span class="math-var">h</span><sup class="math-sup">2</sup></span></span>`,
+    legend: [['l', 'slant height'], ['r', 'base radius'], ['h', 'perpendicular height']]
   },
   {
     id: 'frustum-cone-vol',
@@ -383,7 +399,8 @@ function get2DSVG(id) {
       `);
     }
 
-    case 'heron': {
+    case 'heron':
+    case 'triangle-semiperimeter': {
       const ca = vc('a'), cb = vc('b'), cc = vc('c');
       return wrap(`
         <polygon points="90,340 470,340 215,80" fill="${fill}" stroke="none"/>
@@ -965,15 +982,18 @@ const Engine3D = (() => {
       }
 
       case 'cone-vol':
-      case 'cone-sa': {
+      case 'cone-sa':
+      case 'cone-slant-height': {
         const cr = vc('r'), ch = vc('h'), cl = vc('l');
         drawLatheSolid(-0.95, 0.98, 1.15, 0, cx, cy, scale, pal);
-        drawLine3D([0, -0.95, 0], [0, 1.15, 0], cx, cy, scale, ch, 2.2, true);
         drawLine3D([0, -0.95, 0], [0.98, -0.95, 0], cx, cy, scale, cr, 2.6);
         drawDot3D([0, -0.95, 0], cx, cy, scale, cr, 3.3);
         drawLabel('r', [0.49, -0.95, 0], cx, cy, scale, cr, 0, 14);
-        drawLabel('h', [0, 0.1, 0], cx, cy, scale, ch, -14, 0);
-        if (currentId === 'cone-sa') {
+        if (currentId !== 'cone-sa') {
+          drawLine3D([0, -0.95, 0], [0, 1.15, 0], cx, cy, scale, ch, 2.3, true);
+          drawLabel('h', [0, 0.1, 0], cx, cy, scale, ch, -14, 0);
+        }
+        if (currentId === 'cone-sa' || currentId === 'cone-slant-height') {
           drawLine3D([0.98, -0.95, 0], [0, 1.15, 0], cx, cy, scale, cl, 2.8);
           drawLabel('l', [0.55, 0.15, 0], cx, cy, scale, cl, 14, -6);
         }
@@ -1836,6 +1856,39 @@ function getSlideMeta(slide) {
   return (window.SLIDE_NOTES && slide && window.SLIDE_NOTES[slide.id]) ? window.SLIDE_NOTES[slide.id] : null;
 }
 
+function fitMathToBox(boxEl, innerEl) {
+  if (!boxEl || !innerEl || boxEl.classList.contains('hidden')) return;
+  const target = innerEl.querySelector('.katex') || innerEl.querySelector('.math-fallback') || innerEl;
+  target.style.fontSize = '';
+  innerEl.style.transform = '';
+
+  const style = getComputedStyle(boxEl);
+  const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+  const availW = boxEl.clientWidth - padX - 4;
+  if (availW <= 40) return;
+
+  const contentW = innerEl.scrollWidth;
+  if (contentW > availW) {
+    const ratio = (availW / contentW) * 0.96;
+    const basePx = parseFloat(getComputedStyle(target).fontSize) || 24;
+    const nextPx = Math.max(12, basePx * ratio);
+    target.style.fontSize = `${nextPx.toFixed(2)}px`;
+
+    const afterW = innerEl.scrollWidth;
+    if (afterW > availW) {
+      const scale = Math.max(0.55, (availW / afterW) * 0.97);
+      innerEl.style.transform = `scale(${scale.toFixed(3)})`;
+    }
+  }
+}
+
+function fitAllMath() {
+  requestAnimationFrame(() => {
+    fitMathToBox(formulaBox, formulaOutput);
+    fitMathToBox(breakdownStrip, breakdownOutput);
+  });
+}
+
 function renderMath(slide) {
   if (!slide) return;
   if (window.katex && typeof window.katex.render === 'function') {
@@ -1845,11 +1898,13 @@ function renderMath(slide) {
         throwOnError: false
       });
       if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
+      fitAllMath();
       return;
     } catch (err) {}
   }
   formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
   if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
+  fitAllMath();
 }
 
 function renderBreakdown(slide) {
@@ -1876,10 +1931,12 @@ function renderBreakdown(slide) {
         throwOnError: false
       });
       if (window.VarColors) window.VarColors.colorizeFormula(breakdownOutput, slide.id);
+      fitAllMath();
       return;
     } catch (e) {}
   }
   breakdownOutput.innerHTML = `<span class="breakdown-fallback">${bd.fallback}</span>`;
+  fitAllMath();
 }
 
 function renderLegend(slide) {
@@ -2757,10 +2814,23 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+if (typeof ResizeObserver !== 'undefined') {
+  const mathRO = new ResizeObserver(() => fitAllMath());
+  if (formulaBox) mathRO.observe(formulaBox);
+  if (breakdownStrip) mathRO.observe(breakdownStrip);
+}
+
+window.addEventListener('resize', fitAllMath);
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(fitAllMath);
+}
+
 window.addEventListener('load', () => {
   const slide = filteredSlides[currentIndex];
   if (slide) {
     renderMath(slide);
     renderBreakdown(slide);
+    fitAllMath();
   }
 });
