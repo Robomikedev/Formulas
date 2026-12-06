@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v18';
+const CACHE_NAME = 'formulas-v19';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -46,7 +46,12 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(() => {
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return cached;
+        });
       return cached || fetchPromise;
     })
   );

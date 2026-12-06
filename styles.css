@@ -804,3 +804,32 @@ html.dark .qs-flag-btn.is-flagged {
 .prob-step-latex .katex {
   font-size: 1rem;
 }
+/* === MOBILE & TABLET POLISH === */
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+
+.topic-modal-footer {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #slideStage {
+    overflow-y: auto !important;
+  }
+  #slideContainer {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #slideContainer > section:first-child {
+    height: 62dvh !important;
+    min-height: 200px !important;
+  }
+  .right-pane {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+}

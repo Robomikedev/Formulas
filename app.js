@@ -1520,6 +1520,7 @@ const summaryMessage = document.getElementById('summaryMessage');
 const summaryReviewMissedBtn = document.getElementById('summaryReviewMissedBtn');
 const summaryRestartBtn = document.getElementById('summaryRestartBtn');
 const summaryExitBtn = document.getElementById('summaryExitBtn');
+const summarySolveBtn = document.getElementById('summarySolveBtn');
 
 const flagBtn = document.getElementById('flagBtn');
 const flagBtnLabel = document.getElementById('flagBtnLabel');
@@ -1616,6 +1617,10 @@ function saveSessionState() {
 function updateTopicTriggerUI() {
   if (!topicTriggerLabel) return;
   const count = baseDeckCount;
+  if (inReviewQueueRound) {
+    topicTriggerLabel.textContent = `Review Set (${count})`;
+    return;
+  }
   if (flaggedOnly) {
     topicTriggerLabel.textContent = `Flagged (${count})`;
     return;
@@ -1700,6 +1705,7 @@ function renderTopicPicker() {
   });
 
   const flaggedCount = flaggedIds.size;
+  const reviewCount = reviewQueue.size;
   let html = `
     <div>
       <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Quick Set</p>
@@ -1707,6 +1713,10 @@ function renderTopicPicker() {
         <button type="button" id="pickFlaggedChip" class="topic-chip ${draftFlaggedOnly ? 'is-selected' : ''}" ${flaggedCount === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
           <span>&#9733; Flagged Only</span>
           <span class="topic-chip-count">${flaggedCount}</span>
+        </button>
+        <button type="button" id="pickReviewSetChip" class="topic-chip" ${reviewCount === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
+          <span>&#8634; Review Set</span>
+          <span class="topic-chip-count">${reviewCount}</span>
         </button>
       </div>
     </div>
@@ -1741,6 +1751,14 @@ function renderTopicPicker() {
       draftFlaggedOnly = !draftFlaggedOnly;
       if (draftFlaggedOnly) draftTopics = [];
       renderTopicPicker();
+    });
+  }
+
+  const reviewSetChip = document.getElementById('pickReviewSetChip');
+  if (reviewSetChip && reviewCount > 0) {
+    reviewSetChip.addEventListener('click', () => {
+      closeTopicModal();
+      startReviewQueueSession();
     });
   }
 
@@ -1787,6 +1805,7 @@ function closeTopicModal() {
 }
 
 function applyDeckSelection({ topics = [], onlyFlagged = false, doShuffle = shuffleMode, targetSlideId = null } = {}) {
+  inReviewQueueRound = false;
   selectedTopics = [...topics];
   flaggedOnly = onlyFlagged && flaggedIds.size > 0;
   shuffleMode = doShuffle;
@@ -2006,6 +2025,13 @@ function openRecallSummary() {
   } else {
     summaryMessage.textContent = 'Clean sweep! Every formula in this round was answered correctly.';
     summaryReviewMissedBtn.classList.add('hidden');
+  }
+
+  if (summarySolveBtn) {
+    const probCount = getMatchingProblems('selected').length;
+    summarySolveBtn.textContent = probCount > 0
+      ? `Solve Tagged Problems (${probCount})`
+      : 'Open Practice Problems';
   }
 
   recallSummaryModal.classList.remove('hidden');
@@ -2479,6 +2505,12 @@ if (summaryExitBtn) {
   summaryExitBtn.addEventListener('click', () => {
     closeRecallSummary();
     if (studyMode) toggleStudyMode();
+  });
+}
+if (summarySolveBtn) {
+  summarySolveBtn.addEventListener('click', () => {
+    closeRecallSummary();
+    openProblemsModal();
   });
 }
 
