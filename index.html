@@ -64,6 +64,9 @@
         <button data-filter="3d" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
           3D Solid Mensuration <span class="opacity-65 ml-0.5">(18)</span>
         </button>
+        <button data-filter="flagged" class="filter-btn nb-seg-btn px-3.5 py-1.5 text-xs font-semibold">
+          Flagged <span id="flaggedTabCount" class="opacity-65 ml-0.5">(0)</span>
+        </button>
       </nav>
 
       <!-- Right Controls -->
@@ -73,6 +76,7 @@
           <option value="all">All (36)</option>
           <option value="2d">2D (18)</option>
           <option value="3d">3D (18)</option>
+          <option value="flagged" id="mobileFlaggedOption">Flagged (0)</option>
         </select>
 
         <!-- Install PWA Button (hidden until browser fires beforeinstallprompt) -->
@@ -83,6 +87,18 @@
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
           <span class="hidden sm:inline">Install</span>
+        </button>
+
+        <!-- Shuffle Toggle -->
+        <button id="shuffleBtn" title="Shuffle Order (R)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn" aria-pressed="false">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span class="hidden md:inline">Shuffle</span>
         </button>
 
         <!-- Study Mode Toggle -->
@@ -157,9 +173,17 @@
 
       <!-- RIGHT HALF: Title, Formula & Legend -->
       <section class="w-full lg:w-[46%] flex flex-col justify-center items-start text-left pb-2 lg:pb-0">
-        <!-- Category Pill -->
-        <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase mb-2.5 sm:mb-3 nb-badge-2d">
-          2D PLANE GEOMETRY
+        <!-- Category Pill & Flag Button -->
+        <div class="w-full flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+          <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
+            2D PLANE GEOMETRY
+          </div>
+          <button id="flagBtn" title="Flag for Review (F)" class="nb-btn h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0" aria-pressed="false">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span id="flagBtnLabel">Flag</span>
+          </button>
         </div>
 
         <!-- Slide Title -->
@@ -217,7 +241,7 @@
       <div class="flex items-center gap-3">
         <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 36</span>
         <span class="hidden md:inline-block text-xs nb-muted border-l pl-3" style="border-color: var(--border-muted);">
-          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study
+          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle
         </span>
       </div>
 
@@ -257,6 +281,8 @@
       <div id="overviewContent" class="p-4 sm:p-5 overflow-y-auto space-y-5"></div>
     </div>
   </div>
+
+  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./app.js"></script>
 </body>

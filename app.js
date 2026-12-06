@@ -1124,6 +1124,9 @@ let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
 let baseDeckCount = ALL_SLIDES.length;
+let shuffleMode = false;
+let flaggedIds = new Set();
+let toastTimer = null;
 
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
@@ -1143,6 +1146,116 @@ const studyActions = document.getElementById('studyActions');
 const studyProgressText = document.getElementById('studyProgressText');
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const flagBtn = document.getElementById('flagBtn');
+const flagBtnLabel = document.getElementById('flagBtnLabel');
+const flaggedTabCount = document.getElementById('flaggedTabCount');
+const mobileFlaggedOption = document.getElementById('mobileFlaggedOption');
+const appToast = document.getElementById('appToast');
+
+function showToast(msg) {
+  if (!appToast) return;
+  appToast.textContent = msg;
+  appToast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => appToast.classList.add('hidden'), 1800);
+}
+
+function shuffleArray(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function getBaseSlides(filter) {
+  let list;
+  if (filter === 'all') list = [...ALL_SLIDES];
+  else if (filter === 'flagged') list = ALL_SLIDES.filter(s => flaggedIds.has(s.id));
+  else list = ALL_SLIDES.filter(s => s.category === filter);
+  return shuffleMode ? shuffleArray(list) : list;
+}
+
+function loadFlaggedState() {
+  try {
+    const raw = localStorage.getItem('formulas-flagged');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) flaggedIds = new Set(parsed);
+    }
+  } catch (e) {}
+}
+
+function saveFlaggedState() {
+  try {
+    localStorage.setItem('formulas-flagged', JSON.stringify([...flaggedIds]));
+  } catch (e) {}
+}
+
+function saveSessionState() {
+  try {
+    const slideId = filteredSlides[currentIndex]?.id || null;
+    localStorage.setItem('formulas-session', JSON.stringify({
+      filter: activeFilter,
+      slideId,
+      shuffle: shuffleMode
+    }));
+  } catch (e) {}
+}
+
+function updateFlagUI() {
+  const count = flaggedIds.size;
+  if (flaggedTabCount) flaggedTabCount.textContent = `(${count})`;
+  if (mobileFlaggedOption) mobileFlaggedOption.textContent = `Flagged (${count})`;
+
+  const slide = filteredSlides[currentIndex];
+  const isFlagged = !!(slide && flaggedIds.has(slide.id));
+  if (flagBtn) {
+    flagBtn.classList.toggle('is-flagged', isFlagged);
+    flagBtn.setAttribute('aria-pressed', String(isFlagged));
+  }
+  if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
+}
+
+function updateShuffleUI() {
+  if (!shuffleBtn) return;
+  shuffleBtn.classList.toggle('is-active', shuffleMode);
+  shuffleBtn.setAttribute('aria-pressed', String(shuffleMode));
+}
+
+function toggleFlagCurrent() {
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  if (flaggedIds.has(slide.id)) {
+    flaggedIds.delete(slide.id);
+    showToast('Removed from Flagged');
+  } else {
+    flaggedIds.add(slide.id);
+    showToast('Flagged for review');
+  }
+  saveFlaggedState();
+  updateFlagUI();
+}
+
+function toggleShuffle() {
+  shuffleMode = !shuffleMode;
+  sessionMastered.clear();
+  updateShuffleUI();
+  const currentId = filteredSlides[currentIndex]?.id;
+  filteredSlides = getBaseSlides(activeFilter);
+  baseDeckCount = filteredSlides.length;
+  if (!shuffleMode && currentId) {
+    const idx = filteredSlides.findIndex(s => s.id === currentId);
+    currentIndex = idx >= 0 ? idx : 0;
+  } else {
+    currentIndex = 0;
+  }
+  saveSessionState();
+  renderSlide('fade');
+  showToast(shuffleMode ? 'Deck shuffled' : 'Original order');
+}
 
 function updateStudyUI(statusMsg = '') {
   studyModeBtn.classList.toggle('is-active', studyMode);
@@ -1172,9 +1285,7 @@ function toggleStudyMode() {
   studyMode = !studyMode;
   sessionMastered.clear();
   const currentId = filteredSlides[currentIndex]?.id;
-  filteredSlides = activeFilter === 'all'
-    ? [...ALL_SLIDES]
-    : ALL_SLIDES.filter(s => s.category === activeFilter);
+  filteredSlides = getBaseSlides(activeFilter);
   baseDeckCount = filteredSlides.length;
   const restoredIdx = filteredSlides.findIndex(s => s.id === currentId);
   currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
@@ -1239,16 +1350,18 @@ function renderSlide(direction = 'fade') {
 
   if (slide.category === '2d') {
     categoryBadge.textContent = '2D PLANE GEOMETRY';
-    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase mb-2.5 sm:mb-3 nb-badge-2d';
+    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d';
   } else {
     categoryBadge.textContent = '3D SOLID MENSURATION';
-    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase mb-2.5 sm:mb-3 nb-badge-3d';
+    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-3d';
   }
 
   slideTitle.textContent = slide.title;
   renderMath(slide);
   isFormulaRevealed = !studyMode;
   updateStudyUI();
+  updateFlagUI();
+  saveSessionState();
 
   variableLegend.innerHTML = slide.legend
     .map(([sym, desc]) => `
@@ -1291,14 +1404,24 @@ function goPrev() {
   }
 }
 
-function setFilter(filter) {
+function setFilter(filter, targetSlideId = null) {
+  if (filter === 'flagged' && flaggedIds.size === 0) {
+    showToast('No flagged formulas yet. Press F to flag one.');
+    document.getElementById('mobileFilterSelect').value = activeFilter;
+    return;
+  }
+
   activeFilter = filter;
   sessionMastered.clear();
-  filteredSlides = filter === 'all'
-    ? [...ALL_SLIDES]
-    : ALL_SLIDES.filter(s => s.category === filter);
+  filteredSlides = getBaseSlides(filter);
   baseDeckCount = filteredSlides.length;
-  currentIndex = 0;
+
+  if (targetSlideId) {
+    const found = filteredSlides.findIndex(s => s.id === targetSlideId);
+    currentIndex = found >= 0 ? found : 0;
+  } else {
+    currentIndex = 0;
+  }
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.toggle('is-active', btn.dataset.filter === filter);
@@ -1325,10 +1448,12 @@ function openOverview() {
         ${group.items.map(item => {
           const globalNum = ALL_SLIDES.indexOf(item) + 1;
           const isActive = item.id === currentSlideId;
+          const isFlagged = flaggedIds.has(item.id);
           return `
             <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
               <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-              <span class="text-xs sm:text-sm font-semibold truncate">${item.title}</span>
+              <span class="text-xs sm:text-sm font-semibold truncate flex-1">${item.title}</span>
+              ${isFlagged ? '<span class="text-xs shrink-0" title="Flagged">&#9733;</span>' : ''}
             </button>
           `;
         }).join('')}
@@ -1381,6 +1506,8 @@ studyModeBtn.addEventListener('click', toggleStudyMode);
 formulaBox.addEventListener('click', revealFormula);
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
+flagBtn.addEventListener('click', toggleFlagCurrent);
+shuffleBtn.addEventListener('click', toggleShuffle);
 nextBtn.addEventListener('click', goNext);
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1430,9 +1557,17 @@ window.addEventListener('keydown', (e) => {
   }
   if (!overviewModal.classList.contains('hidden')) return;
 
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
     toggleStudyMode();
+  } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    toggleFlagCurrent();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    toggleShuffle();
   } else if (e.key === ' ') {
     e.preventDefault();
     if (studyMode && !isFormulaRevealed) revealFormula();
@@ -1512,10 +1647,26 @@ if ('serviceWorker' in navigator) {
 
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded', () => {
-  let saved = 'light';
-  try { saved = localStorage.getItem('formulas-theme') || 'light'; } catch (e) {}
-  applyTheme(saved);
-  setFilter('all');
+  let savedTheme = 'light';
+  let savedSession = null;
+  try {
+    savedTheme = localStorage.getItem('formulas-theme') || 'light';
+    const rawSession = localStorage.getItem('formulas-session');
+    if (rawSession) savedSession = JSON.parse(rawSession);
+  } catch (e) {}
+
+  loadFlaggedState();
+  if (savedSession && savedSession.shuffle) {
+    shuffleMode = true;
+  }
+  applyTheme(savedTheme);
+  updateShuffleUI();
+
+  const initialFilter = (savedSession && savedSession.filter)
+    ? (savedSession.filter === 'flagged' && flaggedIds.size === 0 ? 'all' : savedSession.filter)
+    : 'all';
+  const initialSlideId = savedSession ? savedSession.slideId : null;
+  setFilter(initialFilter, initialSlideId);
 });
 
 window.addEventListener('load', () => {

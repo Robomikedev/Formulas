@@ -343,3 +343,36 @@ html, body {
   border: 1.5px solid var(--border);
   border-radius: 12px;
 }
+/* === BOOKMARKS & SHUFFLE === */
+.nb-btn.is-flagged {
+  background-color: #FEF3C7;
+  color: #161616;
+  border-color: var(--border);
+}
+
+html.dark .nb-btn.is-flagged {
+  background-color: #242424;
+  color: #F2F2F2;
+  border-color: #666666;
+}
+
+.nb-btn.is-flagged svg {
+  fill: currentColor;
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  z-index: 60;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
