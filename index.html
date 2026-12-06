@@ -111,6 +111,17 @@
           <span class="hidden sm:inline">Study</span>
         </button>
 
+        <!-- Quick Sheet Button (Tablet/Desktop) -->
+        <button id="quickSheetBtn" title="Quick Sheet View (Q)" class="hidden sm:flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="14" y2="17"></line>
+          </svg>
+          <span class="hidden md:inline">Sheet</span>
+        </button>
+
         <!-- Index Button -->
         <button id="overviewBtn" title="Slide Index (G)" class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-semibold nb-btn">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -266,7 +277,7 @@
       <div class="flex items-center gap-3">
         <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 36</span>
         <span class="hidden md:inline-block text-xs nb-muted border-l pl-3" style="border-color: var(--border-muted);">
-          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle
+          &larr; / &rarr; navigate &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">G</kbd> index &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">S</kbd> study &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">F</kbd> flag &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">R</kbd> shuffle &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">Q</kbd> sheet &middot; <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded border" style="border-color: var(--border-muted); background-color: var(--surface-alt);">/</kbd> search
         </span>
       </div>
 
@@ -288,25 +299,70 @@
     </div>
   </footer>
 
-  <!-- ==================== SLIDE OVERVIEW MODAL ==================== -->
-  <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-3 sm:p-6">
-    <div class="nb-card w-full max-w-4xl max-h-[85dvh] flex flex-col overflow-hidden anim-fade">
-      <div class="px-4 sm:px-5 py-3.5 border-b-[1.5px] flex items-center justify-between" style="border-color: var(--border);">
-        <div>
-          <h3 class="text-sm sm:text-base font-bold">Formula Index</h3>
-          <p class="text-xs nb-muted">Select any formula to jump directly to its slide</p>
+  <!-- ==================== SLIDE OVERVIEW & QUICK SHEET MODAL ==================== -->
+  <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
+    <div class="nb-card w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
+      <!-- Modal Header -->
+      <div class="no-print px-4 sm:px-5 py-3 border-b-[1.5px] flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--border);">
+        <div class="flex items-center gap-3">
+          <div>
+            <h3 id="overviewModalTitle" class="text-sm sm:text-base font-bold leading-tight">Formula Index</h3>
+            <p id="overviewModalSub" class="text-[11px] sm:text-xs nb-muted">Search or jump directly to any slide</p>
+          </div>
         </div>
-        <button id="closeOverviewBtn" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Close index">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Index / Quick Sheet Mode Switch -->
+          <div class="nb-seg flex items-center" role="tablist" aria-label="Overview View Mode">
+            <button id="modeIndexBtn" type="button" data-ov-mode="index" class="ov-mode-btn nb-seg-btn is-active px-2.5 py-1 text-xs font-semibold">
+              Index
+            </button>
+            <button id="modeSheetBtn" type="button" data-ov-mode="sheet" class="ov-mode-btn nb-seg-btn px-2.5 py-1 text-xs font-semibold">
+              Quick Sheet
+            </button>
+          </div>
+
+          <!-- Print Quick Sheet -->
+          <button id="printSheetBtn" type="button" title="Print or Save Quick Sheet as PDF" class="hidden items-center gap-1 h-9 px-2.5 text-xs font-semibold nb-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span class="hidden sm:inline">Print</span>
+          </button>
+
+          <button id="closeOverviewBtn" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Close modal">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="no-print px-4 sm:px-5 py-2.5 border-b flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="overviewSearchInput" type="search" placeholder="Search title, variable, or keyword (e.g. frustum, radian, slant)..." autocomplete="off" class="nb-input w-full h-9 pl-9 pr-3 text-xs sm:text-sm" />
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap">
+          <button type="button" data-ov-filter="all" class="ov-filter-btn alt-tab is-active">All</button>
+          <button type="button" data-ov-filter="2d" class="ov-filter-btn alt-tab">2D</button>
+          <button type="button" data-ov-filter="3d" class="ov-filter-btn alt-tab">3D</button>
+          <button type="button" data-ov-filter="flagged" class="ov-filter-btn alt-tab">Flagged</button>
+          <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">36 shown</span>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
       <div id="overviewContent" class="p-4 sm:p-5 overflow-y-auto space-y-5"></div>
     </div>
   </div>
-
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./var-colors.js"></script>

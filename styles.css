@@ -476,3 +476,121 @@ html.dark .nb-trap {
   color: var(--text);
   border-color: var(--border);
 }
+/* === INDEX SEARCH & QUICK SHEET === */
+.nb-input {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: background-color 0.14s ease;
+}
+
+.nb-input::placeholder {
+  color: var(--text-muted);
+}
+
+.nb-input:focus {
+  background-color: var(--surface-alt);
+}
+
+.qs-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition: background-color 0.14s ease, transform 0.08s ease;
+  cursor: pointer;
+}
+
+.qs-card:hover {
+  background-color: var(--surface-alt);
+}
+
+.qs-thumb {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-muted);
+  border-radius: 9px;
+}
+
+.qs-formula .katex {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.qs-formula .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.qs-formula .math-fallback {
+  font-size: 1.05rem;
+  justify-content: flex-start;
+}
+
+.qs-flag-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid var(--border-muted);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.qs-flag-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.qs-flag-btn.is-flagged {
+  background-color: #FEF3C7;
+  color: #161616;
+  border-color: var(--border);
+}
+
+html.dark .qs-flag-btn.is-flagged {
+  background-color: #242424;
+  color: #F2F2F2;
+  border-color: #666666;
+}
+
+.qs-flag-btn.is-flagged svg {
+  fill: currentColor;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #overviewModal,
+  #overviewModal * {
+    visibility: visible;
+  }
+  #overviewModal {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+  #overviewModal > div {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #overviewContent {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .qs-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -580,8 +580,9 @@ function get2DSVG(id) {
  * =========================================================================
  */
 const Engine3D = (() => {
-  const canvas = document.getElementById('canvas3d');
-  const ctx = canvas.getContext('2d');
+  const mainCanvas = document.getElementById('canvas3d');
+  let canvas = mainCanvas;
+  let ctx = mainCanvas.getContext('2d');
   let currentId = null;
   let yaw = -0.58;
   let pitch = 0.36;
@@ -807,14 +808,15 @@ const Engine3D = (() => {
   function renderScene() {
     if (!currentId) return;
     const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
+    const W = rect.width || canvas.clientWidth || 150;
+    const H = rect.height || canvas.clientHeight || 110;
+    if (W === 0 || H === 0) return;
     const dpr = window.devicePixelRatio || 1;
-    if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const W = rect.width, H = rect.height;
     ctx.clearRect(0, 0, W, H);
 
     const cx = W / 2, cy = H / 2 - 4;
@@ -1185,6 +1187,30 @@ const Engine3D = (() => {
     toggleAutoRotate() {
       autoRotate = !autoRotate;
       return autoRotate;
+    },
+    renderThumbnail(id, targetCanvas) {
+      if (!targetCanvas) return;
+      const targetCtx = targetCanvas.getContext('2d');
+      if (!targetCtx) return;
+      const prevCanvas = canvas;
+      const prevCtx = ctx;
+      const prevId = currentId;
+      const prevYaw = yaw;
+      const prevPitch = pitch;
+      try {
+        canvas = targetCanvas;
+        ctx = targetCtx;
+        currentId = id;
+        yaw = -0.58;
+        pitch = 0.36;
+        renderScene();
+      } finally {
+        canvas = prevCanvas;
+        ctx = prevCtx;
+        currentId = prevId;
+        yaw = prevYaw;
+        pitch = prevPitch;
+      }
     }
   };
 })();
@@ -1636,60 +1662,250 @@ function setFilter(filter, targetSlideId = null) {
   renderSlide('fade');
 }
 
-// ==================== OVERVIEW MODAL ====================
+// ==================== OVERVIEW & QUICK SHEET MODAL ====================
 const overviewModal = document.getElementById('overviewModal');
 const overviewContent = document.getElementById('overviewContent');
+const overviewModalTitle = document.getElementById('overviewModalTitle');
+const overviewModalSub = document.getElementById('overviewModalSub');
+const overviewSearchInput = document.getElementById('overviewSearchInput');
+const overviewResultCount = document.getElementById('overviewResultCount');
+const printSheetBtn = document.getElementById('printSheetBtn');
+const quickSheetBtn = document.getElementById('quickSheetBtn');
 
-function openOverview() {
-  const currentSlideId = filteredSlides[currentIndex]?.id;
-  const groups = [
-    { label: '2D Plane Geometry (18)', items: ALL_SLIDES.filter(s => s.category === '2d') },
-    { label: '3D Solid Mensuration (18)', items: ALL_SLIDES.filter(s => s.category === '3d') }
+let overviewMode = 'index'; // 'index' | 'sheet'
+let overviewFilter = 'all'; // 'all' | '2d' | '3d' | 'flagged'
+let overviewQuery = '';
+
+function slideMatchesQuery(item, q) {
+  if (!q) return true;
+  const hay = [
+    item.title,
+    item.category === '2d' ? '2d plane geometry' : '3d solid mensuration volume',
+    item.legend.map(([s, d]) => `${s} ${d}`).join(' ')
   ];
+  const meta = window.SLIDE_NOTES && window.SLIDE_NOTES[item.id];
+  if (meta) {
+    if (meta.intuition) hay.push(meta.intuition);
+    if (meta.trap) hay.push(meta.trap);
+    if (Array.isArray(meta.alts)) {
+      hay.push(meta.alts.map(a => a.label).join(' '));
+    }
+  }
+  return hay.join(' ').toLowerCase().includes(q);
+}
 
+function getOverviewMatches() {
+  const q = overviewQuery.trim().toLowerCase();
+  return ALL_SLIDES.filter((item) => {
+    if (overviewFilter === '2d' && item.category !== '2d') return false;
+    if (overviewFilter === '3d' && item.category !== '3d') return false;
+    if (overviewFilter === 'flagged' && !flaggedIds.has(item.id)) return false;
+    return slideMatchesQuery(item, q);
+  });
+}
+
+function jumpToSlideById(targetId) {
+  let idx = filteredSlides.findIndex(s => s.id === targetId);
+  if (idx === -1) {
+    setFilter('all', targetId);
+    closeOverview();
+    return;
+  }
+  currentIndex = Math.max(0, idx);
+  closeOverview();
+  renderSlide('fade');
+}
+
+function updateOverviewToolbarUI() {
+  if (overviewModalTitle) {
+    overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Formula Index';
+  }
+  if (overviewModalSub) {
+    overviewModalSub.textContent = overviewMode === 'sheet'
+      ? 'All diagrams and formulas on one page — click any card to open'
+      : 'Search or jump directly to any slide';
+  }
+
+  document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.ovMode === overviewMode);
+  });
+  document.querySelectorAll('.ov-filter-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.ovFilter === overviewFilter);
+  });
+
+  if (printSheetBtn) {
+    const showPrint = overviewMode === 'sheet';
+    printSheetBtn.classList.toggle('hidden', !showPrint);
+    printSheetBtn.classList.toggle('flex', showPrint);
+  }
+}
+
+function renderOverviewContent() {
+  updateOverviewToolbarUI();
+  const matches = getOverviewMatches();
+  const currentSlideId = filteredSlides[currentIndex]?.id;
+
+  if (overviewResultCount) {
+    overviewResultCount.textContent = `${matches.length} shown`;
+  }
+
+  if (matches.length === 0) {
+    overviewContent.innerHTML = `
+      <div class="py-12 text-center">
+        <p class="text-sm font-bold mb-1">No matching formulas</p>
+        <p class="text-xs nb-muted">Try a different keyword or switch the filter tab.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const groups = [
+    { label: '2D Plane Geometry', items: matches.filter(s => s.category === '2d') },
+    { label: '3D Solid Mensuration', items: matches.filter(s => s.category === '3d') }
+  ].filter(g => g.items.length > 0);
+
+  if (overviewMode === 'index') {
+    overviewContent.innerHTML = groups.map(group => `
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-2.5">${group.label} (${group.items.length})</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${group.items.map(item => {
+            const globalNum = ALL_SLIDES.indexOf(item) + 1;
+            const isActive = item.id === currentSlideId;
+            const isFlagged = flaggedIds.has(item.id);
+            return `
+              <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
+                <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
+                <span class="text-xs sm:text-sm font-semibold truncate flex-1">${item.title}</span>
+                ${isFlagged ? '<span class="text-xs shrink-0" title="Flagged">&#9733;</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    overviewContent.querySelectorAll('.jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => jumpToSlideById(btn.dataset.jump));
+    });
+    return;
+  }
+
+  // QUICK SHEET VIEW (mini diagrams + typeset formulas + concise legend)
   overviewContent.innerHTML = groups.map(group => `
     <div>
-      <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-2.5">${group.label}</h4>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+      <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-3">${group.label} (${group.items.length})</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${group.items.map(item => {
           const globalNum = ALL_SLIDES.indexOf(item) + 1;
-          const isActive = item.id === currentSlideId;
           const isFlagged = flaggedIds.has(item.id);
+          const badgeClass = item.category === '2d' ? 'nb-badge-2d' : 'nb-badge-3d';
+          const thumbHtml = item.category === '2d'
+            ? get2DSVG(item.id)
+            : `<canvas data-thumb-3d="${item.id}" class="w-full h-full block"></canvas>`;
+          const legendHtml = item.legend.map(([sym, desc]) => {
+            const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, item.id) : sym;
+            return `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${formatted}</span><span class="nb-muted">= ${desc}</span></span>`;
+          }).join('');
+
           return `
-            <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
-              <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-              <span class="text-xs sm:text-sm font-semibold truncate flex-1">${item.title}</span>
-              ${isFlagged ? '<span class="text-xs shrink-0" title="Flagged">&#9733;</span>' : ''}
-            </button>
+            <div data-jump="${item.id}" class="qs-card p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
+                  <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${item.category}</span>
+                  <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
+                </div>
+                <button type="button" data-flag-id="${item.id}" title="Flag for Review" class="qs-flag-btn no-print shrink-0 ${isFlagged ? 'is-flagged' : ''}" aria-pressed="${isFlagged}">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden">
+                  ${thumbHtml}
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <div data-qs-formula="${item.id}" class="qs-formula overflow-x-auto py-0.5"></div>
+                  <div class="text-[11px] leading-snug">${legendHtml}</div>
+                </div>
+              </div>
+            </div>
           `;
         }).join('')}
       </div>
     </div>
   `).join('');
 
-  overviewContent.querySelectorAll('.jump-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.jump;
-      let idx = filteredSlides.findIndex(s => s.id === targetId);
-      if (idx === -1) {
-        setFilter('all');
-        idx = filteredSlides.findIndex(s => s.id === targetId);
+  // Render KaTeX (or fallback) + color-matching for every Quick Sheet card
+  overviewContent.querySelectorAll('[data-qs-formula]').forEach(el => {
+    const id = el.dataset.qsFormula;
+    const item = ALL_SLIDES.find(s => s.id === id);
+    if (!item) return;
+    if (window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(item.latex, el, { displayMode: true, throwOnError: false });
+      } catch (e) {
+        el.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
       }
-      currentIndex = Math.max(0, idx);
-      closeOverview();
-      renderSlide('fade');
+    } else {
+      el.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
+    }
+    if (window.VarColors) window.VarColors.colorizeFormula(el, item.id);
+  });
+
+  // Render 3D solid snapshots onto mini canvases
+  overviewContent.querySelectorAll('canvas[data-thumb-3d]').forEach(cv => {
+    Engine3D.renderThumbnail(cv.dataset.thumb3d, cv);
+  });
+
+  // Card jump & inline star flagging
+  overviewContent.querySelectorAll('.qs-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.qs-flag-btn')) return;
+      jumpToSlideById(card.dataset.jump);
     });
   });
 
+  overviewContent.querySelectorAll('.qs-flag-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.flagId;
+      if (flaggedIds.has(id)) flaggedIds.delete(id);
+      else flaggedIds.add(id);
+      saveFlaggedState();
+      updateFlagUI();
+      if (overviewFilter === 'flagged') {
+        renderOverviewContent();
+      } else {
+        const nowFlagged = flaggedIds.has(id);
+        btn.classList.toggle('is-flagged', nowFlagged);
+        btn.setAttribute('aria-pressed', String(nowFlagged));
+      }
+    });
+  });
+}
+
+function openOverview(mode = null, focusSearch = false) {
+  if (mode === 'index' || mode === 'sheet') {
+    overviewMode = mode;
+  }
   overviewModal.classList.remove('hidden');
   overviewModal.classList.add('flex');
+  renderOverviewContent();
+  if (focusSearch && overviewSearchInput) {
+    setTimeout(() => {
+      overviewSearchInput.focus();
+      overviewSearchInput.select();
+    }, 20);
+  }
 }
 
 function closeOverview() {
   overviewModal.classList.add('hidden');
   overviewModal.classList.remove('flex');
 }
-
 // ==================== THEME ====================
 function applyTheme(mode) {
   const html = document.documentElement;
@@ -1722,7 +1938,30 @@ document.getElementById('mobileFilterSelect').addEventListener('change', (e) => 
   setFilter(e.target.value);
 });
 
-document.getElementById('overviewBtn').addEventListener('click', openOverview);
+document.getElementById('overviewBtn').addEventListener('click', () => openOverview('index', false));
+if (quickSheetBtn) quickSheetBtn.addEventListener('click', () => openOverview('sheet', false));
+if (printSheetBtn) printSheetBtn.addEventListener('click', () => window.print());
+
+document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    overviewMode = btn.dataset.ovMode;
+    renderOverviewContent();
+  });
+});
+
+document.querySelectorAll('.ov-filter-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    overviewFilter = btn.dataset.ovFilter;
+    renderOverviewContent();
+  });
+});
+
+if (overviewSearchInput) {
+  overviewSearchInput.addEventListener('input', (e) => {
+    overviewQuery = e.target.value;
+    renderOverviewContent();
+  });
+}
 document.getElementById('closeOverviewBtn').addEventListener('click', closeOverview);
 overviewModal.addEventListener('click', (e) => {
   if (e.target === overviewModal) closeOverview();
@@ -1751,18 +1990,31 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !overviewModal.classList.contains('hidden')) {
+  const modalOpen = !overviewModal.classList.contains('hidden');
+  const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+
+  if (e.key === 'Escape' && modalOpen) {
     closeOverview();
     return;
   }
-  if (e.key === 'g' || e.key === 'G') {
-    if (overviewModal.classList.contains('hidden')) openOverview();
-    else closeOverview();
+  if (isTyping) return;
+
+  if (e.key === '/') {
+    e.preventDefault();
+    openOverview(modalOpen ? overviewMode : 'index', true);
     return;
   }
-  if (!overviewModal.classList.contains('hidden')) return;
-
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'g' || e.key === 'G') {
+    if (modalOpen && overviewMode === 'index') closeOverview();
+    else openOverview('index', false);
+    return;
+  }
+  if (e.key === 'q' || e.key === 'Q') {
+    if (modalOpen && overviewMode === 'sheet') closeOverview();
+    else openOverview('sheet', false);
+    return;
+  }
+  if (modalOpen) return;
 
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
