@@ -1268,3 +1268,69 @@ html.dark .quick-pill.is-accent {
     overflow-y: auto !important;
   }
 }
+/* === LIVE SWIPE PHYSICS & STAMPS === */
+#slideStage {
+  position: relative;
+}
+
+#slideContainer {
+  will-change: transform, opacity;
+}
+
+.swipe-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+  padding: 0.45rem 1.05rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.08s linear, transform 0.08s linear;
+}
+
+.swipe-stamp.is-again {
+  background-color: #FEF3C7;
+  color: #161616;
+}
+
+.swipe-stamp.is-gotit {
+  background-color: #DCF5E5;
+  color: #14532D;
+}
+
+.swipe-stamp.is-nav {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+html.dark .swipe-stamp.is-again {
+  background-color: #161616;
+  color: #F2F2F2;
+  border-color: #737373;
+}
+
+html.dark .swipe-stamp.is-gotit {
+  background-color: #F2F2F2;
+  color: #000000;
+  border-color: #F2F2F2;
+}
+
+html.dark .swipe-stamp.is-nav {
+  background-color: #0D0D0D;
+  color: #F2F2F2;
+  border-color: #525252;
+}
+
+.swipe-stamp.is-armed {
+  border-width: 2px;
+}

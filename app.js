@@ -1618,6 +1618,14 @@ const guideEmptyMsg = document.getElementById('guideEmptyMsg');
 const colorMatchBtn = document.getElementById('colorMatchBtn');
 
 // ==================== UTILITY & PERSISTENCE ====================
+function haptic(pattern = 10) {
+  try {
+    if (navigator && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(pattern);
+    }
+  } catch (e) {}
+}
+
 function showToast(msg) {
   if (!appToast) return;
   appToast.textContent = msg;
@@ -2397,6 +2405,7 @@ function updateStudyUI(statusMsg = '') {
 function revealFormula() {
   if (!studyMode || isFormulaRevealed) return;
   isFormulaRevealed = true;
+  haptic(8);
   updateStudyUI();
 }
 
@@ -2516,6 +2525,14 @@ function renderSlide(direction = 'fade') {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
 
+  slideContainer.style.transition = '';
+  slideContainer.style.transform = '';
+  slideContainer.style.opacity = '';
+  const stampEl = document.getElementById('swipeStamp');
+  if (stampEl) {
+    stampEl.style.opacity = '0';
+    stampEl.className = 'swipe-stamp';
+  }
   slideContainer.classList.remove('anim-next', 'anim-prev', 'anim-fade', 'anim-up', 'anim-down');
   void slideContainer.offsetWidth;
   const animClass = direction === 'next' ? 'anim-next'
@@ -3111,51 +3128,234 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Touch Swipe Navigation (View Mode: Left/Right | Recall Mode: Swipe Left = Review Set, Swipe Up = Got It & Next)
-let touchStartX = 0, touchStartY = 0, touchStartScrollTop = 0;
-const stage = document.getElementById('slideStage');
-stage.addEventListener('touchstart', (e) => {
-  if (isDetailSheetOpen() || e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
-  touchStartX = e.changedTouches[0].clientX;
-  touchStartY = e.changedTouches[0].clientY;
-  touchStartScrollTop = stage.scrollTop;
-}, { passive: true });
+// Live Finger-Tracking Swipe Physics, Directional Stamps & Haptics
+(() => {
+  const stage = document.getElementById('slideStage');
+  const stamp = document.getElementById('swipeStamp');
+  if (!stage || !slideContainer) return;
 
-stage.addEventListener('touchend', (e) => {
-  if (isDetailSheetOpen() || e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  const absX = Math.abs(dx);
-  const absY = Math.abs(dy);
+  const THRESHOLD = 78;
+  const FLICK_MIN_DIST = 34;
+  const FLICK_VELOCITY = 0.52;
 
-  if (studyMode) {
-    // Swipe Left -> Add to Review Set & advance
-    if (dx < -55 && absX > absY * 1.25) {
-      markReviewAgain();
-      return;
+  let active = false;
+  let busy = false;
+  let axis = null; // 'x' | 'y'
+  let startX = 0, startY = 0, startTime = 0, startScrollTop = 0;
+  let curDx = 0, curDy = 0;
+  let armedAction = null;
+
+  function canStartSwipe(e) {
+    if (busy || currentScreen !== 'slides' || isDetailSheetOpen()) return false;
+    if (e.touches && e.touches.length > 1) return false;
+    const t = e.target;
+    if (!t) return false;
+    if (t.id === 'canvas3d' || t.closest('#detailCard') || t.closest('button') || t.closest('input')) {
+      return false;
     }
-    // Swipe Up -> Got It & step to next formula (when not actively scrolling down long content)
-    const atBottom = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 8;
-    if (dy < -55 && absY > absX * 1.25 && (atBottom || stage.scrollHeight <= stage.clientHeight + 8)) {
-      markGotIt();
-      return;
+    return true;
+  }
+
+  function hideStamp() {
+    if (!stamp) return;
+    stamp.style.opacity = '0';
+    stamp.style.transform = 'translate(-50%, -50%) scale(0.86)';
+    stamp.className = 'swipe-stamp';
+  }
+
+  function showStamp(label, kindClass, progress, isArmed) {
+    if (!stamp) return;
+    const clamped = Math.max(0, Math.min(1, progress));
+    const scale = 0.86 + clamped * 0.18;
+    stamp.textContent = label;
+    stamp.className = `swipe-stamp ${kindClass}${isArmed ? ' is-armed' : ''}`;
+    stamp.style.opacity = String(clamped.toFixed(2));
+    stamp.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+  }
+
+  function resolveAction(dx, dy, lockedAxis) {
+    if (studyMode) {
+      if (lockedAxis === 'x' && dx < 0) return 'again';
+      if (lockedAxis === 'y' && dy < 0) return 'gotit';
+      if (lockedAxis === 'y' && dy > 0 && currentIndex > 0) return 'prev-down';
+      return null;
     }
-    // Swipe Down -> Go back to previous formula (when at top)
-    if (dy > 55 && absY > absX * 1.25 && touchStartScrollTop <= 4 && stage.scrollTop <= 4) {
-      if (currentIndex > 0) {
+    if (lockedAxis === 'x') {
+      if (dx < 0 && currentIndex < filteredSlides.length - 1) return 'next';
+      if (dx > 0 && currentIndex > 0) return 'prev';
+    }
+    return null;
+  }
+
+  function springBack() {
+    hideStamp();
+    slideContainer.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+    slideContainer.style.transform = 'translate3d(0, 0, 0)';
+    slideContainer.style.opacity = '1';
+    setTimeout(() => {
+      if (!active && !busy) {
+        slideContainer.style.transition = '';
+        slideContainer.style.transform = '';
+        slideContainer.style.opacity = '';
+      }
+    }, 230);
+  }
+
+  function commitSwipe(action) {
+    busy = true;
+    hideStamp();
+
+    let tx = 0, ty = 0, rot = 0;
+    if (action === 'again' || action === 'next') {
+      tx = -Math.min(window.innerWidth * 0.72, 340);
+      rot = -5;
+    } else if (action === 'prev') {
+      tx = Math.min(window.innerWidth * 0.72, 340);
+      rot = 5;
+    } else if (action === 'gotit') {
+      ty = -Math.min(window.innerHeight * 0.45, 280);
+    } else if (action === 'prev-down') {
+      ty = Math.min(window.innerHeight * 0.38, 220);
+    }
+
+    haptic(action === 'again' ? [14, 24, 14] : 14);
+    slideContainer.style.transition = 'transform 0.16s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.16s ease';
+    slideContainer.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
+    slideContainer.style.opacity = '0.15';
+
+    setTimeout(() => {
+      slideContainer.style.transition = '';
+      slideContainer.style.transform = '';
+      slideContainer.style.opacity = '';
+      busy = false;
+
+      if (action === 'again') markReviewAgain();
+      else if (action === 'gotit') markGotIt();
+      else if (action === 'next') goNext();
+      else if (action === 'prev') goPrev();
+      else if (action === 'prev-down' && currentIndex > 0) {
         currentIndex--;
         renderSlide('down');
       }
+    }, 160);
+  }
+
+  stage.addEventListener('touchstart', (e) => {
+    if (!canStartSwipe(e)) return;
+    active = true;
+    axis = null;
+    armedAction = null;
+    curDx = 0;
+    curDy = 0;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+    startScrollTop = stage.scrollTop;
+    slideContainer.style.transition = 'none';
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    if (!active || busy) return;
+    if (e.touches.length > 1) {
+      active = false;
+      springBack();
       return;
     }
-  } else {
-    if (absX > 50 && absX > absY * 1.35) {
-      if (dx < 0) goNext();
-      else goPrev();
+
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+
+    if (!axis) {
+      if (absX < 10 && absY < 10) return;
+      axis = absX >= absY ? 'x' : 'y';
+
+      // In View Mode, let vertical scrolling work naturally without hijacking
+      if (!studyMode && axis === 'y') {
+        active = false;
+        slideContainer.style.transition = '';
+        return;
+      }
+
+      // In Recall Mode on scrollable containers, only capture vertical swipes at scroll edges
+      if (studyMode && axis === 'y') {
+        const scrollable = stage.scrollHeight > stage.clientHeight + 8;
+        const atBottom = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 8;
+        const atTop = startScrollTop <= 4 && stage.scrollTop <= 4;
+        if (scrollable && ((dy < 0 && !atBottom) || (dy > 0 && !atTop))) {
+          active = false;
+          slideContainer.style.transition = '';
+          return;
+        }
+      }
+    }
+
+    curDx = dx;
+    curDy = dy;
+    e.preventDefault();
+
+    const candidate = resolveAction(dx, dy, axis);
+    const dist = axis === 'x' ? absX : absY;
+    const progress = dist / THRESHOLD;
+    const isArmed = !!(candidate && dist >= THRESHOLD);
+
+    if (isArmed && armedAction !== candidate) {
+      armedAction = candidate;
+      haptic(8);
+    } else if (!isArmed) {
+      armedAction = null;
+    }
+
+    if (axis === 'x') {
+      const resist = candidate ? 0.85 : 0.22;
+      const moveX = dx * resist;
+      const rot = candidate ? Math.max(-7, Math.min(7, dx * 0.032)) : 0;
+      slideContainer.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
+      slideContainer.style.opacity = candidate ? String(Math.max(0.58, 1 - progress * 0.25).toFixed(2)) : '1';
+    } else {
+      const resist = candidate ? 0.78 : 0.22;
+      const moveY = dy * resist;
+      slideContainer.style.transform = `translate3d(0, ${moveY.toFixed(1)}px, 0)`;
+      slideContainer.style.opacity = candidate ? String(Math.max(0.62, 1 - progress * 0.22).toFixed(2)) : '1';
+    }
+
+    if (candidate === 'again') showStamp('Again', 'is-again', progress, isArmed);
+    else if (candidate === 'gotit') showStamp('Got It', 'is-gotit', progress, isArmed);
+    else if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
+    else if (candidate === 'prev' || candidate === 'prev-down') showStamp('Prev', 'is-nav', progress, isArmed);
+    else hideStamp();
+  }, { passive: false });
+
+  function finishTouch() {
+    if (!active) return;
+    active = false;
+
+    if (!axis) {
+      slideContainer.style.transition = '';
+      hideStamp();
+      return;
+    }
+
+    const elapsed = Math.max(1, Date.now() - startTime);
+    const dist = axis === 'x' ? Math.abs(curDx) : Math.abs(curDy);
+    const velocity = dist / elapsed;
+    const candidate = resolveAction(curDx, curDy, axis);
+
+    if (candidate && (dist >= THRESHOLD || (dist >= FLICK_MIN_DIST && velocity >= FLICK_VELOCITY))) {
+      commitSwipe(candidate);
+    } else {
+      springBack();
     }
   }
-}, { passive: true });
 
+  stage.addEventListener('touchend', finishTouch, { passive: true });
+  stage.addEventListener('touchcancel', () => {
+    if (!active) return;
+    active = false;
+    springBack();
+  }, { passive: true });
+})();
 // ==================== PWA INSTALL & SERVICE WORKER ====================
 let deferredPrompt = null;
 const installBtn = document.getElementById('installBtn');
