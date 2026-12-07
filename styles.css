@@ -1354,6 +1354,18 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
+.prob-btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-text);
+}
+
+.prob-btn-danger:hover:not(:disabled) {
+  background-color: var(--danger-text);
+  color: var(--surface);
+  border-color: var(--danger-text);
+}
+
 .exam-set-del:hover {
   background-color: var(--danger-bg);
   color: var(--danger-text);

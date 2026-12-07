@@ -734,8 +734,11 @@
   <div id="problemDoneModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-4">
     <div class="nb-card w-full max-w-sm p-5 space-y-4 anim-fade">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base font-bold">Session Done</h3>
-        <button id="closeProbDoneBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold leading-tight">Session Done</h3>
+          <p id="probDoneSub" class="hidden text-xs nb-muted mt-0.5 truncate"></p>
+        </div>
+        <button id="closeProbDoneBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -755,6 +758,9 @@
       </div>
 
       <div class="flex flex-col gap-2">
+        <button id="probDoneDeleteBtn" type="button" class="hidden nb-btn prob-btn-danger h-10 w-full text-xs sm:text-sm font-bold">
+          Delete Set
+        </button>
         <div class="grid grid-cols-2 gap-2">
           <button id="probDoneRestartBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Restart</button>
           <button id="probDoneHomeBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Home</button>

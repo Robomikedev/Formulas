@@ -2287,7 +2287,7 @@ function renderHomeProblemsPane() {
           <div data-open-set="${s.id}" class="exam-set-card" role="button" tabindex="0">
             <div class="min-w-0 flex-1 space-y-1.5">
               <div class="flex items-center gap-1.5">
-                <span class="text-xs sm:text-sm font-bold truncate">${s.name}</span>
+                <span class="text-xs sm:text-sm font-bold truncate">${String(s.name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
                 <span class="prob-mode-pill shrink-0">${s.mode}</span>
               </div>
               <div class="exam-set-bar-track">

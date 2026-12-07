@@ -3,6 +3,7 @@ window.ProblemStage = (() => {
   let idx = 0;
   let mode = 'practice'; // 'practice' | 'quiz'
   let activeTab = 'problem'; // 'problem' | 'steps' | 'concept'
+  let activeSetId = null;
   let sessionLabel = '';
   let answers = new Map();      // probId -> { pickedIdx, isCorrect }
   let stepProgress = new Map(); // probId -> revealedStepCount
@@ -15,7 +16,7 @@ window.ProblemStage = (() => {
   let panelProbEl, panelStepsEl, panelConceptEl;
   let titleEl, statementEl, givenEl, choicesEl, feedbackEl;
   let progressTrackEl, progressFillEl, counterEl, stepsFooterBtn, conceptFooterBtn, prevBtnEl, nextBtnEl, nextLabelEl;
-  let doneModalEl, doneCloseBtnEl, doneCorrectEl, doneScoreEl, doneRestartBtnEl, doneHomeBtnEl;
+  let doneModalEl, doneCloseBtnEl, doneSubEl, doneCorrectEl, doneScoreEl, doneDeleteBtnEl, doneRestartBtnEl, doneHomeBtnEl;
 
   function initDom() {
     if (initialized) return;
@@ -58,8 +59,10 @@ window.ProblemStage = (() => {
 
     doneModalEl = document.getElementById('problemDoneModal');
     doneCloseBtnEl = document.getElementById('closeProbDoneBtn');
+    doneSubEl = document.getElementById('probDoneSub');
     doneCorrectEl = document.getElementById('probDoneCorrect');
     doneScoreEl = document.getElementById('probDoneScore');
+    doneDeleteBtnEl = document.getElementById('probDoneDeleteBtn');
     doneRestartBtnEl = document.getElementById('probDoneRestartBtn');
     doneHomeBtnEl = document.getElementById('probDoneHomeBtn');
 
@@ -111,10 +114,24 @@ window.ProblemStage = (() => {
         if (e.target === doneModalEl) closeDoneModal();
       });
     }
+    if (doneDeleteBtnEl) {
+      doneDeleteBtnEl.addEventListener('click', () => {
+        const targetId = activeSetId;
+        activeSetId = null;
+        closeDoneModal();
+        if (targetId && window.AppBridge && window.AppBridge.deleteProblemSet) {
+          window.AppBridge.deleteProblemSet(targetId);
+        }
+        if (window.AppBridge) window.AppBridge.showHomeView();
+      });
+    }
     if (doneRestartBtnEl) {
       doneRestartBtnEl.addEventListener('click', () => {
         closeDoneModal();
-        start(deck, { mode, startIndex: 0, label: sessionLabel });
+        if (activeSetId && window.AppBridge && window.AppBridge.resetProblemSet) {
+          window.AppBridge.resetProblemSet(activeSetId);
+        }
+        start(deck, { mode, startIndex: 0, label: sessionLabel, setId: activeSetId, initialAnswers: {} });
       });
     }
     if (doneHomeBtnEl) {
@@ -126,6 +143,23 @@ window.ProblemStage = (() => {
 
     bindHorizontalSwipe();
     initialized = true;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function serializeAnswers() {
+    const out = {};
+    answers.forEach((rec, pid) => {
+      out[pid] = { pickedIdx: rec.pickedIdx, isCorrect: !!rec.isCorrect };
+    });
+    return out;
+  }
+
+  function syncSetProgress() {
+    if (!activeSetId || !window.AppBridge || !window.AppBridge.updateProblemSetProgress) return;
+    window.AppBridge.updateProblemSetProgress(activeSetId, idx, serializeAnswers());
   }
 
   function isStepsLocked(prob) {
@@ -490,6 +524,7 @@ window.ProblemStage = (() => {
 
   function openDoneModal() {
     if (!doneModalEl) return;
+    syncSetProgress();
     let correct = 0;
     deck.forEach(p => {
       const rec = answers.get(p.id);
@@ -497,6 +532,18 @@ window.ProblemStage = (() => {
     });
     const total = deck.length || 1;
     const pct = Math.round((correct / total) * 100);
+    if (doneSubEl) {
+      if (activeSetId && sessionLabel) {
+        doneSubEl.textContent = sessionLabel;
+        doneSubEl.classList.remove('hidden');
+      } else {
+        doneSubEl.textContent = '';
+        doneSubEl.classList.add('hidden');
+      }
+    }
+    if (doneDeleteBtnEl) {
+      doneDeleteBtnEl.classList.toggle('hidden', !activeSetId);
+    }
     if (doneCorrectEl) doneCorrectEl.textContent = `${correct} / ${deck.length}`;
     if (doneScoreEl) doneScoreEl.textContent = `${pct}%`;
     doneModalEl.classList.remove('hidden');
@@ -669,6 +716,7 @@ window.ProblemStage = (() => {
       }
     }
 
+    syncSetProgress();
     renderChoicesAndFeedback(prob);
     renderDiagram(prob);
     renderTagRow(prob);
@@ -677,15 +725,18 @@ window.ProblemStage = (() => {
   function renderTagRow(prob) {
     if (!tagRowEl || !prob) return;
     const modePill = `<span class="prob-mode-pill">${mode === 'quiz' ? 'Quiz' : 'Practice'}</span>`;
+    const setPill = (activeSetId && sessionLabel)
+      ? `<span class="prob-mode-pill truncate max-w-[160px]">${escHtml(sessionLabel)}</span>`
+      : '';
     if (!isSolutionRevealed(prob)) {
-      tagRowEl.innerHTML = modePill;
+      tagRowEl.innerHTML = modePill + setPill;
       return;
     }
     const tags = (prob.topics || []).slice(0, 2).map(t => {
       const lbl = window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t;
-      return `<span class="prob-tag">${lbl}</span>`;
+      return `<span class="prob-tag">${escHtml(lbl)}</span>`;
     }).join('');
-    tagRowEl.innerHTML = modePill + tags;
+    tagRowEl.innerHTML = modePill + setPill + tags;
   }
 
   function renderProblem(direction = 'fade') {
@@ -731,6 +782,7 @@ window.ProblemStage = (() => {
     if (prevBtnEl) prevBtnEl.disabled = idx === 0;
     if (nextLabelEl) nextLabelEl.textContent = isLast ? 'Finish' : 'Next';
     if (paneScrollEl) paneScrollEl.scrollTop = 0;
+    syncSetProgress();
   }
 
   function goNext() {
@@ -753,8 +805,16 @@ window.ProblemStage = (() => {
     initDom();
     deck = Array.isArray(list) ? list.slice() : [];
     mode = opts.mode === 'quiz' ? 'quiz' : 'practice';
+    activeSetId = opts.setId || null;
     sessionLabel = opts.label || '';
     answers.clear();
+    if (opts.initialAnswers && typeof opts.initialAnswers === 'object') {
+      Object.entries(opts.initialAnswers).forEach(([pid, rec]) => {
+        if (rec && Number.isInteger(rec.pickedIdx)) {
+          answers.set(pid, { pickedIdx: rec.pickedIdx, isCorrect: !!rec.isCorrect });
+        }
+      });
+    }
     stepProgress.clear();
     activeTab = 'problem';
     idx = Math.max(0, Math.min(deck.length - 1, Number(opts.startIndex) || 0));
@@ -767,6 +827,8 @@ window.ProblemStage = (() => {
   }
 
   function stop() {
+    syncSetProgress();
+    activeSetId = null;
     closeDoneModal();
     if (window.AppBridge) window.AppBridge.Engine3D.stop();
     if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
