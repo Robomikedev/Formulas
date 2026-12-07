@@ -61,12 +61,6 @@
           <span id="homeBrandTitle" class="text-base sm:text-lg font-bold tracking-tight">Formulas</span>
         </button>
 
-        <button id="topicTriggerBtn" type="button" class="hidden topic-trigger h-9 px-2.5 sm:px-3 text-xs sm:text-sm font-bold items-center gap-1.5 min-w-0 max-w-[165px] sm:max-w-[300px]" title="Topics">
-          <span id="topicTriggerLabel" class="truncate">All (50)</span>
-          <svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
       </div>
 
       <!-- Right: Minimal 3-button cluster on mobile -->
@@ -113,22 +107,54 @@
   <section id="homeView" class="home-view">
     <div class="home-scroll">
       <div class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-        <!-- Subject Pills + Mastery Stat -->
+        <!-- Top-Level Bank Switcher: Formulas | Problems -->
         <div class="flex items-center justify-between gap-2">
-          <div id="homeSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          <div class="nb-seg inline-flex items-center" role="tablist" aria-label="Study Bank">
+            <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
+            <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
+          </div>
           <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">0/50</span>
         </div>
 
-        <!-- Quick Action Pills (Resume / Missed / Flagged) -->
-        <div id="homeQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
-
-        <!-- Topic Bento Grid -->
-        <div class="space-y-4">
-          <div id="homeSelectedBar" class="home-status-bar">
-            <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
-            <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
+        <!-- ==================== FORMULAS SECTION ==================== -->
+        <div id="homeFormulasPane" class="space-y-4">
+          <div id="homeSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          <div id="homeQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
+          <div class="space-y-4">
+            <div id="homeSelectedBar" class="home-status-bar">
+              <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
+              <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
+            </div>
+            <div id="homeTopicGroups" class="space-y-4"></div>
           </div>
-          <div id="homeTopicGroups" class="space-y-4"></div>
+        </div>
+
+        <!-- ==================== PROBLEMS SECTION ==================== -->
+        <div id="homeProblemsPane" class="hidden space-y-3.5">
+          <!-- Search Bar -->
+          <div class="relative">
+            <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="homeProblemSearch" type="search" placeholder="Search problems, #, topics, or terms..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
+          </div>
+
+          <!-- Problem Quick Row (Missed Problems Pool Only) -->
+          <div id="homeProbQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
+
+          <!-- Type & Topic Filters -->
+          <div class="space-y-2">
+            <div id="homeProbTypeChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" data-prob-type="all" class="subject-chip is-active">All</button>
+              <button type="button" data-prob-type="computational" class="subject-chip">Computational</button>
+              <button type="button" data-prob-type="elements" class="subject-chip">Elements &amp; Theories</button>
+            </div>
+            <div id="homeProbTopicChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          </div>
+
+          <!-- Search & Filter Results -->
+          <div id="homeProbList" class="space-y-2 pb-2"></div>
         </div>
       </div>
     </div>
@@ -143,7 +169,9 @@
           <button type="button" data-home-drill-kind="blank" class="nb-seg-btn px-2.5 py-1 text-[11px] font-bold">Blank</button>
         </div>
       </div>
-      <div class="w-full max-w-4xl mx-auto flex items-center gap-2">
+
+      <!-- Formulas Dock Row (No Problem Counter) -->
+      <div id="homeFormulaDockRow" class="w-full max-w-4xl mx-auto flex items-center gap-2">
         <div class="dock-seg shrink-0" role="tablist" aria-label="Study Mode">
           <button id="homeModeViewBtn" type="button" data-home-mode="view" class="dock-seg-btn is-active">View</button>
           <button id="homeModeRecallBtn" type="button" data-home-mode="recall" class="dock-seg-btn">Recall</button>
@@ -160,16 +188,30 @@
           </svg>
         </button>
 
-        <button id="homeSolveBtn" type="button" title="Solve Problems" class="nb-btn h-10 px-2.5 sm:px-3 inline-flex items-center justify-center gap-1 text-xs font-bold shrink-0">
+        <button id="homeStartBtn" type="button" class="nb-btn-primary h-10 flex-1 px-3 text-xs sm:text-sm font-bold truncate">
+          Start
+        </button>
+      </div>
+
+      <!-- Problems Dock Row -->
+      <div id="homeProblemDockRow" class="hidden w-full max-w-4xl mx-auto flex items-center gap-2">
+        <div class="dock-seg shrink-0" role="tablist" aria-label="Problem Mode">
+          <button id="homeProbModePracticeBtn" type="button" data-home-prob-mode="practice" class="dock-seg-btn is-active">Practice</button>
+          <button id="homeProbModeQuizBtn" type="button" data-home-prob-mode="quiz" class="dock-seg-btn">Quiz</button>
+        </div>
+
+        <button id="homeProbShuffleBtn" type="button" title="Shuffle Problems" class="nb-btn w-10 h-10 flex items-center justify-center shrink-0" aria-pressed="false" aria-label="Shuffle Problems">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
           </svg>
-          <span id="homeSolveLabel">0</span>
         </button>
 
-        <button id="homeStartBtn" type="button" class="nb-btn-primary h-10 flex-1 px-3 text-xs sm:text-sm font-bold truncate">
-          Start (50)
+        <button id="homeProbStartBtn" type="button" class="nb-btn-primary h-10 flex-1 px-3 text-xs sm:text-sm font-bold truncate">
+          Start Practice
         </button>
       </div>
     </div>
@@ -393,47 +435,96 @@
     </div>
   </footer>
 
-  <!-- ==================== MULTI-SELECT TOPIC PICKER MODAL ==================== -->
-  <div id="topicModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center nb-modal-backdrop p-0 sm:p-5">
-    <div class="nb-card w-full sm:max-w-xl max-h-[88dvh] rounded-b-none sm:rounded-[14px] flex flex-col overflow-hidden anim-fade">
-      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
-        <h3 class="text-sm sm:text-base font-bold">Topics</h3>
-        <button id="closeTopicModalBtn" class="w-9 h-9 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+  <!-- ==================== 1-PROBLEM-PER-SLIDE STAGE ==================== -->
+  <main id="problemStage" class="hidden flex-1 min-h-0 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-3 sm:py-5 lg:py-6 overflow-y-auto lg:overflow-hidden overscroll-contain">
+    <div id="probSwipeStamp" class="swipe-stamp" aria-hidden="true"></div>
+    <div id="probSlideContainer" class="w-full min-h-full lg:h-full flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-9">
+
+      <!-- Optional Left Diagram Card (2D / 3D Visual) -->
+      <section id="probDiagramCard" class="hidden nb-card w-full lg:w-[46%] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+        <div id="probMeasurePill" class="measure-pill">
+          <span id="probMeasureSwatch" class="measure-swatch"></span>
+          <span id="probMeasureLabel">Visual</span>
+        </div>
+        <button id="probRotateBtn" type="button" title="Toggle Auto-Rotate" class="hidden rotate-pill is-active" aria-pressed="true">
+          Rotate
+        </button>
+        <div id="probSvgContainer" class="w-full h-full flex items-center justify-center"></div>
+        <div id="probCanvasWrap" class="hidden w-full h-full relative">
+          <canvas id="probCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+        </div>
+      </section>
+
+      <!-- Single Problem Card & Interactive Choices -->
+      <section id="probRightPane" class="prob-right-pane w-full lg:max-w-2xl lg:mx-auto lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
+        <div class="prob-right-inner">
+          <div id="probTagRow" class="flex items-center gap-1.5 flex-wrap"></div>
+
+          <h2 id="probTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight"></h2>
+
+          <div class="nb-well p-3.5 sm:p-5 space-y-2">
+            <p id="probStatement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+            <p id="probGiven" class="hidden text-xs nb-muted font-mono"></p>
+          </div>
+
+          <div id="probChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+          <div id="probFeedback" class="hidden"></div>
+
+          <!-- Progressive Step-by-Step Drawer (Same pattern as Slide Details) -->
+          <div id="probStepsCard" class="nb-card w-full overflow-hidden">
+            <div id="probStepsHead" class="detail-sheet-head">
+              <span class="detail-sheet-grabber" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-wider nb-muted pt-1.5">Step-by-Step</span>
+              <button id="probStepsCloseBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close Steps">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div id="probStepsBody" class="detail-panels p-3.5 sm:p-4"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== PROBLEM SLIDE FOOTER ==================== -->
+  <footer id="problemFooter" class="hidden nb-bar safe-bottom shrink-0 border-t-[1.5px] z-20">
+    <div id="probProgressTrack" class="w-full h-1.5 border-b cursor-pointer relative" style="background-color: var(--surface-alt); border-color: var(--border-muted);">
+      <div id="probProgressFill" class="h-full transition-all duration-200" style="width: 1%; background-color: var(--progress-fill);"></div>
+    </div>
+
+    <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
+      <div class="flex items-center gap-2">
+        <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 100</span>
+        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+          <span>Steps</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="probPrevBtn" type="button" class="flex items-center justify-center gap-1 h-10 w-10 sm:w-auto sm:px-4 text-xs sm:text-sm font-semibold nb-btn" aria-label="Previous Problem">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span class="hidden sm:inline">Prev</span>
+        </button>
+        <button id="probNextBtn" type="button" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn-primary">
+          <span id="probNextLabel">Next</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
       </div>
-
-      <div class="px-4 sm:px-5 py-2 border-b flex items-center gap-1.5 overflow-x-auto" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
-        <div id="subjectChips" class="flex items-center gap-1.5"></div>
-      </div>
-
-      <div id="topicPickerBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
-
-      <div class="topic-modal-footer px-4 sm:px-5 py-3 border-t-[1.5px] flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
-        <div class="flex items-center gap-1.5">
-          <button id="topicSelectAllBtn" type="button" class="nb-btn h-9 px-3 text-xs font-semibold">All</button>
-          <button id="topicShuffleBtn" type="button" class="nb-btn h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5" aria-pressed="false">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 3 21 3 21 8"></polyline>
-              <line x1="4" y1="20" x2="21" y2="3"></line>
-              <polyline points="21 16 21 21 16 21"></polyline>
-              <line x1="15" y1="15" x2="21" y2="21"></line>
-              <line x1="4" y1="4" x2="9" y2="9"></line>
-            </svg>
-            <span>Shuffle</span>
-          </button>
-        </div>
-        <button id="topicApplyBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold">
-          Open (50)
-        </button>
-      </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- ==================== INDEX & QUICK SHEET MODAL ==================== -->
+    <!-- ==================== INDEX & QUICK SHEET MODAL ==================== -->
   <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
     <div class="nb-card w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
       <div class="no-print px-4 sm:px-5 py-3 border-b-[1.5px] flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
@@ -557,15 +648,12 @@
     </div>
   </div>
 
-  <!-- ==================== PRACTICE PROBLEMS MODAL ==================== -->
-  <div id="problemsModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
-    <div class="nb-card w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
-      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
-        <div>
-          <h3 class="text-sm sm:text-base font-bold leading-tight">Problems</h3>
-          <p id="problemsSubLabel" class="text-[11px] nb-muted"></p>
-        </div>
-        <button id="closeProblemsBtn" type="button" class="w-9 h-9 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+  <!-- ==================== PROBLEM SESSION COMPLETE MODAL ==================== -->
+  <div id="problemDoneModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-4">
+    <div class="nb-card w-full max-w-sm p-5 space-y-4 anim-fade">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-bold">Session Done</h3>
+        <button id="closeProbDoneBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -573,18 +661,30 @@
         </button>
       </div>
 
-      <div class="px-4 sm:px-5 py-2 border-b flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
-        <div class="nb-seg flex items-center">
-          <button id="probScopeSelectedBtn" type="button" data-prob-scope="selected" class="prob-scope-btn nb-seg-btn is-active px-2.5 py-1 text-xs font-semibold">Selected</button>
-          <button id="probScopeAllBtn" type="button" data-prob-scope="all" class="prob-scope-btn nb-seg-btn px-2.5 py-1 text-xs font-semibold">All</button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="nb-well p-3 text-center">
+          <p class="text-[11px] font-bold uppercase nb-muted">Correct</p>
+          <p id="probDoneCorrect" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
         </div>
-        <span id="problemsCountText" class="text-xs font-semibold nb-muted tabular-nums">0</span>
+        <div class="nb-well p-3 text-center">
+          <p class="text-[11px] font-bold uppercase nb-muted">Missed</p>
+          <p id="probDoneMissed" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
+        </div>
       </div>
 
-      <div id="problemsBody" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+      <div class="flex flex-col gap-2">
+        <button id="probDoneMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
+          Review Missed
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="probDoneRestartBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Restart</button>
+          <button id="probDoneHomeBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Home</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <div id="probStepBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
 
   <script src="./registry.js"></script>
@@ -596,6 +696,7 @@
   <script src="./extra-slides.js"></script>
   <script src="./breakdowns.js"></script>
   <script src="./drill.js"></script>
+  <script src="./problem-stage.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
