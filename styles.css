@@ -540,7 +540,17 @@ html.dark .bento-check {
 
 /* ==================== SLIDE STAGE & DIAGRAM ==================== */
 #slideStage { position: relative; }
-#slideContainer { will-change: transform, opacity; }
+/* Keep slideContainer free of permanent stacking contexts so fixed Details sheet renders above everything */
+body[data-screen="slides"] #installBtn,
+body[data-screen="drill"] #installBtn {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  body[data-screen="slides"] #problemsBtn {
+    display: none !important;
+  }
+}
 
 .measure-pill {
   position: absolute;
@@ -862,7 +872,7 @@ html.dark .bento-check {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background-color: var(--modal-backdrop);
+  background-color: transparent;
 }
 
 .detail-sheet-head { display: none; }
@@ -908,8 +918,8 @@ html.dark .bento-check {
   }
 
   .formula-box {
-    min-height: 68px !important;
-    padding: 0.7rem 0.75rem !important;
+    min-height: 82px !important;
+    padding: 0.9rem 0.85rem !important;
   }
 
   #breakdownStrip { padding: 0.45rem 0.65rem !important; }
@@ -919,12 +929,13 @@ html.dark .bento-check {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 45;
+    z-index: 50;
     width: 100%;
-    height: 54dvh;
-    min-height: 310px;
-    max-height: 54dvh;
+    height: 52dvh;
+    min-height: 300px;
+    max-height: 52dvh;
     border-radius: 14px 14px 0 0;
+    border-top-width: 2px;
     border-left-width: 1.5px;
     border-right-width: 1.5px;
     border-bottom: 0;

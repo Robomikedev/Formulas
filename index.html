@@ -292,26 +292,24 @@
         </div>
       </section>
 
-      <!-- RIGHT HALF: Strict 1-Formula Slide & Inspector -->
+      <!-- RIGHT HALF: Pure 1-Formula Focus (Details tucked in tab/sheet) -->
       <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
         <div class="right-pane-inner">
+          <span id="categoryBadge" class="hidden"></span>
+
           <div class="w-full flex items-center justify-between gap-2">
-            <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
-              2D · TRIANGLES
-            </div>
-            <button id="flagBtn" title="Flag" class="nb-btn h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0" aria-pressed="false">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight truncate">
+              Area of a Triangle
+            </h2>
+            <button id="flagBtn" title="Flag" class="nb-btn w-8 h-8 inline-flex items-center justify-center shrink-0" aria-pressed="false" aria-label="Flag">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
-              <span id="flagBtnLabel">Flag</span>
+              <span id="flagBtnLabel" class="hidden">Flag</span>
             </button>
           </div>
 
-          <h2 id="slideTitle" class="text-xl sm:text-3xl font-bold tracking-tight leading-tight">
-            Area of a Triangle
-          </h2>
-
-          <div id="formulaBox" class="nb-well formula-box w-full py-4 sm:py-5 px-3 sm:px-5 flex flex-col items-center justify-center">
+          <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-6 px-3 sm:px-5 flex flex-col items-center justify-center">
             <div id="formulaOutput" class="formula-display shrink-0"></div>
             <div id="formulaMask" class="formula-mask">
               <span class="nb-btn px-3.5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 pointer-events-none">
@@ -322,15 +320,6 @@
                 <span>Reveal</span>
               </span>
             </div>
-          </div>
-
-          <div id="spotBar" class="hidden spot-bar w-full">
-            <div id="spotChips" class="flex items-center gap-1.5 shrink-0"></div>
-            <span id="spotReadout" class="hidden spot-readout"></span>
-          </div>
-
-          <div id="breakdownStrip" class="hidden nb-card px-3.5 py-2.5">
-            <div id="breakdownOutput" class="breakdown-display flex items-center justify-center"></div>
           </div>
 
           <div id="studyActions" class="hidden study-bar w-full px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -365,40 +354,41 @@
             </div>
 
             <div class="detail-panels">
-            <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
-              <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Symbols</p>
-              <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
-            </div>
-
-            <div id="panelGuide" class="hidden p-3.5 sm:p-4 space-y-2.5" role="tabpanel">
-              <div id="trapBox" class="hidden nb-trap w-full px-3 py-2 text-xs sm:text-sm leading-snug">
-                <span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Trap:</span>
-                <span id="trapText"></span>
+              <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
+                <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
               </div>
-              <div id="intuitionBox" class="hidden nb-guide-block w-full px-3 py-2.5">
-                <p id="intuitionBody" class="text-xs sm:text-sm leading-relaxed"></p>
-              </div>
-              <p id="guideEmptyMsg" class="hidden text-xs nb-muted">No notes.</p>
-            </div>
 
-            <div id="panelCalc" class="hidden p-3.5 sm:p-4 space-y-3" role="tabpanel">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <button id="calcSampleBtn" type="button" class="alt-tab">Sample</button>
-                  <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
+              <div id="panelGuide" class="hidden p-3.5 sm:p-4 space-y-2.5" role="tabpanel">
+                <div id="breakdownStrip" class="hidden nb-well px-3 py-2">
+                  <div id="breakdownOutput" class="breakdown-display flex items-center justify-center"></div>
                 </div>
-                <button id="calcUnitToggle" type="button" class="hidden alt-tab">Rad</button>
+                <div id="trapBox" class="hidden nb-trap w-full px-3 py-2 text-xs sm:text-sm leading-snug">
+                  <span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Trap:</span>
+                  <span id="trapText"></span>
+                </div>
+                <div id="intuitionBox" class="hidden nb-guide-block w-full px-3 py-2.5">
+                  <p id="intuitionBody" class="text-xs sm:text-sm leading-relaxed"></p>
+                </div>
+                <p id="guideEmptyMsg" class="hidden text-xs nb-muted">No notes.</p>
               </div>
-              <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-              <div id="calcResult" class="calc-result"></div>
-            </div>
+
+              <div id="panelCalc" class="hidden p-3.5 sm:p-4 space-y-3" role="tabpanel">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button id="calcSampleBtn" type="button" class="alt-tab">Sample</button>
+                    <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
+                  </div>
+                  <button id="calcUnitToggle" type="button" class="hidden alt-tab">Rad</button>
+                </div>
+                <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                <div id="calcResult" class="calc-result"></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
   </main>
-
   <!-- ==================== MINIMAL BOTTOM BAR ==================== -->
   <footer id="slideFooter" class="hidden nb-bar safe-bottom shrink-0 border-t-[1.5px] z-20">
     <div id="progressBarTrack" class="w-full h-1.5 border-b cursor-pointer relative" style="background-color: var(--surface-alt); border-color: var(--border-muted);">
@@ -418,11 +408,11 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="prevBtn" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn">
+        <button id="prevBtn" class="flex items-center justify-center gap-1 h-10 w-10 sm:w-auto sm:px-4 text-xs sm:text-sm font-semibold nb-btn" aria-label="Previous">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
-          <span>Prev</span>
+          <span class="hidden sm:inline">Prev</span>
         </button>
         <button id="nextBtn" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn-primary">
           <span id="nextBtnLabel">Next</span>

@@ -1550,13 +1550,13 @@ function updateMeasurePill(slide) {
   const dark = document.documentElement.classList.contains('dark');
   const m = slide.measure || (slide.category === '3d' ? 'volume' : 'area');
   const labels = {
-    'area': 'Shaded: Area',
-    'perimeter': 'Boundary: Perimeter',
-    'length': 'Highlighted: Length',
-    'angle': 'Highlighted: Angle',
-    'volume': 'Shaded: Volume',
-    'surface-area': 'Shaded: Surface Area',
-    'lateral-area': 'Shaded: Lateral Area'
+    'area': 'Area',
+    'perimeter': 'Perimeter',
+    'length': 'Length',
+    'angle': 'Angle',
+    'volume': 'Volume',
+    'surface-area': 'Surface Area',
+    'lateral-area': 'Lateral Area'
   };
   const colors = {
     'area': dark ? '#E87452' : '#D45432',
@@ -1811,6 +1811,7 @@ function openDetailSheet(tab = null) {
   detailCard.classList.add('is-sheet-open');
   if (detailSheetBackdrop) detailSheetBackdrop.classList.remove('hidden');
   if (mobileDetailsBtn) mobileDetailsBtn.setAttribute('aria-expanded', 'true');
+  setTimeout(fitAllMath, 30);
 }
 
 function closeDetailSheet() {
@@ -2067,6 +2068,7 @@ const TOPIC_VISUALS = {
 };
 
 function syncHeaderForScreen() {
+  document.body.dataset.screen = currentScreen;
   const onHome = currentScreen === 'home';
   const onSlides = currentScreen === 'slides';
   const onDrill = currentScreen === 'drill';
@@ -3618,7 +3620,10 @@ if (detailSheetHead) {
 }
 
 document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
-  btn.addEventListener('click', () => setDetailTab(btn.dataset.detailTab));
+  btn.addEventListener('click', () => {
+    setDetailTab(btn.dataset.detailTab);
+    if (btn.dataset.detailTab === 'guide') setTimeout(fitAllMath, 20);
+  });
 });
 
 document.getElementById('overviewBtn').addEventListener('click', () => openOverview('index', false));
