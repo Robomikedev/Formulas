@@ -188,7 +188,7 @@
     <div id="slideContainer" class="w-full min-h-full lg:h-full flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-9">
 
       <!-- LEFT HALF: Large Diagram -->
-      <section class="nb-card w-full lg:w-[52%] h-[34dvh] min-h-[220px] max-h-[340px] sm:h-[42dvh] sm:max-h-[430px] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+      <section id="diagramCard" class="nb-card w-full lg:w-[52%] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
         <div id="measurePill" class="measure-pill">
           <span id="measureSwatch" class="measure-swatch"></span>
           <span id="measureLabel">Area</span>
@@ -257,7 +257,17 @@
           </div>
 
           <div id="detailCard" class="nb-card w-full overflow-hidden">
-            <div class="detail-tabs" role="tablist" aria-label="Details">
+            <div id="detailSheetHead" class="detail-sheet-head">
+              <span class="detail-sheet-grabber" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-wider nb-muted pt-1.5">Details</span>
+              <button id="detailSheetCloseBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close Details">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="detail-tabs shrink-0" role="tablist" aria-label="Details">
               <button id="detailTabVars" type="button" data-detail-tab="vars" class="detail-tab-btn is-active" role="tab" aria-selected="true">Variables</button>
               <button id="detailTabGuide" type="button" data-detail-tab="guide" class="detail-tab-btn" role="tab" aria-selected="false">
                 <span>Guide</span>
@@ -266,6 +276,7 @@
               <button id="detailTabCalc" type="button" data-detail-tab="calc" class="detail-tab-btn" role="tab" aria-selected="false">Calc</button>
             </div>
 
+            <div class="detail-panels">
             <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Symbols</p>
@@ -296,6 +307,7 @@
               <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
               <div id="calcResult" class="calc-result"></div>
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -308,8 +320,17 @@
       <div id="progressBarFill" class="h-full transition-all duration-200" style="width: 2%; background-color: var(--progress-fill);"></div>
     </div>
 
-    <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-3 max-w-7xl mx-auto">
-      <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 50</span>
+    <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
+      <div class="flex items-center gap-2">
+        <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 50</span>
+        <button id="mobileDetailsBtn" type="button" class="lg:hidden nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+          <span>Details</span>
+          <span id="mobileDetailsDot" class="tab-dot hidden"></span>
+        </button>
+      </div>
 
       <div class="flex items-center gap-2">
         <button id="prevBtn" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn">
@@ -487,6 +508,7 @@
     </div>
   </div>
 
+  <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./registry.js"></script>

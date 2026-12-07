@@ -1579,6 +1579,32 @@ const appToast = document.getElementById('appToast');
 const detailTabVars = document.getElementById('detailTabVars');
 const detailTabGuide = document.getElementById('detailTabGuide');
 const detailTabCalc = document.getElementById('detailTabCalc');
+const detailCard = document.getElementById('detailCard');
+const detailSheetBackdrop = document.getElementById('detailSheetBackdrop');
+const detailSheetHead = document.getElementById('detailSheetHead');
+const detailSheetCloseBtn = document.getElementById('detailSheetCloseBtn');
+const mobileDetailsBtn = document.getElementById('mobileDetailsBtn');
+const mobileDetailsDot = document.getElementById('mobileDetailsDot');
+
+function isDetailSheetOpen() {
+  return !!(detailCard && detailCard.classList.contains('is-sheet-open'));
+}
+
+function openDetailSheet(tab = null) {
+  if (!detailCard) return;
+  if (tab) setDetailTab(tab);
+  if (window.innerWidth >= 1024) return;
+  detailCard.classList.add('is-sheet-open');
+  if (detailSheetBackdrop) detailSheetBackdrop.classList.remove('hidden');
+  if (mobileDetailsBtn) mobileDetailsBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeDetailSheet() {
+  if (!detailCard) return;
+  detailCard.classList.remove('is-sheet-open');
+  if (detailSheetBackdrop) detailSheetBackdrop.classList.add('hidden');
+  if (mobileDetailsBtn) mobileDetailsBtn.setAttribute('aria-expanded', 'false');
+}
 const guideTrapDot = document.getElementById('guideTrapDot');
 const panelVars = document.getElementById('panelVars');
 const panelGuide = document.getElementById('panelGuide');
@@ -1985,6 +2011,7 @@ function renderHomeView() {
 function showHomeView() {
   currentScreen = 'home';
   Engine3D.stop();
+  closeDetailSheet();
   closeRecallSummary();
   closeTopicModal();
   try {
@@ -2290,6 +2317,7 @@ function renderSlideNotes(slide) {
   const hasIntuition = !!(meta && meta.intuition);
 
   if (guideTrapDot) guideTrapDot.classList.toggle('hidden', !hasTrap || masked);
+  if (mobileDetailsDot) mobileDetailsDot.classList.toggle('hidden', !hasTrap || masked);
 
   if (hasTrap && !masked) {
     trapText.textContent = meta.trap;
@@ -2484,6 +2512,7 @@ function markGotIt() {
 
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
+  closeDetailSheet();
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
 
@@ -2922,6 +2951,27 @@ if (summarySolveBtn) {
 flagBtn.addEventListener('click', toggleFlagCurrent);
 if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
 
+if (mobileDetailsBtn) {
+  mobileDetailsBtn.addEventListener('click', () => {
+    if (isDetailSheetOpen()) closeDetailSheet();
+    else openDetailSheet();
+  });
+}
+if (detailSheetCloseBtn) detailSheetCloseBtn.addEventListener('click', closeDetailSheet);
+if (detailSheetBackdrop) detailSheetBackdrop.addEventListener('click', closeDetailSheet);
+
+if (detailSheetHead) {
+  let sheetDragY = 0;
+  detailSheetHead.addEventListener('touchstart', (e) => {
+    sheetDragY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  detailSheetHead.addEventListener('touchend', (e) => {
+    if (e.changedTouches[0].clientY - sheetDragY > 40) {
+      closeDetailSheet();
+    }
+  }, { passive: true });
+}
+
 document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
   btn.addEventListener('click', () => setDetailTab(btn.dataset.detailTab));
 });
@@ -2983,6 +3033,7 @@ window.addEventListener('keydown', (e) => {
 
   const problemsOpen = problemsModal && !problemsModal.classList.contains('hidden');
   if (e.key === 'Escape') {
+    if (isDetailSheetOpen()) { closeDetailSheet(); return; }
     if (problemsOpen) { closeProblemsModal(); return; }
     if (topicOpen) { closeTopicModal(); return; }
     if (overviewOpen) { closeOverview(); return; }
@@ -3018,9 +3069,17 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'k' || e.key === 'K') {
     e.preventDefault();
     if (!(studyMode && !isFormulaRevealed)) {
-      const nextTab = activeDetailTab === 'calc' ? 'vars' : 'calc';
-      setDetailTab(nextTab);
-      if (nextTab === 'calc' && window.FormulaCalc) window.FormulaCalc.focusFirstInput();
+      if (window.innerWidth < 1024) {
+        if (isDetailSheetOpen() && activeDetailTab === 'calc') closeDetailSheet();
+        else {
+          openDetailSheet('calc');
+          if (window.FormulaCalc) window.FormulaCalc.focusFirstInput();
+        }
+      } else {
+        const nextTab = activeDetailTab === 'calc' ? 'vars' : 'calc';
+        setDetailTab(nextTab);
+        if (nextTab === 'calc' && window.FormulaCalc) window.FormulaCalc.focusFirstInput();
+      }
     }
   } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
@@ -3056,14 +3115,14 @@ window.addEventListener('keydown', (e) => {
 let touchStartX = 0, touchStartY = 0, touchStartScrollTop = 0;
 const stage = document.getElementById('slideStage');
 stage.addEventListener('touchstart', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
+  if (isDetailSheetOpen() || e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
   touchStartX = e.changedTouches[0].clientX;
   touchStartY = e.changedTouches[0].clientY;
   touchStartScrollTop = stage.scrollTop;
 }, { passive: true });
 
 stage.addEventListener('touchend', (e) => {
-  if (e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
+  if (isDetailSheetOpen() || e.target.id === 'canvas3d' || e.target.closest('#detailCard')) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
   const absX = Math.abs(dx);

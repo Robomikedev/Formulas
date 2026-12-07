@@ -570,9 +570,9 @@ html.dark .qs-flag-btn.is-flagged {
   from { opacity: 0; transform: scale(0.99); }
   to { opacity: 1; transform: scale(1); }
 }
-.anim-next { animation: slideInRight 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.anim-prev { animation: slideInLeft 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.anim-fade { animation: fadeIn 0.16s ease-out forwards; }
+.anim-next { animation: slideInRight 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-prev { animation: slideInLeft 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-fade { animation: fadeIn 0.16s ease-out; }
 
 /* Responsive KaTeX & Fallback Math Typography */
 .formula-display .katex {
@@ -757,8 +757,8 @@ html.dark .qs-flag-btn.is-flagged {
   from { opacity: 0; transform: translateY(-22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.anim-up { animation: slideInUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.anim-down { animation: slideInDown 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-up { animation: slideInUp 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-down { animation: slideInDown 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
 /* === MEASURE REGION PILL === */
 .measure-pill {
   position: absolute;
@@ -1129,4 +1129,142 @@ html.dark .quick-pill.is-accent {
   background-color: var(--primary-bg);
   color: var(--primary-text);
   border-color: var(--border);
+}
+/* === ZERO-SCROLL MOBILE SLIDE & BOTTOM SHEET === */
+.detail-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: var(--modal-backdrop);
+}
+
+.detail-sheet-head {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #slideStage {
+    overflow: hidden !important;
+    padding: 0.6rem 0.75rem !important;
+  }
+
+  #slideContainer {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem !important;
+  }
+
+  #diagramCard {
+    flex: 1 1 0% !important;
+    min-height: 140px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0.5rem !important;
+  }
+
+  .right-pane {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .right-pane-inner {
+    margin: 0 !important;
+    gap: 0.5rem !important;
+  }
+
+  #slideTitle {
+    font-size: 1.15rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .formula-box {
+    min-height: 70px !important;
+    padding: 0.75rem 0.75rem !important;
+  }
+
+  #breakdownStrip {
+    padding: 0.45rem 0.65rem !important;
+  }
+
+  /* Bottom Sheet Drawer for Variables / Guide / Calc on Mobile & Tablet */
+  #detailCard {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    width: 100%;
+    max-height: 76dvh;
+    border-radius: 18px 18px 0 0;
+    border-left-width: 1.5px;
+    border-right-width: 1.5px;
+    border-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(105%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  #detailCard.is-sheet-open {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .detail-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.9rem 0.45rem;
+    border-bottom: 1px solid var(--border-muted);
+    background-color: var(--surface);
+    position: relative;
+    flex-shrink: 0;
+    touch-action: none;
+  }
+
+  .detail-sheet-grabber {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--border-muted);
+  }
+
+  .detail-panels {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Landscape phones: side-by-side zero-scroll stage */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1023px) {
+  #slideContainer {
+    flex-direction: row !important;
+    align-items: stretch !important;
+  }
+
+  #diagramCard {
+    flex: 1 1 52% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .right-pane {
+    flex: 1 1 48% !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow-y: auto !important;
+  }
 }
