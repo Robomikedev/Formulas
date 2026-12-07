@@ -843,7 +843,7 @@ const Engine3D = (() => {
     ctx.restore();
   }
 
-  function drawPolyhedron(verts, faces, cx, cy, scale, pal, highlightFaceIdx = -1) {
+  function drawPolyhedron(verts, faces, cx, cy, scale, pal, highlightFaceIdx = -1, accentEdges = null) {
     const rVerts = verts.map(rot);
     const pVerts = verts.map(v => proj(v, cx, cy, scale));
 
@@ -866,7 +866,7 @@ const Engine3D = (() => {
     faceInfos.sort((a, b) => a.avgZ - b.avgZ);
 
     const [r, g, b] = pal.faceBase;
-    for (const info of faceInfos) {
+    const fillFace = (info) => {
       ctx.beginPath();
       info.f.forEach((vi, i) => {
         const p = pVerts[vi];
@@ -883,6 +883,14 @@ const Engine3D = (() => {
         ? `rgba(${r},${g},${b},${pal.dark ? 0.22 : 0.24})`
         : `rgba(${r},${g},${b},${shade})`;
       ctx.fill();
+    };
+
+    const accentMap = new Map();
+    if (Array.isArray(accentEdges)) {
+      for (const [a, b, color] of accentEdges) {
+        const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+        accentMap.set(key, color);
+      }
     }
 
     const edgeMap = new Map();
@@ -891,19 +899,47 @@ const Engine3D = (() => {
       for (let i = 0; i < f.length; i++) {
         const a = f[i], b = f[(i + 1) % f.length];
         const key = a < b ? `${a}-${b}` : `${b}-${a}`;
-        if (!edgeMap.has(key)) edgeMap.set(key, { a, b, front: false });
+        if (!edgeMap.has(key)) edgeMap.set(key, { a, b, key, front: false });
         if (info.front) edgeMap.get(key).front = true;
       }
     }
 
+    // 1. Back faces
+    for (const info of faceInfos) {
+      if (!info.front) fillFace(info);
+    }
+
+    // 2. Occluded back edges (dashed & dimmed behind front faces, including colored dimension edges)
     for (const e of edgeMap.values()) {
-      if (!e.front) drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.hidden, 1.4, true);
+      if (e.front) continue;
+      const acc = accentMap.get(e.key);
+      if (acc) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, acc, 1.8, true);
+        ctx.restore();
+      } else {
+        drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.hidden, 1.4, true);
+      }
+    }
+
+    // 3. Front faces
+    for (const info of faceInfos) {
+      if (info.front) fillFace(info);
+    }
+
+    // 4. Visible front edges (standard first, then colored dimension edges on top)
+    for (const e of edgeMap.values()) {
+      if (e.front && !accentMap.has(e.key)) {
+        drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.stroke, 2.0, false);
+      }
     }
     for (const e of edgeMap.values()) {
-      if (e.front) drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, pal.stroke, 2.0, false);
+      if (e.front && accentMap.has(e.key)) {
+        drawLine3D(verts[e.a], verts[e.b], cx, cy, scale, accentMap.get(e.key), 2.8, false);
+      }
     }
   }
-
   function traceCamArc(y, rad, startPhi, endPhi, steps, cx, cy, scale, moveToStart = true) {
     for (let i = 0; i <= steps; i++) {
       const phi = startPhi + (endPhi - startPhi) * (i / steps);
@@ -1048,10 +1084,9 @@ const Engine3D = (() => {
       case 'cube-sa': {
         const ca = vc('a');
         const { verts, faces } = boxGeometry(0.92, 0.92, 0.92);
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'cube-sa' ? 1 : -1);
-        drawLine3D([-0.92, -0.92, 0.92], [0.92, -0.92, 0.92], cx, cy, scale, ca, 2.8);
-        drawLine3D([0.92, -0.92, 0.92], [0.92, 0.92, 0.92], cx, cy, scale, ca, 2.8);
-        drawLine3D([0.92, -0.92, 0.92], [0.92, -0.92, -0.92], cx, cy, scale, ca, 2.8);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'cube-sa' ? 1 : -1, [
+          [4, 5, ca], [5, 6, ca], [5, 1, ca]
+        ]);
         drawLabel('a', [0, -0.92, 0.92], cx, cy, scale, ca, 0, 16);
         drawLabel('a', [0.92, 0, 0.92], cx, cy, scale, ca, 14, 0);
         drawLabel('a', [0.92, -0.92, 0], cx, cy, scale, ca, 14, 12);
@@ -1062,10 +1097,9 @@ const Engine3D = (() => {
       case 'rect-prism-sa': {
         const cl = vc('l'), cw = vc('w'), ch = vc('h');
         const { verts, faces } = boxGeometry(1.25, 0.78, 0.68);
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'rect-prism-sa' ? 1 : -1);
-        drawLine3D([-1.25, -0.78, 0.68], [1.25, -0.78, 0.68], cx, cy, scale, cl, 2.8);
-        drawLine3D([1.25, -0.78, 0.68], [1.25, -0.78, -0.68], cx, cy, scale, cw, 2.8);
-        drawLine3D([1.25, -0.78, 0.68], [1.25, 0.78, 0.68], cx, cy, scale, ch, 2.8);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, currentId === 'rect-prism-sa' ? 1 : -1, [
+          [4, 5, cl], [5, 1, cw], [5, 6, ch]
+        ]);
         drawLabel('l', [0, -0.78, 0.68], cx, cy, scale, cl, 0, 16);
         drawLabel('w', [1.25, -0.78, 0], cx, cy, scale, cw, 14, 12);
         drawLabel('h', [1.25, 0, 0.68], cx, cy, scale, ch, 14, 0);
@@ -1082,9 +1116,9 @@ const Engine3D = (() => {
           [0, 2, 1], [3, 4, 5],
           [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]
         ];
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
-        drawLoop3D(bPts, cB, 2.5);
-        drawLine3D([1.0, -h, 0.65], [1.0, h, 0.65], cx, cy, scale, ch, 2.8);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0, [
+          [0, 1, cB], [1, 2, cB], [2, 0, cB], [1, 4, ch]
+        ]);
         drawLabel('B', [0, -h, 0.1], cx, cy, scale, cB, 0, 4);
         drawLabel('h', [1.0, 0, 0.65], cx, cy, scale, ch, 16, 0);
         break;
@@ -1110,8 +1144,9 @@ const Engine3D = (() => {
         const faces = [
           [0, 1, 2, 3], [3, 2, 4], [2, 1, 4], [1, 0, 4], [0, 3, 4]
         ];
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0);
-        drawLoop3D(basePts, cB, 2.3);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 0, [
+          [0, 1, cB], [1, 2, cB], [2, 3, cB], [3, 0, cB]
+        ]);
         drawLine3D([0, -0.85, 0], [0, h, 0], cx, cy, scale, ch, 2.3, true);
         drawDot3D([0, -0.85, 0], cx, cy, scale, ch, 3.3);
         drawLabel('h', [0, 0.15, 0], cx, cy, scale, ch, 14, 0);
@@ -1162,9 +1197,10 @@ const Engine3D = (() => {
           [0, 1, 2, 3], [4, 7, 6, 5],
           [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
         ];
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, 1);
-        drawLoop3D(b1Pts, cB1, 2.3);
-        drawLoop3D(b2Pts, cB2, 2.5);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, 1, [
+          [0, 1, cB1], [1, 2, cB1], [2, 3, cB1], [3, 0, cB1],
+          [4, 5, cB2], [5, 6, cB2], [6, 7, cB2], [7, 4, cB2]
+        ]);
         drawLine3D([0, y1, 0], [0, y2, 0], cx, cy, scale, ch, 2.2, true);
         drawLabel('B', [0, y1, 0.35], cx, cy, scale, cB1, 0, 10, '1');
         drawLabel('B', [0, y2, 0], cx, cy, scale, cB2, 0, -4, '2');
@@ -1325,9 +1361,10 @@ const Engine3D = (() => {
           [0, 1, 2, 3], [4, 7, 6, 5],
           [3, 2, 6, 7], [2, 1, 5, 6], [1, 0, 4, 5], [0, 3, 7, 4]
         ];
-        drawPolyhedron(verts, faces, cx, cy, scale, pal, -1);
-        drawLoop3D(b1Pts, cA1, 2.3);
-        drawLoop3D(b2Pts, cA2, 2.5);
+        drawPolyhedron(verts, faces, cx, cy, scale, pal, -1, [
+          [0, 1, cA1], [1, 2, cA1], [2, 3, cA1], [3, 0, cA1],
+          [4, 5, cA2], [5, 6, cA2], [6, 7, cA2], [7, 4, cA2]
+        ]);
 
         const mVerts = [
           [-sm, ym, -sm * 0.7], [sm, ym, -sm * 0.7], [sm, ym, sm * 0.7], [-sm, ym, sm * 0.7]
@@ -1426,13 +1463,22 @@ const Engine3D = (() => {
       if (!isDragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
-      yaw += dx * 0.01;
+      yaw -= dx * 0.01;
       pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01));
       lastX = e.clientX;
       lastY = e.clientY;
       wake();
     });
-    el.addEventListener('pointerup', endDrag);
+    let lastTapTime = 0;
+    el.addEventListener('dblclick', () => { yaw = -0.58; pitch = 0.36; wake(); });
+    el.addEventListener('pointerup', (e) => {
+      endDrag();
+      if (e.pointerType === 'touch') {
+        const now = Date.now();
+        if (now - lastTapTime < 280) { yaw = -0.58; pitch = 0.36; wake(); lastTapTime = 0; }
+        else { lastTapTime = now; }
+      }
+    });
     el.addEventListener('pointercancel', endDrag);
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(() => {
@@ -1584,6 +1630,9 @@ const progressBarFill = document.getElementById('progressBarFill');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const nextBtnLabel = document.getElementById('nextBtnLabel');
+const viewNavGroup = document.getElementById('viewNavGroup');
+const recallNavGroup = document.getElementById('recallNavGroup');
+const footerRevealBtn = document.getElementById('footerRevealBtn');
 const viewDoneModal = document.getElementById('viewDoneModal');
 const viewDoneSub = document.getElementById('viewDoneSub');
 const closeViewDoneBtn = document.getElementById('closeViewDoneBtn');
@@ -1808,6 +1857,7 @@ function openDetailSheet(tab = null) {
   if (!detailCard) return;
   if (tab) setDetailTab(tab);
   detailCard.classList.add('is-sheet-open');
+  document.body.classList.add('details-open');
   if (detailSheetBackdrop && window.innerWidth < 1024) {
     detailSheetBackdrop.classList.remove('hidden');
   }
@@ -1821,6 +1871,7 @@ function openDetailSheet(tab = null) {
 function closeDetailSheet() {
   if (!detailCard) return;
   detailCard.classList.remove('is-sheet-open');
+  document.body.classList.remove('details-open');
   if (detailSheetBackdrop) detailSheetBackdrop.classList.add('hidden');
   if (mobileDetailsBtn) {
     mobileDetailsBtn.setAttribute('aria-expanded', 'false');
@@ -2760,8 +2811,8 @@ function renderLegend(slide) {
       const isDim = hasSpot && keys.length > 0 && !isActive;
       const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, slide.id) : sym;
       return `
-        <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-2 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
-          <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2.4rem]">${formatted}</span>
+        <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-1.5 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
+          <span class="font-math italic font-semibold text-base nb-accent shrink-0">${formatted}</span>
           <span class="nb-muted leading-snug">= ${desc}</span>
         </div>
       `;
@@ -2867,30 +2918,27 @@ function updateStudyUI(statusMsg = '', syncNotes = true) {
   studyModeBtn.classList.toggle('is-active', studyMode);
   studyModeBtn.setAttribute('aria-pressed', String(studyMode));
 
+  if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
+  if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
+
   if (!studyMode) {
     formulaBox.classList.remove('is-masked');
-    studyActions.classList.add('hidden');
+    if (studyActions) studyActions.classList.add('hidden');
     return;
   }
 
   formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
-  studyActions.classList.toggle('hidden', !isFormulaRevealed);
+  if (studyActions) studyActions.classList.add('hidden');
 
-  const baseText = `Got it: ${sessionMastered.size} / ${baseDeckCount}`;
-  studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
-
-  if (reviewQueuePill) {
-    const qSize = getSubjectReviewIds(activeSubject).length;
-    reviewQueuePill.textContent = `Missed (${qSize})`;
-    reviewQueuePill.classList.toggle('hidden', qSize === 0 || inReviewQueueRound);
-  }
+  if (footerRevealBtn) footerRevealBtn.classList.toggle('hidden', isFormulaRevealed);
+  if (studyAgainBtn) studyAgainBtn.classList.toggle('hidden', !isFormulaRevealed);
+  if (studyGotItBtn) studyGotItBtn.classList.toggle('hidden', !isFormulaRevealed);
 
   if (syncNotes) {
     const curSlide = filteredSlides[currentIndex];
     if (curSlide) renderSlideNotes(curSlide);
   }
 }
-
 function revealFormula() {
   if (!studyMode || isFormulaRevealed) return;
   isFormulaRevealed = true;
@@ -2962,7 +3010,7 @@ function startReviewQueueSession() {
   currentIndex = 0;
   isFormulaRevealed = false;
   updateTopicTriggerUI();
-  renderSlide('up');
+  renderSlide('next');
 }
 
 function toggleStudyMode() {
@@ -3013,7 +3061,7 @@ function markGotIt() {
 
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
-    renderSlide('up');
+    renderSlide('next');
   } else {
     openRecallSummary();
   }
@@ -3492,6 +3540,8 @@ topicApplyBtn.addEventListener('click', () => {
 });
 
 studyModeBtn.addEventListener('click', toggleStudyMode);
+if (footerRevealBtn) footerRevealBtn.addEventListener('click', revealFormula);
+
 formulaBox.addEventListener('click', (e) => {
   if (studyMode && !isFormulaRevealed) {
     revealFormula();
@@ -3771,7 +3821,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Live Finger-Tracking Swipe Physics, Directional Stamps & Haptics
+// Unified Horizontal Swipe Navigation (Consistent across View & Recall)
 (() => {
   const stage = document.getElementById('slideStage');
   const stamp = document.getElementById('swipeStamp');
@@ -3783,9 +3833,9 @@ window.addEventListener('keydown', (e) => {
 
   let active = false;
   let busy = false;
-  let axis = null; // 'x' | 'y'
-  let startX = 0, startY = 0, startTime = 0, startScrollTop = 0;
-  let curDx = 0, curDy = 0;
+  let axis = null;
+  let startX = 0, startY = 0, startTime = 0;
+  let curDx = 0;
   let armedAction = null;
 
   function canStartSwipe(e) {
@@ -3816,17 +3866,12 @@ window.addEventListener('keydown', (e) => {
     stamp.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
   }
 
-  function resolveAction(dx, dy, lockedAxis) {
-    if (studyMode) {
-      if (lockedAxis === 'x' && dx < 0) return 'again';
-      if (lockedAxis === 'y' && dy < 0) return 'gotit';
-      if (lockedAxis === 'y' && dy > 0 && currentIndex > 0) return 'prev-down';
-      return null;
+  function resolveAction(dx) {
+    if (dx < 0) {
+      if (currentIndex < filteredSlides.length - 1) return 'next';
+      return studyMode ? 'finish-recall' : 'finish-view';
     }
-    if (lockedAxis === 'x') {
-      if (dx < 0) return currentIndex < filteredSlides.length - 1 ? 'next' : 'finish-view';
-      if (dx > 0 && currentIndex > 0) return 'prev';
-    }
+    if (dx > 0 && currentIndex > 0) return 'prev';
     return null;
   }
 
@@ -3848,22 +3893,13 @@ window.addEventListener('keydown', (e) => {
     busy = true;
     hideStamp();
 
-    let tx = 0, ty = 0, rot = 0;
-    if (action === 'again' || action === 'next' || action === 'finish-view') {
-      tx = -Math.min(window.innerWidth * 0.72, 340);
-      rot = -5;
-    } else if (action === 'prev') {
-      tx = Math.min(window.innerWidth * 0.72, 340);
-      rot = 5;
-    } else if (action === 'gotit') {
-      ty = -Math.min(window.innerHeight * 0.45, 280);
-    } else if (action === 'prev-down') {
-      ty = Math.min(window.innerHeight * 0.38, 220);
-    }
+    const isPrev = action === 'prev';
+    const tx = (isPrev ? 1 : -1) * Math.min(window.innerWidth * 0.72, 340);
+    const rot = isPrev ? 5 : -5;
 
-    haptic(action === 'again' ? [14, 24, 14] : 14);
+    haptic(12);
     slideContainer.style.transition = 'transform 0.16s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.16s ease';
-    slideContainer.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
+    slideContainer.style.transform = `translate3d(${tx}px, 0, 0) rotate(${rot}deg)`;
     slideContainer.style.opacity = '0.15';
 
     setTimeout(() => {
@@ -3872,15 +3908,10 @@ window.addEventListener('keydown', (e) => {
       slideContainer.style.opacity = '';
       busy = false;
 
-      if (action === 'again') markReviewAgain();
-      else if (action === 'gotit') markGotIt();
-      else if (action === 'next') goNext();
-      else if (action === 'finish-view') openViewDoneModal();
+      if (action === 'next') goNext();
       else if (action === 'prev') goPrev();
-      else if (action === 'prev-down' && currentIndex > 0) {
-        currentIndex--;
-        renderSlide('down');
-      }
+      else if (action === 'finish-view') openViewDoneModal();
+      else if (action === 'finish-recall') openRecallSummary();
     }, 160);
   }
 
@@ -3890,11 +3921,9 @@ window.addEventListener('keydown', (e) => {
     axis = null;
     armedAction = null;
     curDx = 0;
-    curDy = 0;
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
     startTime = Date.now();
-    startScrollTop = stage.scrollTop;
     slideContainer.style.transition = 'none';
   }, { passive: true });
 
@@ -3914,35 +3943,19 @@ window.addEventListener('keydown', (e) => {
     if (!axis) {
       if (absX < 10 && absY < 10) return;
       axis = absX >= absY ? 'x' : 'y';
-
-      // In View Mode, let vertical scrolling work naturally without hijacking
-      if (!studyMode && axis === 'y') {
+      if (axis === 'y') {
         active = false;
         slideContainer.style.transition = '';
         return;
       }
-
-      // In Recall Mode on scrollable containers, only capture vertical swipes at scroll edges
-      if (studyMode && axis === 'y') {
-        const scrollable = stage.scrollHeight > stage.clientHeight + 8;
-        const atBottom = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 8;
-        const atTop = startScrollTop <= 4 && stage.scrollTop <= 4;
-        if (scrollable && ((dy < 0 && !atBottom) || (dy > 0 && !atTop))) {
-          active = false;
-          slideContainer.style.transition = '';
-          return;
-        }
-      }
     }
 
     curDx = dx;
-    curDy = dy;
     e.preventDefault();
 
-    const candidate = resolveAction(dx, dy, axis);
-    const dist = axis === 'x' ? absX : absY;
-    const progress = dist / THRESHOLD;
-    const isArmed = !!(candidate && dist >= THRESHOLD);
+    const candidate = resolveAction(dx);
+    const progress = absX / THRESHOLD;
+    const isArmed = !!(candidate && absX >= THRESHOLD);
 
     if (isArmed && armedAction !== candidate) {
       armedAction = candidate;
@@ -3951,24 +3964,15 @@ window.addEventListener('keydown', (e) => {
       armedAction = null;
     }
 
-    if (axis === 'x') {
-      const resist = candidate ? 0.85 : 0.22;
-      const moveX = dx * resist;
-      const rot = candidate ? Math.max(-7, Math.min(7, dx * 0.032)) : 0;
-      slideContainer.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
-      slideContainer.style.opacity = candidate ? String(Math.max(0.58, 1 - progress * 0.25).toFixed(2)) : '1';
-    } else {
-      const resist = candidate ? 0.78 : 0.22;
-      const moveY = dy * resist;
-      slideContainer.style.transform = `translate3d(0, ${moveY.toFixed(1)}px, 0)`;
-      slideContainer.style.opacity = candidate ? String(Math.max(0.62, 1 - progress * 0.22).toFixed(2)) : '1';
-    }
+    const resist = candidate ? 0.85 : 0.22;
+    const moveX = dx * resist;
+    const rot = candidate ? Math.max(-7, Math.min(7, dx * 0.032)) : 0;
+    slideContainer.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
+    slideContainer.style.opacity = candidate ? String(Math.max(0.58, 1 - progress * 0.25).toFixed(2)) : '1';
 
-    if (candidate === 'again') showStamp('Again', 'is-again', progress, isArmed);
-    else if (candidate === 'gotit') showStamp('Got It', 'is-gotit', progress, isArmed);
-    else if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
-    else if (candidate === 'finish-view') showStamp('Done', 'is-gotit', progress, isArmed);
-    else if (candidate === 'prev' || candidate === 'prev-down') showStamp('Prev', 'is-nav', progress, isArmed);
+    if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
+    else if (candidate === 'prev') showStamp('Prev', 'is-nav', progress, isArmed);
+    else if (candidate === 'finish-view' || candidate === 'finish-recall') showStamp('Done', 'is-gotit', progress, isArmed);
     else hideStamp();
   }, { passive: false });
 
@@ -3976,16 +3980,16 @@ window.addEventListener('keydown', (e) => {
     if (!active) return;
     active = false;
 
-    if (!axis) {
+    if (axis !== 'x') {
       slideContainer.style.transition = '';
       hideStamp();
       return;
     }
 
     const elapsed = Math.max(1, Date.now() - startTime);
-    const dist = axis === 'x' ? Math.abs(curDx) : Math.abs(curDy);
+    const dist = Math.abs(curDx);
     const velocity = dist / elapsed;
-    const candidate = resolveAction(curDx, curDy, axis);
+    const candidate = resolveAction(curDx);
 
     if (candidate && (dist >= THRESHOLD || (dist >= FLICK_MIN_DIST && velocity >= FLICK_VELOCITY))) {
       commitSwipe(candidate);

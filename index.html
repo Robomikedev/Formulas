@@ -80,13 +80,12 @@
           <span class="hidden sm:inline">Install</span>
         </button>
 
-        <button id="studyModeBtn" title="Recall Mode" class="hidden w-9 sm:w-auto sm:px-3 h-9 items-center justify-center gap-1.5 text-xs font-semibold nb-btn" aria-pressed="false" aria-label="Recall">
+        <button id="studyModeBtn" title="Recall Mode" class="hidden w-9 h-9 items-center justify-center nb-btn" aria-pressed="false" aria-label="Recall Mode">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
             <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
             <line x1="1" y1="1" x2="23" y2="23"></line>
           </svg>
-          <span class="hidden sm:inline">Recall</span>
         </button>
 
         <button id="problemsBtn" title="Solve Problems" class="hidden w-9 sm:w-auto sm:px-2.5 h-9 items-center justify-center gap-1.5 text-xs font-semibold nb-btn" aria-label="Solve Problems">
@@ -97,14 +96,13 @@
           <span id="problemsBadgeCount" class="hidden sm:inline text-[11px] font-bold">0</span>
         </button>
 
-        <button id="overviewBtn" title="Index" class="w-9 sm:w-auto sm:px-3 h-9 flex items-center justify-center gap-1.5 text-xs font-semibold nb-btn" aria-label="Index">
+        <button id="overviewBtn" title="Index" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Index">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1"></rect>
           </svg>
-          <span class="hidden sm:inline">Index</span>
         </button>
 
         <button id="themeToggle" title="Theme" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Theme">
@@ -280,15 +278,10 @@
         <div id="svgContainer" class="w-full h-full flex items-center justify-center"></div>
 
         <div id="canvas3dWrapper" class="hidden w-full h-full relative">
-          <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
-          <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
-            <button id="autoRotateBtn" title="Toggle Auto-Rotate" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
-              Rotate: On
-            </button>
-            <button id="resetViewBtn" title="Reset 3D Angle" class="px-2.5 py-1 text-[11px] font-semibold nb-btn">
-              Reset
-            </button>
-          </div>
+          <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none" title="Drag to orbit · Double-tap to reset"></canvas>
+          <button id="autoRotateBtn" type="button" title="Toggle Auto-Rotate (Double-tap canvas to reset)" class="rotate-pill is-active" aria-pressed="true">
+            Rotate
+          </button>
         </div>
       </section>
 
@@ -314,17 +307,6 @@
             </div>
           </div>
 
-          <div id="studyActions" class="hidden study-bar w-full px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="studyProgressText" class="text-xs font-bold nb-muted">0 / 50</span>
-              <button id="reviewQueuePill" type="button" class="hidden alt-tab">Missed (0)</button>
-            </div>
-            <div class="flex items-center gap-2 ml-auto">
-              <button id="studyAgainBtn" class="nb-btn h-8 px-3 text-xs font-semibold">Again</button>
-              <button id="studyGotItBtn" class="nb-btn-primary h-8 px-3 text-xs font-semibold">Got It</button>
-            </div>
-          </div>
-
           <div id="detailCard" class="nb-card w-full overflow-hidden">
             <div id="detailSheetHead" class="detail-sheet-head">
               <span class="detail-sheet-grabber" aria-hidden="true"></span>
@@ -340,7 +322,6 @@
               <button id="detailTabVars" type="button" data-detail-tab="vars" class="detail-tab-btn is-active" role="tab" aria-selected="true">Variables</button>
               <button id="detailTabGuide" type="button" data-detail-tab="guide" class="detail-tab-btn" role="tab" aria-selected="false">
                 <span>Guide</span>
-                <span id="guideTrapDot" class="tab-dot hidden"></span>
               </button>
               <button id="detailTabCalc" type="button" data-detail-tab="calc" class="detail-tab-btn" role="tab" aria-selected="false">Calc</button>
             </div>
@@ -395,11 +376,10 @@
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
           <span>Details</span>
-          <span id="mobileDetailsDot" class="tab-dot hidden"></span>
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div id="viewNavGroup" class="flex items-center gap-2">
         <button id="prevBtn" class="flex items-center justify-center gap-1 h-10 w-10 sm:w-auto sm:px-4 text-xs sm:text-sm font-semibold nb-btn" aria-label="Previous">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
@@ -411,6 +391,18 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
+        </button>
+      </div>
+
+      <div id="recallNavGroup" class="hidden flex items-center gap-2">
+        <button id="footerRevealBtn" type="button" class="h-10 px-5 text-xs sm:text-sm font-bold nb-btn-primary">
+          Reveal
+        </button>
+        <button id="studyAgainBtn" type="button" class="hidden h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn">
+          Again
+        </button>
+        <button id="studyGotItBtn" type="button" class="hidden h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-bold nb-btn-primary">
+          Got It
         </button>
       </div>
     </div>

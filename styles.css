@@ -572,6 +572,38 @@ body[data-screen="drill"] #installBtn {
   pointer-events: none;
 }
 
+.rotate-pill {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  border: 1.25px solid var(--border-muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.rotate-pill:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.rotate-pill.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
 .measure-swatch {
   width: 8px;
   height: 8px;
@@ -700,14 +732,6 @@ body[data-screen="drill"] #installBtn {
 }
 
 .detail-tab-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-.tab-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: var(--ochre);
-  flex-shrink: 0;
-}
 
 #categoryBadge,
 #flagBtn {
@@ -931,11 +955,20 @@ body[data-screen="drill"] #installBtn {
     display: none;
   }
 
+  body.details-open .right-pane {
+    padding-bottom: 268px;
+    transition: padding-bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .right-pane {
+    transition: padding-bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   #detailCard {
     right: 2rem;
     bottom: 4.5rem;
     width: min(44vw, 520px);
-    height: 300px;
+    height: 256px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
     opacity: 0;
