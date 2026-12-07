@@ -141,13 +141,15 @@
           </div>
 
           <!-- Type & Topic Filters -->
-          <div class="space-y-2">
-            <div id="homeProbTypeChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div id="homeProbTypeChips" class="flex items-center gap-1.5">
               <button type="button" data-prob-type="all" class="subject-chip is-active">All</button>
               <button type="button" data-prob-type="computational" class="subject-chip">Computational</button>
-              <button type="button" data-prob-type="elements" class="subject-chip">Elements &amp; Theories</button>
+              <button type="button" data-prob-type="elements" class="subject-chip">Elements</button>
             </div>
-            <div id="homeProbTopicChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+            <select id="homeProbTopicSelect" aria-label="Filter by topic" class="nb-input h-8 px-2.5 text-xs font-bold shrink-0 cursor-pointer">
+              <option value="all">All Topics</option>
+            </select>
           </div>
 
           <!-- Search & Filter Results -->

@@ -1650,7 +1650,7 @@ const homeFormulaDockRow = document.getElementById('homeFormulaDockRow');
 const homeProblemDockRow = document.getElementById('homeProblemDockRow');
 const homeProblemSearch = document.getElementById('homeProblemSearch');
 const homeProbTypeChips = document.getElementById('homeProbTypeChips');
-const homeProbTopicChips = document.getElementById('homeProbTopicChips');
+const homeProbTopicSelect = document.getElementById('homeProbTopicSelect');
 const homeProbList = document.getElementById('homeProbList');
 const homeProbModePracticeBtn = document.getElementById('homeProbModePracticeBtn');
 const homeProbModeQuizBtn = document.getElementById('homeProbModeQuizBtn');
@@ -1757,8 +1757,10 @@ function getFilteredHomeProblems() {
     if (!q) return true;
     const hay = [
       p.id,
+      p.set || '',
       p.title || '',
       p.statement || '',
+      Array.isArray(p.tags) ? p.tags.join(' ') : '',
       Array.isArray(p.choices) ? p.choices.join(' ') : '',
       Array.isArray(p.topics) ? p.topics.join(' ') : '',
       p.answer || ''
@@ -2082,22 +2084,17 @@ function renderHomeProblemsPane() {
   if (!homeProblemsPane) return;
   const allProbs = getAllSubjectProblems(activeSubject);
 
-  // Build topic filter chips dynamically from loaded problems
-  if (homeProbTopicChips) {
+  // Populate compact topic dropdown dynamically from loaded problems
+  if (homeProbTopicSelect) {
     const topicSet = new Set();
     allProbs.forEach(p => getProblemTopicGroup(p).forEach(g => topicSet.add(g)));
     const topics = ['all', ...[...topicSet].sort()];
-    homeProbTopicChips.innerHTML = topics.map(t => {
-      const active = homeProbTopic === t;
+    if (!topics.includes(homeProbTopic)) homeProbTopic = 'all';
+    homeProbTopicSelect.innerHTML = topics.map(t => {
       const label = t === 'all' ? 'All Topics' : t;
-      return `<button type="button" data-prob-topic="${t}" class="alt-tab shrink-0 ${active ? 'is-active' : ''}">${label}</button>`;
+      return `<option value="${t}">${label}</option>`;
     }).join('');
-    homeProbTopicChips.querySelectorAll('[data-prob-topic]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        homeProbTopic = btn.dataset.probTopic;
-        renderHomeProblemsPane();
-      });
-    });
+    homeProbTopicSelect.value = homeProbTopic;
   }
 
   if (homeProbTypeChips) {
@@ -2118,17 +2115,13 @@ function renderHomeProblemsPane() {
       homeProbList.innerHTML = matches.map(p => {
         const isMastered = problemMasteredIds.has(p.id);
         const dotClass = isMastered ? 'is-mastered' : '';
-        const primaryTag = getProblemTopicGroup(p)[0] || (Array.isArray(p.topics) && p.topics[0]) || 'Math';
         return `
           <button type="button" data-open-prob="${p.id}" class="prob-list-row">
-            <div class="min-w-0 flex-1 space-y-0.5">
-              <div class="flex items-center gap-2">
-                <span class="prob-status-dot ${dotClass}"></span>
-                <span class="text-xs sm:text-sm font-bold truncate">${p.title}</span>
-              </div>
-              <p class="text-[11px] sm:text-xs nb-muted truncate">${p.statement}</p>
+            <div class="min-w-0 flex-1 flex items-center gap-2.5">
+              <span class="prob-status-dot ${dotClass}"></span>
+              <span class="text-xs font-bold font-mono nb-muted shrink-0">${p.title}</span>
+              <p class="text-xs sm:text-sm font-medium truncate">${p.statement}</p>
             </div>
-            <span class="prob-tag shrink-0">${primaryTag}</span>
           </button>
         `;
       }).join('');
@@ -3177,6 +3170,13 @@ if (homeProbTypeChips) {
       homeProbType = btn.dataset.probType;
       renderHomeProblemsPane();
     });
+  });
+}
+
+if (homeProbTopicSelect) {
+  homeProbTopicSelect.addEventListener('change', (e) => {
+    homeProbTopic = e.target.value;
+    renderHomeProblemsPane();
   });
 }
 

@@ -370,7 +370,7 @@ window.ProblemStage = (() => {
       nextStepBtn.addEventListener('click', () => {
         stepProgress.set(prob.id, revealedCount + 1);
         renderStepsPanel(prob);
-        if (isSolutionRevealed(prob)) renderDiagram(prob);
+        if (isSolutionRevealed(prob)) { renderDiagram(prob); renderTagRow(prob); }
         if (paneScrollEl) paneScrollEl.scrollTop = paneScrollEl.scrollHeight;
       });
     }
@@ -381,6 +381,7 @@ window.ProblemStage = (() => {
         stepProgress.set(prob.id, total);
         renderStepsPanel(prob);
         renderDiagram(prob);
+        renderTagRow(prob);
         if (paneScrollEl) paneScrollEl.scrollTop = paneScrollEl.scrollHeight;
       });
     }
@@ -670,6 +671,21 @@ window.ProblemStage = (() => {
 
     renderChoicesAndFeedback(prob);
     renderDiagram(prob);
+    renderTagRow(prob);
+  }
+
+  function renderTagRow(prob) {
+    if (!tagRowEl || !prob) return;
+    const modePill = `<span class="prob-mode-pill">${mode === 'quiz' ? 'Quiz' : 'Practice'}</span>`;
+    if (!isSolutionRevealed(prob)) {
+      tagRowEl.innerHTML = modePill;
+      return;
+    }
+    const tags = (prob.topics || []).slice(0, 2).map(t => {
+      const lbl = window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t;
+      return `<span class="prob-tag">${lbl}</span>`;
+    }).join('');
+    tagRowEl.innerHTML = modePill + tags;
   }
 
   function renderProblem(direction = 'fade') {
@@ -692,15 +708,7 @@ window.ProblemStage = (() => {
     }
 
     renderDiagram(prob);
-
-    if (tagRowEl) {
-      const tags = (prob.topics || []).slice(0, 2).map(t => {
-        const lbl = window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t;
-        return `<span class="prob-tag">${lbl}</span>`;
-      }).join('');
-      const modePill = `<span class="prob-mode-pill">${mode === 'quiz' ? 'Quiz' : 'Practice'}</span>`;
-      tagRowEl.innerHTML = modePill + tags;
-    }
+    renderTagRow(prob);
 
     if (titleEl) titleEl.textContent = prob.title || 'Problem';
     if (statementEl) statementEl.textContent = prob.statement || '';
