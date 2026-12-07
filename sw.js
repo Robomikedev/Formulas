@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v47';
+const CACHE_NAME = 'formulas-v48';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_ASSETS = [
   './extra-slides.js',
   './breakdowns.js',
   './drill.js',
+  './problem-diagrams.js',
   './problem-stage.js',
   './app.js',
   './manifest.webmanifest',
