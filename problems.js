@@ -1,8 +1,7 @@
 /**
  * =========================================================================
  * HARDCODED PRACTICE PROBLEMS (User-Submitted)
- * Refresher Set 1: Mathematics and Engineering Economics (100 Items)
- * Full Step-by-Step Derivations & Conceptual Breakdowns
+ * Neutral titles; set & concept labels stored in hidden metadata (set, tags)
  * =========================================================================
  */
 const HARDCODED_PROBLEMS = [
@@ -12,7 +11,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #1 (RMS)",
+    "title": "#1",
     "statement": "Find the root mean square of 9, 11, 23, and 35.",
     "choices": [
       "A. 22.11",
@@ -39,6 +38,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "x = {9, 11, 23, 35}",
       "n = 4"
+    ],
+    "num": 1,
+    "set": "refresher-1",
+    "tags": [
+      "RMS"
     ]
   },
   {
@@ -47,7 +51,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #2 (Definite Integral)",
+    "title": "#2",
     "statement": "Determine the value of ∫ from -1 to 2 of (x³ + x⁵ + sin x) dx.",
     "choices": [
       "A. 0",
@@ -78,6 +82,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "f(x) = x³ + x⁵ + sin x",
       "limits: [-1, 2] (radians)"
+    ],
+    "num": 2,
+    "set": "refresher-1",
+    "tags": [
+      "Definite Integral"
     ]
   },
   {
@@ -86,7 +95,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Algebra"
     ],
-    "title": "Refresher Set 1 · #3 (Number Problem)",
+    "title": "#3",
     "statement": "Think of a number. Double the number. Subtract 6 from the result and divide the answer by 2. The quotient will be 20. What is the number you think?",
     "choices": [
       "A. 12",
@@ -112,6 +121,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "Operations: (2x - 6) / 2 = 20"
+    ],
+    "num": 3,
+    "set": "refresher-1",
+    "tags": [
+      "Number Problem"
     ]
   },
   {
@@ -120,7 +134,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #4 (Loan Amortization)",
+    "title": "#4",
     "statement": "An Electrical Engineer obtained a loan of P50,000.00 at the rate of 6% compounded annually to repair his mistress' house. How much must the Electrical Engineer pay monthly to amortize the loan within a period of ten years?",
     "choices": [
       "A. P605.20",
@@ -148,6 +162,11 @@ const HARDCODED_PROBLEMS = [
       "P = P50,000",
       "r = 6% effective annual",
       "n = 10 × 12 = 120 months"
+    ],
+    "num": 4,
+    "set": "refresher-1",
+    "tags": [
+      "Loan Amortization"
     ]
   },
   {
@@ -156,7 +175,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Trigonometry"
     ],
-    "title": "Refresher Set 1 · #5 (Sine Wave)",
+    "title": "#5",
     "statement": "A certain generator has an electrical output in the form of a sine wave whose equation is y = 5 sin 4x. Compute the sum of the amplitude and frequency.",
     "choices": [
       "A. 7",
@@ -178,6 +197,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "y = 5 sin(4x)"
+    ],
+    "num": 5,
+    "set": "refresher-1",
+    "tags": [
+      "Sine Wave"
     ]
   },
   {
@@ -187,7 +211,7 @@ const HARDCODED_PROBLEMS = [
       "circles",
       "Analytic Geom"
     ],
-    "title": "Refresher Set 1 · #6 (Circle Diameter)",
+    "title": "#6",
     "statement": "Determine the diameter of a circle, x² + y² - 6x + 4y - 23 = 0.",
     "choices": [
       "A. 9 units",
@@ -213,6 +237,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "x² + y² - 6x + 4y - 23 = 0"
+    ],
+    "num": 6,
+    "set": "refresher-1",
+    "tags": [
+      "Circle Diameter"
     ]
   },
   {
@@ -221,7 +250,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #7 (Present Value)",
+    "title": "#7",
     "statement": "What is the present value of P6,000.00 due in 8 years if money is worth 12% compounded semi-annually?",
     "choices": [
       "A. P1,896.23",
@@ -249,6 +278,11 @@ const HARDCODED_PROBLEMS = [
       "F = P6,000",
       "t = 8 years",
       "j = 12% semi-annual"
+    ],
+    "num": 7,
+    "set": "refresher-1",
+    "tags": [
+      "Present Value"
     ]
   },
   {
@@ -257,7 +291,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #8 (Permutations)",
+    "title": "#8",
     "statement": "How many permutations can be made from the letters of the word ENGINEERING?",
     "choices": [
       "A. 277 200",
@@ -284,6 +318,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Word: ENGINEERING (n = 11)",
       "Repeats: E=3, N=3, G=2, I=2, R=1"
+    ],
+    "num": 8,
+    "set": "refresher-1",
+    "tags": [
+      "Permutations"
     ]
   },
   {
@@ -292,7 +331,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #9 (Implicit Differentiation)",
+    "title": "#9",
     "statement": "If the slope y = 4x + 1 is 4, using implicit differentiation, find the first derivative of 9x² + 18xy + 9y² - 16x² = 0.",
     "choices": [
       "A. 1/2",
@@ -318,6 +357,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "9x² + 18xy + 9y² - 16x² = 0"
+    ],
+    "num": 9,
+    "set": "refresher-1",
+    "tags": [
+      "Implicit Differentiation"
     ]
   },
   {
@@ -326,7 +370,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #10 (Simple Interest PW)",
+    "title": "#10",
     "statement": "If a mechanical engineer borrowed money from his girlfriend with simple interest of 12%, determine the present worth of P70,000.00 which is due at the end of 7 months.",
     "choices": [
       "A. P72,200",
@@ -354,6 +398,11 @@ const HARDCODED_PROBLEMS = [
       "F = P70,000",
       "r = 12% simple",
       "t = 7/12 year"
+    ],
+    "num": 10,
+    "set": "refresher-1",
+    "tags": [
+      "Simple Interest PW"
     ]
   },
   {
@@ -362,7 +411,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Algebra"
     ],
-    "title": "Refresher Set 1 · #11 (LCD)",
+    "title": "#11",
     "statement": "What is the least common denominator or simply LCD of 1/12 and 1/16?",
     "choices": [
       "A. 30",
@@ -384,6 +433,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "Fractions: 1/12 and 1/16"
+    ],
+    "num": 11,
+    "set": "refresher-1",
+    "tags": [
+      "LCD"
     ]
   },
   {
@@ -392,7 +446,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #12 (Probability)",
+    "title": "#12",
     "statement": "A bag contains 4 white and 5 red balls. If two balls are drawn at random, find the probability that both are white.",
     "choices": [
       "A. 0.375",
@@ -421,6 +475,11 @@ const HARDCODED_PROBLEMS = [
       "Red = 5",
       "Total = 9",
       "Draw = 2 without replacement"
+    ],
+    "num": 12,
+    "set": "refresher-1",
+    "tags": [
+      "Probability"
     ]
   },
   {
@@ -429,7 +488,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Algebra"
     ],
-    "title": "Refresher Set 1 · #13 (Clock Problem)",
+    "title": "#13",
     "statement": "What time between 3 and 4 o'clock will the hands of the clock be opposite one another?",
     "choices": [
       "A. 3:47.09",
@@ -456,6 +515,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Hour interval: 3:00 to 4:00",
       "Condition: Opposite (180° = 30 min apart)"
+    ],
+    "num": 13,
+    "set": "refresher-1",
+    "tags": [
+      "Clock Problem"
     ]
   },
   {
@@ -467,7 +531,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "equilateral-triangle"
     ],
-    "title": "Refresher Set 1 · #14 (Equilateral Grass Area)",
+    "title": "#14",
     "statement": "An equilateral triangular grass has sides of 15 m. A cow is tied to one of the corners with rope length of 15 m. Find the area covered by the cow on the grass.",
     "choices": [
       "A. 67.43 m²",
@@ -494,6 +558,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Equilateral triangle side a = 15 m",
       "Rope length r = 15 m at one corner"
+    ],
+    "num": 14,
+    "set": "refresher-1",
+    "tags": [
+      "Equilateral Grass Area"
     ]
   },
   {
@@ -502,7 +571,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Thermo & Fluids"
     ],
-    "title": "Refresher Set 1 · #15 (Reynolds Number)",
+    "title": "#15",
     "statement": "Determine the type of flow of fluid flowing inside 25.4 cm radius pipe at a velocity of 10 m/s and a viscosity of 1.131 × 10⁻² Pa-s.",
     "choices": [
       "A. Laminar",
@@ -531,6 +600,11 @@ const HARDCODED_PROBLEMS = [
       "v = 10 m/s",
       "μ = 1.131×10⁻² Pa·s",
       "ρ = 1000 kg/m³"
+    ],
+    "num": 15,
+    "set": "refresher-1",
+    "tags": [
+      "Reynolds Number"
     ]
   },
   {
@@ -539,7 +613,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Trigonometry"
     ],
-    "title": "Refresher Set 1 · #16 (Trig Identities)",
+    "title": "#16",
     "statement": "In the following identities, which one is different from the others?",
     "choices": [
       "A. 2cos²x - 1",
@@ -568,6 +642,11 @@ const HARDCODED_PROBLEMS = [
       "B: cos⁴x - sin⁴x",
       "C: cos³x - sin³x",
       "D: 1 - 2sin²x"
+    ],
+    "num": 16,
+    "set": "refresher-1",
+    "tags": [
+      "Trig Identities"
     ]
   },
   {
@@ -576,7 +655,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #17 (Median)",
+    "title": "#17",
     "statement": "Estimate the median of the following set of numbers: 18, 24, 27, 30, 36, 42, 50, 60.",
     "choices": [
       "A. 31.82",
@@ -599,6 +678,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Sorted data: 18, 24, 27, 30, 36, 42, 50, 60",
       "n = 8"
+    ],
+    "num": 17,
+    "set": "refresher-1",
+    "tags": [
+      "Median"
     ]
   },
   {
@@ -607,7 +691,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #18 (Permutations 3P2)",
+    "title": "#18",
     "statement": "How many permutations can be made from the letters x, y and z taken two at a time?",
     "choices": [
       "A. 6",
@@ -630,6 +714,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Set = {x, y, z} (n = 3)",
       "Taken r = 2 at a time"
+    ],
+    "num": 18,
+    "set": "refresher-1",
+    "tags": [
+      "Permutations 3P2"
     ]
   },
   {
@@ -641,7 +730,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "pythagorean"
     ],
-    "title": "Refresher Set 1 · #19 (Hypotenuse)",
+    "title": "#19",
     "statement": "Solve for the length of the hypotenuse of a right triangle if length of the two legs are 7 m and 14 m, respectively.",
     "choices": [
       "A. 10.363 m",
@@ -668,6 +757,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Leg a = 7 m",
       "Leg b = 14 m"
+    ],
+    "num": 19,
+    "set": "refresher-1",
+    "tags": [
+      "Hypotenuse"
     ]
   },
   {
@@ -676,7 +770,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Physics & EE"
     ],
-    "title": "Refresher Set 1 · #20 (Uniform Acceleration)",
+    "title": "#20",
     "statement": "A car in overtaking a trailer, uniformly accelerated its speed from 40 km/hr to 90 km/hr in 8 seconds. Calculate the distance travelled during the period of acceleration (choices in ft).",
     "choices": [
       "A. 464 ft",
@@ -704,6 +798,11 @@ const HARDCODED_PROBLEMS = [
       "v₁ = 40 km/hr",
       "v₂ = 90 km/hr",
       "t = 8 s"
+    ],
+    "num": 20,
+    "set": "refresher-1",
+    "tags": [
+      "Uniform Acceleration"
     ]
   },
   {
@@ -712,7 +811,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #21 (Simple Interest Rate)",
+    "title": "#21",
     "statement": "What is the simple interest rate if an investment of P37,500.00 accumulates to P45,937.5 in 16 months?",
     "choices": [
       "A. 0.15",
@@ -740,6 +839,11 @@ const HARDCODED_PROBLEMS = [
       "P = P37,500",
       "F = P45,937.50",
       "t = 16/12 = 4/3 yr"
+    ],
+    "num": 21,
+    "set": "refresher-1",
+    "tags": [
+      "Simple Interest Rate"
     ]
   },
   {
@@ -748,7 +852,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #22 (Continuous Compounding)",
+    "title": "#22",
     "statement": "How much money should a man invest in a bank account paying 8 percent annual interest compounded continuously if he wants to use the money to buy 20,000 equipment in 5 years?",
     "choices": [
       "A. P11,237.45",
@@ -776,6 +880,11 @@ const HARDCODED_PROBLEMS = [
       "F = P20,000",
       "r = 8% continuous",
       "t = 5 years"
+    ],
+    "num": 22,
+    "set": "refresher-1",
+    "tags": [
+      "Continuous Compounding"
     ]
   },
   {
@@ -784,7 +893,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Algebra"
     ],
-    "title": "Refresher Set 1 · #23 (Daily Wage)",
+    "title": "#23",
     "statement": "A Carpenter was charged P350 for food and lodging everyday even in 3 idle days. Find his daily wage if his net pay after 20 days period is P10,000.00.",
     "choices": [
       "A. P1000",
@@ -813,6 +922,11 @@ const HARDCODED_PROBLEMS = [
       "Idle = 3 days (Worked = 17 days)",
       "Daily charge = P350",
       "Net pay = P10,000"
+    ],
+    "num": 23,
+    "set": "refresher-1",
+    "tags": [
+      "Daily Wage"
     ]
   },
   {
@@ -821,7 +935,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #24 (Newton's Law of Cooling)",
+    "title": "#24",
     "statement": "According to Newton's law of cooling the temperature of an object changes at a rate proportional to the difference in temperature between the object and the outside medium. If an object whose temperature is 70° is placed in a medium whose temperature is 20°F and 40°F after 3 minutes, what will its temperature be after 6 minutes?",
     "choices": [
       "A. 26°F",
@@ -850,6 +964,11 @@ const HARDCODED_PROBLEMS = [
       "Tₘ = 20°F",
       "T(3) = 40°F",
       "Find T(6)"
+    ],
+    "num": 24,
+    "set": "refresher-1",
+    "tags": [
+      "Newton's Law of Cooling"
     ]
   },
   {
@@ -858,7 +977,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #25 (Volume of Revolution)",
+    "title": "#25",
     "statement": "Find the volume obtained if the region bounded by y = x² and y = 2x is rotated about x-axis.",
     "choices": [
       "A. 64π/15",
@@ -885,6 +1004,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Curves: y = x² and y = 2x",
       "Axis: x-axis"
+    ],
+    "num": 25,
+    "set": "refresher-1",
+    "tags": [
+      "Volume of Revolution"
     ]
   },
   {
@@ -893,7 +1017,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #26 (Related Rates · Beacon)",
+    "title": "#26",
     "statement": "A police car is 20 ft away from a long straight wall, its beacon, rotating 1 revolution per second, shines a beam of light on the wall. How fast is the beam moving when it is closest to the police car?",
     "choices": [
       "A. 15π ft/s",
@@ -921,6 +1045,11 @@ const HARDCODED_PROBLEMS = [
       "Wall distance d = 20 ft",
       "ω = 1 rev/s = 2π rad/s",
       "Closest point: θ = 0"
+    ],
+    "num": 26,
+    "set": "refresher-1",
+    "tags": [
+      "Related Rates · Beacon"
     ]
   },
   {
@@ -931,7 +1060,7 @@ const HARDCODED_PROBLEMS = [
       "quadrilaterals",
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #27 (Max Rectangle in Ellipse)",
+    "title": "#27",
     "statement": "A rectangle is to be inscribed in the ellipse x²/200 + y²/100 = 1. (Find the maximum area.)",
     "choices": [
       "A. 263",
@@ -957,6 +1086,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "Ellipse: x²/200 + y²/100 = 1"
+    ],
+    "num": 27,
+    "set": "refresher-1",
+    "tags": [
+      "Max Rectangle in Ellipse"
     ]
   },
   {
@@ -970,7 +1104,7 @@ const HARDCODED_PROBLEMS = [
       "sphere-vol",
       "right-prism-vol"
     ],
-    "title": "Refresher Set 1 · #28 (Spherical Wedge to Bar)",
+    "title": "#28",
     "statement": "A spherical wedge made of gold with 100 degrees angle is cut from a sphere with 30 cm diameter. The wedge is melted down to form a rectangular gold bar with cross-sectional area of 100 cm². Find the length of the bar.",
     "choices": [
       "A. 33.27 cm",
@@ -998,6 +1132,11 @@ const HARDCODED_PROBLEMS = [
       "Wedge angle θ = 100°",
       "D = 30 cm (R = 15 cm)",
       "Bar area A = 100 cm²"
+    ],
+    "num": 28,
+    "set": "refresher-1",
+    "tags": [
+      "Spherical Wedge to Bar"
     ]
   },
   {
@@ -1010,7 +1149,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "rect-prism-vol"
     ],
-    "title": "Refresher Set 1 · #29 (Max Open Box Volume)",
+    "title": "#29",
     "statement": "An open box is to be constructed from a 12 × 12 inches piece of cardboard by cutting away squares of equal size from the four corners and folding up the sides. Determine the size of the cut out that maximizes the volume of the box.",
     "choices": [
       "A. 2 in",
@@ -1037,6 +1176,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Cardboard: 12 in × 12 in",
       "Corner cut-out: x × x"
+    ],
+    "num": 29,
+    "set": "refresher-1",
+    "tags": [
+      "Max Open Box Volume"
     ]
   },
   {
@@ -1045,7 +1189,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #30 (Installment Payment)",
+    "title": "#30",
     "statement": "An electric motor has a cash price of P9,000. It can also be bought on installment basis with down payment of P2000 and with periodic equal payments at the end of every 6 months for 5 years if interest is fixed at 8% compounded semi-annually, how much is each periodic payment?",
     "choices": [
       "A. P122.56",
@@ -1074,6 +1218,11 @@ const HARDCODED_PROBLEMS = [
       "Down payment = P2,000",
       "j = 8% semi-annual",
       "t = 5 years"
+    ],
+    "num": 30,
+    "set": "refresher-1",
+    "tags": [
+      "Installment Payment"
     ]
   },
   {
@@ -1082,7 +1231,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #31 (Payback Period)",
+    "title": "#31",
     "statement": "A ski resort installs two new ski lift at a cost of P2,250,000. The resort expects annual gross revenue to increase P500,000 while it incurs an annual expense of P50,000 for lift operations and maintenance. What is the payback period?",
     "choices": [
       "A. 4 years",
@@ -1106,6 +1255,11 @@ const HARDCODED_PROBLEMS = [
       "First cost = P2,250,000",
       "Gross revenue = P500,000/yr",
       "O&M expense = P50,000/yr"
+    ],
+    "num": 31,
+    "set": "refresher-1",
+    "tags": [
+      "Payback Period"
     ]
   },
   {
@@ -1114,7 +1268,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Prob & Stat"
     ],
-    "title": "Refresher Set 1 · #32 (Deck of Cards)",
+    "title": "#32",
     "statement": "From a deck of ordinary cards, what is the probability of drawing a spade or face card?",
     "choices": [
       "A. 48.08%",
@@ -1143,6 +1297,11 @@ const HARDCODED_PROBLEMS = [
       "Spades = 13",
       "Face cards (J,Q,K) = 12",
       "Overlap (Spade face cards) = 3"
+    ],
+    "num": 32,
+    "set": "refresher-1",
+    "tags": [
+      "Deck of Cards"
     ]
   },
   {
@@ -1151,7 +1310,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Thermo & Fluids"
     ],
-    "title": "Refresher Set 1 · #33 (Polytropic Index)",
+    "title": "#33",
     "statement": "A perfect gas is expanded polytropically with an initial volume and temperature of 0.06 m³ and 147°C respectively. If the final volume and temperature are 0.21 m³ and 21°C respectively, what is the index of the expansion?",
     "choices": [
       "A. 1.285",
@@ -1178,6 +1337,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "V₁ = 0.06 m³, T₁ = 147°C",
       "V₂ = 0.21 m³, T₂ = 21°C"
+    ],
+    "num": 33,
+    "set": "refresher-1",
+    "tags": [
+      "Polytropic Index"
     ]
   },
   {
@@ -1186,7 +1350,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #34 (Equation of Value)",
+    "title": "#34",
     "statement": "Celestino owes P500 due in 3 years and P800 due in 8 years. He is allowed to settle these obligations by a single payment on the 6th year. Find how much he must pay on the 6th year if money is worth 14% compounded semi-annually.",
     "choices": [
       "A. P1,360.68",
@@ -1215,6 +1379,11 @@ const HARDCODED_PROBLEMS = [
       "P800 due yr 8",
       "Focal date = yr 6",
       "j = 14% semi-annual (i = 7%)"
+    ],
+    "num": 34,
+    "set": "refresher-1",
+    "tags": [
+      "Equation of Value"
     ]
   },
   {
@@ -1223,7 +1392,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Analytic Geom"
     ],
-    "title": "Refresher Set 1 · #35 (Conic Classification)",
+    "title": "#35",
     "statement": "If x² + y² - 6x = 0 is a circle, then the equation 3xy = 7 is an equation of:",
     "choices": [
       "A. Parabola",
@@ -1249,6 +1418,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "Equation: 3xy - 7 = 0"
+    ],
+    "num": 35,
+    "set": "refresher-1",
+    "tags": [
+      "Conic Classification"
     ]
   },
   {
@@ -1257,7 +1431,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #36 (Rate of Discount)",
+    "title": "#36",
     "statement": "Cleofas borrowed P2,000.00 from a bank and agreed to pay the loan at the end of one year. The bank discounted the loan and gave him P1850 in cash. Determine the rate of discount.",
     "choices": [
       "A. 3.75%",
@@ -1281,6 +1455,11 @@ const HARDCODED_PROBLEMS = [
       "Face value F = P2,000",
       "Proceeds P = P1,850",
       "t = 1 year"
+    ],
+    "num": 36,
+    "set": "refresher-1",
+    "tags": [
+      "Rate of Discount"
     ]
   },
   {
@@ -1289,7 +1468,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #37 (Cash Price)",
+    "title": "#37",
     "statement": "A machine was purchased under these terms: P40,000 down and P5,000 each month for 5 years. If money is worth 12% compounded monthly, what is the cash price of the machine?",
     "choices": [
       "A. P144,775.19",
@@ -1314,6 +1493,11 @@ const HARDCODED_PROBLEMS = [
       "A = P5,000/mo",
       "n = 60 months",
       "j = 12% monthly (i = 1%)"
+    ],
+    "num": 37,
+    "set": "refresher-1",
+    "tags": [
+      "Cash Price"
     ]
   },
   {
@@ -1327,7 +1511,7 @@ const HARDCODED_PROBLEMS = [
       "heron",
       "circle-circumference"
     ],
-    "title": "Refresher Set 1 · #38 (Escribed Circle)",
+    "title": "#38",
     "statement": "In triangle ABC, side a = 30, b = 35 and c = 40. Find the perimeter of an escribed circle tangent to 35 cm side.",
     "choices": [
       "A. 162.51 cm",
@@ -1356,6 +1540,11 @@ const HARDCODED_PROBLEMS = [
       "b = 35 cm",
       "c = 40 cm",
       "Excircle tangent to side b = 35"
+    ],
+    "num": 38,
+    "set": "refresher-1",
+    "tags": [
+      "Escribed Circle"
     ]
   },
   {
@@ -1367,7 +1556,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "pythagorean"
     ],
-    "title": "Refresher Set 1 · #39 (Extension Ladder)",
+    "title": "#39",
     "statement": "A 5-meter extension ladder leans against the wall; the bottom is 3 m from the wall. If the bottom stays at the same place, how much should the ladder be extended so that the top would lean against the wall 2 meter higher?",
     "choices": [
       "A. 1.21 m",
@@ -1395,6 +1584,11 @@ const HARDCODED_PROBLEMS = [
       "L₁ = 5 m",
       "Base x = 3 m",
       "Height increase Δh = +2 m"
+    ],
+    "num": 39,
+    "set": "refresher-1",
+    "tags": [
+      "Extension Ladder"
     ]
   },
   {
@@ -1404,7 +1598,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Eng Econ"
     ],
-    "title": "Refresher Set 1 · #40 (Salary Levels)",
+    "title": "#40",
     "statement": "The salary of an employee's job has five levels, each one 5% greater than the one below it. Due to circumstances, the salary of the employee must be reduced from the top (fifth) level to the second level, which means a reduction of P3,000.00 per month. What is the employee's present salary per month?",
     "choices": [
       "A. P22,032.50",
@@ -1431,6 +1625,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "5 salary levels (+5% each step)",
       "Reduction from Level 5 to Level 2 = P3,000"
+    ],
+    "num": 40,
+    "set": "refresher-1",
+    "tags": [
+      "Salary Levels"
     ]
   },
   {
@@ -1444,7 +1643,7 @@ const HARDCODED_PROBLEMS = [
       "cube-vol",
       "sphere-vol"
     ],
-    "title": "Refresher Set 1 · #41 (Cube & Eight Marbles)",
+    "title": "#41",
     "statement": "A cubical container that measures 60 mm on a side is tightly packed with eight marbles and is filled with water. All eight marbles are in contact with the walls of the container and the adjacent marbles. All the marbles are the same size. What is the volume of water in the container?",
     "choices": [
       "A. 131,096.51 mm³",
@@ -1471,6 +1670,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Cube edge a = 60 mm",
       "8 identical marbles (2×2×2 packing)"
+    ],
+    "num": 41,
+    "set": "refresher-1",
+    "tags": [
+      "Cube & Eight Marbles"
     ]
   },
   {
@@ -1479,7 +1683,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Calculus"
     ],
-    "title": "Refresher Set 1 · #42 (Particle Distance)",
+    "title": "#42",
     "statement": "Determine the distance traveled by a particle between a time interval of 0.3 second to 0.5 second if its velocity is v = 12t⁴ + 7/t, where v is in cm/s and t is in seconds.",
     "choices": [
       "A. 3.75 cm",
@@ -1506,6 +1710,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "v(t) = 12t⁴ + 7/t (cm/s)",
       "t ∈ [0.3, 0.5] s"
+    ],
+    "num": 42,
+    "set": "refresher-1",
+    "tags": [
+      "Particle Distance"
     ]
   },
   {
@@ -1514,7 +1723,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Algebra"
     ],
-    "title": "Refresher Set 1 · #43 (Age Problem)",
+    "title": "#43",
     "statement": "Five years ago, the father is three times as old as his son. Ten years from now, the father will be twice as old as his son. How old is the son 15 years from now?",
     "choices": [
       "A. 35 years old",
@@ -1541,6 +1750,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "5 yrs ago: F - 5 = 3(S - 5)",
       "10 yrs from now: F + 10 = 2(S + 10)"
+    ],
+    "num": 43,
+    "set": "refresher-1",
+    "tags": [
+      "Age Problem"
     ]
   },
   {
@@ -1550,7 +1764,7 @@ const HARDCODED_PROBLEMS = [
       "triangles",
       "Trigonometry"
     ],
-    "title": "Refresher Set 1 · #44 (Two Towers)",
+    "title": "#44",
     "statement": "From the top of tower A, the angle of elevation of the top of the tower B is 46°. From the foot of tower B, the angle of elevation of the top of tower A is 28°. Both towers are on a level ground. If the height of tower B is 140 m, how high is tower A?",
     "choices": [
       "A. 47.5 m",
@@ -1578,6 +1792,11 @@ const HARDCODED_PROBLEMS = [
       "Tower B = 140 m",
       "Elevation A→B = 46°",
       "Elevation foot B→top A = 28°"
+    ],
+    "num": 44,
+    "set": "refresher-1",
+    "tags": [
+      "Two Towers"
     ]
   },
   {
@@ -1587,7 +1806,7 @@ const HARDCODED_PROBLEMS = [
       "Calculus",
       "Analytic Geom"
     ],
-    "title": "Refresher Set 1 · #45 (Tangent to Hyperbola)",
+    "title": "#45",
     "statement": "Find the equation of line tangent to the hyperbola 3x² - 2y² + 4x + 25 = 0 at P(1, 4).",
     "choices": [
       "A. 2x - 8y + 21 = 0",
@@ -1614,6 +1833,11 @@ const HARDCODED_PROBLEMS = [
     "given": [
       "Hyperbola: 3x² - 2y² + 4x + 25 = 0",
       "Point P(1, 4)"
+    ],
+    "num": 45,
+    "set": "refresher-1",
+    "tags": [
+      "Tangent to Hyperbola"
     ]
   },
   {
@@ -1623,7 +1847,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #46 (Acid Test Ratio)",
+    "title": "#46",
     "statement": "What is the acid test ratio?",
     "choices": [
       "A. The ratio of owner's equity to total current liabilities",
@@ -1641,6 +1865,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Current Ratio includes inventory; Acid-Test Ratio strictly excludes inventory."
       }
+    ],
+    "num": 46,
+    "set": "refresher-1",
+    "tags": [
+      "Acid Test Ratio"
     ]
   },
   {
@@ -1650,7 +1879,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #47 (Voltage)",
+    "title": "#47",
     "statement": "How do you call the energy required to move 1 Coulomb of charge through an element?",
     "choices": [
       "A. Current",
@@ -1668,6 +1897,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Current is charge per second (C/s); Power is energy per second (J/s)."
       }
+    ],
+    "num": 47,
+    "set": "refresher-1",
+    "tags": [
+      "Voltage"
     ]
   },
   {
@@ -1677,7 +1911,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #48 (Fibonacci)",
+    "title": "#48",
     "statement": "This is a number sequence where the succeeding term is obtained by adding the last pair of preceding terms, such as the sequence (1, 1, 2, 3, 5, 8, ...). How do you call this number sequence?",
     "choices": [
       "A. Euler's number",
@@ -1695,6 +1929,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Exam note: The ratio Fₙ₊₁ / Fₙ converges to the golden ratio φ ≈ 1.618."
       }
+    ],
+    "num": 48,
+    "set": "refresher-1",
+    "tags": [
+      "Fibonacci"
     ]
   },
   {
@@ -1704,7 +1943,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #49 (Trivial Solutions)",
+    "title": "#49",
     "statement": "If the roots of an equation are zero, then how do you classify the solutions?",
     "choices": [
       "A. Extraneous solutions",
@@ -1722,6 +1961,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Extraneous roots fail verification in the original equation; non-zero roots are non-trivial."
       }
+    ],
+    "num": 49,
+    "set": "refresher-1",
+    "tags": [
+      "Trivial Solutions"
     ]
   },
   {
@@ -1731,7 +1975,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #50 (Current)",
+    "title": "#50",
     "statement": "In electricity, how do you call the rate of charge flow?",
     "choices": [
       "A. Potential difference",
@@ -1749,6 +1993,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "SI unit: Ampere (1 A = 1 C/s)."
       }
+    ],
+    "num": 50,
+    "set": "refresher-1",
+    "tags": [
+      "Current"
     ]
   },
   {
@@ -1758,7 +2007,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #51 (KCL)",
+    "title": "#51",
     "statement": "This law in electrical circuits states, \"The algebraic sum of currents entering a node (or a closed boundary) is zero.\" How do you call this law?",
     "choices": [
       "A. Kirchhoff's current law",
@@ -1776,6 +2025,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Memory cue: Current → Node (KCL); Voltage → Loop (KVL)."
       }
+    ],
+    "num": 51,
+    "set": "refresher-1",
+    "tags": [
+      "KCL"
     ]
   },
   {
@@ -1785,7 +2039,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #52 (KVL)",
+    "title": "#52",
     "statement": "This law in electrical circuits states, \"The algebraic sum of all voltages around a closed path (or loop) is zero.\" How do you call this law?",
     "choices": [
       "A. Kirchhoff's current law",
@@ -1803,6 +2057,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Memory cue: Closed loop/path → KVL; Node/junction → KCL."
       }
+    ],
+    "num": 52,
+    "set": "refresher-1",
+    "tags": [
+      "KVL"
     ]
   },
   {
@@ -1812,7 +2071,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #53 (Conductance)",
+    "title": "#53",
     "statement": "In electrical, what is the SI unit of conductance?",
     "choices": [
       "A. Ohm",
@@ -1830,6 +2089,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Exam note: \"Mho\" (℧) is the legacy non-SI name; the official SI unit is Siemens (S)."
       }
+    ],
+    "num": 53,
+    "set": "refresher-1",
+    "tags": [
+      "Conductance"
     ]
   },
   {
@@ -1839,7 +2103,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #54 (1 Ampere)",
+    "title": "#54",
     "statement": "Which of the following is the equivalent of 1 Ampere?",
     "choices": [
       "A. 1 Coulomb per second",
@@ -1857,6 +2121,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distractor check: 1 J/C is 1 Volt, not 1 Ampere."
       }
+    ],
+    "num": 54,
+    "set": "refresher-1",
+    "tags": [
+      "1 Ampere"
     ]
   },
   {
@@ -1866,7 +2135,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #55 (Factoring)",
+    "title": "#55",
     "statement": "This is the process of expressing a polynomial as the product of another polynomial or monomial of lower degree. What is this mathematical process?",
     "choices": [
       "A. Decomposition",
@@ -1884,6 +2153,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Rationalization removes radicals from a denominator."
       }
+    ],
+    "num": 55,
+    "set": "refresher-1",
+    "tags": [
+      "Factoring"
     ]
   },
   {
@@ -1893,7 +2167,7 @@ const HARDCODED_PROBLEMS = [
       "Calculus",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #56 (Inflection Point)",
+    "title": "#56",
     "statement": "This is a point where the concavity of a curve changes or when the slope of the curve is neither increasing nor decreasing. What is this point commonly called?",
     "choices": [
       "A. Maximum point",
@@ -1911,6 +2185,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Max/Min points are where f′(x) changes sign, not concavity."
       }
+    ],
+    "num": 56,
+    "set": "refresher-1",
+    "tags": [
+      "Inflection Point"
     ]
   },
   {
@@ -1920,7 +2199,7 @@ const HARDCODED_PROBLEMS = [
       "Analytic Geom",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #57 (Transverse Axis)",
+    "title": "#57",
     "statement": "How do you call the axis of the hyperbola that passes through the center, the foci and vertices?",
     "choices": [
       "A. Transverse axis",
@@ -1937,6 +2216,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: The perpendicular axis through the center is the conjugate axis (length 2b); \"major axis\" belongs to ellipses."
       }
+    ],
+    "num": 57,
+    "set": "refresher-1",
+    "tags": [
+      "Transverse Axis"
     ]
   },
   {
@@ -1946,7 +2230,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #58 (Irrational)",
+    "title": "#58",
     "statement": "What is a number which could not be expressed as a quotient of two integers?",
     "choices": [
       "A. Natural",
@@ -1964,6 +2248,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Surds are specifically irrational roots (like √2), a subset of irrationals."
       }
+    ],
+    "num": 58,
+    "set": "refresher-1",
+    "tags": [
+      "Irrational"
     ]
   },
   {
@@ -1973,7 +2262,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #59 (SI Prefixes)",
+    "title": "#59",
     "statement": "How do you call the opposite of the prefix nano?",
     "choices": [
       "A. Peta",
@@ -1991,6 +2280,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Other pairs: micro (10⁻⁶) ↔ Mega (10⁶), pico (10⁻¹²) ↔ Tera (10¹²)."
       }
+    ],
+    "num": 59,
+    "set": "refresher-1",
+    "tags": [
+      "SI Prefixes"
     ]
   },
   {
@@ -2000,7 +2294,7 @@ const HARDCODED_PROBLEMS = [
       "triangles",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #60 (Scalene Triangle)",
+    "title": "#60",
     "statement": "What do you call a triangle having three unequal sides?",
     "choices": [
       "A. Obtuse",
@@ -2017,6 +2311,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Angle classes (Acute, Right, Obtuse, Oblique) describe angles, not side equality."
       }
+    ],
+    "num": 60,
+    "set": "refresher-1",
+    "tags": [
+      "Scalene Triangle"
     ]
   },
   {
@@ -2026,7 +2325,7 @@ const HARDCODED_PROBLEMS = [
       "Analytic Geom",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #61 (Abscissa)",
+    "title": "#61",
     "statement": "How do you call the distance of a point from the y-axis?",
     "choices": [
       "A. Polar distance",
@@ -2043,6 +2342,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Memory cue: Abscissa = x (distance from y-axis); Ordinate = y (distance from x-axis)."
       }
+    ],
+    "num": 61,
+    "set": "refresher-1",
+    "tags": [
+      "Abscissa"
     ]
   },
   {
@@ -2052,7 +2356,7 @@ const HARDCODED_PROBLEMS = [
       "Prob & Stat",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #62 (Mode)",
+    "title": "#62",
     "statement": "This is the measure of central tendency defined as the most frequent score. How do you call this measure of central tendency?",
     "choices": [
       "A. Median",
@@ -2069,6 +2373,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Mean = arithmetic average; Median = middle value when sorted."
       }
+    ],
+    "num": 62,
+    "set": "refresher-1",
+    "tags": [
+      "Mode"
     ]
   },
   {
@@ -2078,7 +2387,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #63 (1 Mil)",
+    "title": "#63",
     "statement": "Which of the following is the equivalent of 1 mil?",
     "choices": [
       "A. One-tenth of an inch",
@@ -2096,6 +2405,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Trap: Do not confuse \"mil\" (0.001 in) with millimeter (mm)."
       }
+    ],
+    "num": 63,
+    "set": "refresher-1",
+    "tags": [
+      "1 Mil"
     ]
   },
   {
@@ -2105,7 +2419,7 @@ const HARDCODED_PROBLEMS = [
       "polygons",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #64 (Decagon)",
+    "title": "#64",
     "statement": "A polygon with ten sides is said to be:",
     "choices": [
       "A. Dodecagon",
@@ -2122,6 +2436,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "3D polyhedron naming uses \"-hedron\": Decahedron (10 faces), Dodecahedron (12 faces)."
       }
+    ],
+    "num": 64,
+    "set": "refresher-1",
+    "tags": [
+      "Decagon"
     ]
   },
   {
@@ -2131,7 +2450,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #65 (Base 12)",
+    "title": "#65",
     "statement": "Any number expressed in place-value notation with base 12 is known as:",
     "choices": [
       "A. Duodecimal",
@@ -2148,6 +2467,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Reference bases: Binary (2), Octal (8), Decimal (10), Duodecimal (12), Hexadecimal (16)."
       }
+    ],
+    "num": 65,
+    "set": "refresher-1",
+    "tags": [
+      "Base 12"
     ]
   },
   {
@@ -2157,7 +2481,7 @@ const HARDCODED_PROBLEMS = [
       "Calculus",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #66 (Derivative Term)",
+    "title": "#66",
     "statement": "Another name for derivative is said to be:",
     "choices": [
       "A. Differential manifold",
@@ -2175,6 +2499,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Remember this phrasing—it recurs verbatim on engineering board exams."
       }
+    ],
+    "num": 66,
+    "set": "refresher-1",
+    "tags": [
+      "Derivative Term"
     ]
   },
   {
@@ -2184,7 +2513,7 @@ const HARDCODED_PROBLEMS = [
       "quadrilaterals",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #67 (Rhombus)",
+    "title": "#67",
     "statement": "Another term for rhombus is said to be:",
     "choices": [
       "A. Dichotomy",
@@ -2201,6 +2530,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Key property: Its diagonals bisect each other perpendicularly at 90°."
       }
+    ],
+    "num": 67,
+    "set": "refresher-1",
+    "tags": [
+      "Rhombus"
     ]
   },
   {
@@ -2210,7 +2544,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #68 (Prefix 10×)",
+    "title": "#68",
     "statement": "A prefix denoting a multiple of ten times any of the physical units of the International System.",
     "choices": [
       "A. Deka",
@@ -2228,6 +2562,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distractor check: Nano = 10⁻⁹, Exa = 10¹⁸."
       }
+    ],
+    "num": 68,
+    "set": "refresher-1",
+    "tags": [
+      "Prefix 10×"
     ]
   },
   {
@@ -2236,7 +2575,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "Elements"
     ],
-    "title": "Refresher Set 1 · #69 (Plane Geometry)",
+    "title": "#69",
     "statement": "The father of plane geometry.",
     "choices": [
       "A. Euclid",
@@ -2253,6 +2592,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Pythagoras is famed for right-triangle relations; Euclid systematized geometry."
       }
+    ],
+    "num": 69,
+    "set": "refresher-1",
+    "tags": [
+      "Plane Geometry"
     ]
   },
   {
@@ -2265,7 +2609,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "law-of-sines"
     ],
-    "title": "Refresher Set 1 · #70 (Ambiguous Case)",
+    "title": "#70",
     "statement": "This is the case of a solution of a plane triangle where the given data leads to two solutions. How do you call this case?",
     "choices": [
       "A. Ambiguous case",
@@ -2283,6 +2627,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Check condition: Two solutions exist when h < a < b (with acute angle A)."
       }
+    ],
+    "num": 70,
+    "set": "refresher-1",
+    "tags": [
+      "Ambiguous Case"
     ]
   },
   {
@@ -2292,7 +2641,7 @@ const HARDCODED_PROBLEMS = [
       "polygons",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #71 (Convex Polygon)",
+    "title": "#71",
     "statement": "It is a type of polygon in which each interior angle must be less than or equal to 180°, and all vertices point outwards away from the interior. How do you call this polygon?",
     "choices": [
       "A. Concave polygon",
@@ -2309,6 +2658,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: A concave polygon has at least one reflex interior angle (> 180°)."
       }
+    ],
+    "num": 71,
+    "set": "refresher-1",
+    "tags": [
+      "Convex Polygon"
     ]
   },
   {
@@ -2318,7 +2672,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #72 (Deferred Annuity)",
+    "title": "#72",
     "statement": "It is a series of equal payments occurring at equal intervals of time where the first payment is made after several periods. How do you call this payment?",
     "choices": [
       "A. Deferred annuity",
@@ -2335,6 +2689,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Ordinary annuity starts at end of period 1; Annuity due starts at t = 0."
       }
+    ],
+    "num": 72,
+    "set": "refresher-1",
+    "tags": [
+      "Deferred Annuity"
     ]
   },
   {
@@ -2344,7 +2703,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #73 (Collective Bargaining)",
+    "title": "#73",
     "statement": "What do you think is the negotiation of wage rates, conditions of employment, etc. by representatives of the labor force and management?",
     "choices": [
       "A. Union trade",
@@ -2361,6 +2720,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Standard Engineering Economy / Industrial Management terminology."
       }
+    ],
+    "num": 73,
+    "set": "refresher-1",
+    "tags": [
+      "Collective Bargaining"
     ]
   },
   {
@@ -2370,7 +2734,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #74 (Registered Bond)",
+    "title": "#74",
     "statement": "How do you call a type of bond where the corporation's owner name is recorded and the interest is paid periodically to the owners without their asking for it?",
     "choices": [
       "A. Registered bond",
@@ -2387,6 +2751,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Contrast: A coupon/bearer bond requires the holder to clip and present coupons to collect interest."
       }
+    ],
+    "num": 74,
+    "set": "refresher-1",
+    "tags": [
+      "Registered Bond"
     ]
   },
   {
@@ -2396,7 +2765,7 @@ const HARDCODED_PROBLEMS = [
       "Calculus",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #75 (Logarithmic Integral)",
+    "title": "#75",
     "statement": "How do you call the integral of any quotient whose numerator is the differential of the denominator?",
     "choices": [
       "A. Co-logarithm",
@@ -2414,6 +2783,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "This is the fundamental logarithmic integration form."
       }
+    ],
+    "num": 75,
+    "set": "refresher-1",
+    "tags": [
+      "Logarithmic Integral"
     ]
   },
   {
@@ -2422,7 +2796,7 @@ const HARDCODED_PROBLEMS = [
     "topics": [
       "polygons"
     ],
-    "title": "Refresher Set 1 · #76 (Polygon Diagonals)",
+    "title": "#76",
     "statement": "What is a regular polygon that has 27 diagonals?",
     "choices": [
       "A. Nonagon",
@@ -2448,6 +2822,11 @@ const HARDCODED_PROBLEMS = [
     ],
     "given": [
       "Diagonals D = 27"
+    ],
+    "num": 76,
+    "set": "refresher-1",
+    "tags": [
+      "Polygon Diagonals"
     ]
   },
   {
@@ -2457,7 +2836,7 @@ const HARDCODED_PROBLEMS = [
       "Algebra",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #77 (Stirling's Approximation)",
+    "title": "#77",
     "statement": "How do you call the formula used to compute the value of n factorial, which is in symbolic form (n!), where n is a large number?",
     "choices": [
       "A. Matheson formula",
@@ -2475,6 +2854,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Essential in statistical mechanics, probability, and combinatorics for large n."
       }
+    ],
+    "num": 77,
+    "set": "refresher-1",
+    "tags": [
+      "Stirling's Approximation"
     ]
   },
   {
@@ -2484,7 +2868,7 @@ const HARDCODED_PROBLEMS = [
       "Thermo & Fluids",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #78 (Buoyancy)",
+    "title": "#78",
     "statement": "What is the reason why an Ivory soap floats in water?",
     "choices": [
       "A. All matter has mass",
@@ -2502,6 +2886,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Ivory soap contains whipped air pockets that lower its SG below 1.0."
       }
+    ],
+    "num": 78,
+    "set": "refresher-1",
+    "tags": [
+      "Buoyancy"
     ]
   },
   {
@@ -2511,7 +2900,7 @@ const HARDCODED_PROBLEMS = [
       "solids-general",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #79 (Dihedral Angle)",
+    "title": "#79",
     "statement": "When two planes intersect with each other, the amount of divergence between the two planes is expressed by measuring the:",
     "choices": [
       "A. Reflex angle",
@@ -2528,6 +2917,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: A polyhedral angle is formed by 3 or more planes meeting at a common vertex."
       }
+    ],
+    "num": 79,
+    "set": "refresher-1",
+    "tags": [
+      "Dihedral Angle"
     ]
   },
   {
@@ -2537,7 +2931,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #80 (Break-even Point)",
+    "title": "#80",
     "statement": "What do you think is the output or sales at which income is insufficient to equal operating cost?",
     "choices": [
       "A. Break-even point",
@@ -2555,6 +2949,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Below break-even, income is insufficient to cover operating cost."
       }
+    ],
+    "num": 80,
+    "set": "refresher-1",
+    "tags": [
+      "Break-even Point"
     ]
   },
   {
@@ -2564,7 +2963,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #81 (Salvage Value)",
+    "title": "#81",
     "statement": "What is an estimate of an asset's net market value at the end of its estimated life?",
     "choices": [
       "A. Book value",
@@ -2581,6 +2980,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Book value is original cost minus accumulated depreciation at any point in time."
       }
+    ],
+    "num": 81,
+    "set": "refresher-1",
+    "tags": [
+      "Salvage Value"
     ]
   },
   {
@@ -2590,7 +2994,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #82 (Depletion)",
+    "title": "#82",
     "statement": "What do you think is the lessening of the value of an asset due to a decrease in the quantity available, as in coal, oil, and timber in forests?",
     "choices": [
       "A. Depletion",
@@ -2607,6 +3011,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Depreciation applies to physical equipment; Amortization applies to intangible assets/loans."
       }
+    ],
+    "num": 82,
+    "set": "refresher-1",
+    "tags": [
+      "Depletion"
     ]
   },
   {
@@ -2616,7 +3025,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #83 (Depreciation Recovery)",
+    "title": "#83",
     "statement": "What can you say about the present worth of all depreciation over the economic life of the item?",
     "choices": [
       "A. Maintenance",
@@ -2633,6 +3042,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Standard board-exam definition in Engineering Economics."
       }
+    ],
+    "num": 83,
+    "set": "refresher-1",
+    "tags": [
+      "Depreciation Recovery"
     ]
   },
   {
@@ -2642,7 +3056,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #84 (Escalatory Clause)",
+    "title": "#84",
     "statement": "What do you think is the provision in the contract that indicates the possible adjustment of material cost and labor cost?",
     "choices": [
       "A. Secondary clause",
@@ -2659,6 +3073,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Common in multi-year construction and mechanical installation contracts."
       }
+    ],
+    "num": 84,
+    "set": "refresher-1",
+    "tags": [
+      "Escalatory Clause"
     ]
   },
   {
@@ -2668,7 +3087,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #85 (Appraisal)",
+    "title": "#85",
     "statement": "This is the process of determining the value of certain property for specific reasons. Guess, what is this?",
     "choices": [
       "A. Amortization",
@@ -2685,6 +3104,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Depreciation tracks cost allocation over time rather than market valuation."
       }
+    ],
+    "num": 85,
+    "set": "refresher-1",
+    "tags": [
+      "Appraisal"
     ]
   },
   {
@@ -2694,7 +3118,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #86 (Consumer Goods)",
+    "title": "#86",
     "statement": "How do you call those products or services that are directly used by people to satisfy their wants?",
     "choices": [
       "A. Consumer goods and services",
@@ -2711,6 +3135,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Contrast: Producer goods are used to manufacture other goods."
       }
+    ],
+    "num": 86,
+    "set": "refresher-1",
+    "tags": [
+      "Consumer Goods"
     ]
   },
   {
@@ -2720,7 +3149,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #87 (Producer Goods)",
+    "title": "#87",
     "statement": "These are used to produce consumer goods and services. Guess, what are these?",
     "choices": [
       "A. Consumer goods and services",
@@ -2737,6 +3166,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Direct pair with Question #86."
       }
+    ],
+    "num": 87,
+    "set": "refresher-1",
+    "tags": [
+      "Producer Goods"
     ]
   },
   {
@@ -2746,7 +3180,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #88 (Necessity Products)",
+    "title": "#88",
     "statement": "What do you think are those products or services that are required to support human life and activities that will be purchased in somewhat the same quantity even though the price varies considerably?",
     "choices": [
       "A. Consumer goods and services",
@@ -2763,6 +3197,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Contrast: Luxury goods show elastic demand and drop sharply when prices increase."
       }
+    ],
+    "num": 88,
+    "set": "refresher-1",
+    "tags": [
+      "Necessity Products"
     ]
   },
   {
@@ -2772,7 +3211,7 @@ const HARDCODED_PROBLEMS = [
       "prisms-cylinders",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #89 (Cylindroid)",
+    "title": "#89",
     "statement": "How do you call a cylinder with elliptical cross section?",
     "choices": [
       "A. Ellipsoid",
@@ -2790,6 +3229,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: An ellipsoid is closed along all three axes."
       }
+    ],
+    "num": 89,
+    "set": "refresher-1",
+    "tags": [
+      "Cylindroid"
     ]
   },
   {
@@ -2799,7 +3243,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #90 (Monopsony)",
+    "title": "#90",
     "statement": "How do you call a market whereby there is only one buyer of an item for which there are no goods substitutes?",
     "choices": [
       "A. Monopoly",
@@ -2816,6 +3260,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "One buyer with no close substitutes → Monopsony (contrast: Monopoly = one seller)."
       }
+    ],
+    "num": 90,
+    "set": "refresher-1",
+    "tags": [
+      "Monopsony"
     ]
   },
   {
@@ -2825,7 +3274,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #91 (Dielectric Charge)",
+    "title": "#91",
     "statement": "Which statement about a charge placed on a dielectric material is true?",
     "choices": [
       "A. The charge increases the conductivity of the material",
@@ -2842,6 +3291,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Therefore, any charge placed on a dielectric stays localized/confined where it was deposited (unlike conductors, where charge spreads to the outer surface)."
       }
+    ],
+    "num": 91,
+    "set": "refresher-1",
+    "tags": [
+      "Dielectric Charge"
     ]
   },
   {
@@ -2851,7 +3305,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #92 (Magnetic Field Lines)",
+    "title": "#92",
     "statement": "Which of the following is not a property of magnetic field lines?",
     "choices": [
       "A. Magnetic field lines have no beginnings and no ends",
@@ -2868,6 +3322,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Hence statement B (\"cross themselves at right angles\") is false."
       }
+    ],
+    "num": 92,
+    "set": "refresher-1",
+    "tags": [
+      "Magnetic Field Lines"
     ]
   },
   {
@@ -2877,7 +3336,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #93 (Tesla)",
+    "title": "#93",
     "statement": "Tesla is a unit of which of the following?",
     "choices": [
       "A. Magnetic induction",
@@ -2895,6 +3354,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distractor units: Magnetic flux = Weber (Wb), Inductance = Henry (H), Capacitance = Farad (F)."
       }
+    ],
+    "num": 93,
+    "set": "refresher-1",
+    "tags": [
+      "Tesla"
     ]
   },
   {
@@ -2904,7 +3368,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #94 (Pole Pitch)",
+    "title": "#94",
     "statement": "What is a pole pitch?",
     "choices": [
       "A. The angle at which the pole windings are wound",
@@ -2922,6 +3386,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Used to specify full-pitch vs. fractional-pitch armature windings."
       }
+    ],
+    "num": 94,
+    "set": "refresher-1",
+    "tags": [
+      "Pole Pitch"
     ]
   },
   {
@@ -2931,7 +3400,7 @@ const HARDCODED_PROBLEMS = [
       "polygons",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #95 (10,000-gon)",
+    "title": "#95",
     "statement": "How do you call a polygon with 10,000 sides?",
     "choices": [
       "A. Hectogon",
@@ -2948,6 +3417,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Memory cue: \"Myriad\" historically means 10,000 → Myriagon."
       }
+    ],
+    "num": 95,
+    "set": "refresher-1",
+    "tags": [
+      "10,000-gon"
     ]
   },
   {
@@ -2957,7 +3431,7 @@ const HARDCODED_PROBLEMS = [
       "triangles",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #96 (Cevian)",
+    "title": "#96",
     "statement": "Any line segment joining a vertex of a triangle to a point on the opposite side is called as:",
     "choices": [
       "A. Newton line",
@@ -2974,6 +3448,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Special cevians include medians, altitudes, and angle bisectors."
       }
+    ],
+    "num": 96,
+    "set": "refresher-1",
+    "tags": [
+      "Cevian"
     ]
   },
   {
@@ -2983,7 +3462,7 @@ const HARDCODED_PROBLEMS = [
       "Physics & EE",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #97 (Force)",
+    "title": "#97",
     "statement": "It is any influence capable of producing a change in the motion of an object.",
     "choices": [
       "A. Force",
@@ -3001,6 +3480,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Acceleration is the resulting kinematic effect; force is the causal influence."
       }
+    ],
+    "num": 97,
+    "set": "refresher-1",
+    "tags": [
+      "Force"
     ]
   },
   {
@@ -3010,7 +3494,7 @@ const HARDCODED_PROBLEMS = [
       "Eng Econ",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #98 (Initial Working Capital)",
+    "title": "#98",
     "statement": "How do you call the amount needed at the beginning of operations that permits the enterprise to begin functioning before it receives any income from the sales of its product or service?",
     "choices": [
       "A. Initial working capital",
@@ -3027,6 +3511,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: Regular working capital sustains ongoing day-to-day operations afterward."
       }
+    ],
+    "num": 98,
+    "set": "refresher-1",
+    "tags": [
+      "Initial Working Capital"
     ]
   },
   {
@@ -3036,7 +3525,7 @@ const HARDCODED_PROBLEMS = [
       "Analytic Geom",
       "Elements"
     ],
-    "title": "Refresher Set 1 · #99 (Translation of Axes)",
+    "title": "#99",
     "statement": "In the problem of writing the equation of a certain curve with respect to another set of axes in which the new axes are parallel to the original axes and similarly directed, this is known as:",
     "choices": [
       "A. Translation of axes",
@@ -3054,6 +3543,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Contrast: Changing axis angles while keeping the origin fixed is rotation of axes."
       }
+    ],
+    "num": 99,
+    "set": "refresher-1",
+    "tags": [
+      "Translation of Axes"
     ]
   },
   {
@@ -3066,7 +3560,7 @@ const HARDCODED_PROBLEMS = [
     "formulaIds": [
       "torus-vol"
     ],
-    "title": "Refresher Set 1 · #100 (Torus)",
+    "title": "#100",
     "statement": "How do you call a ring-shaped surface or solid obtained by rotating a circle about a coplanar line that does not intersect it?",
     "choices": [
       "A. Torus",
@@ -3084,6 +3578,11 @@ const HARDCODED_PROBLEMS = [
       {
         "text": "Distinction: An annulus is a flat 2D ring between two concentric circles."
       }
+    ],
+    "num": 100,
+    "set": "refresher-1",
+    "tags": [
+      "Torus"
     ]
   }
 ];
