@@ -15,7 +15,7 @@ window.ProblemStage = (() => {
   let panelProbEl, panelStepsEl, panelConceptEl;
   let titleEl, statementEl, givenEl, choicesEl, feedbackEl;
   let progressTrackEl, progressFillEl, counterEl, stepsFooterBtn, conceptFooterBtn, prevBtnEl, nextBtnEl, nextLabelEl;
-  let doneModalEl, doneCloseBtnEl, doneCorrectEl, doneMissedEl, doneMissedBtnEl, doneRestartBtnEl, doneHomeBtnEl;
+  let doneModalEl, doneCloseBtnEl, doneCorrectEl, doneScoreEl, doneRestartBtnEl, doneHomeBtnEl;
 
   function initDom() {
     if (initialized) return;
@@ -59,8 +59,7 @@ window.ProblemStage = (() => {
     doneModalEl = document.getElementById('problemDoneModal');
     doneCloseBtnEl = document.getElementById('closeProbDoneBtn');
     doneCorrectEl = document.getElementById('probDoneCorrect');
-    doneMissedEl = document.getElementById('probDoneMissed');
-    doneMissedBtnEl = document.getElementById('probDoneMissedBtn');
+    doneScoreEl = document.getElementById('probDoneScore');
     doneRestartBtnEl = document.getElementById('probDoneRestartBtn');
     doneHomeBtnEl = document.getElementById('probDoneHomeBtn');
 
@@ -110,18 +109,6 @@ window.ProblemStage = (() => {
     if (doneModalEl) {
       doneModalEl.addEventListener('click', (e) => {
         if (e.target === doneModalEl) closeDoneModal();
-      });
-    }
-    if (doneMissedBtnEl) {
-      doneMissedBtnEl.addEventListener('click', () => {
-        const missedList = deck.filter(p => {
-          const rec = answers.get(p.id);
-          return rec && !rec.isCorrect;
-        });
-        closeDoneModal();
-        if (missedList.length) {
-          start(missedList, { mode, startIndex: 0, label: `Missed (${missedList.length})` });
-        }
       });
     }
     if (doneRestartBtnEl) {
@@ -502,24 +489,15 @@ window.ProblemStage = (() => {
 
   function openDoneModal() {
     if (!doneModalEl) return;
-    let correct = 0, missed = 0;
+    let correct = 0;
     deck.forEach(p => {
       const rec = answers.get(p.id);
-      if (rec) {
-        if (rec.isCorrect) correct++;
-        else missed++;
-      }
+      if (rec && rec.isCorrect) correct++;
     });
-    if (doneCorrectEl) doneCorrectEl.textContent = String(correct);
-    if (doneMissedEl) doneMissedEl.textContent = String(missed);
-    if (doneMissedBtnEl) {
-      if (missed > 0) {
-        doneMissedBtnEl.textContent = `Review Missed (${missed})`;
-        doneMissedBtnEl.classList.remove('hidden');
-      } else {
-        doneMissedBtnEl.classList.add('hidden');
-      }
-    }
+    const total = deck.length || 1;
+    const pct = Math.round((correct / total) * 100);
+    if (doneCorrectEl) doneCorrectEl.textContent = `${correct} / ${deck.length}`;
+    if (doneScoreEl) doneScoreEl.textContent = `${pct}%`;
     doneModalEl.classList.remove('hidden');
     doneModalEl.classList.add('flex');
   }

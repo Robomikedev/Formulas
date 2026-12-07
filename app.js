@@ -1576,11 +1576,8 @@ let currentIndex = 0;
 let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
-let reviewQueue = new Set();       // Formulas Missed Pool
-let masteredIds = new Set();       // Formulas Mastered Pool
-let problemMissedIds = new Set();  // Problems Missed Pool
-let problemMasteredIds = new Set();// Problems Mastered Pool
-let inReviewQueueRound = false;
+let masteredIds = new Set();        // Formulas Mastered Pool
+let problemMasteredIds = new Set(); // Problems Mastered Pool
 let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
 let activeDetailTab = 'vars';
@@ -1652,7 +1649,6 @@ const homeProblemsPane = document.getElementById('homeProblemsPane');
 const homeFormulaDockRow = document.getElementById('homeFormulaDockRow');
 const homeProblemDockRow = document.getElementById('homeProblemDockRow');
 const homeProblemSearch = document.getElementById('homeProblemSearch');
-const homeProbQuickRow = document.getElementById('homeProbQuickRow');
 const homeProbTypeChips = document.getElementById('homeProbTypeChips');
 const homeProbTopicChips = document.getElementById('homeProbTopicChips');
 const homeProbList = document.getElementById('homeProbList');
@@ -1703,23 +1699,8 @@ function getValidProblemIdSet() {
   return new Set(getAllSubjectProblems('all').map(p => p.id));
 }
 
-function getSubjectMissedProblemIds(subject = activeSubject) {
-  return getAllSubjectProblems(subject).filter(p => problemMissedIds.has(p.id)).map(p => p.id);
-}
-
 function loadProblemProgress() {
   const valid = getValidProblemIdSet();
-  try {
-    const rawM = localStorage.getItem('problems-missed');
-    if (rawM) {
-      const arr = JSON.parse(rawM);
-      if (Array.isArray(arr)) {
-        const cleaned = arr.filter(id => valid.has(id));
-        problemMissedIds = new Set(cleaned);
-        if (cleaned.length !== arr.length) saveProblemMissed();
-      }
-    }
-  } catch (e) {}
   try {
     const rawOk = localStorage.getItem('problems-mastered');
     if (rawOk) {
@@ -1733,20 +1714,8 @@ function loadProblemProgress() {
   } catch (e) {}
 }
 
-function saveProblemMissed() {
-  try { localStorage.setItem('problems-missed', JSON.stringify([...problemMissedIds])); } catch (e) {}
-}
-
 function saveProblemMastered() {
   try { localStorage.setItem('problems-mastered', JSON.stringify([...problemMasteredIds])); } catch (e) {}
-}
-
-function clearProblemMissed(subject = activeSubject) {
-  const ids = getSubjectMissedProblemIds(subject);
-  if (!ids.length) return;
-  ids.forEach(id => problemMissedIds.delete(id));
-  saveProblemMissed();
-  if (currentScreen === 'home') renderHomeView();
 }
 
 function recordProblemResult(probId, isCorrect) {
@@ -1754,17 +1723,6 @@ function recordProblemResult(probId, isCorrect) {
   if (isCorrect) {
     problemMasteredIds.add(probId);
     saveProblemMastered();
-    if (problemMissedIds.has(probId)) {
-      problemMissedIds.delete(probId);
-      saveProblemMissed();
-    }
-  } else {
-    if (problemMasteredIds.has(probId)) {
-      problemMasteredIds.delete(probId);
-      saveProblemMastered();
-    }
-    problemMissedIds.add(probId);
-    saveProblemMissed();
   }
   if (currentScreen === 'home') renderHomeProblemsPane();
 }
@@ -1846,8 +1804,6 @@ const studyGotItBtn = document.getElementById('studyGotItBtn');
 const recallSummaryModal = document.getElementById('recallSummaryModal');
 const closeRecallSummaryBtn = document.getElementById('closeRecallSummaryBtn');
 const summaryGotItCount = document.getElementById('summaryGotItCount');
-const summaryReviewCount = document.getElementById('summaryReviewCount');
-const summaryReviewMissedBtn = document.getElementById('summaryReviewMissedBtn');
 const summaryRestartBtn = document.getElementById('summaryRestartBtn');
 const summaryExitBtn = document.getElementById('summaryExitBtn');
 const summarySolveBtn = document.getElementById('summarySolveBtn');
@@ -1929,42 +1885,6 @@ function getValidSlideIdSet() {
   return new Set(ALL_SLIDES.map(s => s.id));
 }
 
-function getSubjectReviewIds(subject = activeSubject) {
-  const valid = window.FormulaRegistry
-    ? window.FormulaRegistry.getFormulas({ subjectId: subject })
-    : ALL_SLIDES;
-  return valid.filter(s => reviewQueue.has(s.id)).map(s => s.id);
-}
-
-function loadReviewQueue() {
-  try {
-    const raw = localStorage.getItem('formulas-missed') || localStorage.getItem('formulas-review-queue');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        const validIds = getValidSlideIdSet();
-        const cleaned = parsed.filter(id => validIds.has(id));
-        reviewQueue = new Set(cleaned);
-        saveReviewQueue();
-      }
-    }
-  } catch (e) {}
-}
-
-function saveReviewQueue() {
-  try {
-    localStorage.setItem('formulas-missed', JSON.stringify([...reviewQueue]));
-  } catch (e) {}
-}
-
-function clearReviewQueue(subject = activeSubject) {
-  const ids = getSubjectReviewIds(subject);
-  if (!ids.length) return;
-  ids.forEach(id => reviewQueue.delete(id));
-  saveReviewQueue();
-  if (currentScreen === 'home') renderHomeView();
-}
-
 function loadMasteredIds() {
   try {
     const raw = localStorage.getItem('formulas-mastered');
@@ -2004,7 +1924,6 @@ function saveSessionState() {
 
 function getActiveDeckLabel() {
   const count = baseDeckCount;
-  if (inReviewQueueRound) return `Missed Formulas (${count})`;
   if (!selectedTopics.length) return `${count} formulas`;
   const names = selectedTopics.map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t);
   if (names.length === 1) return `${names[0]} (${count})`;
@@ -2187,37 +2106,6 @@ function renderHomeProblemsPane() {
     });
   }
 
-  // Isolated Problems Missed Pool
-  const missedIds = getSubjectMissedProblemIds(activeSubject);
-  if (homeProbQuickRow) {
-    if (missedIds.length > 0) {
-      homeProbQuickRow.innerHTML = `
-        <div class="quick-pill-group">
-          <button type="button" id="homeProbMissedBtn" class="quick-pill-main">&#8634; Missed (${missedIds.length})</button>
-          <button type="button" id="homeClearProbMissedBtn" class="quick-pill-clear" title="Clear Missed Problems" aria-label="Clear Missed Problems">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      `;
-      homeProbQuickRow.classList.remove('hidden');
-      const missedBtn = document.getElementById('homeProbMissedBtn');
-      if (missedBtn) {
-        missedBtn.addEventListener('click', () => {
-          const list = allProbs.filter(p => problemMissedIds.has(p.id));
-          openProblemsModal(homeProbShuffle ? shuffleArray(list) : list, `Missed Problems (${list.length})`);
-        });
-      }
-      const clrBtn = document.getElementById('homeClearProbMissedBtn');
-      if (clrBtn) clrBtn.addEventListener('click', () => clearProblemMissed(activeSubject));
-    } else {
-      homeProbQuickRow.classList.add('hidden');
-      homeProbQuickRow.innerHTML = '';
-    }
-  }
-
   const matches = getFilteredHomeProblems();
   if (homeProbList) {
     if (matches.length === 0) {
@@ -2229,8 +2117,7 @@ function renderHomeProblemsPane() {
     } else {
       homeProbList.innerHTML = matches.map(p => {
         const isMastered = problemMasteredIds.has(p.id);
-        const isMissed = problemMissedIds.has(p.id);
-        const dotClass = isMastered ? 'is-mastered' : isMissed ? 'is-missed' : '';
+        const dotClass = isMastered ? 'is-mastered' : '';
         const primaryTag = getProblemTopicGroup(p)[0] || (Array.isArray(p.topics) && p.topics[0]) || 'Math';
         return `
           <button type="button" data-open-prob="${p.id}" class="prob-list-row">
@@ -2314,21 +2201,6 @@ function renderHomeView() {
     quickPills.push(`<button type="button" id="homeQuickResumeBtn" class="quick-pill">&#9654; Resume</button>`);
   }
 
-  const subReviewIds = getSubjectReviewIds(activeSubject);
-  if (subReviewIds.length > 0) {
-    quickPills.push(`
-      <div class="quick-pill-group">
-        <button type="button" id="homeQuickReviewBtn" class="quick-pill-main">&#8634; Missed (${subReviewIds.length})</button>
-        <button type="button" id="homeClearMissedBtn" class="quick-pill-clear" title="Clear Missed" aria-label="Clear Missed">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    `);
-  }
-
   if (homeQuickRow) {
     if (quickPills.length > 0) {
       homeQuickRow.innerHTML = quickPills.join('');
@@ -2349,11 +2221,6 @@ function renderHomeView() {
         });
       }
 
-      const revBtn = document.getElementById('homeQuickReviewBtn');
-      if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
-
-      const clearMissedBtn = document.getElementById('homeClearMissedBtn');
-      if (clearMissedBtn) clearMissedBtn.addEventListener('click', () => clearReviewQueue(activeSubject));
     } else {
       homeQuickRow.classList.add('hidden');
       homeQuickRow.innerHTML = '';
@@ -2446,7 +2313,6 @@ function showDrillView(slidesList) {
 }
 // ==================== DECK SELECTION ====================
 function applyDeckSelection({ topics = [], doShuffle = shuffleMode, targetSlideId = null } = {}) {
-  inReviewQueueRound = false;
   selectedTopics = [...topics];
   shuffleMode = doShuffle;
   homeSelectedTopics = [...selectedTopics];
@@ -2799,16 +2665,7 @@ function revealFormula() {
 
 function openRecallSummary() {
   if (!recallSummaryModal) return;
-  const reviewCount = getSubjectReviewIds(activeSubject).length;
   summaryGotItCount.textContent = String(sessionMastered.size);
-  summaryReviewCount.textContent = String(reviewCount);
-
-  if (reviewCount > 0) {
-    summaryReviewMissedBtn.textContent = `Review Missed (${reviewCount})`;
-    summaryReviewMissedBtn.classList.remove('hidden');
-  } else {
-    summaryReviewMissedBtn.classList.add('hidden');
-  }
 
   if (summarySolveBtn) {
     const probCount = getMatchingProblems('selected').length;
@@ -2845,28 +2702,9 @@ function closeViewDoneModal() {
   viewDoneModal.classList.remove('flex');
 }
 
-function startReviewQueueSession() {
-  const ids = getSubjectReviewIds(activeSubject);
-  if (ids.length === 0) return;
-  closeRecallSummary();
-  showSlideView();
-  studyMode = true;
-  inReviewQueueRound = true;
-  sessionMastered.clear();
-  filteredSlides = window.FormulaRegistry
-    ? window.FormulaRegistry.getFormulas({ subjectId: activeSubject, ids })
-    : ALL_SLIDES.filter(s => ids.includes(s.id));
-  if (shuffleMode) filteredSlides = shuffleArray(filteredSlides);
-  baseDeckCount = filteredSlides.length;
-  currentIndex = 0;
-  isFormulaRevealed = false;
-  renderSlide('next');
-}
-
 function toggleStudyMode() {
   closeRecallSummary();
   studyMode = !studyMode;
-  inReviewQueueRound = false;
   sessionMastered.clear();
   const currentId = filteredSlides[currentIndex]?.id;
   filteredSlides = queryDeckSlides();
@@ -2882,12 +2720,6 @@ function markReviewAgain() {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
   sessionMastered.delete(slide.id);
-  if (masteredIds.has(slide.id)) {
-    masteredIds.delete(slide.id);
-    saveMasteredIds();
-  }
-  reviewQueue.add(slide.id);
-  saveReviewQueue();
 
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
@@ -2904,10 +2736,6 @@ function markGotIt() {
   sessionMastered.add(slide.id);
   masteredIds.add(slide.id);
   saveMasteredIds();
-  if (reviewQueue.has(slide.id)) {
-    reviewQueue.delete(slide.id);
-    saveReviewQueue();
-  }
 
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
@@ -2916,6 +2744,7 @@ function markGotIt() {
     openRecallSummary();
   }
 }
+
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
   clearSpotlight(true);
@@ -3414,7 +3243,6 @@ if (recallSummaryModal) {
     if (e.target === recallSummaryModal) closeRecallSummary();
   });
 }
-if (summaryReviewMissedBtn) summaryReviewMissedBtn.addEventListener('click', startReviewQueueSession);
 if (summaryRestartBtn) {
   summaryRestartBtn.addEventListener('click', () => {
     closeRecallSummary();
@@ -3906,9 +3734,13 @@ window.addEventListener('DOMContentLoaded', () => {
     if (rawSession) lastSavedSession = JSON.parse(rawSession);
   } catch (e) {}
 
-  loadReviewQueue();
   loadMasteredIds();
   loadProblemProgress();
+  try {
+    localStorage.removeItem('formulas-missed');
+    localStorage.removeItem('formulas-review-queue');
+    localStorage.removeItem('problems-missed');
+  } catch (e) {}
 
   if (lastSavedSession) {
     homeSelectedTopics = Array.isArray(lastSavedSession.topics) ? [...lastSavedSession.topics] : [];
@@ -3951,17 +3783,6 @@ window.AppBridge = {
     if (isCorrect) {
       masteredIds.add(slideId);
       saveMasteredIds();
-      if (reviewQueue.has(slideId)) {
-        reviewQueue.delete(slideId);
-        saveReviewQueue();
-      }
-    } else {
-      if (masteredIds.has(slideId)) {
-        masteredIds.delete(slideId);
-        saveMasteredIds();
-      }
-      reviewQueue.add(slideId);
-      saveReviewQueue();
     }
   }
 };

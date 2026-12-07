@@ -60,7 +60,7 @@ window.FormulaDrill = (() => {
   let streak = 0;
   let bestStreak = 0;
   let correctCount = 0;
-  let missedIds = [];
+  let wrongCount = 0;
   let locked = false;
   let activeQuestion = null;
   let autoTimer = null;
@@ -69,7 +69,7 @@ window.FormulaDrill = (() => {
   // DOM refs
   let progressEl, streakEl, scoreEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
-  let doneAccEl, doneStreakEl, doneMissedBtnEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
+  let doneAccEl, doneStreakEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -101,20 +101,11 @@ window.FormulaDrill = (() => {
     activeGridEl = document.getElementById('drillActiveGrid');
     doneAccEl = document.getElementById('drillDoneAcc');
     doneStreakEl = document.getElementById('drillDoneStreak');
-    doneMissedBtnEl = document.getElementById('drillDoneMissedBtn');
     doneAgainBtnEl = document.getElementById('drillDoneAgainBtn');
     doneSolveBtnEl = document.getElementById('drillDoneSolveBtn');
     doneHomeBtnEl = document.getElementById('drillDoneHomeBtn');
 
     if (nextBtnEl) nextBtnEl.addEventListener('click', advance);
-    if (doneMissedBtnEl) {
-      doneMissedBtnEl.addEventListener('click', () => {
-        const bridge = window.AppBridge;
-        if (!bridge || !missedIds.length) return;
-        const missedSlides = bridge.getAllSlides().filter(s => missedIds.includes(s.id));
-        start(missedSlides);
-      });
-    }
     if (doneAgainBtnEl) {
       doneAgainBtnEl.addEventListener('click', () => start(deck));
     }
@@ -233,7 +224,7 @@ window.FormulaDrill = (() => {
   function updateHud() {
     if (progressEl) progressEl.textContent = `${Math.min(idx + 1, deck.length)} / ${deck.length}`;
     if (streakEl) streakEl.textContent = String(streak);
-    const answered = correctCount + missedIds.length;
+    const answered = correctCount + wrongCount;
     const pct = answered > 0 ? Math.round((correctCount / answered) * 100) : 100;
     if (scoreEl) scoreEl.textContent = `${pct}%`;
   }
@@ -360,7 +351,7 @@ window.FormulaDrill = (() => {
       if (pickedBtn) pickedBtn.classList.add('is-wrong');
       if (correctBtn) correctBtn.classList.add('is-correct');
       streak = 0;
-      if (!missedIds.includes(slide.id)) missedIds.push(slide.id);
+      wrongCount++;
       if (bridge) {
         bridge.haptic([18, 28, 18]);
         bridge.recordDrillResult(slide.id, false);
@@ -391,14 +382,6 @@ window.FormulaDrill = (() => {
     if (doneAccEl) doneAccEl.textContent = `${acc}%`;
     if (doneStreakEl) doneStreakEl.textContent = String(bestStreak);
 
-    if (doneMissedBtnEl) {
-      if (missedIds.length > 0) {
-        doneMissedBtnEl.textContent = `Drill Missed (${missedIds.length})`;
-        doneMissedBtnEl.classList.remove('hidden');
-      } else {
-        doneMissedBtnEl.classList.add('hidden');
-      }
-    }
     if (doneSolveBtnEl && window.AppBridge && window.AppBridge.getMatchingProblemsCount) {
       const pCnt = window.AppBridge.getMatchingProblemsCount();
       doneSolveBtnEl.textContent = pCnt > 0 ? `Solve Problems (${pCnt})` : 'Solve Problems';
@@ -416,7 +399,7 @@ window.FormulaDrill = (() => {
     streak = 0;
     bestStreak = 0;
     correctCount = 0;
-    missedIds = [];
+    wrongCount = 0;
     syncKindTabs();
     renderQuestion();
   }

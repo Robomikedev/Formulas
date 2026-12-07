@@ -140,9 +140,6 @@
             <input id="homeProblemSearch" type="search" placeholder="Search problems, #, topics, or terms..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
           </div>
 
-          <!-- Problem Quick Row (Missed Problems Pool Only) -->
-          <div id="homeProbQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
-
           <!-- Type & Topic Filters -->
           <div class="space-y-2">
             <div id="homeProbTypeChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -274,9 +271,6 @@
           </div>
         </div>
         <div class="flex flex-col gap-2">
-          <button id="drillDoneMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
-            Drill Missed
-          </button>
           <button id="drillDoneSolveBtn" type="button" class="nb-btn h-10 w-full text-xs sm:text-sm font-semibold">
             Solve Problems
           </button>
@@ -589,23 +583,12 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="nb-well p-3 text-center">
-          <p class="text-[11px] font-bold uppercase nb-muted">Got It</p>
-          <p id="summaryGotItCount" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
-        </div>
-        <div class="nb-well p-3 text-center">
-          <p class="text-[11px] font-bold uppercase nb-muted">Missed</p>
-          <p id="summaryReviewCount" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
-        </div>
+      <div class="nb-well p-3 text-center">
+        <p class="text-[11px] font-bold uppercase nb-muted">Got It</p>
+        <p id="summaryGotItCount" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
       </div>
 
-      <p id="summaryMessage" class="hidden"></p>
-
       <div class="flex flex-col gap-2">
-        <button id="summaryReviewMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
-          Review Missed
-        </button>
         <button id="summarySolveBtn" type="button" class="nb-btn h-10 w-full text-xs sm:text-sm font-semibold">
           Solve Problems
         </button>
@@ -670,15 +653,12 @@
           <p id="probDoneCorrect" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
         </div>
         <div class="nb-well p-3 text-center">
-          <p class="text-[11px] font-bold uppercase nb-muted">Missed</p>
-          <p id="probDoneMissed" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
+          <p class="text-[11px] font-bold uppercase nb-muted">Score</p>
+          <p id="probDoneScore" class="text-2xl font-bold mt-0.5 tabular-nums">0%</p>
         </div>
       </div>
 
       <div class="flex flex-col gap-2">
-        <button id="probDoneMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
-          Review Missed
-        </button>
         <div class="grid grid-cols-2 gap-2">
           <button id="probDoneRestartBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Restart</button>
           <button id="probDoneHomeBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Home</button>

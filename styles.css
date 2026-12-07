@@ -1278,82 +1278,6 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
   #overviewContent { overflow: visible !important; padding: 0 !important; }
   .qs-card { break-inside: avoid; page-break-inside: avoid; }
 }
-/* === QUICK PILL CLEAR === */
-.quick-pill-group {
-  display: inline-flex;
-  align-items: stretch;
-  border-radius: 7px;
-  border: 1.5px solid var(--trap-border);
-  background-color: var(--trap-bg);
-  color: var(--trap-text);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.quick-pill-main {
-  padding: 0.3rem 0.65rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.36rem;
-  white-space: nowrap;
-  background: transparent;
-  color: inherit;
-  border: 0;
-  cursor: pointer;
-}
-
-.quick-pill-clear {
-  width: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-left: 1px solid var(--trap-border);
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  opacity: 0.75;
-  transition: opacity 0.12s ease, background-color 0.12s ease;
-}
-
-.quick-pill-clear:hover {
-  opacity: 1;
-  background-color: rgba(0, 0, 0, 0.08);
-}
-
-html.dark .quick-pill-clear:hover {
-  background-color: rgba(255, 255, 255, 0.10);
-}
-.prob-choice {
-  background-color: var(--surface-alt);
-  color: var(--text);
-  border: 1.25px solid var(--border-muted);
-  border-radius: 7px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-}
-
-.prob-choice:hover {
-  border-color: var(--border);
-  background-color: var(--surface-hover);
-}
-
-.prob-choice.is-correct {
-  background-color: var(--success-bg);
-  color: var(--success-text);
-  border-color: var(--sage);
-  font-weight: 700;
-}
-
-.prob-choice.is-wrong {
-  background-color: var(--danger-bg);
-  color: var(--danger-text);
-  border-color: var(--danger-text);
-}
-
 /* ==================== HOME PROBLEMS LIST & STATUS DOTS ==================== */
 .prob-list-row {
   width: 100%;
@@ -1392,9 +1316,6 @@ html.dark .quick-pill-clear:hover {
   background-color: var(--sage);
 }
 
-.prob-status-dot.is-missed {
-  background-color: var(--ochre);
-}
 
 /* ==================== 1-PROBLEM-PER-SLIDE STAGE (DIAGRAM + BIG STEPS + CONCEPT) ==================== */
 #problemStage {
