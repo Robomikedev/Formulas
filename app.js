@@ -1807,10 +1807,14 @@ function isDetailSheetOpen() {
 function openDetailSheet(tab = null) {
   if (!detailCard) return;
   if (tab) setDetailTab(tab);
-  if (window.innerWidth >= 1024) return;
   detailCard.classList.add('is-sheet-open');
-  if (detailSheetBackdrop) detailSheetBackdrop.classList.remove('hidden');
-  if (mobileDetailsBtn) mobileDetailsBtn.setAttribute('aria-expanded', 'true');
+  if (detailSheetBackdrop && window.innerWidth < 1024) {
+    detailSheetBackdrop.classList.remove('hidden');
+  }
+  if (mobileDetailsBtn) {
+    mobileDetailsBtn.setAttribute('aria-expanded', 'true');
+    mobileDetailsBtn.classList.add('is-active');
+  }
   setTimeout(fitAllMath, 30);
 }
 
@@ -1818,7 +1822,10 @@ function closeDetailSheet() {
   if (!detailCard) return;
   detailCard.classList.remove('is-sheet-open');
   if (detailSheetBackdrop) detailSheetBackdrop.classList.add('hidden');
-  if (mobileDetailsBtn) mobileDetailsBtn.setAttribute('aria-expanded', 'false');
+  if (mobileDetailsBtn) {
+    mobileDetailsBtn.setAttribute('aria-expanded', 'false');
+    mobileDetailsBtn.classList.remove('is-active');
+  }
 }
 const guideTrapDot = document.getElementById('guideTrapDot');
 const panelVars = document.getElementById('panelVars');
@@ -1995,8 +2002,8 @@ function updateFlagUI() {
   const slide = filteredSlides[currentIndex];
   const isFlagged = !!(slide && flaggedIds.has(slide.id));
   if (flagBtn) {
-    flagBtn.classList.toggle('is-flagged', isFlagged);
-    flagBtn.setAttribute('aria-pressed', String(isFlagged));
+    if (flagBtn) flagBtn.classList.toggle('is-flagged', isFlagged);
+    if (flagBtn) flagBtn.setAttribute('aria-pressed', String(isFlagged));
   }
   if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
 }
@@ -2215,10 +2222,7 @@ function renderHomeView() {
     `);
   }
 
-  const subFlaggedIds = getSubjectFlaggedIds(activeSubject);
-  if (subFlaggedIds.length > 0) {
-    quickPills.push(`<button type="button" id="homeQuickFlaggedBtn" class="quick-pill">&#9733; Flagged (${subFlaggedIds.length})</button>`);
-  }
+
 
   if (homeQuickRow) {
     if (quickPills.length > 0) {
@@ -2382,23 +2386,19 @@ function renderTopicPicker() {
     grouped.get(g).push(t);
   });
 
-  const flaggedCount = getSubjectFlaggedIds(activeSubject).length;
+  const flaggedCount = 0;
   const reviewCount = getSubjectReviewIds(activeSubject).length;
-  let html = `
+  let html = reviewCount > 0 ? `
     <div>
       <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Quick Set</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button type="button" id="pickFlaggedChip" class="topic-chip ${draftFlaggedOnly ? 'is-selected' : ''}" ${flaggedCount === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
-          <span>&#9733; Flagged Only</span>
-          <span class="topic-chip-count">${flaggedCount}</span>
-        </button>
-        <button type="button" id="pickReviewSetChip" class="topic-chip" ${reviewCount === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
+        <button type="button" id="pickReviewSetChip" class="topic-chip">
           <span>&#8634; Review Set</span>
           <span class="topic-chip-count">${reviewCount}</span>
         </button>
       </div>
     </div>
-  `;
+  ` : '';
 
   grouped.forEach((items, groupName) => {
     html += `
@@ -3266,7 +3266,7 @@ function renderOverviewContent() {
               <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
                 <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
                 <span class="text-xs sm:text-sm font-semibold truncate flex-1">${item.title}</span>
-                ${isFlagged ? '<span class="text-xs shrink-0" title="Flagged">&#9733;</span>' : ''}
+                
               </button>
             `;
           }).join('')}
@@ -3301,12 +3301,7 @@ function renderOverviewContent() {
                   <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${item.category}</span>
                   <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
                 </div>
-                <button type="button" data-flag-id="${item.id}" title="Flag" class="qs-flag-btn no-print shrink-0 ${isFlagged ? 'is-flagged' : ''}" aria-pressed="${isFlagged}">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                  </svg>
-                </button>
-              </div>
+                              </div>
               <div class="flex items-center gap-3">
                 <div data-qs-thumb class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden"></div>
                 <div class="flex-1 min-w-0 flex flex-col gap-1.5">
@@ -3595,7 +3590,7 @@ if (summarySolveBtn) {
   });
 }
 
-flagBtn.addEventListener('click', toggleFlagCurrent);
+if (flagBtn) flagBtn.addEventListener('click', toggleFlagCurrent);
 if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
 
 if (mobileDetailsBtn) {
@@ -3729,25 +3724,21 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
     toggleStudyMode();
-  } else if (e.key === 'f' || e.key === 'F') {
-    e.preventDefault();
-    toggleFlagCurrent();
   } else if (e.key === 't' || e.key === 'T') {
     e.preventDefault();
     openTopicModal();
+  } else if (e.key === 'd' || e.key === 'D') {
+    e.preventDefault();
+    if (isDetailSheetOpen()) closeDetailSheet();
+    else openDetailSheet();
+    return;
   } else if (e.key === 'k' || e.key === 'K') {
     e.preventDefault();
     if (!(studyMode && !isFormulaRevealed)) {
-      if (window.innerWidth < 1024) {
-        if (isDetailSheetOpen() && activeDetailTab === 'calc') closeDetailSheet();
-        else {
-          openDetailSheet('calc');
-          if (window.FormulaCalc) window.FormulaCalc.focusFirstInput();
-        }
-      } else {
-        const nextTab = activeDetailTab === 'calc' ? 'vars' : 'calc';
-        setDetailTab(nextTab);
-        if (nextTab === 'calc' && window.FormulaCalc) window.FormulaCalc.focusFirstInput();
+      if (isDetailSheetOpen() && activeDetailTab === 'calc') closeDetailSheet();
+      else {
+        openDetailSheet('calc');
+        if (window.FormulaCalc) window.FormulaCalc.focusFirstInput();
       }
     }
   } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {

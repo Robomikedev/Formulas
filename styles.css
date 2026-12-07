@@ -709,11 +709,9 @@ body[data-screen="drill"] #installBtn {
   flex-shrink: 0;
 }
 
-@media (min-width: 1024px) {
-  .detail-panels {
-    height: 152px;
-    overflow-y: auto;
-  }
+#categoryBadge,
+#flagBtn {
+  display: none !important;
 }
 
 .nb-trap {
@@ -867,7 +865,7 @@ body[data-screen="drill"] #installBtn {
   cursor: pointer;
 }
 
-/* ==================== ZERO-SCROLL MOBILE SLIDE & FIXED BOTTOM SHEET ==================== */
+/* ==================== ZERO-SCROLL SLIDE & ON-DEMAND DETAILS DRAWER (ALL DEVICES) ==================== */
 .detail-sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -875,8 +873,84 @@ body[data-screen="drill"] #installBtn {
   background-color: transparent;
 }
 
-.detail-sheet-head { display: none; }
+#detailCard {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
 
+.detail-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem 0.45rem;
+  border-bottom: 1px solid var(--border-muted);
+  background-color: var(--surface);
+  position: relative;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.detail-sheet-grabber {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border-muted);
+}
+
+.detail-panels {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Desktop (PC): Pure Diagram + Title + Formula stage; Details floats neatly bottom-right on demand */
+@media (min-width: 1024px) {
+  .right-pane-inner {
+    gap: 1rem;
+  }
+
+  .formula-box {
+    min-height: 118px;
+    padding: 1.75rem 1.5rem !important;
+  }
+
+  .detail-sheet-backdrop {
+    display: none !important;
+  }
+
+  .detail-sheet-grabber {
+    display: none;
+  }
+
+  #detailCard {
+    right: 2rem;
+    bottom: 4.5rem;
+    width: min(44vw, 520px);
+    height: 300px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  }
+
+  #detailCard.is-sheet-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+/* Mobile & Tablet: Zero-scroll stage + Fixed-height pull-up sheet */
 @media (max-width: 1023px) {
   #slideStage {
     overflow: hidden !important;
@@ -925,11 +999,9 @@ body[data-screen="drill"] #installBtn {
   #breakdownStrip { padding: 0.45rem 0.65rem !important; }
 
   #detailCard {
-    position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 50;
     width: 100%;
     height: 52dvh;
     min-height: 300px;
@@ -939,47 +1011,13 @@ body[data-screen="drill"] #installBtn {
     border-left-width: 1.5px;
     border-right-width: 1.5px;
     border-bottom: 0;
-    display: flex;
-    flex-direction: column;
     transform: translateY(105%);
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
   }
 
   #detailCard.is-sheet-open {
     transform: translateY(0);
     pointer-events: auto;
-  }
-
-  .detail-sheet-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.55rem 0.9rem 0.45rem;
-    border-bottom: 1px solid var(--border-muted);
-    background-color: var(--surface);
-    position: relative;
-    flex-shrink: 0;
-    touch-action: none;
-  }
-
-  .detail-sheet-grabber {
-    position: absolute;
-    left: 50%;
-    top: 8px;
-    transform: translateX(-50%);
-    width: 36px;
-    height: 4px;
-    border-radius: 999px;
-    background-color: var(--border-muted);
-  }
-
-  .detail-panels {
-    flex: 1 1 0%;
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
@@ -989,7 +1027,6 @@ body[data-screen="drill"] #installBtn {
   .right-pane { flex: 1 1 48% !important; display: flex !important; align-items: center !important; overflow-y: auto !important; }
   #detailCard { height: 78dvh; min-height: 220px; max-height: 78dvh; }
 }
-
 /* ==================== LIVE SWIPE STAMPS ==================== */
 .swipe-stamp {
   position: absolute;

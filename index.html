@@ -297,17 +297,9 @@
         <div class="right-pane-inner">
           <span id="categoryBadge" class="hidden"></span>
 
-          <div class="w-full flex items-center justify-between gap-2">
-            <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight truncate">
-              Area of a Triangle
-            </h2>
-            <button id="flagBtn" title="Flag" class="nb-btn w-8 h-8 inline-flex items-center justify-center shrink-0" aria-pressed="false" aria-label="Flag">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span id="flagBtnLabel" class="hidden">Flag</span>
-            </button>
-          </div>
+          <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight">
+            Area of a Triangle
+          </h2>
 
           <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-6 px-3 sm:px-5 flex flex-col items-center justify-center">
             <div id="formulaOutput" class="formula-display shrink-0"></div>
@@ -398,7 +390,7 @@
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <div class="flex items-center gap-2">
         <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 50</span>
-        <button id="mobileDetailsBtn" type="button" class="lg:hidden nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
+        <button id="mobileDetailsBtn" type="button" class="nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
@@ -505,7 +497,6 @@
           <button type="button" data-ov-filter="all" class="ov-filter-btn alt-tab is-active">All</button>
           <button type="button" data-ov-filter="2d" class="ov-filter-btn alt-tab">2D</button>
           <button type="button" data-ov-filter="3d" class="ov-filter-btn alt-tab">3D</button>
-          <button type="button" data-ov-filter="flagged" class="ov-filter-btn alt-tab">Flagged</button>
           <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">50</span>
         </div>
       </div>
