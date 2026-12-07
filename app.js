@@ -2053,8 +2053,8 @@ function updateFlagUI() {
   const slide = filteredSlides[currentIndex];
   const isFlagged = !!(slide && flaggedIds.has(slide.id));
   if (flagBtn) {
-    if (flagBtn) flagBtn.classList.toggle('is-flagged', isFlagged);
-    if (flagBtn) flagBtn.setAttribute('aria-pressed', String(isFlagged));
+    if (flagBtn) flagBtn?.classList.toggle('is-flagged', isFlagged);
+    if (flagBtn) flagBtn?.setAttribute('aria-pressed', String(isFlagged));
   }
   if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
 }
@@ -2062,9 +2062,9 @@ function updateFlagUI() {
 function updateColorMatchUI() {
   if (!colorMatchBtn || !window.VarColors) return;
   const on = window.VarColors.isEnabled();
-  colorMatchBtn.textContent = `Color Match: ${on ? 'On' : 'Off'}`;
-  colorMatchBtn.classList.toggle('is-on', on);
-  colorMatchBtn.setAttribute('aria-pressed', String(on));
+  if (colorMatchBtn) colorMatchBtn.textContent = `Color Match: ${on ? 'On' : 'Off'}`;
+  colorMatchBtn?.classList.toggle('is-on', on);
+  colorMatchBtn?.setAttribute('aria-pressed', String(on));
 }
 
 function toggleFlagCurrent() {
@@ -2282,7 +2282,7 @@ function renderHomeView() {
 
       const resBtn = document.getElementById('homeQuickResumeBtn');
       if (resBtn) {
-        resBtn.addEventListener('click', () => {
+        resBtn?.addEventListener('click', () => {
           if (!lastSavedSession) return;
           studyMode = !!lastSavedSession.studyMode;
           homeMode = studyMode ? 'recall' : 'view';
@@ -2297,14 +2297,14 @@ function renderHomeView() {
       }
 
       const revBtn = document.getElementById('homeQuickReviewBtn');
-      if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
+      if (revBtn) revBtn?.addEventListener('click', () => startReviewQueueSession());
 
       const clearMissedBtn = document.getElementById('homeClearMissedBtn');
-      if (clearMissedBtn) clearMissedBtn.addEventListener('click', () => clearReviewQueue(activeSubject));
+      if (clearMissedBtn) clearMissedBtn?.addEventListener('click', () => clearReviewQueue(activeSubject));
 
       const flgBtn = document.getElementById('homeQuickFlaggedBtn');
       if (flgBtn) {
-        flgBtn.addEventListener('click', () => {
+        flgBtn?.addEventListener('click', () => {
           studyMode = (homeMode === 'recall');
           showSlideView();
           applyDeckSelection({ topics: [], onlyFlagged: true, doShuffle: homeShuffle });
@@ -2476,7 +2476,7 @@ function renderTopicPicker() {
   // Bind chip events
   const flaggedChip = document.getElementById('pickFlaggedChip');
   if (flaggedChip && flaggedCount > 0) {
-    flaggedChip.addEventListener('click', () => {
+    flaggedChip?.addEventListener('click', () => {
       draftFlaggedOnly = !draftFlaggedOnly;
       if (draftFlaggedOnly) draftTopics = [];
       renderTopicPicker();
@@ -2485,7 +2485,7 @@ function renderTopicPicker() {
 
   const reviewSetChip = document.getElementById('pickReviewSetChip');
   if (reviewSetChip && reviewCount > 0) {
-    reviewSetChip.addEventListener('click', () => {
+    reviewSetChip?.addEventListener('click', () => {
       closeTopicModal();
       startReviewQueueSession();
     });
@@ -2720,7 +2720,7 @@ function renderSpotlightChips(slide) {
   if (!spotBar || !spotChips) return;
   const masked = studyMode && !isFormulaRevealed;
   if (!slide || masked) {
-    spotBar.classList.add('hidden');
+    spotBar?.classList.add('hidden');
     return;
   }
 
@@ -2729,14 +2729,14 @@ function renderSpotlightChips(slide) {
     .filter(e => e.keys.length > 0);
 
   if (!entries.length) {
-    spotBar.classList.add('hidden');
+    spotBar?.classList.add('hidden');
     return;
   }
 
   const dark = document.documentElement.classList.contains('dark');
-  spotBar.classList.remove('hidden');
+  spotBar?.classList.remove('hidden');
 
-  spotChips.innerHTML = entries.map((e) => {
+  if (spotChips) spotChips.innerHTML = entries.map((e) => {
     const isActive = e.keys.length > 0 && e.keys.every(k => spotlightVars.has(k));
     return `
       <button type="button" data-spot-keys="${e.keys.join(',')}" class="spot-chip ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}">
@@ -2745,7 +2745,7 @@ function renderSpotlightChips(slide) {
     `;
   }).join('');
 
-  spotChips.querySelectorAll('[data-spot-keys]').forEach((btn) => {
+  spotChips?.querySelectorAll('[data-spot-keys]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const keys = btn.dataset.spotKeys.split(',').filter(Boolean);
       toggleSpotlight(keys);
@@ -2756,13 +2756,13 @@ function renderSpotlightChips(slide) {
     if (spotlightVars.size > 0) {
       const activeEntry = entries.find(e => e.keys.some(k => spotlightVars.has(k)));
       if (activeEntry) {
-        spotReadout.textContent = `= ${activeEntry.desc}`;
-        spotReadout.classList.remove('hidden');
+        if (spotReadout) spotReadout.textContent = `= ${activeEntry.desc}`;
+        spotReadout?.classList.remove('hidden');
       } else {
-        spotReadout.classList.add('hidden');
+        spotReadout?.classList.add('hidden');
       }
     } else {
-      spotReadout.classList.add('hidden');
+      spotReadout?.classList.add('hidden');
     }
   }
 }
@@ -2862,8 +2862,8 @@ function renderSlideNotes(slide) {
   const hasTrap = !!(meta && meta.trap);
   const hasIntuition = !!(meta && meta.intuition);
 
-  if (guideTrapDot) guideTrapDot.classList.toggle('hidden', !hasTrap || masked);
-  if (mobileDetailsDot) mobileDetailsDot.classList.toggle('hidden', !hasTrap || masked);
+  if (guideTrapDot) guideTrapDot?.classList.toggle('hidden', !hasTrap || masked);
+  if (mobileDetailsDot) mobileDetailsDot?.classList.toggle('hidden', !hasTrap || masked);
 
   if (hasTrap && !masked) {
     trapText.textContent = meta.trap;
@@ -2923,12 +2923,12 @@ function updateStudyUI(statusMsg = '', syncNotes = true) {
 
   if (!studyMode) {
     formulaBox.classList.remove('is-masked');
-    if (studyActions) studyActions.classList.add('hidden');
+    if (studyActions) studyActions?.classList.add('hidden');
     return;
   }
 
   formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
-  if (studyActions) studyActions.classList.add('hidden');
+  if (studyActions) studyActions?.classList.add('hidden');
 
   if (footerRevealBtn) footerRevealBtn.classList.toggle('hidden', isFormulaRevealed);
   if (studyAgainBtn) studyAgainBtn.classList.toggle('hidden', !isFormulaRevealed);
@@ -3213,7 +3213,7 @@ function updateOverviewToolbarUI() {
     overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Index';
   }
   if (overviewModalSub) {
-    overviewModalSub.textContent = overviewMode === 'sheet'
+    if (overviewModalSub) overviewModalSub.textContent = overviewMode === 'sheet'
       ? 'All diagrams and formulas on one page'
       : 'Search or jump directly to any slide';
   }
@@ -3563,7 +3563,7 @@ if (diagramCardEl) {
 }
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
-if (reviewQueuePill) reviewQueuePill.addEventListener('click', startReviewQueueSession);
+if (reviewQueuePill) reviewQueuePill?.addEventListener('click', startReviewQueueSession);
 if (closeRecallSummaryBtn) closeRecallSummaryBtn.addEventListener('click', closeRecallSummary);
 if (recallSummaryModal) {
   recallSummaryModal.addEventListener('click', (e) => {
@@ -3640,8 +3640,8 @@ if (summarySolveBtn) {
   });
 }
 
-if (flagBtn) flagBtn.addEventListener('click', toggleFlagCurrent);
-if (colorMatchBtn) colorMatchBtn.addEventListener('click', toggleColorMatch);
+if (flagBtn) flagBtn?.addEventListener('click', toggleFlagCurrent);
+if (colorMatchBtn) colorMatchBtn?.addEventListener('click', toggleColorMatch);
 
 if (mobileDetailsBtn) {
   mobileDetailsBtn.addEventListener('click', () => {
@@ -3719,7 +3719,7 @@ document.getElementById('autoRotateBtn').addEventListener('click', (e) => {
   const on = Engine3D.toggleAutoRotate();
   e.currentTarget.textContent = `Rotate: ${on ? 'On' : 'Off'}`;
 });
-document.getElementById('resetViewBtn').addEventListener('click', () => Engine3D.reset());
+document.getElementById('resetViewBtn')?.addEventListener('click', () => Engine3D.reset());
 
 document.getElementById('themeToggle').addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
