@@ -1738,6 +1738,15 @@ function renderProblemsModal() {
     const givenHtml = Array.isArray(prob.given) && prob.given.length
       ? `<p class="text-xs nb-muted"><span class="font-bold uppercase tracking-wider text-[10px] mr-1">Given:</span>${prob.given.join(' · ')}</p>`
       : '';
+    const choicesHtml = Array.isArray(prob.choices) && prob.choices.length
+      ? `<div class="prob-choices grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5" data-prob-choices="${prob.id}" data-correct-idx="${Number.isInteger(prob.correctIndex) ? prob.correctIndex : -1}">
+          ${prob.choices.map((ch, cIdx) => `
+            <button type="button" data-choice-i="${cIdx}" class="prob-choice text-left text-xs sm:text-sm px-2.5 py-1.5">
+              ${ch}
+            </button>
+          `).join('')}
+        </div>`
+      : '';
     const stepsHtml = Array.isArray(prob.solutionSteps) && prob.solutionSteps.length
       ? `<div class="space-y-2 pt-2 border-t" style="border-color: var(--border-muted);">
           ${prob.solutionSteps.map((st, sIdx) => `
@@ -1760,6 +1769,7 @@ function renderProblemsModal() {
         </div>
         <p class="text-xs sm:text-sm leading-relaxed">${prob.statement || ''}</p>
         ${givenHtml}
+        ${choicesHtml}
         <div class="pt-1 flex items-center gap-2">
           <button type="button" data-toggle-sol="${prob.id}" class="nb-btn h-8 px-3 text-xs font-semibold">
             Show Solution
@@ -1786,12 +1796,37 @@ function renderProblemsModal() {
     }
   });
 
+  problemsBody.querySelectorAll('[data-prob-choices]').forEach(group => {
+    const correctIdx = Number(group.dataset.correctIdx);
+    const btns = [...group.querySelectorAll('.prob-choice')];
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+        if (i === correctIdx) {
+          btn.classList.add('is-correct');
+        } else {
+          btn.classList.add('is-wrong');
+          if (correctIdx >= 0 && btns[correctIdx]) btns[correctIdx].classList.add('is-correct');
+        }
+      });
+    });
+  });
+
   problemsBody.querySelectorAll('[data-toggle-sol]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const solEl = document.getElementById(`probSol-${btn.dataset.toggleSol}`);
+      const id = btn.dataset.toggleSol;
+      const solEl = document.getElementById(`probSol-${id}`);
       if (!solEl) return;
       const nowHidden = solEl.classList.toggle('hidden');
       btn.textContent = nowHidden ? 'Show Solution' : 'Hide Solution';
+      const group = problemsBody.querySelector(`[data-prob-choices="${id}"]`);
+      if (group) {
+        const correctIdx = Number(group.dataset.correctIdx);
+        const btns = [...group.querySelectorAll('.prob-choice')];
+        if (!nowHidden && correctIdx >= 0 && btns[correctIdx]) {
+          btns[correctIdx].classList.add('is-correct');
+        }
+      }
     });
   });
 }
