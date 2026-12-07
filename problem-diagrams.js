@@ -786,11 +786,13 @@ window.ProblemDiagrams = (() => {
       });
 
       // Timeline ticks (placed safely away from arrows)
-      (cfg.ticks || []).forEach(([frac, lbl, pos = 'below']) => {
+      (cfg.ticks || []).forEach(([frac, lbl, pos = 'below', ox = 0]) => {
         const x = xL + frac * (xR - xL);
         inner += `<line x1="${x.toFixed(1)}" y1="${y0 - 5}" x2="${x.toFixed(1)}" y2="${y0 + 5}" stroke="${p.stroke}" stroke-width="1.6"/>`;
-        const ly = pos === 'above' ? y0 - 14 : y0 + 21;
-        inner += mono(x, ly, lbl, p.muted, 11.5);
+        if (lbl) {
+          const ly = pos === 'above' ? y0 - 14 : y0 + 21;
+          inner += mono(x + ox, ly, lbl, p.muted, 11.5);
+        }
       });
 
       // Cash-flow arrows
@@ -857,7 +859,7 @@ window.ProblemDiagrams = (() => {
              <line x1="${sx(2)}" y1="280" x2="${sx(2)}" y2="292" stroke="${p.stroke}" stroke-width="2.2"/>` +
             mono(sx(-1), 312, 'a = -1', p.stroke, 12.5) +
             mono(sx(2), 312, 'b = 2', p.stroke, 12.5) +
-            pill(345, 96, 'f(x) = x³ + x⁵ + sin x', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
+            pill(372, 82, 'f(x) = x³ + x⁵ + sin x', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
             pill(300, 380, revealed ? 'Signed Area = 15.21 (rad)' : 'Signed Area = ? (use radians)', { size: 12, h: 28 })
           )
         };
@@ -969,7 +971,7 @@ window.ProblemDiagrams = (() => {
              <polyline points="315,206 405,206 405,176" fill="none" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="5 4"/>` +
             mono(360, 224, 'dx', p.sage, 13) +
             mono(418, 194, 'dy', p.sage, 13, 'start') +
-            pill(390, 92, '9x² + 18xy + 9y² − 16x² = 0', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 28 }) +
+            pill(438, 88, '9x² + 18xy + 9y² − 16x² = 0', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 28 }) +
             pill(300, 382, revealed ? 'First Derivative dy/dx = 1/3' : 'Find First Derivative dy/dx = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 })
           )
         };
@@ -1215,7 +1217,7 @@ window.ProblemDiagrams = (() => {
       }
 
       case 'rs1-025': {
-        const sx = x => 148 + x * 155, sy = y => 214 - y * 34;
+        const sx = x => 148 + x * 155, sy = y => 206 - y * 31;
         let reg = `M ${sx(0)},${sy(0)} L ${sx(2)},${sy(4)} `;
         for (let i = 30; i >= 0; i--) { const x = 2 * i / 30; reg += `L ${sx(x).toFixed(1)},${sy(x * x).toFixed(1)} `; }
         reg += 'Z';
@@ -1227,15 +1229,15 @@ window.ProblemDiagrams = (() => {
           svg: wrap(
             `<path d="${reg}" fill="url(#${hid})"/>
              <path d="${mir}" fill="${p.well}" opacity="0.55"/>` +
-            axes(148, 214, 96, 515, 62, 368) +
+            axes(148, 206, 96, 515, 62, 354) +
             curve(x => [x, 2 * x], 0, 2, 20, sx, sy, p.sage, 2.5) +
             curve(x => [x, x * x], 0, 2, 40, sx, sy, p.accent, 2.5) +
-            `<ellipse cx="${sx(1.2)}" cy="214" rx="15" ry="${(2.4 * 34).toFixed(1)}" fill="none" stroke="${p.stroke}" stroke-width="1.6" stroke-dasharray="4 4" class="prob-anim-flow"/>
-             <ellipse cx="${sx(1.2)}" cy="214" rx="8" ry="${(1.44 * 34).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="4 4"/>` +
+            `<ellipse cx="${sx(1.2)}" cy="206" rx="15" ry="${(2.4 * 31).toFixed(1)}" fill="none" stroke="${p.stroke}" stroke-width="1.6" stroke-dasharray="4 4" class="prob-anim-flow"/>
+             <ellipse cx="${sx(1.2)}" cy="206" rx="8" ry="${(1.44 * 31).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="4 4"/>` +
             mono(sx(2) + 12, sy(4) + 4, '(2, 4)', p.stroke, 12.5, 'start') +
-            mono(244, 126, 'y = 2x', p.sage, 13) +
-            mono(374, 174, 'y = x²', p.accent, 13) +
-            pill(428, 344, revealed ? 'V = 64π / 15' : 'Rotate about x-axis · V = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            mono(244, 122, 'y = 2x', p.sage, 13) +
+            mono(374, 170, 'y = x²', p.accent, 13) +
+            pill(300, 388, revealed ? 'Rotate about x-axis · V = 64π / 15' : 'Rotate about x-axis · V = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
@@ -1361,15 +1363,15 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Cash Flow · Equation of Value', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0', 'below'], [0.35, 'Yr 3', 'below'], [0.70, 'Focal Yr 6', 'above'], [1, 'Yr 8', 'below']],
+            ticks: [[0, '0', 'below'], [0.30, 'Yr 3', 'below'], [0.68, '', 'above'], [1, 'Yr 8', 'below']],
             arrows: [
-              { frac: 0.35, dir: 'up', len: 76, label: 'P500', color: 'k' },
-              { frac: 0.70, dir: 'down', len: 94, label: revealed ? 'X = P1,360.68' : 'X = ?', color: 'a' },
-              { frac: 1, dir: 'up', len: 96, label: 'P800', color: 's', anchor: 'end', ox: 10 }
+              { frac: 0.30, dir: 'up', len: 76, label: 'P500', color: 'k', anchor: 'end', ox: -6 },
+              { frac: 0.68, dir: 'down', len: 88, label: revealed ? 'X = P1,360.68' : 'X = ?', sub: 'Focal Yr 6', color: 'a' },
+              { frac: 1, dir: 'up', len: 86, label: 'P800', color: 's', anchor: 'end', ox: 10 }
             ],
             arcs: [
-              { from: 0.36, to: 0.69, side: 'top', label: '+6 periods', color: 's' },
-              { from: 0.99, to: 0.71, side: 'top', label: '−4 periods', color: 'a' }
+              { from: 0.32, to: 0.66, side: 'top', label: '+6 per.', color: 's' },
+              { from: 0.98, to: 0.70, side: 'top', label: '−4 per.', color: 'a' }
             ],
             note: '14% compounded semi-annually (i = 7% / period)'
           })
@@ -1418,7 +1420,7 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Cash Flow · Cash Price', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0', 'below'], [0.20, '1', 'above'], [0.40, '2', 'above'], [0.66, '...', 'above'], [1, '60 mo', 'above']],
+            ticks: [[0, '0', 'below', -18], [0.20, '1', 'above'], [0.40, '2', 'above'], [0.66, '...', 'above'], [1, '60 mo', 'above']],
             arrows: [
               { frac: 0, dir: 'up', len: 104, label: revealed ? 'CP = P264,775.19' : 'Cash Price = ?', color: 's', dashed: true, anchor: 'start', ox: -10 },
               { frac: 0, dir: 'down', len: 74, label: 'DP = P40,000', color: 'a', anchor: 'start', ox: -10 },
@@ -1437,13 +1439,13 @@ window.ProblemDiagrams = (() => {
             `<line x1="72" y1="204" x2="508" y2="74" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
              <line x1="72" y1="204" x2="508" y2="334" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
              <polygon points="72,204 240,154 252,258" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
-             <circle cx="354" cy="204" r="94" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.8" class="prob-anim-pulse"/>
-             <line x1="354" y1="204" x2="246" y2="204" stroke="${p.accent}" stroke-width="2.6"/>
-             <circle cx="354" cy="204" r="4.5" fill="${p.accent}"/>` +
+             <circle cx="340" cy="204" r="94" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.8" class="prob-anim-pulse"/>
+             <line x1="340" y1="204" x2="246" y2="204" stroke="${p.accent}" stroke-width="2.6"/>
+             <circle cx="340" cy="204" r="4.5" fill="${p.accent}"/>` +
             mono(146, 162, 'a = 30', p.stroke, 12.5) +
             mono(148, 254, 'c = 40', p.stroke, 12.5) +
             mono(222, 214, 'b=35', p.accent, 12, 'end') +
-            mono(302, 194, 'r_b', p.accent, 13.5) +
+            mono(293, 192, 'r_b', p.accent, 13.5) +
             pill(300, 376, revealed ? 'Excircle Perimeter C = 182.51 cm' : 'Find Perimeter (Circumference) of Excircle = ?', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 28 })
           )
         };
@@ -1495,7 +1497,7 @@ window.ProblemDiagrams = (() => {
           svg: wrap(
             `<path d="${area}" fill="url(#${hid})"/>` +
             axes(86, 326, 62, 530, 68, 350, 't (s)', 'v') +
-            curve(t => [t, vfn(t)], 0.24, 0.62, 50, sx, sy, p.accent, 2.7) +
+            curve(t => [t, vfn(t)], 0.28, 0.62, 50, sx, sy, p.accent, 2.7) +
             mono(sx(0.3), 350, '0.3 s', p.stroke, 12.5) +
             mono(sx(0.5), 350, '0.5 s', p.stroke, 12.5) +
             pill(410, 102, 'v(t) = 12t⁴ + 7/t', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 }) +
@@ -1548,7 +1550,7 @@ window.ProblemDiagrams = (() => {
             curve(x => [x, -yPos(x)], -3.5, 3.2, 60, sx, sy, p.muted, 1.8, true) +
             curve(x => [x, 4 + (5 / 8) * (x - 1)], -3.2, 3.5, 20, sx, sy, p.accent, 2.7) +
             `<circle cx="${sx(1)}" cy="${sy(4)}" r="6" fill="${p.accent}" class="prob-anim-pulse"/>` +
-            pill(sx(1) + 72, sy(4) - 22, 'P(1, 4)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
+            pill(sx(1) - 70, sy(4) - 24, 'P(1, 4)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
             pill(300, 386, revealed ? 'Tangent: 5x − 8y + 27 = 0' : '3x² − 2y² + 4x + 25 = 0 · Tangent at P(1, 4) = ?', { size: 11.5, h: 28 })
           )
         };
@@ -1906,7 +1908,7 @@ window.ProblemDiagrams = (() => {
              <path d="M 192,294 A 196,196 0 0 0 404,294" fill="none" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
              <line x1="278" y1="110" x2="220" y2="304" stroke="${p.sage}" stroke-width="2.8"/>
              <line x1="278" y1="110" x2="374" y2="304" stroke="${p.accent}" stroke-width="2.8"/>` +
-            mono(168, 196, 'b', p.stroke, 15) + mono(234, 224, 'a', p.sage, 15) + mono(346, 214, 'a', p.accent, 15) +
+            mono(164, 196, 'b', p.stroke, 15) + mono(222, 224, 'a', p.sage, 15) + mono(358, 214, 'a', p.accent, 15) +
             mono(220, 328, 'Δ₁', p.sage, 13) + mono(374, 328, 'Δ₂', p.accent, 13) +
             pill(300, 376, revealed ? '2-Solution SSA Triangle = Ambiguous Case' : 'Same (A, a, b) yields 2 triangles → Case = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
@@ -2066,10 +2068,10 @@ window.ProblemDiagrams = (() => {
             `<line x1="104" y1="322" x2="496" y2="96" stroke="${p.sage}" stroke-width="2.8"/>
              <line x1="104" y1="246" x2="496" y2="154" stroke="${p.accent}" stroke-width="2.8"/>
              <circle cx="298" cy="204" r="7" fill="${p.stroke}" class="prob-anim-pulse"/>` +
-            mono(492, 86, 'Income / Revenue', p.sage, 12, 'end') +
-            mono(492, 144, 'Operating Cost', p.accent, 12, 'end') +
-            pill(298, 174, revealed ? 'Break-Even Point' : 'Intersection = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 26 }) +
-            mono(192, 286, 'Loss Zone', p.accent, 12) + mono(410, 174, 'Profit Zone', p.sage, 12)
+            mono(496, 84, 'Income / Revenue', p.sage, 12, 'end') +
+            mono(496, 184, 'Operating Cost', p.accent, 12, 'end') +
+            pill(298, 168, revealed ? 'Break-Even Point' : 'Intersection = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 26 }) +
+            mono(182, 294, 'Loss Zone', p.accent, 12) + mono(450, 144, 'Profit', p.sage, 12.5)
           )
         };
 
@@ -2110,7 +2112,7 @@ window.ProblemDiagrams = (() => {
               { frac: 0.50, dir: 'down', len: 56, label: 'D₂', color: 'a' },
               { frac: 1, dir: 'down', len: 56, label: 'Dₙ', color: 'a' }
             ],
-            arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Present Worth Σ Dₖ(1+i)⁻ᵏ', color: 's' }],
+            arcs: [{ from: 0.96, to: 0.22, side: 'top', label: 'PW of Σ Dₖ(1+i)⁻ᵏ', color: 's' }],
             note: 'Present worth of all depreciation over economic life'
           })
         };
@@ -2232,8 +2234,8 @@ window.ProblemDiagrams = (() => {
              <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${p.muted}" stroke-dasharray="5 4"/>
              <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="${p.muted}" stroke-dasharray="5 4"/>
              <path d="M ${cx},${cy - R} A ${R},${R} 0 0 1 ${cx + R},${cy}" fill="none" stroke="${p.accent}" stroke-width="5.5" class="prob-anim-pulse"/>` +
-            txt(cx + 66, cy - 54, 'N', p.accent, 16) + txt(cx - 66, cy - 54, 'S', p.sage, 16) +
-            txt(cx - 66, cy + 68, 'N', p.muted, 16) + txt(cx + 66, cy + 68, 'S', p.muted, 16) +
+            txt(cx + 68, cy - 64, 'N', p.accent, 16) + txt(cx - 68, cy - 64, 'S', p.sage, 16) +
+            txt(cx - 68, cy + 74, 'N', p.muted, 16) + txt(cx + 68, cy + 74, 'S', p.muted, 16) +
             pill(300, 372, revealed ? 'Pole Pitch = Stator space for 1 Pole' : 'Highlighted stator span · Pole Pitch = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
@@ -2263,7 +2265,7 @@ window.ProblemDiagrams = (() => {
              <circle cx="362" cy="324" r="5" fill="${p.accent}"/>` +
             mono(268, 68, 'Vertex A', p.stroke, 13) +
             mono(362, 348, 'Point D on opposite side', p.accent, 12.5) +
-            pill(424, 192, revealed ? 'Cevian' : 'Segment = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 13, h: 28 })
+            pill(474, 152, revealed ? 'Cevian' : 'Segment = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 13, h: 28 })
           )
         };
 
