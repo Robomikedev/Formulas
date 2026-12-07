@@ -536,11 +536,6 @@ body[data-screen="drill"] #installBtn {
   display: none !important;
 }
 
-@media (max-width: 1023px) {
-  body[data-screen="slides"] #problemsBtn {
-    display: none !important;
-  }
-}
 
 .measure-pill {
   position: absolute;

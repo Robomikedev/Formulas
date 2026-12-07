@@ -2091,17 +2091,9 @@ function syncHeaderForScreen() {
     topicTriggerBtn.classList.toggle('hidden', !onSlides);
     topicTriggerBtn.classList.toggle('inline-flex', onSlides);
   }
-  if (studyModeBtn) {
-    studyModeBtn.classList.toggle('hidden', !onSlides);
-    studyModeBtn.classList.toggle('flex', onSlides);
-  }
-  if (problemsBtn) {
-    problemsBtn.classList.toggle('hidden', !onSlides);
-    problemsBtn.classList.toggle('flex', onSlides);
-  }
   if (overviewBtnEl) {
-    overviewBtnEl.classList.toggle('hidden', onDrill);
-    overviewBtnEl.classList.toggle('flex', !onDrill);
+    overviewBtnEl.classList.toggle('hidden', !onHome);
+    overviewBtnEl.classList.toggle('flex', onHome);
   }
 }
 let builtHomeSubject = null;
@@ -2790,8 +2782,10 @@ function refreshCurrentSlideColors() {
 }
 // ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '', syncNotes = true) {
-  studyModeBtn.classList.toggle('is-active', studyMode);
-  studyModeBtn.setAttribute('aria-pressed', String(studyMode));
+  if (studyModeBtn) {
+    studyModeBtn.classList.toggle('is-active', studyMode);
+    studyModeBtn.setAttribute('aria-pressed', String(studyMode));
+  }
 
   if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
   if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
@@ -3382,7 +3376,7 @@ topicApplyBtn.addEventListener('click', () => {
   });
 });
 
-studyModeBtn.addEventListener('click', toggleStudyMode);
+if (studyModeBtn) studyModeBtn.addEventListener('click', toggleStudyMode);
 if (footerRevealBtn) footerRevealBtn.addEventListener('click', revealFormula);
 
 formulaBox.addEventListener('click', (e) => {
@@ -3587,7 +3581,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (isTyping || topicOpen || problemsOpen || viewDoneOpen || recallDoneOpen) return;
 
-  if (currentScreen !== 'drill') {
+  if (currentScreen === 'home') {
     if (e.key === '/') {
       e.preventDefault();
       openOverview(overviewOpen ? overviewMode : 'index', true);
