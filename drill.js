@@ -106,17 +106,6 @@ window.FormulaDrill = (() => {
     doneSolveBtnEl = document.getElementById('drillDoneSolveBtn');
     doneHomeBtnEl = document.getElementById('drillDoneHomeBtn');
 
-    document.querySelectorAll('[data-drill-kind]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        drillKind = btn.dataset.drillKind;
-        syncKindTabs();
-        if (deck.length && activeGridEl && !activeGridEl.classList.contains('hidden')) {
-          clearTimeout(autoTimer);
-          renderQuestion();
-        }
-      });
-    });
-
     if (nextBtnEl) nextBtnEl.addEventListener('click', advance);
     if (doneMissedBtnEl) {
       doneMissedBtnEl.addEventListener('click', () => {
@@ -272,7 +261,7 @@ window.FormulaDrill = (() => {
       'lateral-area': dark ? '#5AC18E' : '#2B7A57'
     };
     measureLabelEl.textContent = labels[m] || 'Region';
-    measureSwatchEl.style.backgroundColor = colors[m] || (dark ? '#A3A3A3' : '#4338CA');
+    measureSwatchEl.style.backgroundColor = colors[m] || (dark ? '#E87452' : '#D45432');
   }
 
   function renderDiagram(slide) {

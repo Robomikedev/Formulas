@@ -275,13 +275,14 @@
           <span id="measureLabel">Area</span>
         </div>
 
+        <button id="autoRotateBtn" type="button" title="Toggle Auto-Rotate (Double-tap canvas or press R to reset)" class="hidden rotate-pill is-active" aria-pressed="true">
+          Rotate
+        </button>
+
         <div id="svgContainer" class="w-full h-full flex items-center justify-center"></div>
 
         <div id="canvas3dWrapper" class="hidden w-full h-full relative">
           <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none" title="Drag to orbit · Double-tap to reset"></canvas>
-          <button id="autoRotateBtn" type="button" title="Toggle Auto-Rotate (Double-tap canvas to reset)" class="rotate-pill is-active" aria-pressed="true">
-            Rotate
-          </button>
         </div>
       </section>
 

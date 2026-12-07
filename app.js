@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * 1. COMPLETE FORMULA DECK DATA (36 BASE + 12 EXTRA = 48 SLIDES)
+ * 1. COMPLETE FORMULA DECK DATA (38 BASE + 12 EXTRA = 50 SLIDES)
  * =========================================================================
  */
 const ALL_SLIDES = [
@@ -390,7 +390,7 @@ function get2DSVG(id) {
 
   const fillHighlight = measure === 'area'
     ? `url(#${hatchStrongId})`
-    : (dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(67, 56, 202, 0.14)');
+    : (dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(212, 84, 50, 0.14)');
 
   const hasSpot = (typeof currentScreen === 'undefined' || currentScreen === 'slides') && spotlightVars.size > 0;
   const vc = (v, fb = accent) => {
@@ -571,7 +571,7 @@ function get2DSVG(id) {
         <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="${ca}" stroke-width="2.6" stroke-dasharray="6 5"/>
         ${txt(328, 256, 'a', ca, 26)}
         ${txt(444, 145, 'P', cP, 26)}
-        <text x="444" y="166" fill="${aux}" font-size="13" text-anchor="middle" font-family="Inter, sans-serif">(perimeter)</text>
+        <text x="444" y="166" fill="${aux}" font-size="13" text-anchor="middle" font-family="Space Grotesk, sans-serif">(perimeter)</text>
       `);
     }
 
@@ -1562,7 +1562,6 @@ let lastSavedSession = null;
 
 let activeSubject = 'math';
 let selectedTopics = []; // empty = all topics in activeSubject
-let flaggedOnly = false;
 let filteredSlides = [...ALL_SLIDES];
 let currentIndex = 0;
 
@@ -1574,18 +1573,16 @@ let masteredIds = new Set();
 let inReviewQueueRound = false;
 let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
-let flaggedIds = new Set();
-let toastTimer = null;
 let activeDetailTab = 'vars';
 
 // Draft state inside Topic Picker Modal
 let draftTopics = [];
-let draftFlaggedOnly = false;
 let draftShuffle = false;
 
 // DOM Elements
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
+const autoRotateBtn = document.getElementById('autoRotateBtn');
 const categoryBadge = document.getElementById('categoryBadge');
 const measurePill = document.getElementById('measurePill');
 const measureSwatch = document.getElementById('measureSwatch');
@@ -1614,16 +1611,13 @@ function updateMeasurePill(slide) {
     'lateral-area': dark ? '#5AC18E' : '#2B7A57'
   };
   measureLabel.textContent = labels[m] || 'Shaded Region';
-  measureSwatch.style.backgroundColor = colors[m] || (dark ? '#A3A3A3' : '#4338CA');
+  measureSwatch.style.backgroundColor = colors[m] || (dark ? '#E87452' : '#D45432');
 }
 const slideTitle = document.getElementById('slideTitle');
 const formulaBox = document.getElementById('formulaBox');
 const formulaOutput = document.getElementById('formulaOutput');
 const breakdownStrip = document.getElementById('breakdownStrip');
 const breakdownOutput = document.getElementById('breakdownOutput');
-const spotBar = document.getElementById('spotBar');
-const spotChips = document.getElementById('spotChips');
-const spotReadout = document.getElementById('spotReadout');
 const variableLegend = document.getElementById('variableLegend');
 const slideCounter = document.getElementById('slideCounter');
 const progressBarFill = document.getElementById('progressBarFill');
@@ -1820,24 +1814,16 @@ function closeProblemsModal() {
 }
 
 const studyModeBtn = document.getElementById('studyModeBtn');
-const studyActions = document.getElementById('studyActions');
-const studyProgressText = document.getElementById('studyProgressText');
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
-const reviewQueuePill = document.getElementById('reviewQueuePill');
 const recallSummaryModal = document.getElementById('recallSummaryModal');
 const closeRecallSummaryBtn = document.getElementById('closeRecallSummaryBtn');
 const summaryGotItCount = document.getElementById('summaryGotItCount');
 const summaryReviewCount = document.getElementById('summaryReviewCount');
-const summaryMessage = document.getElementById('summaryMessage');
 const summaryReviewMissedBtn = document.getElementById('summaryReviewMissedBtn');
 const summaryRestartBtn = document.getElementById('summaryRestartBtn');
 const summaryExitBtn = document.getElementById('summaryExitBtn');
 const summarySolveBtn = document.getElementById('summarySolveBtn');
-
-const flagBtn = document.getElementById('flagBtn');
-const flagBtnLabel = document.getElementById('flagBtnLabel');
-const appToast = document.getElementById('appToast');
 
 const detailTabVars = document.getElementById('detailTabVars');
 const detailTabGuide = document.getElementById('detailTabGuide');
@@ -1847,7 +1833,6 @@ const detailSheetBackdrop = document.getElementById('detailSheetBackdrop');
 const detailSheetHead = document.getElementById('detailSheetHead');
 const detailSheetCloseBtn = document.getElementById('detailSheetCloseBtn');
 const mobileDetailsBtn = document.getElementById('mobileDetailsBtn');
-const mobileDetailsDot = document.getElementById('mobileDetailsDot');
 
 function isDetailSheetOpen() {
   return !!(detailCard && detailCard.classList.contains('is-sheet-open'));
@@ -1878,7 +1863,6 @@ function closeDetailSheet() {
     mobileDetailsBtn.classList.remove('is-active');
   }
 }
-const guideTrapDot = document.getElementById('guideTrapDot');
 const panelVars = document.getElementById('panelVars');
 const panelGuide = document.getElementById('panelGuide');
 const panelCalc = document.getElementById('panelCalc');
@@ -1888,7 +1872,6 @@ const trapText = document.getElementById('trapText');
 const intuitionBox = document.getElementById('intuitionBox');
 const intuitionBody = document.getElementById('intuitionBody');
 const guideEmptyMsg = document.getElementById('guideEmptyMsg');
-const colorMatchBtn = document.getElementById('colorMatchBtn');
 
 // ==================== UTILITY & PERSISTENCE ====================
 function haptic(pattern = 10) {
@@ -1899,7 +1882,6 @@ function haptic(pattern = 10) {
   } catch (e) {}
 }
 
-function showToast() {}
 function shuffleArray(list) {
   const arr = [...list];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -1909,13 +1891,10 @@ function shuffleArray(list) {
   return arr;
 }
 
-function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, onlyFlagged = flaggedOnly, doShuffle = shuffleMode } = {}) {
-  let list = window.FormulaRegistry
+function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, doShuffle = shuffleMode } = {}) {
+  const list = window.FormulaRegistry
     ? window.FormulaRegistry.getFormulas({ subjectId: subject, topics })
     : [...ALL_SLIDES];
-  if (onlyFlagged) {
-    list = list.filter(s => flaggedIds.has(s.id));
-  }
   return doShuffle ? shuffleArray(list) : list;
 }
 
@@ -1928,34 +1907,6 @@ function getSubjectReviewIds(subject = activeSubject) {
     ? window.FormulaRegistry.getFormulas({ subjectId: subject })
     : ALL_SLIDES;
   return valid.filter(s => reviewQueue.has(s.id)).map(s => s.id);
-}
-
-function getSubjectFlaggedIds(subject = activeSubject) {
-  const valid = window.FormulaRegistry
-    ? window.FormulaRegistry.getFormulas({ subjectId: subject })
-    : ALL_SLIDES;
-  return valid.filter(s => flaggedIds.has(s.id)).map(s => s.id);
-}
-
-function loadFlaggedState() {
-  try {
-    const raw = localStorage.getItem('formulas-flagged');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        const validIds = getValidSlideIdSet();
-        const cleaned = parsed.filter(id => validIds.has(id));
-        flaggedIds = new Set(cleaned);
-        if (cleaned.length !== parsed.length) saveFlaggedState();
-      }
-    }
-  } catch (e) {}
-}
-
-function saveFlaggedState() {
-  try {
-    localStorage.setItem('formulas-flagged', JSON.stringify([...flaggedIds]));
-  } catch (e) {}
 }
 
 function loadReviewQueue() {
@@ -2015,7 +1966,6 @@ function saveSessionState() {
     const payload = {
       subject: activeSubject,
       topics: selectedTopics,
-      flaggedOnly,
       slideId,
       shuffle: shuffleMode,
       studyMode
@@ -2024,15 +1974,12 @@ function saveSessionState() {
     localStorage.setItem('formulas-session', JSON.stringify(payload));
   } catch (e) {}
 }
+
 function updateTopicTriggerUI() {
   if (!topicTriggerLabel) return;
   const count = baseDeckCount;
   if (inReviewQueueRound) {
     topicTriggerLabel.textContent = `Review Set (${count})`;
-    return;
-  }
-  if (flaggedOnly) {
-    topicTriggerLabel.textContent = `Flagged (${count})`;
     return;
   }
   if (!selectedTopics.length) {
@@ -2047,46 +1994,6 @@ function updateTopicTriggerUI() {
   } else {
     topicTriggerLabel.textContent = `${names[0]} + ${names.length - 1} more (${count})`;
   }
-}
-
-function updateFlagUI() {
-  const slide = filteredSlides[currentIndex];
-  const isFlagged = !!(slide && flaggedIds.has(slide.id));
-  if (flagBtn) {
-    if (flagBtn) flagBtn?.classList.toggle('is-flagged', isFlagged);
-    if (flagBtn) flagBtn?.setAttribute('aria-pressed', String(isFlagged));
-  }
-  if (flagBtnLabel) flagBtnLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
-}
-
-function updateColorMatchUI() {
-  if (!colorMatchBtn || !window.VarColors) return;
-  const on = window.VarColors.isEnabled();
-  if (colorMatchBtn) colorMatchBtn.textContent = `Color Match: ${on ? 'On' : 'Off'}`;
-  colorMatchBtn?.classList.toggle('is-on', on);
-  colorMatchBtn?.setAttribute('aria-pressed', String(on));
-}
-
-function toggleFlagCurrent() {
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  if (flaggedIds.has(slide.id)) {
-    flaggedIds.delete(slide.id);
-    showToast('Removed from Flagged');
-  } else {
-    flaggedIds.add(slide.id);
-    showToast('Flagged for review');
-  }
-  saveFlaggedState();
-  updateFlagUI();
-}
-
-function toggleColorMatch() {
-  if (!window.VarColors) return;
-  const on = window.VarColors.toggle();
-  updateColorMatchUI();
-  refreshCurrentSlideColors();
-  showToast(on ? 'Variable colors on' : 'Variable colors off');
 }
 
 // ==================== HOME LAUNCHER SCREEN ====================
@@ -2178,6 +2085,16 @@ function buildHomeGrid() {
       </button>
     `;
   }).join('');
+
+  homeSubjectChips.querySelectorAll('[data-home-sub]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled || btn.dataset.homeSub === activeSubject) return;
+      activeSubject = btn.dataset.homeSub;
+      homeSelectedTopics = [];
+      selectedTopics = [];
+      renderHomeView();
+    });
+  });
 
   const topics = window.FormulaRegistry.getTopics(activeSubject);
   const grouped = new Map();
@@ -2282,14 +2199,13 @@ function renderHomeView() {
 
       const resBtn = document.getElementById('homeQuickResumeBtn');
       if (resBtn) {
-        resBtn?.addEventListener('click', () => {
+        resBtn.addEventListener('click', () => {
           if (!lastSavedSession) return;
           studyMode = !!lastSavedSession.studyMode;
           homeMode = studyMode ? 'recall' : 'view';
           showSlideView();
           applyDeckSelection({
             topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics : [],
-            onlyFlagged: !!(lastSavedSession.flaggedOnly && getSubjectFlaggedIds(activeSubject).length > 0),
             doShuffle: !!lastSavedSession.shuffle,
             targetSlideId: lastSavedSession.slideId || null
           });
@@ -2297,19 +2213,10 @@ function renderHomeView() {
       }
 
       const revBtn = document.getElementById('homeQuickReviewBtn');
-      if (revBtn) revBtn?.addEventListener('click', () => startReviewQueueSession());
+      if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
 
       const clearMissedBtn = document.getElementById('homeClearMissedBtn');
-      if (clearMissedBtn) clearMissedBtn?.addEventListener('click', () => clearReviewQueue(activeSubject));
-
-      const flgBtn = document.getElementById('homeQuickFlaggedBtn');
-      if (flgBtn) {
-        flgBtn?.addEventListener('click', () => {
-          studyMode = (homeMode === 'recall');
-          showSlideView();
-          applyDeckSelection({ topics: [], onlyFlagged: true, doShuffle: homeShuffle });
-        });
-      }
+      if (clearMissedBtn) clearMissedBtn.addEventListener('click', () => clearReviewQueue(activeSubject));
     } else {
       homeQuickRow.classList.add('hidden');
       homeQuickRow.innerHTML = '';
@@ -2416,7 +2323,6 @@ function showDrillView(slidesList) {
 function renderTopicPicker() {
   if (!window.FormulaRegistry) return;
 
-  // Subjects row
   const subjects = window.FormulaRegistry.getSubjects();
   subjectChips.innerHTML = subjects.map(sub => {
     const isPlanned = sub.status === 'planned';
@@ -2428,7 +2334,15 @@ function renderTopicPicker() {
     `;
   }).join('');
 
-  // Group topics by their group header
+  subjectChips.querySelectorAll('[data-sub-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled || btn.dataset.subId === activeSubject) return;
+      activeSubject = btn.dataset.subId;
+      draftTopics = [];
+      renderTopicPicker();
+    });
+  });
+
   const topics = window.FormulaRegistry.getTopics(activeSubject);
   const grouped = new Map();
   topics.forEach(t => {
@@ -2437,7 +2351,6 @@ function renderTopicPicker() {
     grouped.get(g).push(t);
   });
 
-  const flaggedCount = 0;
   const reviewCount = getSubjectReviewIds(activeSubject).length;
   let html = reviewCount > 0 ? `
     <div>
@@ -2458,7 +2371,7 @@ function renderTopicPicker() {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${items.map(t => {
             const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
-            const selected = !draftFlaggedOnly && draftTopics.includes(t.id);
+            const selected = draftTopics.includes(t.id);
             return `
               <button type="button" data-pick-topic="${t.id}" class="topic-chip ${selected ? 'is-selected' : ''}">
                 <span class="truncate">${t.name}</span>
@@ -2473,19 +2386,9 @@ function renderTopicPicker() {
 
   topicPickerBody.innerHTML = html;
 
-  // Bind chip events
-  const flaggedChip = document.getElementById('pickFlaggedChip');
-  if (flaggedChip && flaggedCount > 0) {
-    flaggedChip?.addEventListener('click', () => {
-      draftFlaggedOnly = !draftFlaggedOnly;
-      if (draftFlaggedOnly) draftTopics = [];
-      renderTopicPicker();
-    });
-  }
-
   const reviewSetChip = document.getElementById('pickReviewSetChip');
   if (reviewSetChip && reviewCount > 0) {
-    reviewSetChip?.addEventListener('click', () => {
+    reviewSetChip.addEventListener('click', () => {
       closeTopicModal();
       startReviewQueueSession();
     });
@@ -2494,7 +2397,6 @@ function renderTopicPicker() {
   topicPickerBody.querySelectorAll('[data-pick-topic]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.pickTopic;
-      draftFlaggedOnly = false;
       if (draftTopics.includes(id)) {
         draftTopics = draftTopics.filter(x => x !== id);
       } else {
@@ -2504,24 +2406,21 @@ function renderTopicPicker() {
     });
   });
 
-  // Update footer controls & live count
   const previewCount = queryDeckSlides({
     subject: activeSubject,
     topics: draftTopics,
-    onlyFlagged: draftFlaggedOnly,
     doShuffle: false
   }).length;
 
   topicShuffleBtn.classList.toggle('is-active', draftShuffle);
   topicShuffleBtn.setAttribute('aria-pressed', String(draftShuffle));
-  topicSelectAllBtn.classList.toggle('is-active', !draftFlaggedOnly && draftTopics.length === 0);
-  topicApplyBtn.textContent = `Review ${previewCount} Formula${previewCount === 1 ? '' : 's'}`;
+  topicSelectAllBtn.classList.toggle('is-active', draftTopics.length === 0);
+  topicApplyBtn.textContent = `Open (${previewCount})`;
   topicApplyBtn.disabled = previewCount === 0;
 }
 
 function openTopicModal() {
   draftTopics = [...selectedTopics];
-  draftFlaggedOnly = flaggedOnly;
   draftShuffle = shuffleMode;
   renderTopicPicker();
   topicModal.classList.remove('hidden');
@@ -2533,21 +2432,17 @@ function closeTopicModal() {
   topicModal.classList.remove('flex');
 }
 
-function applyDeckSelection({ topics = [], onlyFlagged = false, doShuffle = shuffleMode, targetSlideId = null } = {}) {
+function applyDeckSelection({ topics = [], doShuffle = shuffleMode, targetSlideId = null } = {}) {
   inReviewQueueRound = false;
   selectedTopics = [...topics];
-  flaggedOnly = onlyFlagged && flaggedIds.size > 0;
   shuffleMode = doShuffle;
-  if (!flaggedOnly) {
-    homeSelectedTopics = [...selectedTopics];
-    homeShuffle = shuffleMode;
-  }
+  homeSelectedTopics = [...selectedTopics];
+  homeShuffle = shuffleMode;
   sessionMastered.clear();
 
   filteredSlides = queryDeckSlides({
     subject: activeSubject,
     topics: selectedTopics,
-    onlyFlagged: flaggedOnly,
     doShuffle: shuffleMode
   });
   baseDeckCount = filteredSlides.length;
@@ -2716,57 +2611,6 @@ function applyFormulaSpotlight(container, slide) {
   });
 }
 
-function renderSpotlightChips(slide) {
-  if (!spotBar || !spotChips) return;
-  const masked = studyMode && !isFormulaRevealed;
-  if (!slide || masked) {
-    spotBar?.classList.add('hidden');
-    return;
-  }
-
-  const entries = slide.legend
-    .map(([sym, desc]) => ({ sym, desc, keys: parseLegendKeys(sym) }))
-    .filter(e => e.keys.length > 0);
-
-  if (!entries.length) {
-    spotBar?.classList.add('hidden');
-    return;
-  }
-
-  const dark = document.documentElement.classList.contains('dark');
-  spotBar?.classList.remove('hidden');
-
-  if (spotChips) spotChips.innerHTML = entries.map((e) => {
-    const isActive = e.keys.length > 0 && e.keys.every(k => spotlightVars.has(k));
-    return `
-      <button type="button" data-spot-keys="${e.keys.join(',')}" class="spot-chip ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}">
-        <span class="font-math italic">${e.sym}</span>
-      </button>
-    `;
-  }).join('');
-
-  spotChips?.querySelectorAll('[data-spot-keys]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const keys = btn.dataset.spotKeys.split(',').filter(Boolean);
-      toggleSpotlight(keys);
-    });
-  });
-
-  if (spotReadout) {
-    if (spotlightVars.size > 0) {
-      const activeEntry = entries.find(e => e.keys.some(k => spotlightVars.has(k)));
-      if (activeEntry) {
-        if (spotReadout) spotReadout.textContent = `= ${activeEntry.desc}`;
-        spotReadout?.classList.remove('hidden');
-      } else {
-        spotReadout?.classList.add('hidden');
-      }
-    } else {
-      spotReadout?.classList.add('hidden');
-    }
-  }
-}
-
 function setSpotlight(keys) {
   const next = new Set((keys || []).map(normalizeVarKey).filter(Boolean));
   spotlightVars = next;
@@ -2792,7 +2636,6 @@ function refreshSpotlightUI() {
   if (currentScreen !== 'slides') return;
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
-  renderSpotlightChips(slide);
   renderLegend(slide);
   applyFormulaSpotlight(formulaOutput, slide);
   if (slide.category === '2d') {
@@ -2862,8 +2705,6 @@ function renderSlideNotes(slide) {
   const hasTrap = !!(meta && meta.trap);
   const hasIntuition = !!(meta && meta.intuition);
 
-  if (guideTrapDot) guideTrapDot?.classList.toggle('hidden', !hasTrap || masked);
-  if (mobileDetailsDot) mobileDetailsDot?.classList.toggle('hidden', !hasTrap || masked);
 
   if (hasTrap && !masked) {
     trapText.textContent = meta.trap;
@@ -2883,7 +2724,6 @@ function renderSlideNotes(slide) {
     guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
   }
 
-  renderSpotlightChips(slide);
   renderBreakdown(slide);
 
   if (window.FormulaCalc) {
@@ -2923,12 +2763,10 @@ function updateStudyUI(statusMsg = '', syncNotes = true) {
 
   if (!studyMode) {
     formulaBox.classList.remove('is-masked');
-    if (studyActions) studyActions?.classList.add('hidden');
     return;
   }
 
   formulaBox.classList.toggle('is-masked', !isFormulaRevealed);
-  if (studyActions) studyActions?.classList.add('hidden');
 
   if (footerRevealBtn) footerRevealBtn.classList.toggle('hidden', isFormulaRevealed);
   if (studyAgainBtn) studyAgainBtn.classList.toggle('hidden', !isFormulaRevealed);
@@ -3024,6 +2862,7 @@ function toggleStudyMode() {
   const restoredIdx = filteredSlides.findIndex(s => s.id === currentId);
   currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
   isFormulaRevealed = !studyMode;
+  updateTopicTriggerUI();
   renderSlide('fade');
 }
 
@@ -3106,7 +2945,6 @@ function renderSlide(direction = 'fade') {
   renderMath(slide);
   isFormulaRevealed = !studyMode;
   updateStudyUI('', false);
-  updateFlagUI();
   saveSessionState();
 
   updateMeasurePill(slide);
@@ -3116,12 +2954,14 @@ function renderSlide(direction = 'fade') {
   if (slide.category === '2d') {
     Engine3D.stop();
     canvas3dWrapper.classList.add('hidden');
+    if (autoRotateBtn) autoRotateBtn.classList.add('hidden');
     svgContainer.classList.remove('hidden');
     svgContainer.innerHTML = get2DSVG(slide.id);
-  applySvgSpotlight(svgContainer, slide.id);
+    applySvgSpotlight(svgContainer, slide.id);
   } else {
     svgContainer.classList.add('hidden');
     canvas3dWrapper.classList.remove('hidden');
+    if (autoRotateBtn) autoRotateBtn.classList.remove('hidden');
     Engine3D.start(slide.id);
   }
 
@@ -3158,7 +2998,6 @@ function goPrev() {
 const overviewModal = document.getElementById('overviewModal');
 const overviewContent = document.getElementById('overviewContent');
 const overviewModalTitle = document.getElementById('overviewModalTitle');
-const overviewModalSub = document.getElementById('overviewModalSub');
 const overviewSearchInput = document.getElementById('overviewSearchInput');
 const overviewResultCount = document.getElementById('overviewResultCount');
 const printSheetBtn = document.getElementById('printSheetBtn');
@@ -3190,7 +3029,6 @@ function getOverviewMatches() {
   return ALL_SLIDES.filter((item) => {
     if (overviewFilter === '2d' && item.category !== '2d') return false;
     if (overviewFilter === '3d' && item.category !== '3d') return false;
-    if (overviewFilter === 'flagged' && !flaggedIds.has(item.id)) return false;
     return slideMatchesQuery(item, q);
   });
 }
@@ -3212,11 +3050,7 @@ function updateOverviewToolbarUI() {
   if (overviewModalTitle) {
     overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Index';
   }
-  if (overviewModalSub) {
-    if (overviewModalSub) overviewModalSub.textContent = overviewMode === 'sheet'
-      ? 'All diagrams and formulas on one page'
-      : 'Search or jump directly to any slide';
-  }
+
 
   document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.ovMode === overviewMode);
@@ -3309,7 +3143,6 @@ function renderOverviewContent() {
           ${group.items.map(item => {
             const globalNum = ALL_SLIDES.indexOf(item) + 1;
             const isActive = item.id === currentSlideId;
-            const isFlagged = flaggedIds.has(item.id);
             return `
               <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
                 <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
@@ -3335,7 +3168,6 @@ function renderOverviewContent() {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${group.items.map(item => {
           const globalNum = ALL_SLIDES.indexOf(item) + 1;
-          const isFlagged = flaggedIds.has(item.id);
           const badgeClass = item.category === '2d' ? 'nb-badge-2d' : 'nb-badge-3d';
           const legendHtml = item.legend.map(([sym, desc]) =>
             `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${desc}</span></span>`
@@ -3380,28 +3212,7 @@ function renderOverviewContent() {
   }
 
   cards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.qs-flag-btn')) return;
-      jumpToSlideById(card.dataset.jump);
-    });
-  });
-
-  overviewContent.querySelectorAll('.qs-flag-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.flagId;
-      if (flaggedIds.has(id)) flaggedIds.delete(id);
-      else flaggedIds.add(id);
-      saveFlaggedState();
-      updateFlagUI();
-      if (overviewFilter === 'flagged') {
-        renderOverviewContent();
-      } else {
-        const nowFlagged = flaggedIds.has(id);
-        btn.classList.toggle('is-flagged', nowFlagged);
-        btn.setAttribute('aria-pressed', String(nowFlagged));
-      }
-    });
+    card.addEventListener('click', () => jumpToSlideById(card.dataset.jump));
   });
 }
 
@@ -3486,8 +3297,7 @@ if (homeStartBtn) {
       const drillSlides = queryDeckSlides({
         subject: activeSubject,
         topics: homeSelectedTopics,
-        onlyFlagged: false,
-        doShuffle: true
+          doShuffle: true
       });
       showDrillView(drillSlides);
       return;
@@ -3508,7 +3318,6 @@ topicModal.addEventListener('click', (e) => {
   if (e.target === topicModal) closeTopicModal();
 });
 topicSelectAllBtn.addEventListener('click', () => {
-  draftFlaggedOnly = false;
   draftTopics = [];
   renderTopicPicker();
 });
@@ -3534,7 +3343,6 @@ topicApplyBtn.addEventListener('click', () => {
   closeTopicModal();
   applyDeckSelection({
     topics: draftTopics,
-    onlyFlagged: draftFlaggedOnly,
     doShuffle: draftShuffle
   });
 });
@@ -3563,7 +3371,6 @@ if (diagramCardEl) {
 }
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
-if (reviewQueuePill) reviewQueuePill?.addEventListener('click', startReviewQueueSession);
 if (closeRecallSummaryBtn) closeRecallSummaryBtn.addEventListener('click', closeRecallSummary);
 if (recallSummaryModal) {
   recallSummaryModal.addEventListener('click', (e) => {
@@ -3580,6 +3387,7 @@ if (summaryRestartBtn) {
     baseDeckCount = filteredSlides.length;
     currentIndex = 0;
     isFormulaRevealed = false;
+    updateTopicTriggerUI();
     renderSlide('fade');
   });
 }
@@ -3640,8 +3448,6 @@ if (summarySolveBtn) {
   });
 }
 
-if (flagBtn) flagBtn?.addEventListener('click', toggleFlagCurrent);
-if (colorMatchBtn) colorMatchBtn?.addEventListener('click', toggleColorMatch);
 
 if (mobileDetailsBtn) {
   mobileDetailsBtn.addEventListener('click', () => {
@@ -3715,11 +3521,13 @@ document.getElementById('progressBarTrack').addEventListener('click', (e) => {
   }
 });
 
-document.getElementById('autoRotateBtn').addEventListener('click', (e) => {
-  const on = Engine3D.toggleAutoRotate();
-  e.currentTarget.textContent = `Rotate: ${on ? 'On' : 'Off'}`;
-});
-document.getElementById('resetViewBtn')?.addEventListener('click', () => Engine3D.reset());
+if (autoRotateBtn) {
+  autoRotateBtn.addEventListener('click', (e) => {
+    const on = Engine3D.toggleAutoRotate();
+    e.currentTarget.classList.toggle('is-active', on);
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+  });
+}
 
 document.getElementById('themeToggle').addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
@@ -3791,9 +3599,12 @@ window.addEventListener('keydown', (e) => {
         if (window.FormulaCalc) window.FormulaCalc.focusFirstInput();
       }
     }
-  } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    e.preventDefault();
-    toggleColorMatch();
+  } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const slide = filteredSlides[currentIndex];
+    if (slide && slide.category === '3d') {
+      e.preventDefault();
+      Engine3D.reset();
+    }
   } else if (e.key === ' ') {
     e.preventDefault();
     if (studyMode && !isFormulaRevealed) revealFormula();
@@ -4057,14 +3868,8 @@ window.addEventListener('DOMContentLoaded', () => {
     if (rawSession) lastSavedSession = JSON.parse(rawSession);
   } catch (e) {}
 
-  loadFlaggedState();
   loadReviewQueue();
   loadMasteredIds();
-
-  if (window.VarColors) {
-    window.VarColors.load();
-    updateColorMatchUI();
-  }
 
   if (lastSavedSession) {
     homeSelectedTopics = Array.isArray(lastSavedSession.topics) ? [...lastSavedSession.topics] : [];
@@ -4129,7 +3934,6 @@ window.addEventListener('load', () => {
   const slide = filteredSlides[currentIndex];
   if (slide) {
     renderMath(slide);
-    renderSpotlightChips(slide);
   renderBreakdown(slide);
     fitAllMath();
   }
