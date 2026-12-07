@@ -1474,3 +1474,151 @@ html.dark .drill-choice.is-wrong {
     padding: 0.5rem 0.55rem;
   }
 }
+/* === VARIABLE SPOTLIGHT & CALC SLIDERS === */
+.spot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 30px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.spot-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.spot-chip {
+  height: 28px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1.25px solid var(--border-muted);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.spot-chip:hover {
+  border-color: var(--border);
+  background-color: var(--surface-alt);
+}
+
+.spot-chip:active {
+  transform: scale(0.96);
+}
+
+.spot-chip.is-active {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
+}
+
+.spot-chip.is-active .var-dot {
+  box-shadow: 0 0 0 1.5px var(--primary-text) !important;
+}
+
+.spot-readout {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-row {
+  padding: 0.3rem 0.45rem;
+  margin: -0.15rem -0.45rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+
+.legend-row:hover {
+  background-color: var(--surface-alt);
+}
+
+.legend-row.is-spot-active {
+  background-color: var(--surface-alt);
+  border-color: var(--border);
+}
+
+.legend-row.is-spot-dim {
+  opacity: 0.42;
+}
+
+/* SVG & KaTeX Spotlight Feedback */
+@keyframes spotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.svg-spot-pulse {
+  animation: spotPulse 1.15s ease-in-out infinite;
+}
+
+.svg-spot-dim {
+  opacity: 0.22 !important;
+  transition: opacity 0.14s ease;
+}
+
+.katex-spot-hit {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.katex-spot-dim {
+  opacity: 0.28;
+  transition: opacity 0.14s ease;
+}
+
+.formula-display .katex .mord {
+  cursor: pointer;
+}
+
+/* Minimal High-Contrast Calculator Range Sliders */
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-muted);
+  outline: none;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-bg);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.calc-slider::-webkit-slider-thumb:active {
+  transform: scale(1.18);
+}
+
+.calc-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-bg);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+}

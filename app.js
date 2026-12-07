@@ -335,6 +335,40 @@ if (window.FormulaRegistry) {
  * 2. 2D VECTOR SVG DIAGRAM GENERATOR
  * =========================================================================
  */
+let spotlightVars = new Set();
+
+function normalizeVarKey(k) {
+  if (!k) return '';
+  return String(k)
+    .trim()
+    .replace(/&theta;/gi, 'θ')
+    .replace(/&phi;/gi, 'φ')
+    .replace(/&pi;/gi, 'π')
+    .replace(/<sub>\s*([^<]+?)\s*<\/sub>/gi, '_$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, '');
+}
+
+function parseLegendKeys(rawSym) {
+  return normalizeVarKey(rawSym)
+    .split(',')
+    .map(s => s.trim())
+    .filter(s => s && s !== 'π');
+}
+
+function isVarSpotlighted(v) {
+  return spotlightVars.size > 0 && spotlightVars.has(normalizeVarKey(v));
+}
+
+function getSpotlightColor(slideId, v, dark) {
+  const key = normalizeVarKey(v);
+  if (window.VarColors && window.VarColors.hasMappedColor(slideId, key)) {
+    const col = window.VarColors.getColor(slideId, key, null);
+    if (col) return col;
+  }
+  return dark ? '#FFFFFF' : '#4338CA';
+}
+
 function get2DSVG(id) {
   const dark = document.documentElement.classList.contains('dark');
   const meta = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : null;
@@ -363,7 +397,13 @@ function get2DSVG(id) {
     ? `url(#${hatchStrongId})`
     : (dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(67, 56, 202, 0.14)');
 
-  const vc = (v, fb = accent) => (window.VarColors ? window.VarColors.getColor(id, v, fb) : fb);
+  const hasSpot = (typeof currentScreen === 'undefined' || currentScreen === 'slides') && spotlightVars.size > 0;
+  const vc = (v, fb = accent) => {
+    const baseCol = window.VarColors ? window.VarColors.getColor(id, v, fb) : fb;
+    if (!hasSpot) return baseCol;
+    if (isVarSpotlighted(v)) return getSpotlightColor(id, v, dark);
+    return dark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(28, 28, 28, 0.16)';
+  };
 
   const wrap = (inner) => `
     <svg viewBox="0 0 560 420" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
@@ -659,6 +699,9 @@ const Engine3D = (() => {
   let isDragging = false;
   let lastX = 0, lastY = 0;
   let rafId = null;
+  let inThumbnail = false;
+  let activeSpotColors = new Set();
+  let spotPulse = 0;
 
   function rot(p) {
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -700,8 +743,17 @@ const Engine3D = (() => {
 
   function drawLabel(text, p3, cx, cy, scale, color, ox = 0, oy = 0, sub = '') {
     const p = proj(p3, cx, cy, scale);
-    const fontSize = Math.max(16, Math.min(22, Math.round(scale * 0.24)));
+    const isSpot = activeSpotColors.has(color);
+    const baseSize = Math.max(16, Math.min(22, Math.round(scale * 0.24)));
+    const fontSize = isSpot ? Math.round(baseSize * (1.2 + spotPulse * 0.12)) : baseSize;
     ctx.save();
+    if (isSpot) {
+      const dark = document.documentElement.classList.contains('dark');
+      ctx.beginPath();
+      ctx.arc(p.x + ox, p.y + oy, fontSize * 0.72, 0, Math.PI * 2);
+      ctx.fillStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(67,56,202,0.12)';
+      ctx.fill();
+    }
     ctx.font = `italic 600 ${fontSize}px "STIX Two Text", Georgia, serif`;
     ctx.fillStyle = color;
     ctx.textAlign = 'center';
@@ -718,13 +770,25 @@ const Engine3D = (() => {
   function drawLine3D(a, b, cx, cy, scale, color, width = 2, dashed = false) {
     const pa = proj(a, cx, cy, scale);
     const pb = proj(b, cx, cy, scale);
+    const isSpot = activeSpotColors.has(color);
     ctx.save();
+    if (isSpot) {
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.22 + spotPulse * 0.22;
+      ctx.lineWidth = width + 6 + spotPulse * 3.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     ctx.beginPath();
     if (dashed) ctx.setLineDash([6, 5]);
     ctx.moveTo(pa.x, pa.y);
     ctx.lineTo(pb.x, pb.y);
     ctx.strokeStyle = color;
-    ctx.lineWidth = width;
+    ctx.lineWidth = isSpot ? width + 1.5 : width;
     ctx.lineCap = 'round';
     ctx.stroke();
     ctx.restore();
@@ -732,9 +796,18 @@ const Engine3D = (() => {
 
   function drawDot3D(p3, cx, cy, scale, color, r = 3.2) {
     const p = proj(p3, cx, cy, scale);
+    const isSpot = activeSpotColors.has(color);
     ctx.save();
+    if (isSpot) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r + 4 + spotPulse * 3, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.24;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
     ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, isSpot ? r + 1.4 : r, 0, Math.PI * 2);
     ctx.fillStyle = color;
     ctx.fill();
     ctx.restore();
@@ -897,7 +970,19 @@ const Engine3D = (() => {
     const scale = Math.min(W, H) * 0.28;
     const meta3d = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(currentId) : null;
     const pal = getPalette(meta3d ? meta3d.measure : 'volume');
-    const vc = (v, fb = pal.accentLabel) => (window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb);
+    activeSpotColors.clear();
+    const hasSpot = !inThumbnail && (typeof currentScreen === 'undefined' || currentScreen === 'slides') && spotlightVars.size > 0;
+    spotPulse = hasSpot ? (0.5 + 0.5 * Math.sin(performance.now() * 0.0085)) : 0;
+    const vc = (v, fb = pal.accentLabel) => {
+      const baseCol = window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb;
+      if (!hasSpot) return baseCol;
+      if (isVarSpotlighted(v)) {
+        const col = getSpotlightColor(currentId, v, pal.dark);
+        activeSpotColors.add(col);
+        return col;
+      }
+      return pal.dark ? 'rgba(255, 255, 255, 0.20)' : 'rgba(28, 28, 28, 0.18)';
+    };
 
     const drawLoop3D = (pts3, color, width = 2.4, dashed = false) => {
       for (let i = 0; i < pts3.length; i++) {
@@ -1299,6 +1384,7 @@ const Engine3D = (() => {
       const prevYaw = yaw;
       const prevPitch = pitch;
       try {
+        inThumbnail = true;
         canvas = targetCanvas;
         ctx = targetCtx;
         currentId = id;
@@ -1306,6 +1392,7 @@ const Engine3D = (() => {
         pitch = 0.36;
         renderScene();
       } finally {
+        inThumbnail = false;
         canvas = prevCanvas;
         ctx = prevCtx;
         currentId = prevId;
@@ -1388,6 +1475,9 @@ const formulaBox = document.getElementById('formulaBox');
 const formulaOutput = document.getElementById('formulaOutput');
 const breakdownStrip = document.getElementById('breakdownStrip');
 const breakdownOutput = document.getElementById('breakdownOutput');
+const spotBar = document.getElementById('spotBar');
+const spotChips = document.getElementById('spotChips');
+const spotReadout = document.getElementById('spotReadout');
 const variableLegend = document.getElementById('variableLegend');
 const slideCounter = document.getElementById('slideCounter');
 const progressBarFill = document.getElementById('progressBarFill');
@@ -2034,6 +2124,7 @@ function renderHomeView() {
 }
 
 function showHomeView() {
+  clearSpotlight(true);
   currentScreen = 'home';
   if (window.FormulaDrill) window.FormulaDrill.stop();
   Engine3D.stop();
@@ -2057,6 +2148,7 @@ function showSlideView() {
 }
 
 function showDrillView(slidesList) {
+  clearSpotlight(true);
   closeDetailSheet();
   closeRecallSummary();
   closeTopicModal();
@@ -2263,6 +2355,7 @@ function renderMath(slide) {
         throwOnError: false
       });
       if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
+      applyFormulaSpotlight(formulaOutput, slide);
       fitAllMath();
       return;
     } catch (err) {}
@@ -2304,18 +2397,181 @@ function renderBreakdown(slide) {
   fitAllMath();
 }
 
+function applySvgSpotlight(container, slideId) {
+  if (!container || spotlightVars.size === 0) return;
+  const svg = container.querySelector('svg');
+  if (!svg) return;
+  const dark = document.documentElement.classList.contains('dark');
+  const activeCols = new Set([...spotlightVars].map(v => getSpotlightColor(slideId, v, dark).toLowerCase()));
+  svg.querySelectorAll('line, path, circle, ellipse, polygon, rect, polyline, text').forEach((el) => {
+    const st = (el.getAttribute('stroke') || '').toLowerCase();
+    const fl = (el.getAttribute('fill') || '').toLowerCase();
+    if (activeCols.has(st) || activeCols.has(fl)) {
+      el.classList.add('svg-spot-pulse');
+      if (el.tagName.toLowerCase() !== 'text') {
+        const w = parseFloat(el.getAttribute('stroke-width') || '0');
+        if (w > 0) el.setAttribute('stroke-width', String((w + 1.5).toFixed(1)));
+      }
+    } else if (el.tagName.toLowerCase() === 'text') {
+      el.classList.add('svg-spot-dim');
+    }
+  });
+}
+
+function getFormulaVarKeys(slide) {
+  const set = new Set();
+  if (!slide || !Array.isArray(slide.legend)) return set;
+  slide.legend.forEach(([sym]) => {
+    parseLegendKeys(sym).forEach(k => set.add(k));
+  });
+  return set;
+}
+
+function applyFormulaSpotlight(container, slide) {
+  if (!container || !slide) return;
+  const validKeys = getFormulaVarKeys(slide);
+  const hasSpot = spotlightVars.size > 0;
+  const compactSpot = new Set([...spotlightVars].map(k => k.replace('_', '')));
+
+  container.querySelectorAll('.katex-spot-hit, .katex-spot-dim').forEach((el) => {
+    el.classList.remove('katex-spot-hit', 'katex-spot-dim');
+  });
+
+  const nodes = container.querySelectorAll('.mord.mathnormal, .mord.mathdefault, .math-var');
+  nodes.forEach((node) => {
+    const raw = (node.textContent || '').trim();
+    if (!raw || raw.length > 3) return;
+    const parentMord = node.closest('.mord');
+    const fullText = parentMord ? (parentMord.textContent || '').replace(/\s+/g, '') : raw;
+    let key = validKeys.has(raw) ? raw : null;
+    if (!key) {
+      for (const vk of validKeys) {
+        if (vk.replace('_', '') === fullText) { key = vk; break; }
+      }
+    }
+    if (!key) return;
+
+    node.dataset.spotVar = key;
+    if (hasSpot) {
+      const hit = spotlightVars.has(key) || compactSpot.has(fullText);
+      node.classList.toggle('katex-spot-hit', hit);
+      node.classList.toggle('katex-spot-dim', !hit);
+    }
+  });
+}
+
+function renderSpotlightChips(slide) {
+  if (!spotBar || !spotChips) return;
+  const masked = studyMode && !isFormulaRevealed;
+  if (!slide || masked) {
+    spotBar.classList.add('hidden');
+    return;
+  }
+
+  const entries = slide.legend
+    .map(([sym, desc]) => ({ sym, desc, keys: parseLegendKeys(sym) }))
+    .filter(e => e.keys.length > 0);
+
+  if (!entries.length) {
+    spotBar.classList.add('hidden');
+    return;
+  }
+
+  const dark = document.documentElement.classList.contains('dark');
+  spotBar.classList.remove('hidden');
+
+  spotChips.innerHTML = entries.map((e) => {
+    const isActive = e.keys.length > 0 && e.keys.every(k => spotlightVars.has(k));
+    const col = getSpotlightColor(slide.id, e.keys[0], dark);
+    return `
+      <button type="button" data-spot-keys="${e.keys.join(',')}" class="spot-chip ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}">
+        <span class="var-dot" style="background-color:${col}"></span>
+        <span class="font-math italic">${e.sym}</span>
+      </button>
+    `;
+  }).join('');
+
+  spotChips.querySelectorAll('[data-spot-keys]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const keys = btn.dataset.spotKeys.split(',').filter(Boolean);
+      toggleSpotlight(keys);
+    });
+  });
+
+  if (spotReadout) {
+    if (spotlightVars.size > 0) {
+      const activeEntry = entries.find(e => e.keys.some(k => spotlightVars.has(k)));
+      if (activeEntry) {
+        spotReadout.textContent = `= ${activeEntry.desc}`;
+        spotReadout.classList.remove('hidden');
+      } else {
+        spotReadout.classList.add('hidden');
+      }
+    } else {
+      spotReadout.classList.add('hidden');
+    }
+  }
+}
+
+function setSpotlight(keys) {
+  const next = new Set((keys || []).map(normalizeVarKey).filter(Boolean));
+  spotlightVars = next;
+  haptic(6);
+  refreshSpotlightUI();
+}
+
+function toggleSpotlight(keys) {
+  const norm = (keys || []).map(normalizeVarKey).filter(Boolean);
+  const same = norm.length > 0 && norm.length === spotlightVars.size && norm.every(k => spotlightVars.has(k));
+  spotlightVars = same ? new Set() : new Set(norm);
+  haptic(6);
+  refreshSpotlightUI();
+}
+
+function clearSpotlight(silent = false) {
+  if (spotlightVars.size === 0) return;
+  spotlightVars.clear();
+  if (!silent) refreshSpotlightUI();
+}
+
+function refreshSpotlightUI() {
+  if (currentScreen !== 'slides') return;
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  renderSpotlightChips(slide);
+  renderLegend(slide);
+  applyFormulaSpotlight(formulaOutput, slide);
+  if (slide.category === '2d') {
+    svgContainer.innerHTML = get2DSVG(slide.id);
+  applySvgSpotlight(svgContainer, slide.id);
+    applySvgSpotlight(svgContainer, slide.id);
+  }
+}
+
 function renderLegend(slide) {
+  const hasSpot = spotlightVars.size > 0;
   variableLegend.innerHTML = slide.legend
     .map(([sym, desc]) => {
+      const keys = parseLegendKeys(sym);
+      const isActive = hasSpot && keys.length > 0 && keys.some(k => spotlightVars.has(k));
+      const isDim = hasSpot && keys.length > 0 && !isActive;
       const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, slide.id) : sym;
       return `
-        <div class="flex items-baseline gap-2">
+        <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-2 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
           <span class="font-math italic font-semibold text-base nb-accent shrink-0 min-w-[2.4rem]">${formatted}</span>
           <span class="nb-muted leading-snug">= ${desc}</span>
         </div>
       `;
     })
     .join('');
+
+  variableLegend.querySelectorAll('[data-legend-keys]').forEach((row) => {
+    const raw = row.dataset.legendKeys;
+    if (!raw) return;
+    row.addEventListener('click', () => {
+      toggleSpotlight(raw.split(',').filter(Boolean));
+    });
+  });
 }
 
 function setDetailTab(tab) {
@@ -2373,6 +2629,7 @@ function renderSlideNotes(slide) {
     guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
   }
 
+  renderSpotlightChips(slide);
   renderBreakdown(slide);
 
   if (window.FormulaCalc) {
@@ -2391,11 +2648,13 @@ function refreshCurrentSlideColors() {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
   renderMath(slide);
+  renderSpotlightChips(slide);
   renderBreakdown(slide);
   updateMeasurePill(slide);
   renderLegend(slide);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
+  applySvgSpotlight(svgContainer, slide.id);
   }
   updateMeasurePill(slide);
   if (window.FormulaCalc) window.FormulaCalc.refreshColors();
@@ -2549,6 +2808,7 @@ function markGotIt() {
 
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
+  clearSpotlight(true);
   closeDetailSheet();
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
@@ -2598,6 +2858,7 @@ function renderSlide(direction = 'fade') {
     canvas3dWrapper.classList.add('hidden');
     svgContainer.classList.remove('hidden');
     svgContainer.innerHTML = get2DSVG(slide.id);
+  applySvgSpotlight(svgContainer, slide.id);
   } else {
     svgContainer.classList.add('hidden');
     canvas3dWrapper.classList.remove('hidden');
@@ -2970,7 +3231,25 @@ topicApplyBtn.addEventListener('click', () => {
 });
 
 studyModeBtn.addEventListener('click', toggleStudyMode);
-formulaBox.addEventListener('click', revealFormula);
+formulaBox.addEventListener('click', (e) => {
+  if (studyMode && !isFormulaRevealed) {
+    revealFormula();
+    return;
+  }
+  const hit = e.target.closest('[data-spot-var]');
+  if (hit && hit.dataset.spotVar) {
+    toggleSpotlight([hit.dataset.spotVar]);
+  }
+});
+
+const diagramCardEl = document.getElementById('diagramCard');
+if (diagramCardEl) {
+  diagramCardEl.addEventListener('click', (e) => {
+    if (spotlightVars.size > 0 && !e.target.closest('button')) {
+      clearSpotlight();
+    }
+  });
+}
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);
 if (reviewQueuePill) reviewQueuePill.addEventListener('click', startReviewQueueSession);
@@ -3485,6 +3764,9 @@ window.AppBridge = {
   haptic,
   fitMathToBox,
   showHomeView,
+  setSpotlight,
+  toggleSpotlight,
+  clearSpotlight,
   recordDrillResult(slideId, isCorrect) {
     if (isCorrect) {
       masteredIds.add(slideId);
@@ -3513,7 +3795,8 @@ window.addEventListener('load', () => {
   const slide = filteredSlides[currentIndex];
   if (slide) {
     renderMath(slide);
-    renderBreakdown(slide);
+    renderSpotlightChips(slide);
+  renderBreakdown(slide);
     fitAllMath();
   }
 });

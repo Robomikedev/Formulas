@@ -477,7 +477,8 @@ window.FormulaCalc = (() => {
     if (unitToggleEl) {
       unitToggleEl.addEventListener('click', () => {
         currentUnit = currentUnit === 'deg' ? 'rad' : 'deg';
-        unitToggleEl.textContent = currentUnit === 'deg' ? 'Angle: Deg' : 'Angle: Rad';
+        unitToggleEl.textContent = currentUnit === 'deg' ? 'Deg' : 'Rad';
+        syncSliderBounds();
         evaluate();
       });
     }
@@ -495,8 +496,46 @@ window.FormulaCalc = (() => {
   function focusFirstInput() {
     initDom();
     if (!inputsEl) return;
-    const firstInput = inputsEl.querySelector('input');
+    const firstInput = inputsEl.querySelector('input[data-calc-key]');
     if (firstInput) firstInput.focus();
+  }
+
+  function getSliderBounds(def) {
+    if (currentSlideId === 'polygon-angles' && def.key === 'n') {
+      return { min: 3, max: 20, step: 1 };
+    }
+    if (def.isAngle) {
+      const fullCircle = currentSlideId === 'arc-length' || currentSlideId === 'circular-sector' || currentSlideId === 'circular-segment';
+      if (currentUnit === 'deg') {
+        return { min: 5, max: fullCircle ? 355 : 175, step: 1 };
+      }
+      return { min: 0.1, max: fullCircle ? 6.2 : 3.05, step: 0.05 };
+    }
+    const base = Number(def.sample) || 10;
+    const max = Math.max(20, Math.ceil(base * 2.5));
+    const min = (currentSlideId === 'prismoidal' || currentSlideId === 'spherical-segment-2b') && def.key !== 'L' && def.key !== 'h' ? 0 : 0.5;
+    const step = max <= 25 ? 0.5 : 1;
+    return { min, max, step };
+  }
+
+  function syncSliderBounds() {
+    const spec = SPECS[currentSlideId];
+    if (!spec || !inputsEl) return;
+    inputsEl.querySelectorAll('input[data-calc-slider]').forEach((slider) => {
+      const key = slider.dataset.calcSlider;
+      const def = spec.inputs.find((i) => i.key === key);
+      if (!def) return;
+      const b = getSliderBounds(def);
+      slider.min = String(b.min);
+      slider.max = String(b.max);
+      slider.step = String(b.step);
+      const numInput = inputsEl.querySelector(`input[data-calc-key="${key}"]`);
+      const curVal = numInput && numInput.value.trim() !== '' ? Number(numInput.value) : (def.isAngle && currentUnit === 'deg' && def.sampleDeg !== undefined ? def.sampleDeg : def.sample);
+      if (Number.isFinite(curVal)) {
+        if (curVal > Number(slider.max)) slider.max = String(Math.ceil(curVal * 1.5));
+        slider.value = String(curVal);
+      }
+    });
   }
 
   function applyLabelColors() {
@@ -537,11 +576,11 @@ window.FormulaCalc = (() => {
     });
 
     if (!hasAny) {
-      resultEl.innerHTML = `<span class="text-xs nb-muted">Enter values above or click <strong>Example</strong>.</span>`;
+      resultEl.innerHTML = `<span class="text-xs nb-muted">Slide or type values, or tap <strong>Sample</strong>.</span>`;
       return;
     }
     if (missing) {
-      resultEl.innerHTML = `<span class="text-xs nb-muted">Fill in all variables to calculate.</span>`;
+      resultEl.innerHTML = `<span class="text-xs nb-muted">Fill in remaining variables.</span>`;
       return;
     }
 
@@ -561,6 +600,21 @@ window.FormulaCalc = (() => {
     </div>`;
   }
 
+  function fillMissingWithSamples(exceptKey = null) {
+    const spec = SPECS[currentSlideId];
+    if (!spec || !inputsEl) return;
+    inputsEl.querySelectorAll('input[data-calc-key]').forEach((inp) => {
+      const key = inp.dataset.calcKey;
+      if (key === exceptKey || inp.value.trim() !== '') return;
+      const def = spec.inputs.find((i) => i.key === key);
+      if (!def) return;
+      const val = (def.isAngle && currentUnit === 'deg' && def.sampleDeg !== undefined) ? def.sampleDeg : def.sample;
+      inp.value = String(val);
+      const sl = inputsEl.querySelector(`input[data-calc-slider="${key}"]`);
+      if (sl) sl.value = String(val);
+    });
+  }
+
   function fillSample() {
     const spec = SPECS[currentSlideId];
     if (!spec) return;
@@ -570,7 +624,12 @@ window.FormulaCalc = (() => {
       const sampleVal = (def.isAngle && currentUnit === 'deg' && def.sampleDeg !== undefined)
         ? def.sampleDeg
         : def.sample;
-      inp.value = sampleVal;
+      inp.value = String(sampleVal);
+      const sl = inputsEl.querySelector(`input[data-calc-slider="${def.key}"]`);
+      if (sl) {
+        if (sampleVal > Number(sl.max)) sl.max = String(Math.ceil(sampleVal * 1.5));
+        sl.value = String(sampleVal);
+      }
     });
     evaluate();
   }
@@ -580,6 +639,9 @@ window.FormulaCalc = (() => {
     inputsEl.querySelectorAll('input[data-calc-key]').forEach((inp) => {
       inp.value = '';
     });
+    if (window.AppBridge && window.AppBridge.clearSpotlight) {
+      window.AppBridge.clearSpotlight();
+    }
     evaluate();
   }
 
@@ -602,26 +664,66 @@ window.FormulaCalc = (() => {
     if (unitToggleEl) {
       if (spec.angleUnit) {
         currentUnit = spec.angleUnit;
-        unitToggleEl.textContent = currentUnit === 'deg' ? 'Angle: Deg' : 'Angle: Rad';
+        unitToggleEl.textContent = currentUnit === 'deg' ? 'Deg' : 'Rad';
         unitToggleEl.classList.remove('hidden');
       } else {
         unitToggleEl.classList.add('hidden');
       }
     }
 
-    inputsEl.innerHTML = spec.inputs.map((inp) => `
-      <label class="calc-field flex flex-col gap-1">
-        <span data-calc-sym="${inp.key}" class="inline-flex items-center gap-1.5 text-xs font-semibold">
-          <span class="var-dot hidden"></span>
-          <span class="font-math italic text-sm">${inp.label}</span>
-          <span class="nb-muted font-sans font-normal text-[11px] truncate">(${inp.desc})</span>
-        </span>
-        <input type="number" step="any" inputmode="decimal" data-calc-key="${inp.key}" placeholder="${inp.sample}" class="nb-input h-9 px-2.5 text-xs sm:text-sm tabular-nums w-full" />
-      </label>
-    `).join('');
+    inputsEl.innerHTML = spec.inputs.map((inp) => {
+      const b = getSliderBounds(inp);
+      const initVal = (inp.isAngle && currentUnit === 'deg' && inp.sampleDeg !== undefined) ? inp.sampleDeg : inp.sample;
+      return `
+        <div class="calc-field flex flex-col gap-1">
+          <span data-calc-sym="${inp.key}" class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <span class="var-dot hidden"></span>
+            <span class="font-math italic text-sm">${inp.label}</span>
+            <span class="nb-muted font-sans font-normal text-[11px] truncate">(${inp.desc})</span>
+          </span>
+          <input type="number" step="any" inputmode="decimal" data-calc-key="${inp.key}" placeholder="${initVal}" class="nb-input h-8 px-2.5 text-xs sm:text-sm tabular-nums w-full" />
+          <input type="range" data-calc-slider="${inp.key}" min="${b.min}" max="${b.max}" step="${b.step}" value="${initVal}" class="calc-slider" aria-label="${inp.desc}" />
+        </div>
+      `;
+    }).join('');
 
     inputsEl.querySelectorAll('input[data-calc-key]').forEach((inp) => {
-      inp.addEventListener('input', evaluate);
+      const key = inp.dataset.calcKey;
+      inp.addEventListener('focus', () => {
+        if (window.AppBridge && window.AppBridge.setSpotlight) window.AppBridge.setSpotlight([key]);
+      });
+      inp.addEventListener('input', () => {
+        const sl = inputsEl.querySelector(`input[data-calc-slider="${key}"]`);
+        const num = Number(inp.value);
+        if (sl && inp.value.trim() !== '' && Number.isFinite(num)) {
+          if (num > Number(sl.max)) sl.max = String(Math.ceil(num * 1.5));
+          if (num < Number(sl.min)) sl.min = String(Math.floor(num));
+          sl.value = String(num);
+        }
+        evaluate();
+      });
+    });
+
+    inputsEl.querySelectorAll('input[data-calc-slider]').forEach((sl) => {
+      const key = sl.dataset.calcSlider;
+      const syncFromSlider = () => {
+        fillMissingWithSamples(key);
+        const inp = inputsEl.querySelector(`input[data-calc-key="${key}"]`);
+        if (inp) inp.value = sl.value;
+        if (window.AppBridge && window.AppBridge.setSpotlight) window.AppBridge.setSpotlight([key]);
+        evaluate();
+      };
+      sl.addEventListener('pointerdown', () => {
+        if (window.AppBridge && window.AppBridge.setSpotlight) window.AppBridge.setSpotlight([key]);
+      });
+      sl.addEventListener('input', syncFromSlider);
+    });
+
+    inputsEl.querySelectorAll('[data-calc-sym]').forEach((lbl) => {
+      lbl.addEventListener('click', () => {
+        const key = lbl.dataset.calcSym;
+        if (window.AppBridge && window.AppBridge.toggleSpotlight) window.AppBridge.toggleSpotlight([key]);
+      });
     });
 
     applyLabelColors();
@@ -638,5 +740,4 @@ window.FormulaCalc = (() => {
     render,
     focusFirstInput,
     refreshColors
-  };
-})();
+  };})();
