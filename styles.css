@@ -1396,7 +1396,7 @@ html.dark .quick-pill-clear:hover {
   background-color: var(--ochre);
 }
 
-/* ==================== 1-PROBLEM-PER-SLIDE STAGE ==================== */
+/* ==================== 1-PROBLEM-PER-SLIDE STAGE (DIAGRAM + BIG STEPS + CONCEPT) ==================== */
 #problemStage {
   position: relative;
 }
@@ -1410,89 +1410,12 @@ body[data-screen="problems"] #installBtn {
   flex-direction: column;
 }
 
-.prob-right-inner {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
-}
-
-.prob-right-inner > * {
-  flex-shrink: 0;
-}
-
-@media (min-width: 1024px) {
-  .prob-right-pane {
-    justify-content: center;
-    justify-content: safe center;
-    transition: padding-bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  body.prob-steps-open .prob-right-pane {
-    padding-bottom: 276px;
-  }
-
-  #probStepBackdrop {
-    display: none !important;
-  }
-
-  #probStepsCard {
-    position: fixed;
-    right: max(2rem, calc((100vw - 80rem) / 2 + 2.5rem));
-    bottom: 4.5rem;
-    z-index: 50;
-    width: min(46vw, 540px);
-    height: 270px;
-    border-radius: 12px;
-    border: 1.5px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    opacity: 0;
-    transform: translateY(14px);
-    pointer-events: none;
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
-  }
-
-  #probStepsCard.is-sheet-open {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-}
-
 @media (max-width: 1023px) {
   #probDiagramCard:not(.hidden) {
-    height: 30dvh;
-    min-height: 170px;
-    max-height: 250px;
-    padding: 0.5rem !important;
-  }
-
-  #probStepsCard {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 50;
-    width: 100%;
-    height: 54dvh;
-    min-height: 300px;
-    max-height: 54dvh;
-    border-radius: 14px 14px 0 0;
-    border-top-width: 2px;
-    border-left-width: 1.5px;
-    border-right-width: 1.5px;
-    border-bottom: 0;
-    display: flex;
-    flex-direction: column;
-    transform: translateY(105%);
-    pointer-events: none;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #probStepsCard.is-sheet-open {
-    transform: translateY(0);
-    pointer-events: auto;
+    height: 31dvh;
+    min-height: 175px;
+    max-height: 265px;
+    padding: 0.45rem !important;
   }
 }
 
@@ -1594,18 +1517,53 @@ body[data-screen="problems"] #installBtn {
   border-color: var(--trap-border);
 }
 
+.prob-formula-card {
+  border-color: var(--border);
+}
+
+.prob-big-math .katex {
+  font-size: clamp(1.22rem, 2.3vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.prob-big-math .katex-display {
+  margin: 0.25rem 0;
+}
+
 .prob-step-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-muted);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.prob-step-math .katex {
+  font-size: clamp(1.08rem, 2vw, 1.42rem);
+  line-height: 1.38;
+}
+
+.prob-step-math .katex-display {
+  margin: 0.2rem 0;
+  text-align: left;
+}
+
+.prob-given-strip {
   background-color: var(--surface-alt);
   border: 1px solid var(--border-muted);
   border-radius: 8px;
-  padding: 0.65rem 0.8rem;
+  padding: 0.5rem 0.75rem;
 }
 
 .prob-step-num {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--accent-text);
   flex-shrink: 0;
+}
+
+.nb-seg-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }

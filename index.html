@@ -436,12 +436,12 @@
   </footer>
 
   <!-- ==================== 1-PROBLEM-PER-SLIDE STAGE ==================== -->
-  <main id="problemStage" class="hidden flex-1 min-h-0 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-3 sm:py-5 lg:py-6 overflow-y-auto lg:overflow-hidden overscroll-contain">
+  <main id="problemStage" class="hidden flex-1 min-h-0 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-2.5 sm:py-4 lg:py-5 overflow-hidden">
     <div id="probSwipeStamp" class="swipe-stamp" aria-hidden="true"></div>
-    <div id="probSlideContainer" class="w-full min-h-full lg:h-full flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-9">
+    <div id="probSlideContainer" class="w-full h-full flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-7">
 
-      <!-- Optional Left Diagram Card (2D / 3D Visual) -->
-      <section id="probDiagramCard" class="hidden nb-card w-full lg:w-[46%] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+      <!-- Left / Top: Always-Visible Diagram Card (2D SVG or Interactive 3D Canvas) -->
+      <section id="probDiagramCard" class="hidden nb-card w-full lg:w-[48%] lg:h-full lg:max-h-[660px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
         <div id="probMeasurePill" class="measure-pill">
           <span id="probMeasureSwatch" class="measure-swatch"></span>
           <span id="probMeasureLabel">Visual</span>
@@ -455,36 +455,39 @@
         </div>
       </section>
 
-      <!-- Single Problem Card & Interactive Choices -->
-      <section id="probRightPane" class="prob-right-pane w-full lg:max-w-2xl lg:mx-auto lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
-        <div class="prob-right-inner">
-          <div id="probTagRow" class="flex items-center gap-1.5 flex-wrap"></div>
-
-          <h2 id="probTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight"></h2>
-
-          <div class="nb-well p-3.5 sm:p-5 space-y-2">
-            <p id="probStatement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
-            <p id="probGiven" class="hidden text-xs nb-muted font-mono"></p>
+      <!-- Right / Bottom: Spacious Tabbed Pane (Problem | Steps | Concept) Side-by-Side with Diagram -->
+      <section id="probRightPane" class="prob-right-pane flex-1 min-h-0 w-full lg:w-[52%] lg:h-full lg:max-h-[660px] flex flex-col overflow-hidden">
+        <!-- Pane Header: Mode/Topic + Segmented Switcher -->
+        <div class="flex items-center justify-between gap-2 pb-2.5 shrink-0 flex-wrap">
+          <div id="probTagRow" class="flex items-center gap-1.5 flex-wrap min-w-0"></div>
+          <div class="nb-seg inline-flex items-center shrink-0" role="tablist" aria-label="Problem View">
+            <button id="probTabProblem" type="button" data-prob-tab="problem" class="nb-seg-btn is-active px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="true">Problem</button>
+            <button id="probTabSteps" type="button" data-prob-tab="steps" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Steps</button>
+            <button id="probTabConcept" type="button" data-prob-tab="concept" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Concept</button>
           </div>
+        </div>
 
-          <div id="probChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <!-- Scrollable Active Tab Body -->
+        <div id="probPaneScroll" class="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-3">
+          <!-- TAB 1: PROBLEM -->
+          <div id="probPanelProblem" class="space-y-3 pb-2" role="tabpanel">
+            <h2 id="probTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight"></h2>
 
-          <div id="probFeedback" class="hidden"></div>
-
-          <!-- Progressive Step-by-Step Drawer (Same pattern as Slide Details) -->
-          <div id="probStepsCard" class="nb-card w-full overflow-hidden">
-            <div id="probStepsHead" class="detail-sheet-head">
-              <span class="detail-sheet-grabber" aria-hidden="true"></span>
-              <span class="text-xs font-bold uppercase tracking-wider nb-muted pt-1.5">Step-by-Step</span>
-              <button id="probStepsCloseBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn" aria-label="Close Steps">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
+            <div class="nb-well p-3.5 sm:p-5 space-y-2">
+              <p id="probStatement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+              <p id="probGiven" class="hidden text-xs nb-muted font-mono"></p>
             </div>
-            <div id="probStepsBody" class="detail-panels p-3.5 sm:p-4"></div>
+
+            <div id="probChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <div id="probFeedback" class="hidden"></div>
           </div>
+
+          <!-- TAB 2: BIG STEP-BY-STEP SOLVER (Shown alongside Diagram) -->
+          <div id="probPanelSteps" class="hidden space-y-3 pb-3" role="tabpanel"></div>
+
+          <!-- TAB 3: CONCEPT REFERENCE (Big Original Formula + Intuition) -->
+          <div id="probPanelConcept" class="hidden space-y-3 pb-3" role="tabpanel"></div>
         </div>
       </section>
     </div>
@@ -499,11 +502,11 @@
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <div class="flex items-center gap-2">
         <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 100</span>
-        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-          </svg>
+        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
           <span>Steps</span>
+        </button>
+        <button id="probConceptBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
+          <span>Concept</span>
         </button>
       </div>
 
@@ -524,7 +527,7 @@
     </div>
   </footer>
 
-    <!-- ==================== INDEX & QUICK SHEET MODAL ==================== -->
+  <!-- ==================== INDEX & QUICK SHEET MODAL ==================== -->
   <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
     <div class="nb-card w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
       <div class="no-print px-4 sm:px-5 py-3 border-b-[1.5px] flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
@@ -684,7 +687,6 @@
     </div>
   </div>
 
-  <div id="probStepBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
 
   <script src="./registry.js"></script>
@@ -696,6 +698,7 @@
   <script src="./extra-slides.js"></script>
   <script src="./breakdowns.js"></script>
   <script src="./drill.js"></script>
+  <script src="./problem-concepts.js"></script>
   <script src="./problem-diagrams.js"></script>
   <script src="./problem-stage.js"></script>
   <script src="./app.js"></script>

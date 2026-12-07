@@ -2,22 +2,24 @@ window.ProblemStage = (() => {
   let deck = [];
   let idx = 0;
   let mode = 'practice'; // 'practice' | 'quiz'
+  let activeTab = 'problem'; // 'problem' | 'steps' | 'concept'
   let sessionLabel = '';
-  let answers = new Map();       // probId -> { pickedIdx, isCorrect }
-  let stepProgress = new Map();  // probId -> revealedStepCount
+  let answers = new Map();      // probId -> { pickedIdx, isCorrect }
+  let stepProgress = new Map(); // probId -> revealedStepCount
   let initialized = false;
 
   // DOM refs
-  let stageEl, footerEl, stampEl, containerEl, diagramCardEl, measurePillEl, measureSwatchEl, measureLabelEl;
-  let rotateBtnEl, svgEl, canvasWrapEl, canvasEl, rightPaneEl, tagRowEl, titleEl, statementEl, givenEl;
-  let choicesEl, feedbackEl, stepsCardEl, stepsHeadEl, stepsCloseBtnEl, stepsBackdropEl, stepsBodyEl;
-  let progressTrackEl, progressFillEl, counterEl, stepsToggleBtnEl, prevBtnEl, nextBtnEl, nextLabelEl;
+  let stageEl, stampEl, containerEl, diagramCardEl, measurePillEl, measureSwatchEl, measureLabelEl;
+  let rotateBtnEl, svgEl, canvasWrapEl, canvasEl, rightPaneEl, tagRowEl, paneScrollEl;
+  let tabProbBtn, tabStepsBtn, tabConceptBtn;
+  let panelProbEl, panelStepsEl, panelConceptEl;
+  let titleEl, statementEl, givenEl, choicesEl, feedbackEl;
+  let progressTrackEl, progressFillEl, counterEl, stepsFooterBtn, conceptFooterBtn, prevBtnEl, nextBtnEl, nextLabelEl;
   let doneModalEl, doneCloseBtnEl, doneCorrectEl, doneMissedEl, doneMissedBtnEl, doneRestartBtnEl, doneHomeBtnEl;
 
   function initDom() {
     if (initialized) return;
     stageEl = document.getElementById('problemStage');
-    footerEl = document.getElementById('problemFooter');
     stampEl = document.getElementById('probSwipeStamp');
     containerEl = document.getElementById('probSlideContainer');
     diagramCardEl = document.getElementById('probDiagramCard');
@@ -30,22 +32,26 @@ window.ProblemStage = (() => {
     canvasEl = document.getElementById('probCanvas');
     rightPaneEl = document.getElementById('probRightPane');
     tagRowEl = document.getElementById('probTagRow');
+    paneScrollEl = document.getElementById('probPaneScroll');
+
+    tabProbBtn = document.getElementById('probTabProblem');
+    tabStepsBtn = document.getElementById('probTabSteps');
+    tabConceptBtn = document.getElementById('probTabConcept');
+    panelProbEl = document.getElementById('probPanelProblem');
+    panelStepsEl = document.getElementById('probPanelSteps');
+    panelConceptEl = document.getElementById('probPanelConcept');
+
     titleEl = document.getElementById('probTitle');
     statementEl = document.getElementById('probStatement');
     givenEl = document.getElementById('probGiven');
     choicesEl = document.getElementById('probChoices');
     feedbackEl = document.getElementById('probFeedback');
 
-    stepsCardEl = document.getElementById('probStepsCard');
-    stepsHeadEl = document.getElementById('probStepsHead');
-    stepsCloseBtnEl = document.getElementById('probStepsCloseBtn');
-    stepsBackdropEl = document.getElementById('probStepBackdrop');
-    stepsBodyEl = document.getElementById('probStepsBody');
-
     progressTrackEl = document.getElementById('probProgressTrack');
     progressFillEl = document.getElementById('probProgressFill');
     counterEl = document.getElementById('probCounter');
-    stepsToggleBtnEl = document.getElementById('probStepsBtn');
+    stepsFooterBtn = document.getElementById('probStepsBtn');
+    conceptFooterBtn = document.getElementById('probConceptBtn');
     prevBtnEl = document.getElementById('probPrevBtn');
     nextBtnEl = document.getElementById('probNextBtn');
     nextLabelEl = document.getElementById('probNextLabel');
@@ -61,29 +67,26 @@ window.ProblemStage = (() => {
     if (prevBtnEl) prevBtnEl.addEventListener('click', goPrev);
     if (nextBtnEl) nextBtnEl.addEventListener('click', goNext);
 
-    if (stepsToggleBtnEl) {
-      stepsToggleBtnEl.addEventListener('click', () => {
-        if (isDrawerOpen()) closeDrawer();
-        else openDrawer();
-      });
-    }
-    if (stepsCloseBtnEl) stepsCloseBtnEl.addEventListener('click', closeDrawer);
-    if (stepsBackdropEl) stepsBackdropEl.addEventListener('click', closeDrawer);
+    [tabProbBtn, tabStepsBtn, tabConceptBtn].forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', () => setTab(btn.dataset.probTab));
+    });
 
-    if (stepsHeadEl) {
-      let dragY = 0;
-      stepsHeadEl.addEventListener('touchstart', (e) => {
-        dragY = e.changedTouches[0].clientY;
-      }, { passive: true });
-      stepsHeadEl.addEventListener('touchend', (e) => {
-        if (e.changedTouches[0].clientY - dragY > 40) closeDrawer();
-      }, { passive: true });
+    if (stepsFooterBtn) {
+      stepsFooterBtn.addEventListener('click', () => setTab(activeTab === 'steps' ? 'problem' : 'steps'));
+    }
+    if (conceptFooterBtn) {
+      conceptFooterBtn.addEventListener('click', () => setTab(activeTab === 'concept' ? 'problem' : 'concept'));
     }
 
     if (rotateBtnEl) {
       rotateBtnEl.addEventListener('click', (e) => {
-        if (!window.AppBridge) return;
-        const on = window.AppBridge.Engine3D.toggleAutoRotate();
+        let on = true;
+        if (window.ProblemDiagrams && typeof window.ProblemDiagrams.is3DActive === 'function' && window.ProblemDiagrams.is3DActive()) {
+          on = window.ProblemDiagrams.toggle3DRotate();
+        } else if (window.AppBridge) {
+          on = window.AppBridge.Engine3D.toggleAutoRotate();
+        }
         e.currentTarget.classList.toggle('is-active', on);
         e.currentTarget.setAttribute('aria-pressed', String(on));
       });
@@ -138,25 +141,39 @@ window.ProblemStage = (() => {
     initialized = true;
   }
 
+  function isStepsLocked(prob) {
+    return !!(mode === 'quiz' && prob && !answers.has(prob.id));
+  }
+
+  function isConceptLocked(prob) {
+    if (!prob || mode !== 'quiz' || answers.has(prob.id)) return false;
+    const concept = window.ProblemConcepts ? window.ProblemConcepts.get(prob.id) : null;
+    return !!(concept && concept.spoilerTerm);
+  }
+
+  function isSolutionRevealed(prob) {
+    if (!prob) return false;
+    if (answers.has(prob.id)) return true;
+    const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
+    const cur = stepProgress.get(prob.id) || 0;
+    return activeTab === 'steps' && steps.length > 0 && cur >= steps.length;
+  }
+
   function bindHorizontalSwipe() {
     if (!stageEl || !containerEl) return;
     const THRESHOLD = 78;
     const FLICK_MIN_DIST = 34;
     const FLICK_VELOCITY = 0.52;
 
-    let active = false;
-    let busy = false;
-    let axis = null;
-    let startX = 0, startY = 0, startTime = 0, curDx = 0;
-    let armedAction = null;
+    let active = false, busy = false, axis = null;
+    let startX = 0, startY = 0, startTime = 0, curDx = 0, armedAction = null;
 
     function canStart(e) {
-      if (busy || isDrawerOpen() || isDoneModalOpen()) return false;
-      if (stageEl.classList.contains('hidden')) return false;
+      if (busy || isDoneModalOpen() || stageEl.classList.contains('hidden')) return false;
       if (e.touches && e.touches.length > 1) return false;
       const t = e.target;
       if (!t) return false;
-      if (t.id === 'probCanvas' || t.closest('#probStepsCard') || t.closest('button') || t.closest('input')) {
+      if (t.id === 'probCanvas' || t.closest('button') || t.closest('input') || t.closest('.prob-math-scroll')) {
         return false;
       }
       return true;
@@ -223,38 +240,22 @@ window.ProblemStage = (() => {
 
     stageEl.addEventListener('touchstart', (e) => {
       if (!canStart(e)) return;
-      active = true;
-      axis = null;
-      armedAction = null;
-      curDx = 0;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      startTime = Date.now();
+      active = true; axis = null; armedAction = null; curDx = 0;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; startTime = Date.now();
       containerEl.style.transition = 'none';
     }, { passive: true });
 
     stageEl.addEventListener('touchmove', (e) => {
       if (!active || busy) return;
-      if (e.touches.length > 1) {
-        active = false;
-        springBack();
-        return;
-      }
+      if (e.touches.length > 1) { active = false; springBack(); return; }
       const dx = e.touches[0].clientX - startX;
       const dy = e.touches[0].clientY - startY;
-      const absX = Math.abs(dx);
-      const absY = Math.abs(dy);
-
+      const absX = Math.abs(dx), absY = Math.abs(dy);
       if (!axis) {
         if (absX < 10 && absY < 10) return;
         axis = absX >= absY ? 'x' : 'y';
-        if (axis === 'y') {
-          active = false;
-          containerEl.style.transition = '';
-          return;
-        }
+        if (axis === 'y') { active = false; containerEl.style.transition = ''; return; }
       }
-
       curDx = dx;
       e.preventDefault();
       const candidate = resolveAction(dx);
@@ -266,13 +267,11 @@ window.ProblemStage = (() => {
       } else if (!isArmed) {
         armedAction = null;
       }
-
       const resist = candidate ? 0.85 : 0.22;
       const moveX = dx * resist;
       const rot = candidate ? Math.max(-7, Math.min(7, dx * 0.032)) : 0;
       containerEl.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
       containerEl.style.opacity = candidate ? String(Math.max(0.58, 1 - progress * 0.25).toFixed(2)) : '1';
-
       if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
       else if (candidate === 'prev') showStamp('Prev', 'is-nav', progress, isArmed);
       else if (candidate === 'finish') showStamp('Done', 'is-gotit', progress, isArmed);
@@ -282,66 +281,219 @@ window.ProblemStage = (() => {
     function finishTouch() {
       if (!active) return;
       active = false;
-      if (axis !== 'x') {
-        containerEl.style.transition = '';
-        hideStamp();
-        return;
-      }
+      if (axis !== 'x') { containerEl.style.transition = ''; hideStamp(); return; }
       const elapsed = Math.max(1, Date.now() - startTime);
       const dist = Math.abs(curDx);
       const velocity = dist / elapsed;
       const candidate = resolveAction(curDx);
-      if (candidate && (dist >= THRESHOLD || (dist >= FLICK_MIN_DIST && velocity >= FLICK_VELOCITY))) {
-        commit(candidate);
-      } else {
-        springBack();
-      }
+      if (candidate && (dist >= THRESHOLD || (dist >= FLICK_MIN_DIST && velocity >= FLICK_VELOCITY))) commit(candidate);
+      else springBack();
     }
 
     stageEl.addEventListener('touchend', finishTouch, { passive: true });
-    stageEl.addEventListener('touchcancel', () => {
-      if (!active) return;
-      active = false;
-      springBack();
-    }, { passive: true });
+    stageEl.addEventListener('touchcancel', () => { if (!active) return; active = false; springBack(); }, { passive: true });
   }
 
-  function isDrawerOpen() {
-    return !!(stepsCardEl && stepsCardEl.classList.contains('is-sheet-open'));
+  function renderDisplayLatex(tex, el) {
+    if (!el || !tex) return;
+    if (window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(tex, el, { displayMode: true, throwOnError: false });
+        return;
+      } catch (e) {}
+    }
+    el.textContent = tex;
   }
 
-  function openDrawer() {
-    if (!stepsCardEl) return;
+  function renderStepsPanel(prob) {
+    if (!panelStepsEl || !prob) return;
+    const concept = window.ProblemConcepts ? window.ProblemConcepts.get(prob.id) : null;
+    const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
+    const total = steps.length;
+    const revealedCount = total > 0 ? Math.max(1, Math.min(total, stepProgress.get(prob.id) || 1)) : 0;
+    const allShown = total === 0 || revealedCount >= total;
+
+    const formulaCardHtml = (concept && concept.formula) ? `
+      <div class="nb-well prob-formula-card p-3.5 sm:p-4 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider nb-muted">Original Formula</span>
+          ${!concept.spoilerTerm ? `<span class="text-[11px] font-semibold nb-accent truncate">${concept.title}</span>` : ''}
+        </div>
+        <div data-big-latex="${concept.formula.replace(/"/g, '&quot;')}" class="prob-big-math prob-math-scroll overflow-x-auto"></div>
+      </div>
+    ` : '';
+
+    const givenHtml = Array.isArray(prob.given) && prob.given.length ? `
+      <div class="prob-given-strip">
+        <span class="prob-step-num mr-1.5">Given</span>
+        <span class="text-xs sm:text-sm font-mono">${prob.given.join(' · ')}</span>
+      </div>
+    ` : '';
+
+    const visibleSteps = steps.slice(0, revealedCount);
+    const stepsHtml = visibleSteps.map((st, i) => `
+      <div class="prob-step-card space-y-2 anim-fade">
+        <div class="flex items-baseline gap-2">
+          <span class="prob-step-num">Step ${i + 1}</span>
+          <p class="text-xs sm:text-sm font-semibold leading-snug">${st.text || ''}</p>
+        </div>
+        ${st.latex ? `<div data-big-latex="${st.latex.replace(/"/g, '&quot;')}" class="prob-step-math prob-math-scroll overflow-x-auto"></div>` : ''}
+      </div>
+    `).join('');
+
+    const controlsHtml = !allShown ? `
+      <div class="flex items-center gap-2 pt-1">
+        <button id="probNextStepBtn" type="button" class="nb-btn-primary h-10 flex-1 text-xs sm:text-sm font-bold">
+          Next Step (${revealedCount} / ${total})
+        </button>
+        <button id="probShowAllStepsBtn" type="button" class="nb-btn h-10 px-3.5 text-xs sm:text-sm font-semibold">
+          Show All
+        </button>
+      </div>
+    ` : '';
+
+    const answerHtml = allShown ? `
+      <div class="prob-answer-box space-y-1 anim-fade">
+        <p class="text-[10px] font-bold uppercase tracking-wider nb-muted">Final Answer</p>
+        <p class="text-sm sm:text-base font-bold">${prob.answer || '—'}</p>
+      </div>
+    ` : '';
+
+    panelStepsEl.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-lg font-bold truncate">${prob.title || 'Step-by-Step'}</h3>
+        <button id="probBackToQBtn" type="button" class="alt-tab shrink-0">Back to Problem</button>
+      </div>
+      ${formulaCardHtml}
+      ${givenHtml}
+      <div class="space-y-2.5">${stepsHtml}</div>
+      ${controlsHtml}
+      ${answerHtml}
+    `;
+
+    panelStepsEl.querySelectorAll('[data-big-latex]').forEach(el => {
+      renderDisplayLatex(el.getAttribute('data-big-latex'), el);
+    });
+
+    const backBtn = document.getElementById('probBackToQBtn');
+    if (backBtn) backBtn.addEventListener('click', () => setTab('problem'));
+
+    const nextStepBtn = document.getElementById('probNextStepBtn');
+    if (nextStepBtn) {
+      nextStepBtn.addEventListener('click', () => {
+        stepProgress.set(prob.id, revealedCount + 1);
+        renderStepsPanel(prob);
+        if (isSolutionRevealed(prob)) renderDiagram(prob);
+        if (paneScrollEl) paneScrollEl.scrollTop = paneScrollEl.scrollHeight;
+      });
+    }
+
+    const showAllBtn = document.getElementById('probShowAllStepsBtn');
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        stepProgress.set(prob.id, total);
+        renderStepsPanel(prob);
+        renderDiagram(prob);
+        if (paneScrollEl) paneScrollEl.scrollTop = paneScrollEl.scrollHeight;
+      });
+    }
+  }
+
+  function renderConceptPanel(prob) {
+    if (!panelConceptEl || !prob) return;
+    const concept = window.ProblemConcepts ? window.ProblemConcepts.get(prob.id) : null;
+    if (!concept) {
+      panelConceptEl.innerHTML = `<div class="nb-well p-4 text-xs nb-muted">No concept notes available for this item.</div>`;
+      return;
+    }
+
+    const formulaHtml = concept.formula ? `
+      <div class="nb-well prob-formula-card p-3.5 sm:p-5 space-y-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider nb-muted">Canonical Formula</span>
+        <div data-concept-latex="${concept.formula.replace(/"/g, '&quot;')}" class="prob-big-math prob-math-scroll overflow-x-auto"></div>
+      </div>
+    ` : '';
+
+    const notesHtml = Array.isArray(concept.notes) && concept.notes.length ? `
+      <div class="prob-step-card space-y-1.5">
+        <p class="prob-step-num">Key Takeaways</p>
+        <ul class="space-y-1.5 text-xs sm:text-sm leading-relaxed list-disc pl-4">
+          ${concept.notes.map(n => `<li>${n}</li>`).join('')}
+        </ul>
+      </div>
+    ` : '';
+
+    panelConceptEl.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base sm:text-xl font-bold leading-tight">${concept.title}</h3>
+        <button id="probConceptBackBtn" type="button" class="alt-tab shrink-0">Problem</button>
+      </div>
+      ${formulaHtml}
+      <div class="nb-card p-3.5 sm:p-4">
+        <p class="text-xs sm:text-sm leading-relaxed">${concept.summary}</p>
+      </div>
+      ${notesHtml}
+    `;
+
+    panelConceptEl.querySelectorAll('[data-concept-latex]').forEach(el => {
+      renderDisplayLatex(el.getAttribute('data-concept-latex'), el);
+    });
+
+    const backBtn = document.getElementById('probConceptBackBtn');
+    if (backBtn) backBtn.addEventListener('click', () => setTab('problem'));
+  }
+
+  function syncTabUI() {
+    const prob = deck[idx];
+    const stepsLocked = isStepsLocked(prob);
+    const conceptLocked = isConceptLocked(prob);
+
+    if (activeTab === 'steps' && stepsLocked) activeTab = 'problem';
+    if (activeTab === 'concept' && conceptLocked) activeTab = 'problem';
+
+    const pairs = [
+      [tabProbBtn, panelProbEl, 'problem', false],
+      [tabStepsBtn, panelStepsEl, 'steps', stepsLocked],
+      [tabConceptBtn, panelConceptEl, 'concept', conceptLocked]
+    ];
+    pairs.forEach(([btn, panel, key, locked]) => {
+      const on = activeTab === key;
+      if (btn) {
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.disabled = locked;
+      }
+      if (panel) panel.classList.toggle('hidden', !on);
+    });
+
+    if (stepsFooterBtn) {
+      stepsFooterBtn.disabled = stepsLocked;
+      stepsFooterBtn.classList.toggle('is-active', activeTab === 'steps');
+      stepsFooterBtn.setAttribute('aria-pressed', String(activeTab === 'steps'));
+    }
+    if (conceptFooterBtn) {
+      conceptFooterBtn.disabled = conceptLocked;
+      conceptFooterBtn.classList.toggle('is-active', activeTab === 'concept');
+      conceptFooterBtn.setAttribute('aria-pressed', String(activeTab === 'concept'));
+    }
+  }
+
+  function setTab(tab) {
     const prob = deck[idx];
     if (!prob) return;
-    if (mode === 'quiz' && !answers.has(prob.id)) return;
+    if (tab === 'steps' && isStepsLocked(prob)) return;
+    if (tab === 'concept' && isConceptLocked(prob)) return;
 
-    const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
-    if (steps.length > 0 && !stepProgress.has(prob.id)) {
-      stepProgress.set(prob.id, 1);
+    activeTab = tab;
+    if (tab === 'steps') {
+      const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
+      if (steps.length > 0 && !stepProgress.has(prob.id)) stepProgress.set(prob.id, 1);
+      renderStepsPanel(prob);
+    } else if (tab === 'concept') {
+      renderConceptPanel(prob);
     }
-    renderStepsDrawer(prob);
-
-    stepsCardEl.classList.add('is-sheet-open');
-    document.body.classList.add('prob-steps-open');
-    if (stepsBackdropEl && window.innerWidth < 1024) {
-      stepsBackdropEl.classList.remove('hidden');
-    }
-    if (stepsToggleBtnEl) {
-      stepsToggleBtnEl.setAttribute('aria-expanded', 'true');
-      stepsToggleBtnEl.classList.add('is-active');
-    }
-  }
-
-  function closeDrawer() {
-    if (!stepsCardEl) return;
-    stepsCardEl.classList.remove('is-sheet-open');
-    document.body.classList.remove('prob-steps-open');
-    if (stepsBackdropEl) stepsBackdropEl.classList.add('hidden');
-    if (stepsToggleBtnEl) {
-      stepsToggleBtnEl.setAttribute('aria-expanded', 'false');
-      stepsToggleBtnEl.classList.remove('is-active');
-    }
+    syncTabUI();
+    if (paneScrollEl) paneScrollEl.scrollTop = 0;
   }
 
   function isDoneModalOpen() {
@@ -350,9 +502,7 @@ window.ProblemStage = (() => {
 
   function openDoneModal() {
     if (!doneModalEl) return;
-    closeDrawer();
-    let correct = 0;
-    let missed = 0;
+    let correct = 0, missed = 0;
     deck.forEach(p => {
       const rec = answers.get(p.id);
       if (rec) {
@@ -385,17 +535,44 @@ window.ProblemStage = (() => {
     if (!diagramCardEl || !rightPaneEl) return;
 
     if (bridge) bridge.Engine3D.stop();
+    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
+      window.ProblemDiagrams.stop3D();
+    }
     if (rotateBtnEl) rotateBtnEl.classList.add('hidden');
 
-    // 1. Custom problem-specific diagram (Step 4 module)
+    const revealed = isSolutionRevealed(prob);
+
+    // 1. Custom 3D interactive canvas diagram (Step 2/3 ProblemDiagrams 3D engine)
+    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.has3D === 'function' && window.ProblemDiagrams.has3D(prob)) {
+      diagramCardEl.classList.remove('hidden');
+      rightPaneEl.classList.remove('lg:max-w-2xl', 'lg:mx-auto');
+      rightPaneEl.classList.add('lg:w-[52%]');
+      if (svgEl) svgEl.classList.add('hidden');
+      if (canvasWrapEl) canvasWrapEl.classList.remove('hidden');
+      if (rotateBtnEl) {
+        rotateBtnEl.classList.remove('hidden');
+        rotateBtnEl.classList.add('is-active');
+        rotateBtnEl.setAttribute('aria-pressed', 'true');
+      }
+      const meta = window.ProblemDiagrams.start3D(prob, canvasEl, { revealed });
+      if (measurePillEl && measureLabelEl && measureSwatchEl) {
+        const dark = document.documentElement.classList.contains('dark');
+        measureLabelEl.textContent = (meta && meta.label) || '3D Visual';
+        measureSwatchEl.style.backgroundColor = (meta && meta.color) || (dark ? '#E87452' : '#D45432');
+        measurePillEl.classList.remove('hidden');
+      }
+      return;
+    }
+
+    // 2. Custom problem SVG diagram
     if (window.ProblemDiagrams && typeof window.ProblemDiagrams.render === 'function' && window.ProblemDiagrams.has(prob)) {
       diagramCardEl.classList.remove('hidden');
       rightPaneEl.classList.remove('lg:max-w-2xl', 'lg:mx-auto');
-      rightPaneEl.classList.add('lg:w-[54%]');
+      rightPaneEl.classList.add('lg:w-[52%]');
       if (canvasWrapEl) canvasWrapEl.classList.add('hidden');
       if (svgEl) {
         svgEl.classList.remove('hidden');
-        const meta = window.ProblemDiagrams.render(prob, svgEl);
+        const meta = window.ProblemDiagrams.render(prob, svgEl, { revealed });
         if (measurePillEl && measureLabelEl && measureSwatchEl) {
           const dark = document.documentElement.classList.contains('dark');
           measureLabelEl.textContent = (meta && meta.label) || 'Diagram';
@@ -406,13 +583,13 @@ window.ProblemStage = (() => {
       return;
     }
 
-    // 2. Linked formula 2D/3D diagram fallback (available immediately for tagged geometry problems)
+    // 3. Linked formula 2D/3D diagram fallback (e.g., #100 Torus live 3D Canvas)
     const formulaId = Array.isArray(prob.formulaIds) && prob.formulaIds.length > 0 ? prob.formulaIds[0] : null;
     const linked = (formulaId && window.FormulaRegistry) ? window.FormulaRegistry.getFormulaById(formulaId) : null;
     if (linked && bridge) {
       diagramCardEl.classList.remove('hidden');
       rightPaneEl.classList.remove('lg:max-w-2xl', 'lg:mx-auto');
-      rightPaneEl.classList.add('lg:w-[54%]');
+      rightPaneEl.classList.add('lg:w-[52%]');
 
       if (measurePillEl && measureLabelEl && measureSwatchEl) {
         const dark = document.documentElement.classList.contains('dark');
@@ -439,86 +616,9 @@ window.ProblemStage = (() => {
       return;
     }
 
-    // 3. No diagram yet -> center problem pane cleanly
     diagramCardEl.classList.add('hidden');
-    rightPaneEl.classList.remove('lg:w-[54%]');
+    rightPaneEl.classList.remove('lg:w-[52%]');
     rightPaneEl.classList.add('lg:max-w-2xl', 'lg:mx-auto');
-  }
-
-  function renderStepsDrawer(prob) {
-    if (!stepsBodyEl || !prob) return;
-    const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
-    const total = steps.length;
-    const revealed = total > 0 ? Math.max(1, Math.min(total, stepProgress.get(prob.id) || 1)) : 0;
-    const allShown = total === 0 || revealed >= total;
-
-    const visibleSteps = steps.slice(0, revealed);
-    const stepsHtml = visibleSteps.map((st, i) => `
-      <div class="prob-step-card space-y-1.5 anim-fade">
-        <div class="flex items-baseline gap-2">
-          <span class="prob-step-num">Step ${i + 1}</span>
-          <p class="text-xs sm:text-sm font-semibold leading-snug">${st.text || ''}</p>
-        </div>
-        ${st.latex ? `<div data-step-latex="${st.latex.replace(/"/g, '&quot;')}" class="prob-step-latex overflow-x-auto py-0.5"></div>` : ''}
-      </div>
-    `).join('');
-
-    const controlsHtml = !allShown ? `
-      <div class="flex items-center gap-2 pt-1">
-        <button id="probNextStepBtn" type="button" class="nb-btn-primary h-9 flex-1 text-xs font-bold">
-          Next Step (${revealed} / ${total})
-        </button>
-        <button id="probShowAllStepsBtn" type="button" class="nb-btn h-9 px-3 text-xs font-semibold">
-          Show All
-        </button>
-      </div>
-    ` : '';
-
-    const answerHtml = allShown ? `
-      <div class="prob-answer-box space-y-1 anim-fade">
-        <p class="text-[10px] font-bold uppercase tracking-wider nb-muted">Answer</p>
-        <p class="text-xs sm:text-sm font-bold">${prob.answer || '—'}</p>
-      </div>
-    ` : '';
-
-    stepsBodyEl.innerHTML = `
-      <div class="space-y-2.5">
-        ${stepsHtml}
-        ${controlsHtml}
-        ${answerHtml}
-      </div>
-    `;
-
-    stepsBodyEl.querySelectorAll('[data-step-latex]').forEach(el => {
-      const tex = el.getAttribute('data-step-latex');
-      if (tex && window.katex && typeof window.katex.render === 'function') {
-        try {
-          window.katex.render(tex, el, { displayMode: false, throwOnError: false });
-        } catch (e) {
-          el.textContent = tex;
-        }
-      } else if (tex) {
-        el.textContent = tex;
-      }
-    });
-
-    const nextStepBtn = document.getElementById('probNextStepBtn');
-    if (nextStepBtn) {
-      nextStepBtn.addEventListener('click', () => {
-        stepProgress.set(prob.id, revealed + 1);
-        renderStepsDrawer(prob);
-        stepsBodyEl.scrollTop = stepsBodyEl.scrollHeight;
-      });
-    }
-
-    const showAllBtn = document.getElementById('probShowAllStepsBtn');
-    if (showAllBtn) {
-      showAllBtn.addEventListener('click', () => {
-        stepProgress.set(prob.id, total);
-        renderStepsDrawer(prob);
-        stepsBodyEl.scrollTop = stepsBodyEl.scrollHeight;
-      });
-    }
   }
 
   function renderChoicesAndFeedback(prob) {
@@ -527,7 +627,6 @@ window.ProblemStage = (() => {
     const choices = Array.isArray(prob.choices) ? prob.choices : [];
     const correctIdx = Number.isInteger(prob.correctIndex) ? prob.correctIndex : -1;
 
-    // Auto-select 2-col grid for compact answers, 1-col stack for long text definitions
     const maxLen = choices.reduce((m, c) => Math.max(m, String(c).length), 0);
     choicesEl.className = maxLen > 34
       ? 'grid grid-cols-1 gap-2'
@@ -556,21 +655,23 @@ window.ProblemStage = (() => {
       if (rec) {
         feedbackEl.className = `prob-feedback ${rec.isCorrect ? 'is-correct' : 'is-wrong'} flex items-center justify-between gap-2`;
         feedbackEl.innerHTML = `
-          <span class="text-xs font-bold">${rec.isCorrect ? 'Correct' : 'Answer: ' + (prob.answer || '—')}</span>
-          <button type="button" id="probInlineStepsBtn" class="alt-tab shrink-0">Steps</button>
+          <span class="text-xs sm:text-sm font-bold">${rec.isCorrect ? 'Correct' : 'Answer: ' + (prob.answer || '—')}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="probInlineStepsBtn" class="alt-tab">Steps</button>
+            <button type="button" id="probInlineConceptBtn" class="alt-tab">Concept</button>
+          </div>
         `;
-        const inlineBtn = document.getElementById('probInlineStepsBtn');
-        if (inlineBtn) inlineBtn.addEventListener('click', openDrawer);
+        const sBtn = document.getElementById('probInlineStepsBtn');
+        if (sBtn) sBtn.addEventListener('click', () => setTab('steps'));
+        const cBtn = document.getElementById('probInlineConceptBtn');
+        if (cBtn) cBtn.addEventListener('click', () => setTab('concept'));
       } else {
         feedbackEl.className = 'hidden';
         feedbackEl.innerHTML = '';
       }
     }
 
-    if (stepsToggleBtnEl) {
-      const locked = mode === 'quiz' && !rec;
-      stepsToggleBtnEl.disabled = locked;
-    }
+    syncTabUI();
   }
 
   function pickChoice(choiceIdx) {
@@ -590,12 +691,13 @@ window.ProblemStage = (() => {
     }
 
     renderChoicesAndFeedback(prob);
+    renderDiagram(prob);
   }
 
   function renderProblem(direction = 'fade') {
-    closeDrawer();
     const prob = deck[idx];
     if (!prob) return;
+    activeTab = 'problem';
 
     if (containerEl) {
       containerEl.style.transition = '';
@@ -642,7 +744,7 @@ window.ProblemStage = (() => {
     if (progressFillEl) progressFillEl.style.width = `${((idx + 1) / total) * 100}%`;
     if (prevBtnEl) prevBtnEl.disabled = idx === 0;
     if (nextLabelEl) nextLabelEl.textContent = isLast ? 'Finish' : 'Next';
-    if (stageEl) stageEl.scrollTop = 0;
+    if (paneScrollEl) paneScrollEl.scrollTop = 0;
   }
 
   function goNext() {
@@ -668,6 +770,7 @@ window.ProblemStage = (() => {
     sessionLabel = opts.label || '';
     answers.clear();
     stepProgress.clear();
+    activeTab = 'problem';
     idx = Math.max(0, Math.min(deck.length - 1, Number(opts.startIndex) || 0));
     closeDoneModal();
     if (!deck.length) {
@@ -678,9 +781,11 @@ window.ProblemStage = (() => {
   }
 
   function stop() {
-    closeDrawer();
     closeDoneModal();
     if (window.AppBridge) window.AppBridge.Engine3D.stop();
+    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
+      window.ProblemDiagrams.stop3D();
+    }
   }
 
   function refreshTheme() {
@@ -691,8 +796,8 @@ window.ProblemStage = (() => {
   function handleKey(e) {
     const key = e.key;
     if (key === 'Escape') {
-      if (isDrawerOpen()) { closeDrawer(); return true; }
       if (isDoneModalOpen()) { closeDoneModal(); return true; }
+      if (activeTab !== 'problem') { setTab('problem'); return true; }
       if (window.AppBridge) window.AppBridge.showHomeView();
       return true;
     }
@@ -701,30 +806,28 @@ window.ProblemStage = (() => {
     const prob = deck[idx];
     if (!prob) return false;
 
-    if (key >= '1' && key <= '4') {
+    if (key >= '1' && key <= '4' && activeTab === 'problem') {
       pickChoice(Number(key) - 1);
       return true;
     }
-    if (key === 'ArrowRight') {
-      goNext();
+    if (key === 'ArrowRight') { goNext(); return true; }
+    if (key === 'ArrowLeft') { goPrev(); return true; }
+    if (key === 's' || key === 'S' || key === 'd' || key === 'D') {
+      setTab(activeTab === 'steps' ? 'problem' : 'steps');
       return true;
     }
-    if (key === 'ArrowLeft') {
-      goPrev();
-      return true;
-    }
-    if (key === 'd' || key === 'D' || key === 's' || key === 'S') {
-      if (isDrawerOpen()) closeDrawer();
-      else openDrawer();
+    if ((key === 'c' || key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      setTab(activeTab === 'concept' ? 'problem' : 'concept');
       return true;
     }
     if (key === ' ' || key === 'Enter') {
-      if (isDrawerOpen()) {
+      if (activeTab === 'steps') {
         const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
         const cur = stepProgress.get(prob.id) || 1;
         if (cur < steps.length) {
           stepProgress.set(prob.id, cur + 1);
-          renderStepsDrawer(prob);
+          renderStepsPanel(prob);
+          if (isSolutionRevealed(prob)) renderDiagram(prob);
           return true;
         }
       }
@@ -741,8 +844,7 @@ window.ProblemStage = (() => {
     stop,
     refreshTheme,
     handleKey,
-    closeDrawer,
-    isDrawerOpen,
+    setTab,
     closeDoneModal,
     isDoneModalOpen
   };
