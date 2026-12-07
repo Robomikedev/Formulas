@@ -67,7 +67,7 @@ window.FormulaDrill = (() => {
   let initialized = false;
 
   // DOM refs
-  let progressEl, streakEl, scoreEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
+  let progressEl, streakEl, scoreEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
   let doneAccEl, doneStreakEl, doneMissedBtnEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
 
@@ -85,6 +85,7 @@ window.FormulaDrill = (() => {
     progressEl = document.getElementById('drillProgress');
     streakEl = document.getElementById('drillStreak');
     scoreEl = document.getElementById('drillScore');
+    modeBadgeEl = document.getElementById('drillModeBadge');
     svgEl = document.getElementById('drillSvg');
     canvasWrapEl = document.getElementById('drillCanvasWrap');
     canvasEl = document.getElementById('drillCanvas');
@@ -145,9 +146,10 @@ window.FormulaDrill = (() => {
   }
 
   function syncKindTabs() {
-    document.querySelectorAll('[data-drill-kind]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.drillKind === drillKind);
-    });
+    if (modeBadgeEl) {
+      const labels = { mix: 'Mix', match: 'Match', blank: 'Blank' };
+      modeBadgeEl.textContent = labels[drillKind] || 'Mix';
+    }
   }
 
   function renderLatex(tex, el, slideId = null, displayMode = false) {
@@ -414,9 +416,12 @@ window.FormulaDrill = (() => {
     }
   }
 
-  function start(slides) {
+  function start(slides, kind = null) {
     initDom();
     clearTimeout(autoTimer);
+    if (kind === 'mix' || kind === 'match' || kind === 'blank') {
+      drillKind = kind;
+    }
     deck = shuffle(Array.isArray(slides) ? slides : []);
     idx = 0;
     streak = 0;

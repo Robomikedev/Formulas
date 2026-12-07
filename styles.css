@@ -19,9 +19,9 @@
   --ochre: #B87B14;
   --ochre-soft: #FBF1D6;
 
-  --primary-bg: #181818;
-  --primary-text: #F6F4EF;
-  --primary-hover: #2E2E2E;
+  --primary-bg: #D45432;
+  --primary-text: #FFFFFF;
+  --primary-hover: #BD4424;
 
   --badge-2d-bg: #FBEAE4;
   --badge-2d-text: #A83A1C;
@@ -1212,25 +1212,7 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
 
 .prob-step-latex .katex { font-size: 1rem; }
 
-/* ==================== TOAST, ANIMATIONS & MATH TYPOGRAPHY ==================== */
-.app-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 74px;
-  transform: translateX(-50%);
-  z-index: 60;
-  background-color: var(--primary-bg);
-  color: var(--primary-text);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+/* ==================== ANIMATIONS & MATH TYPOGRAPHY ==================== */.safe-top { padding-top: env(safe-area-inset-top, 0px); }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
 @keyframes slideInRight { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }

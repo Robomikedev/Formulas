@@ -153,6 +153,14 @@
 
     <!-- Fixed Bottom Launch Dock (Zero-Fluff Mobile Ergonomics) -->
     <div class="home-dock">
+      <div id="homeDrillKindBar" class="hidden w-full max-w-4xl mx-auto mb-2 flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider nb-muted">Drill Type</span>
+        <div class="nb-seg flex items-center" role="tablist" aria-label="Drill Type">
+          <button type="button" data-home-drill-kind="mix" class="nb-seg-btn is-active px-2.5 py-1 text-[11px] font-bold">Mix</button>
+          <button type="button" data-home-drill-kind="match" class="nb-seg-btn px-2.5 py-1 text-[11px] font-bold">Match</button>
+          <button type="button" data-home-drill-kind="blank" class="nb-seg-btn px-2.5 py-1 text-[11px] font-bold">Blank</button>
+        </div>
+      </div>
       <div class="w-full max-w-4xl mx-auto flex items-center gap-2">
         <div class="dock-seg shrink-0" role="tablist" aria-label="Study Mode">
           <button id="homeModeViewBtn" type="button" data-home-mode="view" class="dock-seg-btn is-active">View</button>
@@ -191,20 +199,11 @@
     <div class="drill-hud">
       <div class="flex items-center gap-1.5">
         <span id="drillProgress" class="drill-stat tabular-nums">1 / 50</span>
-        <span class="drill-stat tabular-nums" title="Streak">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-          <span id="drillStreak">0</span>
-        </span>
+        <span class="drill-stat tabular-nums">Streak <span id="drillStreak">0</span></span>
         <span id="drillScore" class="drill-stat tabular-nums">100%</span>
       </div>
-
-      <div class="nb-seg flex items-center" role="tablist" aria-label="Drill Type">
-        <button type="button" data-drill-kind="mix" class="nb-seg-btn is-active px-2 py-0.5 text-[11px] font-bold">Mix</button>
-        <button type="button" data-drill-kind="match" class="nb-seg-btn px-2 py-0.5 text-[11px] font-bold">Match</button>
-        <button type="button" data-drill-kind="blank" class="nb-seg-btn px-2 py-0.5 text-[11px] font-bold">Blank</button>
-      </div>
+      <span id="drillModeBadge" class="drill-stat uppercase">Mix</span>
     </div>
-
     <!-- Active Question Layout (Zero-Scroll Mobile Column / Desktop Split) -->
     <div id="drillActiveGrid" class="flex-1 min-h-0 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 sm:gap-5 lg:gap-8">
       <!-- Diagram -->
@@ -629,7 +628,6 @@
   </div>
 
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
-  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./registry.js"></script>
   <script src="./subjects/math.js"></script>

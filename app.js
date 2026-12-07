@@ -1508,7 +1508,8 @@ const Engine3D = (() => {
  * =========================================================================
  */
 let currentScreen = 'home'; // 'home' | 'slides'
-let homeMode = 'view';      // 'view' | 'recall'
+let homeMode = 'view';      // 'view' | 'recall' | 'drill'
+let homeDrillKind = 'mix';  // 'mix' | 'match' | 'blank'
 let homeSelectedTopics = [];
 let homeShuffle = false;
 let lastSavedSession = null;
@@ -1611,6 +1612,8 @@ const homeShuffleBtn = document.getElementById('homeShuffleBtn');
 const homeModeViewBtn = document.getElementById('homeModeViewBtn');
 const homeModeRecallBtn = document.getElementById('homeModeRecallBtn');
 const homeModeDrillBtn = document.getElementById('homeModeDrillBtn');
+const homeDrillKindBar = document.getElementById('homeDrillKindBar');
+const overviewBtnEl = document.getElementById('overviewBtn');
 const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
 const homeSolveBtn = document.getElementById('homeSolveBtn');
@@ -1837,14 +1840,7 @@ function haptic(pattern = 10) {
   } catch (e) {}
 }
 
-function showToast(msg) {
-  if (!appToast) return;
-  appToast.textContent = msg;
-  appToast.classList.remove('hidden');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => appToast.classList.add('hidden'), 1800);
-}
-
+function showToast() {}
 function shuffleArray(list) {
   const arr = [...list];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -2061,8 +2057,11 @@ function syncHeaderForScreen() {
     problemsBtn.classList.toggle('hidden', !onSlides);
     problemsBtn.classList.toggle('flex', onSlides);
   }
+  if (overviewBtnEl) {
+    overviewBtnEl.classList.toggle('hidden', onDrill);
+    overviewBtnEl.classList.toggle('flex', !onDrill);
+  }
 }
-
 function renderHomeView() {
   if (!homeView || !window.FormulaRegistry) return;
 
@@ -2221,6 +2220,12 @@ function renderHomeView() {
   if (homeModeViewBtn) homeModeViewBtn.classList.toggle('is-active', homeMode === 'view');
   if (homeModeRecallBtn) homeModeRecallBtn.classList.toggle('is-active', homeMode === 'recall');
   if (homeModeDrillBtn) homeModeDrillBtn.classList.toggle('is-active', homeMode === 'drill');
+  if (homeDrillKindBar) {
+    homeDrillKindBar.classList.toggle('hidden', homeMode !== 'drill');
+    homeDrillKindBar.querySelectorAll('[data-home-drill-kind]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.homeDrillKind === homeDrillKind);
+    });
+  }
   if (homeShuffleBtn) {
     homeShuffleBtn.classList.toggle('is-active', homeShuffle);
     homeShuffleBtn.setAttribute('aria-pressed', String(homeShuffle));
@@ -2278,7 +2283,7 @@ function showDrillView(slidesList) {
   closeTopicModal();
   currentScreen = 'drill';
   syncHeaderForScreen();
-  if (window.FormulaDrill) window.FormulaDrill.start(slidesList);
+  if (window.FormulaDrill) window.FormulaDrill.start(slidesList, homeDrillKind);
 }
 // ==================== MULTI-SELECT TOPIC PICKER MODAL ====================
 function renderTopicPicker() {
@@ -3359,6 +3364,13 @@ if (homeShuffleBtn) {
     renderHomeView();
   });
 }
+document.querySelectorAll('[data-home-drill-kind]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    homeDrillKind = btn.dataset.homeDrillKind;
+    renderHomeView();
+  });
+});
+
 [homeModeViewBtn, homeModeRecallBtn, homeModeDrillBtn].forEach(btn => {
   if (!btn) return;
   btn.addEventListener('click', () => {
@@ -3620,20 +3632,22 @@ window.addEventListener('keydown', (e) => {
   }
   if (isTyping || topicOpen || problemsOpen || viewDoneOpen || recallDoneOpen) return;
 
-  if (e.key === '/') {
-    e.preventDefault();
-    openOverview(overviewOpen ? overviewMode : 'index', true);
-    return;
-  }
-  if (e.key === 'g' || e.key === 'G') {
-    if (overviewOpen && overviewMode === 'index') closeOverview();
-    else openOverview('index', false);
-    return;
-  }
-  if (e.key === 'q' || e.key === 'Q') {
-    if (overviewOpen && overviewMode === 'sheet') closeOverview();
-    else openOverview('sheet', false);
-    return;
+  if (currentScreen !== 'drill') {
+    if (e.key === '/') {
+      e.preventDefault();
+      openOverview(overviewOpen ? overviewMode : 'index', true);
+      return;
+    }
+    if (e.key === 'g' || e.key === 'G') {
+      if (overviewOpen && overviewMode === 'index') closeOverview();
+      else openOverview('index', false);
+      return;
+    }
+    if (e.key === 'q' || e.key === 'Q') {
+      if (overviewOpen && overviewMode === 'sheet') closeOverview();
+      else openOverview('sheet', false);
+      return;
+    }
   }
   if (overviewOpen) return;
   if (currentScreen === 'drill') {
