@@ -4,12 +4,13 @@ window.ProblemDiagrams = (() => {
     return {
       dark,
       stroke: dark ? '#EDEDED' : '#181818',
+      hidden: dark ? 'rgba(170,170,170,0.34)' : 'rgba(94,92,86,0.34)',
       accent: dark ? '#E87452' : '#D45432',
-      accentSoft: dark ? 'rgba(232,116,82,0.16)' : 'rgba(212,84,50,0.12)',
+      accentSoft: dark ? 'rgba(232,116,82,0.16)' : 'rgba(212,84,50,0.11)',
       sage: dark ? '#5AC18E' : '#2B7A57',
       sageSoft: dark ? 'rgba(90,193,142,0.16)' : 'rgba(43,122,87,0.12)',
       ochre: dark ? '#E6B14A' : '#B87B14',
-      ochreSoft: dark ? 'rgba(230,177,74,0.16)' : 'rgba(184,123,20,0.13)',
+      ochreSoft: dark ? 'rgba(230,177,74,0.18)' : 'rgba(184,123,20,0.14)',
       muted: dark ? '#9A9A9A' : '#5E5C56',
       grid: dark ? '#343434' : '#D4CFC5',
       surface: dark ? '#1F1F1F' : '#FFFFFF',
@@ -17,10 +18,515 @@ window.ProblemDiagrams = (() => {
     };
   }
 
+  // ==================== INTERACTIVE 3D CANVAS ENGINE (PROBLEMS) ====================
+  const CUSTOM_3D_IDS = new Set(['rs1-028', 'rs1-041']);
+
+  const EngineProb3D = (() => {
+    let canvas = null;
+    let ctx = null;
+    let currentId = null;
+    let isRevealed = false;
+    let yaw = -0.62;
+    let pitch = 0.34;
+    let autoRotate = true;
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let dirty = true;
+    const bound = new WeakSet();
+
+    const FOV = 5.4;
+    const DEPTH_K = 0.40;
+    const ROT_SPEED = 0.34;
+
+    function rot(p) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = p[0] * cy - p[2] * sy;
+      const z1 = p[0] * sy + p[2] * cy;
+      const y2 = p[1] * cp - z1 * sp;
+      const z2 = p[1] * sp + z1 * cp;
+      return [x1, y2, z2];
+    }
+
+    function proj(p, cx, cy, scale) {
+      const r = rot(p);
+      const d = FOV / (FOV - r[2] * DEPTH_K);
+      return { x: cx + r[0] * scale * d, y: cy - r[1] * scale * d, z: r[2], d };
+    }
+
+    function drawLine(a, b, cx, cy, sc, col, w = 2, dashed = false) {
+      const pa = proj(a, cx, cy, sc);
+      const pb = proj(b, cx, cy, sc);
+      ctx.save();
+      ctx.beginPath();
+      if (dashed) ctx.setLineDash([5, 5]);
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = w;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTag(text, x, y, col, size = 13, align = 'center') {
+      ctx.save();
+      ctx.font = `700 ${size}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = col;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    function drawBox(verts, faces, cx, cy, sc, rgb, pal, hlFaceIdx = -1, strokeCol = null) {
+      const rV = verts.map(rot);
+      const pV = verts.map(v => proj(v, cx, cy, sc));
+      const fInfo = faces.map((f, idx) => {
+        const v0 = rV[f[0]], v1 = rV[f[1]], v2 = rV[f[2]];
+        const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+        const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+        const ny = uz * vx - ux * vz;
+        const nx = uy * vz - uz * vy;
+        const nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz) || 1;
+        const avgZ = f.reduce((s, i) => s + rV[i][2], 0) / f.length;
+        const p0 = pV[f[0]], p1 = pV[f[1]], p2 = pV[f[2]];
+        const cross2D = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+        return { f, idx, ny: ny / len, avgZ, front: cross2D < 0 };
+      });
+      fInfo.sort((a, b) => a.avgZ - b.avgZ);
+
+      const edges = new Map();
+      for (const info of fInfo) {
+        for (let i = 0; i < info.f.length; i++) {
+          const a = info.f[i], b = info.f[(i + 1) % info.f.length];
+          const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+          if (!edges.has(key)) edges.set(key, { a, b, front: false });
+          if (info.front) edges.get(key).front = true;
+        }
+      }
+
+      const [r, g, b] = rgb;
+      const fillFace = (info) => {
+        ctx.beginPath();
+        info.f.forEach((vi, i) => i === 0 ? ctx.moveTo(pV[vi].x, pV[vi].y) : ctx.lineTo(pV[vi].x, pV[vi].y));
+        ctx.closePath();
+        const isHL = info.idx === hlFaceIdx;
+        const alpha = isHL
+          ? (pal.dark ? 0.36 : 0.34)
+          : Math.max(0.08, Math.min(0.30, (pal.dark ? 0.12 : 0.14) + info.ny * 0.06 + (info.front ? 0.06 : -0.02)));
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+        ctx.fill();
+      };
+
+      for (const info of fInfo) if (!info.front) fillFace(info);
+      for (const e of edges.values()) if (!e.front) drawLine(verts[e.a], verts[e.b], cx, cy, sc, pal.hidden, 1.3, true);
+      for (const info of fInfo) if (info.front) fillFace(info);
+      for (const e of edges.values()) if (e.front) drawLine(verts[e.a], verts[e.b], cx, cy, sc, strokeCol || pal.stroke, 1.9, false);
+      return pV;
+    }
+
+    // ---- #28: 3D Spherical Wedge (100 deg, R = 15 cm) -> Melted Rectangular Gold Bar (A = 100 cm², L = ?) ----
+    function renderWedgeToBar(W, H, pal) {
+      const compact = W < 440;
+      const cx1 = W * (compact ? 0.33 : 0.32);
+      const cy1 = H * 0.49;
+      const sc1 = Math.min(W * 0.46, H * 0.72) * 0.38;
+      const R = 1.05;
+      const goldRGB = pal.dark ? [230, 177, 74] : [184, 123, 20];
+      const accRGB = pal.dark ? [232, 116, 82] : [212, 84, 50];
+
+      // 1. Ghost parent sphere silhouette & equatorial guide
+      const radPx = R * sc1;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx1, cy1, radPx, 0, Math.PI * 2);
+      ctx.fillStyle = pal.dark ? 'rgba(255,255,255,0.03)' : 'rgba(24,24,24,0.025)';
+      ctx.fill();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = pal.hidden;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      // Ghost equator circle
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 56; i++) {
+        const a = (i / 56) * Math.PI * 2;
+        const p = proj([R * Math.cos(a), 0, R * Math.sin(a)], cx1, cy1, sc1);
+        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      }
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = pal.hidden;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Build depth-sorted 100-degree Spherical Wedge mesh (lune surface + 2 planar semicircular faces)
+      const thetaRad = (100 * Math.PI) / 180;
+      const phi0 = -thetaRad / 2;
+      const phi1 = thetaRad / 2;
+      const latN = 12, lonN = 8;
+      const polys = [];
+
+      const sphPt = (lat, phi) => [
+        R * Math.cos(lat) * Math.cos(phi),
+        R * Math.sin(lat),
+        R * Math.cos(lat) * Math.sin(phi)
+      ];
+
+      // Curved lune quads
+      for (let i = 0; i < latN; i++) {
+        const la0 = -Math.PI / 2 + (Math.PI * i) / latN;
+        const la1 = -Math.PI / 2 + (Math.PI * (i + 1)) / latN;
+        for (let j = 0; j < lonN; j++) {
+          const pA = phi0 + (thetaRad * j) / lonN;
+          const pB = phi0 + (thetaRad * (j + 1)) / lonN;
+          const pts3 = [sphPt(la0, pA), sphPt(la0, pB), sphPt(la1, pB), sphPt(la1, pA)];
+          const rPts = pts3.map(rot);
+          const avgZ = rPts.reduce((s, q) => s + q[2], 0) / 4;
+          const avgY = rPts.reduce((s, q) => s + q[1], 0) / 4;
+          polys.push({ pts3, avgZ, kind: 'lune', shade: 0.24 + avgY * 0.10 + avgZ * 0.07 });
+        }
+      }
+
+      // Two semi-circular planar wedge faces at phi0 & phi1 (sliced into clean strips from axis)
+      [phi0, phi1].forEach((phi, idx) => {
+        for (let i = 0; i < latN; i++) {
+          const la0 = -Math.PI / 2 + (Math.PI * i) / latN;
+          const la1 = -Math.PI / 2 + (Math.PI * (i + 1)) / latN;
+          const y0 = R * Math.sin(la0), y1 = R * Math.sin(la1);
+          const pts3 = [[0, y0, 0], sphPt(la0, phi), sphPt(la1, phi), [0, y1, 0]];
+          const rPts = pts3.map(rot);
+          const avgZ = rPts.reduce((s, q) => s + q[2], 0) / 4;
+          polys.push({ pts3, avgZ, kind: 'flat', shade: idx === 0 ? 0.34 : 0.26 });
+        }
+      });
+
+      polys.sort((a, b) => a.avgZ - b.avgZ);
+
+      for (const poly of polys) {
+        const p2 = poly.pts3.map(v => proj(v, cx1, cy1, sc1));
+        ctx.beginPath();
+        p2.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+        ctx.closePath();
+        const a = Math.max(0.14, Math.min(0.46, poly.shade));
+        ctx.fillStyle = `rgba(${goldRGB[0]},${goldRGB[1]},${goldRGB[2]},${a.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Crisp meridian outlines of the 100-degree wedge + central vertical axis
+      drawLine([0, -R, 0], [0, R, 0], cx1, cy1, sc1, pal.stroke, 2.0, false);
+      [phi0, phi1].forEach(phi => {
+        ctx.beginPath();
+        for (let i = 0; i <= 28; i++) {
+          const la = -Math.PI / 2 + (Math.PI * i) / 28;
+          const p = proj(sphPt(la, phi), cx1, cy1, sc1);
+          i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = pal.ochre;
+        ctx.lineWidth = 2.3;
+        ctx.stroke();
+      });
+
+      // Highlighted equatorial dihedral arc (θ = 100°) and radius R
+      ctx.beginPath();
+      for (let i = 0; i <= 20; i++) {
+        const phi = phi0 + (thetaRad * i) / 20;
+        const p = proj([R * 0.52 * Math.cos(phi), 0, R * 0.52 * Math.sin(phi)], cx1, cy1, sc1);
+        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      drawLine([0, 0, 0], [R * Math.cos(phi1), 0, R * Math.sin(phi1)], cx1, cy1, sc1, pal.accent, 2.2, false);
+
+      // Middle transition indicator (V_wedge = V_bar)
+      const midX = W * 0.585;
+      ctx.save();
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(midX - 18, cy1);
+      ctx.lineTo(midX + 16, cy1);
+      ctx.moveTo(midX + 9, cy1 - 6);
+      ctx.lineTo(midX + 16, cy1);
+      ctx.lineTo(midX + 9, cy1 + 6);
+      ctx.stroke();
+      ctx.restore();
+      drawTag('V₁ = V₂', midX, cy1 - 18, pal.muted, compact ? 10.5 : 12);
+
+      // 3. Recast 3D Rectangular Gold Bar on Right
+      const cx2 = W * (compact ? 0.80 : 0.79);
+      const cy2 = H * 0.49;
+      const sc2 = sc1 * 0.82;
+      const hx = 0.42, hy = 1.02, hz = 0.42;
+      const bVerts = [
+        [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+        [-hx, -hy,  hz], [hx, -hy,  hz], [hx, hy,  hz], [-hx, hy,  hz]
+      ];
+      const bFaces = [
+        [0, 3, 2, 1], [4, 5, 6, 7],
+        [0, 1, 5, 4], [3, 7, 6, 2],
+        [0, 4, 7, 3], [1, 2, 6, 5]
+      ];
+      drawBox(bVerts, bFaces, cx2, cy2, sc2, goldRGB, pal, 3, pal.ochre);
+
+      // Highlight top cross-section A = 100 cm²
+      const topC = proj([0, hy, 0], cx2, cy2, sc2);
+      drawTag('A = 100 cm²', cx2, Math.max(54, topC.y - 26), pal.accent, compact ? 10.5 : 12);
+
+      // Clean non-overlapping footer tags
+      const footY = H - 22;
+      drawTag('Wedge: θ = 100° · D = 30 cm', cx1, footY, pal.stroke, compact ? 10.5 : 12);
+      drawTag(isRevealed ? 'Bar L = 39.27 cm' : 'Bar L = ?', cx2, footY, pal.accent, compact ? 11 : 12.5);
+    }
+
+    // ---- #41: 3D Cube (60 mm) + 8 Tightly Packed Depth-Sorted Marbles + Water ----
+    function renderCubeMarbles(W, H, pal) {
+      const cx = W * 0.50;
+      const cy = H * 0.48;
+      const sc = Math.min(W, H) * 0.275;
+      const waterRGB = pal.dark ? [90, 193, 142] : [43, 122, 87];
+      const h = 1.0;
+
+      const verts = [
+        [-h, -h, -h], [h, -h, -h], [h, h, -h], [-h, h, -h],
+        [-h, -h,  h], [h, -h,  h], [h, h,  h], [-h, h,  h]
+      ];
+      const faces = [
+        [0, 3, 2, 1], [4, 5, 6, 7],
+        [0, 1, 5, 4], [3, 7, 6, 2],
+        [0, 4, 7, 3], [1, 2, 6, 5]
+      ];
+
+      const rV = verts.map(rot);
+      const pV = verts.map(v => proj(v, cx, cy, sc));
+      const fInfo = faces.map((f, idx) => {
+        const avgZ = f.reduce((s, i) => s + rV[i][2], 0) / 4;
+        const p0 = pV[f[0]], p1 = pV[f[1]], p2 = pV[f[2]];
+        const cross2D = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+        return { f, idx, avgZ, front: cross2D < 0 };
+      });
+      fInfo.sort((a, b) => a.avgZ - b.avgZ);
+
+      const edges = new Map();
+      for (const info of fInfo) {
+        for (let i = 0; i < 4; i++) {
+          const a = info.f[i], b = info.f[(i + 1) % 4];
+          const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+          if (!edges.has(key)) edges.set(key, { a, b, front: false });
+          if (info.front) edges.get(key).front = true;
+        }
+      }
+
+      // 1. Back cube faces (translucent water) & dashed back edges
+      for (const info of fInfo) {
+        if (info.front) continue;
+        ctx.beginPath();
+        info.f.forEach((vi, i) => i === 0 ? ctx.moveTo(pV[vi].x, pV[vi].y) : ctx.lineTo(pV[vi].x, pV[vi].y));
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${waterRGB[0]},${waterRGB[1]},${waterRGB[2]},${pal.dark ? 0.14 : 0.15})`;
+        ctx.fill();
+      }
+      for (const e of edges.values()) {
+        if (!e.front) drawLine(verts[e.a], verts[e.b], cx, cy, sc, pal.hidden, 1.3, true);
+      }
+
+      // 2. Eight 3D marbles in exact 2×2×2 packing (center ±0.5, radius 0.5) sorted back-to-front
+      const marbles = [];
+      for (const sx of [-0.5, 0.5]) {
+        for (const sy of [-0.5, 0.5]) {
+          for (const sz of [-0.5, 0.5]) {
+            const p = proj([sx, sy, sz], cx, cy, sc);
+            marbles.push({ x: p.x, y: p.y, z: p.z, r: 0.495 * sc * p.d });
+          }
+        }
+      }
+      marbles.sort((a, b) => a.z - b.z);
+
+      for (const m of marbles) {
+        const grad = ctx.createRadialGradient(
+          m.x - m.r * 0.34, m.y - m.r * 0.34, m.r * 0.08,
+          m.x, m.y, m.r
+        );
+        if (pal.dark) {
+          grad.addColorStop(0, '#F5A68C');
+          grad.addColorStop(0.55, '#D96B4A');
+          grad.addColorStop(1, '#7D3520');
+        } else {
+          grad.addColorStop(0, '#FCE4DC');
+          grad.addColorStop(0.55, '#D45432');
+          grad.addColorStop(1, '#8C2F16');
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = pal.dark ? 'rgba(24,24,24,0.75)' : 'rgba(24,24,24,0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Translucent front water faces & crisp front cube edges
+      for (const info of fInfo) {
+        if (!info.front) continue;
+        ctx.beginPath();
+        info.f.forEach((vi, i) => i === 0 ? ctx.moveTo(pV[vi].x, pV[vi].y) : ctx.lineTo(pV[vi].x, pV[vi].y));
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${waterRGB[0]},${waterRGB[1]},${waterRGB[2]},${pal.dark ? 0.09 : 0.11})`;
+        ctx.fill();
+      }
+      for (const e of edges.values()) {
+        if (e.front) drawLine(verts[e.a], verts[e.b], cx, cy, sc, pal.stroke, 2.0, false);
+      }
+
+      // Clean non-overlapping footer caption
+      const compact = W < 440;
+      drawTag(
+        isRevealed
+          ? '60 mm Cube · 8 Marbles · V_water = 102,902.66 mm³'
+          : '60 mm Cube · 8 Marbles (2×2×2) · V_water = ?',
+        cx, H - 20, pal.sage, compact ? 10.5 : 12.5
+      );
+    }
+
+    function renderFrame() {
+      if (!currentId || !canvas || !ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width || canvas.clientWidth || 460;
+      const H = rect.height || canvas.clientHeight || 340;
+      if (W === 0 || H === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      const tW = Math.round(W * dpr), tH = Math.round(H * dpr);
+      if (canvas.width !== tW || canvas.height !== tH) {
+        canvas.width = tW;
+        canvas.height = tH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const pal = getPal();
+      if (currentId === 'rs1-028') renderWedgeToBar(W, H, pal);
+      else if (currentId === 'rs1-041') renderCubeMarbles(W, H, pal);
+    }
+
+    function loop(now) {
+      rafId = null;
+      if (!currentId) { lastTime = 0; return; }
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
+      lastTime = now;
+      if (autoRotate && !isDragging) {
+        yaw += ROT_SPEED * dt;
+        dirty = true;
+      }
+      if (dirty) {
+        renderFrame();
+        dirty = false;
+      }
+      if (autoRotate || isDragging) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        lastTime = 0;
+      }
+    }
+
+    function wake() {
+      dirty = true;
+      if (!currentId) return;
+      if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function bindCanvas(el) {
+      if (!el || bound.has(el)) return;
+      bound.add(el);
+      let lastTap = 0;
+      el.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+        wake();
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        yaw -= dx * 0.01;
+        pitch = Math.max(-1.15, Math.min(1.15, pitch + dy * 0.01));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        wake();
+      });
+      el.addEventListener('dblclick', () => { yaw = -0.62; pitch = 0.34; wake(); });
+      el.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        if (e.pointerType === 'touch') {
+          const now = Date.now();
+          if (now - lastTap < 280) { yaw = -0.62; pitch = 0.34; wake(); lastTap = 0; }
+          else lastTap = now;
+        }
+      });
+      el.addEventListener('pointercancel', () => { isDragging = false; });
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => { if (currentId && canvas === el) wake(); }).observe(el);
+      }
+    }
+
+    return {
+      start(id, targetCanvas, revealed = false) {
+        if (!targetCanvas) return null;
+        bindCanvas(targetCanvas);
+        canvas = targetCanvas;
+        ctx = targetCanvas.getContext('2d');
+        const changed = currentId !== id;
+        currentId = id;
+        isRevealed = !!revealed;
+        if (changed) {
+          yaw = id === 'rs1-041' ? -0.52 : -0.62;
+          pitch = id === 'rs1-041' ? 0.38 : 0.32;
+        }
+        renderFrame();
+        wake();
+        const pal = getPal();
+        return id === 'rs1-028'
+          ? { label: '3D Volume Conservation', color: pal.ochre }
+          : { label: '3D Sphere Packing', color: pal.sage };
+      },
+      stop() {
+        currentId = null;
+        lastTime = 0;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      },
+      isActive() {
+        return !!currentId;
+      },
+      toggleAutoRotate() {
+        autoRotate = !autoRotate;
+        wake();
+        return autoRotate;
+      },
+      reset() {
+        yaw = currentId === 'rs1-041' ? -0.52 : -0.62;
+        pitch = currentId === 'rs1-041' ? 0.38 : 0.32;
+        wake();
+      }
+    };
+  })();
+
+  // ==================== SVG HELPERS (GENEROUS MARGINS & SAFE TOP CLEARANCE) ====================
   function makeHelpers(id, p) {
     const hid = `pHatch-${id}`;
-    const wrap = (inner) => `
-      <svg viewBox="0 0 560 400" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
+    const wrap = (inner, vb = '0 0 600 420') => `
+      <svg viewBox="${vb}" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
         <defs>
           <pattern id="${hid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="10" height="10" fill="${p.accentSoft}"/>
@@ -39,113 +545,156 @@ window.ProblemDiagrams = (() => {
         ${inner}
       </svg>`;
 
-    const txt = (x, y, text, color = p.stroke, size = 16, anchor = 'middle', weight = 700) =>
+    const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${text}</text>`;
 
-    const mono = (x, y, text, color = p.muted, size = 13, anchor = 'middle', weight = 700) =>
+    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${text}</text>`;
 
-    const math = (x, y, text, color = p.stroke, size = 22, anchor = 'middle') =>
+    const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${text}</text>`;
 
+    // Shape with guaranteed inner margins (>= 18px horizontal, >= 14px vertical)
     const box = (x, y, w, h, label, opts = {}) => {
+      const sz = opts.size || 14;
+      const minW = Math.max(w, Math.ceil(String(label).length * sz * 0.62) + 32, opts.sub ? Math.ceil(String(opts.sub).length * 11 * 0.65) + 28 : 0);
+      const minH = Math.max(h, opts.sub ? 62 : 46);
+      const dx = (minW - w) / 2;
+      const dy = (minH - h) / 2;
+      const rx = x - dx, ry = y - dy;
       const fill = opts.fill || p.well;
       const border = opts.border || p.stroke;
       const tc = opts.color || p.stroke;
-      const sub = opts.sub ? mono(x + w / 2, y + h / 2 + 16, opts.sub, p.muted, 11) : '';
-      const ty = opts.sub ? y + h / 2 - 2 : y + h / 2 + 5;
-      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${border}" stroke-width="1.8"/>`
-        + txt(x + w / 2, ty, label, tc, opts.size || 14) + sub;
+      const cx = rx + minW / 2;
+      const ty = opts.sub ? ry + minH / 2 - 4 : ry + minH / 2 + 5;
+      const sub = opts.sub ? mono(cx, ry + minH / 2 + 16, opts.sub, p.muted, 11) : '';
+      return `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${minW.toFixed(1)}" height="${minH.toFixed(1)}" rx="9" fill="${fill}" stroke="${border}" stroke-width="1.8"/>`
+        + txt(cx, ty, label, tc, sz) + sub;
     };
 
-    const arrow = (x1, y1, x2, y2, kind = 'k', width = 2.2, dashed = false) =>
-      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${kind === 'a' ? p.accent : kind === 's' ? p.sage : p.stroke}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="6 5"' : ''} marker-end="url(#arr-${id}-${kind})"/>`;
+    const pill = (cx, cy, text, opts = {}) => {
+      const sz = opts.size || 12.5;
+      const w = Math.max(opts.minW || 0, Math.ceil(String(text).length * sz * 0.64) + 28);
+      const h = opts.h || 32;
+      const fill = opts.fill || p.well;
+      const border = opts.border || p.grid;
+      const col = opts.color || p.stroke;
+      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${border}" stroke-width="1.5"/>`
+        + mono(cx, cy + 4.5, text, col, sz);
+    };
+
+    const arrow = (x1, y1, x2, y2, kind = 'k', width = 2.2, dashed = false, anim = '') =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${kind === 'a' ? p.accent : kind === 's' ? p.sage : p.stroke}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="6 5"' : ''} ${anim ? `class="${anim}"` : ''} marker-end="url(#arr-${id}-${kind})"/>`;
 
     const axes = (ox, oy, x1, x2, y1, y2, lx = 'x', ly = 'y') =>
       `<line x1="${x1}" y1="${oy}" x2="${x2}" y2="${oy}" stroke="${p.muted}" stroke-width="1.6"/>
        <line x1="${ox}" y1="${y1}" x2="${ox}" y2="${y2}" stroke="${p.muted}" stroke-width="1.6"/>`
-      + math(x2 - 8, oy - 10, lx, p.muted, 16, 'end')
-      + math(ox + 12, y1 + 14, ly, p.muted, 16, 'start');
+      + math(x2 - 6, oy - 10, lx, p.muted, 15, 'end')
+      + math(ox + 12, y1 + 14, ly, p.muted, 15, 'start');
 
-    const curve = (fn, t0, t1, steps, sx, sy, strokeCol = p.stroke, width = 2.4, dashed = false) => {
+    const curve = (fn, t0, t1, steps, sx, sy, strokeCol = p.stroke, width = 2.4, dashed = false, cls = '') => {
       let d = '';
       for (let i = 0; i <= steps; i++) {
         const t = t0 + (t1 - t0) * (i / steps);
         const [x, y] = fn(t);
-        const px = sx(x), py = sy(y);
-        d += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ',' + py.toFixed(1) + ' ';
+        d += (i === 0 ? 'M' : 'L') + sx(x).toFixed(1) + ',' + sy(y).toFixed(1) + ' ';
       }
-      return `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="6 5"' : ''}/>`;
+      return `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="6 5"' : ''} ${cls ? `class="${cls}"` : ''}/>`;
     };
 
+    // Standardized Engineering Economy Cash Flow Diagram Builder (Zero Overlaps)
     const cashFlow = (cfg) => {
-      const y0 = 215, xL = 70, xR = 490;
-      let inner = `<line x1="${xL}" y1="${y0}" x2="${xR}" y2="${y0}" stroke="${p.stroke}" stroke-width="2.2"/>`;
-      (cfg.ticks || []).forEach(([frac, lbl]) => {
-        const x = xL + frac * (xR - xL);
-        inner += `<line x1="${x}" y1="${y0 - 5}" x2="${x}" y2="${y0 + 5}" stroke="${p.stroke}" stroke-width="1.6"/>`;
-        inner += mono(x, y0 + 22, lbl, p.muted, 12);
+      const y0 = 212, xL = 78, xR = 522;
+      let inner = `<line x1="${xL}" y1="${y0}" x2="${xR}" y2="${y0}" stroke="${p.stroke}" stroke-width="2.4"/>`;
+
+      // Optional top curved compounding / discounting transfer arcs
+      (cfg.arcs || []).forEach(({ from, to, side = 'top', label, color = 'a' }) => {
+        const xa = xL + from * (xR - xL);
+        const xb = xL + to * (xR - xL);
+        const xm = (xa + xb) / 2;
+        const yc = side === 'top' ? y0 - 118 : y0 + 118;
+        const ys = side === 'top' ? y0 - 12 : y0 + 12;
+        const col = color === 's' ? p.sage : p.accent;
+        inner += `<path d="M ${xa.toFixed(1)},${ys} Q ${xm.toFixed(1)},${yc} ${xb.toFixed(1)},${ys}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 5" class="prob-anim-flow" marker-end="url(#arr-${id}-${color})"/>`;
+        if (label) {
+          inner += pill(xm, side === 'top' ? yc + 24 : yc - 24, label, { fill: p.surface, border: col, color: col, size: 11.5, h: 26 });
+        }
       });
-      (cfg.arrows || []).forEach(({ frac, dir, len, label, color, sub }) => {
+
+      // Timeline ticks (placed safely away from arrows)
+      (cfg.ticks || []).forEach(([frac, lbl, pos = 'below']) => {
+        const x = xL + frac * (xR - xL);
+        inner += `<line x1="${x.toFixed(1)}" y1="${y0 - 5}" x2="${x.toFixed(1)}" y2="${y0 + 5}" stroke="${p.stroke}" stroke-width="1.6"/>`;
+        const ly = pos === 'above' ? y0 - 14 : y0 + 21;
+        inner += mono(x, ly, lbl, p.muted, 11.5);
+      });
+
+      // Cash-flow arrows
+      (cfg.arrows || []).forEach(({ frac, dir, len, label, color = 'k', sub, dashed = false, anchor = 'middle', ox = 0 }) => {
         const x = xL + frac * (xR - xL);
         const y2 = dir === 'up' ? y0 - len : y0 + len;
         const k = color === 's' ? 's' : color === 'a' ? 'a' : 'k';
         const col = k === 'a' ? p.accent : k === 's' ? p.sage : p.stroke;
-        inner += arrow(x, y0, x, y2, k, 2.5);
-        if (label) inner += txt(x, dir === 'up' ? y2 - 12 : y2 + 18, label, col, 14);
-        if (sub) inner += mono(x, dir === 'up' ? y2 - 28 : y2 + 34, sub, p.muted, 11);
+        inner += arrow(x, y0, x, y2, k, 2.6, dashed);
+        const lx = x + ox;
+        if (label) inner += txt(lx, dir === 'up' ? y2 - 14 : y2 + 20, label, col, 13.5, anchor);
+        if (sub) inner += mono(lx, dir === 'up' ? y2 - 31 : y2 + 37, sub, p.muted, 11, anchor);
       });
-      if (cfg.note) inner += mono(280, 355, cfg.note, p.muted, 12.5);
+
+      if (cfg.note) {
+        inner += pill(300, 380, cfg.note, { fill: p.well, border: p.grid, color: p.stroke, size: 12, h: 30 });
+      }
       return wrap(inner);
     };
 
-    return { hid, wrap, txt, mono, math, box, arrow, axes, curve, cashFlow };
+    return { hid, wrap, txt, mono, math, box, pill, arrow, axes, curve, cashFlow };
   }
 
-  function buildDiagram(id, p) {
+  // ==================== REWORKED COMPUTATIONAL DIAGRAMS (#1–#45, SPOILER-FREE) ====================
+  function buildComputational(id, p, revealed) {
     const h = makeHelpers(id, p);
-    const { hid, wrap, txt, mono, math, box, arrow, axes, curve, cashFlow } = h;
+    const { hid, wrap, txt, mono, math, box, pill, arrow, axes, curve, cashFlow } = h;
 
     switch (id) {
-      // ==================== COMPUTATIONAL (1–45) ====================
       case 'rs1-001': {
         const vals = [9, 11, 23, 35];
-        const yBase = 325, scale = 5.6;
-        let bars = `<line x1="75" y1="${yBase}" x2="485" y2="${yBase}" stroke="${p.stroke}" stroke-width="2"/>`;
+        const yBase = 326, sc = 5.4;
+        let inner = `<line x1="78" y1="${yBase}" x2="522" y2="${yBase}" stroke="${p.stroke}" stroke-width="2.2"/>`;
         vals.forEach((v, i) => {
-          const x = 115 + i * 95, bh = v * scale, y = yBase - bh;
-          bars += `<rect x="${x}" y="${y}" width="54" height="${bh}" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="1.8"/>`;
-          bars += mono(x + 27, y - 10, String(v), p.stroke, 14);
-          bars += mono(x + 27, yBase + 20, `x${i + 1}`, p.muted, 12);
+          const x = 114 + i * 102, bh = v * sc, y = yBase - bh;
+          inner += `<rect x="${x}" y="${y}" width="64" height="${bh}" rx="7" fill="${p.well}" stroke="${p.stroke}" stroke-width="1.8"/>`;
+          inner += mono(x + 32, y - 12, String(v), p.stroke, 14);
+          inner += mono(x + 32, yBase + 22, `x${i + 1}`, p.muted, 12);
         });
-        const yRms = yBase - 22.11 * scale;
-        bars += `<line x1="75" y1="${yRms.toFixed(1)}" x2="485" y2="${yRms.toFixed(1)}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="7 5"/>`;
-        bars += mono(480, yRms - 8, 'RMS = 22.11', p.accent, 13, 'end');
-        return { label: 'Statistics', color: p.accent, svg: wrap(bars) };
+        const yRms = yBase - 22.11 * sc;
+        inner += `<line x1="78" y1="${yRms.toFixed(1)}" x2="522" y2="${yRms.toFixed(1)}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="7 5" class="prob-anim-pulse"/>`;
+        inner += pill(452, yRms - 22, revealed ? 'RMS = 22.11' : 'RMS = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 });
+        inner += pill(300, 382, 'n = 4 values · Square → Mean → Root', { size: 11.5, h: 28 });
+        return { label: 'Statistics · RMS', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-002': {
-        const sx = x => 210 + x * 95;
-        const sy = y => 280 - y * 4.2;
+        const sx = x => 225 + x * 105;
+        const sy = y => 286 - y * 4.1;
         const f = x => x ** 3 + x ** 5 + Math.sin(x);
-        let areaD = `M ${sx(-1)},280 `;
+        let areaD = `M ${sx(-1)},286 `;
         for (let i = 0; i <= 50; i++) {
           const x = -1 + 3 * (i / 50);
           areaD += `L ${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)} `;
         }
-        areaD += `L ${sx(2)},280 Z`;
+        areaD += `L ${sx(2)},286 Z`;
         return {
           label: 'Definite Integral', color: p.accent,
           svg: wrap(
             `<path d="${areaD}" fill="url(#${hid})" stroke="none"/>` +
-            axes(210, 280, 65, 485, 55, 345) +
-            curve(x => [x, f(x)], -1.15, 2.05, 60, sx, sy, p.accent, 2.6) +
-            `<line x1="${sx(-1)}" y1="274" x2="${sx(-1)}" y2="286" stroke="${p.stroke}" stroke-width="2"/>
-             <line x1="${sx(2)}" y1="274" x2="${sx(2)}" y2="286" stroke="${p.stroke}" stroke-width="2"/>` +
-            mono(sx(-1), 304, '-1', p.stroke, 13) +
-            mono(sx(2), 304, '2', p.stroke, 13) +
-            mono(345, 110, 'f(x) = x³ + x⁵ + sin x', p.accent, 13) +
-            mono(310, 250, 'Area = 15.21', p.stroke, 13)
+            axes(225, 286, 70, 525, 68, 342) +
+            curve(x => [x, f(x)], -1.12, 2.04, 60, sx, sy, p.accent, 2.7) +
+            `<line x1="${sx(-1)}" y1="280" x2="${sx(-1)}" y2="292" stroke="${p.stroke}" stroke-width="2.2"/>
+             <line x1="${sx(2)}" y1="280" x2="${sx(2)}" y2="292" stroke="${p.stroke}" stroke-width="2.2"/>` +
+            mono(sx(-1), 312, 'a = -1', p.stroke, 12.5) +
+            mono(sx(2), 312, 'b = 2', p.stroke, 12.5) +
+            pill(345, 96, 'f(x) = x³ + x⁵ + sin x', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
+            pill(300, 380, revealed ? 'Signed Area = 15.21 (rad)' : 'Signed Area = ? (use radians)', { size: 12, h: 28 })
           )
         };
       }
@@ -154,251 +703,256 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Algebra Flow', color: p.accent,
           svg: wrap(
-            box(35, 165, 80, 64, 'x = ?', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 17 }) +
-            arrow(115, 197, 155, 197, 'k') +
-            box(157, 165, 84, 64, '× 2', { sub: 'double' }) +
-            arrow(241, 197, 281, 197, 'k') +
-            box(283, 165, 84, 64, '− 6', { sub: 'subtract' }) +
-            arrow(367, 197, 407, 197, 'k') +
-            box(409, 165, 115, 64, '÷ 2 → 20', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
-            mono(280, 285, 'Reverse: 20 × 2 + 6 ÷ 2 = 23', p.muted, 13)
+            box(34, 174, 86, 62, revealed ? 'x = 23' : 'x = ?', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 15 }) +
+            arrow(124, 205, 158, 205, 'k', 2.2) +
+            box(164, 174, 86, 62, '× 2', { sub: 'double' }) +
+            arrow(254, 205, 288, 205, 'k', 2.2) +
+            box(294, 174, 86, 62, '− 6', { sub: 'subtract' }) +
+            arrow(384, 205, 418, 205, 'k', 2.2) +
+            box(424, 174, 134, 62, '÷ 2  →  20', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'quotient' }) +
+            pill(300, 315, 'Set up (2x − 6) / 2 = 20 and isolate x', { size: 12, h: 30 })
           )
         };
 
       case 'rs1-004':
         return {
-          label: 'Cash Flow', color: p.sage,
+          label: 'Cash Flow · Amortization', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [0.15, '1'], [0.3, '2'], [0.5, '...'], [0.85, '119'], [1, '120 mo']],
+            ticks: [[0, '0', 'below'], [0.16, '1', 'above'], [0.32, '2', 'above'], [0.55, '...', 'above'], [0.84, '119', 'above'], [1, '120 mo', 'above']],
             arrows: [
-              { frac: 0, dir: 'up', len: 105, label: 'P = 50,000', color: 's' },
-              { frac: 0.15, dir: 'down', len: 55, color: 'a' },
-              { frac: 0.3, dir: 'down', len: 55, color: 'a' },
-              { frac: 0.85, dir: 'down', len: 55, color: 'a' },
-              { frac: 1, dir: 'down', len: 55, label: 'A = ?', color: 'a' }
+              { frac: 0, dir: 'up', len: 102, label: 'P = P50,000', color: 's', anchor: 'start', ox: -14 },
+              { frac: 0.16, dir: 'down', len: 62, color: 'a' },
+              { frac: 0.32, dir: 'down', len: 62, color: 'a' },
+              { frac: 0.84, dir: 'down', len: 62, color: 'a' },
+              { frac: 1, dir: 'down', len: 62, label: revealed ? 'A = P551.10/mo' : 'A = ? / mo', color: 'a', anchor: 'end', ox: 14 }
             ],
-            note: '6% eff/yr → iₘ = (1.06)^(1/12) - 1 · n = 120'
+            note: '6% compounded annually · 10 years (120 monthly payments)'
           })
         };
 
       case 'rs1-005': {
-        const sx = x => 70 + x * 420, sy = y => 205 - y * 19;
+        const sx = x => 72 + x * 456, sy = y => 206 - y * 19;
         return {
           label: 'Sine Wave', color: p.accent,
           svg: wrap(
-            axes(70, 205, 55, 505, 65, 345, 'x', 'y') +
-            `<line x1="70" y1="${sy(5)}" x2="495" y2="${sy(5)}" stroke="${p.grid}" stroke-dasharray="5 5"/>
-             <line x1="70" y1="${sy(-5)}" x2="495" y2="${sy(-5)}" stroke="${p.grid}" stroke-dasharray="5 5"/>` +
-            curve(t => [t, 5 * Math.sin(4 * Math.PI * t)], 0, 1, 120, sx, sy, p.accent, 2.6) +
-            arrow(sx(0.125), 205, sx(0.125), sy(5) + 4, 's', 2.2) +
-            mono(sx(0.125) + 34, 155, 'A = 5', p.sage, 14) +
-            mono(360, 82, 'y = 5 sin(4x)  →  B = 4', p.accent, 14)
+            axes(72, 206, 56, 540, 74, 342, 'x', 'y') +
+            `<line x1="72" y1="${sy(5)}" x2="528" y2="${sy(5)}" stroke="${p.grid}" stroke-dasharray="5 5"/>
+             <line x1="72" y1="${sy(-5)}" x2="528" y2="${sy(-5)}" stroke="${p.grid}" stroke-dasharray="5 5"/>` +
+            curve(t => [t, 5 * Math.sin(4 * Math.PI * t)], 0, 1, 140, sx, sy, p.accent, 2.7) +
+            arrow(sx(0.125), 206, sx(0.125), sy(5) + 4, 's', 2.4) +
+            pill(sx(0.125) + 52, 152, 'A = 5', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 26 }) +
+            pill(410, 86, 'y = 5 sin(4x) · B = 4', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
+            pill(300, 382, revealed ? 'Amplitude + Frequency = 5 + 4 = 9' : 'Amplitude + Frequency = ?', { size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-006': {
-        const cx = 305, cy = 225, r = 108;
+        const cx = 315, cy = 224, r = 104;
         return {
           label: 'Analytic Circle', color: p.accent,
           svg: wrap(
-            axes(250, 190, 75, 495, 50, 360) +
+            axes(240, 185, 72, 525, 68, 355) +
             `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.3"/>
-             <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${p.accent}" stroke-width="3"/>
+             <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${p.accent}" stroke-width="3" class="prob-anim-pulse"/>
              <circle cx="${cx}" cy="${cy}" r="4.5" fill="${p.accent}"/>` +
-            mono(cx + 12, cy - 12, 'C(3, -2)', p.stroke, 13, 'start') +
-            mono(cx, cy + 24, 'd = 2r = 12', p.accent, 15)
+            pill(395, 86, 'x² + y² − 6x + 4y − 23 = 0', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 28 }) +
+            mono(cx + 12, cy - 14, revealed ? 'C(3, -2)' : 'C(h, k)', p.stroke, 12.5, 'start') +
+            pill(cx, cy + 28, revealed ? 'd = 2r = 12 units' : 'd = 2r = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 })
           )
         };
       }
 
       case 'rs1-007':
         return {
-          label: 'Present Worth', color: p.sage,
+          label: 'Cash Flow · Present Worth', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [0.5, '4 yr (8)'], [1, '8 yr (16)']],
+            ticks: [[0, '0', 'above'], [0.5, '4 yr (8)', 'below'], [1, '8 yr (n = 16)', 'below']],
             arrows: [
-              { frac: 0, dir: 'down', len: 85, label: 'P = ?', color: 'a' },
-              { frac: 1, dir: 'up', len: 105, label: 'F = 6,000', color: 's' }
+              { frac: 0, dir: 'down', len: 88, label: revealed ? 'P = P2,361.88' : 'P = ?', color: 'a', anchor: 'start', ox: -10 },
+              { frac: 1, dir: 'up', len: 102, label: 'F = P6,000', color: 's', anchor: 'end', ox: 10 }
             ],
-            note: '12% semi-annual → i = 6%, n = 16 periods'
+            arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Discount 16 periods @ 6%', color: 'a' }],
+            note: '12% compounded semi-annually → i = 6%, n = 16'
           })
         };
 
       case 'rs1-008': {
         const letters = 'ENGINEERING'.split('');
-        let tiles = '';
+        let inner = '';
         letters.forEach((ch, i) => {
-          const x = 44 + i * 43;
-          const col = ch === 'E' ? p.accent : ch === 'N' ? p.sage : ch === 'G' || ch === 'I' ? p.ochre : p.stroke;
-          tiles += `<rect x="${x}" y="110" width="37" height="46" rx="6" fill="${p.well}" stroke="${col}" stroke-width="1.8"/>`;
-          tiles += mono(x + 18.5, 139, ch, col, 17);
+          const x = 44 + i * 47;
+          const col = ch === 'E' ? p.accent : ch === 'N' ? p.sage : (ch === 'G' || ch === 'I') ? p.ochre : p.stroke;
+          inner += `<rect x="${x}" y="106" width="40" height="48" rx="7" fill="${p.well}" stroke="${col}" stroke-width="1.8"/>`;
+          inner += mono(x + 20, 136, ch, col, 17);
         });
-        tiles += box(70, 215, 92, 54, 'E × 3', { border: p.accent, color: p.accent })
-          + box(178, 215, 92, 54, 'N × 3', { border: p.sage, color: p.sage })
-          + box(286, 215, 92, 54, 'G × 2', { border: p.ochre, color: p.ochre })
-          + box(394, 215, 92, 54, 'I × 2', { border: p.ochre, color: p.ochre })
-          + mono(280, 325, 'n = 11  →  11! / (3! 3! 2! 2!)', p.muted, 13.5);
-        return { label: 'Permutations', color: p.accent, svg: wrap(tiles) };
+        inner += pill(108, 218, 'E × 3', { border: p.accent, color: p.accent, size: 12.5, h: 32, minW: 86 })
+          + pill(204, 218, 'N × 3', { border: p.sage, color: p.sage, size: 12.5, h: 32, minW: 86 })
+          + pill(300, 218, 'G × 2', { border: p.ochre, color: p.ochre, size: 12.5, h: 32, minW: 86 })
+          + pill(396, 218, 'I × 2', { border: p.ochre, color: p.ochre, size: 12.5, h: 32, minW: 86 })
+          + pill(492, 218, 'R × 1', { border: p.grid, color: p.muted, size: 12.5, h: 32, minW: 86 })
+          + pill(300, 326, revealed ? 'n = 11 → 277,200 permutations' : 'n = 11 letters · Distinct Permutations = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 32 });
+        return { label: 'Permutations', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-009': {
-        const ox = 280, oy = 210;
+        const ox = 285, oy = 216;
         return {
-          label: 'Implicit Slope', color: p.accent,
+          label: 'Implicit Differentiation', color: p.accent,
           svg: wrap(
-            axes(ox, oy, 75, 485, 55, 355) +
-            `<line x1="100" y1="270" x2="460" y2="150" stroke="${p.accent}" stroke-width="2.8"/>
-             <line x1="220" y1="70" x2="340" y2="350" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
-             <polyline points="310,200 400,200 400,170" fill="none" stroke="${p.sage}" stroke-width="2.2"/>` +
-            mono(355, 218, 'Δx = 3', p.sage, 12) +
-            mono(412, 188, 'Δy = 1', p.sage, 12, 'start') +
-            mono(395, 136, 'y = (1/3)x  (m = 1/3)', p.accent, 13)
+            axes(ox, oy, 74, 525, 70, 348) +
+            `<line x1="105" y1="276" x2="465" y2="156" stroke="${p.accent}" stroke-width="2.8"/>
+             <polyline points="315,206 405,206 405,176" fill="none" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="5 4"/>` +
+            mono(360, 224, 'dx', p.sage, 13) +
+            mono(418, 194, 'dy', p.sage, 13, 'start') +
+            pill(390, 92, '9x² + 18xy + 9y² − 16x² = 0', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 28 }) +
+            pill(300, 382, revealed ? 'First Derivative dy/dx = 1/3' : 'Find First Derivative dy/dx = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 })
           )
         };
       }
 
       case 'rs1-010':
         return {
-          label: 'Simple Interest', color: p.sage,
+          label: 'Cash Flow · Simple Interest', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [1, '7 mos']],
+            ticks: [[0, '0', 'above'], [1, '7 mos (t = 7/12 yr)', 'below']],
             arrows: [
-              { frac: 0, dir: 'down', len: 85, label: 'P = ?', color: 'a' },
-              { frac: 1, dir: 'up', len: 105, label: 'F = 70,000', color: 's' }
+              { frac: 0, dir: 'down', len: 88, label: revealed ? 'P = P65,420.56' : 'P = ?', color: 'a', anchor: 'start', ox: -10 },
+              { frac: 1, dir: 'up', len: 102, label: 'F = P70,000', color: 's', anchor: 'end', ox: 10 }
             ],
-            note: 'Simple interest r = 12%/yr · t = 7/12 yr'
+            arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Simple interest r = 12%/yr', color: 'a' }],
+            note: 'Present Worth P = F / (1 + rt)'
           })
         };
 
       case 'rs1-011':
         return {
-          label: 'LCM / LCD', color: p.accent,
+          label: 'Least Common Denominator', color: p.accent,
           svg: wrap(
-            `<circle cx="220" cy="195" r="95" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2"/>
-             <circle cx="340" cy="195" r="95" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2"/>` +
-            txt(175, 135, '12', p.accent, 16) +
-            txt(385, 135, '16', p.sage, 16) +
-            mono(175, 200, '3', p.accent, 20) +
-            mono(280, 200, '2 × 2', p.stroke, 18) +
-            mono(385, 200, '2 × 2', p.sage, 20) +
-            mono(280, 335, 'LCD = 3 × 2 × 2 × 2 × 2 = 48', p.stroke, 14)
+            box(76, 108, 150, 74, '1 / 12', { sub: '12 = 2² × 3', size: 18 }) +
+            box(374, 108, 150, 74, '1 / 16', { sub: '16 = 2⁴', size: 18 }) +
+            arrow(151, 188, 255, 258, 'k', 2.2) +
+            arrow(449, 188, 345, 258, 'k', 2.2) +
+            box(210, 264, 180, 70, revealed ? 'LCD = 48' : 'LCD = ?', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 17, sub: 'LCM(12, 16)' })
           )
         };
 
       case 'rs1-012': {
         let balls = '';
-        for (let i = 0; i < 4; i++) balls += `<circle cx="${108 + i * 32}" cy="175" r="12" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2"/>`;
-        for (let i = 0; i < 5; i++) balls += `<circle cx="${92 + i * 32}" cy="215" r="12" fill="${p.accent}" stroke="${p.stroke}" stroke-width="1.6"/>`;
+        for (let i = 0; i < 4; i++) balls += `<circle cx="${104 + i * 34}" cy="176" r="12" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2"/>`;
+        for (let i = 0; i < 5; i++) balls += `<circle cx="${88 + i * 34}" cy="222" r="12" fill="${p.accent}" stroke="${p.stroke}" stroke-width="1.6"/>`;
         return {
-          label: 'Probability', color: p.accent,
+          label: 'Probability · Without Replacement', color: p.accent,
           svg: wrap(
-            `<rect x="65" y="130" width="185" height="125" rx="14" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>` +
-            balls + mono(157, 278, '4 White · 5 Red', p.muted, 12.5) +
-            arrow(255, 192, 315, 155, 'k') + arrow(318, 155, 425, 155, 'a') +
-            box(315, 125, 86, 54, '4 / 9', { sub: '1st W' }) +
-            box(428, 125, 86, 54, '3 / 8', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: '2nd W' }) +
-            mono(395, 240, 'P(WW) = (4/9)(3/8) = 1/6', p.stroke, 13)
+            `<rect x="54" y="132" width="204" height="128" rx="14" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>` +
+            balls +
+            mono(156, 284, '4 White · 5 Red (9 total)', p.muted, 12) +
+            arrow(264, 196, 310, 196, 'k', 2.2) +
+            box(316, 162, 108, 68, '1st: W', { sub: revealed ? '4 / 9' : 'pick 1' }) +
+            arrow(428, 196, 456, 196, 'a', 2.2) +
+            box(462, 162, 108, 68, '2nd: W', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: revealed ? '3 / 8' : 'pick 2' }) +
+            pill(300, 355, revealed ? 'P(Both White) = 1/6 ≈ 0.16667' : 'Drawn without replacement · P(W, W) = ?', { size: 12, h: 30 })
           )
         };
       }
 
       case 'rs1-013': {
-        const cx = 280, cy = 200, R = 132;
+        const cx = 300, cy = 204, R = 128;
         let ticks = '';
         for (let i = 0; i < 12; i++) {
           const a = (i * Math.PI) / 6 - Math.PI / 2;
           ticks += `<line x1="${(cx + (R - 14) * Math.cos(a)).toFixed(1)}" y1="${(cy + (R - 14) * Math.sin(a)).toFixed(1)}" x2="${(cx + (R - 4) * Math.cos(a)).toFixed(1)}" y2="${(cy + (R - 4) * Math.sin(a)).toFixed(1)}" stroke="${p.stroke}" stroke-width="${i % 3 === 0 ? 2.6 : 1.4}"/>`;
         }
-        // 3:49.09 -> hour angle = (3 + 49.09/60)*30 = 114.545 deg from 12; minute = 294.545 deg
         const ah = (114.545 - 90) * Math.PI / 180;
         const am = (294.545 - 90) * Math.PI / 180;
         return {
-          label: 'Clock Angle', color: p.accent,
+          label: 'Clock Problem', color: p.accent,
           svg: wrap(
             `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2.4"/>` +
             ticks +
             mono(cx, cy - R + 28, '12', p.muted, 13) + mono(cx + R - 24, cy + 5, '3', p.muted, 13) +
             mono(cx, cy + R - 20, '6', p.muted, 13) + mono(cx - R + 24, cy + 5, '9', p.muted, 13) +
-            `<line x1="${cx}" y1="${cy}" x2="${(cx + 72 * Math.cos(ah)).toFixed(1)}" y2="${(cy + 72 * Math.sin(ah)).toFixed(1)}" stroke="${p.stroke}" stroke-width="4.2" stroke-linecap="round"/>
-             <line x1="${cx}" y1="${cy}" x2="${(cx + 106 * Math.cos(am)).toFixed(1)}" y2="${(cy + 106 * Math.sin(am)).toFixed(1)}" stroke="${p.accent}" stroke-width="3" stroke-linecap="round"/>
+            `<path d="M ${(cx + 36 * Math.cos(ah)).toFixed(1)},${(cy + 36 * Math.sin(ah)).toFixed(1)} A 36,36 0 0 1 ${(cx + 36 * Math.cos(am)).toFixed(1)},${(cy + 36 * Math.sin(am)).toFixed(1)}" fill="none" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="4 3"/>
+             <line x1="${cx}" y1="${cy}" x2="${(cx + 68 * Math.cos(ah)).toFixed(1)}" y2="${(cy + 68 * Math.sin(ah)).toFixed(1)}" stroke="${p.stroke}" stroke-width="4.4" stroke-linecap="round"/>
+             <line x1="${cx}" y1="${cy}" x2="${(cx + 102 * Math.cos(am)).toFixed(1)}" y2="${(cy + 102 * Math.sin(am)).toFixed(1)}" stroke="${p.accent}" stroke-width="3" stroke-linecap="round"/>
              <circle cx="${cx}" cy="${cy}" r="5" fill="${p.accent}"/>` +
-            mono(280, 366, '180° Opposite  →  3:49.09', p.accent, 14)
+            mono(cx - 46, cy + 28, '180°', p.sage, 12.5) +
+            pill(300, 378, revealed ? 'Opposite at 3:49.09' : 'Between 3:00 & 4:00 · Opposite (180°) · Time = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-014':
         return {
-          label: '2D Geometry', color: p.accent,
+          label: '2D Geometry · Grazing Area', color: p.accent,
           svg: wrap(
-            `<polygon points="120,335 440,335 280,58" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
-             <path d="M 440,335 A 320,320 0 0 0 280,58" fill="none" stroke="${p.accent}" stroke-width="3" stroke-dasharray="8 6"/>
-             <line x1="120" y1="335" x2="365" y2="205" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 5"/>
-             <circle cx="120" cy="335" r="6" fill="${p.accent}"/>` +
-            mono(120, 360, 'Tie Post', p.accent, 12) +
-            mono(280, 360, 'a = 15 m', p.stroke, 14) +
-            mono(268, 240, 'rope = 15 m', p.sage, 13) +
-            mono(280, 195, 'Full Triangle Covered', p.accent, 13)
+            `<polygon points="135,332 465,332 300,66" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
+             <path d="M 465,332 A 330,330 0 0 0 300,66" fill="none" stroke="${p.accent}" stroke-width="2.6" stroke-dasharray="8 6" class="prob-anim-flow"/>
+             <line x1="135" y1="332" x2="380" y2="196" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 5"/>
+             <circle cx="135" cy="332" r="7" fill="${p.accent}" class="prob-anim-pulse"/>` +
+            mono(135, 360, 'Tie Post', p.accent, 12) +
+            mono(300, 360, 'side a = 15 m', p.stroke, 13.5) +
+            pill(296, 232, 'rope = 15 m', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 26 }) +
+            pill(455, 118, revealed ? 'Area = 97.43 m²' : 'Grass Area = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
 
       case 'rs1-015':
         return {
-          label: 'Pipe Flow', color: p.sage,
+          label: 'Pipe Fluid Flow', color: p.sage,
           svg: wrap(
-            `<rect x="85" y="125" width="390" height="140" fill="${p.sageSoft}" stroke="none"/>
-             <line x1="85" y1="125" x2="475" y2="125" stroke="${p.stroke}" stroke-width="3.2"/>
-             <line x1="85" y1="265" x2="475" y2="265" stroke="${p.stroke}" stroke-width="3.2"/>
-             <path d="M 110,160 Q 150,145 190,162 T 270,158 T 350,164 T 430,155" fill="none" stroke="${p.sage}" stroke-width="2.2"/>
-             <path d="M 110,195 Q 155,212 200,192 T 290,200 T 380,190 T 445,198" fill="none" stroke="${p.accent}" stroke-width="2.4"/>
-             <path d="M 110,232 Q 145,218 185,235 T 265,228 T 345,236 T 430,226" fill="none" stroke="${p.sage}" stroke-width="2.2"/>` +
-            arrow(58, 125, 58, 265, 'k', 1.8) +
-            mono(48, 198, 'D', p.stroke, 15, 'end') +
-            mono(280, 102, 'v = 10 m/s · D = 0.508 m', p.stroke, 13.5) +
-            mono(280, 315, 'Re ≈ 449,160  ≫  4,000  →  Turbulent', p.accent, 14)
+            `<rect x="92" y="130" width="416" height="136" fill="${p.sageSoft}" stroke="none"/>
+             <line x1="92" y1="130" x2="508" y2="130" stroke="${p.stroke}" stroke-width="3.2"/>
+             <line x1="92" y1="266" x2="508" y2="266" stroke="${p.stroke}" stroke-width="3.2"/>
+             <line x1="115" y1="164" x2="480" y2="164" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="14 10" class="prob-anim-flow"/>
+             <line x1="115" y1="198" x2="480" y2="198" stroke="${p.accent}" stroke-width="2.6" stroke-dasharray="14 10" class="prob-anim-flow"/>
+             <line x1="115" y1="232" x2="480" y2="232" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="14 10" class="prob-anim-flow"/>` +
+            arrow(66, 134, 66, 262, 'k', 2) +
+            mono(56, 202, 'D', p.stroke, 15, 'end') +
+            pill(300, 92, 'r = 25.4 cm · v = 10 m/s · μ = 1.131×10⁻² Pa·s', { size: 11.5, h: 28 }) +
+            pill(300, 344, revealed ? 'Re ≈ 449,160 > 4,000 → Turbulent' : 'Compute Re = ρvD / μ  →  Flow Regime = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
 
       case 'rs1-016':
         return {
-          label: 'Trig Identity', color: p.accent,
+          label: 'Trig Identities', color: p.accent,
           svg: wrap(
-            box(45, 70, 175, 48, '2cos²x − 1', { border: p.sage }) +
-            box(45, 138, 175, 48, 'cos⁴x − sin⁴x', { border: p.sage }) +
-            box(45, 206, 175, 48, '1 − 2sin²x', { border: p.sage }) +
-            arrow(220, 94, 330, 162, 's', 2) + arrow(220, 162, 330, 162, 's', 2) + arrow(220, 230, 330, 162, 's', 2) +
-            box(335, 134, 175, 56, '= cos(2x)', { fill: p.sageSoft, border: p.sage, color: p.sage, size: 17 }) +
-            box(45, 295, 175, 48, 'cos³x − sin³x', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
-            arrow(220, 319, 330, 319, 'a', 2, true) +
-            box(335, 295, 175, 48, '≠ cos(2x)', { fill: p.accentSoft, border: p.accent, color: p.accent })
+            pill(300, 88, 'Test each expression against cos(2x)', { fill: p.surface, border: p.grid, color: p.stroke, size: 12.5, h: 30 }) +
+            box(64, 136, 210, 62, 'A.  2cos²x − 1', revealed ? { border: p.sage, fill: p.sageSoft, color: p.sage, sub: '= cos 2x' } : {}) +
+            box(326, 136, 210, 62, 'B.  cos⁴x − sin⁴x', revealed ? { border: p.sage, fill: p.sageSoft, color: p.sage, sub: '= cos 2x' } : {}) +
+            box(64, 232, 210, 62, 'C.  cos³x − sin³x', revealed ? { border: p.accent, fill: p.accentSoft, color: p.accent, sub: '≠ cos 2x (Different)' } : {}) +
+            box(326, 232, 210, 62, 'D.  1 − 2sin²x', revealed ? { border: p.sage, fill: p.sageSoft, color: p.sage, sub: '= cos 2x' } : {}) +
+            pill(300, 358, revealed ? 'Odd one out: C (cos³x − sin³x)' : 'Which identity does NOT match the other three?', { size: 12, h: 28 })
           )
         };
 
       case 'rs1-017': {
         const nums = [18, 24, 27, 30, 36, 42, 50, 60];
-        let boxes = '';
+        let inner = pill(300, 96, 'Sorted Dataset (n = 8, even)', { size: 12, h: 28 });
         nums.forEach((n, i) => {
-          const x = 44 + i * 60;
+          const x = 44 + i * 65;
           const mid = i === 3 || i === 4;
-          boxes += box(x, 155, 52, 56, String(n), mid ? { fill: p.accentSoft, border: p.accent, color: p.accent, size: 16 } : { size: 15 });
+          inner += `<rect x="${x}" y="156" width="56" height="58" rx="8" fill="${mid ? p.accentSoft : p.well}" stroke="${mid ? p.accent : p.stroke}" stroke-width="${mid ? 2.2 : 1.6}"/>`;
+          inner += mono(x + 28, 190, String(n), mid ? p.accent : p.stroke, 15.5);
+          inner += mono(x + 28, 146, `#${i + 1}`, p.muted, 10.5);
         });
-        boxes += `<path d="M 250,218 L 250,248 L 310,248 L 310,218" fill="none" stroke="${p.accent}" stroke-width="2.2"/>` +
-          mono(280, 275, '(30 + 36) / 2 = 33', p.accent, 15) +
-          mono(280, 125, 'Sorted n = 8 (middle pair)', p.muted, 13);
-        return { label: 'Median', color: p.accent, svg: wrap(boxes) };
+        inner += `<path d="M 267,222 L 267,252 L 332,252 L 332,222" fill="none" stroke="${p.accent}" stroke-width="2.2"/>`
+          + pill(300, 304, revealed ? 'Median = (30 + 36) / 2 = 33' : 'Middle pair (#4 & #5) → Median = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 30 });
+        return { label: 'Statistics · Median', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-018':
         return {
           label: 'Permutations', color: p.accent,
           svg: wrap(
-            box(70, 150, 115, 76, 'Slot 1', { sub: '3 choices (x,y,z)', border: p.accent, fill: p.accentSoft, color: p.accent }) +
-            txt(230, 195, '×', p.stroke, 26) +
-            box(275, 150, 115, 76, 'Slot 2', { sub: '2 remaining', border: p.sage, fill: p.sageSoft, color: p.sage }) +
-            txt(432, 195, '=', p.stroke, 26) +
-            box(462, 150, 66, 76, '6', { fill: p.well, size: 22 }) +
-            mono(280, 295, 'xy · xz · yx · yz · zx · zy', p.muted, 14)
+            pill(300, 92, 'Available Letters: { x, y, z } · Pick 2 (Order Matters)', { size: 12, h: 28 }) +
+            box(76, 166, 134, 76, 'Slot 1', { sub: '3 choices', border: p.accent, fill: p.accentSoft, color: p.accent }) +
+            txt(245, 210, '×', p.stroke, 26) +
+            box(280, 166, 134, 76, 'Slot 2', { sub: '2 remaining', border: p.sage, fill: p.sageSoft, color: p.sage }) +
+            txt(448, 210, '=', p.stroke, 26) +
+            box(476, 166, 84, 76, revealed ? '6' : '?', { fill: p.well, size: 22 }) +
+            pill(300, 326, 'Ordered pairs: xy ≠ yx  →  ₃P₂', { size: 12, h: 28 })
           )
         };
 
@@ -406,98 +960,98 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Right Triangle', color: p.accent,
           svg: wrap(
-            `<polygon points="115,325 445,325 115,105" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
-             <polyline points="115,301 139,301 139,325" fill="none" stroke="${p.stroke}" stroke-width="2"/>
-             <line x1="115" y1="105" x2="445" y2="325" stroke="${p.accent}" stroke-width="3.4"/>` +
-            mono(82, 220, '7 m', p.sage, 15) +
-            mono(280, 355, '14 m', p.sage, 15) +
-            mono(305, 195, 'c = ?', p.accent, 18)
+            `<polygon points="126,336 474,336 126,108" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
+             <polyline points="126,312 150,312 150,336" fill="none" stroke="${p.stroke}" stroke-width="2"/>
+             <line x1="126" y1="108" x2="474" y2="336" stroke="${p.accent}" stroke-width="3.4" class="prob-anim-pulse"/>` +
+            mono(92, 224, '7 m', p.sage, 15) +
+            mono(300, 366, '14 m', p.sage, 15) +
+            pill(340, 186, revealed ? 'c = 15.652 m' : 'c = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 13.5, h: 30 })
           )
         };
 
       case 'rs1-020': {
-        const pts = '110,305 110,215 440,105 440,305';
+        const pts = '112,316 112,220 468,112 468,316';
         return {
-          label: 'v–t Graph', color: p.accent,
+          label: 'Kinematics · v–t Graph', color: p.accent,
           svg: wrap(
             `<polygon points="${pts}" fill="url(#${hid})" stroke="none"/>` +
-            axes(110, 305, 85, 485, 65, 330, 't (s)', 'v') +
-            `<line x1="110" y1="215" x2="440" y2="105" stroke="${p.accent}" stroke-width="3"/>
-             <line x1="440" y1="105" x2="440" y2="305" stroke="${p.stroke}" stroke-width="1.8" stroke-dasharray="5 5"/>` +
-            mono(100, 218, '40 km/h', p.muted, 11.5, 'end') +
-            mono(440, 92, '90 km/h', p.accent, 12.5) +
-            mono(440, 328, 't = 8 s', p.stroke, 13) +
-            txt(280, 240, 'Area = Distance s', p.stroke, 14)
+            axes(112, 316, 84, 520, 74, 344, 't (s)', 'v') +
+            `<line x1="112" y1="220" x2="468" y2="112" stroke="${p.accent}" stroke-width="3"/>
+             <line x1="468" y1="112" x2="468" y2="316" stroke="${p.stroke}" stroke-width="1.8" stroke-dasharray="5 5"/>
+             <circle cx="112" cy="220" r="5" fill="${p.stroke}"/>
+             <circle cx="468" cy="112" r="5" fill="${p.accent}"/>` +
+            mono(102, 224, '40 km/h', p.stroke, 11.5, 'end') +
+            mono(468, 96, '90 km/h', p.accent, 12.5) +
+            mono(468, 340, 't = 8 s', p.stroke, 12.5) +
+            pill(296, 250, revealed ? 's = 144.4 m ≈ 474 ft' : 'Trapezoid Area = Distance s = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-021':
         return {
-          label: 'Simple Interest', color: p.sage,
+          label: 'Cash Flow · Simple Rate', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [1, '16 mos']],
+            ticks: [[0, '0', 'above'], [1, '16 mos (4/3 yr)', 'below']],
             arrows: [
-              { frac: 0, dir: 'down', len: 80, label: 'P = 37,500', color: 'k' },
-              { frac: 1, dir: 'up', len: 105, label: 'F = 45,937.50', color: 's', sub: 'I = +8,437.50' }
+              { frac: 0, dir: 'down', len: 84, label: 'P = P37,500', color: 'k', anchor: 'start', ox: -10 },
+              { frac: 1, dir: 'up', len: 106, label: 'F = P45,937.50', color: 's', anchor: 'end', ox: 10 }
             ],
-            note: 'r = I / (P · t)  with  t = 16/12 yr'
+            arcs: [{ from: 0.04, to: 0.96, side: 'top', label: revealed ? 'Simple rate r = 17%' : 'Simple interest rate r = ?', color: 'a' }],
+            note: 'I = F − P = P r t  (t = 16 / 12 yr)'
           })
         };
 
-      case 'rs1-022': {
-        const sx = t => 105 + t * 72, sy = v => 315 - v * 10;
+      case 'rs1-022':
         return {
-          label: 'Continuous Growth', color: p.sage,
-          svg: wrap(
-            axes(105, 315, 75, 495, 65, 340, 't (yr)', '₱') +
-            curve(t => [t, 13.4 * Math.exp(0.08 * t)], 0, 5, 50, sx, sy, p.sage, 2.8) +
-            `<circle cx="${sx(0)}" cy="${sy(13.4).toFixed(1)}" r="5" fill="${p.accent}"/>
-             <circle cx="${sx(5)}" cy="${sy(20).toFixed(1)}" r="5" fill="${p.sage}"/>` +
-            mono(sx(0) + 12, sy(13.4) + 5, 'P = ?', p.accent, 14, 'start') +
-            mono(sx(5), sy(20) - 14, 'F = 20,000', p.sage, 13.5) +
-            mono(sx(5), 336, 't = 5 yr', p.muted, 12.5) +
-            mono(290, 140, 'F = P · e^(0.08t)', p.muted, 13)
-          )
+          label: 'Cash Flow · Continuous', color: p.sage,
+          svg: cashFlow({
+            ticks: [[0, '0', 'above'], [0.5, '2.5 yr', 'below'], [1, '5 yr', 'below']],
+            arrows: [
+              { frac: 0, dir: 'down', len: 88, label: revealed ? 'P = P13,406.40' : 'P = ?', color: 'a', anchor: 'start', ox: -10 },
+              { frac: 1, dir: 'up', len: 106, label: 'F = P20,000', color: 's', anchor: 'end', ox: 10 }
+            ],
+            arcs: [{ from: 0.96, to: 0.04, side: 'top', label: '8% compounded continuously (e⁻ʳᵗ)', color: 'a' }],
+            note: 'Continuous compounding: P = F · e^(−rt)'
+          })
         };
-      }
 
       case 'rs1-023':
         return {
-          label: 'Work & Deductions', color: p.accent,
+          label: 'Work & Pay Balance', color: p.accent,
           svg: wrap(
-            `<rect x="70" y="120" width="357" height="58" rx="8" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2"/>
-             <rect x="433" y="120" width="63" height="58" rx="8" fill="${p.well}" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
-            txt(248, 154, '17 Working Days (17w)', p.sage, 14) +
-            mono(464, 154, '3 idle', p.muted, 11) +
-            `<rect x="70" y="210" width="426" height="46" rx="8" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.8"/>` +
-            txt(283, 238, '− 20 Days Food & Lodging (20 × P350 = P7,000)', p.accent, 13) +
-            mono(283, 308, 'Net Pay = 17w − 7,000 = P10,000', p.stroke, 14)
+            `<rect x="66" y="106" width="382" height="62" rx="9" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2"/>
+             <rect x="456" y="106" width="78" height="62" rx="9" fill="${p.well}" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
+            txt(257, 142, '17 Working Days (wage w / day)', p.sage, 14) +
+            mono(495, 141, '3 idle', p.muted, 11.5) +
+            `<rect x="66" y="202" width="468" height="54" rx="9" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.8"/>` +
+            txt(300, 234, '− 20 Days Food & Lodging (P350 / day)', p.accent, 13.5) +
+            pill(300, 326, revealed ? 'Net Pay = P10,000 → w = P1,000/day' : 'Net Pay after 20 days = P10,000 → Daily wage w = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 32 })
           )
         };
 
       case 'rs1-024': {
-        const sx = t => 100 + t * 56, sy = T => 330 - T * 3.4;
+        const sx = t => 104 + t * 62, sy = T => 332 - T * 3.35;
         const Tfn = t => 20 + 50 * Math.pow(0.4, t / 3);
         return {
-          label: 'Cooling Curve', color: p.accent,
+          label: "Newton's Cooling", color: p.accent,
           svg: wrap(
-            axes(100, 330, 70, 495, 65, 350, 't (min)', 'T (°F)') +
-            `<line x1="100" y1="${sy(20)}" x2="480" y2="${sy(20)}" stroke="${p.sage}" stroke-width="1.8" stroke-dasharray="6 5"/>` +
-            mono(475, sy(20) - 8, 'Tₘ = 20°F', p.sage, 12.5, 'end') +
-            curve(t => [t, Tfn(t)], 0, 6.5, 60, sx, sy, p.accent, 2.8) +
+            axes(104, 332, 74, 526, 70, 355, 't (min)', 'T (°F)') +
+            `<line x1="104" y1="${sy(20)}" x2="516" y2="${sy(20)}" stroke="${p.sage}" stroke-width="2" stroke-dasharray="6 5"/>` +
+            mono(512, sy(20) - 10, 'Medium Tₘ = 20°F', p.sage, 12, 'end') +
+            curve(t => [t, Tfn(t)], 0, 6.4, 60, sx, sy, p.accent, 2.8) +
             `<circle cx="${sx(0)}" cy="${sy(70)}" r="5" fill="${p.stroke}"/>
              <circle cx="${sx(3)}" cy="${sy(40)}" r="5" fill="${p.stroke}"/>
-             <circle cx="${sx(6)}" cy="${sy(28)}" r="5.5" fill="${p.accent}"/>` +
-            mono(sx(0) + 12, sy(70) + 4, '(0, 70°)', p.stroke, 12, 'start') +
-            mono(sx(3) + 10, sy(40) - 10, '(3, 40°)', p.stroke, 12, 'start') +
-            mono(sx(6), sy(28) - 14, '(6, ?)', p.accent, 14)
+             <circle cx="${sx(6)}" cy="${sy(28)}" r="7" fill="${p.accent}" class="prob-anim-pulse"/>` +
+            mono(sx(0) + 12, sy(70) + 4, '(0, 70°F)', p.stroke, 12, 'start') +
+            mono(sx(3) + 12, sy(40) - 10, '(3, 40°F)', p.stroke, 12, 'start') +
+            pill(sx(6), sy(28) - 28, revealed ? 'T(6) = 28°F' : 'T(6) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 26 })
           )
         };
       }
 
       case 'rs1-025': {
-        const sx = x => 140 + x * 145, sy = y => 210 - y * 34;
+        const sx = x => 148 + x * 155, sy = y => 214 - y * 34;
         let reg = `M ${sx(0)},${sy(0)} L ${sx(2)},${sy(4)} `;
         for (let i = 30; i >= 0; i--) { const x = 2 * i / 30; reg += `L ${sx(x).toFixed(1)},${sy(x * x).toFixed(1)} `; }
         reg += 'Z';
@@ -509,78 +1063,57 @@ window.ProblemDiagrams = (() => {
           svg: wrap(
             `<path d="${reg}" fill="url(#${hid})"/>
              <path d="${mir}" fill="${p.well}" opacity="0.55"/>` +
-            axes(140, 210, 95, 485, 50, 365) +
-            curve(x => [x, 2 * x], 0, 2, 20, sx, sy, p.sage, 2.4) +
-            curve(x => [x, x * x], 0, 2, 40, sx, sy, p.accent, 2.4) +
-            `<ellipse cx="${sx(1.2)}" cy="210" rx="14" ry="${(2.4 * 34).toFixed(1)}" fill="none" stroke="${p.stroke}" stroke-width="1.6" stroke-dasharray="4 4"/>
-             <ellipse cx="${sx(1.2)}" cy="210" rx="8" ry="${(1.44 * 34).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="4 4"/>` +
-            mono(sx(2) + 10, sy(4) + 4, '(2, 4)', p.stroke, 12.5, 'start') +
-            mono(240, 115, 'R = 2x', p.sage, 13) +
-            mono(355, 165, 'r = x²', p.accent, 13)
+            axes(148, 214, 96, 515, 62, 368) +
+            curve(x => [x, 2 * x], 0, 2, 20, sx, sy, p.sage, 2.5) +
+            curve(x => [x, x * x], 0, 2, 40, sx, sy, p.accent, 2.5) +
+            `<ellipse cx="${sx(1.2)}" cy="214" rx="15" ry="${(2.4 * 34).toFixed(1)}" fill="none" stroke="${p.stroke}" stroke-width="1.6" stroke-dasharray="4 4" class="prob-anim-flow"/>
+             <ellipse cx="${sx(1.2)}" cy="214" rx="8" ry="${(1.44 * 34).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="4 4"/>` +
+            mono(sx(2) + 12, sy(4) + 4, '(2, 4)', p.stroke, 12.5, 'start') +
+            mono(244, 126, 'y = 2x', p.sage, 13) +
+            mono(374, 174, 'y = x²', p.accent, 13) +
+            pill(428, 344, revealed ? 'V = 64π / 15' : 'Rotate about x-axis · V = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-026':
         return {
-          label: 'Related Rates', color: p.accent,
+          label: 'Related Rates · Beacon', color: p.accent,
           svg: wrap(
-            `<line x1="90" y1="95" x2="470" y2="95" stroke="${p.stroke}" stroke-width="3.2"/>
-             <line x1="210" y1="95" x2="210" y2="300" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 5"/>
-             <line x1="210" y1="300" x2="385" y2="95" stroke="${p.accent}" stroke-width="2.8"/>
-             <polyline points="210,113 228,113 228,95" fill="none" stroke="${p.muted}" stroke-width="1.8"/>
-             <path d="M 210,235 A 65,65 0 0 1 252,250" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
-             <circle cx="210" cy="300" r="10" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
-             <circle cx="385" cy="95" r="6" fill="${p.accent}"/>` +
-            arrow(220, 74, 345, 74, 'a', 2.2) +
-            mono(282, 62, 'dx/dt at θ = 0', p.accent, 13) +
-            mono(196, 200, '20 ft', p.stroke, 13.5, 'end') +
-            math(242, 224, '&theta;', p.sage, 20) +
-            mono(210, 332, 'Beacon (1 rev/s)', p.stroke, 12.5)
+            `<line x1="88" y1="98" x2="512" y2="98" stroke="${p.stroke}" stroke-width="3.4"/>
+             <line x1="220" y1="98" x2="220" y2="306" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 5"/>
+             <g class="prob-anim-beam" style="transform-origin: 220px 306px;">
+               <polygon points="220,306 368,98 414,98" fill="${p.accentSoft}" stroke="none"/>
+               <line x1="220" y1="306" x2="391" y2="98" stroke="${p.accent}" stroke-width="2.8"/>
+             </g>
+             <polyline points="220,116 238,116 238,98" fill="none" stroke="${p.muted}" stroke-width="1.8"/>
+             <circle cx="220" cy="306" r="10" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>` +
+            arrow(230, 76, 355, 76, 'a', 2.2) +
+            mono(365, 80, revealed ? 'dx/dt = 40π ft/s' : 'dx/dt = ? (at θ = 0)', p.accent, 12.5, 'start') +
+            mono(204, 206, '20 ft', p.stroke, 13.5, 'end') +
+            pill(220, 354, 'Beacon · 1 rev/s (2π rad/s)', { size: 12, h: 28 })
           )
         };
 
       case 'rs1-027': {
-        const cx = 280, cy = 200, rx = 175, ry = 124;
+        const cx = 300, cy = 204, rx = 182, ry = 122;
         const rw = rx * Math.SQRT2, rh = ry * Math.SQRT2;
         return {
-          label: 'Optimization', color: p.accent,
+          label: 'Optimization · Ellipse', color: p.accent,
           svg: wrap(
-            axes(cx, cy, 65, 495, 50, 355) +
+            axes(cx, cy, 66, 534, 62, 352) +
             `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
              <rect x="${(cx - rw / 2).toFixed(1)}" y="${(cy - rh / 2).toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6"/>` +
-            mono(cx + rx - 10, cy + 20, 'a = √200', p.stroke, 12.5, 'end') +
-            mono(cx + 10, cy - ry + 18, 'b = 10', p.stroke, 12.5, 'start') +
-            txt(cx, cy + 5, 'Max Area = 2ab', p.accent, 14)
+            pill(450, 82, 'x²/200 + y²/100 = 1', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 26 }) +
+            pill(cx, cy, revealed ? 'Max Area = 283' : 'Max Inscribed Area = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 30 })
           )
         };
       }
 
-      case 'rs1-028':
-        return {
-          label: '3D Volume Conservation', color: p.ochre,
-          svg: wrap(
-            // Sphere with highlighted 100-deg wedge
-            `<circle cx="155" cy="200" r="92" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
-             <path d="M 155,108 A 92,92 0 0 1 155,292 A 34,92 0 0 1 155,108 Z" fill="${p.ochreSoft}" stroke="${p.ochre}" stroke-width="2.4"/>
-             <ellipse cx="155" cy="200" rx="92" ry="28" fill="none" stroke="${p.muted}" stroke-width="1.4" stroke-dasharray="5 4"/>` +
-            mono(155, 322, 'Wedge θ = 100°, R = 15 cm', p.ochre, 12) +
-            arrow(262, 200, 316, 200, 'a', 2.4) +
-            mono(289, 186, 'melt', p.muted, 11.5) +
-            // Isometric rectangular bar
-            `<polygon points="340,175 460,135 510,160 390,200" fill="${p.ochreSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
-             <polygon points="340,175 390,200 390,255 340,230" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
-             <polygon points="390,200 510,160 510,215 390,255" fill="${p.well}" stroke="${p.stroke}" stroke-width="1.8"/>` +
-            mono(365, 224, '100', p.accent, 11.5) +
-            mono(462, 250, 'L = ?', p.accent, 15) +
-            mono(425, 322, 'Bar A = 100 cm²', p.stroke, 12)
-          )
-        };
-
       case 'rs1-029': {
-        const s = 176, x0 = 65, y0 = 112, c = 38;
+        const s = 182, x0 = 64, y0 = 114, c = 38;
         return {
-          label: '3D Optimization', color: p.accent,
+          label: '3D Optimization · Open Box', color: p.accent,
           svg: wrap(
             `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
              <rect x="${x0}" y="${y0}" width="${c}" height="${c}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="1.8"/>
@@ -589,132 +1122,147 @@ window.ProblemDiagrams = (() => {
              <rect x="${x0 + s - c}" y="${y0 + s - c}" width="${c}" height="${c}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="1.8"/>
              <rect x="${x0 + c}" y="${y0 + c}" width="${s - 2 * c}" height="${s - 2 * c}" fill="none" stroke="${p.sage}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
             mono(x0 + c / 2, y0 + c / 2 + 4, 'x', p.accent, 13) +
-            mono(x0 + s / 2, y0 + s + 22, '12 in × 12 in', p.stroke, 12.5) +
-            arrow(256, 200, 306, 200, 'k', 2.2) +
-            // Folded open box
-            `<polygon points="330,175 430,145 500,175 400,205" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
-             <polygon points="330,175 400,205 400,250 330,220" fill="${p.well}" stroke="${p.stroke}" stroke-width="1.8"/>
-             <polygon points="400,205 500,175 500,220 400,250" fill="${p.surface}" stroke="${p.stroke}" stroke-width="1.8"/>` +
-            mono(512, 202, 'x', p.accent, 14, 'start') +
-            mono(418, 285, 'V = x(12 − 2x)²', p.accent, 13)
+            mono(x0 + s / 2, y0 + s + 24, '12 in × 12 in sheet', p.stroke, 12.5) +
+            arrow(264, 205, 316, 205, 'k', 2.2) +
+            `<polygon points="342,178 446,146 520,178 416,210" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
+             <polygon points="342,178 416,210 416,256 342,224" fill="${p.well}" stroke="${p.stroke}" stroke-width="1.8"/>
+             <polygon points="416,210 520,178 520,224 416,256" fill="${p.surface}" stroke="${p.stroke}" stroke-width="1.8"/>` +
+            mono(532, 204, 'x', p.accent, 14, 'start') +
+            pill(430, 314, revealed ? 'Max Volume at x = 2 in' : 'Maximize V(x) → cut x = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-030':
         return {
-          label: 'Installment', color: p.sage,
+          label: 'Cash Flow · Installment', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [0.2, '1'], [0.4, '2'], [0.6, '...'], [1, '10']],
+            ticks: [[0, '0', 'below'], [0.18, '1', 'above'], [0.36, '2', 'above'], [0.60, '...', 'above'], [0.82, '9', 'above'], [1, '10', 'above']],
             arrows: [
-              { frac: 0, dir: 'up', len: 100, label: 'P = 7,000', color: 's', sub: '(9k − 2k DP)' },
-              { frac: 0.2, dir: 'down', len: 55, color: 'a' },
-              { frac: 0.4, dir: 'down', len: 55, color: 'a' },
-              { frac: 1, dir: 'down', len: 55, label: 'A = ?', color: 'a' }
+              { frac: 0, dir: 'up', len: 100, label: 'Balance P = P7,000', color: 's', sub: '(P9,000 − P2,000 DP)', anchor: 'start', ox: -10 },
+              { frac: 0.18, dir: 'down', len: 62, color: 'a' },
+              { frac: 0.36, dir: 'down', len: 62, color: 'a' },
+              { frac: 0.82, dir: 'down', len: 62, color: 'a' },
+              { frac: 1, dir: 'down', len: 62, label: revealed ? 'A = P863' : 'A = ?', color: 'a', anchor: 'end', ox: 10 }
             ],
-            note: '8% semi-annual → i = 4%, n = 10 periods'
+            note: '8% semi-annual · 5 yrs → i = 4%, n = 10 payments'
           })
         };
 
-      case 'rs1-031': {
-        const sx = yr => 105 + yr * 72, sy = v => 205 - v * 46;
+      case 'rs1-031':
         return {
-          label: 'Payback Period', color: p.sage,
-          svg: wrap(
-            axes(105, 205, 80, 495, 65, 340, 'Year', '₱M') +
-            `<line x1="${sx(0)}" y1="${sy(-2.25).toFixed(1)}" x2="${sx(5.3)}" y2="${sy(0.135).toFixed(1)}" stroke="${p.sage}" stroke-width="3"/>
-             <circle cx="${sx(0)}" cy="${sy(-2.25).toFixed(1)}" r="5" fill="${p.accent}"/>
-             <circle cx="${sx(5)}" cy="205" r="6" fill="${p.sage}"/>` +
-            mono(sx(0) + 10, sy(-2.25) + 5, '-2.25M', p.accent, 12.5, 'start') +
-            mono(sx(5), 185, 'Payback = 5 yr', p.sage, 13.5) +
-            mono(285, 110, 'Net = +P450k / yr', p.muted, 13)
-          )
+          label: 'Cash Flow · Payback', color: p.sage,
+          svg: cashFlow({
+            ticks: [[0, '0', 'above'], [0.22, '1', 'below'], [0.44, '2', 'below'], [0.66, '...', 'below'], [1, revealed ? 'n = 5 yr' : 'n = ?', 'below']],
+            arrows: [
+              { frac: 0, dir: 'down', len: 102, label: 'Cost = P2,250,000', color: 'a', anchor: 'start', ox: -10 },
+              { frac: 0.22, dir: 'up', len: 66, color: 's' },
+              { frac: 0.44, dir: 'up', len: 66, color: 's' },
+              { frac: 1, dir: 'up', len: 66, label: '+P450k / yr net', color: 's', sub: '(500k rev − 50k O&M)', anchor: 'end', ox: 10 }
+            ],
+            note: 'Payback Period = Initial Cost / Net Annual Cash Inflow'
+          })
         };
-      }
 
       case 'rs1-032':
         return {
           label: 'Venn Probability', color: p.accent,
           svg: wrap(
-            `<circle cx="220" cy="195" r="98" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
-             <circle cx="340" cy="195" r="98" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
-            txt(172, 188, 'Spades', p.accent, 14) + mono(172, 210, '10 only', p.muted, 12) +
-            txt(388, 188, 'Face', p.sage, 14) + mono(388, 210, '9 only', p.muted, 12) +
-            mono(280, 195, '3', p.stroke, 20) + mono(280, 215, 'J♠ Q♠ K♠', p.muted, 10.5) +
-            mono(280, 340, '(13 + 12 − 3) / 52 = 22 / 52 = 42.31%', p.stroke, 13.5)
+            `<circle cx="232" cy="196" r="102" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
+             <circle cx="368" cy="196" r="102" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
+            txt(178, 190, 'Spades', p.accent, 14) + mono(178, 212, '13 total', p.muted, 12) +
+            txt(422, 190, 'Face', p.sage, 14) + mono(422, 212, '12 total', p.muted, 12) +
+            mono(300, 194, '3', p.stroke, 20) + mono(300, 214, 'overlap', p.muted, 11) +
+            pill(300, 358, revealed ? 'P(Spade ∪ Face) = 22/52 = 42.31%' : '52-card deck · P(Spade or Face) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
 
       case 'rs1-033': {
-        const sx = v => 100 + (v - 0.04) * 1850, sy = T => 340 - (T - 240) * 1.25;
+        const sx = v => 104 + (v - 0.04) * 1950, sy = T => 342 - (T - 240) * 1.25;
         return {
-          label: 'Polytropic Process', color: p.accent,
+          label: 'Polytropic Expansion', color: p.accent,
           svg: wrap(
-            axes(100, 330, 75, 495, 65, 350, 'V (m³)', 'T (K)') +
-            curve(v => [v, 420 * Math.pow(0.06 / v, 0.285)], 0.06, 0.21, 50, sx, sy, p.accent, 2.8) +
+            axes(104, 336, 74, 526, 68, 358, 'V (m³)', 'T') +
+            curve(v => [v, 420 * Math.pow(0.06 / v, 0.285)], 0.06, 0.21, 50, sx, sy, p.accent, 2.8, false, 'prob-anim-pulse') +
             `<circle cx="${sx(0.06).toFixed(1)}" cy="${sy(420).toFixed(1)}" r="5.5" fill="${p.stroke}"/>
              <circle cx="${sx(0.21).toFixed(1)}" cy="${sy(294).toFixed(1)}" r="5.5" fill="${p.accent}"/>` +
-            mono(sx(0.06) + 12, sy(420) - 8, '1: (0.06, 420 K)', p.stroke, 12, 'start') +
-            mono(sx(0.21) - 10, sy(294) - 12, '2: (0.21, 294 K)', p.accent, 12, 'end') +
-            mono(310, 155, 'TV^(n-1) = C', p.muted, 13.5)
+            pill(sx(0.06) + 92, sy(420) - 4, '1: 0.06 m³, 147°C', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 26 }) +
+            pill(sx(0.21) - 86, sy(294) - 24, '2: 0.21 m³, 21°C', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5, h: 26 }) +
+            pill(300, 386, revealed ? 'Polytropic index n = 1.285' : 'PVⁿ = C · Find index n = ? (convert °C → K)', { size: 11.5, h: 28 })
           )
         };
       }
 
       case 'rs1-034':
         return {
-          label: 'Equation of Value', color: p.sage,
+          label: 'Cash Flow · Equation of Value', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [0.35, 'Yr 3'], [0.7, 'Focal Yr 6'], [1, 'Yr 8']],
+            ticks: [[0, '0', 'below'], [0.35, 'Yr 3', 'below'], [0.70, 'Focal Yr 6', 'above'], [1, 'Yr 8', 'below']],
             arrows: [
-              { frac: 0.35, dir: 'up', len: 78, label: '500', color: 'k', sub: '+6 per.' },
-              { frac: 0.7, dir: 'down', len: 95, label: 'X = ?', color: 'a' },
-              { frac: 1, dir: 'up', len: 98, label: '800', color: 's', sub: '−4 per.' }
+              { frac: 0.35, dir: 'up', len: 76, label: 'P500', color: 'k' },
+              { frac: 0.70, dir: 'down', len: 94, label: revealed ? 'X = P1,360.68' : 'X = ?', color: 'a' },
+              { frac: 1, dir: 'up', len: 96, label: 'P800', color: 's', anchor: 'end', ox: 10 }
             ],
-            note: '14% semi-annual → i = 7% per period'
+            arcs: [
+              { from: 0.36, to: 0.69, side: 'top', label: '+6 periods', color: 's' },
+              { from: 0.99, to: 0.71, side: 'top', label: '−4 periods', color: 'a' }
+            ],
+            note: '14% compounded semi-annually (i = 7% / period)'
           })
         };
 
       case 'rs1-035': {
-        const ox = 280, oy = 200, sc = 42;
+        if (revealed) {
+          const ox = 300, oy = 204, sc = 42;
+          return {
+            label: 'Conic · Hyperbola', color: p.accent,
+            svg: wrap(
+              axes(ox, oy, 76, 524, 58, 350) +
+              curve(x => [x, 7 / (3 * x)], 0.72, 4.2, 50, x => ox + x * sc, y => oy - y * sc, p.accent, 2.8) +
+              curve(x => [x, 7 / (3 * x)], -4.2, -0.72, 50, x => ox + x * sc, y => oy - y * sc, p.accent, 2.8) +
+              pill(436, 98, '3xy = 7 (Hyperbola)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
+              pill(300, 382, 'B² − 4AC = 9 > 0  →  Hyperbola', { size: 12, h: 28 })
+            )
+          };
+        }
         return {
-          label: 'Hyperbola Conic', color: p.accent,
+          label: 'Conic Classification', color: p.accent,
           svg: wrap(
-            axes(ox, oy, 75, 485, 50, 350) +
-            curve(x => [x, 7 / (3 * x)], 0.72, 4.2, 50, x => ox + x * sc, y => oy - y * sc, p.accent, 2.8) +
-            curve(x => [x, 7 / (3 * x)], -4.2, -0.72, 50, x => ox + x * sc, y => oy - y * sc, p.accent, 2.8) +
-            mono(395, 115, '3xy = 7', p.accent, 15) +
-            mono(165, 325, 'B² − 4AC = 9 > 0', p.muted, 12.5)
+            box(58, 126, 210, 88, 'x² + y² − 6x = 0', { sub: 'Given: Circle', border: p.sage, fill: p.sageSoft, color: p.sage }) +
+            box(332, 126, 210, 88, '3xy = 7', { sub: 'Classify conic = ?', border: p.accent, fill: p.accentSoft, color: p.accent, size: 17 }) +
+            pill(300, 294, 'General form: Ax² + Bxy + Cy² + Dx + Ey + F = 0', { size: 11.5, h: 30 }) +
+            pill(300, 344, 'Check discriminant  Δ = B² − 4AC', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
       }
 
       case 'rs1-036':
         return {
-          label: 'Bank Discount', color: p.ochre,
+          label: 'Cash Flow · Bank Discount', color: p.ochre,
           svg: cashFlow({
-            ticks: [[0, 't = 0'], [1, 't = 1 yr']],
+            ticks: [[0, 't = 0', 'below'], [1, 't = 1 yr', 'above']],
             arrows: [
-              { frac: 0, dir: 'up', len: 88, label: 'P = 1,850', color: 's', sub: 'D = 150 upfront' },
-              { frac: 1, dir: 'down', len: 105, label: 'F = 2,000', color: 'a' }
+              { frac: 0, dir: 'up', len: 88, label: 'Cash P = P1,850', color: 's', anchor: 'start', ox: -10 },
+              { frac: 1, dir: 'down', len: 102, label: 'Repay F = P2,000', color: 'a', anchor: 'end', ox: 10 }
             ],
-            note: 'Discount rate d = D / F = 150 / 2000 = 7.50%'
+            arcs: [{ from: 0.96, to: 0.04, side: 'top', label: revealed ? 'Discount d = 7.50%' : 'Discount rate d = ?', color: 'a' }],
+            note: 'Discount D = F − P deducted upfront · d = D / F'
           })
         };
 
       case 'rs1-037':
         return {
-          label: 'Cash Price', color: p.sage,
+          label: 'Cash Flow · Cash Price', color: p.sage,
           svg: cashFlow({
-            ticks: [[0, '0'], [0.2, '1'], [0.4, '2'], [0.65, '...'], [1, '60 mo']],
+            ticks: [[0, '0', 'below'], [0.20, '1', 'above'], [0.40, '2', 'above'], [0.66, '...', 'above'], [1, '60 mo', 'above']],
             arrows: [
-              { frac: 0, dir: 'down', len: 82, label: 'DP = 40k', color: 'a' },
-              { frac: 0.2, dir: 'down', len: 52, color: 'k' },
-              { frac: 0.4, dir: 'down', len: 52, color: 'k' },
-              { frac: 1, dir: 'down', len: 52, label: '5k/mo', color: 'k' },
-              { frac: 0, dir: 'up', len: 96, label: 'CP = ?', color: 's' }
+              { frac: 0, dir: 'up', len: 104, label: revealed ? 'CP = P264,775.19' : 'Cash Price = ?', color: 's', dashed: true, anchor: 'start', ox: -10 },
+              { frac: 0, dir: 'down', len: 74, label: 'DP = P40,000', color: 'a', anchor: 'start', ox: -10 },
+              { frac: 0.20, dir: 'down', len: 52, color: 'k' },
+              { frac: 0.40, dir: 'down', len: 52, color: 'k' },
+              { frac: 1, dir: 'down', len: 52, label: 'P5,000/mo', color: 'k', anchor: 'end', ox: 10 }
             ],
-            note: '12% monthly → i = 1%, n = 60 months'
+            note: '12% compounded monthly · 5 yrs → i = 1%, n = 60'
           })
         };
 
@@ -722,18 +1270,17 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Escribed Circle', color: p.accent,
           svg: wrap(
-            // Extended rays from vertex B through A and C
-            `<line x1="70" y1="200" x2="470" y2="78" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
-             <line x1="70" y1="200" x2="470" y2="322" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
-             <polygon points="70,200 225,153 238,251" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
-             <circle cx="332" cy="200" r="88" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.6"/>
-             <line x1="332" y1="200" x2="232" y2="200" stroke="${p.accent}" stroke-width="2.6"/>
-             <circle cx="332" cy="200" r="4" fill="${p.accent}"/>` +
-            mono(142, 162, 'a = 30', p.stroke, 12.5) +
-            mono(145, 248, 'c = 40', p.stroke, 12.5) +
-            mono(210, 212, 'b=35', p.accent, 12, 'end') +
-            mono(288, 190, 'r_b', p.accent, 14) +
-            mono(355, 224, 'C = 2πr_b', p.sage, 13)
+            `<line x1="72" y1="204" x2="508" y2="74" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
+             <line x1="72" y1="204" x2="508" y2="334" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
+             <polygon points="72,204 240,154 252,258" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
+             <circle cx="354" cy="204" r="94" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.8" class="prob-anim-pulse"/>
+             <line x1="354" y1="204" x2="246" y2="204" stroke="${p.accent}" stroke-width="2.6"/>
+             <circle cx="354" cy="204" r="4.5" fill="${p.accent}"/>` +
+            mono(146, 162, 'a = 30', p.stroke, 12.5) +
+            mono(148, 254, 'c = 40', p.stroke, 12.5) +
+            mono(222, 214, 'b=35', p.accent, 12, 'end') +
+            mono(302, 194, 'r_b', p.accent, 13.5) +
+            pill(300, 376, revealed ? 'Excircle Perimeter C = 182.51 cm' : 'Find Perimeter (Circumference) of Excircle = ?', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 28 })
           )
         };
 
@@ -741,77 +1288,54 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Extension Ladder', color: p.accent,
           svg: wrap(
-            `<line x1="165" y1="60" x2="165" y2="335" stroke="${p.stroke}" stroke-width="3"/>
-             <line x1="140" y1="335" x2="440" y2="335" stroke="${p.stroke}" stroke-width="2.4"/>
-             <line x1="345" y1="335" x2="165" y2="175" stroke="${p.muted}" stroke-width="2.6" stroke-dasharray="7 5"/>
-             <line x1="345" y1="335" x2="165" y2="95" stroke="${p.accent}" stroke-width="3.2"/>` +
-            arrow(140, 175, 140, 95, 's', 2.2) +
-            mono(130, 140, '+2 m', p.sage, 13, 'end') +
-            mono(130, 260, 'h₁=4m', p.muted, 12, 'end') +
-            mono(255, 358, '3 m (fixed)', p.stroke, 13) +
-            mono(245, 275, '5 m', p.muted, 13) +
-            mono(285, 195, '5 + ΔL', p.accent, 14, 'start')
+            `<line x1="176" y1="68" x2="176" y2="338" stroke="${p.stroke}" stroke-width="3.2"/>
+             <line x1="145" y1="338" x2="465" y2="338" stroke="${p.stroke}" stroke-width="2.4"/>
+             <line x1="364" y1="338" x2="176" y2="180" stroke="${p.muted}" stroke-width="2.6" stroke-dasharray="7 5"/>
+             <line x1="364" y1="338" x2="176" y2="96" stroke="${p.accent}" stroke-width="3.4"/>` +
+            arrow(146, 180, 146, 98, 's', 2.4) +
+            mono(136, 142, '+2 m', p.sage, 13, 'end') +
+            mono(136, 264, 'h₁', p.muted, 13, 'end') +
+            mono(270, 362, '3 m (base fixed)', p.stroke, 12.5) +
+            mono(258, 278, '5 m', p.muted, 13) +
+            pill(398, 174, revealed ? 'ΔL = 1.71 m' : '5 m + ΔL (?)', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 })
           )
         };
 
       case 'rs1-040': {
-        let s = '';
+        let inner = '';
         for (let i = 0; i < 5; i++) {
-          const x = 80 + i * 82, bh = 85 + i * 28, y = 325 - bh;
+          const x = 86 + i * 88, bh = 80 + i * 28, y = 312 - bh;
           const hl = i === 1 || i === 4;
-          s += `<rect x="${x}" y="${y}" width="64" height="${bh}" rx="6" fill="${hl ? p.accentSoft : p.well}" stroke="${hl ? p.accent : p.stroke}" stroke-width="${hl ? 2.2 : 1.6}"/>`;
-          s += mono(x + 32, 346, `L${i + 1}`, hl ? p.accent : p.muted, 13);
+          inner += `<rect x="${x}" y="${y}" width="66" height="${bh}" rx="7" fill="${hl ? p.accentSoft : p.well}" stroke="${hl ? p.accent : p.stroke}" stroke-width="${hl ? 2.2 : 1.6}"/>`;
+          inner += mono(x + 33, 334, `L${i + 1}`, hl ? p.accent : p.muted, 13);
         }
-        s += `<line x1="194" y1="212" x2="472" y2="212" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-          arrow(490, 128, 490, 212, 'a', 2.2) +
-          mono(498, 174, '−3k', p.accent, 13, 'start') +
-          mono(280, 75, '+5% each level (3 steps L2 → L5)', p.muted, 13);
-        return { label: 'Geometric Steps', color: p.accent, svg: wrap(s) };
-      }
-
-      case 'rs1-041': {
-        let balls = '';
-        const coords = [
-          [220, 165], [305, 165], [220, 250], [305, 250],
-          [252, 135], [337, 135], [252, 220], [337, 220]
-        ];
-        coords.forEach(([x, y], i) => {
-          const back = i >= 4;
-          balls += `<circle cx="${x}" cy="${y}" r="40" fill="${back ? p.well : p.accentSoft}" stroke="${back ? p.muted : p.accent}" stroke-width="${back ? 1.4 : 2}" ${back ? 'stroke-dasharray="4 3"' : ''}/>`;
-        });
-        return {
-          label: '3D Packing', color: p.accent,
-          svg: wrap(
-            `<rect x="210" y="95" width="170" height="170" fill="${p.sageSoft}" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-            balls +
-            `<rect x="178" y="125" width="170" height="170" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
-             <line x1="178" y1="125" x2="210" y2="95" stroke="${p.stroke}" stroke-width="2"/>
-             <line x1="348" y1="125" x2="380" y2="95" stroke="${p.stroke}" stroke-width="2"/>
-             <line x1="348" y1="295" x2="380" y2="265" stroke="${p.stroke}" stroke-width="2"/>` +
-            mono(263, 322, '60 mm cube · 8 marbles (r = 15 mm)', p.stroke, 13) +
-            mono(263, 344, 'Shaded void = Water Volume', p.sage, 12.5)
-          )
-        };
+        inner += `<line x1="206" y1="204" x2="504" y2="204" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`
+          + arrow(522, 120, 522, 204, 'a', 2.4)
+          + mono(530, 166, '−3k', p.accent, 13, 'start')
+          + pill(300, 74, '+5% each tier · L5 → L2 reduction = P3,000/mo', { size: 11.5, h: 28 })
+          + pill(300, 382, revealed ? 'Present Salary (L5) = P22,032.50/mo' : 'Present Salary (L5) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 });
+        return { label: 'Cash Flow · Salary Tiers', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-042': {
-        const sx = t => 80 + t * 650, sy = v => 330 - v * 9.5;
+        const sx = t => 86 + t * 680, sy = v => 326 - v * 9.3;
         const vfn = t => 12 * (t ** 4) + 7 / t;
-        let area = `M ${sx(0.3).toFixed(1)},330 `;
+        let area = `M ${sx(0.3).toFixed(1)},326 `;
         for (let i = 0; i <= 30; i++) {
           const t = 0.3 + 0.2 * i / 30;
           area += `L ${sx(t).toFixed(1)},${sy(vfn(t)).toFixed(1)} `;
         }
-        area += `L ${sx(0.5).toFixed(1)},330 Z`;
+        area += `L ${sx(0.5).toFixed(1)},326 Z`;
         return {
           label: 'Velocity Integral', color: p.accent,
           svg: wrap(
             `<path d="${area}" fill="url(#${hid})"/>` +
-            axes(80, 330, 60, 495, 65, 350, 't (s)', 'v') +
-            curve(t => [t, vfn(t)], 0.24, 0.62, 50, sx, sy, p.accent, 2.6) +
-            mono(sx(0.3), 352, '0.3', p.stroke, 13) + mono(sx(0.5), 352, '0.5', p.stroke, 13) +
-            mono(355, 115, 'v = 12t⁴ + 7/t', p.accent, 13.5) +
-            mono(340, 260, 'Area = s = 3.64 cm', p.stroke, 13)
+            axes(86, 326, 62, 530, 68, 350, 't (s)', 'v') +
+            curve(t => [t, vfn(t)], 0.24, 0.62, 50, sx, sy, p.accent, 2.7) +
+            mono(sx(0.3), 350, '0.3 s', p.stroke, 12.5) +
+            mono(sx(0.5), 350, '0.5 s', p.stroke, 12.5) +
+            pill(410, 102, 'v(t) = 12t⁴ + 7/t', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 }) +
+            pill(360, 256, revealed ? 'Distance s = 3.64 cm' : 'Area = Distance s = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 28 })
           )
         };
       }
@@ -820,50 +1344,62 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Age Timeline', color: p.accent,
           svg: wrap(
-            `<line x1="65" y1="205" x2="495" y2="205" stroke="${p.stroke}" stroke-width="2.2"/>` +
-            box(52, 115, 112, 58, 't = −5 yr', { sub: 'F = 3S' }) +
-            box(195, 115, 100, 58, 'Now', { sub: 'S = 20', border: p.sage, fill: p.sageSoft, color: p.sage }) +
-            box(320, 115, 106, 58, 't = +10 yr', { sub: 'F = 2S' }) +
-            box(442, 232, 92, 58, '+15 yr', { sub: 'S = 35', border: p.accent, fill: p.accentSoft, color: p.accent }) +
-            arrow(245, 205, 488, 230, 'a', 2, true)
+            `<line x1="58" y1="210" x2="542" y2="210" stroke="${p.stroke}" stroke-width="2.2"/>` +
+            box(44, 114, 122, 62, '−5 yrs', { sub: 'F = 3 × Son' }) +
+            box(224, 114, 110, 62, 'Now', { sub: 'F, S', border: p.sage, fill: p.sageSoft, color: p.sage }) +
+            box(392, 114, 126, 62, '+10 yrs', { sub: 'F = 2 × Son' }) +
+            arrow(279, 212, 464, 260, 'a', 2.2, true) +
+            box(382, 264, 166, 62, revealed ? 'Son = 35 yrs' : 'Son (+15 yrs) = ?', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: 'S + 15' })
           )
         };
 
       case 'rs1-044':
         return {
-          label: 'Angles of Elevation', color: p.accent,
+          label: 'Two Towers · Elevation', color: p.accent,
           svg: wrap(
-            `<line x1="65" y1="335" x2="495" y2="335" stroke="${p.stroke}" stroke-width="2.4"/>
-             <rect x="115" y="245" width="30" height="90" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
-             <rect x="400" y="80" width="34" height="255" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
-             <line x1="145" y1="245" x2="400" y2="245" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
-             <line x1="145" y1="245" x2="400" y2="80" stroke="${p.accent}" stroke-width="2.4"/>
-             <line x1="400" y1="335" x2="145" y2="245" stroke="${p.sage}" stroke-width="2.4"/>` +
-            mono(102, 295, 'h=?', p.accent, 14, 'end') +
-            mono(448, 210, '140 m', p.stroke, 13.5, 'start') +
-            mono(215, 228, '46°', p.accent, 14) +
-            mono(340, 322, '28°', p.sage, 14) +
-            mono(272, 358, 'd', p.muted, 14)
+            `<line x1="66" y1="336" x2="534" y2="336" stroke="${p.stroke}" stroke-width="2.4"/>
+             <rect x="116" y="246" width="34" height="90" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
+             <rect x="424" y="84" width="38" height="252" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
+             <line x1="150" y1="246" x2="424" y2="246" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
+             <line x1="150" y1="246" x2="424" y2="84" stroke="${p.accent}" stroke-width="2.6"/>
+             <line x1="424" y1="336" x2="150" y2="246" stroke="${p.sage}" stroke-width="2.6"/>
+             <path d="M 206,246 A 56,56 0 0 0 198,218" fill="none" stroke="${p.accent}" stroke-width="2.2"/>
+             <path d="M 366,336 A 58,58 0 0 1 372,319" fill="none" stroke="${p.sage}" stroke-width="2.2"/>` +
+            mono(102, 294, revealed ? '47.5 m' : 'h = ?', p.accent, 14, 'end') +
+            mono(476, 214, '140 m', p.stroke, 13.5, 'start') +
+            mono(222, 232, '46°', p.accent, 13.5) +
+            mono(350, 324, '28°', p.sage, 13.5) +
+            mono(288, 362, 'level ground distance d', p.muted, 12.5)
           )
         };
 
       case 'rs1-045': {
-        const sx = x => 280 + x * 46, sy = y => 235 - y * 24;
+        const sx = x => 300 + x * 46, sy = y => 238 - y * 24;
         const yPos = x => Math.sqrt((3 * x * x + 4 * x + 25) / 2);
         return {
-          label: 'Tangent Line', color: p.accent,
+          label: 'Tangent to Hyperbola', color: p.accent,
           svg: wrap(
-            axes(280, 235, 75, 485, 50, 355) +
+            axes(300, 238, 74, 526, 62, 356) +
             curve(x => [x, yPos(x)], -3.5, 3.2, 60, sx, sy, p.stroke, 2.4) +
             curve(x => [x, -yPos(x)], -3.5, 3.2, 60, sx, sy, p.muted, 1.8, true) +
-            curve(x => [x, 4 + (5 / 8) * (x - 1)], -3.2, 3.5, 20, sx, sy, p.accent, 2.6) +
-            `<circle cx="${sx(1)}" cy="${sy(4)}" r="5.5" fill="${p.accent}"/>` +
-            mono(sx(1) + 12, sy(4) - 10, 'P(1, 4) · m = 5/8', p.accent, 13, 'start')
+            curve(x => [x, 4 + (5 / 8) * (x - 1)], -3.2, 3.5, 20, sx, sy, p.accent, 2.7) +
+            `<circle cx="${sx(1)}" cy="${sy(4)}" r="6" fill="${p.accent}" class="prob-anim-pulse"/>` +
+            pill(sx(1) + 72, sy(4) - 22, 'P(1, 4)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
+            pill(300, 386, revealed ? 'Tangent: 5x − 8y + 27 = 0' : '3x² − 2y² + 4x + 25 = 0 · Tangent at P(1, 4) = ?', { size: 11.5, h: 28 })
           )
         };
       }
 
-      // ==================== ELEMENTS & THEORIES (46–99) ====================
+      default:
+        return null;
+    }
+  }
+
+  // ==================== ELEMENTS & THEORIES DIAGRAMS (#46–#99 — STEP 3 REWORK NEXT) ====================
+  function buildElements(id, p) {
+    const h = makeHelpers(id, p);
+    const { hid, wrap, txt, mono, math, box, arrow, axes, curve, cashFlow } = h;
+    switch (id) {
       case 'rs1-046':
         return {
           label: 'Liquidity Ratio', color: p.sage,
@@ -1568,26 +2104,40 @@ window.ProblemDiagrams = (() => {
           )
         };
 
-      // rs1-100 intentionally returns null so ProblemStage uses the live interactive 3D Torus Canvas!
+
       default:
         return null;
     }
   }
 
+  function has3D(prob) {
+    return !!(prob && prob.id && CUSTOM_3D_IDS.has(prob.id));
+  }
+
   function has(prob) {
     if (!prob || !prob.id) return false;
-    if (prob.id === 'rs1-100') return false;
+    if (prob.id === 'rs1-100' || CUSTOM_3D_IDS.has(prob.id)) return false;
     return /^rs1-(0[0-9]{2})$/.test(prob.id);
   }
 
-  function render(prob, containerEl) {
+  function render(prob, containerEl, opts = {}) {
     if (!prob || !containerEl) return null;
     const p = getPal();
-    const res = buildDiagram(prob.id, p);
+    const revealed = !!(opts && opts.revealed);
+    const res = buildComputational(prob.id, p, revealed) || buildElements(prob.id, p, revealed);
     if (!res) return null;
     containerEl.innerHTML = res.svg;
     return { label: res.label, color: res.color };
   }
 
-  return { has, render };
+  return {
+    has,
+    has3D,
+    render,
+    start3D: (prob, canvasEl, opts = {}) => EngineProb3D.start(prob && prob.id, canvasEl, !!(opts && opts.revealed)),
+    stop3D: () => EngineProb3D.stop(),
+    is3DActive: () => EngineProb3D.isActive(),
+    toggle3DRotate: () => EngineProb3D.toggleAutoRotate(),
+    reset3D: () => EngineProb3D.reset()
+  };
 })();

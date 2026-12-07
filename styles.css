@@ -1567,3 +1567,39 @@ body[data-screen="problems"] #installBtn {
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* ==================== PROBLEM DIAGRAM ANIMATIONS ==================== */
+@keyframes probDashFlow {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes probSoftPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes probBeamSweep {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.prob-anim-flow {
+  animation: probDashFlow 1.8s linear infinite;
+}
+
+.prob-anim-pulse {
+  animation: probSoftPulse 1.8s ease-in-out infinite;
+}
+
+.prob-anim-beam {
+  animation: probBeamSweep 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prob-anim-flow,
+  .prob-anim-pulse,
+  .prob-anim-beam {
+    animation: none !important;
+  }
+}
