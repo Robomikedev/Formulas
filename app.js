@@ -1577,7 +1577,12 @@ let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
 let masteredIds = new Set();        // Formulas Mastered Pool
-let problemMasteredIds = new Set(); // Problems Mastered Pool
+let problemSets = [];               // Custom Exam Sets (per-set isolated progress)
+let draftSetType = 'all';
+let draftSetTopic = 'all';
+let draftSetCount = '20';           // '10' | '20' | '30' | '50' | 'all'
+let draftSetMode = 'quiz';          // 'quiz' | 'practice'
+let draftSetShuffle = true;
 let baseDeckCount = ALL_SLIDES.length;
 let shuffleMode = false;
 let activeDetailTab = 'vars';
@@ -1652,6 +1657,17 @@ const homeProblemSearch = document.getElementById('homeProblemSearch');
 const homeProbTypeChips = document.getElementById('homeProbTypeChips');
 const homeProbTopicSelect = document.getElementById('homeProbTopicSelect');
 const homeProbList = document.getElementById('homeProbList');
+const homeProbSetsList = document.getElementById('homeProbSetsList');
+const openCreateSetBtn = document.getElementById('openCreateSetBtn');
+const createSetModal = document.getElementById('createSetModal');
+const closeCreateSetBtn = document.getElementById('closeCreateSetBtn');
+const setNameInput = document.getElementById('setNameInput');
+const setTypeChips = document.getElementById('setTypeChips');
+const setTopicSelect = document.getElementById('setTopicSelect');
+const setAvailCount = document.getElementById('setAvailCount');
+const setCountChips = document.getElementById('setCountChips');
+const setShuffleBtn = document.getElementById('setShuffleBtn');
+const createSetSubmitBtn = document.getElementById('createSetSubmitBtn');
 const homeProbModePracticeBtn = document.getElementById('homeProbModePracticeBtn');
 const homeProbModeQuizBtn = document.getElementById('homeProbModeQuizBtn');
 const homeProbShuffleBtn = document.getElementById('homeProbShuffleBtn');
@@ -1699,33 +1715,93 @@ function getValidProblemIdSet() {
   return new Set(getAllSubjectProblems('all').map(p => p.id));
 }
 
-function loadProblemProgress() {
+function loadProblemSets() {
   const valid = getValidProblemIdSet();
   try {
-    const rawOk = localStorage.getItem('problems-mastered');
-    if (rawOk) {
-      const arr = JSON.parse(rawOk);
-      if (Array.isArray(arr)) {
-        const cleaned = arr.filter(id => valid.has(id));
-        problemMasteredIds = new Set(cleaned);
-        if (cleaned.length !== arr.length) saveProblemMastered();
+    const raw = localStorage.getItem('problem-sets');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        problemSets = parsed
+          .filter(s => s && typeof s.id === 'string' && Array.isArray(s.ids))
+          .map(s => {
+            const cleanIds = s.ids.filter(id => valid.has(id));
+            const cleanAns = {};
+            if (s.answers && typeof s.answers === 'object') {
+              cleanIds.forEach(id => {
+                if (s.answers[id]) cleanAns[id] = s.answers[id];
+              });
+            }
+            return {
+              id: s.id,
+              name: String(s.name || 'Exam Set'),
+              subject: s.subject || 'math',
+              mode: s.mode === 'practice' ? 'practice' : 'quiz',
+              ids: cleanIds,
+              answers: cleanAns,
+              currentIndex: Math.max(0, Math.min(Math.max(0, cleanIds.length - 1), Number(s.currentIndex) || 0)),
+              createdAt: Number(s.createdAt) || Date.now()
+            };
+          })
+          .filter(s => s.ids.length > 0);
       }
     }
-  } catch (e) {}
-}
-
-function saveProblemMastered() {
-  try { localStorage.setItem('problems-mastered', JSON.stringify([...problemMasteredIds])); } catch (e) {}
-}
-
-function recordProblemResult(probId, isCorrect) {
-  if (!probId) return;
-  if (isCorrect) {
-    problemMasteredIds.add(probId);
-    saveProblemMastered();
+  } catch (e) {
+    problemSets = [];
   }
+}
+
+function saveProblemSets() {
+  try { localStorage.setItem('problem-sets', JSON.stringify(problemSets)); } catch (e) {}
+}
+
+function getProblemSetById(setId) {
+  return problemSets.find(s => s.id === setId) || null;
+}
+
+function deleteProblemSet(setId) {
+  problemSets = problemSets.filter(s => s.id !== setId);
+  saveProblemSets();
   if (currentScreen === 'home') renderHomeProblemsPane();
 }
+
+function updateProblemSetProgress(setId, currentIdx, answersObj) {
+  const s = getProblemSetById(setId);
+  if (!s) return;
+  if (Number.isInteger(currentIdx)) {
+    s.currentIndex = Math.max(0, Math.min(Math.max(0, s.ids.length - 1), currentIdx));
+  }
+  if (answersObj && typeof answersObj === 'object') {
+    s.answers = answersObj;
+  }
+  saveProblemSets();
+}
+
+function resetProblemSet(setId) {
+  const s = getProblemSetById(setId);
+  if (!s) return;
+  s.answers = {};
+  s.currentIndex = 0;
+  saveProblemSets();
+  if (currentScreen === 'home') renderHomeProblemsPane();
+}
+
+function openProblemSet(setId) {
+  const s = getProblemSetById(setId);
+  if (!s) return;
+  const map = new Map(getAllSubjectProblems('all').map(p => [p.id, p]));
+  const list = s.ids.map(id => map.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showProblemView(list, {
+    mode: s.mode,
+    startIndex: s.currentIndex || 0,
+    label: s.name,
+    setId: s.id,
+    initialAnswers: s.answers || {}
+  });
+}
+
+function recordProblemResult() {}
 
 const GEOMETRY_TOPIC_IDS = new Set([
   'triangles', 'quadrilaterals', 'polygons', 'circles',
@@ -2080,9 +2156,169 @@ function buildHomeGrid() {
   });
 }
 
+function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic) {
+  const all = getAllSubjectProblems(activeSubject);
+  return all.filter(p => {
+    const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
+    if (type === 'computational' && isElement) return false;
+    if (type === 'elements' && !isElement) return false;
+    if (topic !== 'all') {
+      if (!getProblemTopicGroup(p).includes(topic)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCreateSetModal() {
+  if (!createSetModal) return;
+  const allProbs = getAllSubjectProblems(activeSubject);
+
+  if (setTopicSelect) {
+    const topicSet = new Set();
+    allProbs.forEach(p => getProblemTopicGroup(p).forEach(g => topicSet.add(g)));
+    const topics = ['all', ...[...topicSet].sort()];
+    if (!topics.includes(draftSetTopic)) draftSetTopic = 'all';
+    setTopicSelect.innerHTML = topics.map(t => `<option value="${t}">${t === 'all' ? 'All Topics' : t}</option>`).join('');
+    setTopicSelect.value = draftSetTopic;
+  }
+
+  if (setTypeChips) {
+    setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.setType === draftSetType);
+    });
+  }
+
+  const avail = getSetCandidateProblems(draftSetType, draftSetTopic).length;
+  const desired = draftSetCount === 'all' ? avail : Math.min(avail, Number(draftSetCount) || 20);
+
+  if (setAvailCount) {
+    setAvailCount.textContent = `${avail} available`;
+  }
+
+  if (setCountChips) {
+    setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.setCount === draftSetCount);
+    });
+  }
+
+  createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.setMode === draftSetMode);
+  });
+
+  if (setShuffleBtn) {
+    setShuffleBtn.classList.toggle('is-active', draftSetShuffle);
+    setShuffleBtn.setAttribute('aria-pressed', String(draftSetShuffle));
+  }
+
+  if (createSetSubmitBtn) {
+    createSetSubmitBtn.textContent = `Create & Start (${desired})`;
+    createSetSubmitBtn.disabled = desired === 0;
+  }
+}
+
+function openCreateSetModal() {
+  if (!createSetModal) return;
+  draftSetType = homeProbType || 'all';
+  draftSetTopic = homeProbTopic || 'all';
+  draftSetCount = '20';
+  draftSetMode = 'quiz';
+  draftSetShuffle = true;
+  if (setNameInput) setNameInput.value = '';
+  renderCreateSetModal();
+  createSetModal.classList.remove('hidden');
+  createSetModal.classList.add('flex');
+}
+
+function closeCreateSetModal() {
+  if (!createSetModal) return;
+  createSetModal.classList.add('hidden');
+  createSetModal.classList.remove('flex');
+}
+
+function submitCreateSet() {
+  const candidates = getSetCandidateProblems(draftSetType, draftSetTopic);
+  if (!candidates.length) return;
+  const pool = draftSetShuffle ? shuffleArray(candidates) : candidates.slice();
+  const count = draftSetCount === 'all' ? pool.length : Math.min(pool.length, Number(draftSetCount) || 20);
+  const picked = pool.slice(0, count);
+
+  const customName = setNameInput ? setNameInput.value.trim() : '';
+  const typeLbl = draftSetType === 'computational' ? 'Computational' : draftSetType === 'elements' ? 'Elements' : 'Mixed';
+  const scopeLbl = draftSetTopic !== 'all' ? draftSetTopic : typeLbl;
+  const name = customName || `${scopeLbl} · ${picked.length}`;
+
+  const newSet = {
+    id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    name,
+    subject: activeSubject,
+    mode: draftSetMode,
+    ids: picked.map(p => p.id),
+    answers: {},
+    currentIndex: 0,
+    createdAt: Date.now()
+  };
+
+  problemSets.unshift(newSet);
+  saveProblemSets();
+  closeCreateSetModal();
+  openProblemSet(newSet.id);
+}
+
 function renderHomeProblemsPane() {
   if (!homeProblemsPane) return;
   const allProbs = getAllSubjectProblems(activeSubject);
+
+  // Render saved Exam Sets for active subject
+  if (homeProbSetsList) {
+    const subSets = problemSets.filter(s => (s.subject || 'math') === activeSubject);
+    if (subSets.length === 0) {
+      homeProbSetsList.classList.add('hidden');
+      homeProbSetsList.innerHTML = '';
+    } else {
+      homeProbSetsList.classList.remove('hidden');
+      homeProbSetsList.innerHTML = subSets.map(s => {
+        const total = s.ids.length;
+        const ansEntries = Object.values(s.answers || {});
+        const answered = ansEntries.length;
+        const correct = ansEntries.filter(a => a && a.isCorrect).length;
+        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+        const scorePart = answered > 0 ? ` · ${Math.round((correct / answered) * 100)}%` : '';
+        return `
+          <div data-open-set="${s.id}" class="exam-set-card" role="button" tabindex="0">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-bold truncate">${s.name}</span>
+                <span class="prob-mode-pill shrink-0">${s.mode}</span>
+              </div>
+              <div class="exam-set-bar-track">
+                <div class="exam-set-bar-fill" style="width:${pct}%"></div>
+              </div>
+              <p class="text-[11px] font-bold nb-muted tabular-nums">${answered} / ${total}${scorePart}</p>
+            </div>
+            <button type="button" data-del-set="${s.id}" class="exam-set-del" title="Delete Set" aria-label="Delete Set">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      homeProbSetsList.querySelectorAll('[data-open-set]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-del-set]')) return;
+          openProblemSet(card.dataset.openSet);
+        });
+      });
+      homeProbSetsList.querySelectorAll('[data-del-set]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteProblemSet(btn.dataset.delSet);
+        });
+      });
+    }
+  }
 
   // Populate compact topic dropdown dynamically from loaded problems
   if (homeProbTopicSelect) {
@@ -2112,19 +2348,14 @@ function renderHomeProblemsPane() {
         </div>
       `;
     } else {
-      homeProbList.innerHTML = matches.map(p => {
-        const isMastered = problemMasteredIds.has(p.id);
-        const dotClass = isMastered ? 'is-mastered' : '';
-        return `
+      homeProbList.innerHTML = matches.map(p => `
           <button type="button" data-open-prob="${p.id}" class="prob-list-row">
             <div class="min-w-0 flex-1 flex items-center gap-2.5">
-              <span class="prob-status-dot ${dotClass}"></span>
               <span class="text-xs font-bold font-mono nb-muted shrink-0">${p.title}</span>
               <p class="text-xs sm:text-sm font-medium truncate">${p.statement}</p>
             </div>
           </button>
-        `;
-      }).join('');
+        `).join('');
 
       homeProbList.querySelectorAll('[data-open-prob]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2167,11 +2398,9 @@ function renderHomeView() {
   if (homeProblemDockRow) homeProblemDockRow.classList.toggle('hidden', onFormulas);
   if (homeDrillKindBar) homeDrillKindBar.classList.toggle('hidden', !onFormulas || homeMode !== 'drill');
 
+  if (homeMasteryPill) homeMasteryPill.classList.toggle('hidden', !onFormulas);
+
   if (!onFormulas) {
-    if (homeMasteryPill) {
-      const solved = getAllSubjectProblems(activeSubject).filter(p => problemMasteredIds.has(p.id)).length;
-      homeMasteryPill.textContent = `${solved} solved`;
-    }
     renderHomeProblemsPane();
     return;
   }
@@ -3180,6 +3409,49 @@ if (homeProbTopicSelect) {
   });
 }
 
+if (openCreateSetBtn) openCreateSetBtn.addEventListener('click', openCreateSetModal);
+if (closeCreateSetBtn) closeCreateSetBtn.addEventListener('click', closeCreateSetModal);
+if (createSetModal) {
+  createSetModal.addEventListener('click', (e) => {
+    if (e.target === createSetModal) closeCreateSetModal();
+  });
+  createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      draftSetMode = btn.dataset.setMode;
+      renderCreateSetModal();
+    });
+  });
+}
+if (setTypeChips) {
+  setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      draftSetType = btn.dataset.setType;
+      renderCreateSetModal();
+    });
+  });
+}
+if (setTopicSelect) {
+  setTopicSelect.addEventListener('change', (e) => {
+    draftSetTopic = e.target.value;
+    renderCreateSetModal();
+  });
+}
+if (setCountChips) {
+  setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      draftSetCount = btn.dataset.setCount;
+      renderCreateSetModal();
+    });
+  });
+}
+if (setShuffleBtn) {
+  setShuffleBtn.addEventListener('click', () => {
+    draftSetShuffle = !draftSetShuffle;
+    renderCreateSetModal();
+  });
+}
+if (createSetSubmitBtn) createSetSubmitBtn.addEventListener('click', submitCreateSet);
+
 [homeProbModePracticeBtn, homeProbModeQuizBtn].forEach(btn => {
   if (!btn) return;
   btn.addEventListener('click', () => {
@@ -3402,6 +3674,7 @@ window.addEventListener('keydown', (e) => {
   const overviewOpen = !overviewModal.classList.contains('hidden');
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
+  const createSetOpen = createSetModal && !createSetModal.classList.contains('hidden');
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
   if (currentScreen === 'problems' && !isTyping) {
@@ -3412,11 +3685,12 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Escape') {
     if (isDetailSheetOpen()) { closeDetailSheet(); return; }
+    if (createSetOpen) { closeCreateSetModal(); return; }
     if (viewDoneOpen) { closeViewDoneModal(); return; }
     if (recallDoneOpen) { closeRecallSummary(); return; }
     if (overviewOpen) { closeOverview(); return; }
   }
-  if (isTyping || viewDoneOpen || recallDoneOpen) return;
+  if (isTyping || createSetOpen || viewDoneOpen || recallDoneOpen) return;
 
   if (currentScreen === 'home') {
     if (e.key === '/') {
@@ -3735,11 +4009,12 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadMasteredIds();
-  loadProblemProgress();
+  loadProblemSets();
   try {
     localStorage.removeItem('formulas-missed');
     localStorage.removeItem('formulas-review-queue');
     localStorage.removeItem('problems-missed');
+    localStorage.removeItem('problems-mastered');
   } catch (e) {}
 
   if (lastSavedSession) {
@@ -3778,6 +4053,9 @@ window.AppBridge = {
   openProblemsModal,
   showProblemView,
   recordProblemResult,
+  updateProblemSetProgress,
+  deleteProblemSet,
+  resetProblemSet,
   getMatchingProblemsCount: () => getMatchingProblems('selected').length,
   recordDrillResult(slideId, isCorrect) {
     if (isCorrect) {

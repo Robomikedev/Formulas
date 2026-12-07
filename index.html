@@ -131,6 +131,23 @@
 
         <!-- ==================== PROBLEMS SECTION ==================== -->
         <div id="homeProblemsPane" class="hidden space-y-3.5">
+          <!-- Custom Exam Sets -->
+          <div id="homeProbSetsSection" class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider nb-muted">Exam Sets</span>
+              <button id="openCreateSetBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>New Set</span>
+              </button>
+            </div>
+            <div id="homeProbSetsList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="border-t pt-3 space-y-3" style="border-color: var(--border-muted);">
+            <span class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Question Bank</span>
           <!-- Search Bar -->
           <div class="relative">
             <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -154,6 +171,7 @@
 
           <!-- Search & Filter Results -->
           <div id="homeProbList" class="space-y-2 pb-2"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -632,6 +650,82 @@
           <button id="viewDoneRestartBtn" type="button" class="nb-btn h-9 text-xs font-semibold">Restart</button>
           <button id="viewDoneHomeBtn" type="button" class="nb-btn h-9 text-xs font-semibold">Home</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE EXAM SET MODAL ==================== -->
+  <div id="createSetModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center nb-modal-backdrop p-0 sm:p-5">
+    <div class="nb-card w-full sm:max-w-md max-h-[90dvh] rounded-b-none sm:rounded-[12px] flex flex-col overflow-hidden anim-fade">
+      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
+        <h3 class="text-sm sm:text-base font-bold">New Exam Set</h3>
+        <button id="closeCreateSetBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="space-y-1.5">
+          <label for="setNameInput" class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Name (Optional)</label>
+          <input id="setNameInput" type="text" maxlength="48" placeholder="Auto-named from filters..." autocomplete="off" class="nb-input w-full h-9 px-3 text-xs sm:text-sm" />
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Type</span>
+          <div id="setTypeChips" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-set-type="all" class="subject-chip is-active">All</button>
+            <button type="button" data-set-type="computational" class="subject-chip">Computational</button>
+            <button type="button" data-set-type="elements" class="subject-chip">Elements</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="setTopicSelect" class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Topic</label>
+          <select id="setTopicSelect" class="nb-input w-full h-9 px-3 text-xs sm:text-sm font-semibold cursor-pointer">
+            <option value="all">All Topics</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider nb-muted">Questions</span>
+            <span id="setAvailCount" class="text-[11px] font-bold nb-muted tabular-nums">100 available</span>
+          </div>
+          <div id="setCountChips" class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-set-count="10" class="alt-tab h-9">10</button>
+            <button type="button" data-set-count="20" class="alt-tab h-9 is-active">20</button>
+            <button type="button" data-set-count="30" class="alt-tab h-9">30</button>
+            <button type="button" data-set-count="50" class="alt-tab h-9">50</button>
+            <button type="button" data-set-count="all" class="alt-tab h-9">All</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <div class="nb-seg inline-flex items-center" role="tablist" aria-label="Set Mode">
+            <button type="button" data-set-mode="quiz" class="nb-seg-btn is-active px-3 py-1.5 text-xs font-bold">Quiz</button>
+            <button type="button" data-set-mode="practice" class="nb-seg-btn px-3 py-1.5 text-xs font-bold">Practice</button>
+          </div>
+
+          <button id="setShuffleBtn" type="button" class="nb-btn is-active h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-pressed="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>Shuffle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topic-modal-footer px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-end gap-2" style="border-color: var(--border); background-color: var(--surface);">
+        <button id="createSetSubmitBtn" type="button" class="nb-btn-primary h-10 w-full px-4 text-xs sm:text-sm font-bold">
+          Create &amp; Start (20)
+        </button>
       </div>
     </div>
   </div>
