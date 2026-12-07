@@ -1860,12 +1860,35 @@ function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, onl
   return doShuffle ? shuffleArray(list) : list;
 }
 
+function getValidSlideIdSet() {
+  return new Set(ALL_SLIDES.map(s => s.id));
+}
+
+function getSubjectReviewIds(subject = activeSubject) {
+  const valid = window.FormulaRegistry
+    ? window.FormulaRegistry.getFormulas({ subjectId: subject })
+    : ALL_SLIDES;
+  return valid.filter(s => reviewQueue.has(s.id)).map(s => s.id);
+}
+
+function getSubjectFlaggedIds(subject = activeSubject) {
+  const valid = window.FormulaRegistry
+    ? window.FormulaRegistry.getFormulas({ subjectId: subject })
+    : ALL_SLIDES;
+  return valid.filter(s => flaggedIds.has(s.id)).map(s => s.id);
+}
+
 function loadFlaggedState() {
   try {
     const raw = localStorage.getItem('formulas-flagged');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) flaggedIds = new Set(parsed);
+      if (Array.isArray(parsed)) {
+        const validIds = getValidSlideIdSet();
+        const cleaned = parsed.filter(id => validIds.has(id));
+        flaggedIds = new Set(cleaned);
+        if (cleaned.length !== parsed.length) saveFlaggedState();
+      }
     }
   } catch (e) {}
 }
@@ -1881,7 +1904,12 @@ function loadReviewQueue() {
     const raw = localStorage.getItem('formulas-review-queue');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) reviewQueue = new Set(parsed);
+      if (Array.isArray(parsed)) {
+        const validIds = getValidSlideIdSet();
+        const cleaned = parsed.filter(id => validIds.has(id));
+        reviewQueue = new Set(cleaned);
+        if (cleaned.length !== parsed.length) saveReviewQueue();
+      }
     }
   } catch (e) {}
 }
@@ -1892,12 +1920,25 @@ function saveReviewQueue() {
   } catch (e) {}
 }
 
+function clearReviewQueue(subject = activeSubject) {
+  const ids = getSubjectReviewIds(subject);
+  if (!ids.length) return;
+  ids.forEach(id => reviewQueue.delete(id));
+  saveReviewQueue();
+  if (currentScreen === 'home') renderHomeView();
+}
+
 function loadMasteredIds() {
   try {
     const raw = localStorage.getItem('formulas-mastered');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) masteredIds = new Set(parsed);
+      if (Array.isArray(parsed)) {
+        const validIds = getValidSlideIdSet();
+        const cleaned = parsed.filter(id => validIds.has(id));
+        masteredIds = new Set(cleaned);
+        if (cleaned.length !== parsed.length) saveMasteredIds();
+      }
     }
   } catch (e) {}
 }
@@ -1924,7 +1965,6 @@ function saveSessionState() {
     localStorage.setItem('formulas-session', JSON.stringify(payload));
   } catch (e) {}
 }
-
 function updateTopicTriggerUI() {
   if (!topicTriggerLabel) return;
   const count = baseDeckCount;
@@ -2062,10 +2102,12 @@ function syncHeaderForScreen() {
     overviewBtnEl.classList.toggle('flex', !onDrill);
   }
 }
-function renderHomeView() {
-  if (!homeView || !window.FormulaRegistry) return;
+let builtHomeSubject = null;
 
-  // Subjects row
+function buildHomeGrid() {
+  if (!homeView || !window.FormulaRegistry) return;
+  builtHomeSubject = activeSubject;
+
   const subjects = window.FormulaRegistry.getSubjects();
   homeSubjectChips.innerHTML = subjects.map(sub => {
     const isPlanned = sub.status === 'planned';
@@ -2077,67 +2119,6 @@ function renderHomeView() {
     `;
   }).join('');
 
-  // Overall mastery counter
-  const subjectFormulas = window.FormulaRegistry.getFormulas({ subjectId: activeSubject });
-  const masteredCount = subjectFormulas.filter(f => masteredIds.has(f.id)).length;
-  if (homeMasteryPill) {
-    homeMasteryPill.textContent = `${masteredCount}/${subjectFormulas.length} mastered`;
-  }
-
-  // Compact Quick Row (Resume / Missed / Flagged)
-  const quickPills = [];
-  const resumeSlide = (lastSavedSession && lastSavedSession.slideId)
-    ? window.FormulaRegistry.getFormulaById(lastSavedSession.slideId)
-    : null;
-  if (resumeSlide) {
-    quickPills.push(`<button type="button" id="homeQuickResumeBtn" class="quick-pill">&#9654; Resume</button>`);
-  }
-  if (reviewQueue.size > 0) {
-    quickPills.push(`<button type="button" id="homeQuickReviewBtn" class="quick-pill is-accent">&#8634; Missed (${reviewQueue.size})</button>`);
-  }
-  if (flaggedIds.size > 0) {
-    quickPills.push(`<button type="button" id="homeQuickFlaggedBtn" class="quick-pill">&#9733; Flagged (${flaggedIds.size})</button>`);
-  }
-
-  if (homeQuickRow) {
-    if (quickPills.length > 0) {
-      homeQuickRow.innerHTML = quickPills.join('');
-      homeQuickRow.classList.remove('hidden');
-
-      const resBtn = document.getElementById('homeQuickResumeBtn');
-      if (resBtn) {
-        resBtn.addEventListener('click', () => {
-          if (!lastSavedSession) return;
-          studyMode = !!lastSavedSession.studyMode;
-          homeMode = studyMode ? 'recall' : 'view';
-          showSlideView();
-          applyDeckSelection({
-            topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics : [],
-            onlyFlagged: !!(lastSavedSession.flaggedOnly && flaggedIds.size > 0),
-            doShuffle: !!lastSavedSession.shuffle,
-            targetSlideId: lastSavedSession.slideId || null
-          });
-        });
-      }
-
-      const revBtn = document.getElementById('homeQuickReviewBtn');
-      if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
-
-      const flgBtn = document.getElementById('homeQuickFlaggedBtn');
-      if (flgBtn) {
-        flgBtn.addEventListener('click', () => {
-          studyMode = (homeMode === 'recall');
-          showSlideView();
-          applyDeckSelection({ topics: [], onlyFlagged: true, doShuffle: homeShuffle });
-        });
-      }
-    } else {
-      homeQuickRow.classList.add('hidden');
-      homeQuickRow.innerHTML = '';
-    }
-  }
-
-  // Visual Bento Topic Grid
   const topics = window.FormulaRegistry.getTopics(activeSubject);
   const grouped = new Map();
   topics.forEach(t => {
@@ -2153,14 +2134,10 @@ function renderHomeView() {
         <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">${groupName}</p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           ${items.map(t => {
-            const list = window.FormulaRegistry.getFormulas({ subjectId: activeSubject, topics: [t.id] });
-            const cnt = list.length;
-            const done = list.filter(f => masteredIds.has(f.id)).length;
-            const pct = cnt > 0 ? Math.round((done / cnt) * 100) : 0;
-            const selected = homeSelectedTopics.includes(t.id);
+            const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
             const vis = TOPIC_VISUALS[t.id] || { tint: 'tint-indigo', svg: '' };
             return `
-              <button type="button" data-home-topic="${t.id}" class="bento-card ${selected ? 'is-selected' : ''}">
+              <button type="button" data-home-topic="${t.id}" class="bento-card">
                 <div class="flex items-start justify-between gap-2 w-full">
                   <div class="bento-art ${vis.tint}">${vis.svg}</div>
                   <div class="bento-badge-row">
@@ -2173,7 +2150,7 @@ function renderHomeView() {
                 <div class="w-full space-y-1.5">
                   <p class="text-xs sm:text-sm font-bold leading-tight truncate">${t.name}</p>
                   <div class="bento-bar-track">
-                    <div class="bento-bar-fill" style="width:${pct}%"></div>
+                    <div class="bento-bar-fill" style="width:0%"></div>
                   </div>
                 </div>
               </button>
@@ -2196,6 +2173,104 @@ function renderHomeView() {
       renderHomeView();
     });
   });
+}
+
+function renderHomeView() {
+  if (!homeView || !window.FormulaRegistry) return;
+
+  if (builtHomeSubject !== activeSubject || !homeTopicGroups.children.length) {
+    buildHomeGrid();
+  }
+
+  // Overall mastery counter
+  const subjectFormulas = window.FormulaRegistry.getFormulas({ subjectId: activeSubject });
+  const masteredCount = subjectFormulas.filter(f => masteredIds.has(f.id)).length;
+  if (homeMasteryPill) {
+    homeMasteryPill.textContent = `${masteredCount}/${subjectFormulas.length} mastered`;
+  }
+
+  // Subject-scoped Quick Row (Resume / Missed with Clear / Flagged)
+  const quickPills = [];
+  const resumeSlide = (lastSavedSession && lastSavedSession.slideId)
+    ? window.FormulaRegistry.getFormulaById(lastSavedSession.slideId)
+    : null;
+  if (resumeSlide) {
+    quickPills.push(`<button type="button" id="homeQuickResumeBtn" class="quick-pill">&#9654; Resume</button>`);
+  }
+
+  const subReviewIds = getSubjectReviewIds(activeSubject);
+  if (subReviewIds.length > 0) {
+    quickPills.push(`
+      <div class="quick-pill-group">
+        <button type="button" id="homeQuickReviewBtn" class="quick-pill-main">&#8634; Missed (${subReviewIds.length})</button>
+        <button type="button" id="homeClearMissedBtn" class="quick-pill-clear" title="Clear Missed" aria-label="Clear Missed">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    `);
+  }
+
+  const subFlaggedIds = getSubjectFlaggedIds(activeSubject);
+  if (subFlaggedIds.length > 0) {
+    quickPills.push(`<button type="button" id="homeQuickFlaggedBtn" class="quick-pill">&#9733; Flagged (${subFlaggedIds.length})</button>`);
+  }
+
+  if (homeQuickRow) {
+    if (quickPills.length > 0) {
+      homeQuickRow.innerHTML = quickPills.join('');
+      homeQuickRow.classList.remove('hidden');
+
+      const resBtn = document.getElementById('homeQuickResumeBtn');
+      if (resBtn) {
+        resBtn.addEventListener('click', () => {
+          if (!lastSavedSession) return;
+          studyMode = !!lastSavedSession.studyMode;
+          homeMode = studyMode ? 'recall' : 'view';
+          showSlideView();
+          applyDeckSelection({
+            topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics : [],
+            onlyFlagged: !!(lastSavedSession.flaggedOnly && getSubjectFlaggedIds(activeSubject).length > 0),
+            doShuffle: !!lastSavedSession.shuffle,
+            targetSlideId: lastSavedSession.slideId || null
+          });
+        });
+      }
+
+      const revBtn = document.getElementById('homeQuickReviewBtn');
+      if (revBtn) revBtn.addEventListener('click', () => startReviewQueueSession());
+
+      const clearMissedBtn = document.getElementById('homeClearMissedBtn');
+      if (clearMissedBtn) clearMissedBtn.addEventListener('click', () => clearReviewQueue(activeSubject));
+
+      const flgBtn = document.getElementById('homeQuickFlaggedBtn');
+      if (flgBtn) {
+        flgBtn.addEventListener('click', () => {
+          studyMode = (homeMode === 'recall');
+          showSlideView();
+          applyDeckSelection({ topics: [], onlyFlagged: true, doShuffle: homeShuffle });
+        });
+      }
+    } else {
+      homeQuickRow.classList.add('hidden');
+      homeQuickRow.innerHTML = '';
+    }
+  }
+
+  // Patch Bento cards in-place (zero DOM teardown or layout jank)
+  const selectedSet = new Set(homeSelectedTopics);
+  homeTopicGroups.querySelectorAll('[data-home-topic]').forEach(btn => {
+    const id = btn.dataset.homeTopic;
+    btn.classList.toggle('is-selected', selectedSet.has(id));
+    const list = window.FormulaRegistry.getFormulas({ subjectId: activeSubject, topics: [id] });
+    const cnt = list.length;
+    const done = list.filter(f => masteredIds.has(f.id)).length;
+    const pct = cnt > 0 ? Math.round((done / cnt) * 100) : 0;
+    const fill = btn.querySelector('.bento-bar-fill');
+    if (fill) fill.style.width = `${pct}%`;
+  });
 
   if (homeSelectedLabel) {
     if (homeSelectedTopics.length > 0) {
@@ -2203,16 +2278,12 @@ function renderHomeView() {
       homeSelectedLabel.textContent = names;
       homeSelectedLabel.classList.remove('nb-muted');
       homeSelectedLabel.classList.add('nb-accent');
-      if (homeClearTopicsBtn) {
-        homeClearTopicsBtn.classList.remove('opacity-0', 'pointer-events-none');
-      }
+      if (homeClearTopicsBtn) homeClearTopicsBtn.classList.remove('opacity-0', 'pointer-events-none');
     } else {
       homeSelectedLabel.textContent = 'All topics';
       homeSelectedLabel.classList.add('nb-muted');
       homeSelectedLabel.classList.remove('nb-accent');
-      if (homeClearTopicsBtn) {
-        homeClearTopicsBtn.classList.add('opacity-0', 'pointer-events-none');
-      }
+      if (homeClearTopicsBtn) homeClearTopicsBtn.classList.add('opacity-0', 'pointer-events-none');
     }
   }
 
@@ -2250,7 +2321,6 @@ function renderHomeView() {
     homeSolveLabel.textContent = String(probCount);
   }
 }
-
 function showHomeView() {
   clearSpotlight(true);
   currentScreen = 'home';
@@ -2310,8 +2380,8 @@ function renderTopicPicker() {
     grouped.get(g).push(t);
   });
 
-  const flaggedCount = flaggedIds.size;
-  const reviewCount = reviewQueue.size;
+  const flaggedCount = getSubjectFlaggedIds(activeSubject).length;
+  const reviewCount = getSubjectReviewIds(activeSubject).length;
   let html = `
     <div>
       <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Quick Set</p>
@@ -2791,7 +2861,7 @@ function refreshCurrentSlideColors() {
   if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
 // ==================== RECALL MODE & REVIEW QUEUE ====================
-function updateStudyUI(statusMsg = '') {
+function updateStudyUI(statusMsg = '', syncNotes = true) {
   studyModeBtn.classList.toggle('is-active', studyMode);
   studyModeBtn.setAttribute('aria-pressed', String(studyMode));
 
@@ -2808,14 +2878,14 @@ function updateStudyUI(statusMsg = '') {
   studyProgressText.textContent = statusMsg ? `${baseText} · ${statusMsg}` : baseText;
 
   if (reviewQueuePill) {
-    const qSize = reviewQueue.size;
-    reviewQueuePill.textContent = `Review Set (${qSize})`;
+    const qSize = getSubjectReviewIds(activeSubject).length;
+    reviewQueuePill.textContent = `Missed (${qSize})`;
     reviewQueuePill.classList.toggle('hidden', qSize === 0 || inReviewQueueRound);
   }
 
-  const curSlide = filteredSlides[currentIndex];
-  if (curSlide) {
-    renderSlideNotes(curSlide);
+  if (syncNotes) {
+    const curSlide = filteredSlides[currentIndex];
+    if (curSlide) renderSlideNotes(curSlide);
   }
 }
 
@@ -2823,73 +2893,27 @@ function revealFormula() {
   if (!studyMode || isFormulaRevealed) return;
   isFormulaRevealed = true;
   haptic(8);
-  updateStudyUI();
+  updateStudyUI('', true);
 }
 
 function openRecallSummary() {
   if (!recallSummaryModal) return;
-  const reviewCount = reviewQueue.size;
+  const reviewCount = getSubjectReviewIds(activeSubject).length;
   summaryGotItCount.textContent = String(sessionMastered.size);
   summaryReviewCount.textContent = String(reviewCount);
 
   if (reviewCount > 0) {
-    summaryMessage.textContent = `You have ${reviewCount} formula${reviewCount === 1 ? '' : 's'} saved in your Review Set.`;
     summaryReviewMissedBtn.textContent = `Review Missed (${reviewCount})`;
     summaryReviewMissedBtn.classList.remove('hidden');
   } else {
-    summaryMessage.textContent = 'Clean sweep! Every formula in this round was answered correctly.';
     summaryReviewMissedBtn.classList.add('hidden');
   }
 
-  if (closeViewDoneBtn) closeViewDoneBtn.addEventListener('click', closeViewDoneModal);
-if (viewDoneModal) {
-  viewDoneModal.addEventListener('click', (e) => {
-    if (e.target === viewDoneModal) closeViewDoneModal();
-  });
-}
-if (viewDoneRecallBtn) {
-  viewDoneRecallBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    homeMode = 'recall';
-    studyMode = true;
-    sessionMastered.clear();
-    currentIndex = 0;
-    isFormulaRevealed = false;
-    renderSlide('fade');
-  });
-}
-if (viewDoneDrillBtn) {
-  viewDoneDrillBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    homeMode = 'drill';
-    showDrillView([...filteredSlides]);
-  });
-}
-if (viewDoneSolveBtn) {
-  viewDoneSolveBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    openProblemsModal();
-  });
-}
-if (viewDoneRestartBtn) {
-  viewDoneRestartBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    currentIndex = 0;
-    renderSlide('fade');
-  });
-}
-if (viewDoneHomeBtn) {
-  viewDoneHomeBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    showHomeView();
-  });
-}
-
-if (summarySolveBtn) {
+  if (summarySolveBtn) {
     const probCount = getMatchingProblems('selected').length;
     summarySolveBtn.textContent = probCount > 0
-      ? `Solve Tagged Problems (${probCount})`
-      : 'Open Practice Problems';
+      ? `Solve Problems (${probCount})`
+      : 'Solve Problems';
   }
 
   recallSummaryModal.classList.remove('hidden');
@@ -2921,25 +2945,22 @@ function closeViewDoneModal() {
 }
 
 function startReviewQueueSession() {
-  if (reviewQueue.size === 0) {
-    showToast('Review Set is empty');
-    return;
-  }
+  const ids = getSubjectReviewIds(activeSubject);
+  if (ids.length === 0) return;
   closeRecallSummary();
   showSlideView();
   studyMode = true;
   inReviewQueueRound = true;
   sessionMastered.clear();
-  const ids = [...reviewQueue];
-  filteredSlides = ALL_SLIDES.filter(s => ids.includes(s.id));
+  filteredSlides = window.FormulaRegistry
+    ? window.FormulaRegistry.getFormulas({ subjectId: activeSubject, ids })
+    : ALL_SLIDES.filter(s => ids.includes(s.id));
   if (shuffleMode) filteredSlides = shuffleArray(filteredSlides);
   baseDeckCount = filteredSlides.length;
   currentIndex = 0;
   isFormulaRevealed = false;
   updateTopicTriggerUI();
-  updateProblemsBadge();
   renderSlide('up');
-  showToast(`Reviewing ${baseDeckCount} missed formula${baseDeckCount === 1 ? '' : 's'}`);
 }
 
 function toggleStudyMode() {
@@ -2954,7 +2975,6 @@ function toggleStudyMode() {
   currentIndex = restoredIdx >= 0 ? restoredIdx : 0;
   isFormulaRevealed = !studyMode;
   renderSlide('fade');
-  showToast(studyMode ? 'Recall Mode: Tap to reveal' : 'View Mode');
 }
 
 function markReviewAgain() {
@@ -2968,7 +2988,6 @@ function markReviewAgain() {
   }
   reviewQueue.add(slide.id);
   saveReviewQueue();
-  showToast(`Saved to Review Set (${reviewQueue.size})`);
 
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
@@ -2997,7 +3016,6 @@ function markGotIt() {
     openRecallSummary();
   }
 }
-
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
   clearSpotlight(true);
@@ -3037,7 +3055,7 @@ function renderSlide(direction = 'fade') {
   slideTitle.textContent = slide.title;
   renderMath(slide);
   isFormulaRevealed = !studyMode;
-  updateStudyUI();
+  updateStudyUI('', false);
   updateFlagUI();
   saveSessionState();
 
@@ -3098,6 +3116,7 @@ const printSheetBtn = document.getElementById('printSheetBtn');
 let overviewMode = 'index';
 let overviewFilter = 'all';
 let overviewQuery = '';
+let qsObserver = null;
 
 function slideMatchesQuery(item, q) {
   if (!q) return true;
@@ -3141,11 +3160,11 @@ function jumpToSlideById(targetId) {
 
 function updateOverviewToolbarUI() {
   if (overviewModalTitle) {
-    overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Formula Index';
+    overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Index';
   }
   if (overviewModalSub) {
     overviewModalSub.textContent = overviewMode === 'sheet'
-      ? 'All diagrams and formulas on one page — click any card to open'
+      ? 'All diagrams and formulas on one page'
       : 'Search or jump directly to any slide';
   }
 
@@ -3163,28 +3182,73 @@ function updateOverviewToolbarUI() {
   }
 }
 
+function hydrateQuickSheetCard(card) {
+  if (!card || card.dataset.qsReady === '1') return;
+  card.dataset.qsReady = '1';
+  const id = card.dataset.jump;
+  const item = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : ALL_SLIDES.find(s => s.id === id);
+  if (!item) return;
+
+  const formulaEl = card.querySelector('[data-qs-formula]');
+  if (formulaEl) {
+    if (window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(item.latex, formulaEl, { displayMode: true, throwOnError: false });
+      } catch (e) {
+        formulaEl.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
+      }
+    } else {
+      formulaEl.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
+    }
+  }
+
+  const thumbBox = card.querySelector('[data-qs-thumb]');
+  if (thumbBox) {
+    if (item.category === '2d') {
+      thumbBox.innerHTML = get2DSVG(item.id);
+    } else {
+      const cv = document.createElement('canvas');
+      cv.className = 'w-full h-full block';
+      thumbBox.innerHTML = '';
+      thumbBox.appendChild(cv);
+      Engine3D.renderThumbnail(item.id, cv);
+    }
+  }
+}
+
+function hydrateAllQuickSheetCards() {
+  if (!overviewContent || overviewMode !== 'sheet') return;
+  overviewContent.querySelectorAll('.qs-card').forEach(hydrateQuickSheetCard);
+}
+
+window.addEventListener('beforeprint', hydrateAllQuickSheetCards);
+
 function renderOverviewContent() {
+  if (qsObserver) {
+    qsObserver.disconnect();
+    qsObserver = null;
+  }
+
   updateOverviewToolbarUI();
   const matches = getOverviewMatches();
   const currentSlideId = filteredSlides[currentIndex]?.id;
 
   if (overviewResultCount) {
-    overviewResultCount.textContent = `${matches.length} shown`;
+    overviewResultCount.textContent = String(matches.length);
   }
 
   if (matches.length === 0) {
     overviewContent.innerHTML = `
       <div class="py-12 text-center">
-        <p class="text-sm font-bold mb-1">No matching formulas</p>
-        <p class="text-xs nb-muted">Try a different keyword or switch the filter tab.</p>
+        <p class="text-sm font-bold mb-1">No matches</p>
       </div>
     `;
     return;
   }
 
   const groups = [
-    { label: '2D Plane Geometry', items: matches.filter(s => s.category === '2d') },
-    { label: '3D Solid Mensuration', items: matches.filter(s => s.category === '3d') }
+    { label: '2D', items: matches.filter(s => s.category === '2d') },
+    { label: '3D', items: matches.filter(s => s.category === '3d') }
   ].filter(g => g.items.length > 0);
 
   if (overviewMode === 'index') {
@@ -3214,6 +3278,7 @@ function renderOverviewContent() {
     return;
   }
 
+  // Lazy Quick Sheet: build lightweight DOM shells, hydrate visible cards via IntersectionObserver
   overviewContent.innerHTML = groups.map(group => `
     <div>
       <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-3">${group.label} (${group.items.length})</h4>
@@ -3222,13 +3287,9 @@ function renderOverviewContent() {
           const globalNum = ALL_SLIDES.indexOf(item) + 1;
           const isFlagged = flaggedIds.has(item.id);
           const badgeClass = item.category === '2d' ? 'nb-badge-2d' : 'nb-badge-3d';
-          const thumbHtml = item.category === '2d'
-            ? get2DSVG(item.id)
-            : `<canvas data-thumb-3d="${item.id}" class="w-full h-full block"></canvas>`;
-          const legendHtml = item.legend.map(([sym, desc]) => {
-            const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, item.id) : sym;
-            return `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${formatted}</span><span class="nb-muted">= ${desc}</span></span>`;
-          }).join('');
+          const legendHtml = item.legend.map(([sym, desc]) =>
+            `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${desc}</span></span>`
+          ).join('');
 
           return `
             <div data-jump="${item.id}" class="qs-card p-3 flex flex-col gap-2.5">
@@ -3238,18 +3299,16 @@ function renderOverviewContent() {
                   <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${item.category}</span>
                   <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
                 </div>
-                <button type="button" data-flag-id="${item.id}" title="Flag for Review" class="qs-flag-btn no-print shrink-0 ${isFlagged ? 'is-flagged' : ''}" aria-pressed="${isFlagged}">
+                <button type="button" data-flag-id="${item.id}" title="Flag" class="qs-flag-btn no-print shrink-0 ${isFlagged ? 'is-flagged' : ''}" aria-pressed="${isFlagged}">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                   </svg>
                 </button>
               </div>
               <div class="flex items-center gap-3">
-                <div class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden">
-                  ${thumbHtml}
-                </div>
+                <div data-qs-thumb class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden"></div>
                 <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-                  <div data-qs-formula="${item.id}" class="qs-formula overflow-x-auto py-0.5"></div>
+                  <div data-qs-formula="${item.id}" class="qs-formula overflow-x-auto py-0.5 min-h-[2rem]"></div>
                   <div class="text-[11px] leading-snug">${legendHtml}</div>
                 </div>
               </div>
@@ -3260,27 +3319,22 @@ function renderOverviewContent() {
     </div>
   `).join('');
 
-  overviewContent.querySelectorAll('[data-qs-formula]').forEach(el => {
-    const id = el.dataset.qsFormula;
-    const item = ALL_SLIDES.find(s => s.id === id);
-    if (!item) return;
-    if (window.katex && typeof window.katex.render === 'function') {
-      try {
-        window.katex.render(item.latex, el, { displayMode: true, throwOnError: false });
-      } catch (e) {
-        el.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
-      }
-    } else {
-      el.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
-    }
-    if (window.VarColors) window.VarColors.colorizeFormula(el, item.id);
-  });
+  const cards = [...overviewContent.querySelectorAll('.qs-card')];
+  if (typeof IntersectionObserver !== 'undefined') {
+    qsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          hydrateQuickSheetCard(entry.target);
+          qsObserver.unobserve(entry.target);
+        }
+      });
+    }, { root: overviewContent, rootMargin: '180px 0px' });
+    cards.forEach(card => qsObserver.observe(card));
+  } else {
+    cards.forEach(hydrateQuickSheetCard);
+  }
 
-  overviewContent.querySelectorAll('canvas[data-thumb-3d]').forEach(cv => {
-    Engine3D.renderThumbnail(cv.dataset.thumb3d, cv);
-  });
-
-  overviewContent.querySelectorAll('.qs-card').forEach(card => {
+  cards.forEach(card => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('.qs-flag-btn')) return;
       jumpToSlideById(card.dataset.jump);
@@ -3322,10 +3376,13 @@ function openOverview(mode = null, focusSearch = false) {
 }
 
 function closeOverview() {
+  if (qsObserver) {
+    qsObserver.disconnect();
+    qsObserver = null;
+  }
   overviewModal.classList.add('hidden');
   overviewModal.classList.remove('flex');
 }
-
 // ==================== THEME ====================
 function applyTheme(mode) {
   const html = document.documentElement;
@@ -3565,7 +3622,10 @@ document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
 });
 
 document.getElementById('overviewBtn').addEventListener('click', () => openOverview('index', false));
-if (printSheetBtn) printSheetBtn.addEventListener('click', () => window.print());
+if (printSheetBtn) printSheetBtn.addEventListener('click', () => {
+  hydrateAllQuickSheetCards();
+  window.print();
+});
 document.getElementById('closeOverviewBtn').addEventListener('click', closeOverview);
 overviewModal.addEventListener('click', (e) => {
   if (e.target === overviewModal) closeOverview();
@@ -3586,9 +3646,11 @@ document.querySelectorAll('.ov-filter-btn').forEach((btn) => {
 });
 
 if (overviewSearchInput) {
+  let searchDebounce = null;
   overviewSearchInput.addEventListener('input', (e) => {
     overviewQuery = e.target.value;
-    renderOverviewContent();
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(renderOverviewContent, overviewMode === 'sheet' ? 160 : 40);
   });
 }
 
@@ -3974,6 +4036,17 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    Engine3D.stop();
+  } else if (currentScreen === 'slides') {
+    const slide = filteredSlides[currentIndex];
+    if (slide && slide.category === '3d') Engine3D.start(slide.id);
+  } else if (currentScreen === 'drill' && window.FormulaDrill) {
+    window.FormulaDrill.refreshTheme();
+  }
+});
 
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded', () => {

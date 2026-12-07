@@ -6,6 +6,31 @@ window.FormulaRegistry = (() => {
   const problems = [];
   const metaOverrides = new Map();
 
+  // Cached lookup indexes (invalidated automatically on registration)
+  let bySubject = null;
+  let bySubjectTopic = null;
+
+  function invalidateIndexes() {
+    bySubject = null;
+    bySubjectTopic = null;
+  }
+
+  function ensureIndexes() {
+    if (bySubject && bySubjectTopic) return;
+    bySubject = new Map();
+    bySubjectTopic = new Map();
+    for (const f of formulas) {
+      const sub = f.subject || 'math';
+      if (!bySubject.has(sub)) bySubject.set(sub, []);
+      bySubject.get(sub).push(f);
+      for (const t of f.topics) {
+        const key = `${sub}:${t}`;
+        if (!bySubjectTopic.has(key)) bySubjectTopic.set(key, []);
+        bySubjectTopic.get(key).push(f);
+      }
+    }
+  }
+
   function registerSubject(subjectDef) {
     if (!subjectDef || !subjectDef.id) return;
     if (!subjectMap.has(subjectDef.id)) {
@@ -25,6 +50,7 @@ window.FormulaRegistry = (() => {
         Object.assign(formulaMap.get(id), meta);
       }
     });
+    invalidateIndexes();
   }
 
   function registerFormulas(list) {
@@ -49,6 +75,7 @@ window.FormulaRegistry = (() => {
       }
       formulaMap.set(item.id, item);
     });
+    invalidateIndexes();
   }
 
   function registerProblems(list) {
@@ -86,14 +113,25 @@ window.FormulaRegistry = (() => {
   }
 
   function getFormulas({ subjectId = null, topics = null, ids = null } = {}) {
-    return formulas.filter((f) => {
-      if (subjectId && subjectId !== 'all' && f.subject !== subjectId) return false;
-      if (Array.isArray(topics) && topics.length > 0) {
-        if (!f.topics.some(t => topics.includes(t))) return false;
-      }
-      if (Array.isArray(ids) && ids.length > 0) {
-        if (!ids.includes(f.id)) return false;
-      }
+    ensureIndexes();
+    const hasSubject = subjectId && subjectId !== 'all';
+    const hasTopics = Array.isArray(topics) && topics.length > 0;
+    const hasIds = Array.isArray(ids) && ids.length > 0;
+
+    if (!hasIds && hasSubject && !hasTopics) {
+      return (bySubject.get(subjectId) || []).slice();
+    }
+    if (!hasIds && hasSubject && hasTopics && topics.length === 1) {
+      return (bySubjectTopic.get(`${subjectId}:${topics[0]}`) || []).slice();
+    }
+
+    const base = hasSubject ? (bySubject.get(subjectId) || []) : formulas;
+    const idSet = hasIds ? new Set(ids) : null;
+    const topicSet = hasTopics ? new Set(topics) : null;
+
+    return base.filter((f) => {
+      if (topicSet && !f.topics.some(t => topicSet.has(t))) return false;
+      if (idSet && !idSet.has(f.id)) return false;
       return true;
     });
   }
@@ -103,21 +141,27 @@ window.FormulaRegistry = (() => {
   }
 
   function getProblems({ subjectId = null, topics = null } = {}) {
+    const topicSet = (Array.isArray(topics) && topics.length > 0) ? new Set(topics) : null;
     return problems.filter((p) => {
       if (subjectId && subjectId !== 'all' && p.subject !== subjectId) return false;
-      if (Array.isArray(topics) && topics.length > 0) {
+      if (topicSet) {
         const pTopics = Array.isArray(p.topics) ? p.topics : [];
-        if (!pTopics.some(t => topics.includes(t))) return false;
+        if (!pTopics.some(t => topicSet.has(t))) return false;
       }
       return true;
     });
   }
 
   function getTopicCount(topicId, subjectId = null) {
-    return formulas.filter((f) => {
-      if (subjectId && subjectId !== 'all' && f.subject !== subjectId) return false;
-      return f.topics.includes(topicId);
-    }).length;
+    ensureIndexes();
+    if (subjectId && subjectId !== 'all') {
+      return (bySubjectTopic.get(`${subjectId}:${topicId}`) || []).length;
+    }
+    let total = 0;
+    for (const f of formulas) {
+      if (f.topics.includes(topicId)) total++;
+    }
+    return total;
   }
 
   return {
