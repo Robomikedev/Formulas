@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F6F2" id="themeColorMeta" />
+  <meta name="theme-color" content="#F6F4EF" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Formulas" />
@@ -22,7 +22,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
             math: ['"STIX Two Text"', '"Cambria Math"', 'Georgia', 'serif']
           }
         }
@@ -33,7 +34,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
@@ -88,12 +89,12 @@
           <span class="hidden sm:inline">Recall</span>
         </button>
 
-        <button id="problemsBtn" title="Solve" class="hidden sm:hidden md:flex items-center justify-center gap-1.5 h-9 px-2.5 text-xs font-semibold nb-btn">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="problemsBtn" title="Solve Problems" class="hidden w-9 sm:w-auto sm:px-2.5 h-9 items-center justify-center gap-1.5 text-xs font-semibold nb-btn" aria-label="Solve Problems">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
-          <span id="problemsBadgeCount" class="text-[11px] font-bold">0</span>
+          <span id="problemsBadgeCount" class="hidden sm:inline text-[11px] font-bold">0</span>
         </button>
 
         <button id="overviewBtn" title="Index" class="w-9 sm:w-auto sm:px-3 h-9 flex items-center justify-center gap-1.5 text-xs font-semibold nb-btn" aria-label="Index">
@@ -107,7 +108,7 @@
         </button>
 
         <button id="themeToggle" title="Theme" class="w-9 h-9 flex items-center justify-center nb-btn" aria-label="Theme">
-          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -118,7 +119,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -141,9 +142,9 @@
 
         <!-- Topic Bento Grid -->
         <div class="space-y-4">
-          <div id="homeSelectedBar" class="hidden flex items-center justify-between gap-2">
-            <span id="homeSelectedLabel" class="text-xs font-bold"></span>
-            <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold underline nb-muted">Clear</button>
+          <div id="homeSelectedBar" class="home-status-bar">
+            <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
+            <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
           </div>
           <div id="homeTopicGroups" class="space-y-4"></div>
         </div>
@@ -253,6 +254,9 @@
           <button id="drillDoneMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
             Drill Missed
           </button>
+          <button id="drillDoneSolveBtn" type="button" class="nb-btn h-10 w-full text-xs sm:text-sm font-semibold">
+            Solve Problems
+          </button>
           <div class="grid grid-cols-2 gap-2">
             <button id="drillDoneAgainBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Again</button>
             <button id="drillDoneHomeBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Home</button>
@@ -268,7 +272,7 @@
     <div id="slideContainer" class="w-full min-h-full lg:h-full flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-9">
 
       <!-- LEFT HALF: Large Diagram -->
-      <section id="diagramCard" class="nb-card w-full lg:w-[52%] lg:h-full lg:max-h-[600px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+      <section id="diagramCard" class="nb-card w-full lg:w-[52%] lg:h-full lg:max-h-[640px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
         <div id="measurePill" class="measure-pill">
           <span id="measureSwatch" class="measure-swatch"></span>
           <span id="measureLabel">Area</span>
@@ -290,7 +294,7 @@
       </section>
 
       <!-- RIGHT HALF: Strict 1-Formula Slide & Inspector -->
-      <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[600px] lg:overflow-y-auto lg:pr-1 pb-2 lg:pb-0">
+      <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
         <div class="right-pane-inner">
           <div class="w-full flex items-center justify-between gap-2">
             <div id="categoryBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d">
@@ -308,7 +312,7 @@
             Area of a Triangle
           </h2>
 
-          <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-6 px-3 sm:px-5 flex flex-col items-center justify-center">
+          <div id="formulaBox" class="nb-well formula-box w-full py-4 sm:py-5 px-3 sm:px-5 flex flex-col items-center justify-center">
             <div id="formulaOutput" class="formula-display shrink-0"></div>
             <div id="formulaMask" class="formula-mask">
               <span class="nb-btn px-3.5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 pointer-events-none">
@@ -363,10 +367,7 @@
 
             <div class="detail-panels">
             <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">Symbols</p>
-                <button id="colorMatchBtn" type="button" class="color-toggle-btn is-on" aria-pressed="true">Colors: On</button>
-              </div>
+              <p class="text-[11px] font-bold uppercase tracking-wider nb-muted mb-2">Symbols</p>
               <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
             </div>
 
@@ -425,7 +426,7 @@
           <span>Prev</span>
         </button>
         <button id="nextBtn" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn-primary">
-          <span>Next</span>
+          <span id="nextBtnLabel">Next</span>
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -560,6 +561,40 @@
         <div class="grid grid-cols-2 gap-2">
           <button id="summaryRestartBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Again</button>
           <button id="summaryExitBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW DECK COMPLETE MODAL ==================== -->
+  <div id="viewDoneModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-4">
+    <div class="nb-card w-full max-w-sm p-5 space-y-4 anim-fade">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold leading-tight">Set Reviewed</h3>
+          <p id="viewDoneSub" class="text-xs nb-muted mt-0.5"></p>
+        </div>
+        <button id="closeViewDoneBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="viewDoneRecallBtn" type="button" class="nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
+          Recall This Set
+        </button>
+        <button id="viewDoneDrillBtn" type="button" class="nb-btn h-10 w-full text-xs sm:text-sm font-semibold">
+          Drill This Set
+        </button>
+        <button id="viewDoneSolveBtn" type="button" class="nb-btn h-10 w-full text-xs sm:text-sm font-semibold">
+          Solve Problems
+        </button>
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button id="viewDoneRestartBtn" type="button" class="nb-btn h-9 text-xs font-semibold">Restart</button>
+          <button id="viewDoneHomeBtn" type="button" class="nb-btn h-9 text-xs font-semibold">Home</button>
         </div>
       </div>
     </div>

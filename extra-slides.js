@@ -611,22 +611,15 @@ window.ExtraSlides = (() => {
         drawCircleXZ(yBot, r, cx, cy, scale, pal, 0.04, true);
         drawCircleXZ(yTop, r, cx, cy, scale, pal, pal.dark ? 0.03 : 0.05, false);
 
-        const N = 48;
-        let minBot = null, maxBot = null, minTop = null, maxTop = null;
-        for (let i = 0; i < N; i++) {
-          const t = (i / N) * PI * 2;
-          const bp = proj([Math.cos(t) * r, yBot, Math.sin(t) * r], cx, cy, scale);
-          const tp = proj([Math.cos(t) * r, yTop, Math.sin(t) * r], cx, cy, scale);
-          if (!minBot || bp.x < minBot.x) { minBot = bp; minTop = tp; }
-          if (!maxBot || bp.x > maxBot.x) { maxBot = bp; maxTop = tp; }
-        }
+        const silBotIn = h3.getCircleSilhouette(yBot, r, cx, cy, scale);
+        const silTopIn = h3.getCircleSilhouette(yTop, r, cx, cy, scale);
         ctx.save();
         ctx.setLineDash([5, 5]);
         ctx.strokeStyle = pal.hidden;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(minBot.x, minBot.y); ctx.lineTo(minTop.x, minTop.y);
-        ctx.moveTo(maxBot.x, maxBot.y); ctx.lineTo(maxTop.x, maxTop.y);
+        ctx.moveTo(silBotIn.left.x, silBotIn.left.y); ctx.lineTo(silTopIn.left.x, silTopIn.left.y);
+        ctx.moveTo(silBotIn.right.x, silBotIn.right.y); ctx.lineTo(silTopIn.right.x, silTopIn.right.y);
         ctx.stroke();
         ctx.restore();
 
@@ -827,7 +820,7 @@ window.ExtraSlides = (() => {
         drawLine3D([0, -1.22, 0], [0, 1.22, 0], cx, cy, scale, pal.stroke, 1.8, true);
 
         // Revolved swept solid (soft wireframe)
-        const uSteps = 28, vSteps = 14;
+        const uSteps = 44, vSteps = 20;
         for (let j = 0; j < vSteps; j += 2) {
           const v = (j / vSteps) * PI * 2;
           ctx.beginPath();

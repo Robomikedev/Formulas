@@ -361,12 +361,7 @@ function isVarSpotlighted(v) {
 }
 
 function getSpotlightColor(slideId, v, dark) {
-  const key = normalizeVarKey(v);
-  if (window.VarColors && window.VarColors.hasMappedColor(slideId, key)) {
-    const col = window.VarColors.getColor(slideId, key, null);
-    if (col) return col;
-  }
-  return dark ? '#FFFFFF' : '#4338CA';
+  return dark ? '#E87452' : '#D45432';
 }
 
 function get2DSVG(id) {
@@ -374,18 +369,18 @@ function get2DSVG(id) {
   const meta = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : null;
   const measure = (meta && meta.measure) ? meta.measure : 'area';
 
-  const stroke = dark ? '#EAEAEA' : '#1C1C1C';
-  const accent = dark ? '#BDBDBD' : '#4338CA';
-  const aux = dark ? '#666666' : '#7A7872';
-  const bgHole = dark ? '#0D0D0D' : '#FFFFFF';
-  const labelColor = dark ? '#F5F5F5' : '#161616';
+  const stroke = dark ? '#EDEDED' : '#181818';
+  const accent = dark ? '#E87452' : '#D45432';
+  const aux = dark ? '#757575' : '#7D7A72';
+  const bgHole = dark ? '#1F1F1F' : '#FFFFFF';
+  const labelColor = dark ? '#F0F0F0' : '#141414';
 
   const hatchId = `areaHatch-${id}`;
   const hatchStrongId = `areaHatchStrong-${id}`;
-  const hatchBg = dark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(67, 56, 202, 0.09)';
-  const hatchLine = dark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(67, 56, 202, 0.24)';
-  const hatchStrongBg = dark ? 'rgba(255, 255, 255, 0.13)' : 'rgba(67, 56, 202, 0.17)';
-  const hatchStrongLine = dark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(67, 56, 202, 0.34)';
+  const hatchBg = dark ? 'rgba(232, 116, 82, 0.10)' : 'rgba(212, 84, 50, 0.08)';
+  const hatchLine = dark ? 'rgba(232, 116, 82, 0.24)' : 'rgba(212, 84, 50, 0.22)';
+  const hatchStrongBg = dark ? 'rgba(232, 116, 82, 0.17)' : 'rgba(212, 84, 50, 0.14)';
+  const hatchStrongLine = dark ? 'rgba(232, 116, 82, 0.34)' : 'rgba(212, 84, 50, 0.32)';
 
   const fill = measure === 'area'
     ? `url(#${hatchId})`
@@ -699,9 +694,15 @@ const Engine3D = (() => {
   let isDragging = false;
   let lastX = 0, lastY = 0;
   let rafId = null;
+  let lastTime = 0;
+  let dirty = true;
   let inThumbnail = false;
   let activeSpotColors = new Set();
   let spotPulse = 0;
+
+  const FOV = 5.2;
+  const DEPTH_K = 0.42;
+  const ROT_SPEED = 0.36; // rad/s (frame-rate independent)
 
   function rot(p) {
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -715,8 +716,7 @@ const Engine3D = (() => {
 
   function proj(p, cx, cy, scale) {
     const r = rot(p);
-    const fov = 5.2;
-    const d = fov / (fov - r[2] * 0.42);
+    const d = FOV / (FOV - r[2] * DEPTH_K);
     return {
       x: cx + r[0] * scale * d,
       y: cy - r[1] * scale * d,
@@ -724,18 +724,48 @@ const Engine3D = (() => {
     };
   }
 
+  // Yaw-invariant camera-aligned circle projection (zero vertex hopping)
+  function projCamCircle(phi, y, rad, cx, cy, scale) {
+    const x1 = rad * Math.cos(phi);
+    const z1 = rad * Math.sin(phi);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const y2 = y * cp - z1 * sp;
+    const z2 = y * sp + z1 * cp;
+    const d = FOV / (FOV - z2 * DEPTH_K);
+    return {
+      x: cx + x1 * scale * d,
+      y: cy - y2 * scale * d,
+      z: z2
+    };
+  }
+
+  // Analytical perspective tangent angles (dx/dphi = 0)
+  function getCircleSilhouette(y, rad, cx, cy, scale) {
+    const A = FOV - y * Math.sin(pitch) * DEPTH_K;
+    const B = rad * Math.cos(pitch) * DEPTH_K;
+    const sinPhi = Math.max(-0.98, Math.min(0.98, B / A));
+    const phiRight = Math.asin(sinPhi);
+    const phiLeft = Math.PI - phiRight;
+    return {
+      phiRight,
+      phiLeft,
+      right: projCamCircle(phiRight, y, rad, cx, cy, scale),
+      left: projCamCircle(phiLeft, y, rad, cx, cy, scale)
+    };
+  }
+
   function getPalette(measure = 'volume') {
     const dark = document.documentElement.classList.contains('dark');
     const isSurface = measure === 'surface-area' || measure === 'lateral-area';
     return {
-      stroke: dark ? '#EAEAEA' : '#1C1C1C',
-      hidden: dark ? 'rgba(160, 160, 160, 0.34)' : 'rgba(92, 91, 87, 0.38)',
-      accent: dark ? '#BDBDBD' : (isSurface ? '#059669' : '#4338CA'),
+      stroke: dark ? '#EDEDED' : '#181818',
+      hidden: dark ? 'rgba(160, 160, 160, 0.30)' : 'rgba(94, 92, 86, 0.34)',
+      accent: dark ? (isSurface ? '#5AC18E' : '#E87452') : (isSurface ? '#2B7A57' : '#D45432'),
       faceBase: dark
-        ? (isSurface ? [230, 230, 230] : [200, 200, 200])
-        : (isSurface ? [16, 185, 129] : [67, 56, 202]),
-      label: dark ? '#F5F5F5' : '#161616',
-      accentLabel: dark ? '#D4D4D4' : '#3730A3',
+        ? (isSurface ? [90, 193, 142] : [232, 116, 82])
+        : (isSurface ? [43, 122, 87] : [212, 84, 50]),
+      label: dark ? '#F0F0F0' : '#141414',
+      accentLabel: dark ? '#E87452' : '#D45432',
       isSurface,
       dark
     };
@@ -751,7 +781,7 @@ const Engine3D = (() => {
       const dark = document.documentElement.classList.contains('dark');
       ctx.beginPath();
       ctx.arc(p.x + ox, p.y + oy, fontSize * 0.72, 0, Math.PI * 2);
-      ctx.fillStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(67,56,202,0.12)';
+      ctx.fillStyle = dark ? 'rgba(232,116,82,0.20)' : 'rgba(212,84,50,0.15)';
       ctx.fill();
     }
     ctx.font = `italic 600 ${fontSize}px "STIX Two Text", Georgia, serif`;
@@ -826,7 +856,11 @@ const Engine3D = (() => {
       const nz = ux * vy - uy * vx;
       const len = Math.hypot(nx, ny, nz) || 1;
       const avgZ = f.reduce((s, i) => s + rVerts[i][2], 0) / f.length;
-      return { f, idx, nz: nz / len, ny: ny / len, avgZ, front: nz > 0 };
+
+      // Exact perspective-space backface culling via 2D projected winding
+      const p0 = pVerts[f[0]], p1 = pVerts[f[1]], p2 = pVerts[f[2]];
+      const cross2D = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+      return { f, idx, ny: ny / len, avgZ, front: cross2D < 0 };
     });
 
     faceInfos.sort((a, b) => a.avgZ - b.avgZ);
@@ -870,71 +904,88 @@ const Engine3D = (() => {
     }
   }
 
-  function drawCircleXZ(y, rad, cx, cy, scale, pal, fillAlpha = 0.12, dashedBack = true) {
-    const N = 64;
-    const pts = [];
-    for (let i = 0; i <= N; i++) {
-      const t = (i / N) * Math.PI * 2;
-      pts.push(proj([Math.cos(t) * rad, y, Math.sin(t) * rad], cx, cy, scale));
+  function traceCamArc(y, rad, startPhi, endPhi, steps, cx, cy, scale, moveToStart = true) {
+    for (let i = 0; i <= steps; i++) {
+      const phi = startPhi + (endPhi - startPhi) * (i / steps);
+      const p = projCamCircle(phi, y, rad, cx, cy, scale);
+      if (i === 0 && moveToStart) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
     }
+  }
+
+  function drawCircleXZ(y, rad, cx, cy, scale, pal, fillAlpha = 0.12, dashedBack = true) {
+    const sil = getCircleSilhouette(y, rad, cx, cy, scale);
     const [r, g, b] = pal.faceBase;
+
     ctx.beginPath();
-    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    traceCamArc(y, rad, 0, Math.PI * 2, 72, cx, cy, scale, true);
     ctx.closePath();
     ctx.fillStyle = `rgba(${r},${g},${b},${fillAlpha})`;
     ctx.fill();
 
-    for (let i = 0; i < N; i++) {
-      const p1 = pts[i], p2 = pts[i + 1];
-      const isBack = dashedBack && ((p1.z + p2.z) * 0.5 < 0);
-      ctx.beginPath();
-      ctx.setLineDash(isBack ? [5, 5] : []);
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = isBack ? pal.hidden : pal.stroke;
-      ctx.lineWidth = isBack ? 1.4 : 2.0;
+    if (!dashedBack) {
+      ctx.strokeStyle = pal.stroke;
+      ctx.lineWidth = 2.0;
       ctx.stroke();
+      return sil;
     }
-    ctx.setLineDash([]);
-    return pts;
+
+    ctx.save();
+    ctx.beginPath();
+    traceCamArc(y, rad, sil.phiLeft, sil.phiRight + Math.PI * 2, 44, cx, cy, scale, true);
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = pal.hidden;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.beginPath();
+    traceCamArc(y, rad, sil.phiRight, sil.phiLeft, 44, cx, cy, scale, true);
+    ctx.strokeStyle = pal.stroke;
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+    return sil;
   }
 
   function drawLatheSolid(yBot, rBot, yTop, rTop, cx, cy, scale, pal) {
-    const N = 64;
-    const botPts = [], topPts = [];
-    let minIdx = 0, maxIdx = 0;
-    for (let i = 0; i < N; i++) {
-      const t = (i / N) * Math.PI * 2;
-      const bp = proj([Math.cos(t) * rBot, yBot, Math.sin(t) * rBot], cx, cy, scale);
-      const tp = proj([Math.cos(t) * rTop, yTop, Math.sin(t) * rTop], cx, cy, scale);
-      botPts.push(bp);
-      topPts.push(tp);
-      if (bp.x < botPts[minIdx].x) minIdx = i;
-      if (bp.x > botPts[maxIdx].x) maxIdx = i;
-    }
-
+    const silBot = getCircleSilhouette(yBot, rBot, cx, cy, scale);
     const [r, g, b] = pal.faceBase;
+    const isCone = rTop <= 0.01;
+    const silTop = isCone ? null : getCircleSilhouette(yTop, rTop, cx, cy, scale);
+    const apex = isCone ? proj([0, yTop, 0], cx, cy, scale) : null;
+
     ctx.beginPath();
-    ctx.moveTo(botPts[minIdx].x, botPts[minIdx].y);
-    ctx.lineTo(topPts[minIdx].x, topPts[minIdx].y);
-    ctx.lineTo(topPts[maxIdx].x, topPts[maxIdx].y);
-    ctx.lineTo(botPts[maxIdx].x, botPts[maxIdx].y);
+    traceCamArc(yBot, rBot, silBot.phiRight, silBot.phiLeft, 44, cx, cy, scale, true);
+    if (isCone) {
+      ctx.lineTo(apex.x, apex.y);
+    } else {
+      ctx.lineTo(silTop.left.x, silTop.left.y);
+      traceCamArc(yTop, rTop, silTop.phiLeft, silTop.phiRight, 44, cx, cy, scale, false);
+    }
     ctx.closePath();
-    ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.08 : 0.10})`;
+    ctx.fillStyle = `rgba(${r},${g},${b},${pal.dark ? 0.10 : 0.11})`;
     ctx.fill();
 
     drawCircleXZ(yBot, rBot, cx, cy, scale, pal, pal.dark ? 0.12 : 0.14, true);
 
     ctx.beginPath();
-    ctx.moveTo(botPts[minIdx].x, botPts[minIdx].y);
-    ctx.lineTo(topPts[minIdx].x, topPts[minIdx].y);
-    ctx.moveTo(botPts[maxIdx].x, botPts[maxIdx].y);
-    ctx.lineTo(topPts[maxIdx].x, topPts[maxIdx].y);
+    if (isCone) {
+      ctx.moveTo(silBot.left.x, silBot.left.y);
+      ctx.lineTo(apex.x, apex.y);
+      ctx.moveTo(silBot.right.x, silBot.right.y);
+      ctx.lineTo(apex.x, apex.y);
+    } else {
+      ctx.moveTo(silBot.left.x, silBot.left.y);
+      ctx.lineTo(silTop.left.x, silTop.left.y);
+      ctx.moveTo(silBot.right.x, silBot.right.y);
+      ctx.lineTo(silTop.right.x, silTop.right.y);
+    }
     ctx.strokeStyle = pal.stroke;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = 2.05;
+    ctx.lineCap = 'round';
     ctx.stroke();
 
-    if (rTop > 0.01) {
+    if (!isCone) {
       drawCircleXZ(yTop, rTop, cx, cy, scale, pal, pal.dark ? 0.15 : 0.18, false);
     }
   }
@@ -959,9 +1010,11 @@ const Engine3D = (() => {
     const H = rect.height || canvas.clientHeight || 110;
     if (W === 0 || H === 0) return;
     const dpr = window.devicePixelRatio || 1;
-    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
+    const targetW = Math.round(W * dpr);
+    const targetH = Math.round(H * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -1183,7 +1236,7 @@ const Engine3D = (() => {
       case 'torus-vol': {
         const cR = vc('R'), cr = vc('r');
         const R = 0.88, tr = 0.36;
-        const uSteps = 28, vSteps = 16;
+        const uSteps = 44, vSteps = 20;
         const [crBase, cgBase, cbBase] = pal.faceBase;
         for (let j = 0; j < vSteps; j += 2) {
           const v = (j / vSteps) * Math.PI * 2;
@@ -1197,7 +1250,7 @@ const Engine3D = (() => {
             if (i === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           }
-          ctx.strokeStyle = `rgba(${crBase},${cgBase},${cbBase},${pal.dark ? 0.32 : 0.35})`;
+          ctx.strokeStyle = `rgba(${crBase},${cgBase},${cbBase},${pal.dark ? 0.34 : 0.36})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -1214,8 +1267,8 @@ const Engine3D = (() => {
             else ctx.lineTo(p.x, p.y);
           }
           ctx.strokeStyle = pal.stroke;
-          ctx.globalAlpha = 0.42;
-          ctx.lineWidth = 1.2;
+          ctx.globalAlpha = 0.36;
+          ctx.lineWidth = 1.15;
           ctx.stroke();
           ctx.globalAlpha = 1;
         }
@@ -1233,7 +1286,7 @@ const Engine3D = (() => {
         const a = 1.32, b = 0.82, c = 0.96;
         const [crBase, cgBase, cbBase] = pal.faceBase;
         const drawEllipseCurve = (fn, strokeCol, width) => {
-          const N = 64;
+          const N = 72;
           ctx.save();
           ctx.beginPath();
           for (let i = 0; i <= N; i++) {
@@ -1304,7 +1357,8 @@ const Engine3D = (() => {
           window.ExtraSlides.render3D(currentId, {
             ctx, cx, cy, scale, pal, vc,
             proj, rot, drawLabel, drawLine3D, drawDot3D,
-            drawPolyhedron, drawCircleXZ, drawLatheSolid, drawLoop3D
+            drawPolyhedron, drawCircleXZ, drawLatheSolid, drawLoop3D,
+            getCircleSilhouette
           });
         }
         break;
@@ -1312,14 +1366,48 @@ const Engine3D = (() => {
     }
   }
 
-  function loop() {
-    if (currentId) {
-      if (autoRotate && !isDragging) {
-        yaw += 0.0055;
-      }
-      renderScene();
+  function needsContinuousLoop() {
+    if (!currentId) return false;
+    const hasPulse = (typeof currentScreen === 'undefined' || currentScreen === 'slides') && spotlightVars.size > 0;
+    return autoRotate || isDragging || hasPulse;
+  }
+
+  function loop(now) {
+    rafId = null;
+    if (!currentId) {
+      lastTime = 0;
+      return;
     }
-    rafId = requestAnimationFrame(loop);
+    const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
+    lastTime = now;
+
+    if (autoRotate && !isDragging) {
+      yaw += ROT_SPEED * dt;
+      dirty = true;
+    }
+    if ((typeof currentScreen === 'undefined' || currentScreen === 'slides') && spotlightVars.size > 0) {
+      dirty = true;
+    }
+
+    if (dirty) {
+      renderScene();
+      dirty = false;
+    }
+
+    if (needsContinuousLoop()) {
+      rafId = requestAnimationFrame(loop);
+    } else {
+      lastTime = 0;
+    }
+  }
+
+  function wake() {
+    dirty = true;
+    if (!currentId) return;
+    if (!rafId) {
+      lastTime = 0;
+      rafId = requestAnimationFrame(loop);
+    }
   }
 
   const boundCanvases = new WeakSet();
@@ -1332,6 +1420,7 @@ const Engine3D = (() => {
       lastX = e.clientX;
       lastY = e.clientY;
       el.setPointerCapture(e.pointerId);
+      wake();
     });
     el.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
@@ -1341,12 +1430,13 @@ const Engine3D = (() => {
       pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01));
       lastX = e.clientX;
       lastY = e.clientY;
+      wake();
     });
     el.addEventListener('pointerup', endDrag);
     el.addEventListener('pointercancel', endDrag);
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(() => {
-        if (currentId && canvas === el) renderScene();
+        if (currentId && canvas === el) wake();
       }).observe(el);
     }
   }
@@ -1361,18 +1451,28 @@ const Engine3D = (() => {
         ctx = nextCanvas.getContext('2d');
       }
       currentId = id;
-      if (!rafId) loop();
+      wake();
     },
     stop() {
       currentId = null;
+      lastTime = 0;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     },
     reset() {
       yaw = -0.58;
       pitch = 0.36;
+      wake();
     },
     toggleAutoRotate() {
       autoRotate = !autoRotate;
+      wake();
       return autoRotate;
+    },
+    requestRender() {
+      wake();
     },
     renderThumbnail(id, targetCanvas) {
       if (!targetCanvas) return;
@@ -1402,7 +1502,6 @@ const Engine3D = (() => {
     }
   };
 })();
-
 /**
  * =========================================================================
  * 4. SLIDE DECK CONTROLLER, MULTI-TOPIC PICKER, STUDY MODE & PWA
@@ -1459,13 +1558,13 @@ function updateMeasurePill(slide) {
     'lateral-area': 'Shaded: Lateral Area'
   };
   const colors = {
-    'area': dark ? '#A3A3A3' : '#4338CA',
-    'perimeter': dark ? '#EAEAEA' : '#1C1C1C',
-    'length': dark ? '#60A5FA' : '#2563EB',
-    'angle': dark ? '#FBBF24' : '#D97706',
-    'volume': dark ? '#A3A3A3' : '#4338CA',
-    'surface-area': dark ? '#E5E5E5' : '#059669',
-    'lateral-area': dark ? '#E5E5E5' : '#059669'
+    'area': dark ? '#E87452' : '#D45432',
+    'perimeter': dark ? '#EDEDED' : '#181818',
+    'length': dark ? '#E87452' : '#D45432',
+    'angle': dark ? '#E6B14A' : '#B87B14',
+    'volume': dark ? '#E87452' : '#D45432',
+    'surface-area': dark ? '#5AC18E' : '#2B7A57',
+    'lateral-area': dark ? '#5AC18E' : '#2B7A57'
   };
   measureLabel.textContent = labels[m] || 'Shaded Region';
   measureSwatch.style.backgroundColor = colors[m] || (dark ? '#A3A3A3' : '#4338CA');
@@ -1483,6 +1582,15 @@ const slideCounter = document.getElementById('slideCounter');
 const progressBarFill = document.getElementById('progressBarFill');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
+const nextBtnLabel = document.getElementById('nextBtnLabel');
+const viewDoneModal = document.getElementById('viewDoneModal');
+const viewDoneSub = document.getElementById('viewDoneSub');
+const closeViewDoneBtn = document.getElementById('closeViewDoneBtn');
+const viewDoneRecallBtn = document.getElementById('viewDoneRecallBtn');
+const viewDoneDrillBtn = document.getElementById('viewDoneDrillBtn');
+const viewDoneSolveBtn = document.getElementById('viewDoneSolveBtn');
+const viewDoneRestartBtn = document.getElementById('viewDoneRestartBtn');
+const viewDoneHomeBtn = document.getElementById('viewDoneHomeBtn');
 const slideContainer = document.getElementById('slideContainer');
 const themeColorMeta = document.getElementById('themeColorMeta');
 
@@ -1644,7 +1752,7 @@ function renderProblemsModal() {
 
 function openProblemsModal() {
   if (!problemsModal) return;
-  if (currentScreen === 'home') {
+  if (currentScreen === 'home' || currentScreen === 'drill') {
     selectedTopics = [...homeSelectedTopics];
   }
   problemScope = selectedTopics.length > 0 ? 'selected' : 'all';
@@ -1951,6 +2059,7 @@ function syncHeaderForScreen() {
   }
   if (problemsBtn) {
     problemsBtn.classList.toggle('hidden', !onSlides);
+    problemsBtn.classList.toggle('flex', onSlides);
   }
 }
 
@@ -2055,7 +2164,12 @@ function renderHomeView() {
               <button type="button" data-home-topic="${t.id}" class="bento-card ${selected ? 'is-selected' : ''}">
                 <div class="flex items-start justify-between gap-2 w-full">
                   <div class="bento-art ${vis.tint}">${vis.svg}</div>
-                  <span class="bento-count tabular-nums">${cnt}</span>
+                  <div class="bento-badge-row">
+                    <span class="bento-count tabular-nums">${cnt}</span>
+                    <span class="bento-check" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                  </div>
                 </div>
                 <div class="w-full space-y-1.5">
                   <p class="text-xs sm:text-sm font-bold leading-tight truncate">${t.name}</p>
@@ -2084,13 +2198,22 @@ function renderHomeView() {
     });
   });
 
-  if (homeSelectedBar && homeSelectedLabel) {
+  if (homeSelectedLabel) {
     if (homeSelectedTopics.length > 0) {
       const names = homeSelectedTopics.map(t => window.FormulaRegistry.getTopicLabel(t)).join(' + ');
       homeSelectedLabel.textContent = names;
-      homeSelectedBar.classList.remove('hidden');
+      homeSelectedLabel.classList.remove('nb-muted');
+      homeSelectedLabel.classList.add('nb-accent');
+      if (homeClearTopicsBtn) {
+        homeClearTopicsBtn.classList.remove('opacity-0', 'pointer-events-none');
+      }
     } else {
-      homeSelectedBar.classList.add('hidden');
+      homeSelectedLabel.textContent = 'All topics';
+      homeSelectedLabel.classList.add('nb-muted');
+      homeSelectedLabel.classList.remove('nb-accent');
+      if (homeClearTopicsBtn) {
+        homeClearTopicsBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
     }
   }
 
@@ -2130,6 +2253,7 @@ function showHomeView() {
   Engine3D.stop();
   closeDetailSheet();
   closeRecallSummary();
+  closeViewDoneModal();
   closeTopicModal();
   try {
     const rawSession = localStorage.getItem('formulas-session');
@@ -2286,6 +2410,10 @@ function applyDeckSelection({ topics = [], onlyFlagged = false, doShuffle = shuf
   selectedTopics = [...topics];
   flaggedOnly = onlyFlagged && flaggedIds.size > 0;
   shuffleMode = doShuffle;
+  if (!flaggedOnly) {
+    homeSelectedTopics = [...selectedTopics];
+    homeShuffle = shuffleMode;
+  }
   sessionMastered.clear();
 
   filteredSlides = queryDeckSlides({
@@ -2482,10 +2610,8 @@ function renderSpotlightChips(slide) {
 
   spotChips.innerHTML = entries.map((e) => {
     const isActive = e.keys.length > 0 && e.keys.every(k => spotlightVars.has(k));
-    const col = getSpotlightColor(slide.id, e.keys[0], dark);
     return `
       <button type="button" data-spot-keys="${e.keys.join(',')}" class="spot-chip ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}">
-        <span class="var-dot" style="background-color:${col}"></span>
         <span class="font-math italic">${e.sym}</span>
       </button>
     `;
@@ -2543,11 +2669,11 @@ function refreshSpotlightUI() {
   applyFormulaSpotlight(formulaOutput, slide);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
-  applySvgSpotlight(svgContainer, slide.id);
     applySvgSpotlight(svgContainer, slide.id);
+  } else {
+    Engine3D.requestRender();
   }
 }
-
 function renderLegend(slide) {
   const hasSpot = spotlightVars.size > 0;
   variableLegend.innerHTML = slide.legend
@@ -2648,18 +2774,17 @@ function refreshCurrentSlideColors() {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
   renderMath(slide);
-  renderSpotlightChips(slide);
   renderBreakdown(slide);
-  updateMeasurePill(slide);
   renderLegend(slide);
   if (slide.category === '2d') {
     svgContainer.innerHTML = get2DSVG(slide.id);
-  applySvgSpotlight(svgContainer, slide.id);
+    applySvgSpotlight(svgContainer, slide.id);
+  } else {
+    Engine3D.requestRender();
   }
   updateMeasurePill(slide);
   if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
-
 // ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '') {
   studyModeBtn.classList.toggle('is-active', studyMode);
@@ -2711,7 +2836,51 @@ function openRecallSummary() {
     summaryReviewMissedBtn.classList.add('hidden');
   }
 
-  if (summarySolveBtn) {
+  if (closeViewDoneBtn) closeViewDoneBtn.addEventListener('click', closeViewDoneModal);
+if (viewDoneModal) {
+  viewDoneModal.addEventListener('click', (e) => {
+    if (e.target === viewDoneModal) closeViewDoneModal();
+  });
+}
+if (viewDoneRecallBtn) {
+  viewDoneRecallBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    homeMode = 'recall';
+    studyMode = true;
+    sessionMastered.clear();
+    currentIndex = 0;
+    isFormulaRevealed = false;
+    renderSlide('fade');
+  });
+}
+if (viewDoneDrillBtn) {
+  viewDoneDrillBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    homeMode = 'drill';
+    showDrillView([...filteredSlides]);
+  });
+}
+if (viewDoneSolveBtn) {
+  viewDoneSolveBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    openProblemsModal();
+  });
+}
+if (viewDoneRestartBtn) {
+  viewDoneRestartBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    currentIndex = 0;
+    renderSlide('fade');
+  });
+}
+if (viewDoneHomeBtn) {
+  viewDoneHomeBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    showHomeView();
+  });
+}
+
+if (summarySolveBtn) {
     const probCount = getMatchingProblems('selected').length;
     summarySolveBtn.textContent = probCount > 0
       ? `Solve Tagged Problems (${probCount})`
@@ -2726,6 +2895,24 @@ function closeRecallSummary() {
   if (!recallSummaryModal) return;
   recallSummaryModal.classList.add('hidden');
   recallSummaryModal.classList.remove('flex');
+}
+
+function openViewDoneModal() {
+  if (!viewDoneModal) return;
+  const label = topicTriggerLabel ? topicTriggerLabel.textContent : `${filteredSlides.length} formulas`;
+  if (viewDoneSub) viewDoneSub.textContent = label;
+  if (viewDoneSolveBtn) {
+    const pCnt = getMatchingProblems('selected').length;
+    viewDoneSolveBtn.textContent = pCnt > 0 ? `Solve Problems (${pCnt})` : 'Solve Problems';
+  }
+  viewDoneModal.classList.remove('hidden');
+  viewDoneModal.classList.add('flex');
+}
+
+function closeViewDoneModal() {
+  if (!viewDoneModal) return;
+  viewDoneModal.classList.add('hidden');
+  viewDoneModal.classList.remove('flex');
 }
 
 function startReviewQueueSession() {
@@ -2866,16 +3053,24 @@ function renderSlide(direction = 'fade') {
   }
 
   const total = filteredSlides.length;
+  const isLast = currentIndex === total - 1;
   slideCounter.textContent = `${currentIndex + 1} / ${total}`;
   progressBarFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
   prevBtn.disabled = currentIndex === 0;
-  nextBtn.disabled = currentIndex === total - 1;
+  nextBtn.disabled = false;
+  if (nextBtnLabel) {
+    nextBtnLabel.textContent = isLast ? (studyMode ? 'Finish' : 'Done') : 'Next';
+  }
 }
 
 function goNext() {
   if (currentIndex < filteredSlides.length - 1) {
     currentIndex++;
     renderSlide('next');
+  } else if (!studyMode) {
+    openViewDoneModal();
+  } else {
+    openRecallSummary();
   }
 }
 
@@ -3133,7 +3328,7 @@ function applyTheme(mode) {
   html.classList.toggle('dark', isDark);
   html.classList.toggle('light', !isDark);
   if (themeColorMeta) {
-    themeColorMeta.setAttribute('content', isDark ? '#000000' : '#F7F6F2');
+    themeColorMeta.setAttribute('content', isDark ? '#161616' : '#F6F4EF');
   }
   try { localStorage.setItem('formulas-theme', mode); } catch (e) {}
   refreshCurrentSlideColors();
@@ -3278,6 +3473,50 @@ if (summaryExitBtn) {
     if (studyMode) toggleStudyMode();
   });
 }
+if (closeViewDoneBtn) closeViewDoneBtn.addEventListener('click', closeViewDoneModal);
+if (viewDoneModal) {
+  viewDoneModal.addEventListener('click', (e) => {
+    if (e.target === viewDoneModal) closeViewDoneModal();
+  });
+}
+if (viewDoneRecallBtn) {
+  viewDoneRecallBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    homeMode = 'recall';
+    studyMode = true;
+    sessionMastered.clear();
+    currentIndex = 0;
+    isFormulaRevealed = false;
+    renderSlide('fade');
+  });
+}
+if (viewDoneDrillBtn) {
+  viewDoneDrillBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    homeMode = 'drill';
+    showDrillView([...filteredSlides]);
+  });
+}
+if (viewDoneSolveBtn) {
+  viewDoneSolveBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    openProblemsModal();
+  });
+}
+if (viewDoneRestartBtn) {
+  viewDoneRestartBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    currentIndex = 0;
+    renderSlide('fade');
+  });
+}
+if (viewDoneHomeBtn) {
+  viewDoneHomeBtn.addEventListener('click', () => {
+    closeViewDoneModal();
+    showHomeView();
+  });
+}
+
 if (summarySolveBtn) {
   summarySolveBtn.addEventListener('click', () => {
     closeRecallSummary();
@@ -3369,13 +3608,17 @@ window.addEventListener('keydown', (e) => {
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
   const problemsOpen = problemsModal && !problemsModal.classList.contains('hidden');
+  const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
+  const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
   if (e.key === 'Escape') {
     if (isDetailSheetOpen()) { closeDetailSheet(); return; }
+    if (viewDoneOpen) { closeViewDoneModal(); return; }
+    if (recallDoneOpen) { closeRecallSummary(); return; }
     if (problemsOpen) { closeProblemsModal(); return; }
     if (topicOpen) { closeTopicModal(); return; }
     if (overviewOpen) { closeOverview(); return; }
   }
-  if (isTyping || topicOpen || problemsOpen) return;
+  if (isTyping || topicOpen || problemsOpen || viewDoneOpen || recallDoneOpen) return;
 
   if (e.key === '/') {
     e.preventDefault();
@@ -3509,7 +3752,7 @@ window.addEventListener('keydown', (e) => {
       return null;
     }
     if (lockedAxis === 'x') {
-      if (dx < 0 && currentIndex < filteredSlides.length - 1) return 'next';
+      if (dx < 0) return currentIndex < filteredSlides.length - 1 ? 'next' : 'finish-view';
       if (dx > 0 && currentIndex > 0) return 'prev';
     }
     return null;
@@ -3534,7 +3777,7 @@ window.addEventListener('keydown', (e) => {
     hideStamp();
 
     let tx = 0, ty = 0, rot = 0;
-    if (action === 'again' || action === 'next') {
+    if (action === 'again' || action === 'next' || action === 'finish-view') {
       tx = -Math.min(window.innerWidth * 0.72, 340);
       rot = -5;
     } else if (action === 'prev') {
@@ -3560,6 +3803,7 @@ window.addEventListener('keydown', (e) => {
       if (action === 'again') markReviewAgain();
       else if (action === 'gotit') markGotIt();
       else if (action === 'next') goNext();
+      else if (action === 'finish-view') openViewDoneModal();
       else if (action === 'prev') goPrev();
       else if (action === 'prev-down' && currentIndex > 0) {
         currentIndex--;
@@ -3651,6 +3895,7 @@ window.addEventListener('keydown', (e) => {
     if (candidate === 'again') showStamp('Again', 'is-again', progress, isArmed);
     else if (candidate === 'gotit') showStamp('Got It', 'is-gotit', progress, isArmed);
     else if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
+    else if (candidate === 'finish-view') showStamp('Done', 'is-gotit', progress, isArmed);
     else if (candidate === 'prev' || candidate === 'prev-down') showStamp('Prev', 'is-nav', progress, isArmed);
     else hideStamp();
   }, { passive: false });
@@ -3767,6 +4012,8 @@ window.AppBridge = {
   setSpotlight,
   toggleSpotlight,
   clearSpotlight,
+  openProblemsModal,
+  getMatchingProblemsCount: () => getMatchingProblems('selected').length,
   recordDrillResult(slideId, isCorrect) {
     if (isCorrect) {
       masteredIds.add(slideId);

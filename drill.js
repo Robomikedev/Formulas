@@ -69,7 +69,7 @@ window.FormulaDrill = (() => {
   // DOM refs
   let progressEl, streakEl, scoreEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
-  let doneAccEl, doneStreakEl, doneMissedBtnEl, doneAgainBtnEl, doneHomeBtnEl;
+  let doneAccEl, doneStreakEl, doneMissedBtnEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -102,6 +102,7 @@ window.FormulaDrill = (() => {
     doneStreakEl = document.getElementById('drillDoneStreak');
     doneMissedBtnEl = document.getElementById('drillDoneMissedBtn');
     doneAgainBtnEl = document.getElementById('drillDoneAgainBtn');
+    doneSolveBtnEl = document.getElementById('drillDoneSolveBtn');
     doneHomeBtnEl = document.getElementById('drillDoneHomeBtn');
 
     document.querySelectorAll('[data-drill-kind]').forEach(btn => {
@@ -126,6 +127,13 @@ window.FormulaDrill = (() => {
     }
     if (doneAgainBtnEl) {
       doneAgainBtnEl.addEventListener('click', () => start(deck));
+    }
+    if (doneSolveBtnEl) {
+      doneSolveBtnEl.addEventListener('click', () => {
+        if (window.AppBridge && window.AppBridge.openProblemsModal) {
+          window.AppBridge.openProblemsModal();
+        }
+      });
     }
     if (doneHomeBtnEl) {
       doneHomeBtnEl.addEventListener('click', () => {
@@ -253,13 +261,13 @@ window.FormulaDrill = (() => {
       'lateral-area': 'Lateral'
     };
     const colors = {
-      'area': dark ? '#A3A3A3' : '#4338CA',
-      'perimeter': dark ? '#EAEAEA' : '#1C1C1C',
-      'length': dark ? '#60A5FA' : '#2563EB',
-      'angle': dark ? '#FBBF24' : '#D97706',
-      'volume': dark ? '#A3A3A3' : '#4338CA',
-      'surface-area': dark ? '#E5E5E5' : '#059669',
-      'lateral-area': dark ? '#E5E5E5' : '#059669'
+      'area': dark ? '#E87452' : '#D45432',
+      'perimeter': dark ? '#EDEDED' : '#181818',
+      'length': dark ? '#E87452' : '#D45432',
+      'angle': dark ? '#E6B14A' : '#B87B14',
+      'volume': dark ? '#E87452' : '#D45432',
+      'surface-area': dark ? '#5AC18E' : '#2B7A57',
+      'lateral-area': dark ? '#5AC18E' : '#2B7A57'
     };
     measureLabelEl.textContent = labels[m] || 'Region';
     measureSwatchEl.style.backgroundColor = colors[m] || (dark ? '#A3A3A3' : '#4338CA');
@@ -399,6 +407,10 @@ window.FormulaDrill = (() => {
       } else {
         doneMissedBtnEl.classList.add('hidden');
       }
+    }
+    if (doneSolveBtnEl && window.AppBridge && window.AppBridge.getMatchingProblemsCount) {
+      const pCnt = window.AppBridge.getMatchingProblemsCount();
+      doneSolveBtnEl.textContent = pCnt > 0 ? `Solve Problems (${pCnt})` : 'Solve Problems';
     }
   }
 

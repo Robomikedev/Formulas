@@ -539,21 +539,11 @@ window.FormulaCalc = (() => {
   }
 
   function applyLabelColors() {
-    if (!inputsEl || !currentSlideId) return;
+    if (!inputsEl) return;
     inputsEl.querySelectorAll('[data-calc-sym]').forEach((el) => {
-      const key = el.dataset.calcSym;
+      el.style.color = '';
       const dot = el.querySelector('.var-dot');
-      if (window.VarColors && window.VarColors.hasMappedColor(currentSlideId, key)) {
-        const col = window.VarColors.getColor(currentSlideId, key);
-        el.style.color = col;
-        if (dot) {
-          dot.style.backgroundColor = col;
-          dot.classList.remove('hidden');
-        }
-      } else {
-        el.style.color = '';
-        if (dot) dot.classList.add('hidden');
-      }
+      if (dot) dot.classList.add('hidden');
     });
   }
 
