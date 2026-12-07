@@ -1237,33 +1237,44 @@ const Engine3D = (() => {
     rafId = requestAnimationFrame(loop);
   }
 
-  mainCanvas.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    mainCanvas.setPointerCapture(e.pointerId);
-  });
-  mainCanvas.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    yaw += dx * 0.01;
-    pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01));
-    lastX = e.clientX;
-    lastY = e.clientY;
-  });
+  const boundCanvases = new WeakSet();
   const endDrag = () => { isDragging = false; };
-  mainCanvas.addEventListener('pointerup', endDrag);
-  mainCanvas.addEventListener('pointercancel', endDrag);
-
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => {
-      if (currentId) renderScene();
-    }).observe(mainCanvas);
+  function bindCanvas(el) {
+    if (!el || boundCanvases.has(el)) return;
+    boundCanvases.add(el);
+    el.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      yaw += dx * 0.01;
+      pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        if (currentId && canvas === el) renderScene();
+      }).observe(el);
+    }
   }
+  bindCanvas(mainCanvas);
 
   return {
-    start(id) {
+    start(id, targetCanvas = null) {
+      const nextCanvas = targetCanvas || mainCanvas;
+      if (nextCanvas) {
+        bindCanvas(nextCanvas);
+        canvas = nextCanvas;
+        ctx = nextCanvas.getContext('2d');
+      }
       currentId = id;
       if (!rafId) loop();
     },
@@ -1401,6 +1412,8 @@ const homeClearTopicsBtn = document.getElementById('homeClearTopicsBtn');
 const homeShuffleBtn = document.getElementById('homeShuffleBtn');
 const homeModeViewBtn = document.getElementById('homeModeViewBtn');
 const homeModeRecallBtn = document.getElementById('homeModeRecallBtn');
+const homeModeDrillBtn = document.getElementById('homeModeDrillBtn');
+const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
 const homeSolveBtn = document.getElementById('homeSolveBtn');
 const homeSolveLabel = document.getElementById('homeSolveLabel');
@@ -1820,19 +1833,22 @@ const TOPIC_VISUALS = {
 };
 
 function syncHeaderForScreen() {
+  const onHome = currentScreen === 'home';
   const onSlides = currentScreen === 'slides';
+  const onDrill = currentScreen === 'drill';
 
-  if (homeView) homeView.classList.toggle('hidden', onSlides);
+  if (homeView) homeView.classList.toggle('hidden', !onHome);
   if (slideStageEl) slideStageEl.classList.toggle('hidden', !onSlides);
   if (slideFooter) slideFooter.classList.toggle('hidden', !onSlides);
+  if (drillStageEl) drillStageEl.classList.toggle('hidden', !onDrill);
 
   if (homeBackBtn) {
-    homeBackBtn.classList.toggle('hidden', !onSlides);
-    homeBackBtn.classList.toggle('flex', onSlides);
+    homeBackBtn.classList.toggle('hidden', onHome);
+    homeBackBtn.classList.toggle('flex', !onHome);
   }
   if (homeBrandBtn) {
-    homeBrandBtn.classList.toggle('hidden', onSlides);
-    homeBrandBtn.classList.toggle('flex', !onSlides);
+    homeBrandBtn.classList.toggle('hidden', !onHome);
+    homeBrandBtn.classList.toggle('flex', onHome);
   }
 
   if (topicTriggerBtn) {
@@ -1991,6 +2007,7 @@ function renderHomeView() {
   // Dock state
   if (homeModeViewBtn) homeModeViewBtn.classList.toggle('is-active', homeMode === 'view');
   if (homeModeRecallBtn) homeModeRecallBtn.classList.toggle('is-active', homeMode === 'recall');
+  if (homeModeDrillBtn) homeModeDrillBtn.classList.toggle('is-active', homeMode === 'drill');
   if (homeShuffleBtn) {
     homeShuffleBtn.classList.toggle('is-active', homeShuffle);
     homeShuffleBtn.setAttribute('aria-pressed', String(homeShuffle));
@@ -2003,7 +2020,7 @@ function renderHomeView() {
     doShuffle: false
   }).length;
 
-  const verb = homeMode === 'recall' ? 'Recall' : 'Start';
+  const verb = homeMode === 'drill' ? 'Drill' : homeMode === 'recall' ? 'Recall' : 'Start';
   homeStartBtn.textContent = `${verb} (${matchCount})`;
   homeStartBtn.disabled = matchCount === 0;
 
@@ -2018,6 +2035,7 @@ function renderHomeView() {
 
 function showHomeView() {
   currentScreen = 'home';
+  if (window.FormulaDrill) window.FormulaDrill.stop();
   Engine3D.stop();
   closeDetailSheet();
   closeRecallSummary();
@@ -2033,8 +2051,18 @@ function showHomeView() {
 }
 
 function showSlideView() {
+  if (window.FormulaDrill) window.FormulaDrill.stop();
   currentScreen = 'slides';
   syncHeaderForScreen();
+}
+
+function showDrillView(slidesList) {
+  closeDetailSheet();
+  closeRecallSummary();
+  closeTopicModal();
+  currentScreen = 'drill';
+  syncHeaderForScreen();
+  if (window.FormulaDrill) window.FormulaDrill.start(slidesList);
 }
 // ==================== MULTI-SELECT TOPIC PICKER MODAL ====================
 function renderTopicPicker() {
@@ -2848,6 +2876,9 @@ function applyTheme(mode) {
   }
   try { localStorage.setItem('formulas-theme', mode); } catch (e) {}
   refreshCurrentSlideColors();
+  if (currentScreen === 'drill' && window.FormulaDrill) {
+    window.FormulaDrill.refreshTheme();
+  }
 }
 
 // ==================== EVENT LISTENERS ====================
@@ -2872,7 +2903,7 @@ if (homeShuffleBtn) {
     renderHomeView();
   });
 }
-[homeModeViewBtn, homeModeRecallBtn].forEach(btn => {
+[homeModeViewBtn, homeModeRecallBtn, homeModeDrillBtn].forEach(btn => {
   if (!btn) return;
   btn.addEventListener('click', () => {
     homeMode = btn.dataset.homeMode;
@@ -2881,6 +2912,16 @@ if (homeShuffleBtn) {
 });
 if (homeStartBtn) {
   homeStartBtn.addEventListener('click', () => {
+    if (homeMode === 'drill') {
+      const drillSlides = queryDeckSlides({
+        subject: activeSubject,
+        topics: homeSelectedTopics,
+        onlyFlagged: false,
+        doShuffle: true
+      });
+      showDrillView(drillSlides);
+      return;
+    }
     studyMode = (homeMode === 'recall');
     showSlideView();
     applyDeckSelection({
@@ -3072,7 +3113,15 @@ window.addEventListener('keydown', (e) => {
     else openOverview('sheet', false);
     return;
   }
-  if (overviewOpen || currentScreen !== 'slides') return;
+  if (overviewOpen) return;
+  if (currentScreen === 'drill') {
+    if (e.key === 'Escape') { showHomeView(); return; }
+    if (window.FormulaDrill && window.FormulaDrill.handleKey(e.key)) {
+      e.preventDefault();
+    }
+    return;
+  }
+  if (currentScreen !== 'slides') return;
 
   if (e.key === 's' || e.key === 'S') {
     e.preventDefault();
@@ -3422,7 +3471,38 @@ if (typeof ResizeObserver !== 'undefined') {
   if (breakdownStrip) mathRO.observe(breakdownStrip);
 }
 
-window.addEventListener('resize', fitAllMath);
+window.addEventListener('resize', () => {
+  fitAllMath();
+  if (currentScreen === 'drill' && window.FormulaDrill) {
+    window.FormulaDrill.fitAllDrillMath();
+  }
+});
+
+window.AppBridge = {
+  getAllSlides: () => ALL_SLIDES,
+  get2DSVG,
+  Engine3D,
+  haptic,
+  fitMathToBox,
+  showHomeView,
+  recordDrillResult(slideId, isCorrect) {
+    if (isCorrect) {
+      masteredIds.add(slideId);
+      saveMasteredIds();
+      if (reviewQueue.has(slideId)) {
+        reviewQueue.delete(slideId);
+        saveReviewQueue();
+      }
+    } else {
+      if (masteredIds.has(slideId)) {
+        masteredIds.delete(slideId);
+        saveMasteredIds();
+      }
+      reviewQueue.add(slideId);
+      saveReviewQueue();
+    }
+  }
+};
 
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(fitAllMath);

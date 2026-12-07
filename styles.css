@@ -1334,3 +1334,143 @@ html.dark .swipe-stamp.is-nav {
 .swipe-stamp.is-armed {
   border-width: 2px;
 }
+/* === INTERACTIVE DRILL MODE === */
+@media (max-width: 480px) {
+  .dock-seg-btn {
+    padding: 0 0.55rem;
+    font-size: 0.72rem;
+  }
+}
+
+.drill-stage {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drill-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.drill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-muted);
+  background-color: var(--surface);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.drill-choice {
+  position: relative;
+  min-height: 60px;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.drill-choice:hover:not(:disabled) {
+  background-color: var(--surface-alt);
+}
+
+.drill-choice:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.drill-choice-key {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.drill-choice-math {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transform-origin: center center;
+}
+
+.drill-choice-math .katex {
+  font-size: clamp(0.95rem, 2.5vw, 1.32rem);
+}
+
+.drill-choice.is-correct {
+  background-color: #DCF5E5;
+  color: #14532D;
+  border-color: #14532D;
+}
+
+.drill-choice.is-wrong {
+  background-color: #FFE4E6;
+  color: #881337;
+  border-color: #881337;
+  animation: drillShake 0.24s ease;
+}
+
+html.dark .drill-choice.is-correct {
+  background-color: #F2F2F2;
+  color: #000000;
+  border-color: #F2F2F2;
+}
+
+html.dark .drill-choice.is-wrong {
+  background-color: #1F1F1F;
+  color: #9A9A9A;
+  border-color: #666666;
+  text-decoration: line-through;
+}
+
+@keyframes drillShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.drill-prompt-box {
+  min-height: 64px;
+  padding: 0.55rem 0.75rem;
+  overflow: hidden;
+}
+
+.drill-prompt-box .katex {
+  font-size: clamp(1.1rem, 3.6vw, 1.85rem);
+}
+
+.drill-prompt-box .katex-display {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  #drillDiagramCard {
+    flex: 1 1 0%;
+    min-height: 120px;
+  }
+  .drill-choice {
+    min-height: 54px;
+    padding: 0.5rem 0.55rem;
+  }
+}

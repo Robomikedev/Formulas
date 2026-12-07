@@ -156,6 +156,7 @@
         <div class="dock-seg shrink-0" role="tablist" aria-label="Study Mode">
           <button id="homeModeViewBtn" type="button" data-home-mode="view" class="dock-seg-btn is-active">View</button>
           <button id="homeModeRecallBtn" type="button" data-home-mode="recall" class="dock-seg-btn">Recall</button>
+          <button id="homeModeDrillBtn" type="button" data-home-mode="drill" class="dock-seg-btn">Drill</button>
         </div>
 
         <button id="homeShuffleBtn" type="button" title="Shuffle" class="nb-btn w-10 h-10 flex items-center justify-center shrink-0" aria-pressed="false" aria-label="Shuffle">
@@ -179,6 +180,84 @@
         <button id="homeStartBtn" type="button" class="nb-btn-primary h-10 flex-1 px-3 text-xs sm:text-sm font-bold truncate">
           Start (50)
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACTIVE DRILL STAGE ==================== -->
+  <section id="drillStage" class="hidden drill-stage max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-2.5 sm:py-5 gap-2.5 sm:gap-4">
+    <!-- Compact HUD -->
+    <div class="drill-hud">
+      <div class="flex items-center gap-1.5">
+        <span id="drillProgress" class="drill-stat tabular-nums">1 / 50</span>
+        <span class="drill-stat tabular-nums" title="Streak">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          <span id="drillStreak">0</span>
+        </span>
+        <span id="drillScore" class="drill-stat tabular-nums">100%</span>
+      </div>
+
+      <div class="nb-seg flex items-center" role="tablist" aria-label="Drill Type">
+        <button type="button" data-drill-kind="mix" class="nb-seg-btn is-active px-2 py-0.5 text-[11px] font-bold">Mix</button>
+        <button type="button" data-drill-kind="match" class="nb-seg-btn px-2 py-0.5 text-[11px] font-bold">Match</button>
+        <button type="button" data-drill-kind="blank" class="nb-seg-btn px-2 py-0.5 text-[11px] font-bold">Blank</button>
+      </div>
+    </div>
+
+    <!-- Active Question Layout (Zero-Scroll Mobile Column / Desktop Split) -->
+    <div id="drillActiveGrid" class="flex-1 min-h-0 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 sm:gap-5 lg:gap-8">
+      <!-- Diagram -->
+      <div id="drillDiagramCard" class="nb-card w-full lg:w-[48%] lg:h-full lg:max-h-[560px] relative flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+        <div id="drillMeasurePill" class="measure-pill">
+          <span id="drillMeasureSwatch" class="measure-swatch"></span>
+          <span id="drillMeasureLabel">Area</span>
+        </div>
+        <div id="drillSvg" class="w-full h-full flex items-center justify-center"></div>
+        <div id="drillCanvasWrap" class="hidden w-full h-full relative">
+          <canvas id="drillCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+        </div>
+      </div>
+
+      <!-- Prompt & 4 Choices -->
+      <div class="w-full lg:w-[52%] flex flex-col gap-2.5 sm:gap-3.5 shrink-0 pb-[env(safe-area-inset-bottom,0px)]">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="drillTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight truncate"></h2>
+          <button id="drillNextBtn" type="button" class="hidden nb-btn-primary h-8 px-3.5 text-xs font-bold shrink-0">
+            Next
+          </button>
+        </div>
+
+        <div id="drillPromptBox" class="hidden nb-well drill-prompt-box w-full flex items-center justify-center">
+          <div id="drillPromptOut" class="formula-display"></div>
+        </div>
+
+        <div id="drillChoices" class="grid grid-cols-2 gap-2 sm:gap-3"></div>
+      </div>
+    </div>
+
+    <!-- Drill Complete Card -->
+    <div id="drillDoneCard" class="hidden flex-1 flex items-center justify-center">
+      <div class="nb-card w-full max-w-sm p-5 space-y-4 anim-fade">
+        <h3 class="text-base sm:text-lg font-bold text-center">Drill Complete</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="nb-well p-3 text-center">
+            <p class="text-[11px] font-bold uppercase nb-muted">Accuracy</p>
+            <p id="drillDoneAcc" class="text-2xl font-bold mt-0.5 tabular-nums">100%</p>
+          </div>
+          <div class="nb-well p-3 text-center">
+            <p class="text-[11px] font-bold uppercase nb-muted">Best Streak</p>
+            <p id="drillDoneStreak" class="text-2xl font-bold mt-0.5 tabular-nums">0</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button id="drillDoneMissedBtn" type="button" class="hidden nb-btn-primary h-10 w-full text-xs sm:text-sm font-bold">
+            Drill Missed
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="drillDoneAgainBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Again</button>
+            <button id="drillDoneHomeBtn" type="button" class="nb-btn h-10 text-xs sm:text-sm font-semibold">Home</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -520,6 +599,7 @@
   <script src="./calc.js"></script>
   <script src="./extra-slides.js"></script>
   <script src="./breakdowns.js"></script>
+  <script src="./drill.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
