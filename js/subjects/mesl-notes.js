@@ -106,7 +106,7 @@
 
   window.MeslData.addSlides(SLIDES);
 
-  // ==================== SPOILER-FREE SVG DIAGRAMS ====================
+  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS ====================
   if (!window.MeslDiagrams) return;
 
   window.MeslDiagrams.register({
@@ -117,10 +117,9 @@
        <path d="M 264,137 A 54,54 0 0 0 294,121" fill="none" stroke="${p.sage}" stroke-width="2.4"/>` +
       math(254, 68, 'A', p.stroke, 21) + math(98, 326, 'B', p.stroke, 21) + math(504, 326, 'C', p.stroke, 21) +
       math(164, 194, 'c', p.stroke, 21) + math(392, 192, 'b', p.stroke, 21) +
-      math(262, 232, 'h', p.accent, 21) +
-      mono(204, 304, 'x', p.muted, 14) + mono(392, 304, 'y', p.muted, 14) +
+      math(262, 232, 'h_A', p.accent, 20) +
       math(300, 348, 'a', p.stroke, 21) +
-      mono(300, 384, 'Bisects ∠A · Does NOT halve opposite side a (x ≠ y)', p.accent, 12)
+      mono(300, 384, 'Interior angle bisector h_A from vertex A', p.muted, 12)
     ),
 
     'tri-median': (p, { hid, wrap, math, mono }) => wrap(
@@ -131,9 +130,9 @@
        <line x1="392" y1="308" x2="392" y2="324" stroke="${p.sage}" stroke-width="2.8"/>` +
       math(216, 68, 'A', p.stroke, 21) + math(98, 326, 'B', p.stroke, 21) + math(502, 326, 'C', p.stroke, 21) +
       math(148, 198, 'c', p.stroke, 21) + math(372, 186, 'b', p.stroke, 21) +
-      math(244, 224, 'm', p.accent, 21) +
+      math(244, 224, 'm_a', p.accent, 20) +
       mono(208, 344, 'a/2', p.sage, 13) + mono(392, 344, 'a/2', p.sage, 13) +
-      mono(300, 384, 'Halves side a (midpoint) · Does NOT bisect ∠A', p.accent, 12)
+      mono(300, 384, 'Median m_a joins vertex A to midpoint of side a', p.muted, 12)
     ),
 
     'tri-vec-area': (p, { hid, wrap, axes, arrow, mono }) => wrap(
@@ -149,22 +148,30 @@
       mono(468, 228, 'C', p.sage, 15, 'start') +
       mono(176, 198, 'Vec B', p.accent, 13, 'end') +
       mono(318, 294, 'Vec C', p.sage, 13) +
-      mono(284, 220, 'Area A', p.stroke, 14) +
-      mono(300, 386, 'With one vertex at origin, half of |Vec B × Vec C|', p.muted, 12)
+      mono(284, 220, 'Area A', p.stroke, 14)
     ),
 
-    'circle-arc-deg': (p, { hid, wrap, math, mono, box }) => wrap(
-      `<circle cx="216" cy="208" r="118" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
-       <path d="M 216,208 L 164,102 A 118,118 0 0 1 268,102 Z" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2"/>
-       <path d="M 164,102 A 118,118 0 0 1 268,102" fill="none" stroke="${p.accent}" stroke-width="4.2"/>
-       <path d="M 196,166 A 46,46 0 0 1 236,166" fill="none" stroke="${p.sage}" stroke-width="2.2"/>
-       <circle cx="216" cy="208" r="4.5" fill="${p.stroke}"/>` +
-      mono(216, 74, 'Arc S', p.accent, 14) +
-      math(216, 156, '&theta;&deg;', p.sage, 18) +
-      math(252, 166, 'r', p.stroke, 19) +
-      box(378, 122, 174, 62, 'Arc Length S', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'Fraction of circumference' }) +
-      box(378, 218, 174, 62, 'Sector Area A', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'Fraction of circle area' }) +
-      mono(300, 376, 'Central angle θ expressed as fraction of full 360°', p.muted, 12)
+    'circle-arc-deg': (p, { wrap, math, mono }) => wrap(
+      `<circle cx="300" cy="212" r="126" fill="none" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
+       <line x1="174" y1="212" x2="426" y2="212" stroke="${p.stroke}" stroke-width="2" stroke-dasharray="5 4"/>
+       <line x1="300" y1="212" x2="237" y2="103" stroke="${p.stroke}" stroke-width="2.2"/>
+       <line x1="300" y1="212" x2="363" y2="103" stroke="${p.stroke}" stroke-width="2.2"/>
+       <path d="M 237,103 A 126,126 0 0 1 363,103" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/>
+       <path d="M 276,170 A 48,48 0 0 1 324,170" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
+       <circle cx="300" cy="212" r="4.5" fill="${p.stroke}"/>` +
+      mono(300, 76, 'Arc Length S', p.accent, 14) +
+      math(300, 158, '&theta;&deg;', p.sage, 19) +
+      mono(300, 236, 'Diameter D', p.stroke, 13)
+    ),
+
+    'circle-sector-deg': (p, { hid, wrap, math, mono }) => wrap(
+      `<circle cx="300" cy="212" r="126" fill="none" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
+       <path d="M 300,212 L 237,103 A 126,126 0 0 1 363,103 Z" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6" stroke-linejoin="round"/>
+       <path d="M 276,170 A 48,48 0 0 1 324,170" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
+       <circle cx="300" cy="212" r="4.5" fill="${p.stroke}"/>` +
+      mono(300, 136, 'Sector A', p.accent, 14) +
+      math(300, 192, '&theta;&deg;', p.sage, 18) +
+      math(344, 164, 'r', p.stroke, 21)
     ),
 
     'circle-tangent-radius': (p, { wrap, math, mono }) => wrap(
@@ -178,51 +185,44 @@
        <circle cx="484" cy="212" r="5" fill="${p.stroke}"/>` +
       math(194, 162, 'r', p.sage, 21) +
       mono(374, 146, 'Tangent t', p.accent, 14) +
-      mono(346, 238, 'Distance d (hypotenuse)', p.stroke, 13) +
-      mono(258, 102, '90°', p.stroke, 13) +
-      mono(300, 372, 'Tangent line is perpendicular to radius at contact point', p.muted, 12)
+      mono(346, 238, 'Distance d', p.stroke, 13) +
+      mono(258, 102, '90°', p.stroke, 13)
     ),
 
     'opt-polygon-perim-area': (p, { hid, wrap, math, mono }) => wrap(
-      `<rect x="110" y="114" width="128" height="128" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6"/>
-       <line x1="174" y1="106" x2="174" y2="122" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="174" y1="234" x2="174" y2="250" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="102" y1="178" x2="118" y2="178" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="230" y1="178" x2="246" y2="178" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      math(174, 276, 'w', p.accent, 21) +
-      mono(174, 304, 'Square (4w = P)', p.stroke, 13) +
-      `<polygon points="354,242 502,242 428,114" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.6" stroke-linejoin="round"/>
-       <line x1="428" y1="234" x2="428" y2="250" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="384" y1="174" x2="398" y2="182" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="472" y1="174" x2="458" y2="182" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      math(428, 276, 'a', p.sage, 21) +
-      mono(428, 304, 'Equilateral (3a = P)', p.stroke, 13) +
-      mono(300, 354, 'Equal sides maximize Area (fixed P) & minimize Perimeter (fixed A)', p.muted, 11.5) +
-      mono(300, 382, 'No minimum area for fixed P · No maximum perimeter for fixed A', p.accent, 11.5)
+      `<rect x="210" y="96" width="180" height="180" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.8"/>
+       <line x1="300" y1="88" x2="300" y2="104" stroke="${p.stroke}" stroke-width="2.4"/>
+       <line x1="300" y1="268" x2="300" y2="284" stroke="${p.stroke}" stroke-width="2.4"/>
+       <line x1="202" y1="186" x2="218" y2="186" stroke="${p.stroke}" stroke-width="2.4"/>
+       <line x1="382" y1="186" x2="398" y2="186" stroke="${p.stroke}" stroke-width="2.4"/>` +
+      math(300, 312, 's', p.accent, 22) +
+      mono(300, 356, 'All n equal sides (s = P / n) optimize Area & Perimeter', p.muted, 12)
     ),
 
     'opt-cyl-closed': (p, { hid, wrap, math, mono }) => wrap(
-      mono(168, 86, 'Closed (2 Lids)', p.accent, 14) +
-      `<rect x="108" y="138" width="120" height="128" fill="${p.accentSoft}" stroke="none"/>
-       <line x1="108" y1="138" x2="108" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="228" y1="138" x2="228" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
-       <ellipse cx="168" cy="138" rx="60" ry="18" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.4"/>
-       <path d="M 108,266 A 60,18 0 0 0 228,266" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2.4"/>
-       <path d="M 108,266 A 60,18 0 0 1 228,266" fill="none" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-      math(246, 208, 'h', p.accent, 21) +
-      mono(168, 312, 'Diameter D = 2r', p.stroke, 12.5) +
-      `<line x1="300" y1="74" x2="300" y2="328" stroke="${p.grid}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
-      mono(432, 86, 'Open-Top (No Lid)', p.sage, 14) +
-      `<rect x="372" y="198" width="120" height="68" fill="${p.sageSoft}" stroke="none"/>
-       <line x1="372" y1="198" x2="372" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="492" y1="198" x2="492" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
-       <ellipse cx="432" cy="198" rx="60" ry="18" fill="none" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 4"/>
-       <path d="M 372,266 A 60,18 0 0 0 492,266" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4"/>
-       <path d="M 372,266 A 60,18 0 0 1 492,266" fill="none" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>
-       <line x1="432" y1="266" x2="492" y2="266" stroke="${p.sage}" stroke-width="2.2"/>` +
-      math(510, 238, 'h', p.sage, 21) +
-      mono(432, 312, 'Radius r', p.stroke, 12.5) +
-      mono(300, 374, 'Fixed Volume V → Minimize total surface area A (No max area)', p.muted, 12)
+      `<rect x="216" y="122" width="168" height="168" fill="${p.accentSoft}" stroke="none"/>
+       <line x1="216" y1="122" x2="216" y2="290" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="384" y1="122" x2="384" y2="290" stroke="${p.stroke}" stroke-width="2.6"/>
+       <ellipse cx="300" cy="122" rx="84" ry="24" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6"/>
+       <path d="M 216,290 A 84,24 0 0 0 384,290" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2.6"/>
+       <path d="M 216,290 A 84,24 0 0 1 384,290" fill="none" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>
+       <line x1="300" y1="122" x2="384" y2="122" stroke="${p.sage}" stroke-width="2.6"/>` +
+      math(342, 112, 'r', p.sage, 20) +
+      math(408, 212, 'h', p.accent, 22) +
+      mono(300, 356, 'Closed Cylinder (2 Lids) · Min Surface Area', p.muted, 12.5)
+    ),
+
+    'opt-cyl-open': (p, { wrap, math, mono }) => wrap(
+      `<rect x="216" y="186" width="168" height="104" fill="${p.sageSoft}" stroke="none"/>
+       <line x1="216" y1="186" x2="216" y2="290" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="384" y1="186" x2="384" y2="290" stroke="${p.stroke}" stroke-width="2.6"/>
+       <ellipse cx="300" cy="186" rx="84" ry="24" fill="none" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <path d="M 216,290 A 84,24 0 0 0 384,290" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.6"/>
+       <path d="M 216,290 A 84,24 0 0 1 384,290" fill="none" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>
+       <line x1="300" y1="290" x2="384" y2="290" stroke="${p.accent}" stroke-width="2.6"/>` +
+      math(342, 278, 'r', p.accent, 20) +
+      math(408, 244, 'h', p.sage, 22) +
+      mono(300, 356, 'Open-Top Cylinder (No Top Lid) · Min Surface Area', p.muted, 12.5)
     ),
 
     'ic-shell-method': (p, { hid, wrap, axes, arrow, mono }) => wrap(
@@ -242,14 +242,7 @@
        <path d="M 354,296 A 92,26 0 0 0 538,296" fill="none" stroke="${p.stroke}" stroke-width="2.2"/>
        <path d="M 354,296 A 92,26 0 0 1 538,296" fill="none" stroke="${p.muted}" stroke-width="1.5" stroke-dasharray="5 4"/>` +
       mono(446, 226, 'Hollow Shell', p.accent, 13) +
-      mono(300, 380, 'Strip PARALLEL (∥) to axis → Shell · PERPENDICULAR (⊥) → Disk/Washer', p.muted, 11.5)
+      mono(300, 380, 'Vertical strip PARALLEL (∥) to rotation axis sweeps a cylindrical shell', p.muted, 11.5)
     )
   });
-
-  if (typeof window.MeslDiagrams.registerAliases === 'function') {
-    window.MeslDiagrams.registerAliases({
-      'circle-sector-deg': 'circle-arc-deg',
-      'opt-cyl-open':      'opt-cyl-closed'
-    });
-  }
 })();

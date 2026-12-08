@@ -465,27 +465,20 @@ window.ExtraSlides = (() => {
 
     switch (id) {
       case 'polygon-angles': {
-        const cn = vc('n'), ct = vc('θ'), cp = vc('φ');
-        const cx = 250, cy = 220, R = 138;
+        const cn = vc('n'), ct = vc('θ');
+        const cx = 280, cy = 216, R = 142;
         const pts = [];
         for (let i = 0; i < 5; i++) {
           const ang = -PI / 2 + (2 * PI * i) / 5;
           pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]);
         }
         const pStr = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-        // Bottom-right vertex pts[2], bottom-left pts[3], right pts[1]
         const v = pts[2];
-        const extX = v[0] + 108, extY = v[1];
         return wrap(`
           <polygon points="${pStr}" fill="${fill}" stroke="${cn}" stroke-width="2.8" stroke-linejoin="round"/>
-          <!-- Interior angle arc at bottom-right vertex (108 deg) -->
           <path d="M ${(v[0] - 44).toFixed(1)},${v[1].toFixed(1)} A 44,44 0 0 1 ${(v[0] + 13.6).toFixed(1)},${(v[1] - 41.8).toFixed(1)}" fill="none" stroke="${ct}" stroke-width="2.8"/>
           <path d="M ${v[0].toFixed(1)},${v[1].toFixed(1)} L ${(v[0] - 44).toFixed(1)},${v[1].toFixed(1)} A 44,44 0 0 1 ${(v[0] + 13.6).toFixed(1)},${(v[1] - 41.8).toFixed(1)} Z" fill="${ct}" opacity="0.16"/>
-          <!-- Exterior angle extension -->
-          <line x1="${v[0].toFixed(1)}" y1="${v[1].toFixed(1)}" x2="${extX.toFixed(1)}" y2="${extY.toFixed(1)}" stroke="${aux}" stroke-width="2" stroke-dasharray="6 5"/>
-          <path d="M ${(v[0] + 13.6).toFixed(1)},${(v[1] - 41.8).toFixed(1)} A 44,44 0 0 1 ${(v[0] + 44).toFixed(1)},${v[1].toFixed(1)}" fill="none" stroke="${cp}" stroke-width="2.4" stroke-dasharray="4 3"/>
           ${txt(v[0] - 28, v[1] - 32, '&theta;', ct, 26)}
-          ${txt(v[0] + 54, v[1] - 22, '&phi;', cp, 22)}
           ${txt(cx, cy + 8, 'n sides', cn, 22)}
         `);
       }

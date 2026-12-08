@@ -547,125 +547,189 @@
 
   window.MeslData.addSlides(SLIDES);
 
+  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (50) ====================
   if (!window.MeslDiagrams) return;
+
+  const flowCard = (left, op, right, foot, colKey = 'accent') => (p, { wrap, box, arrow, mono }) => {
+    const c = p[colKey] || p.accent;
+    const cs = p[colKey + 'Soft'] || p.accentSoft;
+    const ak = colKey === 'sage' ? 's' : 'a';
+    return wrap(
+      box(56, 152, 184, 84, left[0], { sub: left[1] }) +
+      arrow(248, 194, 344, 194, ak, 2.6) +
+      mono(296, 178, op, c, 13) +
+      box(352, 152, 192, 84, right[0], { fill: cs, border: c, color: c, sub: right[1] }) +
+      mono(300, 316, foot, p.muted, 12.5)
+    );
+  };
 
   window.MeslDiagrams.register({
     'sci-force-x': (p, { wrap, arrow, math, mono }) => wrap(
-      `<line x1="116" y1="304" x2="366" y2="304" stroke="${p.stroke}" stroke-width="2.6"/>
-       <line x1="366" y1="304" x2="452" y2="152" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>
-       <line x1="202" y1="152" x2="452" y2="152" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>` +
-      arrow(116, 304, 360, 304, 'k', 2.8) +
-      arrow(116, 304, 200, 156, 's', 2.8) +
-      arrow(116, 304, 448, 156, 'a', 3.2) +
-      `<path d="M 186,304 A 70,70 0 0 0 151,243" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
-      mono(244, 330, 'F₁', p.stroke, 15) +
-      mono(138, 218, 'F₂', p.sage, 15, 'end') +
-      mono(322, 198, 'Resultant R', p.accent, 14) +
-      math(194, 286, '&theta;', p.ochre, 20) +
-      mono(300, 380, 'Static Equilibrium: ΣF_h = 0 · ΣF_v = 0 · ΣM = 0', p.muted, 12)
+      arrow(136, 304, 412, 136, 'k', 2.8) + arrow(136, 304, 412, 304, 'a', 3.6) +
+      `<line x1="412" y1="136" x2="412" y2="304" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>
+       <path d="M 212,304 A 76,76 0 0 0 198,264" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
+      mono(258, 202, 'Force F', p.stroke, 14, 'end') + mono(274, 334, 'F_x (horizontal)', p.accent, 14) + math(226, 288, '&theta;', p.ochre, 20)
+    ),
+
+    'sci-force-y': (p, { wrap, arrow, math, mono }) => wrap(
+      arrow(136, 304, 412, 136, 'k', 2.8) + arrow(136, 304, 136, 136, 'a', 3.6) +
+      `<line x1="136" y1="136" x2="412" y2="136" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>
+       <line x1="136" y1="304" x2="412" y2="304" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>
+       <path d="M 212,304 A 76,76 0 0 0 198,264" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
+      mono(298, 202, 'Force F', p.stroke, 14) + mono(122, 224, 'F_y', p.accent, 15, 'end') + math(226, 288, '&theta;', p.ochre, 20)
+    ),
+
+    'sci-force-res': (p, { wrap, arrow, mono }) => wrap(
+      arrow(136, 304, 432, 304, 'k', 2.8) + arrow(136, 304, 136, 126, 's', 2.8) + arrow(136, 304, 432, 126, 'a', 3.4) +
+      `<line x1="432" y1="304" x2="432" y2="126" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>
+       <line x1="136" y1="126" x2="432" y2="126" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>` +
+      mono(284, 332, 'ΣF_x', p.stroke, 14) + mono(122, 218, 'ΣF_y', p.sage, 14, 'end') + mono(300, 196, 'Resultant R', p.accent, 15)
     ),
 
     'sci-friction-block': (p, { wrap, arrow, mono }) => wrap(
       `<line x1="78" y1="266" x2="522" y2="266" stroke="${p.stroke}" stroke-width="3"/>
        <rect x="210" y="170" width="160" height="96" rx="8" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      arrow(290, 96, 290, 164, 'k', 2.6) +
-      arrow(290, 344, 290, 274, 's', 2.6) +
-      arrow(386, 174, 502, 174, 'k', 2.4, true) +
-      arrow(502, 250, 378, 250, 'a', 3) +
-      mono(290, 82, 'Weight W', p.stroke, 13.5) +
-      mono(290, 366, 'Normal Force N', p.sage, 13.5) +
-      mono(444, 156, 'Motion →', p.muted, 13) +
-      mono(444, 234, 'Friction F_r', p.accent, 13.5)
+      arrow(290, 344, 290, 274, 's', 2.8) + arrow(502, 250, 378, 250, 'a', 3.2) +
+      mono(290, 366, 'Normal Force N', p.sage, 13.5) + mono(444, 232, 'Friction F_r', p.accent, 13.5)
     ),
 
     'sci-belt-friction': (p, { wrap, arrow, math, mono }) => wrap(
       `<circle cx="268" cy="206" r="82" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.6"/>
        <circle cx="268" cy="206" r="24" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2"/>
        <path d="M 268,104 A 102,102 0 1 0 268,308" fill="none" stroke="${p.accent}" stroke-width="2.6" stroke-dasharray="6 4"/>` +
-      arrow(268, 124, 464, 108, 'a', 3) +
-      arrow(268, 288, 464, 304, 's', 2.8) +
-      math(144, 212, '&theta;', p.accent, 22) +
-      mono(478, 112, 'F₁ (tight)', p.accent, 13.5, 'start') +
-      mono(478, 308, 'F₂ (slack)', p.sage, 13.5, 'start') +
-      mono(300, 378, 'Contact wrap angle θ must be in radians', p.muted, 12)
+      arrow(268, 124, 464, 108, 'a', 3) + arrow(268, 288, 464, 304, 's', 2.8) +
+      math(144, 212, '&theta;', p.accent, 22) + mono(478, 112, 'F₁ (tight)', p.accent, 13.5, 'start') +
+      mono(478, 308, 'F₂ (slack)', p.sage, 13.5, 'start') + mono(300, 378, 'Contact wrap angle θ in radians', p.muted, 12)
     ),
 
-    'sci-rect-vf': (p, { hid, wrap, axes, mono }) => wrap(
+    'sci-rect-vf': (p, { wrap, axes, mono }) => wrap(
+      axes(104, 320, 74, 524, 68, 348, 't', 'v') +
+      `<line x1="104" y1="236" x2="466" y2="112" stroke="${p.accent}" stroke-width="3.2"/>
+       <circle cx="104" cy="236" r="5" fill="${p.stroke}"/><circle cx="466" cy="112" r="5.5" fill="${p.accent}"/>` +
+      mono(94, 240, 'v₀', p.stroke, 13.5, 'end') + mono(476, 116, 'v_f', p.accent, 13.5, 'start') + mono(284, 152, 'slope = a', p.accent, 13)
+    ),
+
+    'sci-rect-v2': (p, { wrap, arrow, mono }) => wrap(
+      `<line x1="88" y1="236" x2="512" y2="236" stroke="${p.stroke}" stroke-width="2.6"/>
+       <rect x="96" y="182" width="68" height="54" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
+       <rect x="436" y="182" width="68" height="54" rx="6" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>` +
+      arrow(176, 209, 424, 209, 'a', 2.8) +
+      mono(130, 166, 'v₀', p.stroke, 14) + mono(470, 166, 'v_f', p.accent, 14) + mono(300, 194, 'Accel a over S', p.accent, 13)
+    ),
+
+    'sci-rect-s': (p, { hid, wrap, axes, mono }) => wrap(
       `<polygon points="104,320 104,232 466,112 466,320" fill="url(#${hid})" stroke="none"/>` +
       axes(104, 320, 74, 524, 68, 348, 't', 'v') +
-      `<line x1="104" y1="232" x2="466" y2="112" stroke="${p.accent}" stroke-width="3"/>
-       <line x1="466" y1="112" x2="466" y2="320" stroke="${p.stroke}" stroke-width="1.8" stroke-dasharray="5 5"/>
-       <circle cx="104" cy="232" r="5" fill="${p.stroke}"/>
-       <circle cx="466" cy="112" r="5.5" fill="${p.accent}"/>` +
-      mono(94, 236, 'v₀', p.stroke, 13.5, 'end') +
-      mono(476, 116, 'v_f', p.accent, 13.5, 'start') +
-      mono(466, 344, 't', p.stroke, 13.5) +
-      mono(264, 152, 'slope = a (or g)', p.accent, 12.5) +
-      mono(290, 256, 'Area = Displacement S', p.stroke, 13) +
-      mono(300, 382, 'Uniform acceleration (g = 9.81 m/s² or 32.2 ft/s²)', p.muted, 12)
+      `<line x1="104" y1="232" x2="466" y2="112" stroke="${p.accent}" stroke-width="2.8"/>` +
+      mono(290, 256, 'Area = Displacement S', p.accent, 14) + mono(466, 344, 't', p.stroke, 13.5)
     ),
 
-    'sci-circ-w': (p, { wrap, arrow, math, mono }) => wrap(
+    'sci-circ-w': (p, { wrap, mono }) => wrap(
+      `<circle cx="300" cy="204" r="98" fill="none" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 5"/>
+       <path d="M 300,88 A 116,116 0 0 1 416,204" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-circ-w-a)"/>` +
+      mono(300, 208, 'ω₀ → ω_f', p.accent, 16) + mono(422, 122, 'α (rad/s²)', p.sage, 13.5, 'start')
+    ),
+
+    'sci-circ-v': (p, { wrap, arrow, mono }) => wrap(
+      `<circle cx="280" cy="214" r="96" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
+       <line x1="184" y1="214" x2="376" y2="214" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <circle cx="280" cy="118" r="7" fill="${p.accent}"/>` +
+      arrow(288, 118, 434, 118, 'a', 3.2) +
+      mono(444, 122, 'Tangential v', p.accent, 13.5, 'start') + mono(280, 238, 'Diameter D · Speed N', p.sage, 12.5)
+    ),
+
+    'sci-circ-an': (p, { wrap, arrow, math, mono }) => wrap(
       `<circle cx="300" cy="206" r="98" fill="none" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 5"/>
-       <circle cx="300" cy="206" r="5" fill="${p.stroke}"/>
-       <line x1="300" y1="206" x2="380" y2="262" stroke="${p.sage}" stroke-width="2.4"/>
-       <circle cx="300" cy="108" r="8" fill="${p.accent}"/>` +
-      arrow(308, 108, 412, 108, 'a', 2.8) +
-      arrow(300, 118, 300, 172, 's', 2.6) +
-      `<path d="M 192,180 A 112,112 0 0 0 192,234" fill="none" stroke="${p.ochre}" stroke-width="2.4" marker-end="url(#mArr-sci-circ-w-k)"/>` +
-      mono(424, 112, 'v (tangential)', p.accent, 13, 'start') +
-      mono(314, 158, 'a_N', p.sage, 13.5, 'start') +
-      math(352, 224, 'R', p.sage, 21) +
-      mono(174, 210, 'ω, α', p.ochre, 13.5, 'end') +
-      mono(300, 376, 'Circular kinematics: θ, ω, α and tangential speed v', p.muted, 12)
+       <circle cx="300" cy="206" r="5" fill="${p.stroke}"/><circle cx="300" cy="108" r="8" fill="${p.accent}"/>` +
+      arrow(300, 118, 300, 184, 'a', 3.2) +
+      mono(318, 156, 'a_N (inward)', p.accent, 14, 'start') + math(368, 224, 'r', p.sage, 21)
     ),
 
-    'sci-proj-range': (p, { wrap, arrow, curve, math, mono }) => {
-      const sx = u => 96 + u * 408, sy = v => 316 - v * 194;
+    'sci-proj-time': (p, { wrap, curve, mono }) => {
+      const sx = u => 96 + u * 408, sy = v => 316 - v * 184;
       return wrap(
         `<line x1="68" y1="316" x2="532" y2="316" stroke="${p.stroke}" stroke-width="2.6"/>` +
+        curve(u => [u, 4 * u * (1 - u)], 0, 1, 60, sx, sy, p.accent, 3) +
+        `<circle cx="96" cy="316" r="5" fill="${p.stroke}"/><circle cx="504" cy="316" r="5" fill="${p.accent}"/>` +
+        mono(96, 344, 't = 0', p.stroke, 13) + mono(504, 344, 't = T', p.accent, 13.5) + mono(300, 110, 't = T/2 (apex)', p.sage, 13)
+      );
+    },
+
+    'sci-proj-range': (p, { wrap, arrow, curve, mono }) => {
+      const sx = u => 96 + u * 408, sy = v => 316 - v * 184;
+      return wrap(
+        `<line x1="68" y1="316" x2="532" y2="316" stroke="${p.stroke}" stroke-width="2.6"/>` +
+        curve(u => [u, 4 * u * (1 - u)], 0, 1, 60, sx, sy, p.stroke, 2.4) +
+        arrow(96, 352, 500, 352, 'a', 2.8) + mono(300, 380, 'Horizontal Range R', p.accent, 14)
+      );
+    },
+
+    'sci-proj-height': (p, { wrap, arrow, curve, mono }) => {
+      const sx = u => 96 + u * 408, sy = v => 316 - v * 184;
+      return wrap(
+        `<line x1="68" y1="316" x2="532" y2="316" stroke="${p.stroke}" stroke-width="2.6"/>` +
+        curve(u => [u, 4 * u * (1 - u)], 0, 1, 60, sx, sy, p.stroke, 2.4) +
+        arrow(300, 314, 300, 138, 'a', 3) + `<circle cx="300" cy="132" r="6" fill="${p.accent}"/>` +
+        mono(318, 226, 'Max Height H', p.accent, 14, 'start')
+      );
+    },
+
+    'sci-proj-traj': (p, { wrap, axes, curve, mono }) => {
+      const sx = u => 104 + u * 390, sy = v => 316 - v * 184;
+      return wrap(
+        axes(104, 316, 74, 524, 72, 348, 'x', 'y') +
         curve(u => [u, 4 * u * (1 - u)], 0, 1, 60, sx, sy, p.accent, 2.8) +
-        `<line x1="300" y1="122" x2="300" y2="316" stroke="${p.sage}" stroke-width="2" stroke-dasharray="6 5"/>
-         <circle cx="300" cy="122" r="6" fill="${p.accent}"/>` +
-        arrow(96, 316, 174, 206, 'k', 2.6) +
-        arrow(96, 352, 500, 352, 's', 2.2) +
-        `<path d="M 152,316 A 56,56 0 0 0 130,272" fill="none" stroke="${p.ochre}" stroke-width="2.2"/>` +
-        mono(124, 232, 'v₀', p.stroke, 14, 'end') +
-        math(162, 302, '&theta;', p.ochre, 20) +
-        mono(300, 98, 'Peak (v_y = 0)', p.accent, 13) +
-        mono(314, 222, 'Max H', p.sage, 13, 'start') +
-        mono(300, 378, 'Horizontal Range R', p.sage, 13)
+        `<circle cx="${sx(0.72)}" cy="${sy(0.8064).toFixed(1)}" r="6" fill="${p.sage}"/>` +
+        mono(sx(0.72) + 14, sy(0.8064) - 8, 'P(x, y)', p.sage, 13.5, 'start')
       );
     },
 
     'sci-ref': (p, { wrap, arrow, mono }) => wrap(
       `<line x1="78" y1="268" x2="522" y2="268" stroke="${p.stroke}" stroke-width="3"/>
        <rect x="220" y="176" width="160" height="92" rx="8" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      arrow(238, 136, 366, 136, 's', 2.8, true) +
-      arrow(214, 222, 102, 222, 'a', 3.2) +
-      mono(300, 118, 'Acceleration a →', p.sage, 13.5) +
-      mono(300, 227, 'Mass m', p.stroke, 15) +
-      mono(158, 202, 'F_R (opposes a)', p.accent, 13) +
-      mono(300, 346, 'Accelerating: F_R opposes motion · Decelerating: F_R aids motion', p.muted, 11.5)
+      arrow(238, 136, 366, 136, 's', 2.8, true) + arrow(214, 222, 102, 222, 'a', 3.2) +
+      mono(300, 118, 'Acceleration a →', p.sage, 13.5) + mono(300, 227, 'Weight W', p.stroke, 15) + mono(158, 202, 'F_R (opposes a)', p.accent, 13)
     ),
 
     'sci-work': (p, { wrap, arrow, math, mono }) => wrap(
       `<line x1="68" y1="276" x2="532" y2="276" stroke="${p.stroke}" stroke-width="2.6"/>
        <rect x="92" y="206" width="82" height="70" rx="7" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
        <rect x="424" y="206" width="82" height="70" rx="7" fill="${p.surface}" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 4"/>` +
-      arrow(174, 240, 320, 132, 'a', 3) +
-      arrow(174, 240, 320, 240, 's', 2.4) +
-      arrow(174, 240, 174, 134, 'k', 2, true) +
+      arrow(174, 240, 320, 132, 'a', 3) + arrow(174, 240, 320, 240, 's', 2.6) +
       `<path d="M 228,240 A 54,54 0 0 0 218,208" fill="none" stroke="${p.ochre}" stroke-width="2.2"/>` +
       arrow(133, 314, 462, 314, 'k', 2.2) +
-      mono(244, 168, 'Force F', p.accent, 13.5) +
-      mono(162, 176, 'F_y', p.muted, 13, 'end') +
-      mono(278, 260, 'F_x', p.sage, 13.5) +
-      math(238, 224, '&theta;', p.ochre, 19) +
-      mono(298, 342, 'Displacement S', p.stroke, 13.5)
+      mono(244, 168, 'Force F', p.accent, 13.5) + mono(278, 260, 'F cos θ', p.sage, 13.5) + math(238, 224, '&theta;', p.ochre, 19) + mono(298, 342, 'Displacement S', p.stroke, 13.5)
     ),
 
-    'sci-momentum': (p, { wrap, arrow, mono, pill }) => wrap(
+    'sci-pe': (p, { wrap, arrow, math, mono }) => wrap(
+      `<line x1="112" y1="316" x2="488" y2="316" stroke="${p.stroke}" stroke-width="2.6"/>
+       <rect x="256" y="106" width="88" height="62" rx="8" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>` +
+      arrow(300, 314, 300, 174, 's', 2.6) +
+      mono(300, 142, 'Mass m', p.accent, 14) + math(322, 246, 'h', p.sage, 22) + mono(300, 344, 'Datum (h = 0)', p.muted, 12.5)
+    ),
+
+    'sci-ke': (p, { wrap, arrow, mono }) => wrap(
+      `<line x1="88" y1="268" x2="512" y2="268" stroke="${p.stroke}" stroke-width="2.6"/>
+       <rect x="176" y="182" width="124" height="86" rx="8" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>` +
+      arrow(308, 225, 456, 225, 'a', 3.2) + mono(238, 230, 'Mass m', p.accent, 15) + mono(384, 206, 'Velocity v', p.accent, 14)
+    ),
+
+    'sci-ke-rot': (p, { wrap, mono }) => wrap(
+      `<circle cx="300" cy="204" r="96" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.6"/>
+       <circle cx="300" cy="204" r="14" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2"/>
+       <path d="M 300,86 A 118,118 0 0 1 418,204" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-ke-rot-a)"/>` +
+      mono(300, 260, 'Inertia I', p.sage, 14) + mono(424, 126, 'ω (rad/s)', p.accent, 14, 'start')
+    ),
+
+    'sci-power-rot': (p, { wrap, mono }) => wrap(
+      `<rect x="136" y="176" width="328" height="56" rx="28" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
+       <path d="M 300,144 A 60,60 0 0 1 300,264" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-power-rot-a)"/>` +
+      mono(300, 122, 'Torque T · Speed N', p.accent, 14) + mono(300, 316, 'Transmitted Shaft Power P', p.stroke, 13.5)
+    ),
+
+    'sci-impulse': flowCard(['Force F × Time t', 'Impulse'], '=', ['m(v_f − v_o)', 'Change in p'], 'Impulse equals change in linear momentum'),
+
+    'sci-momentum': (p, { wrap, arrow, mono }) => wrap(
       mono(300, 80, 'Before Impact', p.muted, 13) +
       `<circle cx="176" cy="134" r="24" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>
        <circle cx="424" cy="134" r="24" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
@@ -678,24 +742,17 @@
        <circle cx="388" cy="272" r="24" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
       mono(212, 277, 'm₁', p.accent, 14) + mono(388, 277, 'm₂', p.sage, 14) +
       arrow(182, 272, 112, 272, 'a', 2.6) + arrow(418, 272, 488, 272, 's', 2.6) +
-      mono(146, 256, "v₁'", p.accent, 13.5) + mono(454, 256, "v₂'", p.sage, 13.5) +
-      pill(300, 362, 'Total momentum conserved · Restitution ratio e', { size: 12, h: 28 })
+      mono(146, 256, "v₁'", p.accent, 13.5) + mono(454, 256, "v₂'", p.sage, 13.5)
     ),
+
+    'sci-restitution': flowCard(['Approach Speed', '|v₁ − v₂|'], 'ratio e', ['Separation Speed', "|v₁' − v₂'|"], 'e = 1 (Elastic) · e = 0 (Plastic / coupled)', 'sage'),
 
     'sci-centrifugal': (p, { wrap, arrow, mono }) => wrap(
       `<circle cx="300" cy="204" r="92" fill="none" stroke="${p.stroke}" stroke-width="2.2" stroke-dasharray="6 5"/>
-       <circle cx="300" cy="112" r="9" fill="${p.accent}"/>
-       <circle cx="300" cy="296" r="9" fill="${p.sage}"/>` +
-      arrow(300, 100, 300, 56, 'a', 2.6) +
-      arrow(300, 124, 300, 174, 'k', 2.4) +
-      arrow(300, 284, 300, 236, 's', 2.6) +
-      arrow(300, 308, 300, 356, 'k', 2.4) +
-      mono(316, 72, 'F_c (outward)', p.accent, 12.5, 'start') +
-      mono(316, 162, 'W + T_top', p.stroke, 12.5, 'start') +
-      mono(316, 252, 'T_bot (max)', p.sage, 12.5, 'start') +
-      mono(316, 344, 'W + F_c', p.stroke, 12.5, 'start') +
-      mono(178, 208, 'Vertical Loop', p.muted, 13, 'end') +
-      mono(300, 392, 'Minimum tension at top · Maximum tension at bottom', p.muted, 11.5)
+       <circle cx="300" cy="112" r="9" fill="${p.accent}"/>` +
+      arrow(300, 100, 300, 56, 'a', 3) + arrow(310, 112, 396, 112, 's', 2.6) +
+      mono(316, 72, 'F_c (outward)', p.accent, 13, 'start') + mono(406, 116, 'v', p.sage, 14, 'start') +
+      mono(300, 208, 'Radius r', p.muted, 13)
     ),
 
     'sci-banking': (p, { hid, wrap, arrow, math, mono }) => wrap(
@@ -704,205 +761,166 @@
          <rect x="-42" y="-22" width="84" height="42" rx="7" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2.2"/>
        </g>
        <path d="M 188,314 A 72,72 0 0 0 183,290" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
-      arrow(308, 224, 308, 300, 'k', 2.6) +
-      arrow(308, 224, 424, 224, 'a', 2.8) +
-      arrow(308, 224, 276, 134, 's', 2.8) +
-      math(202, 302, '&theta;', p.ochre, 20) +
-      mono(294, 294, 'W', p.stroke, 14, 'end') +
-      mono(434, 228, 'F_c', p.accent, 14, 'start') +
-      mono(264, 138, 'Normal N', p.sage, 13, 'end') +
-      mono(300, 372, 'Banking angle θ + side friction angle φ balance centrifugal push', p.muted, 11.5)
+      arrow(308, 224, 308, 300, 'k', 2.6) + arrow(308, 224, 424, 224, 'a', 2.8) + arrow(308, 224, 276, 134, 's', 2.8) +
+      math(202, 302, '&theta;', p.ochre, 20) + mono(294, 294, 'W', p.stroke, 14, 'end') + mono(434, 228, 'F_c', p.accent, 14, 'start') + mono(264, 138, 'Normal N', p.sage, 13, 'end')
     ),
 
-    'sci-specific-heat': (p, { wrap, box, arrow, mono }) => wrap(
-      box(48, 122, 178, 86, 'Hot Body', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'm₂ · c_p2 · t₂' }) +
-      arrow(236, 165, 364, 165, 'a', 3) +
-      mono(300, 148, 'Heat Flow Q', p.accent, 13) +
-      box(374, 122, 178, 86, 'Cold Body', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'm₁ · c_p1 · t₁' }) +
-      box(164, 274, 272, 66, 'Equilibrium Temp t_e', { sub: 'Heat Gain = Heat Loss' })
+    'sci-specific-heat': (p, { wrap, axes, mono }) => wrap(
+      axes(112, 322, 82, 514, 72, 348, 'Heat Q', 'Temp T') +
+      `<line x1="156" y1="274" x2="456" y2="114" stroke="${p.accent}" stroke-width="3.2"/>
+       <circle cx="156" cy="274" r="5" fill="${p.stroke}"/><circle cx="456" cy="114" r="5.5" fill="${p.accent}"/>` +
+      mono(144, 278, 't₁', p.stroke, 14, 'end') + mono(468, 118, 't₂', p.accent, 14, 'start') +
+      mono(300, 228, 'Sensible Heat (m · c_p · Δt)', p.accent, 13)
     ),
 
     'sci-latent-heat': (p, { wrap, axes, mono }) => wrap(
-      axes(92, 334, 68, 526, 68, 358, 'Heat Q', 'T (°C)') +
-      `<polyline points="92,312 152,262 248,262 336,162 444,162 496,94" fill="none" stroke="${p.accent}" stroke-width="3" stroke-linejoin="round"/>
-       <line x1="92" y1="262" x2="152" y2="262" stroke="${p.muted}" stroke-dasharray="4 4"/>
-       <line x1="92" y1="162" x2="336" y2="162" stroke="${p.muted}" stroke-dasharray="4 4"/>` +
-      mono(82, 266, '0°', p.stroke, 12.5, 'end') +
-      mono(82, 166, '100°', p.stroke, 12.5, 'end') +
-      mono(136, 316, 'Ice', p.muted, 12.5) +
-      mono(200, 246, 'Fusion L_f', p.sage, 12.5) +
-      mono(314, 224, 'Liquid', p.stroke, 12.5) +
-      mono(390, 146, 'Vapor. L_v', p.accent, 12.5) +
-      mono(498, 128, 'Steam', p.accent, 12.5)
+      axes(112, 322, 82, 514, 72, 348, 'Heat Q_L', 'Temp T') +
+      `<line x1="156" y1="204" x2="456" y2="204" stroke="${p.sage}" stroke-width="3.6"/>
+       <circle cx="156" cy="204" r="5.5" fill="${p.sage}"/><circle cx="456" cy="204" r="5.5" fill="${p.sage}"/>` +
+      mono(300, 184, 'Phase Change at Constant T (Q_L = mL)', p.sage, 13.5)
     ),
 
     'sci-thermal-lin': (p, { wrap, mono }) => wrap(
       `<rect x="104" y="116" width="270" height="52" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
        <rect x="104" y="224" width="270" height="52" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
-       <rect x="374" y="224" width="102" height="52" rx="4" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
-       <line x1="374" y1="168" x2="374" y2="224" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-      mono(239, 147, 'Original L₀ (at t₁)', p.stroke, 13.5) +
-      mono(239, 255, 'Heated Length (at t₂)', p.stroke, 13.5) +
-      mono(425, 255, '+ ΔL', p.accent, 14) +
-      mono(300, 344, 'Expansion proportional to original size & temperature change Δt', p.muted, 12)
+       <rect x="374" y="224" width="102" height="52" rx="4" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>` +
+      mono(239, 147, 'Original L₀ (t₁)', p.stroke, 13.5) + mono(239, 255, 'Heated (t₂)', p.stroke, 13.5) + mono(425, 255, '+ ΔL', p.accent, 14)
+    ),
+
+    'sci-thermal-vol': (p, { wrap, mono }) => wrap(
+      `<rect x="210" y="128" width="180" height="164" rx="10" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <rect x="236" y="152" width="128" height="116" rx="8" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>` +
+      mono(300, 214, 'Initial V₁', p.stroke, 14) + mono(300, 326, 'Volumetric Expansion +ΔV (k_V ≈ 3k_L)', p.accent, 13)
     ),
 
     'sci-ohms-law': (p, { wrap, box, arrow, mono }) => wrap(
-      `<rect x="128" y="86" width="344" height="106" rx="10" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      box(86, 114, 86, 50, '+ V −', { fill: p.sageSoft, border: p.sage, color: p.sage, size: 14 }) +
-      box(256, 62, 88, 48, 'R', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 16 }) +
-      arrow(248, 212, 352, 212, 'a', 2.4) +
-      mono(300, 232, 'Current I', p.accent, 12.5) +
-      `<rect x="128" y="274" width="320" height="52" rx="26" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
-       <ellipse cx="448" cy="300" rx="14" ry="26" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
-      mono(284, 304, 'Wire Length L · Resistivity ρ', p.stroke, 12.5) +
-      mono(474, 304, 'Area A', p.sage, 12.5, 'start') +
-      mono(300, 376, 'Circular Mils area = (diameter in mils)²', p.muted, 12)
+      `<rect x="148" y="106" width="304" height="176" rx="10" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>` +
+      box(106, 168, 86, 52, '+ V −', { fill: p.sageSoft, border: p.sage, color: p.sage, size: 14 }) +
+      box(256, 82, 88, 48, 'R', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 16 }) +
+      arrow(248, 304, 352, 304, 'a', 2.6) + mono(300, 326, 'Current I', p.accent, 13.5)
+    ),
+
+    'sci-elec-power': flowCard(['Voltage V × Current I', 'V · I'], '=', ['Power P (Watts)', 'J / s'], 'Rate of electrical energy transfer', 'sage'),
+
+    'sci-wire-res': (p, { wrap, mono }) => wrap(
+      `<rect x="116" y="164" width="340" height="80" rx="40" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
+       <ellipse cx="456" cy="204" rx="18" ry="40" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
+      mono(280, 209, 'Length L · Resistivity ρ', p.stroke, 13.5) + mono(486, 209, 'Area A', p.sage, 13.5, 'start')
+    ),
+
+    'sci-circ-mils': (p, { hid, wrap, mono }) => wrap(
+      `<circle cx="300" cy="200" r="108" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6"/>
+       <line x1="192" y1="200" x2="408" y2="200" stroke="${p.stroke}" stroke-width="2.4"/>` +
+      mono(300, 186, 'd (in mils = 1000 d_in)', p.stroke, 13) + mono(300, 352, 'Area A_CM = d_mils² (no π/4)', p.accent, 13)
     ),
 
     'sci-res-series': (p, { wrap, box, mono }) => wrap(
-      mono(156, 92, 'SERIES', p.accent, 14) +
-      `<line x1="44" y1="186" x2="268" y2="186" stroke="${p.stroke}" stroke-width="2.4"/>` +
-      box(66, 162, 74, 48, 'R₁', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
-      box(172, 162, 74, 48, 'R₂', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
-      mono(156, 260, 'Same I · V adds', p.muted, 12) +
-      `<line x1="300" y1="74" x2="300" y2="338" stroke="${p.grid}" stroke-width="1.8" stroke-dasharray="6 5"/>` +
-      mono(444, 92, 'PARALLEL', p.sage, 14) +
-      `<polyline points="348,144 348,236" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
-       <polyline points="540,144 540,236" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="322" y1="190" x2="348" y2="190" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="540" y1="190" x2="564" y2="190" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="348" y1="144" x2="540" y2="144" stroke="${p.stroke}" stroke-width="2.2"/>
-       <line x1="348" y1="236" x2="540" y2="236" stroke="${p.stroke}" stroke-width="2.2"/>` +
-      box(400, 120, 88, 48, 'R₁', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
-      box(400, 212, 88, 48, 'R₂', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
-      mono(444, 294, 'Same V · I adds', p.muted, 12) +
-      mono(300, 378, 'Inductors (L) combine using the exact same rules as resistors', p.muted, 12)
+      `<line x1="88" y1="200" x2="512" y2="200" stroke="${p.stroke}" stroke-width="2.6"/>` +
+      box(156, 174, 108, 52, 'R₁', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
+      box(336, 174, 108, 52, 'R₂', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
+      mono(300, 114, 'SERIES RESISTANCE', p.stroke, 14) + mono(300, 296, 'Same Current I · Voltages add', p.muted, 13)
     ),
 
-    'sci-press-head': (p, { wrap, arrow, curve, math, mono }) => wrap(
-      `<rect x="156" y="134" width="246" height="190" fill="${p.sageSoft}" stroke="none"/>
-       <polyline points="156,102 156,324 402,324 402,102" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
-       <line x1="156" y1="134" x2="402" y2="134" stroke="${p.sage}" stroke-width="2.2"/>` +
-      arrow(124, 136, 124, 322, 'k', 2.2) +
-      curve(u => [u, u * u], 0, 1, 24, u => 402 + u * 116, v => 294 + v * 58, p.accent, 3) +
-      math(104, 234, 'h', p.stroke, 22) +
-      mono(279, 304, 'Pressure P at base', p.sage, 13) +
-      mono(476, 276, 'Jet v, Q', p.accent, 13.5) +
-      mono(300, 380, 'Water: 9.81 kN/m³ = 62.4 lb/ft³ = 1000 kg/m³', p.muted, 12)
+    'sci-res-parallel': (p, { wrap, box, mono }) => wrap(
+      `<line x1="92" y1="204" x2="174" y2="204" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="174" y1="142" x2="174" y2="266" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="426" y1="142" x2="426" y2="266" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="426" y1="204" x2="508" y2="204" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="174" y1="142" x2="426" y2="142" stroke="${p.stroke}" stroke-width="2.2"/>
+       <line x1="174" y1="266" x2="426" y2="266" stroke="${p.stroke}" stroke-width="2.2"/>` +
+      box(246, 118, 108, 48, 'R₁', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
+      box(246, 242, 108, 48, 'R₂', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
+      mono(300, 344, 'PARALLEL RESISTANCE · Same Voltage V · Currents add', p.muted, 12.5)
     ),
+
+    'sci-press-head': (p, { wrap, arrow, math, mono }) => wrap(
+      `<rect x="176" y="128" width="248" height="196" fill="${p.sageSoft}" stroke="none"/>
+       <polyline points="176,98 176,324 424,324 424,98" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
+       <line x1="176" y1="128" x2="424" y2="128" stroke="${p.sage}" stroke-width="2.4"/>` +
+      arrow(140, 130, 140, 322, 'k', 2.4) + math(122, 232, 'h', p.stroke, 22) + mono(300, 300, 'Pressure P at depth h', p.sage, 13.5)
+    ),
+
+    'sci-vel-head': (p, { wrap, arrow, curve, math, mono }) => wrap(
+      `<rect x="156" y="134" width="210" height="190" fill="${p.sageSoft}" stroke="none"/>
+       <polyline points="156,102 156,324 366,324 366,102" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
+       <line x1="156" y1="134" x2="366" y2="134" stroke="${p.sage}" stroke-width="2.2"/>` +
+      arrow(124, 136, 124, 294, 'k', 2.2) +
+      curve(u => [u, u * u], 0, 1, 24, u => 366 + u * 136, v => 294 + v * 58, p.accent, 3.2) +
+      math(104, 220, 'h', p.stroke, 22) + mono(456, 276, 'Jet Speed v', p.accent, 14)
+    ),
+
+    'sci-flow-rate': flowCard(['Area A × Speed v', '× C_d'], '=', ['Flow Rate Q', 'm³/s or ft³/s'], 'Volume of fluid passing cross-section A per second', 'sage'),
+    'sci-jet-power': flowCard(['Weight Flow γQ', 'kN/s'], '× Head h', ['Jet Power P', 'kW'], 'Hydraulic power delivered by fluid jet'),
 
     'sci-boyle': (p, { wrap, arrow, math, mono }) => wrap(
       `<rect x="176" y="122" width="248" height="204" fill="${p.sageSoft}" stroke="none"/>
        <polyline points="176,92 176,326 424,326 424,92" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
        <line x1="176" y1="122" x2="424" y2="122" stroke="${p.sage}" stroke-width="2.2"/>
        <circle cx="300" cy="294" r="11" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>
-       <circle cx="300" cy="230" r="19" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>
        <circle cx="300" cy="156" r="28" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.4"/>` +
-      arrow(140, 126, 140, 322, 'k', 2.2) +
-      math(122, 230, 'h', p.stroke, 22) +
-      mono(344, 160, '2: V₂, P_atm', p.accent, 12.5, 'start') +
-      mono(344, 298, '1: V₁, P₁', p.accent, 12.5, 'start') +
-      mono(300, 378, 'Use absolute pressure (γh + P_atm) & absolute T', p.muted, 12)
+      arrow(140, 126, 140, 322, 'k', 2.2) + math(122, 230, 'h', p.stroke, 22) +
+      mono(344, 160, '2: P₂, V₂', p.accent, 13, 'start') + mono(344, 298, '1: P₁, V₁', p.accent, 13, 'start') +
+      mono(300, 378, 'Isothermal (T = const) · Use absolute pressure', p.muted, 12)
     ),
+
+    'sci-combined-gas': flowCard(['State 1', 'P₁, V₁, T₁ (abs)'], 'fixed mass', ['State 2', 'P₂, V₂, T₂ (abs)'], 'Always use absolute pressure and absolute temperature (K or °R)', 'sage'),
 
     'sci-darcy': (p, { wrap, arrow, mono }) => wrap(
       `<rect x="88" y="232" width="424" height="58" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4"/>
        <rect x="164" y="102" width="16" height="130" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
        <rect x="424" y="158" width="16" height="74" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
-       <line x1="172" y1="102" x2="432" y2="158" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
-       <line x1="172" y1="102" x2="466" y2="102" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>` +
-      arrow(456, 104, 456, 156, 'a', 2.6) +
-      mono(472, 134, 'Head Loss h_L', p.accent, 12.5, 'start') +
-      mono(300, 266, 'Pipe Length L · Diameter D · Speed v', p.stroke, 12.5) +
-      mono(300, 344, 'Darcy (÷ 2gD) vs. Morse (× 2 / gD) friction factor f', p.muted, 12)
+       <line x1="172" y1="102" x2="432" y2="158" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>` +
+      arrow(456, 104, 456, 156, 'a', 2.6) + mono(472, 134, 'Darcy h_L', p.accent, 13, 'start') +
+      mono(300, 266, 'Length L · Diameter D · Speed v', p.stroke, 12.5)
+    ),
+
+    'sci-morse': (p, { wrap, arrow, mono }) => wrap(
+      `<rect x="88" y="232" width="424" height="58" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2.4"/>
+       <rect x="164" y="102" width="16" height="130" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
+       <rect x="424" y="158" width="16" height="74" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
+       <line x1="172" y1="102" x2="432" y2="158" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 4"/>` +
+      arrow(456, 104, 456, 156, 's', 2.6) + mono(472, 134, 'Morse h_L', p.sage, 13, 'start') +
+      mono(300, 266, 'Fanning/Morse friction factor f_M = f_D / 4', p.stroke, 12.5)
+    ),
+
+    'sci-continuity': (p, { wrap, arrow, mono }) => wrap(
+      `<polygon points="88,144 260,144 340,180 512,180 512,236 340,236 260,272 88,272" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      arrow(114, 208, 224, 208, 'k', 2.6) + arrow(366, 208, 492, 208, 'a', 3) +
+      mono(174, 128, '1: A₁, v₁', p.stroke, 13.5) + mono(426, 164, '2: A₂, v₂ (faster)', p.accent, 13.5)
     ),
 
     'sci-venturi': (p, { wrap, arrow, mono }) => wrap(
       `<polygon points="88,144 216,144 282,184 318,184 384,144 512,144 512,268 384,268 318,228 282,228 216,268 88,268" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
       arrow(114, 206, 486, 206, 'a', 2.8, true) +
-      mono(152, 124, '1: Inlet (D₁, P₁, v₁)', p.stroke, 12) +
-      mono(300, 162, '2: Throat', p.accent, 13) +
-      mono(300, 256, 'D₂, P₂, v₂', p.accent, 12.5) +
-      mono(300, 348, 'Flow continuity: Q₁ = Q₂ · Pressure drops where speed rises', p.muted, 12)
+      mono(152, 124, '1: P₁, v₁', p.stroke, 13) + mono(300, 162, '2: Throat (P₂, v₂)', p.accent, 13)
     ),
 
     'sci-buoyancy': (p, { wrap, arrow, mono }) => wrap(
-      `<rect x="64" y="198" width="196" height="122" fill="${p.sageSoft}" stroke="none"/>
-       <polyline points="64,122 64,320 260,320 260,122" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="64" y1="198" x2="260" y2="198" stroke="${p.sage}" stroke-width="2"/>
-       <rect x="112" y="166" width="100" height="74" rx="7" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>` +
-      arrow(162, 114, 162, 162, 'k', 2.4) +
-      arrow(162, 294, 162, 244, 's', 2.4) +
-      mono(162, 100, 'W_o', p.stroke, 13) +
-      mono(162, 187, 'V_e', p.muted, 12) +
-      mono(162, 224, 'V_d', p.accent, 12) +
-      mono(162, 310, 'F_b', p.sage, 13) +
-      mono(162, 356, 'Floating', p.stroke, 13.5) +
-      `<rect x="340" y="156" width="196" height="164" fill="${p.sageSoft}" stroke="none"/>
-       <polyline points="340,122 340,320 536,320 536,122" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
-       <line x1="340" y1="156" x2="536" y2="156" stroke="${p.sage}" stroke-width="2"/>
-       <rect x="388" y="204" width="100" height="62" rx="7" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>` +
-      arrow(438, 200, 438, 116, 's', 2.4) +
-      arrow(438, 270, 438, 308, 'a', 2.4) +
-      mono(438, 102, 'Scale R + F_b ↑', p.sage, 12.5) +
-      mono(438, 239, 'V_d = V_o', p.accent, 12.5) +
-      mono(486, 298, 'W_o', p.accent, 12.5, 'start') +
-      mono(438, 356, 'Submerged', p.stroke, 13.5)
+      `<rect x="148" y="182" width="304" height="148" fill="${p.sageSoft}" stroke="none"/>
+       <polyline points="148,116 148,330 452,330 452,116" fill="none" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="148" y1="182" x2="452" y2="182" stroke="${p.sage}" stroke-width="2.2"/>
+       <rect x="236" y="148" width="128" height="86" rx="8" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.4"/>` +
+      arrow(300, 304, 300, 240, 's', 3.2) +
+      mono(300, 210, 'Submerged V_d', p.accent, 12.5) + mono(300, 320, 'Buoyant Force F_b ↑', p.sage, 13.5)
     ),
 
     'sci-beam-ss-udl': (p, { wrap, arrow, mono }) => wrap(
-      mono(300, 74, 'Simply Supported Beam (Span L)', p.stroke, 13.5) +
-      `<rect x="108" y="134" width="384" height="16" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
-       <polygon points="108,150 94,174 122,174" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2"/>
-       <polygon points="492,150 478,174 506,174" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2"/>` +
-      arrow(300, 88, 300, 130, 'a', 2.8) +
-      mono(314, 114, 'P (or UDL w)', p.accent, 12.5, 'start') +
-      mono(300, 232, 'Cantilever Beam (Span L)', p.stroke, 13.5) +
-      `<line x1="108" y1="248" x2="108" y2="338" stroke="${p.stroke}" stroke-width="4"/>
-       <rect x="108" y="286" width="360" height="16" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>` +
-      arrow(468, 240, 468, 282, 'a', 2.8) +
-      mono(482, 266, 'P, w, M', p.accent, 12.5, 'start') +
-      mono(300, 378, 'Max bending moment at mid-span (SS) or fixed wall (Cantilever)', p.muted, 11.5)
+      `<rect x="108" y="194" width="384" height="20" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
+       <polygon points="108,214 94,242 122,242" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.2"/>
+       <polygon points="492,214 478,242 506,242" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.2"/>` +
+      [148, 224, 300, 376, 452].map(x => arrow(x, 126, x, 188, 'a', 2.4)).join('') +
+      mono(300, 108, 'Uniform Load w (over Span L)', p.accent, 13.5) +
+      mono(300, 286, 'Max Moment at Mid-Span (L / 2)', p.stroke, 13)
     ),
 
-    'sci-milling-time': (p, { wrap, box, pill }) => wrap(
-      box(46, 124, 152, 88, 'Milling', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'v = πDN · Teeth' }) +
-      box(224, 124, 152, 88, 'Hacksaw', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: '1 cut / rev' }) +
-      box(402, 124, 152, 88, 'Welding', { fill: p.ochreSoft, border: p.ochre, color: p.ochre, sub: 'O₂ + C₂H₂ gas' }) +
-      pill(300, 304, 'Operation Time = Length ÷ Cutting or Welding Rate', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 32 })
-    )
-  });
+    'sci-beam-cant-udl': (p, { wrap, arrow, mono }) => wrap(
+      `<line x1="108" y1="136" x2="108" y2="274" stroke="${p.stroke}" stroke-width="5"/>
+       <rect x="108" y="194" width="368" height="20" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>` +
+      [156, 232, 308, 384, 460].map(x => arrow(x, 126, x, 188, 'a', 2.4)).join('') +
+      mono(300, 108, 'Uniform Load w (over Span L)', p.accent, 13.5) +
+      mono(300, 286, 'Max Moment at Fixed Wall Support', p.stroke, 13)
+    ),
 
-  if (typeof window.MeslDiagrams.registerAliases === 'function') {
-    window.MeslDiagrams.registerAliases({
-      'sci-force-y':      'sci-force-x',
-      'sci-force-res':    'sci-force-x',
-      'sci-rect-v2':      'sci-rect-vf',
-      'sci-rect-s':       'sci-rect-vf',
-      'sci-circ-v':       'sci-circ-w',
-      'sci-circ-an':      'sci-circ-w',
-      'sci-proj-time':    'sci-proj-range',
-      'sci-proj-height':  'sci-proj-range',
-      'sci-proj-traj':    'sci-proj-range',
-      'sci-pe':           'sci-work',
-      'sci-ke':           'sci-work',
-      'sci-ke-rot':       'sci-work',
-      'sci-power-rot':    'sci-work',
-      'sci-impulse':      'sci-momentum',
-      'sci-restitution':  'sci-momentum',
-      'sci-thermal-vol':  'sci-thermal-lin',
-      'sci-elec-power':   'sci-ohms-law',
-      'sci-wire-res':     'sci-ohms-law',
-      'sci-circ-mils':    'sci-ohms-law',
-      'sci-res-parallel': 'sci-res-series',
-      'sci-vel-head':     'sci-press-head',
-      'sci-flow-rate':    'sci-press-head',
-      'sci-jet-power':    'sci-press-head',
-      'sci-combined-gas': 'sci-boyle',
-      'sci-morse':        'sci-darcy',
-      'sci-continuity':   'sci-venturi',
-      'sci-beam-cant-udl':'sci-beam-ss-udl'
-    });
-  }
+    'sci-milling-time': flowCard(['Cut Length L', 'mm or in'], '÷ (Z·N·f)', ['Milling Time t', 'minutes'], 'Teeth Z × Spindle Speed N × Feed per tooth f', 'sage')
+  });
 })();

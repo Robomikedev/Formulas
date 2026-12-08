@@ -681,134 +681,211 @@
 
   window.MeslData.addSlides(SLIDES);
 
-  // ==================== SPOILER-FREE NEO-BRUTALIST SVG DIAGRAMS ====================
+  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (67) ====================
   if (!window.MeslDiagrams) return;
+
+  const ruleCard = (left, op, right, foot, colKey = 'accent') => (p, { wrap, box, arrow, mono }) => {
+    const c = p[colKey] || p.accent;
+    const cs = p[colKey + 'Soft'] || p.accentSoft;
+    const ak = colKey === 'sage' ? 's' : 'a';
+    return wrap(
+      box(56, 152, 184, 84, left[0], { sub: left[1] }) +
+      arrow(248, 194, 344, 194, ak, 2.6) +
+      mono(296, 178, op, c, 13) +
+      box(352, 152, 192, 84, right[0], { fill: cs, border: c, color: c, sub: right[1] }) +
+      mono(300, 316, foot, p.muted, 12.5)
+    );
+  };
 
   window.MeslDiagrams.register({
     'ag-midpoint': (p, { wrap, axes, mono }) => wrap(
       axes(96, 336, 70, 526, 68, 360) +
-      `<line x1="176" y1="276" x2="432" y2="124" stroke="${p.accent}" stroke-width="3"/>
+      `<line x1="176" y1="276" x2="432" y2="124" stroke="${p.stroke}" stroke-width="2.6"/>
+       <circle cx="176" cy="276" r="5.5" fill="${p.stroke}"/><circle cx="432" cy="124" r="5.5" fill="${p.stroke}"/>
+       <circle cx="304" cy="200" r="7.5" fill="${p.accent}"/>` +
+      mono(176, 304, 'P₁(x₁, y₁)', p.stroke, 12.5) + mono(432, 106, 'P₂(x₂, y₂)', p.stroke, 12.5) +
+      mono(322, 214, 'Midpoint M', p.accent, 14, 'start')
+    ),
+
+    'ag-dist-2d': (p, { wrap, axes, mono }) => wrap(
+      axes(96, 336, 70, 526, 68, 360) +
+      `<line x1="176" y1="276" x2="432" y2="124" stroke="${p.accent}" stroke-width="3.2"/>
        <line x1="176" y1="276" x2="432" y2="276" stroke="${p.sage}" stroke-width="2" stroke-dasharray="6 5"/>
        <line x1="432" y1="276" x2="432" y2="124" stroke="${p.sage}" stroke-width="2" stroke-dasharray="6 5"/>
-       <circle cx="176" cy="276" r="5.5" fill="${p.stroke}"/>
-       <circle cx="432" cy="124" r="5.5" fill="${p.stroke}"/>
-       <circle cx="304" cy="200" r="6" fill="${p.accent}"/>` +
-      mono(176, 304, 'P₁(x₁, y₁)', p.stroke, 12.5) +
-      mono(432, 106, 'P₂(x₂, y₂)', p.stroke, 12.5) +
-      mono(320, 214, 'M(x, y)', p.accent, 13, 'start') +
-      mono(276, 178, 'D', p.accent, 15, 'end') +
-      mono(304, 296, 'Δx', p.sage, 13) +
-      mono(448, 204, 'Δy', p.sage, 13, 'start')
+       <circle cx="176" cy="276" r="5.5" fill="${p.stroke}"/><circle cx="432" cy="124" r="5.5" fill="${p.stroke}"/>` +
+      mono(276, 178, 'Distance D', p.accent, 14, 'end') + mono(304, 298, 'x₂ − x₁', p.sage, 12.5) + mono(446, 204, 'y₂ − y₁', p.sage, 12.5, 'start')
+    ),
+
+    'ag-slope': (p, { wrap, axes, mono }) => wrap(
+      axes(96, 336, 70, 526, 68, 360) +
+      `<line x1="156" y1="288" x2="452" y2="112" stroke="${p.stroke}" stroke-width="2.8"/>
+       <polyline points="204,260 396,260 396,146" fill="none" stroke="${p.accent}" stroke-width="2.6"/>` +
+      mono(300, 282, 'run = x₂ − x₁', p.accent, 13) + mono(410, 206, 'rise = y₂ − y₁', p.accent, 13, 'start')
     ),
 
     'ag-coord-area': (p, { hid, wrap, axes, mono }) => wrap(
       axes(104, 332, 74, 524, 68, 358) +
       `<polygon points="178,284 442,256 296,104" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6" stroke-linejoin="round"/>
-       <circle cx="178" cy="284" r="5.5" fill="${p.stroke}"/>
-       <circle cx="442" cy="256" r="5.5" fill="${p.stroke}"/>
-       <circle cx="296" cy="104" r="5.5" fill="${p.stroke}"/>` +
-      mono(178, 310, 'P₁(x₁, y₁)', p.stroke, 12) +
-      mono(452, 278, 'P₂(x₂, y₂)', p.stroke, 12) +
-      mono(296, 86, 'P₃(x₃, y₃)', p.stroke, 12) +
-      mono(306, 224, 'Area A', p.accent, 14)
+       <circle cx="178" cy="284" r="5.5" fill="${p.stroke}"/><circle cx="442" cy="256" r="5.5" fill="${p.stroke}"/><circle cx="296" cy="104" r="5.5" fill="${p.stroke}"/>` +
+      mono(178, 310, 'P₁(x₁, y₁)', p.stroke, 12) + mono(452, 278, 'P₂(x₂, y₂)', p.stroke, 12) +
+      mono(296, 86, 'P₃(x₃, y₃)', p.stroke, 12) + mono(306, 224, 'Area A', p.accent, 14)
     ),
 
     'ag-line-pt-slope': (p, { wrap, axes, mono }) => wrap(
       axes(148, 302, 76, 524, 68, 358) +
       `<line x1="94" y1="336" x2="486" y2="88" stroke="${p.accent}" stroke-width="3"/>
-       <polyline points="266,227 364,227 364,165" fill="none" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="5 4"/>
-       <circle cx="266" cy="227" r="5.5" fill="${p.stroke}"/>` +
-      mono(252, 212, 'P₁(x₁, y₁)', p.stroke, 12.5, 'end') +
-      mono(322, 246, 'run', p.sage, 12) +
-      mono(378, 198, 'rise (m)', p.sage, 12, 'start') +
-      mono(424, 102, 'Line', p.accent, 14) +
-      mono(300, 382, 'Fixed by (P₁, m), (P₁, P₂), or intercepts (a, b)', p.muted, 12)
+       <circle cx="266" cy="227" r="6" fill="${p.stroke}"/>` +
+      mono(252, 212, 'P₁(x₁, y₁)', p.stroke, 13, 'end') + mono(410, 112, 'slope m', p.accent, 13.5)
+    ),
+
+    'ag-line-slope-int': (p, { wrap, axes, mono }) => wrap(
+      axes(148, 302, 76, 524, 68, 358) +
+      `<line x1="94" y1="262" x2="486" y2="102" stroke="${p.accent}" stroke-width="3"/>
+       <circle cx="148" cy="240" r="6.5" fill="${p.sage}"/>` +
+      mono(136, 236, '(0, b)', p.sage, 13, 'end') + mono(386, 126, 'slope m', p.accent, 13.5)
+    ),
+
+    'ag-line-intercept': (p, { wrap, axes, mono }) => wrap(
+      axes(148, 302, 76, 524, 68, 358) +
+      `<line x1="112" y1="112" x2="462" y2="338" stroke="${p.accent}" stroke-width="3"/>
+       <circle cx="148" cy="135" r="6.5" fill="${p.sage}"/><circle cx="406" cy="302" r="6.5" fill="${p.accent}"/>` +
+      mono(136, 138, '(0, b)', p.sage, 13, 'end') + mono(406, 328, '(a, 0)', p.accent, 13)
+    ),
+
+    'ag-line-general': (p, { wrap, axes, arrow, mono }) => wrap(
+      axes(148, 302, 76, 524, 68, 358) +
+      `<line x1="112" y1="126" x2="462" y2="332" stroke="${p.stroke}" stroke-width="3"/>` +
+      arrow(288, 230, 344, 136, 'a', 2.8) +
+      mono(356, 138, 'Normal (A, B)', p.accent, 13, 'start') + mono(300, 382, 'Ax + By + C = 0', p.muted, 13)
     ),
 
     'ag-pt-to-line': (p, { wrap, math, mono }) => wrap(
-      `<line x1="68" y1="294" x2="256" y2="112" stroke="${p.stroke}" stroke-width="2.6"/>
-       <line x1="126" y1="322" x2="292" y2="162" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 5"/>
-       <line x1="158" y1="207" x2="196" y2="254" stroke="${p.accent}" stroke-width="2.8"/>
-       <circle cx="158" cy="207" r="5" fill="${p.accent}"/>` +
-      mono(138, 196, 'P₁', p.accent, 13, 'end') +
-      math(194, 222, 'd', p.accent, 19) +
-      mono(176, 356, 'Perpendicular d', p.muted, 12) +
-      `<line x1="346" y1="286" x2="528" y2="136" stroke="${p.stroke}" stroke-width="2.6"/>
-       <line x1="358" y1="154" x2="524" y2="278" stroke="${p.sage}" stroke-width="2.6"/>
-       <path d="M 476,178 A 48,48 0 0 1 482,246" fill="none" stroke="${p.accent}" stroke-width="2.4"/>` +
-      mono(520, 124, 'm₂', p.stroke, 13) +
-      mono(520, 296, 'm₁', p.sage, 13) +
-      math(498, 218, '&theta;', p.accent, 21) +
-      mono(438, 356, 'Angle θ (m₁, m₂)', p.muted, 12)
+      `<line x1="116" y1="322" x2="476" y2="108" stroke="${p.stroke}" stroke-width="2.8"/>
+       <line x1="256" y1="136" x2="310" y2="207" stroke="${p.accent}" stroke-width="3"/>
+       <circle cx="256" cy="136" r="6" fill="${p.accent}"/>` +
+      mono(244, 126, 'P₁(x₁, y₁)', p.accent, 13.5, 'end') + math(302, 168, 'd', p.accent, 22) +
+      mono(448, 152, 'Ax + By + C = 0', p.muted, 12.5)
+    ),
+
+    'ag-parallel-lines': (p, { wrap, math, mono }) => wrap(
+      `<line x1="96" y1="274" x2="466" y2="96" stroke="${p.stroke}" stroke-width="2.8"/>
+       <line x1="134" y1="336" x2="504" y2="158" stroke="${p.sage}" stroke-width="2.8"/>
+       <line x1="280" y1="186" x2="310" y2="251" stroke="${p.accent}" stroke-width="3"/>` +
+      mono(452, 88, 'Line 1 (C₁)', p.stroke, 12.5) + mono(488, 184, 'Line 2 (C₂)', p.sage, 12.5) +
+      math(314, 218, 'd∥', p.accent, 20)
+    ),
+
+    'ag-angle-lines': (p, { wrap, math, mono }) => wrap(
+      `<line x1="116" y1="316" x2="484" y2="112" stroke="${p.stroke}" stroke-width="2.8"/>
+       <line x1="136" y1="132" x2="464" y2="306" stroke="${p.sage}" stroke-width="2.8"/>
+       <path d="M 382,168 A 88,88 0 0 1 384,262" fill="none" stroke="${p.accent}" stroke-width="2.8"/>` +
+      mono(478, 100, 'm₂', p.stroke, 15) + mono(464, 326, 'm₁', p.sage, 15) + math(412, 222, '&theta;', p.accent, 23)
     ),
 
     'ag-circle-std': (p, { hid, wrap, axes, math, mono }) => wrap(
       axes(168, 294, 76, 524, 68, 356) +
       `<circle cx="324" cy="198" r="102" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.5"/>
        <line x1="324" y1="198" x2="412" y2="146" stroke="${p.accent}" stroke-width="3"/>
-       <circle cx="324" cy="198" r="5" fill="${p.accent}"/>
-       <circle cx="412" cy="146" r="5" fill="${p.stroke}"/>` +
-      mono(324, 224, 'C(h, k)', p.stroke, 13) +
-      math(360, 162, 'r', p.accent, 22) +
-      mono(426, 138, 'P(x, y)', p.stroke, 12.5, 'start')
+       <circle cx="324" cy="198" r="5" fill="${p.accent}"/><circle cx="412" cy="146" r="5" fill="${p.stroke}"/>` +
+      mono(324, 224, 'C(h, k)', p.stroke, 13) + math(360, 162, 'r', p.accent, 22) + mono(426, 138, 'P(x, y)', p.stroke, 12.5, 'start')
     ),
 
-    'ag-parabola-vert': (p, { hid, wrap, axes, curve, mono }) => {
+    'ag-circle-radius': ruleCard(['Ax²+Ay²+Dx+Ey+F=0', 'General Form'], 'complete sq.', ['r²', 'Radius Squared'], 'Extract r² directly from A, D, E, F'),
+
+    'ag-parabola-vert': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 300 + x * 46, sy = y => 282 - y * 36;
+      return wrap(
+        axes(300, 282, 86, 514, 68, 352) +
+        `<line x1="106" y1="${sy(-1.2)}" x2="494" y2="${sy(-1.2)}" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 5"/>` +
+        curve(x => [x, (x * x) / 4.8], -4.2, 4.2, 56, sx, sy, p.accent, 2.8) +
+        `<circle cx="300" cy="${sy(1.2)}" r="5.5" fill="${p.accent}"/><circle cx="300" cy="282" r="5" fill="${p.stroke}"/>` +
+        mono(314, sy(1.2) + 4, 'Focus (a)', p.accent, 12.5, 'start') + mono(490, sy(-1.2) + 18, 'Directrix', p.sage, 12, 'end')
+      );
+    },
+
+    'ag-parabola-horiz': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 210 + x * 48, sy = y => 204 - y * 30;
+      return wrap(
+        axes(210, 204, 86, 524, 66, 352) +
+        `<line x1="${sx(-1.5)}" y1="74" x2="${sx(-1.5)}" y2="340" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 5"/>` +
+        curve(y => [(y * y) / 6, y], -4.2, 4.2, 60, sx, sy, p.accent, 2.8) +
+        `<circle cx="${sx(0)}" cy="204" r="5" fill="${p.stroke}"/><circle cx="${sx(1.5)}" cy="204" r="5.5" fill="${p.accent}"/>` +
+        mono(sx(-1.5), 362, 'Directrix', p.sage, 12) + mono(sx(1.5) + 12, 192, 'Focus (a)', p.accent, 12.5, 'start')
+      );
+    },
+
+    'ag-parabola-area': (p, { hid, wrap, axes, curve, mono }) => {
       const sx = x => 210 + x * 48, sy = y => 204 - y * 30;
       let lrArea = `M ${sx(0)},${sy(0)} `;
-      for (let i = 0; i <= 24; i++) {
-        const y = -3.4 + 6.8 * (i / 24);
-        lrArea += `L ${sx((y * y) / 6).toFixed(1)},${sy(y).toFixed(1)} `;
-      }
+      for (let i = 0; i <= 24; i++) { const y = -3.4 + 6.8 * (i / 24); lrArea += `L ${sx((y * y) / 6).toFixed(1)},${sy(y).toFixed(1)} `; }
       lrArea += 'Z';
       return wrap(
         `<path d="${lrArea}" fill="url(#${hid})" stroke="none"/>` +
         axes(210, 204, 86, 524, 66, 352) +
-        `<line x1="${sx(-1.5)}" y1="74" x2="${sx(-1.5)}" y2="340" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 5"/>` +
         curve(y => [(y * y) / 6, y], -4.2, 4.2, 60, sx, sy, p.stroke, 2.7) +
-        `<line x1="${sx(1.5)}" y1="${sy(3)}" x2="${sx(1.5)}" y2="${sy(-3)}" stroke="${p.accent}" stroke-width="2.8"/>
-         <circle cx="${sx(0)}" cy="204" r="5" fill="${p.stroke}"/>
-         <circle cx="${sx(1.5)}" cy="204" r="5.5" fill="${p.accent}"/>` +
-        mono(sx(-1.5), 362, 'Directrix', p.sage, 12) +
-        mono(sx(0) - 10, 190, 'V(h,k)', p.stroke, 11.5, 'end') +
-        mono(sx(1.5) + 12, 192, 'F', p.accent, 13, 'start') +
-        mono(sx(1.5) + 14, 132, 'LR = 4a', p.accent, 12.5, 'start') +
-        mono(sx(0.75), 224, 'a', p.accent, 13)
+        `<line x1="${sx(1.5)}" y1="${sy(3)}" x2="${sx(1.5)}" y2="${sy(-3)}" stroke="${p.accent}" stroke-width="3"/>` +
+        mono(sx(1.5) + 14, 152, 'LR = 4a', p.accent, 13, 'start') + mono(sx(0.8), 226, 'A_LR', p.accent, 14)
       );
     },
 
     'ag-ellipse-std': (p, { hid, wrap, axes, math, mono }) => wrap(
       axes(300, 204, 72, 528, 66, 350) +
       `<ellipse cx="300" cy="204" rx="164" ry="102" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.5"/>
-       <line x1="300" y1="204" x2="464" y2="204" stroke="${p.accent}" stroke-width="2.8"/>
-       <line x1="300" y1="204" x2="300" y2="102" stroke="${p.sage}" stroke-width="2.8"/>
-       <line x1="300" y1="102" x2="428" y2="204" stroke="${p.ochre}" stroke-width="2.2" stroke-dasharray="5 4"/>
-       <circle cx="172" cy="204" r="5.5" fill="${p.accent}"/>
+       <line x1="300" y1="204" x2="464" y2="204" stroke="${p.accent}" stroke-width="3"/>
+       <line x1="300" y1="204" x2="300" y2="102" stroke="${p.sage}" stroke-width="3"/>` +
+      math(382, 228, 'a', p.accent, 21) + math(284, 154, 'b', p.sage, 21) + mono(300, 376, 'Center (h, k) · Semi-axes a > b', p.muted, 12)
+    ),
+
+    'ag-ellipse-focus': (p, { wrap, axes, math, mono }) => wrap(
+      axes(300, 204, 72, 528, 66, 350) +
+      `<ellipse cx="300" cy="204" rx="164" ry="102" fill="none" stroke="${p.muted}" stroke-width="2"/>
+       <polygon points="300,204 428,204 300,102" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.6"/>
+       <circle cx="428" cy="204" r="6" fill="${p.accent}"/>` +
+      math(284, 154, 'b', p.sage, 21) + math(372, 144, 'a', p.accent, 21) + math(364, 228, 'c', p.stroke, 21) +
+      mono(428, 230, 'Focus', p.accent, 12)
+    ),
+
+    'ag-ellipse-lr': (p, { wrap, axes, mono }) => wrap(
+      axes(300, 204, 72, 528, 66, 350) +
+      `<ellipse cx="300" cy="204" rx="164" ry="102" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
+       <line x1="428" y1="140" x2="428" y2="268" stroke="${p.accent}" stroke-width="3.6"/>
        <circle cx="428" cy="204" r="5.5" fill="${p.accent}"/>` +
-      mono(172, 226, 'F₁', p.accent, 12.5) +
-      mono(428, 226, 'F₂', p.accent, 12.5) +
-      math(284, 154, 'b', p.sage, 21) +
-      math(372, 144, 'a', p.ochre, 21) +
-      math(362, 226, 'c', p.accent, 19) +
-      mono(300, 376, 'Major axis = 2a · Minor axis = 2b · e < 1', p.muted, 12)
+      mono(444, 178, 'Latus Rectum', p.accent, 12.5, 'start') + mono(300, 376, 'Focal chord perpendicular to principal axis', p.muted, 12)
     ),
 
     'ag-hyperbola-std': (p, { wrap, axes, curve, mono }) => {
       const ox = 300, oy = 204, a = 66, b = 52;
       return wrap(
         axes(ox, oy, 76, 524, 66, 348) +
-        `<line x1="112" y1="352" x2="488" y2="56" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
-         <line x1="112" y1="56" x2="488" y2="352" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
         curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.45, 1.45, 44, x => ox + x, y => oy - y, p.accent, 2.8) +
         curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.45, 1.45, 44, x => ox + x, y => oy - y, p.accent, 2.8) +
-        `<circle cx="${ox - a}" cy="${oy}" r="4.5" fill="${p.sage}"/>
-         <circle cx="${ox + a}" cy="${oy}" r="4.5" fill="${p.sage}"/>
-         <circle cx="${ox - 106}" cy="${oy}" r="5" fill="${p.accent}"/>
-         <circle cx="${ox + 106}" cy="${oy}" r="5" fill="${p.accent}"/>` +
-        mono(ox + a, oy + 24, 'V', p.sage, 12.5) +
-        mono(ox + 106, oy - 14, 'F', p.accent, 12.5) +
-        mono(446, 114, 'Asymptote', p.muted, 12) +
-        mono(300, 376, 'Transverse = 2a · Conjugate = 2b · e > 1', p.muted, 12)
+        `<line x1="${ox - a}" y1="${oy}" x2="${ox + a}" y2="${oy}" stroke="${p.sage}" stroke-width="3"/>
+         <circle cx="${ox + a}" cy="${oy}" r="5" fill="${p.sage}"/>` +
+        mono(ox + a, oy + 24, 'Vertex (a)', p.sage, 12.5)
+      );
+    },
+
+    'ag-hyperbola-focus': (p, { wrap, axes, curve, math }) => {
+      const ox = 300, oy = 204, a = 66, b = 52;
+      return wrap(
+        axes(ox, oy, 76, 524, 66, 348) +
+        curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2) +
+        curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2) +
+        `<polygon points="${ox},${oy} ${ox + a},${oy} ${ox + a},${oy - b}" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>
+         <circle cx="${ox + 84}" cy="${oy}" r="6" fill="${p.accent}"/>` +
+        math(ox + 33, oy + 22, 'a', p.stroke, 19) + math(ox + a + 14, oy - 24, 'b', p.sage, 19) + math(ox + 30, oy - 36, 'c', p.accent, 20)
+      );
+    },
+
+    'ag-hyperbola-asymp': (p, { wrap, axes, curve, mono }) => {
+      const ox = 300, oy = 204, a = 66, b = 52;
+      return wrap(
+        axes(ox, oy, 76, 524, 66, 348) +
+        `<line x1="112" y1="352" x2="488" y2="56" stroke="${p.accent}" stroke-width="2.8" stroke-dasharray="7 5"/>
+         <line x1="112" y1="56" x2="488" y2="352" stroke="${p.accent}" stroke-width="2.8" stroke-dasharray="7 5"/>` +
+        curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
+        curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
+        mono(444, 114, 'Asymptotes ±b/a', p.accent, 12.5)
       );
     },
 
@@ -816,99 +893,118 @@
       box(48, 126, 152, 92, 'Δ < 0', { fill: p.sageSoft, border: p.sage, color: p.sage, size: 17, sub: 'Ellipse / Circle' }) +
       box(224, 126, 152, 92, 'Δ = 0', { fill: p.ochreSoft, border: p.ochre, color: p.ochre, size: 17, sub: 'Parabola' }) +
       box(400, 126, 152, 92, 'Δ > 0', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 17, sub: 'Hyperbola' }) +
-      mono(300, 292, 'Ax² + Bxy + Cy² + Dx + Ey + F = 0', p.stroke, 14) +
-      mono(300, 326, 'Rotation-invariant conic classifier', p.muted, 12.5)
+      mono(300, 292, 'Ax² + Bxy + Cy² + Dx + Ey + F = 0', p.stroke, 14)
+    ),
+
+    'ag-polar-x': (p, { wrap, axes, math }) => wrap(
+      axes(148, 312, 86, 514, 72, 354, 'x', 'y') +
+      `<line x1="148" y1="312" x2="412" y2="128" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="412" y1="128" x2="412" y2="312" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>
+       <line x1="148" y1="312" x2="412" y2="312" stroke="${p.accent}" stroke-width="4"/>
+       <path d="M 222,312 A 74,74 0 0 0 208,270" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
+      math(268, 202, 'r', p.stroke, 22) + math(280, 342, 'x', p.accent, 23) + math(236, 294, '&theta;', p.ochre, 20)
+    ),
+
+    'ag-polar-y': (p, { wrap, axes, math }) => wrap(
+      axes(148, 312, 86, 514, 72, 354, 'x', 'y') +
+      `<line x1="148" y1="312" x2="412" y2="128" stroke="${p.stroke}" stroke-width="2.6"/>
+       <line x1="412" y1="128" x2="412" y2="312" stroke="${p.accent}" stroke-width="4"/>
+       <path d="M 222,312 A 74,74 0 0 0 208,270" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
+      math(268, 202, 'r', p.stroke, 22) + math(434, 226, 'y', p.accent, 23) + math(236, 294, '&theta;', p.ochre, 20)
     ),
 
     'ag-polar-dist': (p, { wrap, axes, math, mono }) => wrap(
       axes(126, 316, 76, 524, 72, 356, '0°', '90°') +
       `<line x1="126" y1="316" x2="432" y2="232" stroke="${p.sage}" stroke-width="2.6"/>
        <line x1="126" y1="316" x2="344" y2="114" stroke="${p.accent}" stroke-width="2.6"/>
-       <line x1="432" y1="232" x2="344" y2="114" stroke="${p.stroke}" stroke-width="2.6" stroke-dasharray="6 4"/>
-       <path d="M 218,290 A 96,96 0 0 0 198,250" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>
-       <circle cx="432" cy="232" r="5" fill="${p.sage}"/>
-       <circle cx="344" cy="114" r="5" fill="${p.accent}"/>` +
-      mono(444, 236, 'P₁(r₁, θ₁)', p.sage, 12, 'start') +
-      mono(356, 110, 'P₂(r₂, θ₂)', p.accent, 12, 'start') +
-      math(296, 294, 'r₁', p.sage, 18) +
-      math(220, 200, 'r₂', p.accent, 18) +
-      math(408, 166, 'D', p.stroke, 20) +
+       <line x1="432" y1="232" x2="344" y2="114" stroke="${p.stroke}" stroke-width="2.8" stroke-dasharray="6 4"/>
+       <path d="M 218,290 A 96,96 0 0 0 198,250" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
+      math(296, 294, 'r₁', p.sage, 18) + math(220, 200, 'r₂', p.accent, 18) + math(408, 166, 'D', p.stroke, 20) +
       mono(244, 260, 'θ₂−θ₁', p.ochre, 11.5)
     ),
 
     'ag-dist-3d': (p, { wrap, arrow, math, mono }) => wrap(
-      arrow(240, 248, 492, 248, 'k', 2) +
-      arrow(240, 248, 240, 74, 'k', 2) +
-      arrow(240, 248, 108, 350, 'k', 2) +
-      `<line x1="240" y1="248" x2="410" y2="128" stroke="${p.accent}" stroke-width="3"/>
-       <line x1="410" y1="128" x2="410" y2="286" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>
-       <line x1="240" y1="248" x2="410" y2="286" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>
+      arrow(240, 248, 492, 248, 'k', 2) + arrow(240, 248, 240, 74, 'k', 2) + arrow(240, 248, 108, 350, 'k', 2) +
+      `<line x1="240" y1="248" x2="410" y2="128" stroke="${p.accent}" stroke-width="3.2"/>
        <circle cx="410" cy="128" r="6" fill="${p.accent}"/>` +
-      mono(504, 252, 'y', p.muted, 14, 'start') +
-      mono(240, 62, 'z', p.muted, 14) +
-      mono(96, 364, 'x', p.muted, 14, 'end') +
-      mono(426, 124, 'P(x, y, z)', p.accent, 13, 'start') +
-      math(318, 174, 'V', p.accent, 21) +
-      mono(300, 384, '3D Euclidean Space & Direction Cosines', p.muted, 12)
+      mono(504, 252, 'y', p.muted, 14, 'start') + mono(240, 62, 'z', p.muted, 14) + mono(96, 364, 'x', p.muted, 14, 'end') +
+      math(318, 174, 'd', p.accent, 22)
     ),
 
-    'dc-power-rule': (p, { wrap, box, arrow }) => wrap(
-      box(48, 164, 140, 82, 'u(x), v(x)', { fill: p.well, size: 15, sub: 'Components' }) +
-      arrow(196, 205, 254, 124, 'k', 2.2) +
-      arrow(196, 205, 254, 205, 's', 2.2) +
-      arrow(196, 205, 254, 286, 'a', 2.2) +
-      box(264, 96, 276, 56, 'Power Rule', { sub: 'uⁿ → drop exponent n' }) +
-      box(264, 178, 276, 56, 'Product Rule', { border: p.sage, fill: p.sageSoft, color: p.sage, sub: 'u·dv + v·du' }) +
-      box(264, 260, 276, 56, 'Quotient Rule', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: 'Denominator v²' })
+    'ag-dir-cosine': (p, { wrap, arrow, math, mono }) => wrap(
+      arrow(240, 248, 492, 248, 'k', 2) + arrow(240, 248, 240, 74, 'k', 2) + arrow(240, 248, 108, 350, 'a', 2.4) +
+      `<line x1="240" y1="248" x2="410" y2="128" stroke="${p.sage}" stroke-width="3"/>
+       <path d="M 192,285 A 62,62 0 0 0 288,214" fill="none" stroke="${p.accent}" stroke-width="2.4"/>` +
+      mono(96, 364, 'x', p.accent, 15, 'end') + math(262, 274, '&theta;_x', p.accent, 19) + math(334, 168, 'V', p.sage, 21)
     ),
+
+    'ag-pt-to-plane': (p, { hid, wrap, arrow, math, mono }) => wrap(
+      `<polygon points="104,284 424,284 496,198 176,198" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4"/>` +
+      arrow(300, 106, 300, 236, 'a', 3) +
+      `<circle cx="300" cy="106" r="6" fill="${p.accent}"/>` +
+      mono(316, 110, 'P(x, y, z)', p.accent, 13, 'start') + math(318, 178, 'D', p.accent, 21) +
+      mono(300, 326, 'Plane Ax + By + Cz + D₀ = 0', p.muted, 12.5)
+    ),
+
+    'dc-power-rule':    ruleCard(['uⁿ', 'Power Function'], 'd/dx', ['n uⁿ⁻¹ du', 'Power Rule'], 'Drop exponent n and reduce power by 1'),
+    'dc-product-rule':  ruleCard(['u · v', 'Product'], 'd/dx', ['u dv + v du', 'Product Rule'], 'Differentiate one factor at a time and sum', 'sage'),
+    'dc-quotient-rule': ruleCard(['u / v', 'Quotient'], 'd/dx', ['(v du − u dv) / v²', 'Quotient Rule'], 'Low d-high minus high d-low over v²'),
 
     'dc-ln': (p, { wrap, axes, curve, mono }) => {
-      const sx = x => 210 + x * 64, sy = y => 264 - y * 46;
+      const sx = x => 160 + x * 76, sy = y => 256 - y * 58;
       return wrap(
-        axes(210, 264, 82, 518, 68, 356) +
-        curve(x => [x, Math.exp(x * 0.65)], -1.8, 2.3, 44, sx, sy, p.accent, 2.8) +
-        curve(x => [x, Math.log(x)], 0.25, 4.5, 44, sx, sy, p.sage, 2.6) +
-        `<circle cx="${sx(0)}" cy="${sy(1)}" r="5" fill="${p.accent}"/>
-         <circle cx="${sx(1)}" cy="${sy(0)}" r="5" fill="${p.sage}"/>` +
-        mono(386, 102, 'y = eᵘ (slope = height)', p.accent, 12.5) +
-        mono(444, 184, 'y = ln u (slope = 1/u)', p.sage, 12.5)
+        axes(160, 256, 82, 518, 68, 356) +
+        curve(x => [x, Math.log(x)], 0.22, 4.5, 50, sx, sy, p.sage, 3) +
+        `<circle cx="${sx(1)}" cy="${sy(0)}" r="5.5" fill="${p.accent}"/>` +
+        mono(444, 152, 'y = ln u (slope = 1/u)', p.sage, 13.5)
       );
     },
+
+    'dc-exp-e': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 260 + x * 68, sy = y => 316 - y * 48;
+      return wrap(
+        axes(260, 316, 82, 518, 68, 348) +
+        curve(x => [x, Math.exp(x * 0.7)], -2.2, 2.3, 50, sx, sy, p.accent, 3) +
+        `<circle cx="${sx(0)}" cy="${sy(1)}" r="5.5" fill="${p.sage}"/>` +
+        mono(418, 124, 'y = eᵘ (slope = height)', p.accent, 13.5)
+      );
+    },
+
+    'dc-exp-a': ruleCard(['aᵘ', 'General Base a'], 'd/dx', ['aᵘ (ln a) du', 'Scaled by ln a'], 'Differentiation multiplies by natural log ln a', 'sage'),
 
     'dc-sin': (p, { wrap, axes, curve, mono }) => {
       const sx = x => 86 + x * 68, sy = y => 206 - y * 92;
-      return wrap(
-        axes(86, 206, 68, 526, 76, 336, 'u (rad)', '') +
-        curve(u => [u, Math.sin(u)], 0, 2 * Math.PI, 80, sx, sy, p.accent, 2.8) +
-        curve(u => [u, Math.cos(u)], 0, 2 * Math.PI, 80, sx, sy, p.sage, 2.4, true) +
-        mono(224, 96, 'sin u', p.accent, 13.5) +
-        mono(472, 96, 'cos u (slope of sin)', p.sage, 12.5, 'end') +
-        mono(300, 374, 'All trig differentiation requires radian angle measure', p.muted, 12)
-      );
+      return wrap(axes(86, 206, 68, 526, 76, 336, 'u', '') + curve(u => [u, Math.sin(u)], 0, 2 * Math.PI, 80, sx, sy, p.accent, 3) + mono(224, 96, 'y = sin u', p.accent, 14));
     },
+    'dc-cos': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 86 + x * 68, sy = y => 206 - y * 92;
+      return wrap(axes(86, 206, 68, 526, 76, 336, 'u', '') + curve(u => [u, Math.cos(u)], 0, 2 * Math.PI, 80, sx, sy, p.sage, 3) + mono(224, 96, 'y = cos u (slope = −sin u)', p.sage, 13.5));
+    },
+    'dc-tan': ruleCard(['tan u', 'sin u / cos u'], 'd/du', ['sec² u du', 'Always ≥ 1'], 'Quotient rule on sin u / cos u gives sec²u'),
+    'dc-sec': ruleCard(['sec u', '1 / cos u'], 'd/du', ['sec u tan u du', 'Chain Rule'], 'Differentiating (cos u)⁻¹ yields sec u tan u', 'sage'),
 
-    'dc-vel': (p, { wrap, box, arrow, mono }) => wrap(
-      box(48, 162, 134, 80, 'Position S(t)', { fill: p.well, sub: 'm or ft' }) +
-      arrow(190, 202, 232, 202, 'a', 2.4) +
-      mono(211, 184, 'd/dt', p.accent, 12) +
-      box(238, 162, 134, 80, 'Velocity v(t)', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'm/s' }) +
-      arrow(380, 202, 422, 202, 's', 2.4) +
-      mono(401, 184, 'd/dt', p.sage, 12) +
-      box(428, 162, 134, 80, 'Accel a(t)', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'm/s²' }) +
-      mono(300, 314, 'Successive time derivatives link S → v → a', p.muted, 12.5)
-    ),
+    'dc-vel':   ruleCard(['Position S(t)', 'Displacement'], 'd/dt', ['Velocity v(t)', 'Slope of S–t'], 'First time derivative of position'),
+    'dc-accel': ruleCard(['Velocity v(t)', 'Speed & dir.'], 'd/dt', ['Accel a(t)', 'd²S / dt²'], 'Second time derivative of position', 'sage'),
 
     'dc-tangent-line': (p, { wrap, axes, curve, mono }) => {
       const sx = x => 112 + x * 92, sy = y => 318 - y * 24;
       return wrap(
         axes(112, 318, 76, 524, 68, 352) +
         curve(x => [x, 0.55 * x * x + 1], 0.2, 3.8, 44, sx, sy, p.stroke, 2.8) +
-        `<line x1="176" y1="312" x2="438" y2="122" stroke="${p.accent}" stroke-width="2.6"/>
-         <line x1="230" y1="112" x2="394" y2="338" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 4"/>
+        `<line x1="176" y1="312" x2="438" y2="122" stroke="${p.accent}" stroke-width="3"/>
          <circle cx="${sx(2.2).toFixed(1)}" cy="${sy(3.662).toFixed(1)}" r="6" fill="${p.accent}"/>` +
-        mono(444, 114, 'Tangent (m)', p.accent, 12.5, 'start') +
-        mono(402, 344, 'Normal (−1/m)', p.sage, 12.5, 'start') +
-        mono(276, 224, '(h, k)', p.stroke, 12.5, 'end')
+        mono(444, 114, 'Tangent (m)', p.accent, 13, 'start') + mono(276, 224, '(h, k)', p.stroke, 13, 'end')
+      );
+    },
+
+    'dc-normal-line': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 112 + x * 92, sy = y => 318 - y * 24;
+      return wrap(
+        axes(112, 318, 76, 524, 68, 352) +
+        curve(x => [x, 0.55 * x * x + 1], 0.2, 3.8, 44, sx, sy, p.stroke, 2.8) +
+        `<line x1="230" y1="112" x2="394" y2="338" stroke="${p.sage}" stroke-width="3"/>
+         <circle cx="${sx(2.2).toFixed(1)}" cy="${sy(3.662).toFixed(1)}" r="6" fill="${p.sage}"/>` +
+        mono(402, 344, 'Normal (−1/m)', p.sage, 13, 'start') + mono(276, 224, '(h, k)', p.stroke, 13, 'end')
       );
     },
 
@@ -918,96 +1014,88 @@
       return wrap(
         axes(300, 206, 76, 524, 68, 350) +
         curve(x => [x, f(x)], -2.15, 2.15, 70, sx, sy, p.stroke, 2.7) +
-        `<line x1="${sx(-1.6)}" y1="${sy(0.667)}" x2="${sx(-0.4)}" y2="${sy(0.667)}" stroke="${p.accent}" stroke-width="2.2"/>
-         <line x1="${sx(0.4)}" y1="${sy(-0.667)}" x2="${sx(1.6)}" y2="${sy(-0.667)}" stroke="${p.sage}" stroke-width="2.2"/>
+        `<line x1="${sx(-1.6)}" y1="${sy(0.667)}" x2="${sx(-0.4)}" y2="${sy(0.667)}" stroke="${p.accent}" stroke-width="2.4"/>
+         <line x1="${sx(0.4)}" y1="${sy(-0.667)}" x2="${sx(1.6)}" y2="${sy(-0.667)}" stroke="${p.sage}" stroke-width="2.4"/>
          <circle cx="${sx(-1)}" cy="${sy(0.667)}" r="6" fill="${p.accent}"/>
-         <circle cx="300" cy="206" r="6" fill="${p.ochre}"/>
          <circle cx="${sx(1)}" cy="${sy(-0.667)}" r="6" fill="${p.sage}"/>` +
-        mono(sx(-1), sy(0.667) - 18, 'Max (m=0)', p.accent, 12.5) +
-        mono(348, 194, 'Inflection', p.ochre, 12, 'start') +
-        mono(sx(1), sy(-0.667) + 26, 'Min (m=0)', p.sage, 12.5)
+        mono(sx(-1), sy(0.667) - 18, 'Max (y′=0)', p.accent, 12.5) + mono(sx(1), sy(-0.667) + 26, 'Min (y′=0)', p.sage, 12.5)
       );
     },
 
-    'dc-radius-curv': (p, { wrap, axes, curve, math, mono }) => {
+    'dc-inflection': (p, { wrap, axes, curve, mono }) => {
+      const sx = x => 300 + x * 88, sy = y => 206 - y * 28;
+      return wrap(
+        axes(300, 206, 76, 524, 68, 350) +
+        curve(x => [x, x ** 3], -1.65, 0, 30, sx, sy, p.sage, 3) +
+        curve(x => [x, x ** 3], 0, 1.65, 30, sx, sy, p.accent, 3) +
+        `<circle cx="300" cy="206" r="7.5" fill="${p.ochre}"/>` +
+        mono(356, 194, 'Inflection (y″ = 0)', p.ochre, 13, 'start')
+      );
+    },
+
+    'dc-radius-curv': (p, { wrap, axes, curve, math }) => {
       const sx = x => 300 + x * 64, sy = y => 286 - y * 44;
       return wrap(
         axes(300, 286, 82, 518, 66, 352) +
         curve(x => [x, 0.36 * x * x], -2.6, 2.6, 56, sx, sy, p.stroke, 2.8) +
         `<circle cx="300" cy="196" r="90" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
-         <line x1="300" y1="196" x2="300" y2="286" stroke="${p.accent}" stroke-width="2.8"/>
+         <line x1="300" y1="196" x2="300" y2="286" stroke="${p.accent}" stroke-width="3"/>
          <circle cx="300" cy="196" r="4.5" fill="${p.accent}"/>` +
-        math(324, 244, 'R_C', p.accent, 19) +
-        mono(444, 128, 'Osculating Circle', p.accent, 12.5) +
-        mono(300, 378, 'Tighter bend → smaller R_C, larger curvature κ', p.muted, 12)
+        math(324, 244, 'R_C', p.accent, 20)
       );
     },
 
-    'dc-lhopital': (p, { wrap, box, arrow, mono }) => wrap(
-      box(48, 162, 152, 82, 'Direct Sub.', { sub: '0 / 0  or  ∞ / ∞', border: p.ochre, fill: p.ochreSoft, color: p.ochre }) +
-      arrow(208, 203, 260, 203, 'a', 2.4) +
-      box(268, 162, 134, 82, "f'(x) / g'(x)", { border: p.accent, fill: p.accentSoft, color: p.accent, sub: 'Diff. separately' }) +
-      arrow(410, 203, 452, 203, 's', 2.4) +
-      box(460, 162, 98, 82, 'Limit A', { border: p.sage, fill: p.sageSoft, color: p.sage, sub: 'Re-evaluate' }) +
-      mono(300, 320, 'Repeat separately if the ratio remains indeterminate', p.muted, 12.5)
-    ),
+    'dc-curvature': ruleCard(['Radius R_C', 'Osculating circle'], 'invert', ['κ = 1 / R_C', 'Curvature'], 'Tighter bend produces larger curvature κ', 'sage'),
+    'dc-lhopital':  ruleCard(['0 / 0  or  ∞ / ∞', 'Indeterminate'], "diff top/bot", ["f'(x) / g'(x)", 'Re-evaluate'], 'Differentiate numerator and denominator separately'),
 
-    'dc-partial-rates': (p, { wrap, box, arrow, mono }) => wrap(
+    'dc-partial-rates': (p, { wrap, box, arrow }) => wrap(
       box(56, 108, 144, 64, 'dx / dt', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: 'Rate of x' }) +
       box(56, 234, 144, 64, 'dy / dt', { border: p.sage, fill: p.sageSoft, color: p.sage, sub: 'Rate of y' }) +
-      arrow(208, 140, 294, 186, 'a', 2.4) +
-      arrow(208, 266, 294, 218, 's', 2.4) +
-      box(304, 158, 232, 88, 'Coupled Rate dQ / dt', { sub: 'Chain Rule via ∂Q/∂x, ∂Q/∂y' }) +
-      mono(300, 344, 'Differentiate implicitly w.r.t. time t BEFORE plugging changing values', p.muted, 12)
+      arrow(208, 140, 294, 186, 'a', 2.4) + arrow(208, 266, 294, 218, 's', 2.4) +
+      box(304, 158, 232, 88, 'Coupled Rate dQ / dt', { sub: 'Chain Rule via ∂Q/∂x, ∂Q/∂y' })
     ),
 
-    'ic-power': (p, { hid, wrap, axes, curve, mono }) => {
-      const sx = x => 116 + x * 92, sy = y => 316 - y * 46;
-      let area = `M ${sx(0.8)},316 `;
-      for (let i = 0; i <= 30; i++) {
-        const x = 0.8 + 2.6 * (i / 30);
-        area += `L ${sx(x).toFixed(1)},${sy(0.35 * x * x + 0.8).toFixed(1)} `;
-      }
-      area += `L ${sx(3.4)},316 Z`;
-      return wrap(
-        `<path d="${area}" fill="url(#${hid})"/>` +
-        axes(116, 316, 76, 524, 68, 348) +
-        curve(x => [x, 0.35 * x * x + 0.8], 0.2, 3.8, 44, sx, sy, p.accent, 2.8) +
-        mono(sx(0.8), 340, 'a', p.stroke, 13) +
-        mono(sx(3.4), 340, 'b', p.stroke, 13) +
-        mono(310, 246, 'Accumulated Area', p.accent, 13.5) +
-        mono(300, 380, 'Antiderivative reverses differentiation (+ C)', p.muted, 12)
-      );
-    },
+    'ic-power': ruleCard(['uⁿ du', 'n ≠ −1'], 'integrate', ['uⁿ⁺¹/(n+1) + C', 'Power Rule'], 'Raise exponent by 1 and divide by new power'),
+    'ic-ln':    ruleCard(['du / u', 'Exact diff.'], 'integrate', ['ln|u| + C', 'Log Form'], 'Handles the n = −1 power-rule exception', 'sage'),
+    'ic-exp-e': ruleCard(['eᵘ du', 'Natural exp'], 'integrate', ['eᵘ + C', 'Self-integral'], 'Natural exponential is its own antiderivative'),
+    'ic-exp-a': ruleCard(['aᵘ du', 'Base a > 0'], 'integrate', ['aᵘ / ln a + C', 'Divided by ln a'], 'Integration divides by ln a', 'sage'),
 
-    'ic-sin': (p, { hid, wrap, axes, curve, mono }) => {
-      const sx = x => 104 + x * 118, sy = y => 224 - y * 110;
-      let posA = `M ${sx(0)},224 `;
-      for (let i = 0; i <= 30; i++) { const u = Math.PI * (i / 30); posA += `L ${sx(u).toFixed(1)},${sy(Math.sin(u)).toFixed(1)} `; }
-      posA += `L ${sx(Math.PI)},224 Z`;
-      return wrap(
-        `<path d="${posA}" fill="url(#${hid})"/>` +
-        axes(104, 224, 74, 524, 78, 346, 'u', '') +
-        curve(u => [u, Math.sin(u)], 0, 3.4, 60, sx, sy, p.accent, 2.8) +
-        mono(sx(Math.PI / 2), 182, '∫ sin u du', p.accent, 13.5) +
-        mono(sx(Math.PI), 248, 'π', p.stroke, 14) +
-        mono(300, 380, 'Signed area under trigonometric waves', p.muted, 12)
-      );
-    },
+    'ic-sin':  ruleCard(['sin u du', 'Radian u'], 'integrate', ['−cos u + C', 'Negative cos'], 'Antiderivative of sin u carries a minus sign'),
+    'ic-cos':  ruleCard(['cos u du', 'Radian u'], 'integrate', ['sin u + C', 'Positive sin'], 'Reverses d(sin u) = cos u du', 'sage'),
+    'ic-sec2': ruleCard(['sec²u du', 'Radian u'], 'integrate', ['tan u + C', 'Tangent'], 'Reverses d(tan u) = sec²u du'),
+    'ic-tan':  ruleCard(['tan u du', 'sin u / cos u'], 'integrate', ['ln|sec u| + C', 'Log Secant'], 'Integrates via ∫ du / u substitution', 'sage'),
 
     'ic-area-vert': (p, { hid, wrap, axes, curve, mono }) => {
       const sx = x => 104 + x * 112, sy = y => 316 - y * 56;
-      const top = x => 3.4 - 0.35 * (x - 2) * (x - 2);
-      const bot = x => 0.6 + 0.28 * (x - 2) * (x - 2);
-      const xs = 2.15;
+      const top = x => 3.4 - 0.35 * (x - 2) * (x - 2), bot = x => 0.6 + 0.28 * (x - 2) * (x - 2), xs = 2.15;
       return wrap(
         axes(104, 316, 74, 524, 68, 350) +
         curve(x => [x, top(x)], 0.5, 3.5, 44, sx, sy, p.sage, 2.7) +
         curve(x => [x, bot(x)], 0.5, 3.5, 44, sx, sy, p.accent, 2.7) +
         `<rect x="${sx(xs).toFixed(1)}" y="${sy(top(xs)).toFixed(1)}" width="22" height="${(sy(bot(xs)) - sy(top(xs))).toFixed(1)}" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2"/>` +
-        mono(sx(3.1), sy(top(3.1)) - 14, 'y_top', p.sage, 13) +
-        mono(sx(3.1), sy(bot(3.1)) + 22, 'y_bot', p.accent, 13) +
-        mono(sx(xs) + 11, 340, 'dx', p.stroke, 13)
+        mono(sx(3.1), sy(top(3.1)) - 14, 'y_top', p.sage, 13) + mono(sx(3.1), sy(bot(3.1)) + 22, 'y_bot', p.accent, 13) + mono(sx(xs) + 11, 340, 'dx', p.stroke, 13)
+      );
+    },
+
+    'ic-area-horiz': (p, { hid, wrap, axes, curve, mono }) => {
+      const sx = x => 104 + x * 112, sy = y => 316 - y * 56;
+      const right = y => 3.4 - 0.35 * (y - 2) * (y - 2), left = y => 0.6 + 0.28 * (y - 2) * (y - 2), ys = 2.15;
+      return wrap(
+        axes(104, 316, 74, 524, 68, 350) +
+        curve(y => [right(y), y], 0.5, 3.5, 44, sx, sy, p.sage, 2.7) +
+        curve(y => [left(y), y], 0.5, 3.5, 44, sx, sy, p.accent, 2.7) +
+        `<rect x="${sx(left(ys)).toFixed(1)}" y="${sy(ys).toFixed(1)}" width="${(sx(right(ys)) - sx(left(ys))).toFixed(1)}" height="22" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2"/>` +
+        mono(sx(right(3.1)) + 34, sy(3.1), 'x_right', p.sage, 12.5) + mono(sx(left(3.1)) - 34, sy(3.1), 'x_left', p.accent, 12.5) + mono(88, sy(ys) + 14, 'dy', p.stroke, 13, 'end')
+      );
+    },
+
+    'ic-vol-disk': (p, { hid, wrap, axes, curve, mono }) => {
+      const sx = x => 116 + x * 130, sy = y => 210 - y * 44;
+      return wrap(
+        axes(116, 210, 74, 524, 66, 356) +
+        curve(x => [x, 0.9 + 0.55 * x], 0, 2.6, 24, sx, sy, p.accent, 2.8) +
+        `<ellipse cx="${sx(1.5)}" cy="210" rx="16" ry="${(1.725 * 44).toFixed(1)}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.4"/>` +
+        mono(sx(1.5) + 28, 152, 'Solid Disk (r)', p.accent, 13, 'start') + mono(300, 382, 'No hollow gap · thickness dh perpendicular to axis', p.muted, 12)
       );
     },
 
@@ -1019,83 +1107,45 @@
         curve(x => [x, 0.35 * x * x], 0, 2.6, 36, sx, sy, p.accent, 2.6) +
         `<ellipse cx="${sx(1.5)}" cy="210" rx="16" ry="${(1.825 * 44).toFixed(1)}" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2"/>
          <ellipse cx="${sx(1.5)}" cy="210" rx="9" ry="${(0.7875 * 44).toFixed(1)}" fill="${p.surface}" stroke="${p.accent}" stroke-width="2"/>` +
-        mono(sx(1.5) + 28, 128, 'Outer r_o', p.sage, 12.5, 'start') +
-        mono(sx(1.5) + 22, 186, 'Inner r_i', p.accent, 12.5, 'start') +
-        mono(300, 382, 'Slice of thickness dh perpendicular to axis', p.muted, 12)
+        mono(sx(1.5) + 28, 128, 'Outer r_o', p.sage, 12.5, 'start') + mono(sx(1.5) + 22, 186, 'Inner r_i', p.accent, 12.5, 'start')
       );
     },
 
-    'de-separable': (p, { wrap, box, arrow, mono }) => wrap(
-      box(56, 108, 210, 72, 'M(x) dx', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'x-only terms' }) +
-      box(334, 108, 210, 72, 'N(y) dy', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'y-only terms' }) +
-      mono(300, 148, '+', p.stroke, 22) +
-      arrow(161, 188, 256, 250, 'a', 2.2) +
-      arrow(439, 188, 344, 250, 's', 2.2) +
-      box(176, 256, 248, 72, 'Integrate Both Sides', { sub: 'Homogeneous: set y = vx first' })
-    ),
+    'de-separable': ruleCard(['M(x)dx + N(y)dy = 0', 'Separated'], 'integrate', ['∫M dx + ∫N dy = C', 'General Soln'], 'Isolate x with dx and y with dy before integrating'),
+    'de-homog':     ruleCard(['Same degree DE', 'Homogeneous'], 'sub y = vx', ['dy = v dx + x dv', 'Separable'], 'Substitute y = vx, separate, then restore v = y/x', 'sage'),
 
     'de-exact': (p, { wrap, box, arrow }) => wrap(
       box(56, 108, 190, 70, 'M(x, y) dx', { sub: 'Take ∂M / ∂y', border: p.accent, color: p.accent }) +
       box(354, 108, 190, 70, 'N(x, y) dy', { sub: 'Take ∂N / ∂x', border: p.sage, color: p.sage }) +
-      arrow(151, 184, 246, 248, 'a', 2.2) +
-      arrow(449, 184, 354, 248, 's', 2.2) +
-      box(170, 256, 260, 74, 'Exactness Check', { fill: p.well, sub: 'Match partials → F(x, y) = C' })
+      arrow(151, 184, 246, 248, 'a', 2.2) + arrow(449, 184, 354, 248, 's', 2.2) +
+      box(170, 256, 260, 74, 'Exactness Check', { fill: p.well, sub: '∂M/∂y = ∂N/∂x' })
     ),
 
     'de-2nd-distinct': (p, { wrap, axes, curve, mono }) => {
+      const sx = t => 92 + t * 72, sy = y => 316 - y * 190;
+      return wrap(
+        axes(92, 316, 68, 526, 76, 344, 'x', 'y') +
+        curve(t => [t, Math.exp(-0.55 * t)], 0, 5.6, 50, sx, sy, p.sage, 3) +
+        mono(482, 148, 'Distinct real roots m₁ ≠ m₂', p.sage, 13, 'end')
+      );
+    },
+
+    'de-2nd-equal': (p, { wrap, axes, curve, mono }) => {
+      const sx = t => 92 + t * 72, sy = y => 316 - y * 190;
+      return wrap(
+        axes(92, 316, 68, 526, 76, 344, 'x', 'y') +
+        curve(t => [t, (0.4 + 1.1 * t) * Math.exp(-0.85 * t)], 0, 5.6, 60, sx, sy, p.ochre, 3) +
+        mono(482, 148, 'Repeated root m (critical damping)', p.ochre, 13, 'end')
+      );
+    },
+
+    'de-2nd-complex': (p, { wrap, axes, curve, mono }) => {
       const sx = t => 92 + t * 72, sy = y => 210 - y * 92;
       return wrap(
         axes(92, 210, 68, 526, 76, 344, 'x', 'y') +
-        curve(t => [t, Math.exp(-0.55 * t)], 0, 5.6, 50, sx, sy, p.sage, 2.5, true) +
-        curve(t => [t, Math.exp(-0.35 * t) * Math.cos(3.2 * t)], 0, 5.6, 90, sx, sy, p.accent, 2.8) +
-        mono(482, 114, 'Real roots (decay)', p.sage, 12, 'end') +
-        mono(482, 306, 'Complex a ± bi (damped wave)', p.accent, 12, 'end')
+        curve(t => [t, Math.exp(-0.35 * t) * Math.cos(3.2 * t)], 0, 5.6, 90, sx, sy, p.accent, 3) +
+        mono(482, 114, 'Complex roots a ± bi (damped wave)', p.accent, 13, 'end')
       );
     }
   });
-
-  if (typeof window.MeslDiagrams.registerAliases === 'function') {
-    window.MeslDiagrams.registerAliases({
-      'ag-dist-2d':        'ag-midpoint',
-      'ag-slope':          'ag-midpoint',
-      'ag-line-slope-int': 'ag-line-pt-slope',
-      'ag-line-intercept': 'ag-line-pt-slope',
-      'ag-line-general':   'ag-line-pt-slope',
-      'ag-parallel-lines': 'ag-pt-to-line',
-      'ag-angle-lines':    'ag-pt-to-line',
-      'ag-circle-radius':  'ag-circle-std',
-      'ag-parabola-horiz': 'ag-parabola-vert',
-      'ag-parabola-area':  'ag-parabola-vert',
-      'ag-ellipse-focus':  'ag-ellipse-std',
-      'ag-ellipse-lr':     'ag-ellipse-std',
-      'ag-hyperbola-focus':'ag-hyperbola-std',
-      'ag-hyperbola-asymp':'ag-hyperbola-std',
-      'ag-polar-x':        'ag-polar-dist',
-      'ag-polar-y':        'ag-polar-dist',
-      'ag-dir-cosine':     'ag-dist-3d',
-      'ag-pt-to-plane':    'ag-dist-3d',
-      'dc-product-rule':   'dc-power-rule',
-      'dc-quotient-rule':  'dc-power-rule',
-      'dc-exp-e':          'dc-ln',
-      'dc-exp-a':          'dc-ln',
-      'dc-cos':            'dc-sin',
-      'dc-tan':            'dc-sin',
-      'dc-sec':            'dc-sin',
-      'dc-accel':          'dc-vel',
-      'dc-normal-line':    'dc-tangent-line',
-      'dc-inflection':     'dc-critical-pts',
-      'dc-curvature':      'dc-radius-curv',
-      'ic-ln':             'ic-power',
-      'ic-exp-e':          'ic-power',
-      'ic-exp-a':          'ic-power',
-      'ic-cos':            'ic-sin',
-      'ic-sec2':           'ic-sin',
-      'ic-tan':            'ic-sin',
-      'ic-area-horiz':     'ic-area-vert',
-      'ic-vol-disk':       'ic-vol-ring',
-      'de-homog':          'de-separable',
-      'de-2nd-equal':      'de-2nd-distinct',
-      'de-2nd-complex':    'de-2nd-distinct'
-    });
-  }
 })();

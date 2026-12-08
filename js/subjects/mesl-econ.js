@@ -407,38 +407,98 @@
 
   window.MeslData.addSlides(SLIDES);
 
+  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (36) ====================
   if (!window.MeslDiagrams) return;
+
+  const flowCard = (left, op, right, foot, colKey = 'accent') => (p, { wrap, box, arrow, mono }) => {
+    const c = p[colKey] || p.accent;
+    const cs = p[colKey + 'Soft'] || p.accentSoft;
+    const ak = colKey === 'sage' ? 's' : 'a';
+    return wrap(
+      box(56, 152, 184, 84, left[0], { sub: left[1] }) +
+      arrow(248, 194, 344, 194, ak, 2.6) +
+      mono(296, 178, op, c, 13) +
+      box(352, 152, 192, 84, right[0], { fill: cs, border: c, color: c, sub: right[1] }) +
+      mono(300, 316, foot, p.muted, 12.5)
+    );
+  };
 
   window.MeslDiagrams.register({
     'econ-simple-interest': (p, { cashFlow }) => cashFlow({
       ticks: [[0, '0', 'above'], [0.5, 'n/2', 'below'], [1, 'n yrs', 'below']],
       arrows: [
         { frac: 0, dir: 'down', len: 84, label: 'P', color: 'k', anchor: 'start', ox: -8 },
-        { frac: 1, dir: 'up', len: 102, label: 'F = P + I', color: 's', anchor: 'end', ox: 8 }
+        { frac: 1, dir: 'up', len: 74, label: 'Interest I', color: 'a', anchor: 'end', ox: 8 }
       ],
-      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Linear growth (I = Pin)', color: 'a' }],
-      note: 'Ordinary: 360 days/yr · Exact: 365 or 366 days/yr'
+      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Simple rate i over n yrs', color: 'a' }],
+      note: 'Linear interest earned strictly on principal P'
+    }),
+
+    'econ-simple-future': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [1, 'n yrs', 'below']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 84, label: 'P', color: 'k', anchor: 'start', ox: -8 },
+        { frac: 1, dir: 'up', len: 104, label: 'F = P + I', color: 's', anchor: 'end', ox: 8 }
+      ],
+      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Factor (1 + in)', color: 's' }],
+      note: 'Future accumulated worth under simple interest'
     }),
 
     'econ-discount-amt': (p, { cashFlow }) => cashFlow({
       ticks: [[0, 't = 0', 'below'], [1, 'Maturity', 'above']],
       arrows: [
-        { frac: 0, dir: 'up', len: 84, label: 'Proceeds A', color: 's', anchor: 'start', ox: -10 },
+        { frac: 0, dir: 'up', len: 82, label: 'Proceeds A', color: 's', anchor: 'start', ox: -10 },
         { frac: 1, dir: 'down', len: 104, label: 'Face Value O', color: 'a', anchor: 'end', ox: 10 }
       ],
-      arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Discount D deducted upfront', color: 'a' }],
-      note: 'd divides by Face Value O · Effective i divides by Proceeds A'
+      arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Discount D deducted', color: 'a' }],
+      note: 'Upfront bank discount amount D = O − A'
     }),
 
+    'econ-discount-rate': flowCard(['Discount D', 'O − A'], '÷ O', ['Rate d', 'Fraction of O'], 'Bank discount rate divides by maturity face value O'),
+
     'econ-compound-future': (p, { cashFlow }) => cashFlow({
-      ticks: [[0, '0', 'above'], [0.33, '1', 'below'], [0.66, '2', 'below'], [1, 'n periods', 'below']],
+      ticks: [[0, '0', 'above'], [0.33, '1', 'below'], [0.66, '2', 'below'], [1, 'n', 'below']],
       arrows: [
-        { frac: 0, dir: 'down', len: 82, label: 'P', color: 'a', anchor: 'start', ox: -8 },
+        { frac: 0, dir: 'down', len: 82, label: 'P', color: 'k', anchor: 'start', ox: -8 },
         { frac: 1, dir: 'up', len: 108, label: 'F', color: 's', anchor: 'end', ox: 8 }
       ],
-      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Compound factor (1 + i)ⁿ', color: 's' }],
-      note: 'Match periodic rate i = j/m with total periods n = m × years'
+      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Compound n periods @ i', color: 's' }],
+      note: 'Single-payment compound future worth F'
     }),
+
+    'econ-compound-present': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [0.5, '...', 'below'], [1, 'n', 'below']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 82, label: 'P', color: 'a', anchor: 'start', ox: -8 },
+        { frac: 1, dir: 'up', len: 108, label: 'F', color: 'k', anchor: 'end', ox: 8 }
+      ],
+      arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Discount n periods @ i', color: 'a' }],
+      note: 'Single-payment compound present worth P'
+    }),
+
+    'econ-effective-rate': flowCard(['Nominal i_n', 'm periods/yr'], 'compound', ['Effective i_e', 'True annual %'], 'Compounding m times per year raises effective annual rate', 'sage'),
+
+    'econ-continuous-future': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [1, 'n yrs', 'below']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 82, label: 'P', color: 'k', anchor: 'start', ox: -8 },
+        { frac: 1, dir: 'up', len: 108, label: 'F', color: 's', anchor: 'end', ox: 8 }
+      ],
+      arcs: [{ from: 0.04, to: 0.96, side: 'top', label: 'Continuous growth (m → ∞)', color: 's' }],
+      note: 'Continuous compounding future worth F = P e^(in)'
+    }),
+
+    'econ-continuous-eff': flowCard(['Nominal i', 'm → ∞'], 'eⁱ − 1', ['Effective i_e', 'Annual yield'], 'Limiting effective annual rate as m approaches infinity'),
+
+    'econ-decreasing-value': (p, { wrap, axes, curve, mono }) => {
+      const sx = t => 104 + t * 76, sy = v => 324 - v * 210;
+      return wrap(
+        axes(104, 324, 74, 524, 72, 350, 'Periods n', 'Value') +
+        curve(t => [t, Math.pow(0.72, t)], 0, 5, 50, sx, sy, p.accent, 3) +
+        mono(94, sy(1) + 4, 'P', p.stroke, 13, 'end') +
+        mono(484, sy(Math.pow(0.72, 5)) - 14, 'F (decay @ i)', p.accent, 13, 'end')
+      );
+    },
 
     'econ-breakeven': (p, { wrap, axes, mono }) => wrap(
       axes(104, 322, 74, 524, 68, 348, 'Units Q', '₱') +
@@ -446,21 +506,54 @@
        <line x1="104" y1="246" x2="496" y2="154" stroke="${p.accent}" stroke-width="2.8"/>
        <circle cx="298" cy="204" r="7" fill="${p.stroke}"/>` +
       mono(496, 84, 'Income I', p.sage, 12.5, 'end') +
-      mono(496, 184, 'Total Cost (FC + VC)', p.accent, 12, 'end') +
-      mono(298, 174, 'Break-Even', p.stroke, 12.5) +
-      mono(178, 294, 'Loss', p.accent, 12) + mono(448, 140, 'Profit', p.sage, 12)
+      mono(496, 184, 'VC + FC', p.accent, 12.5, 'end') +
+      mono(298, 174, 'Break-Even', p.stroke, 12.5)
     ),
 
     'econ-ord-annuity-p': (p, { cashFlow }) => cashFlow({
-      ticks: [[0, '0', 'above'], [0.20, '1', 'below'], [0.40, '2', 'below'], [0.60, '3', 'below'], [0.80, '...', 'below'], [1, 'n', 'below']],
+      ticks: [[0, '0', 'above'], [0.22, '1', 'below'], [0.44, '2', 'below'], [0.66, '...', 'below'], [1, 'n', 'below']],
       arrows: [
-        { frac: 0, dir: 'down', len: 96, label: 'P', color: 'a', anchor: 'start', ox: -8 },
-        { frac: 0.20, dir: 'up', len: 64, label: 'R', color: 's' },
-        { frac: 0.40, dir: 'up', len: 64, label: 'R', color: 's' },
-        { frac: 0.60, dir: 'up', len: 64, label: 'R', color: 's' },
-        { frac: 1, dir: 'up', len: 64, label: 'R (F here)', color: 's', anchor: 'end', ox: 10 }
+        { frac: 0, dir: 'down', len: 98, label: 'P', color: 'a', anchor: 'start', ox: -8 },
+        { frac: 0.22, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 0.44, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 1, dir: 'up', len: 64, label: 'R', color: 's' }
       ],
-      note: 'Ordinary Annuity: P sits at t = 0 (1 period before 1st R) · F sits at t = n'
+      note: 'Ordinary Annuity Present Worth P sits at t = 0'
+    }),
+
+    'econ-ord-annuity-f': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'below'], [0.22, '1', 'above'], [0.44, '2', 'above'], [0.66, '...', 'above'], [1, 'n', 'above']],
+      arrows: [
+        { frac: 0.22, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 0.44, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 1, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 1, dir: 'up', len: 98, label: 'F', color: 's', anchor: 'end', ox: 8 }
+      ],
+      note: 'Ordinary Annuity Future Worth F lands on period n'
+    }),
+
+    'econ-cont-annuity-p': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [0.22, '1', 'below'], [0.44, '2', 'below'], [1, 'n', 'below']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 98, label: 'P', color: 'a', anchor: 'start', ox: -8 },
+        { frac: 0.22, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 0.44, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 1, dir: 'up', len: 64, label: 'R', color: 's' }
+      ],
+      arcs: [{ from: 0.96, to: 0.04, side: 'top', label: 'Continuous rate i (eⁱ)', color: 'a' }],
+      note: 'Discrete payments R discounted under continuous compounding'
+    }),
+
+    'econ-cont-annuity-f': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'below'], [0.22, '1', 'above'], [0.44, '2', 'above'], [1, 'n', 'above']],
+      arrows: [
+        { frac: 0.22, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 0.44, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 1, dir: 'down', len: 60, label: 'R', color: 'k' },
+        { frac: 1, dir: 'up', len: 98, label: 'F', color: 's', anchor: 'end', ox: 8 }
+      ],
+      arcs: [{ from: 0.22, to: 0.96, side: 'top', label: 'Continuous rate i (eⁱ)', color: 's' }],
+      note: 'Discrete payments R compounded continuously to period n'
     }),
 
     'econ-deferred-annuity': (p, { cashFlow }) => cashFlow({
@@ -473,18 +566,31 @@
         { frac: 1, dir: 'up', len: 62, label: 'R', color: 'k' }
       ],
       arcs: [{ from: 0.44, to: 0.04, side: 'top', label: 'Discount k periods', color: 'a' }],
-      note: 'Anchor ordinary annuity P₁ at t = k, then discount k periods to t = 0'
+      note: 'Discount ordinary annuity anchor P₁ back k periods to t = 0'
     }),
 
     'econ-annuity-due-p': (p, { cashFlow }) => cashFlow({
-      ticks: [[0, '0', 'below'], [0.25, '1', 'below'], [0.50, '2', 'below'], [0.75, '...', 'below'], [1, 'n−1', 'below']],
+      ticks: [[0, '0', 'above'], [0.25, '1', 'below'], [0.50, '2', 'below'], [1, 'n−1', 'below']],
       arrows: [
-        { frac: 0, dir: 'up', len: 74, label: 'R (t=0)', color: 'a', anchor: 'start', ox: -10 },
-        { frac: 0.25, dir: 'up', len: 74, label: 'R', color: 's' },
-        { frac: 0.50, dir: 'up', len: 74, label: 'R', color: 's' },
-        { frac: 1, dir: 'up', len: 74, label: 'R', color: 's' }
+        { frac: 0, dir: 'down', len: 94, label: 'P_due', color: 'a', anchor: 'start', ox: -10 },
+        { frac: 0, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 0.25, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 0.50, dir: 'up', len: 64, label: 'R', color: 's' },
+        { frac: 1, dir: 'up', len: 64, label: 'R', color: 's' }
       ],
-      note: 'Annuity Due: first payment starts immediately at t = 0 (multiply ordinary by 1+i)'
+      note: 'Payments start at t = 0 · Present worth P_due = P_ord(1 + i)'
+    }),
+
+    'econ-annuity-due-f': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [0.25, '1', 'above'], [0.50, '2', 'above'], [0.75, 'n−1', 'above'], [1, 'n', 'below']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 62, label: 'R', color: 'k' },
+        { frac: 0.25, dir: 'down', len: 62, label: 'R', color: 'k' },
+        { frac: 0.50, dir: 'down', len: 62, label: 'R', color: 'k' },
+        { frac: 0.75, dir: 'down', len: 62, label: 'R', color: 'k' },
+        { frac: 1, dir: 'up', len: 98, label: 'F_due', color: 's', anchor: 'end', ox: 10 }
+      ],
+      note: 'Future worth F_due sits 1 period after the final payment'
     }),
 
     'econ-perpetuity': (p, { cashFlow }) => cashFlow({
@@ -496,7 +602,7 @@
         { frac: 0.66, dir: 'up', len: 64, label: 'R', color: 's' },
         { frac: 0.92, dir: 'up', len: 64, label: 'R ···', color: 's', dashed: true }
       ],
-      note: 'Perpetuity: equal periodic cash flows continuing indefinitely (n → ∞)'
+      note: 'Infinite uniform series (n → ∞)'
     }),
 
     'econ-uniform-gradient': (p, { cashFlow }) => cashFlow({
@@ -508,23 +614,75 @@
         { frac: 0.75, dir: 'up', len: 86, label: 'A+2G', color: 's' },
         { frac: 1, dir: 'up', len: 108, label: 'A+(n−1)G', color: 's', anchor: 'end', ox: 10 }
       ],
-      note: 'Uniform arithmetic gradient: constant step ±G starting at period 2'
+      note: 'Arithmetic gradient step ±G starting at period 2'
     }),
 
-    'econ-dep-sl': (p, { wrap, axes, curve, mono }) => {
+    'econ-dep-sl': (p, { wrap, axes, mono }) => wrap(
+      axes(104, 324, 74, 524, 72, 350, 'Year', 'Value') +
+      `<line x1="104" y1="114" x2="484" y2="286" stroke="${p.accent}" stroke-width="3"/>
+       <circle cx="104" cy="114" r="5" fill="${p.stroke}"/><circle cx="484" cy="286" r="5" fill="${p.accent}"/>` +
+      mono(94, 118, 'FC', p.stroke, 13, 'end') + mono(484, 268, 'SV (yr n)', p.accent, 12.5, 'end') +
+      mono(310, 178, 'Constant slope −D / yr', p.accent, 13)
+    ),
+
+    'econ-book-value': flowCard(['First Cost FC', 't = 0'], '− D_T', ['Book Value BV_m', 'At year m'], 'Remaining undepreciated value after m years', 'sage'),
+
+    'econ-dep-sf': (p, { wrap, axes, curve, mono }) => {
       const sx = t => 104 + t * 76, sy = v => 324 - v * 210;
       return wrap(
-        axes(104, 324, 74, 524, 72, 350, 'Year m', 'BV') +
-        `<line x1="${sx(0)}" y1="${sy(1)}" x2="${sx(5)}" y2="${sy(0.18)}" stroke="${p.stroke}" stroke-width="2.6"/>` +
-        curve(t => [t, 0.18 + 0.82 * Math.pow(0.65, t)], 0, 5, 44, sx, sy, p.accent, 2.6) +
-        curve(t => [t, 1 - 0.82 * (Math.pow(1.15, t) - 1) / (Math.pow(1.15, 5) - 1)], 0, 5, 44, sx, sy, p.sage, 2.4, true) +
-        mono(94, sy(1) + 4, 'FC', p.stroke, 13, 'end') +
-        mono(94, sy(0.18) + 4, 'SV', p.muted, 13, 'end') +
-        mono(484, 152, 'Sinking Fund', p.sage, 12, 'end') +
-        mono(484, 212, 'Straight Line', p.stroke, 12, 'end') +
-        mono(484, 268, 'DB / SOYD', p.accent, 12, 'end')
+        axes(104, 324, 74, 524, 72, 350, 'Year', 'BV') +
+        curve(t => [t, 1 - 0.82 * (Math.pow(1.18, t) - 1) / (Math.pow(1.18, 5) - 1)], 0, 5, 50, sx, sy, p.sage, 3) +
+        mono(94, sy(1) + 4, 'FC', p.stroke, 13, 'end') + mono(484, sy(0.18) - 18, 'SV', p.sage, 13, 'end') +
+        mono(356, 152, 'Sinking Fund Curve (interest i)', p.sage, 12.5)
       );
     },
+
+    'econ-dep-db-rate': flowCard(['Ratio SV / FC', 'SV > 0'], 'nth root', ['Rate k', 'Fixed % / yr'], 'Matheson declining balance percentage rate k'),
+
+    'econ-dep-db-bv': (p, { wrap, axes, curve, mono }) => {
+      const sx = t => 104 + t * 76, sy = v => 324 - v * 210;
+      return wrap(
+        axes(104, 324, 74, 524, 72, 350, 'Year m', 'BV_m') +
+        curve(t => [t, Math.pow(0.70, t)], 0, 5, 50, sx, sy, p.accent, 3) +
+        mono(94, sy(1) + 4, 'FC', p.stroke, 13, 'end') + mono(346, 174, 'Exponential decay (1 − k)ᵐ', p.accent, 13)
+      );
+    },
+
+    'econ-dep-soyd-sum': flowCard(['Years 1..n', '1 + 2 + ... + n'], 'sum', ['SOYD', 'n(n + 1) / 2'], 'Denominator for Sum-of-the-Years-Digits fractions', 'sage'),
+
+    'econ-dep-soyd-dm': (p, { wrap, mono }) => {
+      const hs = [180, 144, 108, 72, 36];
+      let inner = `<line x1="88" y1="322" x2="512" y2="322" stroke="${p.stroke}" stroke-width="2.2"/>`;
+      hs.forEach((bh, i) => {
+        const x = 114 + i * 78, y = 322 - bh;
+        inner += `<rect x="${x}" y="${y}" width="54" height="${bh}" rx="6" fill="${i === 0 ? p.accentSoft : p.well}" stroke="${i === 0 ? p.accent : p.stroke}" stroke-width="1.8"/>`
+          + mono(x + 27, 344, `Yr ${i + 1}`, p.muted, 11.5);
+      });
+      return wrap(inner + mono(300, 96, 'SOYD Depreciation decreases linearly each year', p.accent, 13));
+    },
+
+    'econ-dep-macrs-y1': flowCard(['First Cost FC', 'SV = 0'], '÷ n', ['Year 1 Dep. D₁', 'Half-year rule'], 'MACRS Year 1 applies half of the 2/n DDB rate'),
+    'econ-dep-macrs-ym': flowCard(['Prior BV_(m−1)', 'Year m ≥ 2'], '× (2 / n)', ['MACRS Dep. D_m', 'DDB Rate'], 'Double-declining rate applied to remaining book basis', 'sage'),
+
+    'econ-capital-recovery': (p, { wrap, box, mono }) => wrap(
+      box(56, 152, 206, 84, 'Sinking Fund Dep.', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: '(FC−SV)i / [(1+i)ⁿ−1]' }) +
+      mono(300, 198, '+', p.stroke, 24) +
+      box(338, 152, 206, 84, 'Interest on FC', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'FC · i' }) +
+      mono(300, 316, 'Annual Capital Recovery CR', p.stroke, 13.5)
+    ),
+
+    'econ-capitalized-cost': (p, { cashFlow }) => cashFlow({
+      ticks: [[0, '0', 'above'], [0.28, '1', 'above'], [0.56, '2', 'above'], [0.88, '∞', 'above']],
+      arrows: [
+        { frac: 0, dir: 'down', len: 102, label: 'FC', color: 'a', anchor: 'start', ox: -8 },
+        { frac: 0.28, dir: 'down', len: 56, label: 'OM', color: 'k' },
+        { frac: 0.56, dir: 'down', len: 56, label: 'OM', color: 'k' },
+        { frac: 0.88, dir: 'down', len: 56, label: 'OM ···', color: 'k', dashed: true }
+      ],
+      note: 'Capitalized Cost CC∞ = FC + perpetuity OM / i'
+    }),
+
+    'econ-bond-div': flowCard(['Face Value F', 'Par value'], '× bond rate r', ['Dividend A', 'Periodic check'], 'Bond coupon payment uses bond rate r (not yield i)', 'sage'),
 
     'econ-bond-value': (p, { cashFlow }) => cashFlow({
       ticks: [[0, '0', 'above'], [0.22, '1', 'below'], [0.44, '2', 'below'], [0.66, '...', 'below'], [1, 'n', 'below']],
@@ -534,43 +692,19 @@
         { frac: 0.44, dir: 'up', len: 52, label: 'A', color: 's' },
         { frac: 1, dir: 'up', len: 104, label: 'C + A', color: 's', anchor: 'end', ox: 10 }
       ],
-      note: 'Dividend A = Fr (bond rate r) · Discount P at investor yield rate i'
+      note: 'PW of dividends A + PW of redemption C discounted at yield i'
     }),
 
     'econ-annual-cost': (p, { wrap, box, mono }) => wrap(
-      box(48, 126, 152, 86, 'Capital Rec.', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'Dep. + FC(i)' }) +
-      box(224, 126, 152, 86, 'Annual O&M', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'Upkeep & Tax' }) +
-      box(400, 126, 152, 86, 'Compare', { fill: p.ochreSoft, border: p.ochre, color: p.ochre, sub: 'Min AC · B/C ≥ 1' }) +
-      mono(300, 296, 'Annualized equivalent evaluation of engineering projects', p.muted, 12.5)
-    )
-  });
+      box(46, 152, 148, 84, 'Dep. D', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
+      mono(210, 198, '+', p.stroke, 22) +
+      box(226, 152, 148, 84, 'FC(i)', { fill: p.ochreSoft, border: p.ochre, color: p.ochre }) +
+      mono(390, 198, '+', p.stroke, 22) +
+      box(406, 152, 148, 84, 'OM', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
+      mono(300, 316, 'Total Equivalent Annual Cost (AC)', p.stroke, 13.5)
+    ),
 
-  if (typeof window.MeslDiagrams.registerAliases === 'function') {
-    window.MeslDiagrams.registerAliases({
-      'econ-simple-future':     'econ-simple-interest',
-      'econ-discount-rate':     'econ-discount-amt',
-      'econ-compound-present':  'econ-compound-future',
-      'econ-effective-rate':    'econ-compound-future',
-      'econ-continuous-future': 'econ-compound-future',
-      'econ-continuous-eff':    'econ-compound-future',
-      'econ-decreasing-value':  'econ-compound-future',
-      'econ-ord-annuity-f':     'econ-ord-annuity-p',
-      'econ-cont-annuity-p':    'econ-ord-annuity-p',
-      'econ-cont-annuity-f':    'econ-ord-annuity-p',
-      'econ-annuity-due-f':     'econ-annuity-due-p',
-      'econ-book-value':        'econ-dep-sl',
-      'econ-dep-sf':            'econ-dep-sl',
-      'econ-dep-db-rate':       'econ-dep-sl',
-      'econ-dep-db-bv':         'econ-dep-sl',
-      'econ-dep-soyd-sum':      'econ-dep-sl',
-      'econ-dep-soyd-dm':       'econ-dep-sl',
-      'econ-dep-macrs-y1':      'econ-dep-sl',
-      'econ-dep-macrs-ym':      'econ-dep-sl',
-      'econ-capital-recovery':  'econ-annual-cost',
-      'econ-capitalized-cost':  'econ-perpetuity',
-      'econ-bond-div':          'econ-bond-value',
-      'econ-bc-ratio':          'econ-annual-cost',
-      'econ-payback':           'econ-annual-cost'
-    });
-  }
+    'econ-bc-ratio': flowCard(['Net Benefit', 'B − OM'], '÷ C_ann', ['B / C Ratio', 'Justified if ≥ 1'], 'Public project benefit-to-cost ratio', 'sage'),
+    'econ-payback':  flowCard(['First Cost FC', 'Initial outlay'], '÷ Net Inflow', ['Payback n_pb', 'Years to recover'], 'Years required for net annual inflows to recover FC')
+  });
 })();
