@@ -19,7 +19,10 @@
       { id: 'prisms-cylinders', name: 'Prisms & Cylinders',   group: '3D Solid Mensuration' },
       { id: 'pyramids-cones',   name: 'Pyramids & Cones',     group: '3D Solid Mensuration' },
       { id: 'spheres',          name: 'Spheres',              group: '3D Solid Mensuration' },
-      { id: 'solids-general',   name: 'Torus & General 3D',   group: '3D Solid Mensuration' }
+      { id: 'solids-general',   name: 'Torus & General 3D',   group: '3D Solid Mensuration' },
+      { id: 'analytic-geom',    name: 'Analytic Geom',        group: 'Analytic & Calculus' },
+      { id: 'diff-calc',        name: 'Diff Calculus',        group: 'Analytic & Calculus' },
+      { id: 'int-calc-de',      name: 'Integral & DE',        group: 'Analytic & Calculus' }
     ]
   });
 
