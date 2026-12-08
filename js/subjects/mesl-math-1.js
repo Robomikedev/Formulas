@@ -922,17 +922,41 @@
       box(442, 164, 122, 74, 'Pascal Row 3', { sub: '1 · 3 · 3 · 1', border: p.accent, color: p.accent })
     ),
 
-    'alg-trinomial-square': (p, { wrap, mono }) => {
+    'alg-trinomial-square': (p, { hid, wrap, math, mono }) => {
+      const xs = [165, 287, 373], ws = [122, 86, 62];
+      const ys = [72, 194, 280], hs = [122, 86, 62];
       const lbls = [['x²', 'xy', 'xz'], ['xy', 'y²', 'yz'], ['xz', 'yz', 'z²']];
-      let out = '';
+      let cells = '';
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const x = 186 + c * 76, y = 96 + r * 76, diag = r === c;
-          out += `<rect x="${x}" y="${y}" width="72" height="72" rx="6" fill="${diag ? p.accentSoft : p.sageSoft}" stroke="${diag ? p.accent : p.sage}" stroke-width="1.8"/>`
-            + mono(x + 36, y + 41, lbls[r][c], diag ? p.accent : p.sage, 15);
+          const isDiag = r === c;
+          const fill = isDiag
+            ? (r === 0 ? `url(#${hid})` : r === 1 ? p.ochreSoft : p.accentSoft)
+            : p.sageSoft;
+          const border = isDiag
+            ? (r === 1 ? p.ochre : p.accent)
+            : p.sage;
+          const col = isDiag
+            ? (r === 1 ? p.ochre : p.accent)
+            : p.sage;
+          const cx = xs[c] + ws[c] / 2;
+          const cy = ys[r] + hs[r] / 2 + 6;
+          cells += `<rect x="${xs[c]}" y="${ys[r]}" width="${ws[c]}" height="${hs[r]}" fill="${fill}" stroke="${border}" stroke-width="2"/>`;
+          cells += isDiag
+            ? math(cx, cy, lbls[r][c], col, r === 0 ? 21 : r === 1 ? 19 : 17)
+            : mono(cx, cy - 1, lbls[r][c], col, 14.5);
         }
       }
-      return wrap(out + mono(300, 364, '3×3 expansion grid of (x + y + z)²', p.muted, 12.5));
+      return wrap(
+        cells +
+        `<rect x="165" y="72" width="270" height="270" fill="none" stroke="${p.stroke}" stroke-width="2.2"/>` +
+        mono(226, 368, 'x', p.stroke, 15) +
+        mono(330, 368, 'y', p.ochre, 15) +
+        mono(404, 368, 'z', p.accent, 15) +
+        mono(144, 138, 'x', p.stroke, 15) +
+        mono(144, 242, 'y', p.ochre, 15) +
+        mono(144, 316, 'z', p.accent, 15)
+      );
     },
 
     'alg-exp-product':  flowCard(['xᵃ · xᵇ', 'Same base x'], 'add', ['x^(a + b)', 'Sum powers'], 'Multiplying same bases adds exponents'),

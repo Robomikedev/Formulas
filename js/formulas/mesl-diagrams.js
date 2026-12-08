@@ -112,18 +112,75 @@ window.MeslDiagrams = (() => {
         ${inner}
       </svg>`;
 
-    const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${text}</text>`;
+    const SUP_MAP = {
+      'ᵃ':'a','ᵇ':'b','ᶜ':'c','ᵈ':'d','ᵉ':'e','ᶠ':'f','ᵍ':'g','ʰ':'h','ⁱ':'i','ʲ':'j','ᵏ':'k','ˡ':'l','ᵐ':'m',
+      'ⁿ':'n','ᵒ':'o','ᵖ':'p','ʳ':'r','ˢ':'s','ᵗ':'t','ᵘ':'u','ᵛ':'v','ʷ':'w','ˣ':'x','ʸ':'y','ᶻ':'z',
+      '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9',
+      '⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')'
+    };
+    const SUB_MAP = {
+      '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9',
+      '₊':'+','₋':'−','₌':'=','₍':'(','₎':')',
+      'ₐ':'a','ₑ':'e','ₒ':'o','ₓ':'x','ᵢ':'i','ⱼ':'j','ₘ':'m','ₙ':'n','ᵣ':'r','ᵤ':'u','ᵥ':'v'
+    };
+    const supSpan = (s) => `<tspan baseline-shift="super" font-size="72%">${s}</tspan>`;
+    const subSpan = (s) => `<tspan baseline-shift="sub" font-size="72%">${s}</tspan>`;
 
-    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${text}</text>`;
+    const formatSvgMath = (raw) => {
+      let s = String(raw ?? '');
+      // 1. Explicit caret superscripts: x^{a+b}, x^(a + b), x^2, x^-a
+      s = s.replace(/\^\{([^}]+)\}/g, (_, g) => supSpan(g));
+      s = s.replace(/\^\(([^)]+)\)/g, (_, g) => supSpan(g));
+      s = s.replace(/\^([A-Za-z0-9+\-−*\/]+)/g, (_, g) => supSpan(g));
+      // 2. Unicode superscript runs -> clean <tspan> superscripts
+      s = s.replace(/[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾]+/g, (run) =>
+        supSpan([...run].map(ch => SUP_MAP[ch] || ch).join(''))
+      );
+      // 3. Explicit underscore subscripts: B_{1}, T_(r+1), F_c, y_top
+      s = s.replace(/_\{([^}]+)\}/g, (_, g) => subSpan(g));
+      s = s.replace(/_\(([^)]+)\)/g, (_, g) => subSpan(g));
+      s = s.replace(/(?<=[A-Za-z0-9)\u0370-\u03FF])_([A-Za-z0-9]+)/g, (_, g) => subSpan(g));
+      // 4. Unicode subscript runs -> clean <tspan> subscripts
+      s = s.replace(/[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓᵢⱼₘₙᵣᵤᵥ]+/g, (run) =>
+        subSpan([...run].map(ch => SUB_MAP[ch] || ch).join(''))
+      );
+      return s;
+    };
+
+    const visibleLen = (raw) => String(raw ?? '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[\^_{}()]/g, '')
+      .length;
+
+    const looksLikeMath = (raw) => {
+      const s = String(raw ?? '').trim();
+      if (!s) return false;
+      if (/[\^_√∫∂ΣΔπθωαφ]|d\/dx|d\/dt|sin|cos|tan|sec|cot|csc|ln|log/.test(s)) return true;
+      if (/^[a-zA-Z0-9\s+\-−×·/=<>≤≥|()ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉ₙₘᵢⱼₓᵧ]+$/.test(s) && s.length <= 22 && !/^[A-Z][a-z]{3,}/.test(s)) {
+        return true;
+      }
+      return false;
+    };
+
+    const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) => {
+      const formatted = formatSvgMath(text);
+      const isMath = looksLikeMath(text);
+      const family = isMath ? '"STIX Two Text", "Cambria Math", Georgia, serif' : 'Space Grotesk, sans-serif';
+      const fSize = isMath ? Math.round(size * 1.14) : size;
+      return `<text x="${x}" y="${y}" fill="${color}" font-size="${fSize}" font-weight="${weight}" text-anchor="${anchor}" font-family='${family}'>${formatted}</text>`;
+    };
+
+    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) => {
+      const formatted = formatSvgMath(text);
+      return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatted}</text>`;
+    };
 
     const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${text}</text>`;
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${formatSvgMath(text)}</text>`;
 
     const box = (x, y, w, h, label, opts = {}) => {
       const sz = opts.size || 14;
-      const minW = Math.max(w, Math.ceil(String(label).length * sz * 0.62) + 32, opts.sub ? Math.ceil(String(opts.sub).length * 11 * 0.65) + 28 : 0);
+      const minW = Math.max(w, Math.ceil(visibleLen(label) * sz * 0.62) + 32, opts.sub ? Math.ceil(visibleLen(opts.sub) * 11 * 0.65) + 28 : 0);
       const minH = Math.max(h, opts.sub ? 62 : 46);
       const rx = x - (minW - w) / 2, ry = y - (minH - h) / 2;
       const cx = rx + minW / 2;
@@ -135,7 +192,7 @@ window.MeslDiagrams = (() => {
 
     const pill = (cx, cy, text, opts = {}) => {
       const sz = opts.size || 12.5;
-      const w = Math.max(opts.minW || 0, Math.ceil(String(text).length * sz * 0.64) + 28);
+      const w = Math.max(opts.minW || 0, Math.ceil(visibleLen(text) * sz * 0.64) + 28);
       const h = opts.h || 30;
       return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${opts.fill || p.well}" stroke="${opts.border || p.grid}" stroke-width="1.5"/>`
         + mono(cx, cy + 4.5, text, opts.color || p.stroke, sz);
