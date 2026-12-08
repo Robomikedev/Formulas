@@ -721,8 +721,18 @@ window.ProblemDiagrams = (() => {
     const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${text}</text>`;
 
-    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${text}</text>`;
+    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) => {
+      const parts = String(text ?? '').split(/\s+\|\s+/);
+      if (parts.length <= 1) {
+        return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${text}</text>`;
+      }
+      const lh = Math.round(size * 1.32);
+      const totalH = (parts.length - 1) * lh;
+      let startY = y - totalH / 2;
+      if (startY + totalH > 406) startY = 406 - totalH;
+      const body = parts.map((part, idx) => `<tspan x="${x}" dy="${idx === 0 ? 0 : lh}">${part}</tspan>`).join('');
+      return `<text x="${x}" y="${startY.toFixed(1)}" data-lines="${parts.length}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${body}</text>`;
+    };
 
     const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${text}</text>`;
@@ -747,13 +757,17 @@ window.ProblemDiagrams = (() => {
 
     const pill = (cx, cy, text, opts = {}) => {
       const sz = opts.size || 12.5;
-      const w = Math.max(opts.minW || 0, Math.ceil(String(text).length * sz * 0.64) + 28);
-      const h = opts.h || 32;
+      const parts = String(text ?? '').split(/\s+\|\s+/);
+      const maxLen = Math.max(...parts.map(s => s.length));
+      const lh = Math.round(sz * 1.32);
+      const w = Math.max(opts.minW || 0, Math.ceil(maxLen * sz * 0.64) + 28);
+      const h = Math.max(opts.h || 32, parts.length > 1 ? parts.length * lh + 14 : 32);
+      const safeCy = (cy + h / 2 > 414) ? (414 - h / 2) : cy;
       const fill = opts.fill || p.well;
       const border = opts.border || p.grid;
       const col = opts.color || p.stroke;
-      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${border}" stroke-width="1.5"/>`
-        + mono(cx, cy + 4.5, text, col, sz);
+      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(safeCy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${border}" stroke-width="1.5"/>`
+        + mono(cx, safeCy + 4.5, text, col, sz);
     };
 
     const arrow = (x1, y1, x2, y2, kind = 'k', width = 2.2, dashed = false, anim = '') =>

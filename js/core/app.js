@@ -3118,7 +3118,7 @@ function renderLegend(slide) {
       return `
         <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-1.5 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
           <span class="font-math italic font-semibold text-base nb-accent shrink-0">${formatted}</span>
-          <span class="nb-muted leading-snug">= ${desc}</span>
+          <span class="nb-muted leading-snug">= ${String(desc).replace(/\s+\|\s+/g, '<br>')}</span>
         </div>
       `;
     })

@@ -174,12 +174,19 @@ window.MeslDiagrams = (() => {
       const plain = m[2].replace(/&theta;/g, 'θ').replace(/&deg;/g, '°').replace(/<[^>]+>/g, '').trim();
       const x = parseFloat(attr(attrs, 'x') || '0'), y = parseFloat(attr(attrs, 'y') || '0');
       const fsPx = parseFloat(attr(attrs, 'font-size') || '14'), anc = attr(attrs, 'text-anchor') || 'start';
-      const w = Math.max(fsPx * 0.6, plain.length * fsPx * 0.56), h = fsPx * 0.94;
+      const lineCount = Math.max(1, parseInt(attr(attrs, 'data-lines') || '1', 10));
+      const lineTexts = lineCount > 1
+        ? [...m[2].matchAll(/<tspan\b[^>]*>([\s\S]*?)<\/tspan>/g)].map(t => t[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean)
+        : [plain];
+      const maxLineLen = Math.max(1, ...lineTexts.map(s => s.length));
+      const w = Math.max(fsPx * 0.6, maxLineLen * fsPx * 0.56);
+      const lh = Math.round(fsPx * 1.32);
+      const h = lineCount > 1 ? (lineCount - 1) * lh + fsPx * 0.94 : fsPx * 0.94;
       const boxOf = (cx, cy) => {
         let x1 = cx, x2 = cx + w;
         if (anc === 'middle') { x1 = cx - w / 2; x2 = cx + w / 2; }
         else if (anc === 'end') { x1 = cx - w; x2 = cx; }
-        return { x1, y1: cy - h * 0.85, x2, y2: cy + h * 0.15 };
+        return { x1, y1: cy - fsPx * 0.85, x2, y2: cy - fsPx * 0.85 + h };
       };
       const b = boxOf(x, y);
       const midX = (b.x1 + b.x2) / 2, midY = (b.y1 + b.y2) / 2;
@@ -242,7 +249,8 @@ window.MeslDiagrams = (() => {
       const updAttrs = it.attrs
         .replace(/\bx="[^"]+"/, `x="${it.nx}"`)
         .replace(/\by="[^"]+"/, `y="${it.ny}"`);
-      let rep = `<text${updAttrs}>${it.body}</text>`;
+      const updBody = it.nx !== it.x ? it.body.replace(/<tspan\s+x="[^"]+"/g, `<tspan x="${it.nx}"`) : it.body;
+      let rep = `<text${updAttrs}>${updBody}</text>`;
       if (it.needsChip) {
         const px = (it.b.x1 - 5).toFixed(1), py = (it.b.y1 - 3).toFixed(1);
         const pw = (it.b.x2 - it.b.x1 + 10).toFixed(1), ph = (it.b.y2 - it.b.y1 + 6).toFixed(1);
@@ -315,11 +323,27 @@ window.MeslDiagrams = (() => {
       .replace(/[\^_{}()]/g, '')
       .length;
 
+    const renderLines = (x, y, raw, size, attrs) => {
+      const parts = String(raw ?? '').split(/\s+\|\s+/);
+      if (parts.length <= 1) {
+        return `<text x="${x}" y="${y}" ${attrs}>${formatSvgMath(raw)}</text>`;
+      }
+      const lh = Math.round(size * 1.32);
+      const totalH = (parts.length - 1) * lh;
+      let startY = y - totalH / 2;
+      if (startY + totalH > 406) startY = 406 - totalH;
+      if (startY < 20) startY = 20;
+      const body = parts.map((part, idx) =>
+        `<tspan x="${x}" dy="${idx === 0 ? 0 : lh}">${formatSvgMath(part)}</tspan>`
+      ).join('');
+      return `<text x="${x}" y="${startY.toFixed(1)}" data-lines="${parts.length}" ${attrs}>${body}</text>`;
+    };
+
     const txt = (x, y, text, color = p.stroke, size = 14.5, anchor = 'middle', weight = 700) =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${formatSvgMath(text)}</text>`;
+      renderLines(x, y, text, size, `fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif"`);
 
     const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatSvgMath(text)}</text>`;
+      renderLines(x, y, text, size, `fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace"`);
 
     const math = (x, y, text, color = p.stroke, size = 18, anchor = 'middle') =>
       `<text x="${x}" y="${y}" fill="${color}" font-size="${Math.round(size * 0.88)}" font-weight="700" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatSvgMath(text)}</text>`;
@@ -338,10 +362,14 @@ window.MeslDiagrams = (() => {
 
     const pill = (cx, cy, text, opts = {}) => {
       const sz = opts.size || 12.5;
-      const w = Math.max(opts.minW || 0, Math.ceil(visibleLen(text) * sz * 0.64) + 28);
-      const h = opts.h || 30;
-      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${opts.fill || p.well}" stroke="${opts.border || p.grid}" stroke-width="1.5"/>`
-        + mono(cx, cy + 4.5, text, opts.color || p.stroke, sz);
+      const parts = String(text ?? '').split(/\s+\|\s+/);
+      const maxLen = Math.max(...parts.map(visibleLen));
+      const lh = Math.round(sz * 1.32);
+      const w = Math.max(opts.minW || 0, Math.ceil(maxLen * sz * 0.64) + 28);
+      const h = Math.max(opts.h || 30, parts.length > 1 ? parts.length * lh + 14 : 30);
+      const safeCy = (cy + h / 2 > 414) ? (414 - h / 2) : cy;
+      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(safeCy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${opts.fill || p.well}" stroke="${opts.border || p.grid}" stroke-width="1.5"/>`
+        + mono(cx, safeCy + 4.5, text, opts.color || p.stroke, sz);
     };
 
     const arrow = (x1, y1, x2, y2, kind = 'k', width = 2.2, dashed = false) =>
