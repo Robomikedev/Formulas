@@ -1,7 +1,6 @@
 (() => {
   if (!window.FormulaRegistry || !window.MeslData) return;
 
-  // Activate Engineering Sciences Subject Tab
   window.FormulaRegistry.registerSubject({
     id: 'eng-sciences',
     name: 'Engineering Sciences',
@@ -37,16 +36,36 @@
   }
 
   const SLIDES = [
-    // ==================== STATICS & FRICTION (DAY 15) ====================
+    // ==================== STATICS & FRICTION (5 SLIDES) ====================
     {
-      id: 'sci-statics-forces',
+      id: 'sci-force-x',
       subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
-      title: 'Force Components, Resultants & Equilibrium',
-      latex: String.raw`F_x=F\cos\theta,\quad F_y=F\sin\theta,\quad R=\sqrt{(\Sigma F_x)^2+(\Sigma F_y)^2},\quad \Sigma F_h=\Sigma F_v=\Sigma M=0`,
-      fallbackHtml: 'Fₓ = F cos θ · Fᵧ = F sin θ · R = √[(ΣFₓ)²+(ΣFᵧ)²] · ΣF_h = ΣF_v = ΣM = 0',
-      legend: [['R (2 forces)', '√(F₁² + F₂² − 2F₁F₂ cos θ) where θ = 180° − included angle α'], ['tan θ_R', 'ΣFᵧ / ΣFₓ gives resultant direction angle'], ['Equilibrium', 'all horizontal forces, vertical forces, and moments sum to zero']],
-      trap: 'When applying the Cosine Law to two concurrent forces with included angle α between their tails, the formula uses +2F₁F₂ cos α (equivalently −2F₁F₂ cos(180° − α)).',
-      intuition: 'Resolving every force into perpendicular x and y components reduces 2D vector addition into plain scalar sums.'
+      title: 'Horizontal Force Component',
+      latex: String.raw`F_x = F\cos\theta`,
+      fallbackHtml: 'Fₓ = F cos θ',
+      legend: [['F', 'magnitude of the applied force'], ['θ', 'angle measured from the horizontal x-axis']],
+      trap: 'If θ is measured from the VERTICAL axis instead of horizontal, swap cos and sin (Fₓ = F sin θ).',
+      intuition: 'Projects force F onto the horizontal axis so 2D forces sum as plain scalars.'
+    },
+    {
+      id: 'sci-force-y',
+      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      title: 'Vertical Force Component',
+      latex: String.raw`F_y = F\sin\theta`,
+      fallbackHtml: 'Fᵧ = F sin θ',
+      legend: [['F', 'magnitude of the applied force'], ['θ', 'angle measured from the horizontal x-axis']],
+      trap: 'Static equilibrium requires ΣFₓ = 0, ΣFᵧ = 0, and ΣM = 0 simultaneously.',
+      intuition: 'Projects force F onto the vertical y-axis.'
+    },
+    {
+      id: 'sci-force-res',
+      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      title: 'Resultant Force Magnitude',
+      latex: String.raw`R = \sqrt{(\Sigma F_x)^2 + (\Sigma F_y)^2}`,
+      fallbackHtml: 'R = √[(ΣFₓ)² + (ΣFᵧ)²]',
+      legend: [['ΣFₓ, ΣFᵧ', 'algebraic sums of all horizontal and vertical force components'], ['tan θ_R', 'ΣFᵧ / ΣFₓ gives resultant direction']],
+      trap: 'For two concurrent forces with included angle α between their tails, Cosine Law uses +2F₁F₂ cos α.',
+      intuition: 'Pythagorean combination of the net horizontal and vertical force sums.'
     },
     {
       id: 'sci-friction-block',
@@ -54,9 +73,9 @@
       title: 'Dry Block Friction',
       latex: String.raw`F_r = fN`,
       fallbackHtml: 'F_r = f · N',
-      legend: [['F_r', 'frictional force opposing impending or actual relative motion'], ['f (μ)', 'coefficient of static (at rest) or kinetic (moving) friction'], ['N', 'normal reaction force perpendicular to the contact surface']],
-      trap: 'Normal force N does NOT always equal weight W—if a pulling force is angled or the block rests on an incline, sum perpendicular forces (ΣF_⊥ = 0) to find N first.',
-      intuition: 'Friction scales strictly with how hard the two surfaces press together (N), not with contact surface area.'
+      legend: [['F_r', 'frictional force opposing impending or actual motion'], ['f (μ)', 'coefficient of static or kinetic friction'], ['N', 'normal reaction force perpendicular to surface']],
+      trap: 'Normal force N does NOT always equal weight W—sum perpendicular forces (ΣF_⊥ = 0) on inclines or angled pulls.',
+      intuition: 'Friction scales strictly with normal pressing force N, independent of contact area.'
     },
     {
       id: 'sci-belt-friction',
@@ -64,225 +83,474 @@
       title: 'Belt Friction Equation',
       latex: String.raw`\frac{F_1}{F_2} = e^{f\theta}`,
       fallbackHtml: 'F₁ / F₂ = e^(fθ)',
-      legend: [['F₁, F₂', 'tight-side tension (F₁ > F₂) and slack-side tension'], ['f', 'coefficient of friction between belt and pulley'], ['θ', 'angle of contact wrap in RADIANS (1 turn = 2π rad)']],
-      trap: 'Angle of contact θ MUST be in RADIANS, never degrees! Convert degrees via θ_rad = θ_deg × π/180 (180° = π rad).',
-      intuition: 'Each tiny arc dθ multiplies belt tension by a constant percentage, compounding exponentially around the wrap angle.'
+      legend: [['F₁, F₂', 'tight-side tension (F₁ > F₂) and slack-side tension'], ['f', 'belt-to-pulley friction coefficient'], ['θ', 'angle of contact wrap in RADIANS (1 turn = 2π rad)']],
+      trap: 'Angle of contact θ MUST be in RADIANS, never degrees! Convert via θ_rad = θ_deg × π/180.',
+      intuition: 'Each tiny arc dθ multiplies tension by a constant percentage, compounding exponentially around the pulley.'
     },
 
-    // ==================== DYNAMICS, WORK, ENERGY & MOMENTUM (DAYS 15–16) ====================
+    // ==================== DYNAMICS & ENERGY (21 SLIDES) ====================
     {
-      id: 'sci-rectilinear',
+      id: 'sci-rect-vf',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
-      title: 'Rectilinear Motion & Free-Falling Bodies',
-      latex: String.raw`v_f = v_o \pm at,\qquad v_f^2 = v_o^2 \pm 2aS,\qquad S = v_o t \pm \frac{1}{2}at^2`,
-      fallbackHtml: 'v_f = v_o ± at · v_f² = v_o² ± 2aS · S = v_o t ± (1/2)at²',
-      legend: [['v_o, v_f', 'initial and final velocities (uniform speed: S = vt)'], ['a (or g)', 'constant acceleration (+ speeding up / falling down, − slowing / rising up)'], ['g', '9.81 m/s² (SI) or 32.2 ft/s² (English)']],
-      trap: 'Keep sign conventions strict: for a body thrown straight upward, v_f = 0 at peak height and g is negative (−) on the way up.',
-      intuition: 'Under constant acceleration, velocity changes linearly with time so displacement equals the trapezoid area under the v–t line.'
+      title: 'Rectilinear Velocity–Time',
+      latex: String.raw`v_f = v_o \pm at`,
+      fallbackHtml: 'v_f = v_o ± at',
+      legend: [['v_o, v_f', 'initial and final velocities'], ['a (or g)', 'constant acceleration (g = 9.81 m/s² or 32.2 ft/s²)']],
+      trap: 'Use − when decelerating or rising upward against gravity (v_f = 0 at peak height).',
+      intuition: 'Constant acceleration adds (or removes) velocity linearly with elapsed time t.'
     },
     {
-      id: 'sci-circular',
+      id: 'sci-rect-v2',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Rectilinear Velocity–Displacement',
+      latex: String.raw`v_f^2 = v_o^2 \pm 2aS`,
+      fallbackHtml: 'v_f² = v_o² ± 2aS',
+      legend: [['S', 'linear displacement along motion path'], ['a (or g)', 'constant acceleration']],
+      trap: 'Time-independent kinematic equation—ideal whenever elapsed time t is neither given nor requested.',
+      intuition: 'Directly reflects Work–Energy: multiplying by ½m converts this into ΔKE = F·S.'
+    },
+    {
+      id: 'sci-rect-s',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Rectilinear Displacement–Time',
+      latex: String.raw`S = v_o t \pm \frac{1}{2}at^2`,
+      fallbackHtml: 'S = v_o t ± (1/2)at²',
+      legend: [['S', 'displacement during time interval t'], ['v_o, a', 'initial velocity and constant acceleration']],
+      trap: 'Match length and time units strictly (m/s with s, or ft/s with s).',
+      intuition: 'Equals the trapezoid area under a linear velocity–time graph.'
+    },
+    {
+      id: 'sci-circ-w',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'angle',
-      title: 'Circular & Rotational Kinematics',
-      latex: String.raw`\omega_f=\omega_o\pm\alpha t,\quad \omega_f^2=\omega_o^2\pm 2\alpha\theta,\quad \theta=\omega_o t\pm\frac{1}{2}\alpha t^2,\quad v=\pi DN,\quad a_N=\frac{v^2}{r}`,
-      fallbackHtml: 'ω_f = ω_o ± αt · v = 2πrN = πDN · a_N = v²/r',
-      legend: [['ω, α, θ', 'angular velocity (rad/s or rev/s), angular acceleration, angular displacement'], ['v = 2πrN', 'tangential speed for radius r and rotational speed N (rev/s)'], ['a_N = v²/r', 'normal (centripetal) acceleration directed toward center']],
-      trap: 'Never mix rev/min (rpm) with seconds—divide rpm by 60 to get rev/s, or multiply by 2π/60 to get rad/s.',
-      intuition: 'Every rotational kinematic equation mirrors rectilinear motion 1-to-1 by replacing (S, v, a) with (θ, ω, α).'
+      title: 'Rotational Angular Velocity',
+      latex: String.raw`\omega_f = \omega_o \pm \alpha t`,
+      fallbackHtml: 'ω_f = ω_o ± αt',
+      legend: [['ω_o, ω_f', 'initial and final angular velocities (rad/s or rev/s)'], ['α', 'constant angular acceleration']],
+      trap: 'Never mix rpm with seconds—divide rpm by 60 for rev/s, or multiply by 2π/60 for rad/s.',
+      intuition: 'Mirrors rectilinear v_f = v_o ± at 1-to-1 in rotational coordinates.'
     },
     {
-      id: 'sci-projectile',
+      id: 'sci-circ-v',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
-      title: 'Projectile Motion (Range & Max Height)',
-      latex: String.raw`T=\frac{2v_o\sin\theta}{g},\quad R=\frac{v_o^2\sin 2\theta}{g},\quad H=\frac{v_o^2\sin^2\theta}{2g},\quad y=x\tan\theta-\frac{gx^2}{2v_o^2\cos^2\theta}`,
-      fallbackHtml: 'x = (v_o cos θ)t · y = (v_o sin θ)t − (1/2)gt² · R = v_o² sin(2θ)/g · H = v_o² sin²θ/(2g)',
-      legend: [['v_ox = v_o cos θ', 'constant horizontal velocity component (v_fx = v_ox)'], ['R, H', 'level-ground maximum horizontal range (max at θ = 45°) and peak height'], ['v_f', 'resultant speed √(v_fx² + v_fy²) at any point along trajectory']],
-      trap: 'R = v_o² sin(2θ)/g applies ONLY when launch and landing elevations are equal! If landing below launch elevation, plug NEGATIVE y into y = (v_o sin θ)t − ½gt².',
-      intuition: 'Horizontal motion coasts at constant speed while vertical motion obeys standard free fall—connected solely by shared time t.'
+      title: 'Tangential Rim Velocity',
+      latex: String.raw`v = \pi DN`,
+      fallbackHtml: 'v = πDN = 2πrN',
+      legend: [['D', 'rotating diameter (2r)'], ['N', 'rotational speed in rev/s (divide rpm by 60)']],
+      trap: 'Convert rpm to rps (÷ 60) to get m/s or ft/s; keep rpm for m/min or ft/min.',
+      intuition: 'One revolution travels circumference πD, so N revolutions per second travel πDN.'
+    },
+    {
+      id: 'sci-circ-an',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Normal (Centripetal) Acceleration',
+      latex: String.raw`a_N = \frac{v^2}{r}`,
+      fallbackHtml: 'a_N = v² / r',
+      legend: [['v', 'tangential speed along circular path'], ['r', 'radius of curvature (directed inward toward center)']],
+      trap: 'Total acceleration on a speeding curve combines normal and tangential components: a = √(a_N² + a_T²).',
+      intuition: 'Even at constant speed, turning inward continuously changes the velocity vector direction.'
+    },
+    {
+      id: 'sci-proj-time',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Projectile Total Flight Time',
+      latex: String.raw`T = \frac{2v_o\sin\theta}{g}`,
+      fallbackHtml: 'T = 2 v_o sin θ / g',
+      legend: [['v_o, θ', 'launch speed and elevation angle'], ['T', 'total time to return to launch elevation']],
+      trap: 'Valid ONLY for level ground (equal launch and landing elevations); time to peak is half: T/2.',
+      intuition: 'Symmetrical rise and fall times each equal (v_o sin θ)/g.'
+    },
+    {
+      id: 'sci-proj-range',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Projectile Horizontal Range',
+      latex: String.raw`R = \frac{v_o^2\sin 2\theta}{g}`,
+      fallbackHtml: 'R = v_o² sin(2θ) / g',
+      legend: [['R', 'maximum level-ground horizontal distance (peaking at θ = 45°)'], ['v_o, θ', 'launch speed and elevation angle']],
+      trap: 'Applies ONLY when launch and landing elevations are equal! For elevated launches use the trajectory equation y(x).',
+      intuition: 'Product of constant horizontal speed (v_o cos θ) and total flight time T.'
+    },
+    {
+      id: 'sci-proj-height',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Projectile Maximum Height',
+      latex: String.raw`H = \frac{v_o^2\sin^2\theta}{2g}`,
+      fallbackHtml: 'H = v_o² sin²θ / (2g)',
+      legend: [['H', 'vertical apex height above launch point (where v_y = 0)'], ['v_o sin θ', 'initial vertical velocity component']],
+      trap: 'Square sin θ (NOT sin 2θ as in Range).',
+      intuition: 'Follows directly from v_y² = v_oy² − 2gH with v_y = 0 at the peak.'
+    },
+    {
+      id: 'sci-proj-traj',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Projectile Trajectory Equation',
+      latex: String.raw`y = x\tan\theta - \frac{gx^2}{2v_o^2\cos^2\theta}`,
+      fallbackHtml: 'y = x tan θ − g x² / (2 v_o² cos²θ)',
+      legend: [['(x, y)', 'horizontal and vertical coordinates relative to launch point'], ['v_o, θ', 'launch speed and angle']],
+      trap: 'When landing BELOW the launch height (e.g., cliff), plug in a NEGATIVE y value!',
+      intuition: 'Eliminates time t between x = (v_o cos θ)t and y = (v_o sin θ)t − ½gt², revealing a parabola.'
     },
     {
       id: 'sci-ref',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: "Newton's 2nd Law & Reverse Effective Force",
-      latex: String.raw`F_R = ma = \frac{W}{g}a`,
+      latex: String.raw`F_R = \frac{W}{g}a`,
       fallbackHtml: 'F_R = m·a = (W / g)·a',
-      legend: [['SI Units', 'm (kg), a (m/s²), W (N), g = 9.81 m/s²'], ['English Units', 'm = W/g (slugs), a (ft/s²), W (lb), g = 32.2 ft/s²'], ['Direction', 'opposite to motion when accelerating; same direction when decelerating']],
-      trap: 'In English units, pounds (lb) is WEIGHT W, not mass—always divide W by g = 32.2 ft/s² to obtain mass in slugs.',
-      intuition: "D'Alembert's principle adds inertial force F_R opposing acceleration so dynamic problems solve like plain statics (ΣF = 0)."
+      legend: [['W / g', 'mass m (kg in SI with g = 9.81; slugs in English with g = 32.2)'], ['F_R', 'inertial force opposing acceleration']],
+      trap: 'In English units, pounds (lb) is WEIGHT W—always divide W by 32.2 ft/s² to get mass in slugs.',
+      intuition: "D'Alembert's principle adds F_R opposing acceleration so dynamic systems solve like plain statics (ΣF = 0)."
     },
     {
-      id: 'sci-work-energy',
+      id: 'sci-work',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
-      title: 'Work, Power & Mechanical Energy',
-      latex: String.raw`W=(F\cos\theta)S,\quad PE=mgh,\quad KE=\frac{1}{2}mv^2,\quad KE_{\text{rot}}=\frac{1}{2}I\omega^2,\quad P=Fv=2\pi TN`,
-      fallbackHtml: 'Work = F cos θ · S · PE = mgh · KE = ½mv² · KE_rot = ½Iω² · Power = Fv = 2πTN',
-      legend: [['I, ω', 'mass moment of inertia (kg·m²) and angular speed (rad/s)'], ['Efficiency e', 'P_out/P_in = W_out/W_in = E_out/E_in'], ['1 hp', '0.746 kW = 33,000 ft·lb/min = 2545 Btu/hr = 42.42 Btu/min']],
-      trap: 'In rotating shaft power P = 2πTN, N must be in rev/s (rps) for Watts (N·m/s) when torque T is in N·m—divide rpm by 60.',
-      intuition: 'Work transfers energy into height (PE) or motion (KE); power measures how rapidly that energy transfer happens per second.'
+      title: 'Mechanical Work',
+      latex: String.raw`W = (F\cos\theta)S`,
+      fallbackHtml: 'W = (F cos θ) · S',
+      legend: [['F cos θ', 'force component parallel to displacement S'], ['W', 'work done in Joules (N·m) or ft·lb']],
+      trap: 'Forces perpendicular to motion (θ = 90°, such as normal force N) do ZERO mechanical work.',
+      intuition: 'Only the portion of force pushing along the actual travel direction transfers energy.'
     },
     {
-      id: 'sci-impulse-momentum',
+      id: 'sci-pe',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      title: 'Gravitational Potential Energy',
+      latex: String.raw`PE = mgh`,
+      fallbackHtml: 'PE = m · g · h',
+      legend: [['m, g', 'mass and gravitational acceleration (mg = Weight W)'], ['h', 'elevation above chosen reference datum']],
+      trap: 'In English units, W·h (lb·ft) already includes g—do not multiply lb by 32.2 again.',
+      intuition: 'Stored work required to lift weight mg vertically to height h.'
+    },
+    {
+      id: 'sci-ke',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      title: 'Translational Kinetic Energy',
+      latex: String.raw`KE = \frac{1}{2}mv^2`,
+      fallbackHtml: 'KE = (1/2) m v²',
+      legend: [['m', 'mass (kg or slugs = W/32.2)'], ['v', 'linear speed (m/s or ft/s)']],
+      trap: 'Doubling speed quadruples kinetic energy because velocity is squared.',
+      intuition: 'Work required to accelerate mass m from rest up to speed v.'
+    },
+    {
+      id: 'sci-ke-rot',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      title: 'Rotational Kinetic Energy',
+      latex: String.raw`KE_{\text{rot}} = \frac{1}{2}I\omega^2`,
+      fallbackHtml: 'KE_rot = (1/2) I ω²',
+      legend: [['I', 'mass moment of inertia (kg·m²)'], ['ω', 'angular velocity in RADIANS per second']],
+      trap: 'ω MUST be in rad/s (multiply rpm by 2π/60), never rpm.',
+      intuition: 'Rotational counterpart of ½mv² replacing mass m with I and speed v with ω.'
+    },
+    {
+      id: 'sci-power-rot',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      title: 'Rotating Shaft Power',
+      latex: String.raw`P = 2\pi TN`,
+      fallbackHtml: 'P = 2π T N',
+      legend: [['T', 'shaft torque (N·m or lb·ft)'], ['N', 'rotational speed (rev/s for Watts; 1 hp = 0.746 kW = 33,000 ft·lb/min)']],
+      trap: 'Divide rpm by 60 so N is in rev/s when computing Watts (N·m/s) from torque in N·m.',
+      intuition: 'Linear power P = Fv translated to a rotating shaft (P = Tω = 2πTN).'
+    },
+    {
+      id: 'sci-impulse',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
-      title: 'Impulse, Momentum & Coefficient of Restitution',
-      latex: String.raw`Ft=\Delta(mv),\quad m_1v_1+m_2v_2=m_1v_1'+m_2v_2',\quad e=\left|\frac{v_1'-v_2'}{v_1-v_2}\right|,\quad h=\frac{v^2}{2g}`,
-      fallbackHtml: 'Impulse = Ft · Momentum = mv · m₁v₁+m₂v₂ = m₁v₁′+m₂v₂′ · e = |(v₁′−v₂′)/(v₁−v₂)|',
-      legend: [['v₁, v₂ / v₁′, v₂′', 'velocities before and after impact (signed along line of impact)'], ['e', 'restitution ratio (1 = perfectly elastic, 0 = coupled/plastic impact)'], ['h = v²/(2g)', 'vertical swing rise of a hanging ballistic pendulum after impact']],
-      trap: 'Momentum is a VECTOR—assign positive (+) to one direction and negative (−) to the opposite direction before writing conservation or restitution equations.',
-      intuition: 'In isolated collisions, internal impact forces cancel in equal-opposite pairs so total system momentum stays strictly unchanged.'
+      title: 'Impulse–Momentum Theorem',
+      latex: String.raw`Ft = m(v_f - v_o)`,
+      fallbackHtml: 'F · t = m(v_f − v_o)',
+      legend: [['Ft', 'linear impulse (average force × impact duration)'], ['m(v_f − v_o)', 'change in linear momentum Δp']],
+      trap: 'Velocities are signed vectors—if a ball rebounds backward, v_f has the OPPOSITE sign to v_o!',
+      intuition: 'A net force acting over time t produces an equal change in linear momentum.'
+    },
+    {
+      id: 'sci-momentum',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Conservation of Linear Momentum',
+      latex: String.raw`m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'`,
+      fallbackHtml: 'm₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′',
+      legend: [['v₁, v₂', 'signed velocities before collision'], ['v₁′, v₂′', 'signed velocities after collision']],
+      trap: 'Assign + to one direction and − to the opposite before plugging in speeds.',
+      intuition: 'Internal collision forces cancel in equal-opposite pairs so total system momentum stays constant.'
+    },
+    {
+      id: 'sci-restitution',
+      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      title: 'Coefficient of Restitution',
+      latex: String.raw`e = \left|\frac{v_1' - v_2'}{v_1 - v_2}\right|`,
+      fallbackHtml: 'e = |(v₁′ − v₂′) / (v₁ − v₂)|',
+      legend: [['e = 1', 'perfectly elastic impact (kinetic energy conserved)'], ['e = 0', 'perfectly plastic impact (bodies stick together)']],
+      trap: 'Relative velocity of separation divided by relative velocity of approach—watch velocity signs.',
+      intuition: 'Measures the bounciness of an impact on a 0 to 1 scale.'
     },
     {
       id: 'sci-centrifugal',
       subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
-      title: 'Centrifugal Force & Vertical Circle Tension',
-      latex: String.raw`F_c=\frac{mv^2}{r}=\frac{Wv^2}{gr},\quad a=\sqrt{a_N^2+a_T^2},\quad T_{\text{top}}=F_c-W,\quad T_{\text{bot}}=F_c+W`,
-      fallbackHtml: 'F_c = mv²/r = Wv²/(gr) · Top: T = F_c − W · Bottom: T = F_c + W',
-      legend: [['a_N, a_T', 'normal acceleration v²/r and tangential acceleration dv/dt'], ['T_top, T_bot', 'cable tension at top (minimum) and bottom (maximum) of vertical loop']],
-      trap: 'Minimum speed to clear the top of a vertical loop without slack occurs at T_top = 0, giving F_c = W → v_min = √(gr).',
-      intuition: 'At the top, gravity helps pull inward so cable tension is reduced (F_c − W); at the bottom, the cable must support weight AND turn the mass (F_c + W).'
+      title: 'Centrifugal Force',
+      latex: String.raw`F_c = \frac{mv^2}{r}`,
+      fallbackHtml: 'F_c = mv² / r = Wv² / (gr)',
+      legend: [['m, v, r', 'mass, tangential speed, and turn radius'], ['Vertical loop', 'T_top = F_c − W (min at v = √gr) · T_bot = F_c + W']],
+      trap: 'At the top of a vertical loop, gravity aids inward pull so tension is F_c − W; at the bottom it is F_c + W.',
+      intuition: 'Inward centripetal force required to bend mass m continuously along radius r.'
     },
     {
       id: 'sci-banking',
       subject: 'eng-sciences', topics: ['sci-dynamics', 'sci-statics'], category: '2d', measure: 'angle',
-      title: 'Banked & Unbanked Highway Curves',
-      latex: String.raw`\frac{v^2}{gR} = \tan(\theta + \phi) = \frac{\tan\theta + f}{1 - f\tan\theta},\qquad \text{Unbanked: } f = \frac{v^2}{gR}`,
-      fallbackHtml: 'Banked: tan(θ + φ) = v²/(gR) · Unbanked: f = v²/(gR)',
-      legend: [['θ', 'road superelevation (banking) angle'], ['φ (x)', 'side-thrust friction angle (tan φ = f; φ = 0 for ideal frictionless bank)'], ['R', 'horizontal radius of curvature of the turn']],
-      trap: 'For ideal (zero-friction) banking where tires experience no side slip, set φ = 0 → tan θ = v²/(gR). Match units of v and R (m/s & m, or ft/s & ft).',
-      intuition: 'Tilting the road aims part of the normal force inward to supply centripetal force, raising the safe turning speed.'
+      title: 'Banked Highway Curve (With Friction)',
+      latex: String.raw`\frac{v^2}{gR} = \frac{\tan\theta + f}{1 - f\tan\theta}`,
+      fallbackHtml: 'v² / (gR) = (tan θ + f) / (1 − f tan θ)',
+      legend: [['θ', 'road superelevation (banking) angle'], ['f', 'side-thrust friction coefficient (f = 0 for ideal bank: tan θ = v²/gR)'], ['R', 'horizontal curve radius']],
+      trap: 'Equivalent to tan(θ + φ) = v²/(gR) where tan φ = f. For an unbanked flat curve (θ = 0), f = v²/(gR).',
+      intuition: 'Tilting the road aims part of the normal force inward to supply centripetal force.'
     },
 
-    // ==================== THERMO & BASIC CIRCUITS (DAY 16) ====================
+    // ==================== THERMO & CIRCUITS (10 SLIDES) ====================
     {
       id: 'sci-specific-heat',
       subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
-      title: 'Sensible Heat & Calorimetry Balance',
-      latex: String.raw`Q = mc_p(t_2 - t_1),\qquad [m_1 c_{p1}(t_e - t_1)]_{\text{gain}} = [m_2 c_{p2}(t_2 - t_e)]_{\text{loss}}`,
-      fallbackHtml: 'Q = m c_p (t₂ − t₁) · Q_gain = Q_loss',
-      legend: [['m, c_p', 'mass and specific heat capacity of substance'], ['t_e', 'final thermal equilibrium temperature between t₁ and t₂']],
-      trap: 'Always write Δt as (higher − lower) on both sides of Q_gain = Q_loss: (t_e − t_cold) on the gaining side and (t_hot − t_e) on the losing side.',
-      intuition: 'In an insulated mixture, thermal energy leaving the hotter body flows completely into the cooler body until temperatures equalize.'
+      title: 'Sensible Heat Transfer',
+      latex: String.raw`Q = mc_p(t_2 - t_1)`,
+      fallbackHtml: 'Q = m · c_p · (t₂ − t₁)',
+      legend: [['m, c_p', 'mass and specific heat (water: 4.187 kJ/kg·K = 1 Btu/lb·°R)'], ['Calorimetry', 'Q_gain = Q_loss → m₁c_p1(t_e − t₁) = m₂c_p2(t₂ − t_e)']],
+      trap: 'Always write Δt as (higher − lower) on both sides of a calorimetry mixture balance.',
+      intuition: 'Sensible heat raises temperature without changing phase.'
     },
     {
-      id: 'sci-water-phases',
+      id: 'sci-latent-heat',
       subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
-      title: 'Phases of Water (Sensible & Latent Heat)',
-      latex: String.raw`Q_T = mc_{ps}(0-t_1) + mL_f + mc_{pL}(100-0) + mL_v + mc_{pv}(t_2-100)`,
-      fallbackHtml: 'Q_T = m·c_ps·Δt₁ + m·L_f + m·c_pL·100 + m·L_v + m·c_pv·Δt₂',
-      legend: [['Water c_p', 'Liquid: 4.187 kJ/kg·K (1 Btu/lb·°R) · Ice: 2.09 (0.5) · Vapor: 2.0–2.01 (0.49)'], ['Latent Heats', 'Fusion L_f = 334–335 kJ/kg (144 Btu/lb) · Vaporization L_v = 2257 kJ/kg (970 Btu/lb)']],
-      trap: 'Temperature stays CONSTANT during melting (0°C / 32°F) and boiling (100°C / 212°F)—never multiply latent heat L_f or L_v by Δt.',
-      intuition: 'Sensible heat speeds up molecules (raises T); latent heat breaks intermolecular bonds (changes phase at flat T).'
+      title: 'Latent Heat of Phase Change',
+      latex: String.raw`Q_L = mL`,
+      fallbackHtml: 'Q_L = m · L',
+      legend: [['L_f (water)', 'fusion = 334–335 kJ/kg (144 Btu/lb) at 0°C'], ['L_v (water)', 'vaporization = 2257 kJ/kg (970 Btu/lb) at 100°C']],
+      trap: 'Temperature stays CONSTANT during melting and boiling—NEVER multiply latent heat L by Δt!',
+      intuition: 'Breaks intermolecular bonds during a phase transition at flat temperature.'
     },
     {
-      id: 'sci-thermal-exp',
+      id: 'sci-thermal-lin',
       subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
-      title: 'Linear & Volumetric Thermal Expansion',
-      latex: String.raw`\Delta L = k_L L_0(t_2 - t_1),\qquad \Delta V = k_V V_1(t_2 - t_1),\qquad k_V \approx 3k_L`,
-      fallbackHtml: 'ΔL = k_L L₀(t₂ − t₁) · ΔV = k_V V₁(t₂ − t₁)',
-      legend: [['k_L (steel)', '11.7 × 10⁻⁶ m/(m·°C) = 6.5 × 10⁻⁶ in/(in·°F)'], ['ΔL = L_f − L₀', 'change in length (positive when heated, negative when cooled)'], ['k_V', 'volumetric expansion coefficient (≈ 3k_L for isotropic solids)']],
-      trap: 'Check whether the question asks for the CHANGE ΔL or the FINAL length L_f = L₀ + ΔL, and match °C vs °F units on k_L.',
-      intuition: 'Heating widens atomic vibration spacing uniformly in all directions—scaling length linearly and volume at 3× that rate.'
+      title: 'Linear Thermal Expansion',
+      latex: String.raw`\Delta L = k_L L_0(t_2 - t_1)`,
+      fallbackHtml: 'ΔL = k_L · L₀ · (t₂ − t₁)',
+      legend: [['k_L (steel)', '11.7 × 10⁻⁶ /°C = 6.5 × 10⁻⁶ /°F'], ['L₀', 'original length at temperature t₁']],
+      trap: 'Check whether the question asks for the CHANGE ΔL or the FINAL length L_f = L₀ + ΔL.',
+      intuition: 'Heating widens atomic spacing uniformly in proportion to original length and Δt.'
     },
     {
-      id: 'sci-ohms-wire',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
-      title: "Ohm's Law, Power & Wire Resistance",
-      latex: String.raw`V=IR,\quad P=VI=I^2R=\frac{V^2}{R},\quad E=VIt,\quad R=\rho\frac{L}{A},\quad A_{\text{CM}}=(1000\,d_{\text{in}})^2`,
-      fallbackHtml: 'V = IR · P = VI = I²R = V²/R · Q = It · R = ρL/A · CM = (1000 d_in)²',
-      legend: [['Q = It', 'electric charge in Coulombs (t in seconds); Energy E = VQ = VIt (Joules)'], ['ρ, L, A', 'wire resistivity, conductor length, and cross-sectional area'], ['CM', 'circular mils area = (diameter in mils)² = (d_in × 1000)²']],
-      trap: '1 circular mil is the area of a 1-mil diameter circle (NOT a square), so A_CM = d_mils² with NO factor of π/4.',
-      intuition: 'Longer wires add more obstacle path (R ∝ L), while wider cross-sections open more parallel lanes for electrons (R ∝ 1/A).'
+      id: 'sci-thermal-vol',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'volume',
+      title: 'Volumetric Thermal Expansion',
+      latex: String.raw`\Delta V = k_V V_1(t_2 - t_1)`,
+      fallbackHtml: 'ΔV = k_V · V₁ · (t₂ − t₁)',
+      legend: [['k_V', 'volumetric expansion coefficient (≈ 3 k_L for isotropic solids)'], ['V₁', 'initial volume at t₁']],
+      trap: 'For isotropic solids, k_V ≈ 3 k_L (three perpendicular expansion directions).',
+      intuition: 'Expanding along x, y, and z simultaneously triples the linear expansion rate.'
     },
     {
-      id: 'sci-series-parallel',
+      id: 'sci-ohms-law',
       subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
-      title: 'Series & Parallel Resistance and Inductance',
-      latex: String.raw`\text{Series: } R_T=R_1+R_2\;\;(I\text{ same}),\qquad \text{Parallel: } \frac{1}{R_T}=\frac{1}{R_1}+\frac{1}{R_2}\;\;(V\text{ same})`,
-      fallbackHtml: 'Series: R_T = R₁+R₂ (L_T = L₁+L₂) · Parallel: 1/R_T = 1/R₁ + 1/R₂ (1/L_T = 1/L₁ + 1/L₂)',
-      legend: [['Series', 'I = V/R_T constant, V_n = I R_n, R_T = R₁ + R₂ (same rule for inductors L)'], ['Parallel', 'V = I R_T constant, I_n = V/R_n, 1/R_T = 1/R₁ + 1/R₂']],
-      trap: 'In parallel circuits, R_T is ALWAYS strictly smaller than the smallest individual branch resistor. Inductors follow resistor rules; capacitors flip them.',
-      intuition: 'Series stacks obstacles end-to-end (raising resistance); parallel opens alternative bypass lanes (lowering total resistance).'
+      title: "Ohm's Law",
+      latex: String.raw`V = IR`,
+      fallbackHtml: 'V = I · R',
+      legend: [['V', 'voltage / potential difference (Volts)'], ['I, R', 'electric current (Amperes) and resistance (Ohms)']],
+      trap: 'In linear resistors, voltage drop is directly proportional to current through the element.',
+      intuition: 'Voltage pushes current through electrical resistance.'
+    },
+    {
+      id: 'sci-elec-power',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      title: 'Electric Power',
+      latex: String.raw`P = VI`,
+      fallbackHtml: 'P = V · I = I²R = V²/R',
+      legend: [['P', 'electrical power in Watts (1 W = 1 J/s)'], ['Energy E', 'P·t = VIt (Joules)']],
+      trap: 'Substituting V = IR gives P = I²R (best for series) and P = V²/R (best for parallel).',
+      intuition: 'Rate at which electrical energy is delivered or dissipated per second.'
+    },
+    {
+      id: 'sci-wire-res',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      title: 'Conductor Wire Resistance',
+      latex: String.raw`R = \rho\frac{L}{A}`,
+      fallbackHtml: 'R = ρ · L / A',
+      legend: [['ρ', 'material resistivity (Ω·m or Ω·CM/ft)'], ['L, A', 'conductor length and cross-sectional area']],
+      trap: 'Stretching a wire to k times its length at constant volume shrinks A by k, multiplying R by k²!',
+      intuition: 'Longer wires add more obstacle path (R ∝ L); wider areas open more parallel lanes (R ∝ 1/A).'
+    },
+    {
+      id: 'sci-circ-mils',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      title: 'Circular Mils Wire Area',
+      latex: String.raw`A_{\text{CM}} = (1000\,d_{\text{in}})^2`,
+      fallbackHtml: 'A_CM = (1000 · d_in)² = d_mils²',
+      legend: [['d_in', 'wire diameter in inches (1 mil = 0.001 in)'], ['A_CM', 'cross-sectional area in circular mils']],
+      trap: '1 circular mil is already a circular unit—do NOT multiply by π/4!',
+      intuition: 'Avoids π in wire gauge tables by defining 1 CM as the area of a 1-mil diameter circle.'
+    },
+    {
+      id: 'sci-res-series',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      title: 'Series Resistance (and Inductance)',
+      latex: String.raw`R_T = R_1 + R_2`,
+      fallbackHtml: 'R_T = R₁ + R₂ (same rule for inductors L)',
+      legend: [['Series', 'same current I through all elements; voltages add V_T = V₁ + V₂']],
+      trap: 'Inductors (L) combine identically to resistors; capacitors (C) follow the opposite rule.',
+      intuition: 'Stacking resistors end-to-end forces current through every obstacle sequentially.'
+    },
+    {
+      id: 'sci-res-parallel',
+      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      title: 'Parallel Resistance (and Inductance)',
+      latex: String.raw`\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}`,
+      fallbackHtml: '1/R_T = 1/R₁ + 1/R₂',
+      legend: [['Parallel', 'same voltage V across all branches; currents add I_T = I₁ + I₂']],
+      trap: 'Total parallel resistance R_T is ALWAYS strictly smaller than the smallest individual branch resistor.',
+      intuition: 'Parallel branches open extra bypass lanes, lowering total opposition to current.'
     },
 
-    // ==================== FLUID MECHANICS, BEAMS & MACHINE SHOP (DAY 17) ====================
+    // ==================== FLUIDS, BEAMS & SHOP (14 SLIDES) ====================
     {
-      id: 'sci-fluid-heads',
+      id: 'sci-press-head',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
-      title: 'Pressure Head, Velocity Head, Flow & Jet Power',
-      latex: String.raw`P=\gamma h,\qquad v=\sqrt{2gh},\qquad Q=C_d Av=\frac{\dot{m}}{\rho},\qquad P_{\text{jet}}=\gamma Qh`,
-      fallbackHtml: 'P = wh · h = v²/(2g) · Q = C_d Av · Power = wQh',
-      legend: [['w (γ)', 'specific weight = SG × w_water (water: 9.81 kN/m³ = 62.4 lb/ft³)'], ['h', 'pressure head P/w or velocity head v²/(2g)'], ['Q, C_d', 'volume flow rate and orifice discharge coefficient (C_d = 1 if ideal)']],
-      trap: 'Watch kN vs N: using w = 9.81 kN/m³ yields pressure P in kPa and jet power P_jet = wQh directly in kW!',
-      intuition: 'Fluid energy converts seamlessly between column height h, static pressure wh, and jet kinetic velocity √(2gh).'
+      title: 'Hydrostatic Pressure & Head',
+      latex: String.raw`P = \gamma h`,
+      fallbackHtml: 'P = γ · h',
+      legend: [['γ (w)', 'specific weight = SG × γ_water (water: 9.81 kN/m³ = 62.4 lb/ft³)'], ['h', 'vertical depth / pressure head']],
+      trap: 'Using γ = 9.81 kN/m³ with h in meters gives pressure P directly in kPa.',
+      intuition: 'Static fluid pressure equals the weight of a unit-area fluid column of height h.'
     },
     {
-      id: 'sci-bubbles',
+      id: 'sci-vel-head',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      title: 'Torricelli Jet Velocity',
+      latex: String.raw`v = \sqrt{2gh}`,
+      fallbackHtml: 'v = √(2gh)',
+      legend: [['h', 'free-surface head above the orifice'], ['v', 'ideal jet exit velocity (multiply by C_v for actual)']],
+      trap: 'Matches free-fall speed from height h; rearranging gives velocity head h_v = v²/(2g).',
+      intuition: 'Converts static pressure head completely into kinetic velocity head.'
+    },
+    {
+      id: 'sci-flow-rate',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
-      title: 'Rising Gas Bubbles (Hydrostatic + Ideal Gas)',
-      latex: String.raw`P_1V_1 = P_2V_2 \;\;(T=\text{const}),\qquad \frac{P_1V_1}{T_1}=\frac{P_2V_2}{T_2},\qquad P_1 = wh + P_{\text{atm}}`,
-      fallbackHtml: 'Isothermal: P₁V₁ = P₂V₂ · Combined: P₁V₁/T₁ = P₂V₂/T₂ · P₁ = wh + P_atm',
-      legend: [['P₁, P₂', 'ABSOLUTE pressures at depth h (wh + P_atm) and surface (101.325 kPa or 14.7 psi)'], ['T₁, T₂', 'ABSOLUTE temperatures in Kelvin (°C + 273) or Rankine (°F + 460)']],
-      trap: 'Keyword "slowly" (or no temperature given) implies Isothermal (P₁V₁ = P₂V₂). Applies to both rising bubbles AND Inverted Open Cylinders submerged underwater—always use ABSOLUTE pressure (γh + P_atm) and absolute T.',
-      intuition: 'As a bubble rises, external water pressure drops, letting the trapped gas expand in inverse proportion to absolute pressure.'
+      title: 'Volume Flow Rate (Discharge)',
+      latex: String.raw`Q = C_d Av`,
+      fallbackHtml: 'Q = C_d · A · v = ṁ / ρ',
+      legend: [['A, v', 'cross-sectional area and mean velocity'], ['C_d', 'discharge coefficient (C_d = 1 for ideal pipe flow)']],
+      trap: 'Also equals mass flow rate divided by density (Q = ṁ/ρ).',
+      intuition: 'Swept fluid volume passing cross-section A every second.'
     },
     {
-      id: 'sci-head-loss',
+      id: 'sci-jet-power',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
+      title: 'Hydraulic Jet Power',
+      latex: String.raw`P_{\text{jet}} = \gamma Qh`,
+      fallbackHtml: 'P_jet = γ · Q · h',
+      legend: [['γ, Q', 'specific weight (kN/m³) and volume flow rate (m³/s)'], ['h', 'total head (m) → gives P directly in kW']],
+      trap: 'Watch kN vs N: γ in kN/m³ × Q in m³/s × h in m yields kW directly!',
+      intuition: 'Weight flow rate (γQ) multiplied by energy per unit weight (h).'
+    },
+    {
+      id: 'sci-boyle',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      title: "Boyle's Law (Isothermal Underwater Gas)",
+      latex: String.raw`P_1V_1 = P_2V_2`,
+      fallbackHtml: 'P₁ V₁ = P₂ V₂ (T = const)',
+      legend: [['P₁, P₂', 'ABSOLUTE pressures (P_abs = γh + P_atm; P_atm = 101.325 kPa = 14.7 psi)'], ['V₁, V₂', 'gas bubble or inverted-cylinder volumes']],
+      trap: 'Keyword "slowly" (or no T given) means isothermal. ALWAYS add P_atm to gage pressure γh!',
+      intuition: 'At constant temperature, halving absolute pressure doubles gas volume.'
+    },
+    {
+      id: 'sci-combined-gas',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      title: 'Combined Ideal Gas Law',
+      latex: String.raw`\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}`,
+      fallbackHtml: 'P₁V₁ / T₁ = P₂V₂ / T₂',
+      legend: [['P₁, P₂', 'ABSOLUTE pressures (never gage alone)'], ['T₁, T₂', 'ABSOLUTE temperatures in K (°C + 273) or °R (°F + 460)']],
+      trap: 'NEVER plug °C or °F directly into gas laws—always convert to Kelvin or Rankine first.',
+      intuition: 'Links pressure, volume, and temperature states for any fixed mass of ideal gas.'
+    },
+    {
+      id: 'sci-darcy',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
-      title: 'Pipe Friction Head Loss (Darcy & Morse)',
-      latex: String.raw`\text{Darcy: } h_L = \frac{fLv^2}{2gD},\qquad \text{Morse: } h_L = \frac{2fLv^2}{gD},\qquad P_d = wh_L`,
-      fallbackHtml: 'Darcy: h_L = fLv²/(2gD) · Morse: h_L = 2fLv²/(gD) · Pressure drop P_d = w·h_L',
-      legend: [['f', 'friction factor (Darcy f_D = 4 × Fanning/Morse f_M)'], ['L, D, v', 'pipe length, internal diameter, and mean fluid velocity'], ['P_d', 'pressure drop along pipe (= specific weight w × head loss h_L)']],
-      trap: 'Check which friction factor convention is given: Darcy-Weisbach divides by 2gD (f_D ≈ 0.02), whereas Morse/Fanning multiplies by 2/(gD) (f_M = f_D / 4 ≈ 0.005).',
-      intuition: 'Friction loss scales with length L and velocity squared v², and drops rapidly as pipe diameter D widens.'
+      title: 'Pipe Head Loss (Darcy–Weisbach)',
+      latex: String.raw`h_L = \frac{fLv^2}{2gD}`,
+      fallbackHtml: 'h_L = f L v² / (2gD)',
+      legend: [['f', 'Darcy friction factor (≈ 0.02; 4× Fanning/Morse f)'], ['L, D, v', 'pipe length, internal diameter, and mean velocity']],
+      trap: 'Pressure drop along the pipe is simply ΔP = γ·h_L.',
+      intuition: 'Friction head loss scales with L/D and velocity head v²/(2g).'
+    },
+    {
+      id: 'sci-morse',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      title: 'Pipe Head Loss (Morse / Fanning)',
+      latex: String.raw`h_L = \frac{2fLv^2}{gD}`,
+      fallbackHtml: 'h_L = 2 f L v² / (gD)',
+      legend: [['f', 'Morse/Fanning friction factor (1/4 of Darcy f; ≈ 0.005)'], ['L, D, v', 'pipe length, diameter, and velocity']],
+      trap: 'Check which friction factor convention is given: Morse multiplies by 2/(gD) whereas Darcy divides by 2gD.',
+      intuition: 'Identical physics to Darcy–Weisbach using the Fanning shear-stress friction factor.'
+    },
+    {
+      id: 'sci-continuity',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      title: 'Fluid Continuity Equation',
+      latex: String.raw`A_1v_1 = A_2v_2`,
+      fallbackHtml: 'A₁ v₁ = A₂ v₂',
+      legend: [['A₁, A₂', 'pipe cross-sectional areas (so v₁/v₂ = (D₂/D₁)²)'], ['v₁, v₂', 'mean velocities at sections 1 and 2']],
+      trap: 'Velocity ratios scale with the SQUARE of diameter ratios—halving pipe diameter quadruples fluid velocity!',
+      intuition: 'Incompressible mass conservation: volume entering per second equals volume leaving per second.'
     },
     {
       id: 'sci-venturi',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
-      title: 'Venturi Meter & Continuity Equation',
-      latex: String.raw`Q=A_1v_1=A_2v_2,\quad \frac{v_1}{v_2}=\left(\frac{D_2}{D_1}\right)^2,\quad \frac{P_1-P_2}{w}=\frac{v_2^2-v_1^2}{2g}\;\;(-h\text{ vertical})`,
-      fallbackHtml: 'A₁v₁ = A₂v₂ · Horizontal: (P₁−P₂)/w = (v₂²−v₁²)/(2g) · Vertical: subtract h',
-      legend: [['1, 2', 'wide inlet (1) and constricted narrow throat (2)'], ['Venturi vs. Pitot', 'Venturi meter measures VOLUME flow rate Q; Pitot tube measures VELOCITY v']],
-      trap: 'Velocity ratios scale with the SQUARE of diameter ratios: halving pipe diameter quadruples fluid velocity! Subtract h only for a vertical downward Venturi.',
-      intuition: 'Squeezing constant flow Q through a narrower throat accelerates the fluid, trading static pressure for velocity head (Bernoulli).'
+      title: 'Horizontal Venturi Meter',
+      latex: String.raw`\frac{P_1 - P_2}{\gamma} = \frac{v_2^2 - v_1^2}{2g}`,
+      fallbackHtml: '(P₁ − P₂) / γ = (v₂² − v₁²) / (2g)',
+      legend: [['1, 2', 'wide inlet (1) and constricted throat (2)'], ['Venturi', 'measures VOLUME flow rate Q (Pitot tube measures velocity v)']],
+      trap: 'For a vertical downward Venturi, subtract elevation drop h on the right-hand side.',
+      intuition: 'Accelerating flow through a narrower throat trades static pressure head for velocity head.'
     },
     {
       id: 'sci-buoyancy',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
-      title: 'Archimedes Principle & Buoyancy',
-      latex: String.raw`F_b = \gamma V_d,\qquad \text{Floating: } W = mg = F_b,\qquad \text{Submerged: } W = R + F_b`,
-      fallbackHtml: 'BF = w_F V_d · Floating: w_o V_o = w_F V_d · Submerged: R + BF = W_o',
-      legend: [['V_d, V_e', 'displaced (submerged) volume and exposed volume (V_o = V_d + V_e)'], ['W_o, R', 'true weight of object in air and apparent submerged weight in fluid'], ['w_F', 'specific weight of displaced fluid = SG_F × w_water']],
-      trap: 'For a floating body, the submerged fraction V_d / V_o equals SG_object / SG_fluid directly. For a fully submerged body, V_d = V_o.',
-      intuition: 'Upward buoyant force always equals the weight of the fluid pushed aside by the submerged portion of the body.'
+      title: 'Archimedes Principle (Buoyant Force)',
+      latex: String.raw`F_b = \gamma V_d`,
+      fallbackHtml: 'F_b = γ · V_d',
+      legend: [['γ', 'specific weight of displaced fluid (SG_F × γ_water)'], ['V_d', 'displaced (submerged) volume (Floating: W = F_b; Submerged: W = R + F_b)']],
+      trap: 'For a floating body, submerged fraction V_d/V_o equals SG_object / SG_fluid directly.',
+      intuition: 'Upward buoyant force always equals the weight of the fluid displaced by the submerged volume.'
     },
     {
-      id: 'sci-beams',
+      id: 'sci-beam-ss-udl',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
-      title: 'Maximum Bending Moment of Beams',
-      latex: String.raw`\text{Simply Supp: } M=\frac{PL}{4}\;\text{ (mid)},\;\frac{wL^2}{8}\;\text{ (UDL)}\qquad \text{Cantilever: } M=PL,\;\frac{PL}{2},\;\frac{wL^2}{2}`,
-      fallbackHtml: 'Simply Supported: PL/4 (mid-span), wL²/8 (UDL) · Cantilever: M (couple), PL (end), PL/2 (mid), wL²/2 (UDL)',
-      legend: [['P, w', 'concentrated point load (N or lb) and uniform distributed load per length (N/m)'], ['L', 'total beam span length'], ['Cantilever couple', 'pure moment M applied anywhere yields max moment = M']],
-      trap: 'Notice the clean 4× ratio: a cantilever under UDL carries wL²/2—four times the max bending moment of a simply supported beam (wL²/8) of equal span!',
-      intuition: 'Support reactions and lever arms peak at mid-span for simply supported beams and at the fixed wall support for cantilevers.'
+      title: 'Simply Supported Beam Max Moment (UDL)',
+      latex: String.raw`M_{\max} = \frac{wL^2}{8}`,
+      fallbackHtml: 'M_max = wL² / 8 (Mid-span point load: PL / 4)',
+      legend: [['w', 'uniform distributed load per unit length (N/m or lb/ft)'], ['L', 'total beam span length']],
+      trap: 'Occurs at mid-span; for a concentrated mid-span point load P instead of UDL, M_max = PL/4.',
+      intuition: 'Support reactions wL/2 and distributed load centroid balance to peak bending moment at the center.'
     },
     {
-      id: 'sci-machine-shop',
+      id: 'sci-beam-cant-udl',
+      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
+      title: 'Cantilever Beam Max Moment (UDL)',
+      latex: String.raw`M_{\max} = \frac{wL^2}{2}`,
+      fallbackHtml: 'M_max = wL² / 2 (End point load: PL)',
+      legend: [['w, L', 'uniform distributed load and cantilever span length'], ['End load', 'M_max = PL at fixed wall (mid-span load: PL/2)']],
+      trap: 'Notice the 4× ratio: a cantilever under UDL carries wL²/2—four times a simply supported beam (wL²/8)!',
+      intuition: 'Total load wL acts at midpoint L/2 from the fixed wall, creating wall moment (wL)(L/2) = wL²/2.'
+    },
+    {
+      id: 'sci-milling-time',
       subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
-      title: 'Machine Shop (Milling, Hacksaw & Welding)',
-      latex: String.raw`v=\pi DN,\quad t_{\text{mill}}=\frac{L}{Z\cdot N\cdot f},\quad t_{\text{saw}}=\frac{L}{N\cdot f},\quad V_{\text{gas}}=(V_o+V_a)L`,
-      fallbackHtml: 'Cutting speed v = πDN · Milling t = L / (teeth·N·feed) · Welding gas V = (V_o + V_a)L',
-      legend: [['D, N', 'cutter or workpiece diameter and spindle speed (rpm)'], ['Z, f', 'number of cutter teeth and feed rate per tooth (hacksaw: 1 cut stroke/rev)'], ['V_o, V_a', 'oxygen and acetylene volume consumed per unit weld seam length L']],
-      trap: 'Keep length units consistent between D, L, and feed f (all mm or all inches), and remember a hacksaw makes only ONE cutting stroke per revolution.',
-      intuition: 'Every shop operation time reduces to Length to be Cut (or Welded) divided by the linear feed/travel rate.'
+      title: 'Machine Shop Milling Time',
+      latex: String.raw`t_{\text{mill}} = \frac{L}{Z \cdot N \cdot f}`,
+      fallbackHtml: 't_mill = L / (Z · N · f)',
+      legend: [['L', 'total cut length'], ['Z, N, f', 'cutter teeth Z, spindle speed N (rpm), and feed per tooth f (hacksaw: Z = 1)']],
+      trap: 'Keep length units consistent between L and feed f; a hacksaw makes 1 cutting stroke per revolution (t = L/(Nf)).',
+      intuition: 'Divides total cut length by the linear table feed rate (Z·N·f).'
     }
   ];
 
   window.MeslData.addSlides(SLIDES);
 
-  // ==================== SPOILER-FREE ENG SCIENCES SVG DIAGRAMS (DAYS 15–17) ====================
   if (!window.MeslDiagrams) return;
 
   window.MeslDiagrams.register({
-    'sci-statics-forces': (p, { wrap, arrow, math, mono }) => wrap(
+    'sci-force-x': (p, { wrap, arrow, math, mono }) => wrap(
       `<line x1="116" y1="304" x2="366" y2="304" stroke="${p.stroke}" stroke-width="2.6"/>
        <line x1="366" y1="304" x2="452" y2="152" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>
        <line x1="202" y1="152" x2="452" y2="152" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>` +
@@ -322,7 +590,7 @@
       mono(300, 378, 'Contact wrap angle θ must be in radians', p.muted, 12)
     ),
 
-    'sci-rectilinear': (p, { hid, wrap, axes, mono }) => wrap(
+    'sci-rect-vf': (p, { hid, wrap, axes, mono }) => wrap(
       `<polygon points="104,320 104,232 466,112 466,320" fill="url(#${hid})" stroke="none"/>` +
       axes(104, 320, 74, 524, 68, 348, 't', 'v') +
       `<line x1="104" y1="232" x2="466" y2="112" stroke="${p.accent}" stroke-width="3"/>
@@ -337,14 +605,14 @@
       mono(300, 382, 'Uniform acceleration (g = 9.81 m/s² or 32.2 ft/s²)', p.muted, 12)
     ),
 
-    'sci-circular': (p, { wrap, arrow, math, mono }) => wrap(
+    'sci-circ-w': (p, { wrap, arrow, math, mono }) => wrap(
       `<circle cx="300" cy="206" r="98" fill="none" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 5"/>
        <circle cx="300" cy="206" r="5" fill="${p.stroke}"/>
        <line x1="300" y1="206" x2="380" y2="262" stroke="${p.sage}" stroke-width="2.4"/>
        <circle cx="300" cy="108" r="8" fill="${p.accent}"/>` +
       arrow(308, 108, 412, 108, 'a', 2.8) +
       arrow(300, 118, 300, 172, 's', 2.6) +
-      `<path d="M 192,180 A 112,112 0 0 0 192,234" fill="none" stroke="${p.ochre}" stroke-width="2.4" marker-end="url(#mArr-sci-circular-k)"/>` +
+      `<path d="M 192,180 A 112,112 0 0 0 192,234" fill="none" stroke="${p.ochre}" stroke-width="2.4" marker-end="url(#mArr-sci-circ-w-k)"/>` +
       mono(424, 112, 'v (tangential)', p.accent, 13, 'start') +
       mono(314, 158, 'a_N', p.sage, 13.5, 'start') +
       math(352, 224, 'R', p.sage, 21) +
@@ -352,7 +620,7 @@
       mono(300, 376, 'Circular kinematics: θ, ω, α and tangential speed v', p.muted, 12)
     ),
 
-    'sci-projectile': (p, { wrap, arrow, curve, math, mono }) => {
+    'sci-proj-range': (p, { wrap, arrow, curve, math, mono }) => {
       const sx = u => 96 + u * 408, sy = v => 316 - v * 194;
       return wrap(
         `<line x1="68" y1="316" x2="532" y2="316" stroke="${p.stroke}" stroke-width="2.6"/>` +
@@ -381,7 +649,7 @@
       mono(300, 346, 'Accelerating: F_R opposes motion · Decelerating: F_R aids motion', p.muted, 11.5)
     ),
 
-    'sci-work-energy': (p, { wrap, arrow, math, mono }) => wrap(
+    'sci-work': (p, { wrap, arrow, math, mono }) => wrap(
       `<line x1="68" y1="276" x2="532" y2="276" stroke="${p.stroke}" stroke-width="2.6"/>
        <rect x="92" y="206" width="82" height="70" rx="7" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
        <rect x="424" y="206" width="82" height="70" rx="7" fill="${p.surface}" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 4"/>` +
@@ -397,7 +665,7 @@
       mono(298, 342, 'Displacement S', p.stroke, 13.5)
     ),
 
-    'sci-impulse-momentum': (p, { wrap, arrow, mono, pill }) => wrap(
+    'sci-momentum': (p, { wrap, arrow, mono, pill }) => wrap(
       mono(300, 80, 'Before Impact', p.muted, 13) +
       `<circle cx="176" cy="134" r="24" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>
        <circle cx="424" cy="134" r="24" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
@@ -454,7 +722,7 @@
       box(164, 274, 272, 66, 'Equilibrium Temp t_e', { sub: 'Heat Gain = Heat Loss' })
     ),
 
-    'sci-water-phases': (p, { wrap, axes, mono }) => wrap(
+    'sci-latent-heat': (p, { wrap, axes, mono }) => wrap(
       axes(92, 334, 68, 526, 68, 358, 'Heat Q', 'T (°C)') +
       `<polyline points="92,312 152,262 248,262 336,162 444,162 496,94" fill="none" stroke="${p.accent}" stroke-width="3" stroke-linejoin="round"/>
        <line x1="92" y1="262" x2="152" y2="262" stroke="${p.muted}" stroke-dasharray="4 4"/>
@@ -468,7 +736,7 @@
       mono(498, 128, 'Steam', p.accent, 12.5)
     ),
 
-    'sci-thermal-exp': (p, { wrap, mono }) => wrap(
+    'sci-thermal-lin': (p, { wrap, mono }) => wrap(
       `<rect x="104" y="116" width="270" height="52" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
        <rect x="104" y="224" width="270" height="52" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
        <rect x="374" y="224" width="102" height="52" rx="4" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
@@ -479,7 +747,7 @@
       mono(300, 344, 'Expansion proportional to original size & temperature change Δt', p.muted, 12)
     ),
 
-    'sci-ohms-wire': (p, { wrap, box, arrow, mono }) => wrap(
+    'sci-ohms-law': (p, { wrap, box, arrow, mono }) => wrap(
       `<rect x="128" y="86" width="344" height="106" rx="10" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>` +
       box(86, 114, 86, 50, '+ V −', { fill: p.sageSoft, border: p.sage, color: p.sage, size: 14 }) +
       box(256, 62, 88, 48, 'R', { fill: p.accentSoft, border: p.accent, color: p.accent, size: 16 }) +
@@ -492,7 +760,7 @@
       mono(300, 376, 'Circular Mils area = (diameter in mils)²', p.muted, 12)
     ),
 
-    'sci-series-parallel': (p, { wrap, box, mono }) => wrap(
+    'sci-res-series': (p, { wrap, box, mono }) => wrap(
       mono(156, 92, 'SERIES', p.accent, 14) +
       `<line x1="44" y1="186" x2="268" y2="186" stroke="${p.stroke}" stroke-width="2.4"/>` +
       box(66, 162, 74, 48, 'R₁', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
@@ -512,7 +780,7 @@
       mono(300, 378, 'Inductors (L) combine using the exact same rules as resistors', p.muted, 12)
     ),
 
-    'sci-fluid-heads': (p, { wrap, arrow, curve, math, mono }) => wrap(
+    'sci-press-head': (p, { wrap, arrow, curve, math, mono }) => wrap(
       `<rect x="156" y="134" width="246" height="190" fill="${p.sageSoft}" stroke="none"/>
        <polyline points="156,102 156,324 402,324 402,102" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
        <line x1="156" y1="134" x2="402" y2="134" stroke="${p.sage}" stroke-width="2.2"/>` +
@@ -524,7 +792,7 @@
       mono(300, 380, 'Water: 9.81 kN/m³ = 62.4 lb/ft³ = 1000 kg/m³', p.muted, 12)
     ),
 
-    'sci-bubbles': (p, { wrap, arrow, math, mono }) => wrap(
+    'sci-boyle': (p, { wrap, arrow, math, mono }) => wrap(
       `<rect x="176" y="122" width="248" height="204" fill="${p.sageSoft}" stroke="none"/>
        <polyline points="176,92 176,326 424,326 424,92" fill="none" stroke="${p.stroke}" stroke-width="2.8"/>
        <line x1="176" y1="122" x2="424" y2="122" stroke="${p.sage}" stroke-width="2.2"/>
@@ -535,10 +803,10 @@
       math(122, 230, 'h', p.stroke, 22) +
       mono(344, 160, '2: V₂, P_atm', p.accent, 12.5, 'start') +
       mono(344, 298, '1: V₁, P₁', p.accent, 12.5, 'start') +
-      mono(300, 378, 'Use absolute pressure (wh + P_atm) & absolute T', p.muted, 12)
+      mono(300, 378, 'Use absolute pressure (γh + P_atm) & absolute T', p.muted, 12)
     ),
 
-    'sci-head-loss': (p, { wrap, arrow, mono }) => wrap(
+    'sci-darcy': (p, { wrap, arrow, mono }) => wrap(
       `<rect x="88" y="232" width="424" height="58" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4"/>
        <rect x="164" y="102" width="16" height="130" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
        <rect x="424" y="158" width="16" height="74" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
@@ -560,7 +828,6 @@
     ),
 
     'sci-buoyancy': (p, { wrap, arrow, mono }) => wrap(
-      // Left: Floating
       `<rect x="64" y="198" width="196" height="122" fill="${p.sageSoft}" stroke="none"/>
        <polyline points="64,122 64,320 260,320 260,122" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
        <line x1="64" y1="198" x2="260" y2="198" stroke="${p.sage}" stroke-width="2"/>
@@ -570,30 +837,27 @@
       mono(162, 100, 'W_o', p.stroke, 13) +
       mono(162, 187, 'V_e', p.muted, 12) +
       mono(162, 224, 'V_d', p.accent, 12) +
-      mono(162, 310, 'BF', p.sage, 13) +
+      mono(162, 310, 'F_b', p.sage, 13) +
       mono(162, 356, 'Floating', p.stroke, 13.5) +
-      // Right: Submerged
       `<rect x="340" y="156" width="196" height="164" fill="${p.sageSoft}" stroke="none"/>
        <polyline points="340,122 340,320 536,320 536,122" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
        <line x1="340" y1="156" x2="536" y2="156" stroke="${p.sage}" stroke-width="2"/>
        <rect x="388" y="204" width="100" height="62" rx="7" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>` +
       arrow(438, 200, 438, 116, 's', 2.4) +
       arrow(438, 270, 438, 308, 'a', 2.4) +
-      mono(438, 102, 'Scale R + BF ↑', p.sage, 12.5) +
+      mono(438, 102, 'Scale R + F_b ↑', p.sage, 12.5) +
       mono(438, 239, 'V_d = V_o', p.accent, 12.5) +
       mono(486, 298, 'W_o', p.accent, 12.5, 'start') +
       mono(438, 356, 'Submerged', p.stroke, 13.5)
     ),
 
-    'sci-beams': (p, { wrap, arrow, mono }) => wrap(
-      // Top: Simply Supported
+    'sci-beam-ss-udl': (p, { wrap, arrow, mono }) => wrap(
       mono(300, 74, 'Simply Supported Beam (Span L)', p.stroke, 13.5) +
       `<rect x="108" y="134" width="384" height="16" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
        <polygon points="108,150 94,174 122,174" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2"/>
        <polygon points="492,150 478,174 506,174" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2"/>` +
       arrow(300, 88, 300, 130, 'a', 2.8) +
       mono(314, 114, 'P (or UDL w)', p.accent, 12.5, 'start') +
-      // Bottom: Cantilever
       mono(300, 232, 'Cantilever Beam (Span L)', p.stroke, 13.5) +
       `<line x1="108" y1="248" x2="108" y2="338" stroke="${p.stroke}" stroke-width="4"/>
        <rect x="108" y="286" width="360" height="16" rx="3" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>` +
@@ -602,11 +866,43 @@
       mono(300, 378, 'Max bending moment at mid-span (SS) or fixed wall (Cantilever)', p.muted, 11.5)
     ),
 
-    'sci-machine-shop': (p, { wrap, box, pill }) => wrap(
+    'sci-milling-time': (p, { wrap, box, pill }) => wrap(
       box(46, 124, 152, 88, 'Milling', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'v = πDN · Teeth' }) +
       box(224, 124, 152, 88, 'Hacksaw', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: '1 cut / rev' }) +
       box(402, 124, 152, 88, 'Welding', { fill: p.ochreSoft, border: p.ochre, color: p.ochre, sub: 'O₂ + C₂H₂ gas' }) +
       pill(300, 304, 'Operation Time = Length ÷ Cutting or Welding Rate', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12, h: 32 })
     )
   });
+
+  if (typeof window.MeslDiagrams.registerAliases === 'function') {
+    window.MeslDiagrams.registerAliases({
+      'sci-force-y':      'sci-force-x',
+      'sci-force-res':    'sci-force-x',
+      'sci-rect-v2':      'sci-rect-vf',
+      'sci-rect-s':       'sci-rect-vf',
+      'sci-circ-v':       'sci-circ-w',
+      'sci-circ-an':      'sci-circ-w',
+      'sci-proj-time':    'sci-proj-range',
+      'sci-proj-height':  'sci-proj-range',
+      'sci-proj-traj':    'sci-proj-range',
+      'sci-pe':           'sci-work',
+      'sci-ke':           'sci-work',
+      'sci-ke-rot':       'sci-work',
+      'sci-power-rot':    'sci-work',
+      'sci-impulse':      'sci-momentum',
+      'sci-restitution':  'sci-momentum',
+      'sci-thermal-vol':  'sci-thermal-lin',
+      'sci-elec-power':   'sci-ohms-law',
+      'sci-wire-res':     'sci-ohms-law',
+      'sci-circ-mils':    'sci-ohms-law',
+      'sci-res-parallel': 'sci-res-series',
+      'sci-vel-head':     'sci-press-head',
+      'sci-flow-rate':    'sci-press-head',
+      'sci-jet-power':    'sci-press-head',
+      'sci-combined-gas': 'sci-boyle',
+      'sci-morse':        'sci-darcy',
+      'sci-continuity':   'sci-venturi',
+      'sci-beam-cant-udl':'sci-beam-ss-udl'
+    });
+  }
 })();
