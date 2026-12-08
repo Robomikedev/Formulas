@@ -415,11 +415,12 @@ function get2DSVG(id) {
       ${inner}
     </svg>`;
 
+  const halo = `paint-order="stroke" stroke="${bgHole}" stroke-width="4.5" stroke-linejoin="round"`;
   const txt = (x, y, content, color = labelColor, size = 26, anchor = 'middle') =>
-    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${content}</text>`;
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label" ${halo}>${content}</text>`;
 
   const subTxt = (x, y, base, sub, color = labelColor, size = 26) =>
-    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" class="svg-label">${base}<tspan dy="6" font-size="${Math.round(size * 0.62)}" class="svg-label-upright">${sub}</tspan></text>`;
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" class="svg-label" ${halo}>${base}<tspan dy="6" font-size="${Math.round(size * 0.62)}" class="svg-label-upright">${sub}</tspan></text>`;
 
   switch (id) {
     case 'triangle-area': {

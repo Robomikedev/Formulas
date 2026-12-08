@@ -763,8 +763,8 @@
       `<line x1="116" y1="322" x2="476" y2="108" stroke="${p.stroke}" stroke-width="2.8"/>
        <line x1="256" y1="136" x2="310" y2="207" stroke="${p.accent}" stroke-width="3"/>
        <circle cx="256" cy="136" r="6" fill="${p.accent}"/>` +
-      mono(244, 126, 'P₁(x₁, y₁)', p.accent, 13.5, 'end') + math(302, 168, 'd', p.accent, 22) +
-      mono(448, 152, 'Ax + By + C = 0', p.muted, 12.5)
+      mono(242, 122, 'P₁(x₁, y₁)', p.accent, 13.5, 'end') + math(306, 164, 'd', p.accent, 22) +
+      mono(444, 164, 'Ax + By + C = 0', p.muted, 12.5)
     ),
 
     'ag-parallel-lines': (p, { wrap, math, mono }) => wrap(
@@ -919,8 +919,8 @@
        <line x1="126" y1="316" x2="344" y2="114" stroke="${p.accent}" stroke-width="2.6"/>
        <line x1="432" y1="232" x2="344" y2="114" stroke="${p.stroke}" stroke-width="2.8" stroke-dasharray="6 4"/>
        <path d="M 218,290 A 96,96 0 0 0 198,250" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
-      math(296, 294, 'r₁', p.sage, 18) + math(220, 200, 'r₂', p.accent, 18) + math(408, 166, 'D', p.stroke, 20) +
-      mono(244, 260, 'θ₂−θ₁', p.ochre, 11.5)
+      math(296, 298, 'r₁', p.sage, 18) + math(214, 194, 'r₂', p.accent, 18) + math(412, 162, 'D', p.stroke, 20) +
+      mono(258, 256, 'θ₂−θ₁', p.ochre, 11.5)
     ),
 
     'ag-dist-3d': (p, { wrap, arrow, math, mono }) => wrap(

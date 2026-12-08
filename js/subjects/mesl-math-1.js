@@ -1018,8 +1018,8 @@
        <path d="M 222,312 A 74,74 0 0 0 208,270" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>
        <circle cx="412" cy="128" r="6" fill="${p.accent}"/>` +
       math(268, 202, 'r', p.accent, 22) + math(280, 338, 'a', p.stroke, 20) +
-      math(432, 226, 'b', p.sage, 20) + math(236, 294, '&theta;', p.ochre, 20) +
-      mono(432, 118, 'Z(a, b)', p.accent, 13.5, 'start')
+      math(432, 226, 'b', p.sage, 20) + math(244, 292, '&theta;', p.ochre, 20) +
+      mono(424, 112, 'Z(a, b)', p.accent, 13.5, 'start')
     ),
 
     'alg-complex-modulus': (p, { wrap, axes, mono, math }) => wrap(

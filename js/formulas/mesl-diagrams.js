@@ -162,21 +162,23 @@ window.MeslDiagrams = (() => {
       return false;
     };
 
+    const halo = `paint-order="stroke" stroke="${p.surface}" stroke-width="4" stroke-linejoin="round"`;
+
     const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) => {
       const formatted = formatSvgMath(text);
       const isMath = looksLikeMath(text);
       const family = isMath ? '"STIX Two Text", "Cambria Math", Georgia, serif' : 'Space Grotesk, sans-serif';
       const fSize = isMath ? Math.round(size * 1.14) : size;
-      return `<text x="${x}" y="${y}" fill="${color}" font-size="${fSize}" font-weight="${weight}" text-anchor="${anchor}" font-family='${family}'>${formatted}</text>`;
+      return `<text x="${x}" y="${y}" fill="${color}" font-size="${fSize}" font-weight="${weight}" text-anchor="${anchor}" font-family='${family}' ${halo}>${formatted}</text>`;
     };
 
     const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) => {
       const formatted = formatSvgMath(text);
-      return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatted}</text>`;
+      return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" ${halo}>${formatted}</text>`;
     };
 
     const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${formatSvgMath(text)}</text>`;
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label" ${halo}>${formatSvgMath(text)}</text>`;
 
     const box = (x, y, w, h, label, opts = {}) => {
       const sz = opts.size || 14;
@@ -225,12 +227,12 @@ window.MeslDiagrams = (() => {
         const xa = xL + from * (xR - xL);
         const xb = xL + to * (xR - xL);
         const xm = (xa + xb) / 2;
-        const yc = side === 'top' ? y0 - 118 : y0 + 118;
-        const ys = side === 'top' ? y0 - 12 : y0 + 12;
+        const yc = side === 'top' ? y0 - 134 : y0 + 134;
+        const ys = side === 'top' ? y0 - 14 : y0 + 14;
         const col = color === 's' ? p.sage : p.accent;
         inner += `<path d="M ${xa.toFixed(1)},${ys} Q ${xm.toFixed(1)},${yc} ${xb.toFixed(1)},${ys}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mArr-${id}-${color})"/>`;
         if (label) {
-          inner += pill(xm, side === 'top' ? yc + 22 : yc - 22, label, { fill: p.surface, border: col, color: col, size: 11.5, h: 26 });
+          inner += pill(xm, side === 'top' ? yc + 18 : yc - 18, label, { fill: p.surface, border: col, color: col, size: 11.5, h: 26 });
         }
       });
 

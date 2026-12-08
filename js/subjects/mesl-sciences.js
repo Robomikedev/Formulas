@@ -568,7 +568,7 @@
       arrow(136, 304, 412, 136, 'k', 2.8) + arrow(136, 304, 412, 304, 'a', 3.6) +
       `<line x1="412" y1="136" x2="412" y2="304" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="5 4"/>
        <path d="M 212,304 A 76,76 0 0 0 198,264" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
-      mono(258, 202, 'Force F', p.stroke, 14, 'end') + mono(274, 334, 'F_x (horizontal)', p.accent, 14) + math(226, 288, '&theta;', p.ochre, 20)
+      mono(254, 196, 'Force F', p.stroke, 14, 'end') + mono(274, 338, 'F_x (horizontal)', p.accent, 14) + math(236, 284, '&theta;', p.ochre, 20)
     ),
 
     'sci-force-y': (p, { wrap, arrow, math, mono }) => wrap(
@@ -762,7 +762,7 @@
        </g>
        <path d="M 188,314 A 72,72 0 0 0 183,290" fill="none" stroke="${p.ochre}" stroke-width="2.4"/>` +
       arrow(308, 224, 308, 300, 'k', 2.6) + arrow(308, 224, 424, 224, 'a', 2.8) + arrow(308, 224, 276, 134, 's', 2.8) +
-      math(202, 302, '&theta;', p.ochre, 20) + mono(294, 294, 'W', p.stroke, 14, 'end') + mono(434, 228, 'F_c', p.accent, 14, 'start') + mono(264, 138, 'Normal N', p.sage, 13, 'end')
+      math(206, 302, '&theta;', p.ochre, 20) + mono(292, 294, 'W', p.stroke, 14, 'end') + mono(436, 228, 'F_c', p.accent, 14, 'start') + mono(260, 134, 'Normal N', p.sage, 13, 'end')
     ),
 
     'sci-specific-heat': (p, { wrap, axes, mono }) => wrap(
