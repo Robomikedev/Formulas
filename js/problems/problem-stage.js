@@ -559,7 +559,7 @@ window.ProblemStage = (() => {
     if (tabCaltechBtn) tabCaltechBtn.classList.toggle('hidden', !showCaltech);
     if (caltechFooterBtn) {
       caltechFooterBtn.classList.toggle('hidden', !showCaltech);
-      caltechFooterBtn.classList.toggle('sm:inline-flex', showCaltech);
+      caltechFooterBtn.classList.toggle('inline-flex', showCaltech);
     }
 
     if (activeTab === 'steps' && stepsLocked) activeTab = 'problem';
@@ -816,9 +816,6 @@ window.ProblemStage = (() => {
 
     if (window.AppBridge) {
       window.AppBridge.haptic(isCorrect ? 10 : [18, 28, 18]);
-      if (window.AppBridge.recordProblemResult) {
-        window.AppBridge.recordProblemResult(prob.id, isCorrect);
-      }
     }
 
     syncSetProgress();
@@ -984,7 +981,8 @@ window.ProblemStage = (() => {
         if (cur < steps.length) {
           stepProgress.set(prob.id, cur + 1);
           renderStepsPanel(prob);
-          if (isSolutionRevealed(prob)) renderDiagram(prob);
+          if (isSolutionRevealed(prob)) { renderDiagram(prob); renderTagRow(prob); }
+          if (paneScrollEl) paneScrollEl.scrollTop = paneScrollEl.scrollHeight;
           return true;
         }
       }

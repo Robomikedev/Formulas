@@ -36,6 +36,13 @@ window.ProblemDiagrams = (() => {
     let dirty = true;
     const bound = new WeakSet();
 
+    function defaultCam(id) {
+      if (id === 'rs1-041') return { yaw: -0.52, pitch: 0.38 };
+      if (id === 'rs1-079') return { yaw: -0.78, pitch: 0.32 };
+      if (id === 'rs1-089') return { yaw: -0.62, pitch: 0.42 };
+      return { yaw: -0.62, pitch: 0.32 };
+    }
+
     const FOV = 5.4;
     const DEPTH_K = 0.40;
     const ROT_SPEED = 0.34;
@@ -654,8 +661,9 @@ window.ProblemDiagrams = (() => {
         currentId = id;
         isRevealed = !!revealed;
         if (changed) {
-          yaw = id === 'rs1-041' ? -0.52 : id === 'rs1-079' ? -0.78 : -0.62;
-          pitch = id === 'rs1-041' ? 0.38 : id === 'rs1-089' ? 0.42 : 0.32;
+          const cam = defaultCam(id);
+          yaw = cam.yaw;
+          pitch = cam.pitch;
         }
         renderFrame();
         wake();
@@ -679,8 +687,9 @@ window.ProblemDiagrams = (() => {
         return autoRotate;
       },
       reset() {
-        yaw = currentId === 'rs1-041' ? -0.52 : -0.62;
-        pitch = currentId === 'rs1-041' ? 0.38 : 0.32;
+        const cam = defaultCam(currentId);
+        yaw = cam.yaw;
+        pitch = cam.pitch;
         wake();
       }
     };
@@ -2317,27 +2326,43 @@ window.ProblemDiagrams = (() => {
     }
   }
 
-    function has3D(prob) {
+  const BUILTIN_SVG_IDS = new Set(
+    Array.from({ length: 99 }, (_, i) => `rs1-${String(i + 1).padStart(3, '0')}`)
+      .filter(id => !CUSTOM_3D_IDS.has(id))
+  );
+  const customRenderers = new Map();
+
+  function register(map) {
+    if (!map) return;
+    Object.entries(map).forEach(([id, fn]) => {
+      if (id && typeof fn === 'function') customRenderers.set(id, fn);
+    });
+  }
+
+  function has3D(prob) {
     return !!(prob && prob.id && CUSTOM_3D_IDS.has(prob.id));
   }
 
   function has(prob) {
-    if (!prob || !prob.id) return false;
-    if (prob.id === 'rs1-100' || CUSTOM_3D_IDS.has(prob.id)) return false;
-    return /^rs1-(0[0-9]{2})$/.test(prob.id);
+    if (!prob || !prob.id || CUSTOM_3D_IDS.has(prob.id)) return false;
+    return customRenderers.has(prob.id) || BUILTIN_SVG_IDS.has(prob.id);
   }
 
   function render(prob, containerEl, opts = {}) {
     if (!prob || !containerEl) return null;
     const p = getPal();
     const revealed = !!(opts && opts.revealed);
-    const res = buildComputational(prob.id, p, revealed) || buildElements(prob.id, p, revealed);
+    const customFn = customRenderers.get(prob.id);
+    const res = customFn
+      ? customFn(p, makeHelpers(prob.id, p), revealed)
+      : (buildComputational(prob.id, p, revealed) || buildElements(prob.id, p, revealed));
     if (!res) return null;
     containerEl.innerHTML = res.svg;
     return { label: res.label, color: res.color };
   }
 
   return {
+    register,
     has,
     has3D,
     render,

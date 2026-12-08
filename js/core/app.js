@@ -1604,7 +1604,6 @@ let activeDetailTab = 'vars';
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
 const autoRotateBtn = document.getElementById('autoRotateBtn');
-const categoryBadge = document.getElementById('categoryBadge');
 const measurePill = document.getElementById('measurePill');
 const measureSwatch = document.getElementById('measureSwatch');
 const measureLabel = document.getElementById('measureLabel');
@@ -1709,11 +1708,45 @@ const overviewBtnEl = document.getElementById('overviewBtn');
 const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
 
-function getMatchingProblems(scope = problemScope) {
+const FORMULA_TO_PROB_TOPICS = {
+  'algebra':         ['Algebra'],
+  'prob-stat':       ['Prob & Stat'],
+  'progressions':    ['Algebra'],
+  'trigonometry':    ['Trigonometry'],
+  'analytic-geom':   ['Analytic Geom'],
+  'diff-calc':       ['Calculus'],
+  'int-calc-de':     ['Calculus'],
+  'econ-interest':   ['Eng Econ'],
+  'econ-annuities':  ['Eng Econ'],
+  'econ-depreciation':['Eng Econ'],
+  'econ-eval':       ['Eng Econ'],
+  'sci-statics':     ['Physics & EE'],
+  'sci-dynamics':    ['Physics & EE'],
+  'sci-thermo-ee':   ['Physics & EE', 'Thermo & Fluids'],
+  'sci-fluids-shop': ['Thermo & Fluids']
+};
+
+const SUBJECT_TO_PROB_TOPICS = {
+  'eng-econ':     ['Eng Econ'],
+  'eng-sciences': ['Physics & EE', 'Thermo & Fluids']
+};
+
+function getMatchingProblems(scope = 'selected') {
   if (!window.FormulaRegistry) return [];
-  const topicFilter = (scope === 'selected' && selectedTopics.length > 0) ? selectedTopics : null;
+  let topicFilter = null;
+  if (scope === 'selected' && selectedTopics.length > 0) {
+    const mapped = new Set();
+    selectedTopics.forEach(t => {
+      const alias = FORMULA_TO_PROB_TOPICS[t];
+      if (alias) alias.forEach(a => mapped.add(a));
+      else mapped.add(t);
+    });
+    topicFilter = [...mapped];
+  } else if (SUBJECT_TO_PROB_TOPICS[activeSubject]) {
+    topicFilter = SUBJECT_TO_PROB_TOPICS[activeSubject];
+  }
   return window.FormulaRegistry.getProblems({
-    subjectId: activeSubject,
+    subjectId: 'all',
     topics: topicFilter
   });
 }
@@ -1814,8 +1847,6 @@ function openProblemSet(setId) {
   });
 }
 
-function recordProblemResult() {}
-
 const GEOMETRY_TOPIC_IDS = new Set([
   'triangles', 'quadrilaterals', 'polygons', 'circles',
   'prisms-cylinders', 'pyramids-cones', 'spheres', 'solids-general'
@@ -1889,7 +1920,6 @@ function openProblemsModal(customList = null, customLabel = null, opts = {}) {
   });
 }
 
-const studyModeBtn = document.getElementById('studyModeBtn');
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
 const recallSummaryModal = document.getElementById('recallSummaryModal');
@@ -2445,11 +2475,20 @@ function renderHomeView() {
       if (resBtn) {
         resBtn.addEventListener('click', () => {
           if (!lastSavedSession) return;
+          const savedSub = lastSavedSession.subject;
+          const subDef = (savedSub && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(savedSub) : null;
+          if (subDef && subDef.status === 'active') {
+            activeSubject = subDef.id;
+          }
+          const validTopicIds = new Set((window.FormulaRegistry ? window.FormulaRegistry.getTopics(activeSubject) : []).map(t => t.id));
+          const safeTopics = Array.isArray(lastSavedSession.topics)
+            ? lastSavedSession.topics.filter(t => validTopicIds.has(t))
+            : [];
           studyMode = !!lastSavedSession.studyMode;
           homeMode = studyMode ? 'recall' : 'view';
           showSlideView();
           applyDeckSelection({
-            topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics : [],
+            topics: safeTopics,
             doShuffle: !!lastSavedSession.shuffle,
             targetSlideId: lastSavedSession.slideId || null
           });
@@ -2867,11 +2906,6 @@ function refreshCurrentSlideColors() {
 }
 // ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '', syncNotes = true) {
-  if (studyModeBtn) {
-    studyModeBtn.classList.toggle('is-active', studyMode);
-    studyModeBtn.setAttribute('aria-pressed', String(studyMode));
-  }
-
   if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
   if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
 
@@ -3004,18 +3038,6 @@ function renderSlide(direction = 'fade') {
     : 'anim-fade';
   slideContainer.classList.add(animClass);
 
-  const primaryTopic = (slide.topics && slide.topics[0] && window.FormulaRegistry)
-    ? window.FormulaRegistry.getTopicLabel(slide.topics[0]).toUpperCase()
-    : (slide.category === '2d' ? '2D PLANE GEOMETRY' : '3D SOLID MENSURATION');
-
-  if (slide.category === '2d') {
-    categoryBadge.textContent = `2D · ${primaryTopic}`;
-    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-2d';
-  } else {
-    categoryBadge.textContent = `3D · ${primaryTopic}`;
-    categoryBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase nb-badge-3d';
-  }
-
   slideTitle.textContent = slide.title;
   renderMath(slide);
   isFormulaRevealed = !studyMode;
@@ -3109,10 +3131,21 @@ function getOverviewMatches() {
 }
 
 function jumpToSlideById(targetId) {
+  const targetSlide = window.FormulaRegistry
+    ? window.FormulaRegistry.getFormulaById(targetId)
+    : ALL_SLIDES.find(s => s.id === targetId);
+  if (targetSlide && targetSlide.subject && targetSlide.subject !== activeSubject) {
+    const subDef = window.FormulaRegistry ? window.FormulaRegistry.getSubject(targetSlide.subject) : null;
+    if (subDef && subDef.status === 'active') {
+      activeSubject = subDef.id;
+      homeSelectedTopics = [];
+      selectedTopics = [];
+    }
+  }
   showSlideView();
   let idx = filteredSlides.findIndex(s => s.id === targetId);
-  if (idx === -1) {
-    applyDeckSelection({ topics: [], onlyFlagged: false, doShuffle: false, targetSlideId: targetId });
+  if (idx === -1 || (targetSlide && filteredSlides[idx] && filteredSlides[idx].subject !== activeSubject)) {
+    applyDeckSelection({ topics: [], doShuffle: false, targetSlideId: targetId });
     closeOverview();
     return;
   }
@@ -3384,7 +3417,6 @@ if (homeStartBtn) {
     showSlideView();
     applyDeckSelection({
       topics: homeSelectedTopics,
-      onlyFlagged: false,
       doShuffle: homeShuffle
     });
   });
@@ -3493,12 +3525,11 @@ if (homeProbStartBtn) {
           ? 'Computational'
           : homeProbType === 'elements'
             ? 'Elements & Theories'
-            : 'Refresher Set 1';
+            : 'Question Bank';
     openProblemsModal(list, label);
   });
 }
 
-if (studyModeBtn) studyModeBtn.addEventListener('click', toggleStudyMode);
 if (footerRevealBtn) footerRevealBtn.addEventListener('click', revealFormula);
 
 formulaBox.addEventListener('click', (e) => {
@@ -3531,7 +3562,6 @@ if (recallSummaryModal) {
 if (summaryRestartBtn) {
   summaryRestartBtn.addEventListener('click', () => {
     closeRecallSummary();
-    inReviewQueueRound = false;
     sessionMastered.clear();
     filteredSlides = queryDeckSlides();
     baseDeckCount = filteredSlides.length;
@@ -4002,6 +4032,9 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     Engine3D.stop();
+    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
+      window.ProblemDiagrams.stop3D();
+    }
   } else if (currentScreen === 'slides') {
     const slide = filteredSlides[currentIndex];
     if (slide && slide.category === '3d') Engine3D.start(slide.id);
@@ -4031,7 +4064,15 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   if (lastSavedSession) {
-    homeSelectedTopics = Array.isArray(lastSavedSession.topics) ? [...lastSavedSession.topics] : [];
+    const savedSub = lastSavedSession.subject;
+    const subDef = (savedSub && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(savedSub) : null;
+    if (subDef && subDef.status === 'active') {
+      activeSubject = subDef.id;
+    }
+    const validTopicIds = new Set((window.FormulaRegistry ? window.FormulaRegistry.getTopics(activeSubject) : []).map(t => t.id));
+    homeSelectedTopics = Array.isArray(lastSavedSession.topics)
+      ? lastSavedSession.topics.filter(t => validTopicIds.has(t))
+      : [];
     homeShuffle = !!lastSavedSession.shuffle;
     homeMode = lastSavedSession.studyMode ? 'recall' : 'view';
   }
@@ -4065,7 +4106,6 @@ window.AppBridge = {
   clearSpotlight,
   openProblemsModal,
   showProblemView,
-  recordProblemResult,
   updateProblemSetProgress,
   deleteProblemSet,
   resetProblemSet,

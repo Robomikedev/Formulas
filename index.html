@@ -113,7 +113,7 @@
             <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
             <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
           </div>
-          <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">0/50</span>
+          <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">—</span>
         </div>
 
         <!-- ==================== FORMULAS SECTION ==================== -->
@@ -239,7 +239,7 @@
     <!-- Compact HUD -->
     <div class="drill-hud">
       <div class="flex items-center gap-1.5">
-        <span id="drillProgress" class="drill-stat tabular-nums">1 / 50</span>
+        <span id="drillProgress" class="drill-stat tabular-nums">—</span>
         <span class="drill-stat tabular-nums">Streak <span id="drillStreak">0</span></span>
         <span id="drillScore" class="drill-stat tabular-nums">100%</span>
       </div>
@@ -329,8 +329,6 @@
       <!-- RIGHT HALF: Pure 1-Formula Focus (Details tucked in tab/sheet) -->
       <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
         <div class="right-pane-inner">
-          <span id="categoryBadge" class="hidden"></span>
-
           <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight">
             Area of a Triangle
           </h2>
@@ -411,7 +409,7 @@
 
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <div class="flex items-center gap-2">
-        <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 50</span>
+        <span id="slideCounter" class="text-xs sm:text-sm font-bold tabular-nums">—</span>
         <button id="mobileDetailsBtn" type="button" class="nb-btn h-9 px-3 text-xs font-bold inline-flex items-center gap-1.5" aria-expanded="false">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
@@ -519,14 +517,14 @@
 
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <div class="flex items-center gap-2">
-        <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 100</span>
-        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
+        <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">—</span>
+        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
           <span>Steps</span>
         </button>
-        <button id="probCaltechBtn" type="button" class="hidden nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold items-center gap-1" aria-pressed="false">
+        <button id="probCaltechBtn" type="button" class="hidden nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold items-center gap-1" aria-pressed="false">
           <span>CalTech</span>
         </button>
-        <button id="probConceptBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
+        <button id="probConceptBtn" type="button" class="nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
           <span>Concept</span>
         </button>
       </div>
@@ -589,7 +587,7 @@
           <button type="button" data-ov-filter="all" class="ov-filter-btn alt-tab is-active">All</button>
           <button type="button" data-ov-filter="2d" class="ov-filter-btn alt-tab">2D</button>
           <button type="button" data-ov-filter="3d" class="ov-filter-btn alt-tab">3D</button>
-          <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">50</span>
+          <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">—</span>
         </div>
       </div>
 

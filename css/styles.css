@@ -117,10 +117,8 @@ button, a, select {
 
 /* Technical Mono Typography for Counters, Badges, Pills & Readouts */
 .tabular-nums,
-#categoryBadge,
 .measure-pill,
 .bento-count,
-.topic-chip-count,
 .drill-stat,
 .drill-choice-key,
 .prob-tag,
@@ -376,14 +374,16 @@ html.dark .nb-btn-primary {
 .bento-art.tint-amber  { background-color: #FBF1D6; color: #8F5E0E; border-color: #B87B14; } /* Ochre */
 .bento-art.tint-rose   { background-color: #F9E6EA; color: #9C354C; border-color: #C24D66; } /* Clay Rose */
 .bento-art.tint-sky    { background-color: #EBF0DF; color: #4A6124; border-color: #6B8A38; } /* Olive */
-.bento-art.tint-violet { background-color: #F2E8F0; color: #6E3E62; border-color: #965D88; } /* Dusty Plum */
+.bento-art.tint-violet  { background-color: #F2E8F0; color: #6E3E62; border-color: #965D88; } /* Dusty Plum */
+.bento-art.tint-emerald { background-color: #E3F1EA; color: #1F5E42; border-color: #2B7A57; } /* Sage Emerald */
 
 html.dark .bento-art.tint-indigo { background-color: rgba(232, 116, 82, 0.16); color: #F08B6C; border-color: rgba(232, 116, 82, 0.45); }
 html.dark .bento-art.tint-mint   { background-color: rgba(90, 193, 142, 0.15); color: #6AD19E; border-color: rgba(90, 193, 142, 0.45); }
 html.dark .bento-art.tint-amber  { background-color: rgba(230, 177, 74, 0.15); color: #F0C46C; border-color: rgba(230, 177, 74, 0.45); }
 html.dark .bento-art.tint-rose   { background-color: rgba(224, 118, 142, 0.16);color: #EE92A7; border-color: rgba(224, 118, 142, 0.45); }
 html.dark .bento-art.tint-sky    { background-color: rgba(154, 191, 90, 0.15); color: #B2D478; border-color: rgba(154, 191, 90, 0.45); }
-html.dark .bento-art.tint-violet { background-color: rgba(196, 139, 176, 0.16);color: #D8A4C6; border-color: rgba(196, 139, 176, 0.45); }
+html.dark .bento-art.tint-violet  { background-color: rgba(196, 139, 176, 0.16); color: #D8A4C6; border-color: rgba(196, 139, 176, 0.45); }
+html.dark .bento-art.tint-emerald { background-color: rgba(90, 193, 142, 0.15); color: #6AD19E; border-color: rgba(90, 193, 142, 0.45); }
 
 .bento-badge-row {
   display: inline-flex;
@@ -480,50 +480,7 @@ html.dark .bento-check {
   }
 }
 
-/* ==================== TOPIC PICKER MODAL ==================== */
-.topic-trigger {
-  background-color: var(--surface-alt);
-  color: var(--text);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  transition: background-color 0.12s ease;
-}
-
-.topic-trigger:hover { background-color: var(--surface-hover); }
-
-.topic-chip {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--border-muted);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  cursor: pointer;
-}
-
-.topic-chip:hover {
-  border-color: var(--border);
-  background-color: var(--surface-alt);
-}
-
-.topic-chip.is-selected {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-
-.topic-chip-count {
-  font-size: 0.68rem;
-  font-weight: 700;
-  opacity: 0.75;
-}
-
+/* ==================== MODAL FOOTER SAFE AREA ==================== */
 .topic-modal-footer {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }
@@ -715,11 +672,6 @@ body[data-screen="drill"] #installBtn {
 }
 
 .detail-tab-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-#categoryBadge,
-#flagBtn {
-  display: none !important;
-}
 
 .nb-trap {
   background-color: var(--trap-bg);
@@ -1186,14 +1138,6 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
 .qs-formula .katex-display { margin: 0; text-align: left; }
 .qs-formula .math-fallback { font-size: 1.05rem; justify-content: flex-start; }
 
-.prob-card {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
-}
-
 .prob-tag {
   background-color: var(--accent-soft);
   color: var(--accent-text);
@@ -1210,8 +1154,6 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
   border-radius: 8px;
   padding: 0.75rem 0.9rem;
 }
-
-.prob-step-latex .katex { font-size: 1rem; }
 
 /* ==================== ANIMATIONS & MATH TYPOGRAPHY ==================== */
 .safe-top { padding-top: env(safe-area-inset-top, 0px); }
