@@ -12,10 +12,10 @@ window.ProblemStage = (() => {
   // DOM refs
   let stageEl, stampEl, containerEl, diagramCardEl, measurePillEl, measureSwatchEl, measureLabelEl;
   let rotateBtnEl, svgEl, canvasWrapEl, canvasEl, rightPaneEl, tagRowEl, paneScrollEl;
-  let tabProbBtn, tabStepsBtn, tabConceptBtn;
-  let panelProbEl, panelStepsEl, panelConceptEl;
+  let tabProbBtn, tabStepsBtn, tabCaltechBtn, tabConceptBtn;
+  let panelProbEl, panelStepsEl, panelCaltechEl, panelConceptEl;
   let titleEl, statementEl, givenEl, choicesEl, feedbackEl;
-  let progressTrackEl, progressFillEl, counterEl, stepsFooterBtn, conceptFooterBtn, prevBtnEl, nextBtnEl, nextLabelEl;
+  let progressTrackEl, progressFillEl, counterEl, stepsFooterBtn, caltechFooterBtn, conceptFooterBtn, prevBtnEl, nextBtnEl, nextLabelEl;
   let doneModalEl, doneCloseBtnEl, doneSubEl, doneCorrectEl, doneScoreEl, doneDeleteBtnEl, doneRestartBtnEl, doneHomeBtnEl;
 
   function initDom() {
@@ -37,9 +37,11 @@ window.ProblemStage = (() => {
 
     tabProbBtn = document.getElementById('probTabProblem');
     tabStepsBtn = document.getElementById('probTabSteps');
+    tabCaltechBtn = document.getElementById('probTabCaltech');
     tabConceptBtn = document.getElementById('probTabConcept');
     panelProbEl = document.getElementById('probPanelProblem');
     panelStepsEl = document.getElementById('probPanelSteps');
+    panelCaltechEl = document.getElementById('probPanelCaltech');
     panelConceptEl = document.getElementById('probPanelConcept');
 
     titleEl = document.getElementById('probTitle');
@@ -52,6 +54,7 @@ window.ProblemStage = (() => {
     progressFillEl = document.getElementById('probProgressFill');
     counterEl = document.getElementById('probCounter');
     stepsFooterBtn = document.getElementById('probStepsBtn');
+    caltechFooterBtn = document.getElementById('probCaltechBtn');
     conceptFooterBtn = document.getElementById('probConceptBtn');
     prevBtnEl = document.getElementById('probPrevBtn');
     nextBtnEl = document.getElementById('probNextBtn');
@@ -69,13 +72,16 @@ window.ProblemStage = (() => {
     if (prevBtnEl) prevBtnEl.addEventListener('click', goPrev);
     if (nextBtnEl) nextBtnEl.addEventListener('click', goNext);
 
-    [tabProbBtn, tabStepsBtn, tabConceptBtn].forEach(btn => {
+    [tabProbBtn, tabStepsBtn, tabCaltechBtn, tabConceptBtn].forEach(btn => {
       if (!btn) return;
       btn.addEventListener('click', () => setTab(btn.dataset.probTab));
     });
 
     if (stepsFooterBtn) {
       stepsFooterBtn.addEventListener('click', () => setTab(activeTab === 'steps' ? 'problem' : 'steps'));
+    }
+    if (caltechFooterBtn) {
+      caltechFooterBtn.addEventListener('click', () => setTab(activeTab === 'caltech' ? 'problem' : 'caltech'));
     }
     if (conceptFooterBtn) {
       conceptFooterBtn.addEventListener('click', () => setTab(activeTab === 'concept' ? 'problem' : 'concept'));
@@ -162,8 +168,16 @@ window.ProblemStage = (() => {
     window.AppBridge.updateProblemSetProgress(activeSetId, idx, serializeAnswers());
   }
 
+  function hasCaltech(prob) {
+    return !!(prob && window.ProblemCaltech && window.ProblemCaltech.has(prob.id));
+  }
+
   function isStepsLocked(prob) {
     return !!(mode === 'quiz' && prob && !answers.has(prob.id));
+  }
+
+  function isCaltechLocked(prob) {
+    return !hasCaltech(prob) || isStepsLocked(prob);
   }
 
   function isConceptLocked(prob) {
@@ -421,6 +435,76 @@ window.ProblemStage = (() => {
     }
   }
 
+  function keycapClass(tok) {
+    if (tok === 'Shift') return 'is-shift';
+    if (tok === 'Alpha') return 'is-alpha';
+    if (['MODE', 'Apps', 'CONVT', 'CALC', 'SET-UP', 'SOLVE', 'STO', 'RCL', 'F↔D'].includes(tok)) return 'is-mode';
+    if (tok === '=' || tok === 'CA') return 'is-exec';
+    return '';
+  }
+
+  function renderCaltechPanel(prob) {
+    if (!panelCaltechEl || !prob) return;
+    const ct = window.ProblemCaltech ? window.ProblemCaltech.get(prob.id) : null;
+    if (!ct) {
+      panelCaltechEl.innerHTML = `<div class="nb-well p-4 text-xs nb-muted">No Canon F-789SGA shortcut for this item.</div>`;
+      return;
+    }
+
+    const setupHtml = ct.setup ? `
+      <div class="nb-trap px-3 py-2 text-xs sm:text-sm font-medium leading-snug">
+        <span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Setup:</span>${escHtml(ct.setup)}
+      </div>
+    ` : '';
+
+    const stepsHtml = (ct.steps || []).map((st, i) => `
+      <div class="prob-step-card space-y-2 anim-fade">
+        <div class="flex items-baseline gap-2">
+          <span class="prob-step-num">Step ${i + 1}</span>
+          <p class="text-xs sm:text-sm font-semibold leading-snug">${escHtml(st.text)}</p>
+        </div>
+        ${Array.isArray(st.keys) && st.keys.length ? `
+          <div class="calc-key-seq">
+            ${st.keys.map(k => `<kbd class="calc-key ${keycapClass(k)}">${escHtml(k)}</kbd>`).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+
+    const displayHtml = ct.display ? `
+      <div class="calc-lcd flex items-center justify-between gap-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider nb-muted">LCD Output</span>
+        <span class="text-sm sm:text-base font-bold tabular-nums">${escHtml(ct.display)}</span>
+      </div>
+    ` : '';
+
+    const tipHtml = ct.tip ? `
+      <div class="nb-guide-block px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
+        <span class="prob-step-num mr-1.5">Tip</span>${escHtml(ct.tip)}
+      </div>
+    ` : '';
+
+    panelCaltechEl.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="prob-tag">Canon F-789SGA</span>
+            <span class="prob-mode-pill">${escHtml(ct.mode)}</span>
+          </div>
+          <h3 class="text-sm sm:text-lg font-bold leading-tight truncate pt-0.5">${escHtml(ct.title)}</h3>
+        </div>
+        <button id="probCaltechBackBtn" type="button" class="alt-tab shrink-0">Problem</button>
+      </div>
+      ${setupHtml}
+      <div class="space-y-2.5">${stepsHtml}</div>
+      ${displayHtml}
+      ${tipHtml}
+    `;
+
+    const backBtn = document.getElementById('probCaltechBackBtn');
+    if (backBtn) backBtn.addEventListener('click', () => setTab('problem'));
+  }
+
   function renderConceptPanel(prob) {
     if (!panelConceptEl || !prob) return;
     const concept = window.ProblemConcepts ? window.ProblemConcepts.get(prob.id) : null;
@@ -468,14 +552,24 @@ window.ProblemStage = (() => {
   function syncTabUI() {
     const prob = deck[idx];
     const stepsLocked = isStepsLocked(prob);
+    const showCaltech = hasCaltech(prob);
+    const caltechLocked = isCaltechLocked(prob);
     const conceptLocked = isConceptLocked(prob);
 
+    if (tabCaltechBtn) tabCaltechBtn.classList.toggle('hidden', !showCaltech);
+    if (caltechFooterBtn) {
+      caltechFooterBtn.classList.toggle('hidden', !showCaltech);
+      caltechFooterBtn.classList.toggle('sm:inline-flex', showCaltech);
+    }
+
     if (activeTab === 'steps' && stepsLocked) activeTab = 'problem';
+    if (activeTab === 'caltech' && caltechLocked) activeTab = 'problem';
     if (activeTab === 'concept' && conceptLocked) activeTab = 'problem';
 
     const pairs = [
       [tabProbBtn, panelProbEl, 'problem', false],
       [tabStepsBtn, panelStepsEl, 'steps', stepsLocked],
+      [tabCaltechBtn, panelCaltechEl, 'caltech', caltechLocked],
       [tabConceptBtn, panelConceptEl, 'concept', conceptLocked]
     ];
     pairs.forEach(([btn, panel, key, locked]) => {
@@ -493,6 +587,11 @@ window.ProblemStage = (() => {
       stepsFooterBtn.classList.toggle('is-active', activeTab === 'steps');
       stepsFooterBtn.setAttribute('aria-pressed', String(activeTab === 'steps'));
     }
+    if (caltechFooterBtn) {
+      caltechFooterBtn.disabled = caltechLocked;
+      caltechFooterBtn.classList.toggle('is-active', activeTab === 'caltech');
+      caltechFooterBtn.setAttribute('aria-pressed', String(activeTab === 'caltech'));
+    }
     if (conceptFooterBtn) {
       conceptFooterBtn.disabled = conceptLocked;
       conceptFooterBtn.classList.toggle('is-active', activeTab === 'concept');
@@ -504,6 +603,7 @@ window.ProblemStage = (() => {
     const prob = deck[idx];
     if (!prob) return;
     if (tab === 'steps' && isStepsLocked(prob)) return;
+    if (tab === 'caltech' && isCaltechLocked(prob)) return;
     if (tab === 'concept' && isConceptLocked(prob)) return;
 
     activeTab = tab;
@@ -511,6 +611,8 @@ window.ProblemStage = (() => {
       const steps = Array.isArray(prob.solutionSteps) ? prob.solutionSteps : [];
       if (steps.length > 0 && !stepProgress.has(prob.id)) stepProgress.set(prob.id, 1);
       renderStepsPanel(prob);
+    } else if (tab === 'caltech') {
+      renderCaltechPanel(prob);
     } else if (tab === 'concept') {
       renderConceptPanel(prob);
     }
@@ -684,11 +786,14 @@ window.ProblemStage = (() => {
           <span class="text-xs sm:text-sm font-bold">${rec.isCorrect ? 'Correct' : 'Answer: ' + (prob.answer || '—')}</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" id="probInlineStepsBtn" class="alt-tab">Steps</button>
+            ${hasCaltech(prob) ? '<button type="button" id="probInlineCaltechBtn" class="alt-tab">CalTech</button>' : ''}
             <button type="button" id="probInlineConceptBtn" class="alt-tab">Concept</button>
           </div>
         `;
         const sBtn = document.getElementById('probInlineStepsBtn');
         if (sBtn) sBtn.addEventListener('click', () => setTab('steps'));
+        const tBtn = document.getElementById('probInlineCaltechBtn');
+        if (tBtn) tBtn.addEventListener('click', () => setTab('caltech'));
         const cBtn = document.getElementById('probInlineConceptBtn');
         if (cBtn) cBtn.addEventListener('click', () => setTab('concept'));
       } else {
@@ -862,6 +967,10 @@ window.ProblemStage = (() => {
     if (key === 'ArrowLeft') { goPrev(); return true; }
     if (key === 's' || key === 'S' || key === 'd' || key === 'D') {
       setTab(activeTab === 'steps' ? 'problem' : 'steps');
+      return true;
+    }
+    if ((key === 't' || key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (hasCaltech(prob)) setTab(activeTab === 'caltech' ? 'problem' : 'caltech');
       return true;
     }
     if ((key === 'c' || key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {

@@ -1579,3 +1579,65 @@ body[data-screen="problems"] #installBtn {
     animation: none !important;
   }
 }
+
+/* ==================== CANON F-789SGA CALTECH KEYCAPS ==================== */
+.calc-key-seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.calc-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.65rem;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  border: 1.25px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.calc-key.is-shift {
+  background-color: var(--ochre-soft);
+  color: var(--trap-text);
+  border-color: var(--ochre);
+}
+
+.calc-key.is-alpha {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.calc-key.is-mode {
+  background-color: var(--sage-soft);
+  color: var(--success-text);
+  border-color: var(--sage);
+}
+
+.calc-key.is-exec {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--border);
+}
+
+html.dark .calc-key.is-exec {
+  border-color: var(--accent);
+}
+
+.calc-lcd {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 0.6rem 0.85rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}

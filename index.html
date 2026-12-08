@@ -477,6 +477,7 @@
           <div class="nb-seg inline-flex items-center shrink-0" role="tablist" aria-label="Problem View">
             <button id="probTabProblem" type="button" data-prob-tab="problem" class="nb-seg-btn is-active px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="true">Problem</button>
             <button id="probTabSteps" type="button" data-prob-tab="steps" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Steps</button>
+            <button id="probTabCaltech" type="button" data-prob-tab="caltech" class="hidden nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">CalTech</button>
             <button id="probTabConcept" type="button" data-prob-tab="concept" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Concept</button>
           </div>
         </div>
@@ -500,7 +501,10 @@
           <!-- TAB 2: BIG STEP-BY-STEP SOLVER (Shown alongside Diagram) -->
           <div id="probPanelSteps" class="hidden space-y-3 pb-3" role="tabpanel"></div>
 
-          <!-- TAB 3: CONCEPT REFERENCE (Big Original Formula + Intuition) -->
+          <!-- TAB 3: CANON F-789SGA CALTECH SHORTCUTS -->
+          <div id="probPanelCaltech" class="hidden space-y-3 pb-3" role="tabpanel"></div>
+
+          <!-- TAB 4: CONCEPT REFERENCE (Big Original Formula + Intuition) -->
           <div id="probPanelConcept" class="hidden space-y-3 pb-3" role="tabpanel"></div>
         </div>
       </section>
@@ -518,6 +522,9 @@
         <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 100</span>
         <button id="probStepsBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
           <span>Steps</span>
+        </button>
+        <button id="probCaltechBtn" type="button" class="hidden nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold items-center gap-1" aria-pressed="false">
+          <span>CalTech</span>
         </button>
         <button id="probConceptBtn" type="button" class="nb-btn h-9 px-2.5 sm:px-3 text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
           <span>Concept</span>
@@ -781,6 +788,7 @@
   <script src="./breakdowns.js"></script>
   <script src="./drill.js"></script>
   <script src="./problem-concepts.js"></script>
+  <script src="./problem-caltech.js"></script>
   <script src="./problem-diagrams.js"></script>
   <script src="./problem-stage.js"></script>
   <script src="./app.js"></script>
