@@ -358,12 +358,7 @@ window.ProblemStage = (() => {
       </div>
     ` : '';
 
-    const givenHtml = Array.isArray(prob.given) && prob.given.length ? `
-      <div class="prob-given-strip">
-        <span class="prob-step-num mr-1.5">Given</span>
-        <span class="text-xs sm:text-sm font-mono">${prob.given.join(' · ')}</span>
-      </div>
-    ` : '';
+    const givenHtml = '';
 
     const visibleSteps = steps.slice(0, revealedCount);
     const stepsHtml = visibleSteps.map((st, i) => `
@@ -866,13 +861,8 @@ window.ProblemStage = (() => {
     if (titleEl) titleEl.textContent = prob.title || 'Problem';
     if (statementEl) statementEl.textContent = prob.statement || '';
     if (givenEl) {
-      if (Array.isArray(prob.given) && prob.given.length) {
-        givenEl.textContent = `Given: ${prob.given.join(' · ')}`;
-        givenEl.classList.remove('hidden');
-      } else {
-        givenEl.classList.add('hidden');
-        givenEl.textContent = '';
-      }
+      givenEl.classList.add('hidden');
+      givenEl.textContent = '';
     }
 
     renderChoicesAndFeedback(prob);
@@ -947,7 +937,6 @@ window.ProblemStage = (() => {
     const key = e.key;
     if (key === 'Escape') {
       if (isDoneModalOpen()) { closeDoneModal(); return true; }
-      if (activeTab !== 'problem') { setTab('problem'); return true; }
       if (window.AppBridge) window.AppBridge.showHomeView();
       return true;
     }

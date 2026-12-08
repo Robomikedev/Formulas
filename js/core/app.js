@@ -2468,19 +2468,19 @@ function renderHomeProblemsPane() {
           </button>
         `).join('');
 
-      const pagerHtml = totalPages > 1 ? `
-        <div class="flex items-center justify-between gap-2 pt-2">
-          <button type="button" id="homeProbPrevPageBtn" class="nb-btn h-9 px-3 text-xs font-bold" ${homeProbPage === 0 ? 'disabled' : ''}>
+      const makePager = (pos) => totalPages > 1 ? `
+        <div class="flex items-center justify-between gap-2 ${pos === 'top' ? 'pb-1.5' : 'pt-2'}">
+          <button type="button" data-prob-page="prev" class="nb-btn h-9 px-3 text-xs font-bold" ${homeProbPage === 0 ? 'disabled' : ''}>
             &larr; Prev
           </button>
           <span class="text-xs font-bold font-mono nb-muted tabular-nums">${start + 1}&ndash;${end} of ${matches.length}</span>
-          <button type="button" id="homeProbNextPageBtn" class="nb-btn-primary h-9 px-3.5 text-xs font-bold" ${homeProbPage >= totalPages - 1 ? 'disabled' : ''}>
-            Next (${end + 1}+) &rarr;
+          <button type="button" data-prob-page="next" class="nb-btn-primary h-9 px-3.5 text-xs font-bold" ${homeProbPage >= totalPages - 1 ? 'disabled' : ''}>
+            Next &rarr;
           </button>
         </div>
       ` : '';
 
-      homeProbList.innerHTML = rowsHtml + pagerHtml;
+      homeProbList.innerHTML = makePager('top') + rowsHtml + makePager('bottom');
 
       homeProbList.querySelectorAll('[data-open-prob]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2490,22 +2490,20 @@ function renderHomeProblemsPane() {
         });
       });
 
-      const prevPageBtn = document.getElementById('homeProbPrevPageBtn');
-      const nextPageBtn = document.getElementById('homeProbNextPageBtn');
       const scrollTopHome = () => {
         const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
         if (scroller) scroller.scrollTop = 0;
       };
-      if (prevPageBtn) {
-        prevPageBtn.addEventListener('click', () => {
+      homeProbList.querySelectorAll('[data-prob-page="prev"]').forEach(btn => {
+        btn.addEventListener('click', () => {
           if (homeProbPage > 0) { homeProbPage--; renderHomeProblemsPane(); scrollTopHome(); }
         });
-      }
-      if (nextPageBtn) {
-        nextPageBtn.addEventListener('click', () => {
+      });
+      homeProbList.querySelectorAll('[data-prob-page="next"]').forEach(btn => {
+        btn.addEventListener('click', () => {
           if (homeProbPage < totalPages - 1) { homeProbPage++; renderHomeProblemsPane(); scrollTopHome(); }
         });
-      }
+      });
     }
   }
 
@@ -3013,6 +3011,11 @@ function refreshCurrentSlideColors() {
 function updateStudyUI(statusMsg = '', syncNotes = true) {
   if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
   if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
+  if (mobileDetailsBtn) {
+    mobileDetailsBtn.classList.toggle('hidden', studyMode);
+    mobileDetailsBtn.classList.toggle('inline-flex', !studyMode);
+  }
+  if (studyMode) closeDetailSheet();
 
   if (!studyMode) {
     formulaBox.classList.remove('is-masked');
@@ -3908,11 +3911,11 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape') {
-    if (isDetailSheetOpen()) { closeDetailSheet(); return; }
     if (createSetOpen) { closeCreateSetModal(); return; }
     if (viewDoneOpen) { closeViewDoneModal(); return; }
     if (recallDoneOpen) { closeRecallSummary(); return; }
     if (overviewOpen) { closeOverview(); return; }
+    if (currentScreen !== 'home') { showHomeView(); return; }
   }
   if (isTyping || createSetOpen || viewDoneOpen || recallDoneOpen) return;
 
@@ -3949,11 +3952,13 @@ window.addEventListener('keydown', (e) => {
 
   } else if (e.key === 'd' || e.key === 'D') {
     e.preventDefault();
+    if (studyMode) return;
     if (isDetailSheetOpen()) closeDetailSheet();
     else openDetailSheet();
     return;
   } else if (e.key === 'k' || e.key === 'K') {
     e.preventDefault();
+    if (studyMode) return;
     if (!(studyMode && !isFormulaRevealed)) {
       if (isDetailSheetOpen() && activeDetailTab === 'calc') closeDetailSheet();
       else {
