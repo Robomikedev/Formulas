@@ -1,18 +1,12 @@
 (() => {
   if (!window.FormulaRegistry || !window.MeslData) return;
 
-  window.FormulaRegistry.registerSubject({
-    id: 'eng-sciences',
-    name: 'Engineering Sciences',
-    shortName: 'Eng Sciences',
-    status: 'active',
-    topics: [
-      { id: 'sci-statics',     name: 'Statics & Friction',   group: 'Mechanics & Motion' },
-      { id: 'sci-dynamics',    name: 'Dynamics & Energy',    group: 'Mechanics & Motion' },
-      { id: 'sci-thermo-ee',   name: 'Thermo & Circuits',    group: 'Thermo, Fluids & Shop' },
-      { id: 'sci-fluids-shop', name: 'Fluids, Beams & Shop', group: 'Thermo, Fluids & Shop' }
-    ]
-  });
+  window.FormulaRegistry.addTopics('math', [
+      { id: 'sci-statics',     name: 'Statics & Friction',   group: 'Engineering Sciences' },
+      { id: 'sci-dynamics',    name: 'Dynamics & Energy',    group: 'Engineering Sciences' },
+      { id: 'sci-thermo-ee',   name: 'Thermo & Circuits',    group: 'Engineering Sciences' },
+      { id: 'sci-fluids-shop', name: 'Fluids, Beams & Shop', group: 'Engineering Sciences' }
+    ].map(t => Object.assign({}, t, { group: 'Engineering Sciences' })));
 
   if (window.MeslDiagrams && typeof window.MeslDiagrams.registerTopicVisuals === 'function') {
     window.MeslDiagrams.registerTopicVisuals({
@@ -39,7 +33,7 @@
     // ==================== STATICS & FRICTION (5 SLIDES) ====================
     {
       id: 'sci-force-x',
-      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-statics'], category: '2d', measure: 'length',
       title: 'Horizontal Force Component',
       latex: String.raw`F_x = F\cos\theta`,
       fallbackHtml: 'Fₓ = F cos θ',
@@ -49,7 +43,7 @@
     },
     {
       id: 'sci-force-y',
-      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-statics'], category: '2d', measure: 'length',
       title: 'Vertical Force Component',
       latex: String.raw`F_y = F\sin\theta`,
       fallbackHtml: 'Fᵧ = F sin θ',
@@ -59,7 +53,7 @@
     },
     {
       id: 'sci-force-res',
-      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-statics'], category: '2d', measure: 'length',
       title: 'Resultant Force Magnitude',
       latex: String.raw`R = \sqrt{(\Sigma F_x)^2 + (\Sigma F_y)^2}`,
       fallbackHtml: 'R = √[(ΣFₓ)² + (ΣFᵧ)²]',
@@ -69,7 +63,7 @@
     },
     {
       id: 'sci-friction-block',
-      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-statics'], category: '2d', measure: 'length',
       title: 'Dry Block Friction',
       latex: String.raw`F_r = fN`,
       fallbackHtml: 'F_r = f · N',
@@ -79,7 +73,7 @@
     },
     {
       id: 'sci-belt-friction',
-      subject: 'eng-sciences', topics: ['sci-statics'], category: '2d', measure: 'angle',
+      subject: 'math', topics: ['sci-statics'], category: '2d', measure: 'angle',
       title: 'Belt Friction Equation',
       latex: String.raw`\frac{F_1}{F_2} = e^{f\theta}`,
       fallbackHtml: 'F₁ / F₂ = e^(fθ)',
@@ -91,7 +85,7 @@
     // ==================== DYNAMICS & ENERGY (21 SLIDES) ====================
     {
       id: 'sci-rect-vf',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Rectilinear Velocity–Time',
       latex: String.raw`v_f = v_o \pm at`,
       fallbackHtml: 'v_f = v_o ± at',
@@ -101,7 +95,7 @@
     },
     {
       id: 'sci-rect-v2',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Rectilinear Velocity–Displacement',
       latex: String.raw`v_f^2 = v_o^2 \pm 2aS`,
       fallbackHtml: 'v_f² = v_o² ± 2aS',
@@ -111,7 +105,7 @@
     },
     {
       id: 'sci-rect-s',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Rectilinear Displacement–Time',
       latex: String.raw`S = v_o t \pm \frac{1}{2}at^2`,
       fallbackHtml: 'S = v_o t ± (1/2)at²',
@@ -121,7 +115,7 @@
     },
     {
       id: 'sci-circ-w',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'angle',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'angle',
       title: 'Rotational Angular Velocity',
       latex: String.raw`\omega_f = \omega_o \pm \alpha t`,
       fallbackHtml: 'ω_f = ω_o ± αt',
@@ -131,7 +125,7 @@
     },
     {
       id: 'sci-circ-v',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Tangential Rim Velocity',
       latex: String.raw`v = \pi DN`,
       fallbackHtml: 'v = πDN = 2πrN',
@@ -141,7 +135,7 @@
     },
     {
       id: 'sci-circ-an',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Normal (Centripetal) Acceleration',
       latex: String.raw`a_N = \frac{v^2}{r}`,
       fallbackHtml: 'a_N = v² / r',
@@ -151,7 +145,7 @@
     },
     {
       id: 'sci-proj-time',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Projectile Total Flight Time',
       latex: String.raw`T = \frac{2v_o\sin\theta}{g}`,
       fallbackHtml: 'T = 2 v_o sin θ / g',
@@ -161,7 +155,7 @@
     },
     {
       id: 'sci-proj-range',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Projectile Horizontal Range',
       latex: String.raw`R = \frac{v_o^2\sin 2\theta}{g}`,
       fallbackHtml: 'R = v_o² sin(2θ) / g',
@@ -171,7 +165,7 @@
     },
     {
       id: 'sci-proj-height',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Projectile Maximum Height',
       latex: String.raw`H = \frac{v_o^2\sin^2\theta}{2g}`,
       fallbackHtml: 'H = v_o² sin²θ / (2g)',
@@ -181,7 +175,7 @@
     },
     {
       id: 'sci-proj-traj',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Projectile Trajectory Equation',
       latex: String.raw`y = x\tan\theta - \frac{gx^2}{2v_o^2\cos^2\theta}`,
       fallbackHtml: 'y = x tan θ − g x² / (2 v_o² cos²θ)',
@@ -191,7 +185,7 @@
     },
     {
       id: 'sci-ref',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: "Newton's 2nd Law & Reverse Effective Force",
       latex: String.raw`F_R = \frac{W}{g}a`,
       fallbackHtml: 'F_R = m·a = (W / g)·a',
@@ -201,7 +195,7 @@
     },
     {
       id: 'sci-work',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'area',
       title: 'Mechanical Work',
       latex: String.raw`W = (F\cos\theta)S`,
       fallbackHtml: 'W = (F cos θ) · S',
@@ -211,7 +205,7 @@
     },
     {
       id: 'sci-pe',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'area',
       title: 'Gravitational Potential Energy',
       latex: String.raw`PE = mgh`,
       fallbackHtml: 'PE = m · g · h',
@@ -221,7 +215,7 @@
     },
     {
       id: 'sci-ke',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'area',
       title: 'Translational Kinetic Energy',
       latex: String.raw`KE = \frac{1}{2}mv^2`,
       fallbackHtml: 'KE = (1/2) m v²',
@@ -231,7 +225,7 @@
     },
     {
       id: 'sci-ke-rot',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'area',
       title: 'Rotational Kinetic Energy',
       latex: String.raw`KE_{\text{rot}} = \frac{1}{2}I\omega^2`,
       fallbackHtml: 'KE_rot = (1/2) I ω²',
@@ -241,7 +235,7 @@
     },
     {
       id: 'sci-power-rot',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'area',
       title: 'Rotating Shaft Power',
       latex: String.raw`P = 2\pi TN`,
       fallbackHtml: 'P = 2π T N',
@@ -251,7 +245,7 @@
     },
     {
       id: 'sci-impulse',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Impulse–Momentum Theorem',
       latex: String.raw`Ft = m(v_f - v_o)`,
       fallbackHtml: 'F · t = m(v_f − v_o)',
@@ -261,7 +255,7 @@
     },
     {
       id: 'sci-momentum',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Conservation of Linear Momentum',
       latex: String.raw`m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'`,
       fallbackHtml: 'm₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′',
@@ -271,7 +265,7 @@
     },
     {
       id: 'sci-restitution',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Coefficient of Restitution',
       latex: String.raw`e = \left|\frac{v_1' - v_2'}{v_1 - v_2}\right|`,
       fallbackHtml: 'e = |(v₁′ − v₂′) / (v₁ − v₂)|',
@@ -281,7 +275,7 @@
     },
     {
       id: 'sci-centrifugal',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: 'Centrifugal Force',
       latex: String.raw`F_c = \frac{mv^2}{r}`,
       fallbackHtml: 'F_c = mv² / r = Wv² / (gr)',
@@ -291,7 +285,7 @@
     },
     {
       id: 'sci-banking',
-      subject: 'eng-sciences', topics: ['sci-dynamics', 'sci-statics'], category: '2d', measure: 'angle',
+      subject: 'math', topics: ['sci-dynamics', 'sci-statics'], category: '2d', measure: 'angle',
       title: 'Banked Highway Curve (With Friction)',
       latex: String.raw`\frac{v^2}{gR} = \frac{\tan\theta + f}{1 - f\tan\theta}`,
       fallbackHtml: 'v² / (gR) = (tan θ + f) / (1 − f tan θ)',
@@ -303,7 +297,7 @@
     // ==================== THERMO & CIRCUITS (10 SLIDES) ====================
     {
       id: 'sci-specific-heat',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'Sensible Heat Transfer',
       latex: String.raw`Q = mc_p(t_2 - t_1)`,
       fallbackHtml: 'Q = m · c_p · (t₂ − t₁)',
@@ -313,7 +307,7 @@
     },
     {
       id: 'sci-latent-heat',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'Latent Heat of Phase Change',
       latex: String.raw`Q_L = mL`,
       fallbackHtml: 'Q_L = m · L',
@@ -323,7 +317,7 @@
     },
     {
       id: 'sci-thermal-lin',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Linear Thermal Expansion',
       latex: String.raw`\Delta L = k_L L_0(t_2 - t_1)`,
       fallbackHtml: 'ΔL = k_L · L₀ · (t₂ − t₁)',
@@ -333,7 +327,7 @@
     },
     {
       id: 'sci-thermal-vol',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'volume',
       title: 'Volumetric Thermal Expansion',
       latex: String.raw`\Delta V = k_V V_1(t_2 - t_1)`,
       fallbackHtml: 'ΔV = k_V · V₁ · (t₂ − t₁)',
@@ -343,7 +337,7 @@
     },
     {
       id: 'sci-ohms-law',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: "Ohm's Law",
       latex: String.raw`V = IR`,
       fallbackHtml: 'V = I · R',
@@ -353,7 +347,7 @@
     },
     {
       id: 'sci-elec-power',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'Electric Power',
       latex: String.raw`P = VI`,
       fallbackHtml: 'P = V · I = I²R = V²/R',
@@ -363,7 +357,7 @@
     },
     {
       id: 'sci-wire-res',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Conductor Wire Resistance',
       latex: String.raw`R = \rho\frac{L}{A}`,
       fallbackHtml: 'R = ρ · L / A',
@@ -373,7 +367,7 @@
     },
     {
       id: 'sci-circ-mils',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'Circular Mils Wire Area',
       latex: String.raw`A_{\text{CM}} = (1000\,d_{\text{in}})^2`,
       fallbackHtml: 'A_CM = (1000 · d_in)² = d_mils²',
@@ -383,7 +377,7 @@
     },
     {
       id: 'sci-res-series',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Series Resistance (and Inductance)',
       latex: String.raw`R_T = R_1 + R_2`,
       fallbackHtml: 'R_T = R₁ + R₂ (same rule for inductors L)',
@@ -393,7 +387,7 @@
     },
     {
       id: 'sci-res-parallel',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Parallel Resistance (and Inductance)',
       latex: String.raw`\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}`,
       fallbackHtml: '1/R_T = 1/R₁ + 1/R₂',
@@ -405,7 +399,7 @@
     // ==================== FLUIDS, BEAMS & SHOP (14 SLIDES) ====================
     {
       id: 'sci-press-head',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Hydrostatic Pressure & Head',
       latex: String.raw`P = \gamma h`,
       fallbackHtml: 'P = γ · h',
@@ -415,7 +409,7 @@
     },
     {
       id: 'sci-vel-head',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Torricelli Jet Velocity',
       latex: String.raw`v = \sqrt{2gh}`,
       fallbackHtml: 'v = √(2gh)',
@@ -425,7 +419,7 @@
     },
     {
       id: 'sci-flow-rate',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
       title: 'Volume Flow Rate (Discharge)',
       latex: String.raw`Q = C_d Av`,
       fallbackHtml: 'Q = C_d · A · v = ṁ / ρ',
@@ -435,7 +429,7 @@
     },
     {
       id: 'sci-jet-power',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
       title: 'Hydraulic Jet Power',
       latex: String.raw`P_{\text{jet}} = \gamma Qh`,
       fallbackHtml: 'P_jet = γ · Q · h',
@@ -445,7 +439,7 @@
     },
     {
       id: 'sci-boyle',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
       title: "Boyle's Law (Isothermal Underwater Gas)",
       latex: String.raw`P_1V_1 = P_2V_2`,
       fallbackHtml: 'P₁ V₁ = P₂ V₂ (T = const)',
@@ -455,7 +449,7 @@
     },
     {
       id: 'sci-combined-gas',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
       title: 'Combined Ideal Gas Law',
       latex: String.raw`\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}`,
       fallbackHtml: 'P₁V₁ / T₁ = P₂V₂ / T₂',
@@ -465,7 +459,7 @@
     },
     {
       id: 'sci-darcy',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Pipe Head Loss (Darcy–Weisbach)',
       latex: String.raw`h_L = \frac{fLv^2}{2gD}`,
       fallbackHtml: 'h_L = f L v² / (2gD)',
@@ -475,7 +469,7 @@
     },
     {
       id: 'sci-morse',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Pipe Head Loss (Morse / Fanning)',
       latex: String.raw`h_L = \frac{2fLv^2}{gD}`,
       fallbackHtml: 'h_L = 2 f L v² / (gD)',
@@ -485,7 +479,7 @@
     },
     {
       id: 'sci-continuity',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Fluid Continuity Equation',
       latex: String.raw`A_1v_1 = A_2v_2`,
       fallbackHtml: 'A₁ v₁ = A₂ v₂',
@@ -495,7 +489,7 @@
     },
     {
       id: 'sci-venturi',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Horizontal Venturi Meter',
       latex: String.raw`\frac{P_1 - P_2}{\gamma} = \frac{v_2^2 - v_1^2}{2g}`,
       fallbackHtml: '(P₁ − P₂) / γ = (v₂² − v₁²) / (2g)',
@@ -505,7 +499,7 @@
     },
     {
       id: 'sci-buoyancy',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
       title: 'Archimedes Principle (Buoyant Force)',
       latex: String.raw`F_b = \gamma V_d`,
       fallbackHtml: 'F_b = γ · V_d',
@@ -515,7 +509,7 @@
     },
     {
       id: 'sci-beam-ss-udl',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
       title: 'Simply Supported Beam Max Moment (UDL)',
       latex: String.raw`M_{\max} = \frac{wL^2}{8}`,
       fallbackHtml: 'M_max = wL² / 8 (Mid-span point load: PL / 4)',
@@ -525,7 +519,7 @@
     },
     {
       id: 'sci-beam-cant-udl',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'area',
       title: 'Cantilever Beam Max Moment (UDL)',
       latex: String.raw`M_{\max} = \frac{wL^2}{2}`,
       fallbackHtml: 'M_max = wL² / 2 (End point load: PL)',
@@ -535,7 +529,7 @@
     },
     {
       id: 'sci-milling-time',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Machine Shop Milling Time',
       latex: String.raw`t_{\text{mill}} = \frac{L}{Z \cdot N \cdot f}`,
       fallbackHtml: 't_mill = L / (Z · N · f)',

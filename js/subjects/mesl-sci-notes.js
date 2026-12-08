@@ -5,7 +5,7 @@
     // ==================== ELECTRICAL & AC CIRCUITS (9 SLIDES) ====================
     {
       id: 'sci-charge',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Electric Charge',
       latex: String.raw`Q = It`,
       fallbackHtml: 'Q = I · t',
@@ -15,7 +15,7 @@
     },
     {
       id: 'sci-capacitance',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Capacitance Definition',
       latex: String.raw`C = \frac{Q}{V}`,
       fallbackHtml: 'C = Q / V',
@@ -25,7 +25,7 @@
     },
     {
       id: 'sci-cap-series',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Series Capacitance',
       latex: String.raw`\frac{1}{C_T} = \frac{1}{C_1} + \frac{1}{C_2}`,
       fallbackHtml: '1/C_T = 1/C₁ + 1/C₂',
@@ -35,7 +35,7 @@
     },
     {
       id: 'sci-cap-parallel',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Parallel Capacitance',
       latex: String.raw`C_T = C_1 + C_2`,
       fallbackHtml: 'C_T = C₁ + C₂',
@@ -45,7 +45,7 @@
     },
     {
       id: 'sci-transformer-impedance',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'Transformer Reflected Impedance',
       latex: String.raw`Z_{\text{in}} = \left(\frac{N_p}{N_s}\right)^2 Z_L`,
       fallbackHtml: 'Z_in = (N_p / N_s)² · Z_L',
@@ -55,7 +55,7 @@
     },
     {
       id: 'sci-ac-rms',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'AC Sinusoidal RMS Current',
       latex: String.raw`I_{\text{rms}} = \frac{I_{\max}}{\sqrt{2}}`,
       fallbackHtml: 'I_rms = I_max / √2',
@@ -65,7 +65,7 @@
     },
     {
       id: 'sci-ac-power',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'area',
       title: 'AC Power Triangle (Apparent Power)',
       latex: String.raw`S = \sqrt{P^2 + Q^2}`,
       fallbackHtml: 'S = √(P² + Q²)',
@@ -75,7 +75,7 @@
     },
     {
       id: 'sci-ac-pf',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'angle',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'angle',
       title: 'AC Power Factor',
       latex: String.raw`\text{PF} = \cos\theta = \frac{P}{S}`,
       fallbackHtml: 'PF = cos θ = P / S = R / Z',
@@ -85,7 +85,7 @@
     },
     {
       id: 'sci-ac-impedance',
-      subject: 'eng-sciences', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-thermo-ee'], category: '2d', measure: 'length',
       title: 'AC Impedance Triangle',
       latex: String.raw`Z = \sqrt{R^2 + X^2}`,
       fallbackHtml: 'Z = √(R² + X²)',
@@ -97,7 +97,7 @@
     // ==================== GRAVITATION (1 SLIDE) ====================
     {
       id: 'sci-gravitation',
-      subject: 'eng-sciences', topics: ['sci-dynamics'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-dynamics'], category: '2d', measure: 'length',
       title: "Newton's Law of Universal Gravitation",
       latex: String.raw`g = G\frac{M}{R^2}`,
       fallbackHtml: 'g = G · M / R²',
@@ -109,7 +109,7 @@
     // ==================== HYDROSTATICS & BERNOULLI (9 SLIDES) ====================
     {
       id: 'sci-hydro-force',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Hydrostatic Force on Submerged Plane',
       latex: String.raw`F = \gamma\bar{h}A`,
       fallbackHtml: 'F = γ · h̄ · A',
@@ -119,7 +119,7 @@
     },
     {
       id: 'sci-hydro-cp',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Center of Pressure Depth',
       latex: String.raw`h_p = \bar{h} + \frac{I_g}{A\bar{h}}`,
       fallbackHtml: 'h_p = h̄ + I_g / (A h̄)',
@@ -129,7 +129,7 @@
     },
     {
       id: 'sci-hydro-curved-v',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'volume',
       title: 'Curved Surface Vertical Hydrostatic Force',
       latex: String.raw`F_{cy} = \gamma V`,
       fallbackHtml: 'F_cy = γ · V (real or imaginary volume)',
@@ -139,7 +139,7 @@
     },
     {
       id: 'sci-hydro-curved-r',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Curved Surface Resultant Force',
       latex: String.raw`F_c = \sqrt{F_{cx}^2 + F_{cy}^2}`,
       fallbackHtml: 'F_c = √(F_cx² + F_cy²)',
@@ -149,7 +149,7 @@
     },
     {
       id: 'sci-ig-rect',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
       title: 'Moment of Inertia (Rectangle)',
       latex: String.raw`I_g = \frac{bh^3}{12}`,
       fallbackHtml: 'I_g = b h³ / 12',
@@ -159,7 +159,7 @@
     },
     {
       id: 'sci-ig-tri',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
       title: 'Moment of Inertia (Triangle)',
       latex: String.raw`I_g = \frac{bh^3}{36}`,
       fallbackHtml: 'I_g = b h³ / 36 (centroid ȳ = h / 3 from base)',
@@ -169,7 +169,7 @@
     },
     {
       id: 'sci-ig-circle',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
+      subject: 'math', topics: ['sci-fluids-shop', 'sci-statics'], category: '2d', measure: 'area',
       title: 'Moment of Inertia (Circle)',
       latex: String.raw`I_g = \frac{\pi D^4}{64}`,
       fallbackHtml: 'I_g = π D⁴ / 64 = π r⁴ / 4',
@@ -179,7 +179,7 @@
     },
     {
       id: 'sci-bernoulli',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Bernoulli Energy Equation',
       latex: String.raw`\frac{P_1}{\gamma} + \frac{v_1^2}{2g} + z_1 = \frac{P_2}{\gamma} + \frac{v_2^2}{2g} + z_2 + H_L`,
       fallbackHtml: 'P₁/γ + v₁²/(2g) + z₁ = P₂/γ + v₂²/(2g) + z₂ + H_L',
@@ -189,7 +189,7 @@
     },
     {
       id: 'sci-pitot',
-      subject: 'eng-sciences', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Pitot Tube Velocity Head',
       latex: String.raw`h = \frac{v^2}{2g}`,
       fallbackHtml: 'h = v² / (2g)',

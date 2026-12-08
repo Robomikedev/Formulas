@@ -4,7 +4,7 @@
   // Active Subject: Mathematics (MESL Core + Geometry & Mensuration)
   window.FormulaRegistry.registerSubject({
     id: 'math',
-    name: 'Mathematics',
+    name: 'Math',
     shortName: 'Math',
     status: 'active',
     topics: [
@@ -27,27 +27,6 @@
   });
 
   // MESL Subject Slots (Eng Econ activates Step 3, Eng Sciences activates Step 4)
-  window.FormulaRegistry.registerSubject({
-    id: 'eng-econ',
-    name: 'Engineering Economics',
-    shortName: 'Eng Econ',
-    status: 'planned',
-    topics: []
-  });
-  window.FormulaRegistry.registerSubject({
-    id: 'eng-sciences',
-    name: 'Engineering Sciences',
-    shortName: 'Eng Sciences',
-    status: 'planned',
-    topics: []
-  });
-  window.FormulaRegistry.registerSubject({
-    id: 'machine-design',
-    name: 'Machine Design',
-    shortName: 'Machine Design',
-    status: 'planned',
-    topics: []
-  });
 
   // Per-formula topic tags & shaded measure type:
   // measure: 'area' | 'perimeter' | 'length' | 'angle' | 'volume' | 'surface-area' | 'lateral-area'
@@ -111,5 +90,21 @@
     'ellipsoid-vol':        { subject: 'math', topics: ['solids-general'],       measure: 'volume' },
     'prismoidal':           { subject: 'math', topics: ['solids-general'],       measure: 'volume' },
     'pappus-guldinus':      { subject: 'math', topics: ['solids-general'],       measure: 'volume' }
+  });
+
+  window.FormulaRegistry.registerSubject({
+    id: 'machine-design',
+    name: 'Machine Design',
+    shortName: 'Machine Design',
+    status: 'active',
+    topics: []
+  });
+
+  window.FormulaRegistry.registerSubject({
+    id: 'power-plant',
+    name: 'Power Plant',
+    shortName: 'Power Plant',
+    status: 'active',
+    topics: []
   });
 })();

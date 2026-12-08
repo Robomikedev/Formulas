@@ -1686,8 +1686,8 @@ function updateMeasurePill(slide) {
     : (slide.category === '3d' ? '3D Solids' : '2D Geometry');
   const subColors = {
     'math': dark ? '#E87452' : '#D45432',
-    'eng-econ': dark ? '#5AC18E' : '#2B7A57',
-    'eng-sciences': dark ? '#E6B14A' : '#B87B14'
+    'machine-design': dark ? '#5AC18E' : '#2B7A57',
+    'power-plant': dark ? '#E6B14A' : '#B87B14'
   };
   measureLabel.textContent = topicLabel;
   measureSwatch.style.backgroundColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
@@ -1785,10 +1785,7 @@ const FORMULA_TO_PROB_TOPICS = {
   'sci-fluids-shop': ['Thermo & Fluids']
 };
 
-const SUBJECT_TO_PROB_TOPICS = {
-  'eng-econ':     ['Eng Econ'],
-  'eng-sciences': ['Physics & EE', 'Thermo & Fluids']
-};
+const SUBJECT_TO_PROB_TOPICS = {};
 
 function getMatchingProblems(scope = 'selected') {
   if (!window.FormulaRegistry) return [];
@@ -2204,6 +2201,17 @@ function buildHomeGrid() {
   });
 
   const topics = window.FormulaRegistry.getTopics(activeSubject);
+  if (topics.length === 0) {
+    const subObj = window.FormulaRegistry.getSubject(activeSubject);
+    const subName = subObj ? subObj.name : activeSubject;
+    homeTopicGroups.innerHTML = `
+      <div class="nb-well p-6 text-center space-y-1">
+        <p class="text-sm font-bold">No ${subName} formulas yet</p>
+        <p class="text-xs nb-muted">Subcategories and formulas added to ${subName} will appear here.</p>
+      </div>
+    `;
+    return;
+  }
   const grouped = new Map();
   topics.forEach(t => {
     const g = t.group === '2D Plane Geometry' ? '2D' : t.group === '3D Solid Mensuration' ? '3D' : (t.group || 'Topics');
@@ -4250,7 +4258,8 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   if (lastSavedSession) {
-    const savedSub = lastSavedSession.subject;
+    const rawSub = lastSavedSession.subject;
+    const savedSub = (rawSub === 'eng-econ' || rawSub === 'eng-sciences') ? 'math' : rawSub;
     const subDef = (savedSub && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(savedSub) : null;
     if (subDef && subDef.status === 'active') {
       activeSubject = subDef.id;

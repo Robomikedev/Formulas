@@ -238,8 +238,8 @@ window.FormulaDrill = (() => {
       : (slide.category === '3d' ? '3D Solids' : '2D Geometry');
     const subColors = {
       'math': dark ? '#E87452' : '#D45432',
-      'eng-econ': dark ? '#5AC18E' : '#2B7A57',
-      'eng-sciences': dark ? '#E6B14A' : '#B87B14'
+      'machine-design': dark ? '#5AC18E' : '#2B7A57',
+      'power-plant': dark ? '#E6B14A' : '#B87B14'
     };
     measureLabelEl.textContent = topicLabel;
     measureSwatchEl.style.backgroundColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');

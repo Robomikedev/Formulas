@@ -1,18 +1,12 @@
 (() => {
   if (!window.FormulaRegistry || !window.MeslData) return;
 
-  window.FormulaRegistry.registerSubject({
-    id: 'eng-econ',
-    name: 'Engineering Economics',
-    shortName: 'Eng Econ',
-    status: 'active',
-    topics: [
-      { id: 'econ-interest',     name: 'Interest & Discount',  group: 'Time Value of Money' },
-      { id: 'econ-annuities',    name: 'Annuities & Gradient', group: 'Time Value of Money' },
-      { id: 'econ-depreciation', name: 'Depreciation',         group: 'Depreciation & Evaluation' },
-      { id: 'econ-eval',         name: 'Bonds & Evaluation',   group: 'Depreciation & Evaluation' }
-    ]
-  });
+  window.FormulaRegistry.addTopics('math', [
+      { id: 'econ-interest',     name: 'Interest & Discount',  group: 'Engineering Economics' },
+      { id: 'econ-annuities',    name: 'Annuities & Gradient', group: 'Engineering Economics' },
+      { id: 'econ-depreciation', name: 'Depreciation',         group: 'Engineering Economics' },
+      { id: 'econ-eval',         name: 'Bonds & Evaluation',   group: 'Engineering Economics' }
+    ].map(t => Object.assign({}, t, { group: 'Engineering Economics' })));
 
   if (window.MeslDiagrams && typeof window.MeslDiagrams.registerTopicVisuals === 'function') {
     window.MeslDiagrams.registerTopicVisuals({
@@ -39,7 +33,7 @@
     // ==================== INTEREST & DISCOUNT (11 SLIDES) ====================
     {
       id: 'econ-simple-interest',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Simple Interest',
       latex: String.raw`I = Pin`,
       fallbackHtml: 'I = P · i · n',
@@ -49,7 +43,7 @@
     },
     {
       id: 'econ-simple-future',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Simple Interest Future Worth',
       latex: String.raw`F = P(1 + in)`,
       fallbackHtml: 'F = P(1 + i n)',
@@ -59,7 +53,7 @@
     },
     {
       id: 'econ-discount-amt',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Bank Discount Amount',
       latex: String.raw`D = O - A`,
       fallbackHtml: 'D = O − A',
@@ -69,7 +63,7 @@
     },
     {
       id: 'econ-discount-rate',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Rate of Bank Discount',
       latex: String.raw`d = \frac{O - A}{O}`,
       fallbackHtml: 'd = (O − A) / O',
@@ -79,7 +73,7 @@
     },
     {
       id: 'econ-compound-future',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Compound Interest (Future Worth)',
       latex: String.raw`F = P(1 + i)^n`,
       fallbackHtml: 'F = P(1 + i)ⁿ',
@@ -89,7 +83,7 @@
     },
     {
       id: 'econ-compound-present',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Compound Interest (Present Worth)',
       latex: String.raw`P = F(1 + i)^{-n}`,
       fallbackHtml: 'P = F(1 + i)⁻ⁿ',
@@ -99,7 +93,7 @@
     },
     {
       id: 'econ-effective-rate',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Effective Annual Interest Rate',
       latex: String.raw`i_e = \left(1 + \frac{i_n}{m}\right)^m - 1`,
       fallbackHtml: 'i_e = (1 + i_n / m)ᵐ − 1',
@@ -109,7 +103,7 @@
     },
     {
       id: 'econ-continuous-future',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Continuous Compounding (Future Worth)',
       latex: String.raw`F = Pe^{in}`,
       fallbackHtml: 'F = P · e^(in)',
@@ -119,7 +113,7 @@
     },
     {
       id: 'econ-continuous-eff',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Continuous Effective Interest Rate',
       latex: String.raw`i_e = e^i - 1`,
       fallbackHtml: 'i_e = eⁱ − 1',
@@ -129,7 +123,7 @@
     },
     {
       id: 'econ-decreasing-value',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Decreasing Value & Purchasing Power',
       latex: String.raw`F = P(1 - i)^n`,
       fallbackHtml: 'F = P(1 − i)ⁿ',
@@ -139,7 +133,7 @@
     },
     {
       id: 'econ-breakeven',
-      subject: 'eng-econ', topics: ['econ-interest'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-interest'], category: '2d', measure: 'length',
       title: 'Break-Even Point Equation',
       latex: String.raw`I = VC + FC`,
       fallbackHtml: 'Income = Variable Cost + Fixed Cost',
@@ -151,7 +145,7 @@
     // ==================== ANNUITIES & GRADIENT (9 SLIDES) ====================
     {
       id: 'econ-ord-annuity-p',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Ordinary Annuity (Present Worth)',
       latex: String.raw`P = R\left[\frac{(1+i)^n - 1}{(1+i)^n i}\right]`,
       fallbackHtml: 'P = R[(1+i)ⁿ − 1] / [(1+i)ⁿ i]',
@@ -161,7 +155,7 @@
     },
     {
       id: 'econ-ord-annuity-f',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Ordinary Annuity (Future Worth)',
       latex: String.raw`F = R\left[\frac{(1+i)^n - 1}{i}\right]`,
       fallbackHtml: 'F = R[(1+i)ⁿ − 1] / i',
@@ -171,7 +165,7 @@
     },
     {
       id: 'econ-cont-annuity-p',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Continuous-Compounding Annuity (Present)',
       latex: String.raw`P = R\left[\frac{1 - e^{-in}}{e^i - 1}\right]`,
       fallbackHtml: 'P = R(1 − e⁻ⁱⁿ) / (eⁱ − 1)',
@@ -181,7 +175,7 @@
     },
     {
       id: 'econ-cont-annuity-f',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Continuous-Compounding Annuity (Future)',
       latex: String.raw`F = R\left[\frac{e^{in} - 1}{e^i - 1}\right]`,
       fallbackHtml: 'F = R(eⁱⁿ − 1) / (eⁱ − 1)',
@@ -191,7 +185,7 @@
     },
     {
       id: 'econ-deferred-annuity',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Deferred Annuity Present Worth',
       latex: String.raw`P = \frac{P_1}{(1 + i)^k}`,
       fallbackHtml: 'P = P₁ / (1 + i)ᵏ',
@@ -201,7 +195,7 @@
     },
     {
       id: 'econ-annuity-due-p',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Annuity Due (Present Worth)',
       latex: String.raw`P_{\text{due}} = P_{\text{ord}}(1 + i)`,
       fallbackHtml: 'P_due = P_ord · (1 + i)',
@@ -211,7 +205,7 @@
     },
     {
       id: 'econ-annuity-due-f',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Annuity Due (Future Worth)',
       latex: String.raw`F_{\text{due}} = F_{\text{ord}}(1 + i)`,
       fallbackHtml: 'F_due = F_ord · (1 + i)',
@@ -221,7 +215,7 @@
     },
     {
       id: 'econ-perpetuity',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Perpetuity (Infinite Annuity)',
       latex: String.raw`P = \frac{R}{i}`,
       fallbackHtml: 'P = R / i',
@@ -231,7 +225,7 @@
     },
     {
       id: 'econ-uniform-gradient',
-      subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Uniform Arithmetic Gradient (Present Worth)',
       latex: String.raw`P = \sum_{x=1}^{n}\frac{A \pm G(x - 1)}{(1 + i)^x}`,
       fallbackHtml: 'P = Σ [A ± G(x − 1)] / (1 + i)ˣ',
@@ -243,7 +237,7 @@
     // ==================== DEPRECIATION (9 SLIDES) ====================
     {
       id: 'econ-dep-sl',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'Straight-Line Annual Depreciation',
       latex: String.raw`D = \frac{FC - SV}{n}`,
       fallbackHtml: 'D = (FC − SV) / n',
@@ -253,7 +247,7 @@
     },
     {
       id: 'econ-book-value',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'Asset Book Value at Year m',
       latex: String.raw`BV_m = FC - D_T`,
       fallbackHtml: 'BV_m = FC − D_T',
@@ -263,7 +257,7 @@
     },
     {
       id: 'econ-dep-sf',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'Sinking Fund Annual Depreciation',
       latex: String.raw`D = \frac{(FC - SV)i}{(1 + i)^n - 1}`,
       fallbackHtml: 'D = (FC − SV)i / [(1 + i)ⁿ − 1]',
@@ -273,7 +267,7 @@
     },
     {
       id: 'econ-dep-db-rate',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'Declining Balance Rate (Matheson)',
       latex: String.raw`k = 1 - \sqrt[n]{\frac{SV}{FC}}`,
       fallbackHtml: 'k = 1 − (SV / FC)^(1/n)',
@@ -283,7 +277,7 @@
     },
     {
       id: 'econ-dep-db-bv',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'Declining Balance Book Value',
       latex: String.raw`BV_m = FC(1 - k)^m`,
       fallbackHtml: 'BV_m = FC(1 − k)ᵐ',
@@ -293,7 +287,7 @@
     },
     {
       id: 'econ-dep-soyd-sum',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: "Sum-of-the-Years'-Digits Denominator",
       latex: String.raw`\text{SOYD} = \frac{n(n + 1)}{2}`,
       fallbackHtml: 'SOYD = n(n + 1) / 2',
@@ -303,7 +297,7 @@
     },
     {
       id: 'econ-dep-soyd-dm',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'SOYD Annual Depreciation (Year m)',
       latex: String.raw`D_m = (FC - SV)\left(\frac{n - m + 1}{\text{SOYD}}\right)`,
       fallbackHtml: 'D_m = (FC − SV)(n − m + 1) / SOYD',
@@ -313,7 +307,7 @@
     },
     {
       id: 'econ-dep-macrs-y1',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'MACRS Year 1 Depreciation',
       latex: String.raw`D_1 = \frac{FC}{n}`,
       fallbackHtml: 'D₁ = FC / n',
@@ -323,7 +317,7 @@
     },
     {
       id: 'econ-dep-macrs-ym',
-      subject: 'eng-econ', topics: ['econ-depreciation'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-depreciation'], category: '2d', measure: 'length',
       title: 'MACRS Subsequent Year Depreciation',
       latex: String.raw`D_m = \frac{2}{n}\,BV_{m-1}`,
       fallbackHtml: 'D_m = (2 / n) · BV_(m−1)',
@@ -335,7 +329,7 @@
     // ==================== BONDS & EVALUATION (7 SLIDES) ====================
     {
       id: 'econ-capital-recovery',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Capital Recovery (Annual Equivalent)',
       latex: String.raw`CR = \frac{(FC - SV)i}{(1 + i)^n - 1} + FC(i)`,
       fallbackHtml: 'CR = (FC − SV)i / [(1 + i)ⁿ − 1] + FC(i)',
@@ -345,7 +339,7 @@
     },
     {
       id: 'econ-capitalized-cost',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Capitalized Cost (Infinite Life)',
       latex: String.raw`CC_\infty = FC + \frac{OM}{i}`,
       fallbackHtml: 'CC∞ = FC + OM / i',
@@ -355,7 +349,7 @@
     },
     {
       id: 'econ-bond-div',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Periodic Bond Dividend',
       latex: String.raw`A = Fr`,
       fallbackHtml: 'A = F · r',
@@ -365,7 +359,7 @@
     },
     {
       id: 'econ-bond-value',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Bond Valuation (Purchase Price)',
       latex: String.raw`P = A\left[\frac{(1+i)^n - 1}{(1+i)^n i}\right] + \frac{C}{(1 + i)^n}`,
       fallbackHtml: 'P = A[(1+i)ⁿ − 1]/[(1+i)ⁿ i] + C/(1+i)ⁿ',
@@ -375,7 +369,7 @@
     },
     {
       id: 'econ-annual-cost',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Annual Cost Comparison',
       latex: String.raw`AC = D + FC(i) + OM`,
       fallbackHtml: 'AC = Dep. + FC(i) + OM',
@@ -385,7 +379,7 @@
     },
     {
       id: 'econ-bc-ratio',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Benefit–Cost Ratio',
       latex: String.raw`\frac{B}{C} = \frac{B - OM}{C_{\text{ann}}}`,
       fallbackHtml: 'B / C = (B − OM) / C_ann',
@@ -395,7 +389,7 @@
     },
     {
       id: 'econ-payback',
-      subject: 'eng-econ', topics: ['econ-eval'], category: '2d', measure: 'length',
+      subject: 'math', topics: ['econ-eval'], category: '2d', measure: 'length',
       title: 'Simple Payback Period',
       latex: String.raw`n_{\text{pb}} = \frac{FC}{\text{Net Annual Inflow}}`,
       fallbackHtml: 'Payback = FC / Net Annual Inflow',

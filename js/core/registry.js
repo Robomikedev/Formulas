@@ -70,6 +70,19 @@ window.FormulaRegistry = (() => {
     invalidateIndexes();
   }
 
+  function addTopics(subjectId, topicList) {
+    const sub = subjectMap.get(subjectId);
+    if (!sub || !Array.isArray(topicList)) return;
+    if (!Array.isArray(sub.topics)) sub.topics = [];
+    topicList.forEach((t) => {
+      if (!t || !t.id) return;
+      const idx = sub.topics.findIndex(x => x.id === t.id);
+      if (idx >= 0) sub.topics[idx] = t;
+      else sub.topics.push(t);
+    });
+    invalidateIndexes();
+  }
+
   function registerMeta(metaById) {
     if (!metaById) return;
     Object.entries(metaById).forEach(([id, meta]) => {
@@ -195,6 +208,7 @@ window.FormulaRegistry = (() => {
 
   return {
     registerSubject,
+    addTopics,
     registerMeta,
     registerFormulas,
     registerProblems,
