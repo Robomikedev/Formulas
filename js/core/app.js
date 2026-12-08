@@ -1574,16 +1574,18 @@ let homeProbTopic = 'all';     // 'all' | topic key
 let homeProbQuery = '';
 let homeProbShuffle = false;
 
-if (window.MeslData && typeof window.MeslData.getSlides === 'function') {
-  const _existingSlideIds = new Set(ALL_SLIDES.map(s => s.id));
-  const _meslSlides = window.MeslData.getSlides();
-  _meslSlides.forEach(s => { if (!_existingSlideIds.has(s.id)) ALL_SLIDES.push(s); });
-  if (window.FormulaRegistry) window.FormulaRegistry.registerFormulas(_meslSlides);
+const LEGACY_SLIDE_ID_MAP = {
+  'trig-sine-law': 'law-of-sines',
+  'trig-cosine-law': 'law-of-cosines'
+};
+
+function getAllFormulas() {
+  return window.FormulaRegistry ? window.FormulaRegistry.getFormulas() : ALL_SLIDES;
 }
 
 let activeSubject = 'math';
 let selectedTopics = []; // empty = all topics in activeSubject
-let filteredSlides = [...ALL_SLIDES];
+let filteredSlides = getAllFormulas();
 let currentIndex = 0;
 
 let studyMode = false;
@@ -1596,7 +1598,7 @@ let draftSetTopic = 'all';
 let draftSetCount = '20';           // '10' | '20' | '30' | '50' | 'all'
 let draftSetMode = 'quiz';          // 'quiz' | 'practice'
 let draftSetShuffle = true;
-let baseDeckCount = ALL_SLIDES.length;
+let baseDeckCount = filteredSlides.length;
 let shuffleMode = false;
 let activeDetailTab = 'vars';
 
@@ -2003,7 +2005,7 @@ function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, doS
 }
 
 function getValidSlideIdSet() {
-  return new Set(ALL_SLIDES.map(s => s.id));
+  return new Set(getAllFormulas().map(s => s.id));
 }
 
 function loadMasteredIds() {
@@ -2013,9 +2015,10 @@ function loadMasteredIds() {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
         const validIds = getValidSlideIdSet();
-        const cleaned = parsed.filter(id => validIds.has(id));
+        const migrated = parsed.map(id => LEGACY_SLIDE_ID_MAP[id] || id);
+        const cleaned = [...new Set(migrated.filter(id => validIds.has(id)))];
         masteredIds = new Set(cleaned);
-        if (cleaned.length !== parsed.length) saveMasteredIds();
+        if (cleaned.length !== parsed.length || cleaned.some((id, i) => id !== parsed[i])) saveMasteredIds();
       }
     }
   } catch (e) {}
@@ -2563,7 +2566,12 @@ function showHomeView() {
   closeViewDoneModal();
   try {
     const rawSession = localStorage.getItem('formulas-session');
-    if (rawSession) lastSavedSession = JSON.parse(rawSession);
+    if (rawSession) {
+      lastSavedSession = JSON.parse(rawSession);
+      if (lastSavedSession && lastSavedSession.slideId && LEGACY_SLIDE_ID_MAP[lastSavedSession.slideId]) {
+        lastSavedSession.slideId = LEGACY_SLIDE_ID_MAP[lastSavedSession.slideId];
+      }
+    }
   } catch (e) {}
   syncHeaderForScreen();
   renderHomeView();
@@ -3123,7 +3131,7 @@ function slideMatchesQuery(item, q) {
 
 function getOverviewMatches() {
   const q = overviewQuery.trim().toLowerCase();
-  return ALL_SLIDES.filter((item) => {
+  return getAllFormulas().filter((item) => {
     if (overviewFilter === '2d' && item.category !== '2d') return false;
     if (overviewFilter === '3d' && item.category !== '3d') return false;
     return slideMatchesQuery(item, q);
@@ -3222,6 +3230,7 @@ function renderOverviewContent() {
   }
 
   updateOverviewToolbarUI();
+  const allList = getAllFormulas();
   const matches = getOverviewMatches();
   const currentSlideId = filteredSlides[currentIndex]?.id;
 
@@ -3249,7 +3258,7 @@ function renderOverviewContent() {
         <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-2.5">${group.label} (${group.items.length})</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           ${group.items.map(item => {
-            const globalNum = ALL_SLIDES.indexOf(item) + 1;
+            const globalNum = allList.indexOf(item) + 1;
             const isActive = item.id === currentSlideId;
             return `
               <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
@@ -3275,7 +3284,7 @@ function renderOverviewContent() {
       <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-3">${group.label} (${group.items.length})</h4>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${group.items.map(item => {
-          const globalNum = ALL_SLIDES.indexOf(item) + 1;
+          const globalNum = allList.indexOf(item) + 1;
           const badgeClass = item.category === '2d' ? 'nb-badge-2d' : 'nb-badge-3d';
           const legendHtml = item.legend.map(([sym, desc]) =>
             `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${desc}</span></span>`
@@ -4095,7 +4104,7 @@ window.addEventListener('resize', () => {
 });
 
 window.AppBridge = {
-  getAllSlides: () => ALL_SLIDES,
+  getAllSlides: getAllFormulas,
   get2DSVG,
   Engine3D,
   haptic,

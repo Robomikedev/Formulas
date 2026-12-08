@@ -61,8 +61,8 @@
     'pythagorean':          { subject: 'math', topics: ['triangles'],            measure: 'length' },
     'triangle-inradius':    { subject: 'math', topics: ['triangles', 'circles'], measure: 'length' },
     'triangle-circumradius':{ subject: 'math', topics: ['triangles', 'circles'], measure: 'length' },
-    'law-of-sines':         { subject: 'math', topics: ['triangles'],            measure: 'length' },
-    'law-of-cosines':       { subject: 'math', topics: ['triangles'],            measure: 'length' },
+    'law-of-sines':         { subject: 'math', topics: ['triangles', 'trigonometry'],            measure: 'length' },
+    'law-of-cosines':       { subject: 'math', topics: ['triangles', 'trigonometry'],            measure: 'length' },
 
     'rectangle':            { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },
     'square':               { subject: 'math', topics: ['quadrilaterals'],       measure: 'area' },

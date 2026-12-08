@@ -190,11 +190,11 @@ window.ExtraSlides = (() => {
       },
       'law-of-sines': {
         intuition: 'Every side divided by the sine of its opposite angle equals the diameter 2R of the triangle\'s circumcircle.',
-        trap: 'In the SSA (ambiguous) case, sin(180 - theta) = sin(theta) can yield two valid triangles—always test the obtuse supplement.'
+        trap: 'Never use Law of Sines to find the largest angle first (sin⁻¹ cannot return obtuse angles > 90°). In the SSA case, always test the supplement (180° − θ).'
       },
       'law-of-cosines': {
         intuition: 'A generalized Pythagorean theorem: when C = 90 degrees, cos(90) = 0 and the -2ab cos C term vanishes.',
-        trap: 'Watch the minus sign: when C is obtuse (> 90 deg), cos C is negative, making c^2 larger than a^2 + b^2.',
+        trap: 'Use Law of Cosines first for SSS/SAS (the largest angle is always opposite the longest side). When C > 90°, cos C is negative so c² > a² + b².',
         alts: [
           {
             label: 'Solve for Angle',

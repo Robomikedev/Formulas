@@ -360,26 +360,6 @@
       intuition: 'Quantity changes at a rate proportional to its current amount, producing constant percentage change per equal time interval.'
     },
     {
-      id: 'trig-sine-law',
-      subject: 'math', topics: ['trigonometry', 'triangles'], category: '2d', measure: 'length',
-      title: 'Law of Sines (Oblique Triangle)',
-      latex: String.raw`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R,\qquad A + B + C = 180^\circ`,
-      fallbackHtml: 'a / sin A = b / sin B = c / sin C',
-      legend: [['a, b, c', 'side lengths opposite angles A, B, C'], ['R', 'circumradius of the triangle']],
-      trap: 'Never use Law of Sines to find the largest angle first (sin⁻¹ cannot return obtuse angles > 90°); use Law of Cosines for SSS or SAS.',
-      intuition: 'Every side of a triangle scales in exact proportion to the sine of its opposite angle.'
-    },
-    {
-      id: 'trig-cosine-law',
-      subject: 'math', topics: ['trigonometry', 'triangles'], category: '2d', measure: 'length',
-      title: 'Law of Cosines (Oblique Triangle)',
-      latex: String.raw`c^2 = a^2 + b^2 - 2ab\cos C`,
-      fallbackHtml: 'c² = a² + b² − 2ab cos C',
-      legend: [['a, b', 'two known sides enclosing angle C'], ['c', 'side opposite angle C']],
-      trap: 'The maximum angle is always opposite the longest side and minimum angle opposite the shortest side; cos C is negative for obtuse C (> 90°).',
-      intuition: 'Generalizes the Pythagorean theorem to any oblique triangle by subtracting the cosine correction term 2ab cos C.'
-    },
-    {
       id: 'trig-pyth-ident',
       subject: 'math', topics: ['trigonometry'], category: '2d', measure: 'angle',
       title: 'Pythagorean & Cofunction Identities',
@@ -859,22 +839,6 @@
         mono(360, 148, 'Exponential Decay (k < 0)', p.accent, 13)
       );
     },
-
-    'trig-sine-law': (p, { hid, wrap, math }) => wrap(
-      `<polygon points="104,324 494,324 238,94" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.5" stroke-linejoin="round"/>` +
-      math(86, 336, 'A', p.accent, 22) + math(512, 336, 'B', p.sage, 22) + math(238, 78, 'C', p.ochre, 22) +
-      math(386, 198, 'a', p.accent, 22) + math(150, 202, 'b', p.sage, 22) + math(300, 354, 'c', p.ochre, 22)
-    ),
-
-    'trig-cosine-law': (p, { hid, wrap, math }) => wrap(
-      `<polygon points="116,324 484,324 220,104" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-       <line x1="220" y1="104" x2="484" y2="324" stroke="${p.accent}" stroke-width="3.4"/>
-       <path d="M 176,324 A 60,60 0 0 0 144,276" fill="none" stroke="${p.sage}" stroke-width="2.6"/>` +
-      math(188, 306, 'C', p.sage, 20) +
-      math(148, 206, 'a', p.stroke, 22) +
-      math(300, 354, 'b', p.stroke, 22) +
-      math(376, 198, 'c', p.accent, 23)
-    ),
 
     'trig-pyth-ident': (p, { wrap, axes, math, mono }) => {
       const cx = 300, cy = 210, R = 122, a = 0.68;

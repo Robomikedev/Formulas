@@ -6,20 +6,47 @@ window.FormulaRegistry = (() => {
   const problems = [];
   const metaOverrides = new Map();
 
-  // Cached lookup indexes (invalidated automatically on registration)
+  // Cached lookup indexes ordered by Subject -> Topic grid order (auto-invalidated on registration)
+  let sortedAll = null;
   let bySubject = null;
   let bySubjectTopic = null;
 
   function invalidateIndexes() {
+    sortedAll = null;
     bySubject = null;
     bySubjectTopic = null;
   }
 
   function ensureIndexes() {
-    if (bySubject && bySubjectTopic) return;
+    if (sortedAll && bySubject && bySubjectTopic) return;
     bySubject = new Map();
     bySubjectTopic = new Map();
-    for (const f of formulas) {
+
+    const subOrder = new Map(subjects.map((s, i) => [s.id, i]));
+    const topicOrderBySub = new Map();
+    subjects.forEach(s => {
+      topicOrderBySub.set(s.id, new Map((s.topics || []).map((t, i) => [t.id, i])));
+    });
+
+    const rankOf = (f) => {
+      const sub = f.subject || 'math';
+      const sRank = subOrder.has(sub) ? subOrder.get(sub) : 999;
+      const tMap = topicOrderBySub.get(sub);
+      let tRank = 999;
+      if (tMap && Array.isArray(f.topics)) {
+        for (const t of f.topics) {
+          if (tMap.has(t)) tRank = Math.min(tRank, tMap.get(t));
+        }
+      }
+      return sRank * 10000 + tRank;
+    };
+
+    sortedAll = formulas
+      .map((f, idx) => ({ f, idx, rank: rankOf(f) }))
+      .sort((a, b) => (a.rank - b.rank) || (a.idx - b.idx))
+      .map(x => x.f);
+
+    for (const f of sortedAll) {
       const sub = f.subject || 'math';
       if (!bySubject.has(sub)) bySubject.set(sub, []);
       bySubject.get(sub).push(f);
@@ -40,6 +67,7 @@ window.FormulaRegistry = (() => {
       if (idx >= 0) subjects[idx] = subjectDef;
     }
     subjectMap.set(subjectDef.id, subjectDef);
+    invalidateIndexes();
   }
 
   function registerMeta(metaById) {
@@ -125,7 +153,8 @@ window.FormulaRegistry = (() => {
       return (bySubjectTopic.get(`${subjectId}:${topics[0]}`) || []).slice();
     }
 
-    const base = hasSubject ? (bySubject.get(subjectId) || []) : formulas;
+    if (!hasIds && !hasSubject && !hasTopics) return sortedAll.slice();
+    const base = hasSubject ? (bySubject.get(subjectId) || []) : sortedAll;
     const idSet = hasIds ? new Set(ids) : null;
     const topicSet = hasTopics ? new Set(topics) : null;
 
