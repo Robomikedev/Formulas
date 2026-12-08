@@ -346,6 +346,8 @@
             </div>
           </div>
 
+          <div id="altFormBar" class="hidden flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Formula Forms"></div>
+
           <div id="detailCard" class="nb-card w-full overflow-hidden">
             <div id="detailSheetHead" class="detail-sheet-head">
               <span class="detail-sheet-grabber" aria-hidden="true"></span>
@@ -584,9 +586,7 @@
           <input id="overviewSearchInput" type="search" placeholder="Search..." autocomplete="off" class="nb-input w-full h-9 pl-9 pr-3 text-xs sm:text-sm" />
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap">
-          <button type="button" data-ov-filter="all" class="ov-filter-btn alt-tab is-active">All</button>
-          <button type="button" data-ov-filter="2d" class="ov-filter-btn alt-tab">2D</button>
-          <button type="button" data-ov-filter="3d" class="ov-filter-btn alt-tab">3D</button>
+          <div id="overviewFilterChips" class="flex items-center gap-1.5 flex-wrap"></div>
           <span id="overviewResultCount" class="text-[11px] font-semibold nb-muted pl-1 tabular-nums">—</span>
         </div>
       </div>

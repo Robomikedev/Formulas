@@ -1601,6 +1601,7 @@ let draftSetShuffle = true;
 let baseDeckCount = filteredSlides.length;
 let shuffleMode = false;
 let activeDetailTab = 'vars';
+let activeAltIndex = -1; // -1 = primary form, >= 0 = meta.alts index
 
 // DOM Elements
 const svgContainer = document.getElementById('svgContainer');
@@ -1638,6 +1639,7 @@ function updateMeasurePill(slide) {
 const slideTitle = document.getElementById('slideTitle');
 const formulaBox = document.getElementById('formulaBox');
 const formulaOutput = document.getElementById('formulaOutput');
+const altFormBar = document.getElementById('altFormBar');
 const breakdownStrip = document.getElementById('breakdownStrip');
 const breakdownOutput = document.getElementById('breakdownOutput');
 const variableLegend = document.getElementById('variableLegend');
@@ -2623,6 +2625,51 @@ function getSlideMeta(slide) {
   return (window.SLIDE_NOTES && slide && window.SLIDE_NOTES[slide.id]) ? window.SLIDE_NOTES[slide.id] : null;
 }
 
+function getActiveAlt(slide) {
+  const meta = getSlideMeta(slide);
+  if (!meta || !Array.isArray(meta.alts) || activeAltIndex < 0) return null;
+  return meta.alts[activeAltIndex] || null;
+}
+
+function renderAltForms(slide) {
+  if (!altFormBar) return;
+  const meta = getSlideMeta(slide);
+  const alts = (meta && Array.isArray(meta.alts)) ? meta.alts : [];
+  const masked = studyMode && !isFormulaRevealed;
+
+  if (!slide || alts.length === 0 || masked) {
+    altFormBar.classList.add('hidden');
+    altFormBar.innerHTML = '';
+    return;
+  }
+
+  if (activeAltIndex >= alts.length) activeAltIndex = -1;
+
+  const pills = [
+    { idx: -1, label: 'Standard' },
+    ...alts.map((a, i) => ({ idx: i, label: a.label }))
+  ];
+
+  altFormBar.classList.remove('hidden');
+  altFormBar.innerHTML = pills.map(p => {
+    const on = p.idx === activeAltIndex;
+    return `<button type="button" data-alt-idx="${p.idx}" class="alt-tab ${on ? 'is-active' : ''}" role="tab" aria-selected="${on}">${p.label}</button>`;
+  }).join('');
+
+  altFormBar.querySelectorAll('[data-alt-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextIdx = Number(btn.dataset.altIdx);
+      if (nextIdx === activeAltIndex) return;
+      activeAltIndex = nextIdx;
+      clearSpotlight(true);
+      renderAltForms(slide);
+      renderMath(slide);
+      renderLegend(slide);
+      renderBreakdown(slide);
+    });
+  });
+}
+
 function fitMathToBox(boxEl, innerEl) {
   if (!boxEl || !innerEl || boxEl.classList.contains('hidden')) return;
   const target = innerEl.querySelector('.katex') || innerEl.querySelector('.math-fallback') || innerEl;
@@ -2658,9 +2705,12 @@ function fitAllMath() {
 
 function renderMath(slide) {
   if (!slide) return;
+  const alt = getActiveAlt(slide);
+  const tex = alt ? alt.latex : slide.latex;
+  const fb = (alt && alt.fallbackHtml) ? alt.fallbackHtml : slide.fallbackHtml;
   if (window.katex && typeof window.katex.render === 'function') {
     try {
-      window.katex.render(slide.latex, formulaOutput, {
+      window.katex.render(tex, formulaOutput, {
         displayMode: true,
         throwOnError: false
       });
@@ -2670,7 +2720,7 @@ function renderMath(slide) {
       return;
     } catch (err) {}
   }
-  formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
+  formulaOutput.innerHTML = `<div class="math-fallback">${fb}</div>`;
   if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
   fitAllMath();
 }
@@ -2684,7 +2734,8 @@ function renderBreakdown(slide) {
     return;
   }
 
-  const bd = window.FormulaBreakdowns.get(slide.id, null);
+  const alt = getActiveAlt(slide);
+  const bd = window.FormulaBreakdowns.get(slide.id, alt ? alt.label : null);
   if (!bd) {
     breakdownStrip.classList.add('hidden');
     breakdownOutput.innerHTML = '';
@@ -2728,10 +2779,21 @@ function applySvgSpotlight(container, slideId) {
   });
 }
 
+function getSlideLegendEntries(slide) {
+  const base = (slide && Array.isArray(slide.legend)) ? slide.legend.slice() : [];
+  const alt = getActiveAlt(slide);
+  if (alt && Array.isArray(alt.extraLegend)) {
+    const existing = new Set(base.map(([s]) => normalizeVarKey(s)));
+    alt.extraLegend.forEach((pair) => {
+      if (!existing.has(normalizeVarKey(pair[0]))) base.push(pair);
+    });
+  }
+  return base;
+}
+
 function getFormulaVarKeys(slide) {
   const set = new Set();
-  if (!slide || !Array.isArray(slide.legend)) return set;
-  slide.legend.forEach(([sym]) => {
+  getSlideLegendEntries(slide).forEach(([sym]) => {
     parseLegendKeys(sym).forEach(k => set.add(k));
   });
   return set;
@@ -2806,7 +2868,7 @@ function refreshSpotlightUI() {
 }
 function renderLegend(slide) {
   const hasSpot = spotlightVars.size > 0;
-  variableLegend.innerHTML = slide.legend
+  variableLegend.innerHTML = getSlideLegendEntries(slide)
     .map(([sym, desc]) => {
       const keys = parseLegendKeys(sym);
       const isActive = hasSpot && keys.length > 0 && keys.some(k => spotlightVars.has(k));
@@ -2883,6 +2945,7 @@ function renderSlideNotes(slide) {
     guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
   }
 
+  renderAltForms(slide);
   renderBreakdown(slide);
 
   if (window.FormulaCalc) {
@@ -3024,6 +3087,7 @@ function markGotIt() {
 
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
+  activeAltIndex = -1;
   clearSpotlight(true);
   closeDetailSheet();
   const slide = filteredSlides[currentIndex];
@@ -3104,27 +3168,58 @@ const overviewModal = document.getElementById('overviewModal');
 const overviewContent = document.getElementById('overviewContent');
 const overviewModalTitle = document.getElementById('overviewModalTitle');
 const overviewSearchInput = document.getElementById('overviewSearchInput');
+const overviewFilterChips = document.getElementById('overviewFilterChips');
 const overviewResultCount = document.getElementById('overviewResultCount');
 const printSheetBtn = document.getElementById('printSheetBtn');
 
 let overviewMode = 'index';
-let overviewFilter = 'all';
+let overviewFilter = 'all'; // 'all' | subjectId ('math' | 'eng-econ' | 'eng-sciences') | '3d'
 let overviewQuery = '';
 let qsObserver = null;
 
+function buildOverviewFilters() {
+  if (!overviewFilterChips) return;
+  const activeSubs = window.FormulaRegistry
+    ? window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned')
+    : [];
+  const items = [
+    { id: 'all', label: 'All' },
+    ...activeSubs.map(s => ({ id: s.id, label: s.shortName })),
+    { id: '3d', label: '3D' }
+  ];
+  const validIds = new Set(items.map(x => x.id));
+  if (!validIds.has(overviewFilter)) overviewFilter = 'all';
+
+  overviewFilterChips.innerHTML = items.map(it =>
+    `<button type="button" data-ov-filter="${it.id}" class="ov-filter-btn alt-tab ${it.id === overviewFilter ? 'is-active' : ''}">${it.label}</button>`
+  ).join('');
+
+  overviewFilterChips.querySelectorAll('.ov-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      overviewFilter = btn.dataset.ovFilter;
+      renderOverviewContent();
+    });
+  });
+}
+
 function slideMatchesQuery(item, q) {
   if (!q) return true;
+  const sub = window.FormulaRegistry ? window.FormulaRegistry.getSubject(item.subject || 'math') : null;
   const topicNames = (item.topics || []).map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t).join(' ');
   const hay = [
     item.title,
+    sub ? `${sub.name} ${sub.shortName}` : '',
     topicNames,
-    item.category === '2d' ? '2d plane geometry' : '3d solid mensuration volume',
-    item.legend.map(([s, d]) => `${s} ${d}`).join(' ')
+    item.category === '3d' ? '3d solid mensuration volume' : '2d',
+    (item.legend || []).map(([s, d]) => `${s} ${d}`).join(' ')
   ];
+  if (item.intuition) hay.push(item.intuition);
+  if (item.trap) hay.push(item.trap);
   const meta = window.SLIDE_NOTES && window.SLIDE_NOTES[item.id];
   if (meta) {
     if (meta.intuition) hay.push(meta.intuition);
     if (meta.trap) hay.push(meta.trap);
+    if (Array.isArray(meta.alts)) hay.push(meta.alts.map(a => a.label).join(' '));
   }
   return hay.join(' ').toLowerCase().includes(q);
 }
@@ -3132,10 +3227,48 @@ function slideMatchesQuery(item, q) {
 function getOverviewMatches() {
   const q = overviewQuery.trim().toLowerCase();
   return getAllFormulas().filter((item) => {
-    if (overviewFilter === '2d' && item.category !== '2d') return false;
-    if (overviewFilter === '3d' && item.category !== '3d') return false;
+    if (overviewFilter === '3d') {
+      if (item.category !== '3d') return false;
+    } else if (overviewFilter !== 'all') {
+      if ((item.subject || 'math') !== overviewFilter) return false;
+    }
     return slideMatchesQuery(item, q);
   });
+}
+
+function buildOverviewGroups(matches) {
+  if (!window.FormulaRegistry) {
+    return [{ label: 'Formulas', items: matches }];
+  }
+
+  // Filter = All -> Group by Active Subject
+  if (overviewFilter === 'all') {
+    const subs = window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned');
+    const buckets = new Map(subs.map(s => [s.id, { label: s.name, items: [] }]));
+    matches.forEach(item => {
+      const sid = item.subject || 'math';
+      if (!buckets.has(sid)) buckets.set(sid, { label: sid, items: [] });
+      buckets.get(sid).items.push(item);
+    });
+    return [...buckets.values()].filter(g => g.items.length > 0);
+  }
+
+  // Filter = Specific Subject or 3D -> Group by canonical Topic (each formula placed once in its primary topic)
+  const topicSourceSub = overviewFilter === '3d' ? 'math' : overviewFilter;
+  const topics = window.FormulaRegistry.getTopics(topicSourceSub);
+  const buckets = new Map(topics.map(t => [t.id, { label: t.name, items: [] }]));
+  const topicIds = new Set(topics.map(t => t.id));
+  const other = { label: 'Other', items: [] };
+
+  matches.forEach(item => {
+    const primary = (item.topics || []).find(t => topicIds.has(t));
+    if (primary && buckets.has(primary)) buckets.get(primary).items.push(item);
+    else other.items.push(item);
+  });
+
+  const out = [...buckets.values()].filter(g => g.items.length > 0);
+  if (other.items.length > 0) out.push(other);
+  return out;
 }
 
 function jumpToSlideById(targetId) {
@@ -3167,13 +3300,15 @@ function updateOverviewToolbarUI() {
     overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Index';
   }
 
-
   document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.ovMode === overviewMode);
   });
-  document.querySelectorAll('.ov-filter-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.ovFilter === overviewFilter);
-  });
+  if (overviewFilterChips) {
+    if (!overviewFilterChips.children.length) buildOverviewFilters();
+    overviewFilterChips.querySelectorAll('.ov-filter-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.ovFilter === overviewFilter);
+    });
+  }
 
   if (printSheetBtn) {
     const showPrint = overviewMode === 'sheet';
@@ -3186,7 +3321,7 @@ function hydrateQuickSheetCard(card) {
   if (!card || card.dataset.qsReady === '1') return;
   card.dataset.qsReady = '1';
   const id = card.dataset.jump;
-  const item = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : ALL_SLIDES.find(s => s.id === id);
+  const item = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : getAllFormulas().find(s => s.id === id);
   if (!item) return;
 
   const formulaEl = card.querySelector('[data-qs-formula]');
@@ -3247,10 +3382,7 @@ function renderOverviewContent() {
     return;
   }
 
-  const groups = [
-    { label: '2D', items: matches.filter(s => s.category === '2d') },
-    { label: '3D', items: matches.filter(s => s.category === '3d') }
-  ].filter(g => g.items.length > 0);
+  const groups = buildOverviewGroups(matches);
 
   if (overviewMode === 'index') {
     overviewContent.innerHTML = groups.map(group => `
@@ -3260,11 +3392,17 @@ function renderOverviewContent() {
           ${group.items.map(item => {
             const globalNum = allList.indexOf(item) + 1;
             const isActive = item.id === currentSlideId;
+            const topicLbl = (item.topics && item.topics[0] && window.FormulaRegistry)
+              ? window.FormulaRegistry.getTopicLabel(item.topics[0])
+              : '';
+            const showTopic = overviewFilter === 'all' && topicLbl;
             return `
               <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
                 <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-                <span class="text-xs sm:text-sm font-semibold truncate flex-1">${item.title}</span>
-                
+                <div class="min-w-0 flex-1">
+                  <span class="block text-xs sm:text-sm font-semibold truncate">${item.title}</span>
+                  ${showTopic ? `<span class="block text-[10px] font-mono nb-muted truncate">${topicLbl}</span>` : ''}
+                </div>
               </button>
             `;
           }).join('')}
@@ -3285,8 +3423,15 @@ function renderOverviewContent() {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${group.items.map(item => {
           const globalNum = allList.indexOf(item) + 1;
-          const badgeClass = item.category === '2d' ? 'nb-badge-2d' : 'nb-badge-3d';
-          const legendHtml = item.legend.map(([sym, desc]) =>
+          const badgeClass = item.category === '3d' ? 'nb-badge-3d' : 'nb-badge-2d';
+          const badgeText = item.category === '3d'
+            ? '3D'
+            : ((item.topics && item.topics[0] && window.FormulaRegistry)
+              ? window.FormulaRegistry.getTopicLabel(item.topics[0])
+              : '2D');
+          const meta = getSlideMeta(item);
+          const altCount = (meta && Array.isArray(meta.alts)) ? meta.alts.length : 0;
+          const legendHtml = (item.legend || []).map(([sym, desc]) =>
             `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${desc}</span></span>`
           ).join('');
 
@@ -3295,10 +3440,11 @@ function renderOverviewContent() {
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-                  <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${item.category}</span>
+                  <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${badgeText}</span>
                   <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
                 </div>
-                              </div>
+                ${altCount > 0 ? `<span class="text-[10px] font-mono font-bold nb-muted shrink-0">+${altCount} alt</span>` : ''}
+              </div>
               <div class="flex items-center gap-3">
                 <div data-qs-thumb class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden"></div>
                 <div class="flex-1 min-w-0 flex flex-col gap-1.5">
@@ -3337,6 +3483,7 @@ function openOverview(mode = null, focusSearch = false) {
   if (mode === 'index' || mode === 'sheet') {
     overviewMode = mode;
   }
+  buildOverviewFilters();
   overviewModal.classList.remove('hidden');
   overviewModal.classList.add('flex');
   renderOverviewContent();
@@ -3682,13 +3829,6 @@ document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
   });
 });
 
-document.querySelectorAll('.ov-filter-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    overviewFilter = btn.dataset.ovFilter;
-    renderOverviewContent();
-  });
-});
-
 if (overviewSearchInput) {
   let searchDebounce = null;
   overviewSearchInput.addEventListener('input', (e) => {
@@ -3775,6 +3915,19 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     toggleStudyMode();
 
+  } else if ((e.key === 'a' || e.key === 'A') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const slide = filteredSlides[currentIndex];
+    const meta = getSlideMeta(slide);
+    if (slide && meta && Array.isArray(meta.alts) && meta.alts.length > 0 && !(studyMode && !isFormulaRevealed)) {
+      e.preventDefault();
+      activeAltIndex = activeAltIndex + 1 >= meta.alts.length ? -1 : activeAltIndex + 1;
+      clearSpotlight(true);
+      renderAltForms(slide);
+      renderMath(slide);
+      renderLegend(slide);
+      renderBreakdown(slide);
+    }
+    return;
   } else if (e.key === 'd' || e.key === 'D') {
     e.preventDefault();
     if (isDetailSheetOpen()) closeDetailSheet();
