@@ -209,7 +209,7 @@
        <line x1="300" y1="122" x2="384" y2="122" stroke="${p.sage}" stroke-width="2.6"/>` +
       math(342, 112, 'r', p.sage, 20) +
       math(408, 212, 'h', p.accent, 22) +
-      mono(300, 356, 'Closed Cylinder (2 Lids) · Min Surface Area', p.muted, 12.5)
+      mono(300, 356, 'Closed Cylinder (2 Lids) | Min Surface Area', p.muted, 12.5)
     ),
 
     'opt-cyl-open': (p, { wrap, math, mono }) => wrap(
@@ -222,7 +222,7 @@
        <line x1="300" y1="290" x2="384" y2="290" stroke="${p.accent}" stroke-width="2.6"/>` +
       math(342, 278, 'r', p.accent, 20) +
       math(408, 244, 'h', p.sage, 22) +
-      mono(300, 356, 'Open-Top Cylinder (No Top Lid) · Min Surface Area', p.muted, 12.5)
+      mono(300, 356, 'Open-Top Cylinder (No Top Lid) | Min Surface Area', p.muted, 12.5)
     ),
 
     'ic-shell-method': (p, { hid, wrap, axes, arrow, mono }) => wrap(

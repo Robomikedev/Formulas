@@ -95,7 +95,7 @@
       title: 'Rectilinear Velocity–Time',
       latex: String.raw`v_f = v_o \pm at`,
       fallbackHtml: 'v_f = v_o ± at',
-      legend: [['v_o, v_f', 'initial and final velocities'], ['a (or g)', 'constant acceleration (g = 9.81 m/s² or 32.2 ft/s²)'], ['±', '+ accelerating (speeding up / falling) · − decelerating (braking / rising)']],
+      legend: [['v_o, v_f', 'initial and final velocities'], ['a (or g)', 'constant acceleration (g = 9.81 m/s² or 32.2 ft/s²)'], ['±', '+ accelerating (speeding up / falling) | − decelerating (braking / rising)']],
       trap: 'Use − when decelerating or rising upward against gravity (v_f = 0 at peak height).',
       intuition: 'Constant acceleration adds (or removes) velocity linearly with elapsed time t.'
     },
@@ -105,7 +105,7 @@
       title: 'Rectilinear Velocity–Displacement',
       latex: String.raw`v_f^2 = v_o^2 \pm 2aS`,
       fallbackHtml: 'v_f² = v_o² ± 2aS',
-      legend: [['S', 'linear displacement along motion path'], ['a (or g)', 'constant acceleration'], ['±', '+ accelerating (aids motion) · − decelerating (opposes motion)']],
+      legend: [['S', 'linear displacement along motion path'], ['a (or g)', 'constant acceleration'], ['±', '+ accelerating (aids motion) | − decelerating (opposes motion)']],
       trap: 'Time-independent kinematic equation—ideal whenever elapsed time t is neither given nor requested.',
       intuition: 'Directly reflects Work–Energy: multiplying by ½m converts this into ΔKE = F·S.'
     },
@@ -115,7 +115,7 @@
       title: 'Rectilinear Displacement–Time',
       latex: String.raw`S = v_o t \pm \frac{1}{2}at^2`,
       fallbackHtml: 'S = v_o t ± (1/2)at²',
-      legend: [['S', 'displacement during time interval t'], ['v_o, a', 'initial velocity and constant acceleration'], ['±', '+ accelerating along v₀ · − decelerating against v₀']],
+      legend: [['S', 'displacement during time interval t'], ['v_o, a', 'initial velocity and constant acceleration'], ['±', '+ accelerating along v₀ | − decelerating against v₀']],
       trap: 'Match length and time units strictly (m/s with s, or ft/s with s).',
       intuition: 'Equals the trapezoid area under a linear velocity–time graph.'
     },
@@ -125,7 +125,7 @@
       title: 'Rotational Angular Velocity',
       latex: String.raw`\omega_f = \omega_o \pm \alpha t`,
       fallbackHtml: 'ω_f = ω_o ± αt',
-      legend: [['ω_o, ω_f', 'initial and final angular velocities (rad/s or rev/s)'], ['α', 'constant angular acceleration'], ['±', '+ angular acceleration (spinning up) · − angular deceleration (slowing down)']],
+      legend: [['ω_o, ω_f', 'initial and final angular velocities (rad/s or rev/s)'], ['α', 'constant angular acceleration'], ['±', '+ angular acceleration (spinning up) | − angular deceleration (slowing down)']],
       trap: 'Never mix rpm with seconds—divide rpm by 60 for rev/s, or multiply by 2π/60 for rad/s.',
       intuition: 'Mirrors rectilinear v_f = v_o ± at 1-to-1 in rotational coordinates.'
     },
@@ -285,7 +285,7 @@
       title: 'Centrifugal Force',
       latex: String.raw`F_c = \frac{mv^2}{r}`,
       fallbackHtml: 'F_c = mv² / r = Wv² / (gr)',
-      legend: [['m, v, r', 'mass, tangential speed, and turn radius'], ['Vertical loop', 'T_top = F_c − W (min at v = √gr) · T_bot = F_c + W']],
+      legend: [['m, v, r', 'mass, tangential speed, and turn radius'], ['Vertical loop', 'T_top = F_c − W (min at v = √gr) | T_bot = F_c + W']],
       trap: 'At the top of a vertical loop, gravity aids inward pull so tension is F_c − W; at the bottom it is F_c + W.',
       intuition: 'Inward centripetal force required to bend mass m continuously along radius r.'
     },
@@ -295,7 +295,7 @@
       title: 'Banked Highway Curve (With Friction)',
       latex: String.raw`\frac{v^2}{gR} = \frac{\tan\theta + f}{1 - f\tan\theta}`,
       fallbackHtml: 'v² / (gR) = (tan θ + f) / (1 − f tan θ)',
-      legend: [['θ', 'road superelevation (banking) angle'], ['f', 'side-thrust friction coefficient (f = 0 for ideal bank: tan θ = v²/gR)'], ['R', 'horizontal curve radius']],
+      legend: [['θ', 'road superelevation (banking) angle'], ['f', 'side-thrust friction coefficient (f = 0 for ideal bank → tan θ = v²/gR)'], ['R', 'horizontal curve radius']],
       trap: 'Equivalent to tan(θ + φ) = v²/(gR) where tan φ = f. For an unbanked flat curve (θ = 0), f = v²/(gR).',
       intuition: 'Tilting the road aims part of the normal force inward to supply centripetal force.'
     },
@@ -307,7 +307,7 @@
       title: 'Sensible Heat Transfer',
       latex: String.raw`Q = mc_p(t_2 - t_1)`,
       fallbackHtml: 'Q = m · c_p · (t₂ − t₁)',
-      legend: [['m, c_p', 'mass and specific heat (water: 4.187 kJ/kg·K = 1 Btu/lb·°R)'], ['Calorimetry', 'Q_gain = Q_loss → m₁c_p1(t_e − t₁) = m₂c_p2(t₂ − t_e)']],
+      legend: [['m, c_p', 'mass and specific heat (water → 4.187 kJ/kg·K = 1 Btu/lb·°R)'], ['Calorimetry', 'Q_gain = Q_loss → m₁c_p1(t_e − t₁) = m₂c_p2(t₂ − t_e)']],
       trap: 'Always write Δt as (higher − lower) on both sides of a calorimetry mixture balance.',
       intuition: 'Sensible heat raises temperature without changing phase.'
     },
@@ -409,7 +409,7 @@
       title: 'Hydrostatic Pressure & Head',
       latex: String.raw`P = \gamma h`,
       fallbackHtml: 'P = γ · h',
-      legend: [['γ (w)', 'specific weight = SG × γ_water (water: 9.81 kN/m³ = 62.4 lb/ft³)'], ['h', 'vertical depth / pressure head']],
+      legend: [['γ (w)', 'specific weight = SG × γ_water (water → 9.81 kN/m³ = 62.4 lb/ft³)'], ['h', 'vertical depth / pressure head']],
       trap: 'Using γ = 9.81 kN/m³ with h in meters gives pressure P directly in kPa.',
       intuition: 'Static fluid pressure equals the weight of a unit-area fluid column of height h.'
     },
@@ -509,7 +509,7 @@
       title: 'Archimedes Principle (Buoyant Force)',
       latex: String.raw`F_b = \gamma V_d`,
       fallbackHtml: 'F_b = γ · V_d',
-      legend: [['γ', 'specific weight of displaced fluid (SG_F × γ_water)'], ['V_d', 'displaced (submerged) volume (Floating: W = F_b; Submerged: W = R + F_b)']],
+      legend: [['γ', 'specific weight of displaced fluid (SG_F × γ_water)'], ['V_d', 'displaced (submerged) volume (Floating → W = F_b; Submerged → W = R + F_b)']],
       trap: 'For a floating body, submerged fraction V_d/V_o equals SG_object / SG_fluid directly.',
       intuition: 'Upward buoyant force always equals the weight of the fluid displaced by the submerged volume.'
     },
@@ -529,7 +529,7 @@
       title: 'Cantilever Beam Max Moment (UDL)',
       latex: String.raw`M_{\max} = \frac{wL^2}{2}`,
       fallbackHtml: 'M_max = wL² / 2 (End point load: PL)',
-      legend: [['w, L', 'uniform distributed load and cantilever span length'], ['End load', 'M_max = PL at fixed wall (mid-span load: PL/2)']],
+      legend: [['w, L', 'uniform distributed load and cantilever span length'], ['End load', 'M_max = PL at fixed wall (mid-span load → PL/2)']],
       trap: 'Notice the 4× ratio: a cantilever under UDL carries wL²/2—four times a simply supported beam (wL²/8)!',
       intuition: 'Total load wL acts at midpoint L/2 from the fixed wall, creating wall moment (wL)(L/2) = wL²/2.'
     },
@@ -539,7 +539,7 @@
       title: 'Machine Shop Milling Time',
       latex: String.raw`t_{\text{mill}} = \frac{L}{Z \cdot N \cdot f}`,
       fallbackHtml: 't_mill = L / (Z · N · f)',
-      legend: [['L', 'total cut length'], ['Z, N, f', 'cutter teeth Z, spindle speed N (rpm), and feed per tooth f (hacksaw: Z = 1)']],
+      legend: [['L', 'total cut length'], ['Z, N, f', 'cutter teeth Z, spindle speed N (rpm), and feed per tooth f (hacksaw → Z = 1)']],
       trap: 'Keep length units consistent between L and feed f; a hacksaw makes 1 cutting stroke per revolution (t = L/(Nf)).',
       intuition: 'Divides total cut length by the linear table feed rate (Z·N·f).'
     }
@@ -607,7 +607,7 @@
       `<line x1="104" y1="236" x2="466" y2="112" stroke="${p.accent}" stroke-width="3.2"/>
        <circle cx="104" cy="236" r="5" fill="${p.stroke}"/><circle cx="466" cy="112" r="5.5" fill="${p.accent}"/>` +
       mono(94, 240, 'v₀', p.stroke, 13.5, 'end') + mono(476, 116, 'v_f', p.accent, 13.5, 'start') + mono(284, 152, 'slope = a', p.accent, 13) +
-      mono(300, 386, '+ : accelerating  ·  − : decelerating', p.muted, 12)
+      mono(300, 386, '+ → accelerating  |  − → decelerating', p.muted, 12)
     ),
 
     'sci-rect-v2': (p, { wrap, arrow, mono }) => wrap(
@@ -616,7 +616,7 @@
        <rect x="436" y="182" width="68" height="54" rx="6" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>` +
       arrow(176, 209, 424, 209, 'a', 2.8) +
       mono(130, 166, 'v₀', p.stroke, 14) + mono(470, 166, 'v_f', p.accent, 14) + mono(300, 194, 'Accel a over S', p.accent, 13) +
-      mono(300, 336, '+ : accelerating (aids v₀)  ·  − : decelerating (opposes v₀)', p.muted, 12)
+      mono(300, 336, '+ → accelerating (aids v₀)  |  − → decelerating (opposes v₀)', p.muted, 12)
     ),
 
     'sci-rect-s': (p, { hid, wrap, axes, mono }) => wrap(
@@ -624,14 +624,14 @@
       axes(104, 320, 74, 524, 68, 348, 't', 'v') +
       `<line x1="104" y1="232" x2="466" y2="112" stroke="${p.accent}" stroke-width="2.8"/>` +
       mono(290, 256, 'Area = Displacement S', p.accent, 14) + mono(466, 344, 't', p.stroke, 13.5) +
-      mono(300, 386, '+ : accelerating along v₀  ·  − : decelerating against v₀', p.muted, 12)
+      mono(300, 386, '+ → accelerating along v₀  |  − → decelerating against v₀', p.muted, 12)
     ),
 
     'sci-circ-w': (p, { wrap, mono }) => wrap(
       `<circle cx="300" cy="204" r="98" fill="none" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 5"/>
        <path d="M 300,88 A 116,116 0 0 1 416,204" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-circ-w-a)"/>` +
       mono(300, 208, 'ω₀ → ω_f', p.accent, 16) + mono(422, 122, 'α (rad/s²)', p.sage, 13.5, 'start') +
-      mono(300, 368, '+ : speeding up (+α)  ·  − : slowing down (−α)', p.muted, 12)
+      mono(300, 368, '+ → speeding up (+α)  |  − → slowing down (−α)', p.muted, 12)
     ),
 
     'sci-circ-v': (p, { wrap, arrow, mono }) => wrap(
@@ -639,7 +639,7 @@
        <line x1="184" y1="214" x2="376" y2="214" stroke="${p.sage}" stroke-width="2.4" stroke-dasharray="6 4"/>
        <circle cx="280" cy="118" r="7" fill="${p.accent}"/>` +
       arrow(288, 118, 434, 118, 'a', 3.2) +
-      mono(444, 122, 'Tangential v', p.accent, 13.5, 'start') + mono(280, 238, 'Diameter D · Speed N', p.sage, 12.5)
+      mono(444, 122, 'Tangential v', p.accent, 13.5, 'start') + mono(280, 238, 'Diameter D | Speed N', p.sage, 12.5)
     ),
 
     'sci-circ-an': (p, { wrap, arrow, math, mono }) => wrap(
@@ -728,7 +728,7 @@
     'sci-power-rot': (p, { wrap, mono }) => wrap(
       `<rect x="136" y="176" width="328" height="56" rx="28" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
        <path d="M 300,144 A 60,60 0 0 1 300,264" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-power-rot-a)"/>` +
-      mono(300, 122, 'Torque T · Speed N', p.accent, 14) + mono(300, 316, 'Transmitted Shaft Power P', p.stroke, 13.5)
+      mono(300, 122, 'Torque T | Speed N', p.accent, 14) + mono(300, 316, 'Transmitted Shaft Power P', p.stroke, 13.5)
     ),
 
     'sci-impulse': flowCard(['Force F × Time t', 'Impulse'], '=', ['m(v_f − v_o)', 'Change in p'], 'Impulse equals change in linear momentum'),
@@ -749,7 +749,7 @@
       mono(146, 256, "v₁'", p.accent, 13.5) + mono(454, 256, "v₂'", p.sage, 13.5)
     ),
 
-    'sci-restitution': flowCard(['Approach Speed', '|v₁ − v₂|'], 'ratio e', ['Separation Speed', "|v₁' − v₂'|"], 'e = 1 (Elastic) · e = 0 (Plastic / coupled)', 'sage'),
+    'sci-restitution': flowCard(['Approach Speed', '|v₁ − v₂|'], 'ratio e', ['Separation Speed', "|v₁' − v₂'|"], 'e = 1 (Elastic) | e = 0 (Plastic / coupled)', 'sage'),
 
     'sci-centrifugal': (p, { wrap, arrow, mono }) => wrap(
       `<circle cx="300" cy="204" r="92" fill="none" stroke="${p.stroke}" stroke-width="2.2" stroke-dasharray="6 5"/>
@@ -809,7 +809,7 @@
     'sci-wire-res': (p, { wrap, mono }) => wrap(
       `<rect x="116" y="164" width="340" height="80" rx="40" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
        <ellipse cx="456" cy="204" rx="18" ry="40" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
-      mono(280, 209, 'Length L · Resistivity ρ', p.stroke, 13.5) + mono(486, 209, 'Area A', p.sage, 13.5, 'start')
+      mono(280, 209, 'Length L | Resistivity ρ', p.stroke, 13.5) + mono(486, 209, 'Area A', p.sage, 13.5, 'start')
     ),
 
     'sci-circ-mils': (p, { hid, wrap, mono }) => wrap(
@@ -822,7 +822,7 @@
       `<line x1="88" y1="200" x2="512" y2="200" stroke="${p.stroke}" stroke-width="2.6"/>` +
       box(156, 174, 108, 52, 'R₁', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
       box(336, 174, 108, 52, 'R₂', { fill: p.accentSoft, border: p.accent, color: p.accent }) +
-      mono(300, 114, 'SERIES RESISTANCE', p.stroke, 14) + mono(300, 296, 'Same Current I · Voltages add', p.muted, 13)
+      mono(300, 114, 'SERIES RESISTANCE', p.stroke, 14) + mono(300, 296, 'Same Current I | Voltages add', p.muted, 13)
     ),
 
     'sci-res-parallel': (p, { wrap, box, mono }) => wrap(
@@ -834,7 +834,7 @@
        <line x1="174" y1="266" x2="426" y2="266" stroke="${p.stroke}" stroke-width="2.2"/>` +
       box(246, 118, 108, 48, 'R₁', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
       box(246, 242, 108, 48, 'R₂', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
-      mono(300, 344, 'PARALLEL RESISTANCE · Same Voltage V · Currents add', p.muted, 12.5)
+      mono(300, 344, 'PARALLEL RESISTANCE | Same Voltage V | Currents add', p.muted, 12.5)
     ),
 
     'sci-press-head': (p, { wrap, arrow, math, mono }) => wrap(
@@ -863,8 +863,8 @@
        <circle cx="300" cy="294" r="11" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2"/>
        <circle cx="300" cy="156" r="28" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.4"/>` +
       arrow(140, 126, 140, 322, 'k', 2.2) + math(122, 230, 'h', p.stroke, 22) +
-      mono(344, 160, '2: P₂, V₂', p.accent, 13, 'start') + mono(344, 298, '1: P₁, V₁', p.accent, 13, 'start') +
-      mono(300, 378, 'Isothermal (T = const) · Use absolute pressure', p.muted, 12)
+      mono(344, 160, '2 → P₂, V₂', p.accent, 13, 'start') + mono(344, 298, '1 → P₁, V₁', p.accent, 13, 'start') +
+      mono(300, 378, 'Isothermal (T = const) | Use absolute pressure', p.muted, 12)
     ),
 
     'sci-combined-gas': flowCard(['State 1', 'P₁, V₁, T₁ (abs)'], 'fixed mass', ['State 2', 'P₂, V₂, T₂ (abs)'], 'Always use absolute pressure and absolute temperature (K or °R)', 'sage'),
@@ -875,7 +875,7 @@
        <rect x="424" y="158" width="16" height="74" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="1.8"/>
        <line x1="172" y1="102" x2="432" y2="158" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="6 4"/>` +
       arrow(456, 104, 456, 156, 'a', 2.6) + mono(472, 134, 'Darcy h_L', p.accent, 13, 'start') +
-      mono(300, 266, 'Length L · Diameter D · Speed v', p.stroke, 12.5)
+      mono(300, 266, 'Length L | Diameter D | Speed v', p.stroke, 12.5)
     ),
 
     'sci-morse': (p, { wrap, arrow, mono }) => wrap(
@@ -890,13 +890,13 @@
     'sci-continuity': (p, { wrap, arrow, mono }) => wrap(
       `<polygon points="88,144 260,144 340,180 512,180 512,236 340,236 260,272 88,272" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
       arrow(114, 208, 224, 208, 'k', 2.6) + arrow(366, 208, 492, 208, 'a', 3) +
-      mono(174, 128, '1: A₁, v₁', p.stroke, 13.5) + mono(426, 164, '2: A₂, v₂ (faster)', p.accent, 13.5)
+      mono(174, 128, '1 → A₁, v₁', p.stroke, 13.5) + mono(426, 164, '2 → A₂, v₂ (faster)', p.accent, 13.5)
     ),
 
     'sci-venturi': (p, { wrap, arrow, mono }) => wrap(
       `<polygon points="88,144 216,144 282,184 318,184 384,144 512,144 512,268 384,268 318,228 282,228 216,268 88,268" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
       arrow(114, 206, 486, 206, 'a', 2.8, true) +
-      mono(152, 124, '1: P₁, v₁', p.stroke, 13) + mono(300, 162, '2: Throat (P₂, v₂)', p.accent, 13)
+      mono(152, 124, '1 → P₁, v₁', p.stroke, 13) + mono(300, 162, '2 → Throat (P₂, v₂)', p.accent, 13)
     ),
 
     'sci-buoyancy': (p, { wrap, arrow, mono }) => wrap(

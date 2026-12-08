@@ -289,7 +289,7 @@ window.ProblemDiagrams = (() => {
 
       // Clean non-overlapping footer tags
       const footY = H - 22;
-      drawTag('Wedge: θ = 100° · D = 30 cm', cx1, footY, pal.stroke, compact ? 10.5 : 12);
+      drawTag('Wedge → θ = 100° | D = 30 cm', cx1, footY, pal.stroke, compact ? 10.5 : 12);
       drawTag(isRevealed ? 'Bar L = 39.27 cm' : 'Bar L = ?', cx2, footY, pal.accent, compact ? 11 : 12.5);
     }
 
@@ -398,8 +398,8 @@ window.ProblemDiagrams = (() => {
       const compact = W < 440;
       drawTag(
         isRevealed
-          ? '60 mm Cube · 8 Marbles · V_water = 102,902.66 mm³'
-          : '60 mm Cube · 8 Marbles (2×2×2) · V_water = ?',
+          ? '60 mm Cube | 8 Marbles | V_water = 102,902.66 mm³'
+          : '60 mm Cube | 8 Marbles (2×2×2) | V_water = ?',
         cx, H - 20, pal.sage, compact ? 10.5 : 12.5
       );
     }
@@ -462,7 +462,7 @@ window.ProblemDiagrams = (() => {
 
       const compact = W < 440;
       drawTag(
-        isRevealed ? 'Dihedral Angle (between 2 intersecting planes)' : 'Divergence between 2 Intersecting Planes · θ = ?',
+        isRevealed ? 'Dihedral Angle (between 2 intersecting planes)' : 'Divergence between 2 Intersecting Planes | θ = ?',
         cx, H - 20, pal.accent, compact ? 10.5 : 12.5
       );
     }
@@ -560,7 +560,7 @@ window.ProblemDiagrams = (() => {
 
       const compact = W < 440;
       drawTag(
-        isRevealed ? 'Cylindroid (Elliptic Cylinder · a ≠ b)' : 'Elliptic Cross-Section (a ≠ b) · Solid = ?',
+        isRevealed ? 'Cylindroid (Elliptic Cylinder | a ≠ b)' : 'Elliptic Cross-Section (a ≠ b) | Solid = ?',
         cx, H - 20, pal.accent, compact ? 10.5 : 12.5
       );
     }
@@ -844,8 +844,8 @@ window.ProblemDiagrams = (() => {
         const yRms = yBase - 22.11 * sc;
         inner += `<line x1="78" y1="${yRms.toFixed(1)}" x2="522" y2="${yRms.toFixed(1)}" stroke="${p.accent}" stroke-width="2.4" stroke-dasharray="7 5" class="prob-anim-pulse"/>`;
         inner += pill(452, yRms - 22, revealed ? 'RMS = 22.11' : 'RMS = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 });
-        inner += pill(300, 382, 'n = 4 values · Square → Mean → Root', { size: 11.5, h: 28 });
-        return { label: 'Statistics · RMS', color: p.accent, svg: wrap(inner) };
+        inner += pill(300, 382, 'n = 4 values | Square → Mean → Root', { size: 11.5, h: 28 });
+        return { label: 'Statistics | RMS', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-002': {
@@ -891,7 +891,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-004':
         return {
-          label: 'Cash Flow · Amortization', color: p.sage,
+          label: 'Cash Flow | Amortization', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'below'], [0.16, '1', 'above'], [0.32, '2', 'above'], [0.55, '...', 'above'], [0.84, '119', 'above'], [1, '120 mo', 'above']],
             arrows: [
@@ -901,7 +901,7 @@ window.ProblemDiagrams = (() => {
               { frac: 0.84, dir: 'down', len: 62, color: 'a' },
               { frac: 1, dir: 'down', len: 62, label: revealed ? 'A = P551.10/mo' : 'A = ? / mo', color: 'a', anchor: 'end', ox: 14 }
             ],
-            note: '6% compounded annually · 10 years (120 monthly payments)'
+            note: '6% compounded annually | 10 years (120 monthly payments)'
           })
         };
 
@@ -916,7 +916,7 @@ window.ProblemDiagrams = (() => {
             curve(t => [t, 5 * Math.sin(4 * Math.PI * t)], 0, 1, 140, sx, sy, p.accent, 2.7) +
             arrow(sx(0.125), 206, sx(0.125), sy(5) + 4, 's', 2.4) +
             pill(sx(0.125) + 52, 152, 'A = 5', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 26 }) +
-            pill(410, 86, 'y = 5 sin(4x) · B = 4', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
+            pill(410, 86, 'y = 5 sin(4x) | B = 4', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
             pill(300, 382, revealed ? 'Amplitude + Frequency = 5 + 4 = 9' : 'Amplitude + Frequency = ?', { size: 12, h: 28 })
           )
         };
@@ -940,7 +940,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-007':
         return {
-          label: 'Cash Flow · Present Worth', color: p.sage,
+          label: 'Cash Flow | Present Worth', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [0.5, '4 yr (8)', 'below'], [1, '8 yr (n = 16)', 'below']],
             arrows: [
@@ -966,7 +966,7 @@ window.ProblemDiagrams = (() => {
           + pill(300, 218, 'G × 2', { border: p.ochre, color: p.ochre, size: 12.5, h: 32, minW: 86 })
           + pill(396, 218, 'I × 2', { border: p.ochre, color: p.ochre, size: 12.5, h: 32, minW: 86 })
           + pill(492, 218, 'R × 1', { border: p.grid, color: p.muted, size: 12.5, h: 32, minW: 86 })
-          + pill(300, 326, revealed ? 'n = 11 → 277,200 permutations' : 'n = 11 letters · Distinct Permutations = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 32 });
+          + pill(300, 326, revealed ? 'n = 11 → 277,200 permutations' : 'n = 11 letters | Distinct Permutations = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 32 });
         return { label: 'Permutations', color: p.accent, svg: wrap(inner) };
       }
 
@@ -988,7 +988,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-010':
         return {
-          label: 'Cash Flow · Simple Interest', color: p.sage,
+          label: 'Cash Flow | Simple Interest', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [1, '7 mos (t = 7/12 yr)', 'below']],
             arrows: [
@@ -1017,16 +1017,16 @@ window.ProblemDiagrams = (() => {
         for (let i = 0; i < 4; i++) balls += `<circle cx="${104 + i * 34}" cy="176" r="12" fill="${p.surface}" stroke="${p.stroke}" stroke-width="2"/>`;
         for (let i = 0; i < 5; i++) balls += `<circle cx="${88 + i * 34}" cy="222" r="12" fill="${p.accent}" stroke="${p.stroke}" stroke-width="1.6"/>`;
         return {
-          label: 'Probability · Without Replacement', color: p.accent,
+          label: 'Probability | Without Replacement', color: p.accent,
           svg: wrap(
             `<rect x="54" y="132" width="204" height="128" rx="14" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>` +
             balls +
-            mono(156, 284, '4 White · 5 Red (9 total)', p.muted, 12) +
+            mono(156, 284, '4 White | 5 Red (9 total)', p.muted, 12) +
             arrow(264, 196, 310, 196, 'k', 2.2) +
-            box(316, 162, 108, 68, '1st: W', { sub: revealed ? '4 / 9' : 'pick 1' }) +
+            box(316, 162, 108, 68, '1st → W', { sub: revealed ? '4 / 9' : 'pick 1' }) +
             arrow(428, 196, 456, 196, 'a', 2.2) +
-            box(462, 162, 108, 68, '2nd: W', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: revealed ? '3 / 8' : 'pick 2' }) +
-            pill(300, 355, revealed ? 'P(Both White) = 1/6 ≈ 0.16667' : 'Drawn without replacement · P(W, W) = ?', { size: 12, h: 30 })
+            box(462, 162, 108, 68, '2nd → W', { border: p.accent, fill: p.accentSoft, color: p.accent, sub: revealed ? '3 / 8' : 'pick 2' }) +
+            pill(300, 355, revealed ? 'P(Both White) = 1/6 ≈ 0.16667' : 'Drawn without replacement | P(W, W) = ?', { size: 12, h: 30 })
           )
         };
       }
@@ -1052,14 +1052,14 @@ window.ProblemDiagrams = (() => {
              <line x1="${cx}" y1="${cy}" x2="${(cx + 102 * Math.cos(am)).toFixed(1)}" y2="${(cy + 102 * Math.sin(am)).toFixed(1)}" stroke="${p.accent}" stroke-width="3" stroke-linecap="round"/>
              <circle cx="${cx}" cy="${cy}" r="5" fill="${p.accent}"/>` +
             mono(cx - 46, cy + 28, '180°', p.sage, 12.5) +
-            pill(300, 378, revealed ? 'Opposite at 3:49.09' : 'Between 3:00 & 4:00 · Opposite (180°) · Time = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 378, revealed ? 'Opposite at 3:49.09' : 'Between 3:00 & 4:00 | Opposite (180°) | Time = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-014':
         return {
-          label: '2D Geometry · Grazing Area', color: p.accent,
+          label: '2D Geometry | Grazing Area', color: p.accent,
           svg: wrap(
             `<polygon points="135,332 465,332 300,66" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>
              <path d="M 465,332 A 330,330 0 0 0 300,66" fill="none" stroke="${p.accent}" stroke-width="2.6" stroke-dasharray="8 6" class="prob-anim-flow"/>
@@ -1084,7 +1084,7 @@ window.ProblemDiagrams = (() => {
              <line x1="115" y1="232" x2="480" y2="232" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="14 10" class="prob-anim-flow"/>` +
             arrow(66, 134, 66, 262, 'k', 2) +
             mono(56, 202, 'D', p.stroke, 15, 'end') +
-            pill(300, 92, 'r = 25.4 cm · v = 10 m/s · μ = 1.131×10⁻² Pa·s', { size: 11.5, h: 28 }) +
+            pill(300, 92, 'r = 25.4 cm | v = 10 m/s | μ = 1.131×10⁻² Pa·s', { size: 11.5, h: 28 }) +
             pill(300, 344, revealed ? 'Re ≈ 449,160 > 4,000 → Turbulent' : 'Compute Re = ρvD / μ  →  Flow Regime = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
@@ -1098,7 +1098,7 @@ window.ProblemDiagrams = (() => {
             box(326, 136, 210, 62, 'B.  cos⁴x − sin⁴x', revealed ? { border: p.sage, fill: p.sageSoft, color: p.sage, sub: '= cos 2x' } : {}) +
             box(64, 232, 210, 62, 'C.  cos³x − sin³x', revealed ? { border: p.accent, fill: p.accentSoft, color: p.accent, sub: '≠ cos 2x (Different)' } : {}) +
             box(326, 232, 210, 62, 'D.  1 − 2sin²x', revealed ? { border: p.sage, fill: p.sageSoft, color: p.sage, sub: '= cos 2x' } : {}) +
-            pill(300, 358, revealed ? 'Odd one out: C (cos³x − sin³x)' : 'Which identity does NOT match the other three?', { size: 12, h: 28 })
+            pill(300, 358, revealed ? 'Odd one out → C (cos³x − sin³x)' : 'Which identity does NOT match the other three?', { size: 12, h: 28 })
           )
         };
 
@@ -1114,20 +1114,20 @@ window.ProblemDiagrams = (() => {
         });
         inner += `<path d="M 267,222 L 267,252 L 332,252 L 332,222" fill="none" stroke="${p.accent}" stroke-width="2.2"/>`
           + pill(300, 304, revealed ? 'Median = (30 + 36) / 2 = 33' : 'Middle pair (#4 & #5) → Median = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 30 });
-        return { label: 'Statistics · Median', color: p.accent, svg: wrap(inner) };
+        return { label: 'Statistics | Median', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-018':
         return {
           label: 'Permutations', color: p.accent,
           svg: wrap(
-            pill(300, 92, 'Available Letters: { x, y, z } · Pick 2 (Order Matters)', { size: 12, h: 28 }) +
+            pill(300, 92, 'Available Letters → { x, y, z } | Pick 2 (Order Matters)', { size: 12, h: 28 }) +
             box(76, 166, 134, 76, 'Slot 1', { sub: '3 choices', border: p.accent, fill: p.accentSoft, color: p.accent }) +
             txt(245, 210, '×', p.stroke, 26) +
             box(280, 166, 134, 76, 'Slot 2', { sub: '2 remaining', border: p.sage, fill: p.sageSoft, color: p.sage }) +
             txt(448, 210, '=', p.stroke, 26) +
             box(476, 166, 84, 76, revealed ? '6' : '?', { fill: p.well, size: 22 }) +
-            pill(300, 326, 'Ordered pairs: xy ≠ yx  →  ₃P₂', { size: 12, h: 28 })
+            pill(300, 326, 'Ordered pairs → xy ≠ yx  |  ₃P₂', { size: 12, h: 28 })
           )
         };
 
@@ -1147,7 +1147,7 @@ window.ProblemDiagrams = (() => {
       case 'rs1-020': {
         const pts = '112,316 112,220 468,112 468,316';
         return {
-          label: 'Kinematics · v–t Graph', color: p.accent,
+          label: 'Kinematics | v–t Graph', color: p.accent,
           svg: wrap(
             `<polygon points="${pts}" fill="url(#${hid})" stroke="none"/>` +
             axes(112, 316, 84, 520, 74, 344, 't (s)', 'v') +
@@ -1165,7 +1165,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-021':
         return {
-          label: 'Cash Flow · Simple Rate', color: p.sage,
+          label: 'Cash Flow | Simple Rate', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [1, '16 mos (4/3 yr)', 'below']],
             arrows: [
@@ -1179,7 +1179,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-022':
         return {
-          label: 'Cash Flow · Continuous', color: p.sage,
+          label: 'Cash Flow | Continuous', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [0.5, '2.5 yr', 'below'], [1, '5 yr', 'below']],
             arrows: [
@@ -1187,7 +1187,7 @@ window.ProblemDiagrams = (() => {
               { frac: 1, dir: 'up', len: 106, label: 'F = P20,000', color: 's', anchor: 'end', ox: 10 }
             ],
             arcs: [{ from: 0.96, to: 0.04, side: 'top', label: '8% compounded continuously (e⁻ʳᵗ)', color: 'a' }],
-            note: 'Continuous compounding: P = F · e^(−rt)'
+            note: 'Continuous compounding → P = F · e^(−rt)'
           })
         };
 
@@ -1246,14 +1246,14 @@ window.ProblemDiagrams = (() => {
             mono(sx(2) + 12, sy(4) + 4, '(2, 4)', p.stroke, 12.5, 'start') +
             mono(244, 122, 'y = 2x', p.sage, 13) +
             mono(374, 170, 'y = x²', p.accent, 13) +
-            pill(300, 388, revealed ? 'Rotate about x-axis · V = 64π / 15' : 'Rotate about x-axis · V = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 388, revealed ? 'Rotate about x-axis | V = 64π / 15' : 'Rotate about x-axis | V = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-026':
         return {
-          label: 'Related Rates · Beacon', color: p.accent,
+          label: 'Related Rates | Beacon', color: p.accent,
           svg: wrap(
             `<line x1="88" y1="98" x2="512" y2="98" stroke="${p.stroke}" stroke-width="3.4"/>
              <line x1="220" y1="98" x2="220" y2="306" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 5"/>
@@ -1266,7 +1266,7 @@ window.ProblemDiagrams = (() => {
             arrow(230, 76, 355, 76, 'a', 2.2) +
             mono(365, 80, revealed ? 'dx/dt = 40π ft/s' : 'dx/dt = ? (at θ = 0)', p.accent, 12.5, 'start') +
             mono(204, 206, '20 ft', p.stroke, 13.5, 'end') +
-            pill(220, 354, 'Beacon · 1 rev/s (2π rad/s)', { size: 12, h: 28 })
+            pill(220, 354, 'Beacon | 1 rev/s (2π rad/s)', { size: 12, h: 28 })
           )
         };
 
@@ -1274,7 +1274,7 @@ window.ProblemDiagrams = (() => {
         const cx = 300, cy = 204, rx = 182, ry = 122;
         const rw = rx * Math.SQRT2, rh = ry * Math.SQRT2;
         return {
-          label: 'Optimization · Ellipse', color: p.accent,
+          label: 'Optimization | Ellipse', color: p.accent,
           svg: wrap(
             axes(cx, cy, 66, 534, 62, 352) +
             `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.stroke}" stroke-width="2.4"/>
@@ -1288,7 +1288,7 @@ window.ProblemDiagrams = (() => {
       case 'rs1-029': {
         const s = 182, x0 = 64, y0 = 114, c = 38;
         return {
-          label: '3D Optimization · Open Box', color: p.accent,
+          label: '3D Optimization | Open Box', color: p.accent,
           svg: wrap(
             `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
              <rect x="${x0}" y="${y0}" width="${c}" height="${c}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="1.8"/>
@@ -1310,7 +1310,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-030':
         return {
-          label: 'Cash Flow · Installment', color: p.sage,
+          label: 'Cash Flow | Installment', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'below'], [0.18, '1', 'above'], [0.36, '2', 'above'], [0.60, '...', 'above'], [0.82, '9', 'above'], [1, '10', 'above']],
             arrows: [
@@ -1320,13 +1320,13 @@ window.ProblemDiagrams = (() => {
               { frac: 0.82, dir: 'down', len: 62, color: 'a' },
               { frac: 1, dir: 'down', len: 62, label: revealed ? 'A = P863' : 'A = ?', color: 'a', anchor: 'end', ox: 10 }
             ],
-            note: '8% semi-annual · 5 yrs → i = 4%, n = 10 payments'
+            note: '8% semi-annual | 5 yrs → i = 4%, n = 10 payments'
           })
         };
 
       case 'rs1-031':
         return {
-          label: 'Cash Flow · Payback', color: p.sage,
+          label: 'Cash Flow | Payback', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [0.22, '1', 'below'], [0.44, '2', 'below'], [0.66, '...', 'below'], [1, revealed ? 'n = 5 yr' : 'n = ?', 'below']],
             arrows: [
@@ -1348,7 +1348,7 @@ window.ProblemDiagrams = (() => {
             txt(178, 190, 'Spades', p.accent, 14) + mono(178, 212, '13 total', p.muted, 12) +
             txt(422, 190, 'Face', p.sage, 14) + mono(422, 212, '12 total', p.muted, 12) +
             mono(300, 194, '3', p.stroke, 20) + mono(300, 214, 'overlap', p.muted, 11) +
-            pill(300, 358, revealed ? 'P(Spade ∪ Face) = 22/52 = 42.31%' : '52-card deck · P(Spade or Face) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
+            pill(300, 358, revealed ? 'P(Spade ∪ Face) = 22/52 = 42.31%' : '52-card deck | P(Spade or Face) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
 
@@ -1361,16 +1361,16 @@ window.ProblemDiagrams = (() => {
             curve(v => [v, 420 * Math.pow(0.06 / v, 0.285)], 0.06, 0.21, 50, sx, sy, p.accent, 2.8, false, 'prob-anim-pulse') +
             `<circle cx="${sx(0.06).toFixed(1)}" cy="${sy(420).toFixed(1)}" r="5.5" fill="${p.stroke}"/>
              <circle cx="${sx(0.21).toFixed(1)}" cy="${sy(294).toFixed(1)}" r="5.5" fill="${p.accent}"/>` +
-            pill(sx(0.06) + 92, sy(420) - 4, '1: 0.06 m³, 147°C', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 26 }) +
-            pill(sx(0.21) - 86, sy(294) - 24, '2: 0.21 m³, 21°C', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5, h: 26 }) +
-            pill(300, 386, revealed ? 'Polytropic index n = 1.285' : 'PVⁿ = C · Find index n = ? (convert °C → K)', { size: 11.5, h: 28 })
+            pill(sx(0.06) + 92, sy(420) - 4, '1 → 0.06 m³, 147°C', { fill: p.surface, border: p.grid, color: p.stroke, size: 11.5, h: 26 }) +
+            pill(sx(0.21) - 86, sy(294) - 24, '2 → 0.21 m³, 21°C', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5, h: 26 }) +
+            pill(300, 386, revealed ? 'Polytropic index n = 1.285' : 'PVⁿ = C | Find index n = ? (convert °C → K)', { size: 11.5, h: 28 })
           )
         };
       }
 
       case 'rs1-034':
         return {
-          label: 'Cash Flow · Equation of Value', color: p.sage,
+          label: 'Cash Flow | Equation of Value', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'below'], [0.30, 'Yr 3', 'below'], [0.68, '', 'above'], [1, 'Yr 8', 'below']],
             arrows: [
@@ -1390,7 +1390,7 @@ window.ProblemDiagrams = (() => {
         if (revealed) {
           const ox = 300, oy = 204, sc = 42;
           return {
-            label: 'Conic · Hyperbola', color: p.accent,
+            label: 'Conic | Hyperbola', color: p.accent,
             svg: wrap(
               axes(ox, oy, 76, 524, 58, 350) +
               curve(x => [x, 7 / (3 * x)], 0.72, 4.2, 50, x => ox + x * sc, y => oy - y * sc, p.accent, 2.8) +
@@ -1403,9 +1403,9 @@ window.ProblemDiagrams = (() => {
         return {
           label: 'Conic Classification', color: p.accent,
           svg: wrap(
-            box(58, 126, 210, 88, 'x² + y² − 6x = 0', { sub: 'Given: Circle', border: p.sage, fill: p.sageSoft, color: p.sage }) +
+            box(58, 126, 210, 88, 'x² + y² − 6x = 0', { sub: 'Given → Circle', border: p.sage, fill: p.sageSoft, color: p.sage }) +
             box(332, 126, 210, 88, '3xy = 7', { sub: 'Classify conic = ?', border: p.accent, fill: p.accentSoft, color: p.accent, size: 17 }) +
-            pill(300, 294, 'General form: Ax² + Bxy + Cy² + Dx + Ey + F = 0', { size: 11.5, h: 30 }) +
+            pill(300, 294, 'General form → Ax² + Bxy + Cy² + Dx + Ey + F = 0', { size: 11.5, h: 30 }) +
             pill(300, 344, 'Check discriminant  Δ = B² − 4AC', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 30 })
           )
         };
@@ -1413,7 +1413,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-036':
         return {
-          label: 'Cash Flow · Bank Discount', color: p.ochre,
+          label: 'Cash Flow | Bank Discount', color: p.ochre,
           svg: cashFlow({
             ticks: [[0, 't = 0', 'below'], [1, 't = 1 yr', 'above']],
             arrows: [
@@ -1421,13 +1421,13 @@ window.ProblemDiagrams = (() => {
               { frac: 1, dir: 'down', len: 102, label: 'Repay F = P2,000', color: 'a', anchor: 'end', ox: 10 }
             ],
             arcs: [{ from: 0.96, to: 0.04, side: 'top', label: revealed ? 'Discount d = 7.50%' : 'Discount rate d = ?', color: 'a' }],
-            note: 'Discount D = F − P deducted upfront · d = D / F'
+            note: 'Discount D = F − P deducted upfront | d = D / F'
           })
         };
 
       case 'rs1-037':
         return {
-          label: 'Cash Flow · Cash Price', color: p.sage,
+          label: 'Cash Flow | Cash Price', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'below', -18], [0.20, '1', 'above'], [0.40, '2', 'above'], [0.66, '...', 'above'], [1, '60 mo', 'above']],
             arrows: [
@@ -1437,7 +1437,7 @@ window.ProblemDiagrams = (() => {
               { frac: 0.40, dir: 'down', len: 52, color: 'k' },
               { frac: 1, dir: 'down', len: 52, label: 'P5,000/mo', color: 'k', anchor: 'end', ox: 10 }
             ],
-            note: '12% compounded monthly · 5 yrs → i = 1%, n = 60'
+            note: '12% compounded monthly | 5 yrs → i = 1%, n = 60'
           })
         };
 
@@ -1487,9 +1487,9 @@ window.ProblemDiagrams = (() => {
         inner += `<line x1="206" y1="204" x2="504" y2="204" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`
           + arrow(522, 120, 522, 204, 'a', 2.4)
           + mono(530, 166, '−3k', p.accent, 13, 'start')
-          + pill(300, 74, '+5% each tier · L5 → L2 reduction = P3,000/mo', { size: 11.5, h: 28 })
+          + pill(300, 74, '+5% each tier | L5 → L2 reduction = P3,000/mo', { size: 11.5, h: 28 })
           + pill(300, 382, revealed ? 'Present Salary (L5) = P22,032.50/mo' : 'Present Salary (L5) = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 });
-        return { label: 'Cash Flow · Salary Tiers', color: p.accent, svg: wrap(inner) };
+        return { label: 'Cash Flow | Salary Tiers', color: p.accent, svg: wrap(inner) };
       }
 
       case 'rs1-042': {
@@ -1530,7 +1530,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-044':
         return {
-          label: 'Two Towers · Elevation', color: p.accent,
+          label: 'Two Towers | Elevation', color: p.accent,
           svg: wrap(
             `<line x1="66" y1="336" x2="534" y2="336" stroke="${p.stroke}" stroke-width="2.4"/>
              <rect x="116" y="246" width="34" height="90" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>
@@ -1560,7 +1560,7 @@ window.ProblemDiagrams = (() => {
             curve(x => [x, 4 + (5 / 8) * (x - 1)], -3.2, 3.5, 20, sx, sy, p.accent, 2.7) +
             `<circle cx="${sx(1)}" cy="${sy(4)}" r="6" fill="${p.accent}" class="prob-anim-pulse"/>` +
             pill(sx(1) - 70, sy(4) - 24, 'P(1, 4)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
-            pill(300, 386, revealed ? 'Tangent: 5x − 8y + 27 = 0' : '3x² − 2y² + 4x + 25 = 0 · Tangent at P(1, 4) = ?', { size: 11.5, h: 28 })
+            pill(300, 386, revealed ? 'Tangent → 5x − 8y + 27 = 0' : '3x² − 2y² + 4x + 25 = 0 | Tangent at P(1, 4) = ?', { size: 11.5, h: 28 })
           )
         };
       }
@@ -1644,7 +1644,7 @@ window.ProblemDiagrams = (() => {
       case 'rs1-054': {
         const is50 = id === 'rs1-050';
         return {
-          label: is50 ? (revealed ? 'Electric Current' : 'Charge Flow') : 'SI Unit · 1 Ampere',
+          label: is50 ? (revealed ? 'Electric Current' : 'Charge Flow') : 'SI Unit | 1 Ampere',
           color: p.accent,
           svg: wrap(
             `<rect x="86" y="146" width="428" height="114" rx="57" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>
@@ -1673,7 +1673,7 @@ window.ProblemDiagrams = (() => {
             pill(145, 304, 'I₂ (in)', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 26 }) +
             pill(455, 92, 'I₃ (out)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
             pill(455, 304, 'I₄ (out)', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 26 }) +
-            pill(300, 372, revealed ? "Kirchhoff's Current Law: ΣI_node = 0" : 'ΣI entering node = 0  →  Law = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12.5, h: 30 })
+            pill(300, 372, revealed ? "Kirchhoff's Current Law → ΣI_node = 0" : 'ΣI entering node = 0  →  Law = ?', { fill: p.surface, border: p.stroke, color: p.stroke, size: 12.5, h: 30 })
           )
         };
 
@@ -1694,12 +1694,12 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-053':
         return {
-          label: revealed ? 'Conductance · Siemens' : 'SI Conductance', color: p.sage,
+          label: revealed ? 'Conductance | Siemens' : 'SI Conductance', color: p.sage,
           svg: wrap(
             box(62, 152, 190, 86, 'Resistance (R)', { sub: 'Opposes flow' }) +
             arrow(260, 195, 340, 195, 's', 2.6) +
             mono(300, 180, 'G = 1 / R', p.sage, 13) +
-            box(348, 152, 190, 86, 'Conductance (G)', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: revealed ? 'SI Unit: Siemens (S)' : 'SI Unit = ?' })
+            box(348, 152, 190, 86, 'Conductance (G)', { fill: p.sageSoft, border: p.sage, color: p.sage, sub: revealed ? 'SI Unit → Siemens (S)' : 'SI Unit = ?' })
           )
         };
 
@@ -1745,7 +1745,7 @@ window.ProblemDiagrams = (() => {
              <circle cx="${ox + a}" cy="${oy}" r="4.5" fill="${p.sage}"/>` +
             mono(ox + 98, oy - 16, 'Focus', p.accent, 11.5) +
             mono(ox + a, oy + 22, 'Vertex', p.sage, 11.5) +
-            pill(300, 376, revealed ? 'Transverse Axis (Center · Vertices · Foci)' : 'Highlighted Axis through Center, Foci & Vertices = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5, h: 28 })
+            pill(300, 376, revealed ? 'Transverse Axis (Center | Vertices | Foci)' : 'Highlighted Axis through Center, Foci & Vertices = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5, h: 28 })
           )
         };
       }
@@ -1758,10 +1758,10 @@ window.ProblemDiagrams = (() => {
              <rect x="86" y="114" width="212" height="196" rx="10" fill="${p.surface}" stroke="${p.sage}" stroke-width="2"/>
              <rect x="316" y="114" width="198" height="196" rx="10" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>` +
             txt(192, 152, 'Quotient p / q', p.sage, 14) +
-            mono(192, 198, '1/2 · −3 · 0.75', p.muted, 13) +
+            mono(192, 198, '1/2, −3, 0.75', p.muted, 13) +
             mono(192, 232, 'p, q ∈ Integers', p.muted, 11.5) +
             txt(415, 152, revealed ? 'Irrational' : 'Number Type = ?', p.accent, 15) +
-            mono(415, 198, '√2 · π · e', p.accent, 16) +
+            mono(415, 198, '√2, π, e', p.accent, 16) +
             mono(415, 234, 'Cannot be p / q', p.accent, 12)
           )
         };
@@ -1831,7 +1831,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-063':
         return {
-          label: 'Unit · 1 Mil', color: p.accent,
+          label: 'Unit | 1 Mil', color: p.accent,
           svg: wrap(
             `<rect x="86" y="142" width="428" height="62" rx="8" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>` +
             Array.from({ length: 11 }, (_, i) => `<line x1="${106 + i * 38.8}" y1="142" x2="${106 + i * 38.8}" y2="${i % 5 === 0 ? 176 : 162}" stroke="${p.stroke}" stroke-width="1.6"/>`).join('') +
@@ -1864,7 +1864,7 @@ window.ProblemDiagrams = (() => {
             box(96, 134, 120, 78, '12²', { sub: '144s place', size: 17 }) +
             box(240, 134, 120, 78, '12¹', { sub: '12s place', border: p.accent, fill: p.accentSoft, color: p.accent, size: 17 }) +
             box(384, 134, 120, 78, '12⁰', { sub: '1s place', size: 17 }) +
-            pill(300, 276, 'Digits: 0 1 2 3 4 5 6 7 8 9 A B', { size: 12.5, h: 28 }) +
+            pill(300, 276, 'Digits → 0 1 2 3 4 5 6 7 8 9 A B', { size: 12.5, h: 28 }) +
             pill(300, 336, revealed ? 'Base 12 = Duodecimal System' : 'Base-12 Notation Name = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 30 })
           )
         };
@@ -1887,7 +1887,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-067':
         return {
-          label: revealed ? 'Rhombus · Diamond' : 'Quadrilateral', color: p.accent,
+          label: revealed ? 'Rhombus | Diamond' : 'Quadrilateral', color: p.accent,
           svg: wrap(
             `<polygon points="300,72 472,202 300,332 128,202" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
              <line x1="128" y1="202" x2="472" y2="202" stroke="${p.sage}" stroke-width="2" stroke-dasharray="6 5"/>
@@ -1899,12 +1899,12 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-069':
         return {
-          label: revealed ? 'Euclid · Elements' : 'Geometry History', color: p.accent,
+          label: revealed ? 'Euclid | Elements' : 'Geometry History', color: p.accent,
           svg: wrap(
             `<circle cx="248" cy="214" r="102" fill="none" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
              <circle cx="352" cy="214" r="102" fill="none" stroke="${p.muted}" stroke-width="1.8" stroke-dasharray="6 5"/>
              <polygon points="248,214 352,214 300,124" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6" stroke-linejoin="round"/>` +
-            pill(300, 366, revealed ? 'Euclid — Father of Plane Geometry' : 'Compass Construction · Father of Plane Geometry = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 366, revealed ? 'Euclid — Father of Plane Geometry' : 'Compass Construction | Father of Plane Geometry = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
 
@@ -1936,7 +1936,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-072':
         return {
-          label: revealed ? 'Cash Flow · Deferred Annuity' : 'Cash Flow · Annuity', color: p.accent,
+          label: revealed ? 'Cash Flow | Deferred Annuity' : 'Cash Flow | Annuity', color: p.accent,
           svg: cashFlow({
             ticks: [[0, '0', 'above'], [0.20, '1', 'above'], [0.42, 'k', 'above'], [0.60, 'k+1', 'above'], [0.80, 'k+2', 'above'], [1, 'n', 'above']],
             arrows: [
@@ -1957,14 +1957,14 @@ window.ProblemDiagrams = (() => {
             box(386, 154, 162, 82, 'Management', { fill: p.sageSoft, border: p.sage, color: p.sage }) +
             arrow(224, 180, 376, 180, 'a', 2.4, true, 'prob-anim-flow') +
             arrow(376, 210, 224, 210, 's', 2.4, true, 'prob-anim-flow') +
-            pill(300, 114, 'Wages · Hours · Working Conditions', { size: 12, h: 28 }) +
+            pill(300, 114, 'Wages | Hours | Working Conditions', { size: 12, h: 28 }) +
             pill(300, 316, revealed ? 'Collective Bargaining' : 'Negotiation Process = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 30 })
           )
         };
 
       case 'rs1-074':
         return {
-          label: revealed ? 'Cash Flow · Registered Bond' : 'Cash Flow · Bond', color: p.sage,
+          label: revealed ? 'Cash Flow | Registered Bond' : 'Cash Flow | Bond', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0 (Recorded)', 'above'], [0.25, '1', 'below'], [0.50, '2', 'below'], [0.75, '...', 'below'], [1, 'Maturity', 'below']],
             arrows: [
@@ -1973,7 +1973,7 @@ window.ProblemDiagrams = (() => {
               { frac: 0.50, dir: 'up', len: 56, label: 'I', color: 's' },
               { frac: 1, dir: 'up', len: 98, label: 'F + I', color: 's', anchor: 'end', ox: 10 }
             ],
-            note: revealed ? 'Registered Bond (owner recorded · auto interest)' : 'Owner name recorded · automatic periodic interest = ?'
+            note: revealed ? 'Registered Bond (owner recorded | auto interest)' : 'Owner name recorded | automatic periodic interest = ?'
           })
         };
 
@@ -2013,7 +2013,7 @@ window.ProblemDiagrams = (() => {
             svg: wrap(
               `<polygon points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>` +
               diags +
-              pill(300, 376, 'n = 9 (Nonagon) · D = 9(6)/2 = 27', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 })
+              pill(300, 376, 'n = 9 (Nonagon) | D = 9(6)/2 = 27', { fill: p.surface, border: p.accent, color: p.accent, size: 12.5, h: 28 })
             )
           };
         }
@@ -2031,7 +2031,7 @@ window.ProblemDiagrams = (() => {
              <line x1="300" y1="82" x2="144" y2="225" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 4"/>
              <circle cx="300" cy="82" r="6" fill="${p.accent}" class="prob-anim-pulse"/>` +
             mono(300, 210, 'n−3 diagonals', p.accent, 13) +
-            pill(300, 376, 'Total Diagonals D = n(n − 3)/2 = 27 · Polygon = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 376, 'Total Diagonals D = n(n − 3)/2 = 27 | Polygon = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
@@ -2049,14 +2049,14 @@ window.ProblemDiagrams = (() => {
             axes(104, 322, 74, 524, 68, 346, 'n', 'ln(n!)') +
             curve(n => [n, 0.5 * Math.log(2 * Math.PI * n) + n * Math.log(n / Math.E)], 1, 5.5, 40, sx, sy, p.accent, 2.8) +
             dots +
-            pill(346, 112, revealed ? "Stirling's: n! ≈ √(2πn)·(n/e)ⁿ" : 'Smooth approximation for large n! = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(346, 112, revealed ? "Stirling's → n! ≈ √(2πn)·(n/e)ⁿ" : 'Smooth approximation for large n! = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
 
       case 'rs1-078':
         return {
-          label: 'Buoyancy · Floating', color: p.sage,
+          label: 'Buoyancy | Floating', color: p.sage,
           svg: wrap(
             `<rect x="148" y="190" width="304" height="148" fill="${p.sageSoft}" stroke="none"/>
              <polyline points="148,122 148,338 452,338 452,122" fill="none" stroke="${p.stroke}" stroke-width="2.6"/>
@@ -2065,7 +2065,7 @@ window.ProblemDiagrams = (() => {
             txt(300, 192, 'Ivory Soap', p.stroke, 14) +
             arrow(300, 152, 300, 96, 's', 2.6) + mono(314, 116, 'F_B (Buoyancy)', p.sage, 12.5, 'start') +
             arrow(300, 222, 300, 276, 'a', 2.6) + mono(314, 264, 'W (Weight)', p.accent, 12.5, 'start') +
-            pill(300, 376, revealed ? 'SG_soap < SG_water (1.0) → Floats' : 'Condition for floating: SG_soap vs SG_water?', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 28 })
+            pill(300, 376, revealed ? 'SG_soap < SG_water (1.0) → Floats' : 'Condition for floating → SG_soap vs SG_water?', { fill: p.surface, border: p.sage, color: p.sage, size: 12, h: 28 })
           )
         };
 
@@ -2086,7 +2086,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-081':
         return {
-          label: revealed ? 'Cash Flow · Salvage Value' : 'Cash Flow · Asset Life', color: p.sage,
+          label: revealed ? 'Cash Flow | Salvage Value' : 'Cash Flow | Asset Life', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0 (Purchase)', 'above'], [0.5, 'Useful Life', 'below'], [1, 'End of Life (N)', 'below']],
             arrows: [
@@ -2104,7 +2104,7 @@ window.ProblemDiagrams = (() => {
           svg: wrap(
             `<rect x="92" y="102" width="416" height="80" rx="9" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 4"/>
              <rect x="92" y="190" width="416" height="114" rx="9" fill="${p.ochreSoft}" stroke="${p.ochre}" stroke-width="2.2"/>` +
-            txt(300, 146, 'Extracted Quantity (Coal · Oil · Timber)', p.accent, 14) +
+            txt(300, 146, 'Extracted Quantity (Coal | Oil | Timber)', p.accent, 14) +
             txt(300, 252, 'Remaining Finite Reserve', p.stroke, 14) +
             pill(300, 356, revealed ? 'Value loss from extraction = Depletion' : 'Asset value loss as finite quantity decreases = ?', { fill: p.surface, border: p.ochre, color: p.ochre, size: 12, h: 30 })
           )
@@ -2112,7 +2112,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-083':
         return {
-          label: revealed ? 'Cash Flow · Depreciation Recovery' : 'Cash Flow · Depreciation', color: p.sage,
+          label: revealed ? 'Cash Flow | Depreciation Recovery' : 'Cash Flow | Depreciation', color: p.sage,
           svg: cashFlow({
             ticks: [[0, '0', 'below'], [0.25, '1', 'above'], [0.50, '2', 'above'], [0.75, '...', 'above'], [1, 'N', 'above']],
             arrows: [
@@ -2143,7 +2143,7 @@ window.ProblemDiagrams = (() => {
         return {
           label: revealed ? 'Appraisal' : 'Property Valuation', color: p.accent,
           svg: wrap(
-            box(76, 148, 174, 88, 'Property', { sub: 'Land · Plant · Asset' }) +
+            box(76, 148, 174, 88, 'Property', { sub: 'Land | Plant | Asset' }) +
             arrow(260, 192, 340, 192, 'a', 2.6) +
             box(348, 148, 176, 88, revealed ? 'Appraisal' : 'Process = ?', { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'Determine Value' })
           )
@@ -2157,7 +2157,7 @@ window.ProblemDiagrams = (() => {
           color: is87 ? p.sage : p.accent,
           svg: wrap(
             box(32, 152, 166, 82, is87 ? (revealed ? 'Producer Goods' : 'Category = ?') : 'Inputs / Tools',
-              is87 ? { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'Makes final goods' } : { sub: 'Factories · Tools' }) +
+              is87 ? { fill: p.sageSoft, border: p.sage, color: p.sage, sub: 'Makes final goods' } : { sub: 'Factories | Tools' }) +
             arrow(206, 193, 238, 193, 'k', 2.2) +
             box(244, 152, 172, 82, !is87 ? (revealed ? 'Consumer Goods' : 'Category = ?') : 'Final Goods',
               !is87 ? { fill: p.accentSoft, border: p.accent, color: p.accent, sub: 'Direct personal use' } : { sub: 'End products' }) +
@@ -2177,7 +2177,7 @@ window.ProblemDiagrams = (() => {
              <line x1="118" y1="256" x2="305" y2="256" stroke="${p.muted}" stroke-dasharray="5 4"/>` +
             mono(108, 134, 'P₂', p.accent, 13, 'end') + mono(108, 260, 'P₁', p.stroke, 13, 'end') +
             pill(428, 196, 'Big ΔP → Tiny ΔQ', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 }) +
-            pill(300, 380, revealed ? 'Necessity Products & Services' : 'Required for life · Same Q despite ΔP → ?', { size: 11.5, h: 28 })
+            pill(300, 380, revealed ? 'Necessity Products & Services' : 'Required for life | Same Q despite ΔP → ?', { size: 11.5, h: 28 })
           )
         };
 
@@ -2217,13 +2217,13 @@ window.ProblemDiagrams = (() => {
              <path d="M 190,220 C 76,338 524,338 410,220" fill="none" stroke="${p.stroke}" stroke-width="2" stroke-dasharray="10 6" class="prob-anim-flow"/>
              <path d="M 190,196 C 130,118 470,118 410,196" fill="none" stroke="${p.accent}" stroke-width="2.2"/>` +
             txt(245, 209, 'N', p.accent, 20) + txt(355, 209, 'S', p.sage, 20) +
-            pill(300, 372, revealed ? 'FALSE: Lines NEVER cross each other' : 'Identify which field-line statement is FALSE', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 372, revealed ? 'FALSE → Lines NEVER cross each other' : 'Identify which field-line statement is FALSE', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
 
       case 'rs1-093':
         return {
-          label: 'SI Unit · Tesla', color: p.sage,
+          label: 'SI Unit | Tesla', color: p.sage,
           svg: wrap(
             `<polygon points="158,252 262,158 442,158 338,252" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
             [228, 276, 324, 372].map(x => arrow(x, 304, x, 98, 'a', 2.2, true, 'prob-anim-flow')).join('') +
@@ -2245,7 +2245,7 @@ window.ProblemDiagrams = (() => {
              <path d="M ${cx},${cy - R} A ${R},${R} 0 0 1 ${cx + R},${cy}" fill="none" stroke="${p.accent}" stroke-width="5.5" class="prob-anim-pulse"/>` +
             txt(cx + 68, cy - 64, 'N', p.accent, 16) + txt(cx - 68, cy - 64, 'S', p.sage, 16) +
             txt(cx - 68, cy + 74, 'N', p.muted, 16) + txt(cx + 68, cy + 74, 'S', p.muted, 16) +
-            pill(300, 372, revealed ? 'Pole Pitch = Stator space for 1 Pole' : 'Highlighted stator span · Pole Pitch = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
+            pill(300, 372, revealed ? 'Pole Pitch = Stator space for 1 Pole' : 'Highlighted stator span | Pole Pitch = ?', { fill: p.surface, border: p.accent, color: p.accent, size: 12, h: 28 })
           )
         };
       }
@@ -2293,7 +2293,7 @@ window.ProblemDiagrams = (() => {
 
       case 'rs1-098':
         return {
-          label: revealed ? 'Cash Flow · Initial Working Capital' : 'Cash Flow · Startup', color: p.accent,
+          label: revealed ? 'Cash Flow | Initial Working Capital' : 'Cash Flow | Startup', color: p.accent,
           svg: cashFlow({
             ticks: [[0, '0 (Startup)', 'above'], [0.35, 'First Sale', 'below'], [0.65, 'Period 2', 'below'], [1, 'Period 3', 'below']],
             arrows: [

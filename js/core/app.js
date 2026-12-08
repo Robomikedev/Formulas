@@ -2348,7 +2348,7 @@ function submitCreateSet() {
   const customName = setNameInput ? setNameInput.value.trim() : '';
   const typeLbl = draftSetType === 'computational' ? 'Computational' : draftSetType === 'elements' ? 'Elements' : 'Mixed';
   const scopeLbl = draftSetTopic !== 'all' ? draftSetTopic : typeLbl;
-  const name = customName || `${scopeLbl} · ${picked.length}`;
+  const name = customName || `${scopeLbl} | ${picked.length}`;
 
   const newSet = {
     id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -2385,7 +2385,7 @@ function renderHomeProblemsPane() {
         const answered = ansEntries.length;
         const correct = ansEntries.filter(a => a && a.isCorrect).length;
         const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-        const scorePart = answered > 0 ? ` · ${Math.round((correct / answered) * 100)}%` : '';
+        const scorePart = answered > 0 ? ` | ${Math.round((correct / answered) * 100)}%` : '';
         return `
           <div data-open-set="${s.id}" class="exam-set-card" role="button" tabindex="0">
             <div class="min-w-0 flex-1 space-y-1.5">

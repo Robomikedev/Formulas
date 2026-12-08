@@ -29,7 +29,7 @@
       title: 'Slope of a Straight Line',
       latex: String.raw`m = \frac{y_2 - y_1}{x_2 - x_1}`,
       fallbackHtml: 'm = (y₂ − y₁) / (x₂ − x₁)',
-      legend: [['m', 'slope (rise over run; undefined for vertical lines)'], ['Parallel / Perp.', 'm₂ = m₁ (parallel) · m₂ = −1/m₁ (perpendicular)']],
+      legend: [['m', 'slope (rise over run; undefined for vertical lines)'], ['Parallel / Perp.', 'm₂ = m₁ (parallel) | m₂ = −1/m₁ (perpendicular)']],
       trap: 'Keep point order consistent in numerator and denominator—reversing only one flips the sign of m.',
       intuition: 'Measures vertical rise per unit horizontal run, equal to tan θ where θ is the inclination angle.'
     },
@@ -139,7 +139,7 @@
       title: 'Parabola (Vertical Axis)',
       latex: String.raw`(x - h)^2 = \pm 4a(y - k)`,
       fallbackHtml: '(x − h)² = ±4a(y − k)',
-      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (vertex to focus = vertex to directrix)'], ['4a', 'length of latus rectum chord'], ['±', '+ opens upward · − opens downward']],
+      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (vertex to focus = vertex to directrix)'], ['4a', 'length of latus rectum chord'], ['±', '+ opens upward | − opens downward']],
       trap: 'Only ONE variable is squared: x² opens UP (+4a) or DOWN (−4a). Ratio shortcut from vertex: x₁²/x₂² = y₁/y₂.',
       intuition: 'Every point on the parabola is equidistant from the focus and the horizontal directrix.'
     },
@@ -149,7 +149,7 @@
       title: 'Parabola (Horizontal Axis)',
       latex: String.raw`(y - k)^2 = \pm 4a(x - h)`,
       fallbackHtml: '(y − k)² = ±4a(x − h)',
-      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (LR = 4a)'], ['±', '+ opens right · − opens left']],
+      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (LR = 4a)'], ['±', '+ opens right | − opens left']],
       trap: 'y² opens RIGHT (+4a) or LEFT (−4a). Ratio shortcut from vertex: y₁²/y₂² = x₁/x₂.',
       intuition: 'Symmetrical across the horizontal axis y = k with focus at (h ± a, k).'
     },
@@ -219,7 +219,7 @@
       title: 'Hyperbola Asymptotes',
       latex: String.raw`y - k = \pm\frac{b}{a}(x - h)`,
       fallbackHtml: 'y − k = ±(b / a)(x − h)',
-      legend: [['(h, k)', 'center where both asymptote lines intersect'], ['±b/a', 'asymptote slopes (use ±a/b for vertical transverse axis)'], ['±', '+ rising asymptote (+b/a) · − falling asymptote (−b/a)']],
+      legend: [['(h, k)', 'center where both asymptote lines intersect'], ['±b/a', 'asymptote slopes (use ±a/b for vertical transverse axis)'], ['±', '+ rising asymptote (+b/a) | − falling asymptote (−b/a)']],
       trap: 'Replace the right-hand "= 1" in standard form with "= 0" and solve for y − k to get the exact asymptotes regardless of orientation.',
       intuition: 'Diagonal boundary lines through the center that the two open branches approach infinitely closely.'
     },
@@ -269,7 +269,7 @@
       title: 'Distance Between Two Points (3D)',
       latex: String.raw`d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}`,
       fallbackHtml: 'd = √[(x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²]',
-      legend: [['(xᵢ, yᵢ, zᵢ)', '3D Cartesian coordinates of the two points'], ['Sphere radius', 'from origin: r = √(x² + y² + z²)']],
+      legend: [['(xᵢ, yᵢ, zᵢ)', '3D Cartesian coordinates of the two points'], ['Sphere radius', 'from origin → r = √(x² + y² + z²)']],
       trap: 'Extends 2D distance directly by adding Δz² inside the radical.',
       intuition: 'Space diagonal of the rectangular box spanned by Δx, Δy, and Δz.'
     },
@@ -800,7 +800,7 @@
         curve(x => [x, (x * x) / 4.8], -4.2, 4.2, 56, sx, sy, p.accent, 2.8) +
         `<circle cx="300" cy="${sy(1.2)}" r="5.5" fill="${p.accent}"/><circle cx="300" cy="282" r="5" fill="${p.stroke}"/>` +
         mono(314, sy(1.2) + 4, 'Focus (a)', p.accent, 12.5, 'start') + mono(490, sy(-1.2) + 18, 'Directrix', p.sage, 12, 'end') +
-        mono(300, 386, '+ : opens upward  ·  − : opens downward', p.muted, 12)
+        mono(300, 386, '+ → opens upward  |  − → opens downward', p.muted, 12)
       );
     },
 
@@ -812,7 +812,7 @@
         curve(y => [(y * y) / 6, y], -4.2, 4.2, 60, sx, sy, p.accent, 2.8) +
         `<circle cx="${sx(0)}" cy="204" r="5" fill="${p.stroke}"/><circle cx="${sx(1.5)}" cy="204" r="5.5" fill="${p.accent}"/>` +
         mono(sx(-1.5), 362, 'Directrix', p.sage, 12) + mono(sx(1.5) + 12, 192, 'Focus (a)', p.accent, 12.5, 'start') +
-        mono(300, 392, '+ : opens right  ·  − : opens left', p.muted, 12)
+        mono(300, 392, '+ → opens right  |  − → opens left', p.muted, 12)
       );
     },
 
@@ -888,7 +888,7 @@
         curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
         curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
         mono(300, 86, 'Asymptotes ±b/a', p.accent, 13) +
-        mono(300, 386, '+ : rising slope (+b/a)  ·  − : falling (−b/a)', p.muted, 12)
+        mono(300, 386, '+ → rising slope (+b/a)  |  − → falling (−b/a)', p.muted, 12)
       );
     },
 
@@ -1098,7 +1098,7 @@
         axes(116, 210, 74, 524, 66, 356) +
         curve(x => [x, 0.9 + 0.55 * x], 0, 2.6, 24, sx, sy, p.accent, 2.8) +
         `<ellipse cx="${sx(1.5)}" cy="210" rx="16" ry="${(1.725 * 44).toFixed(1)}" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.4"/>` +
-        mono(sx(1.5) + 28, 152, 'Solid Disk (r)', p.accent, 13, 'start') + mono(300, 382, 'No hollow gap · thickness dh perpendicular to axis', p.muted, 12)
+        mono(sx(1.5) + 28, 152, 'Solid Disk (r)', p.accent, 13, 'start') + mono(300, 382, 'No hollow gap | thickness dh perpendicular to axis', p.muted, 12)
       );
     },
 

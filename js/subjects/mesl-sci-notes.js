@@ -113,7 +113,7 @@
       title: 'Hydrostatic Force on Submerged Plane',
       latex: String.raw`F = \gamma\bar{h}A`,
       fallbackHtml: 'F = γ · h̄ · A',
-      legend: [['γ', 'fluid specific weight'], ['h̄', 'vertical depth from free surface to area centroid (inclined: d̄ sin θ)'], ['A', 'submerged gate surface area']],
+      legend: [['γ', 'fluid specific weight'], ['h̄', 'vertical depth from free surface to area centroid (inclined → d̄ sin θ)'], ['A', 'submerged gate surface area']],
       trap: 'Always use VERTICAL depth h̄ to the centroid—for inclined gates, h̄ = d̄ sin θ.',
       intuition: 'Total hydrostatic force equals the fluid pressure at the centroid multiplied by total area.'
     },
@@ -123,7 +123,7 @@
       title: 'Center of Pressure Depth',
       latex: String.raw`h_p = \bar{h} + \frac{I_g}{A\bar{h}}`,
       fallbackHtml: 'h_p = h̄ + I_g / (A h̄)',
-      legend: [['h_p', 'depth to center of pressure (inclined: d_p = d̄ + I_g / (A d̄))'], ['I_g', 'centroidal geometric moment of inertia of the submerged area']],
+      legend: [['h_p', 'depth to center of pressure (inclined → d_p = d̄ + I_g / (A d̄))'], ['I_g', 'centroidal geometric moment of inertia of the submerged area']],
       trap: 'The center of pressure (c.p.) is ALWAYS strictly BELOW the centroid (c.g.) because pressure increases with depth.',
       intuition: 'Heavier pressure on the deeper lower half shifts the resultant force downward by I_g/(A h̄).'
     },
@@ -173,7 +173,7 @@
       title: 'Moment of Inertia (Circle)',
       latex: String.raw`I_g = \frac{\pi D^4}{64}`,
       fallbackHtml: 'I_g = π D⁴ / 64 = π r⁴ / 4',
-      legend: [['D', 'circle diameter (2r)'], ['Semi / Quarter', '0.11 r⁴ and 0.055 r⁴ (ȳ = 4r/(3π)); Ellipse: πab³/4']],
+      legend: [['D', 'circle diameter (2r)'], ['Semi / Quarter', '0.11 r⁴ and 0.055 r⁴ (ȳ = 4r/(3π)); Ellipse → πab³/4']],
       trap: 'In terms of radius r, πD⁴/64 = πr⁴/4—do not mix D and r.',
       intuition: 'Symmetric about every diameter through the center.'
     },
@@ -236,7 +236,7 @@
       mono(213, 286, 'C₁', p.accent, 15) +
       mono(387, 286, 'C₂', p.accent, 15) +
       mono(300, 114, 'SERIES CAPACITANCE', p.stroke, 14) +
-      mono(300, 344, 'Same Charge Q · Voltages add (V_T = V₁ + V₂)', p.muted, 12.5)
+      mono(300, 344, 'Same Charge Q | Voltages add (V_T = V₁ + V₂)', p.muted, 12.5)
     ),
 
     'sci-cap-parallel': (p, { wrap, mono }) => wrap(
@@ -254,7 +254,7 @@
        <line x1="312" y1="270" x2="426" y2="270" stroke="${p.stroke}" stroke-width="2.4"/>` +
       mono(300, 90, 'C₁', p.sage, 15) +
       mono(300, 326, 'C₂', p.sage, 15) +
-      mono(300, 368, 'PARALLEL CAPACITANCE · Same Voltage V · Charges add', p.muted, 12.5)
+      mono(300, 368, 'PARALLEL CAPACITANCE | Same Voltage V | Charges add', p.muted, 12.5)
     ),
 
     'sci-transformer-impedance': (p, { wrap, box, mono }) => wrap(
@@ -410,8 +410,8 @@
        <line x1="68" y1="322" x2="532" y2="322" stroke="${p.muted}" stroke-width="2" stroke-dasharray="6 5"/>` +
       arrow(108, 245, 198, 245, 'a', 2.6) +
       arrow(404, 150, 492, 150, 'a', 2.6) +
-      mono(154, 198, '1: P₁, v₁, z₁', p.stroke, 13) +
-      mono(446, 112, '2: P₂, v₂, z₂', p.stroke, 13) +
+      mono(154, 198, '1 → P₁, v₁, z₁', p.stroke, 13) +
+      mono(446, 112, '2 → P₂, v₂, z₂', p.stroke, 13) +
       mono(346, 268, '+ Head Loss H_L', p.accent, 13) +
       mono(520, 308, 'Datum (z = 0)', p.muted, 12, 'end') +
       mono(300, 376, 'Total Energy Head conserved from section 1 to section 2', p.muted, 12)

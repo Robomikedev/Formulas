@@ -43,7 +43,7 @@
       title: 'Simple Interest',
       latex: String.raw`I = Pin`,
       fallbackHtml: 'I = P · i · n',
-      legend: [['P', 'principal amount invested or borrowed'], ['i', 'annual simple interest rate (decimal)'], ['n', 'time in years (ordinary: d/360; exact: d/365 or d/366)']],
+      legend: [['P', 'principal amount invested or borrowed'], ['i', 'annual simple interest rate (decimal)'], ['n', 'time in years (ordinary → d/360; exact → d/365 or d/366)']],
       trap: 'Ordinary simple interest uses a 360-day banker year (12 × 30); exact simple interest uses 365 (or 366 in a leap year).',
       intuition: 'Interest accrues strictly on the original principal P in linear proportion to elapsed time n.'
     },
@@ -235,7 +235,7 @@
       title: 'Uniform Arithmetic Gradient (Present Worth)',
       latex: String.raw`P = \sum_{x=1}^{n}\frac{A \pm G(x - 1)}{(1 + i)^x}`,
       fallbackHtml: 'P = Σ [A ± G(x − 1)] / (1 + i)ˣ',
-      legend: [['A', 'base payment at t = 1'], ['G', 'constant arithmetic increment (+G) or decrement (−G) starting at t = 2'], ['±', '+ for increasing gradient (+G/period) · − for decreasing (−G/period)']],
+      legend: [['A', 'base payment at t = 1'], ['G', 'constant arithmetic increment (+G) or decrement (−G) starting at t = 2'], ['±', '+ for increasing gradient (+G/period) | − for decreasing (−G/period)']],
       trap: 'CalTech shortcut: type this summation directly into the Σ key on Canon F-789SGA to avoid memorizing the long closed-form gradient factor!',
       intuition: 'Discounts each linearly growing cash flow A + G(x − 1) individually back to t = 0.'
     },
@@ -287,7 +287,7 @@
       title: 'Declining Balance Book Value',
       latex: String.raw`BV_m = FC(1 - k)^m`,
       fallbackHtml: 'BV_m = FC(1 − k)ᵐ',
-      legend: [['k', 'declining balance rate (Matheson k or DDB 2/n)'], ['D_m', 'depreciation in year m equals k · BV_(m−1)']],
+      legend: [['k', 'declining balance rate (Matheson k or DDB 2/n)'], ['D_m', 'depreciation in year m equals k | BV_(m−1)']],
       trap: 'Depreciation in year m is k times the PREVIOUS year book value (BV_(m−1)), not FC.',
       intuition: 'Reduces book value by a fixed percentage k each year, writing off more value in early years.'
     },
@@ -578,7 +578,7 @@
         { frac: 0.50, dir: 'up', len: 64, label: 'R', color: 's' },
         { frac: 1, dir: 'up', len: 64, label: 'R', color: 's' }
       ],
-      note: 'Payments start at t = 0 · Present worth P_due = P_ord(1 + i)'
+      note: 'Payments start at t = 0 | Present worth P_due = P_ord(1 + i)'
     }),
 
     'econ-annuity-due-f': (p, { cashFlow }) => cashFlow({
@@ -614,7 +614,7 @@
         { frac: 0.75, dir: 'up', len: 86, label: 'A+2G', color: 's' },
         { frac: 1, dir: 'up', len: 108, label: 'A+(n−1)G', color: 's', anchor: 'end', ox: 10 }
       ],
-      note: '+ : increasing (+G / period)  ·  − : decreasing (−G / period)'
+      note: '+ → increasing (+G / period)  |  − → decreasing (−G / period)'
     }),
 
     'econ-dep-sl': (p, { wrap, axes, mono }) => wrap(
