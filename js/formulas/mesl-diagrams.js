@@ -28,6 +28,7 @@ window.MeslData = (() => {
 
 window.MeslDiagrams = (() => {
   const renderers = new Map();
+  const aliases = new Map();
 
   const TOPIC_VISUALS = {
     'algebra': {
@@ -63,6 +64,13 @@ window.MeslDiagrams = (() => {
   function register(map) {
     if (!map) return;
     Object.entries(map).forEach(([id, fn]) => renderers.set(id, fn));
+  }
+
+  function registerAliases(map) {
+    if (!map) return;
+    Object.entries(map).forEach(([fromId, toId]) => {
+      if (fromId && toId) aliases.set(fromId, toId);
+    });
   }
 
   function makePalette(dark) {
@@ -199,7 +207,7 @@ window.MeslDiagrams = (() => {
   }
 
   function get2DSVG(id, ctx) {
-    const fn = renderers.get(id);
+    const fn = renderers.get(id) || renderers.get(aliases.get(id));
     if (!fn) return null;
     const p = makePalette(!!(ctx && ctx.dark));
     return fn(p, makeHelpers(id, p));
@@ -214,5 +222,5 @@ window.MeslDiagrams = (() => {
     Object.assign(TOPIC_VISUALS, map);
   }
 
-  return { register, get2DSVG, getTopicVisual, registerTopicVisuals, has: (id) => renderers.has(id) };
+  return { register, registerAliases, get2DSVG, getTopicVisual, registerTopicVisuals, has: (id) => renderers.has(id) || renderers.has(aliases.get(id)) };
 })();

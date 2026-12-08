@@ -6,11 +6,11 @@
       id: 'tri-angle-bisector',
       subject: 'math', topics: ['triangles'], category: '2d', measure: 'length',
       title: 'Triangle Angle Bisector Length',
-      latex: String.raw`h_A = \frac{2}{b + c}\sqrt{bc\,s(s - a)},\qquad s = \frac{a + b + c}{2}`,
+      latex: String.raw`h_A = \frac{2}{b + c}\sqrt{bc\,s(s - a)}`,
       fallbackHtml: 'h_A = [2 / (b + c)] · √[bc · s(s − a)]',
       legend: [['h_A', 'length of interior angle bisector from vertex A to opposite side a'], ['b, c', 'two sides flanking the bisected angle A'], ['s', 'semi-perimeter (a + b + c) / 2']],
       trap: 'An angle bisector halves ∠A, NOT the opposite side a (unless b = c). Instead, it splits side a proportionally: x / y = c / b.',
-      intuition: 'By splitting triangle ABC into two sub-triangles of angle A/2 and equating total area ½bc sin A to the sum of the two sub-areas, the bisector length solves directly in terms of s.'
+      intuition: 'Equating total area ½bc sin A to the sum of the two sub-triangles of angle A/2 solves h_A directly in terms of s.'
     },
     {
       id: 'tri-median',
@@ -20,67 +20,87 @@
       fallbackHtml: 'm_a = (1/2)√(2b² + 2c² − a²)',
       legend: [['m_a', 'length of median from vertex A to the midpoint of side a'], ['a', 'side bisected into two equal halves (a/2 and a/2)'], ['b, c', 'two adjacent sides meeting at vertex A']],
       trap: 'A median halves the opposite side a, NOT the vertex angle ∠A (unless b = c). The negative term (−a²) is ALWAYS the side being bisected.',
-      intuition: 'Follows directly from Apollonius theorem (Law of Cosines on the two sub-triangles whose supplementary angles at the midpoint cancel).'
+      intuition: 'Follows directly from Apollonius theorem via Law of Cosines on the two sub-triangles at the midpoint.'
     },
     {
       id: 'tri-vec-area',
       subject: 'math', topics: ['triangles', 'analytic-geom'], category: '2d', measure: 'area',
       title: 'Triangle Area via Vector Cross Product',
-      latex: String.raw`A = \frac{1}{2}\left|\vec{B} \times \vec{C}\right| \qquad (\text{vertex } A \text{ at origin})`,
-      fallbackHtml: 'A = (1/2) |Vec B × Vec C| (with vertex A shifted to origin)',
-      legend: [['Vec B, Vec C', 'position vectors from origin vertex A to vertices B and C'], ['|Vec B × Vec C|', 'magnitude of cross product (area of spanned parallelogram)']],
-      trap: 'If vertex A is NOT at (0, 0), shift first by subtracting A from B and C: Vec AB = B − A and Vec AC = C − A. Works fast in Canon F-789SGA MODE 8 (VCTR) via 0.5 × Abs(VctA × VctB).',
+      latex: String.raw`A = \frac{1}{2}\left|\vec{B} \times \vec{C}\right|`,
+      fallbackHtml: 'A = (1/2) |Vec B × Vec C|',
+      legend: [['Vec B, Vec C', 'position vectors from origin vertex A to vertices B and C'], ['|Vec B × Vec C|', 'area of the parallelogram spanned by both edge vectors']],
+      trap: 'If vertex A is NOT at (0, 0), shift first by subtracting A from B and C. Works fast in Canon F-789SGA MODE 8 (VCTR).',
       intuition: 'Any triangle is exactly half of the parallelogram formed by two edge vectors starting from a shared vertex.'
     },
     {
-      id: 'circle-arc-sector-deg',
+      id: 'circle-arc-deg',
+      subject: 'math', topics: ['circles'], category: '2d', measure: 'length',
+      title: 'Arc Length (Degree Form)',
+      latex: String.raw`S = \pi D\left(\frac{\theta}{360^\circ}\right)`,
+      fallbackHtml: 'S = πD (θ / 360°)',
+      legend: [['D', 'diameter of the circle (2r)'], ['θ', 'central angle in DEGREES']],
+      trap: 'Use θ/360° when θ is in DEGREES; use s = rθ ONLY when θ is in RADIANS.',
+      intuition: 'A circular arc is simply the fraction θ/360° of the full circumference πD.'
+    },
+    {
+      id: 'circle-sector-deg',
       subject: 'math', topics: ['circles'], category: '2d', measure: 'area',
-      title: 'Arc Length & Sector Area (Degree Form)',
-      latex: String.raw`S = \pi D\left(\frac{\theta}{360^\circ}\right),\qquad A = \pi r^2\left(\frac{\theta}{360^\circ}\right)`,
-      fallbackHtml: 'Arc S = πD(θ / 360°) · Sector A = πr²(θ / 360°)',
-      legend: [['θ / 360°', 'fraction of a full circle spanned by central angle θ (in degrees)'], ['S', 'arc length along circumference πD = 2πr'], ['A', 'pie-slice sector area out of full circle area πr²']],
-      trap: 'Do NOT mix angle units: use θ/360° when θ is in DEGREES, and s = rθ or A = ½r²θ ONLY when θ is in RADIANS.',
-      intuition: 'A circular arc is simply the fraction θ/360° of the total circumference, and a sector is the exact same fraction of the total disk area.'
+      title: 'Sector Area (Degree Form)',
+      latex: String.raw`A = \pi r^2\left(\frac{\theta}{360^\circ}\right)`,
+      fallbackHtml: 'A = πr² (θ / 360°)',
+      legend: [['r', 'radius of the circle'], ['θ', 'central angle in DEGREES']],
+      trap: 'Use θ/360° when θ is in DEGREES; use A = ½r²θ ONLY when θ is in RADIANS.',
+      intuition: 'A pie-slice sector covers the exact fraction θ/360° of the total disk area πr².'
     },
     {
       id: 'circle-tangent-radius',
       subject: 'math', topics: ['circles'], category: '2d', measure: 'length',
-      title: 'Circle Tangent Line & Radius Orthogonality',
-      latex: String.raw`t \perp r \implies t = \sqrt{d^2 - r^2}`,
-      fallbackHtml: 'Tangent t ⊥ radius r · t = √(d² − r²)',
-      legend: [['r', 'circle radius drawn to the point of tangency'], ['t', 'tangent segment from external point P to the contact point'], ['d', 'distance from circle center O to external point P (hypotenuse)']],
-      trap: 'Center-to-point distance d is ALWAYS the hypotenuse (opposite the 90° angle at the tangency point), never the tangent segment t.',
-      intuition: 'A tangent barely kisses the circle at a single point, so it makes an exact 90° right angle with the radius at contact—forming a right triangle with center distance d.'
+      title: 'Circle Tangent Segment Length',
+      latex: String.raw`t = \sqrt{d^2 - r^2}`,
+      fallbackHtml: 't = √(d² − r²)',
+      legend: [['r', 'circle radius perpendicular to the tangent at contact (t ⊥ r)'], ['d', 'distance from circle center O to external point P (hypotenuse)']],
+      trap: 'Center-to-point distance d is ALWAYS the hypotenuse opposite the 90° tangency angle, never tangent segment t.',
+      intuition: 'A tangent meets the radius at 90°, forming a right triangle with center distance d as hypotenuse.'
     },
     {
       id: 'opt-polygon-perim-area',
       subject: 'math', topics: ['diff-calc', 'polygons'], category: '2d', measure: 'area',
-      title: 'Polygon Perimeter & Area Optimization Rule',
-      latex: String.raw`\text{Fixed } P \implies A_{\max}\text{ when all sides equal} \quad (4w = P,\; 3a = P) \qquad|\qquad \text{Fixed } A \implies P_{\min}\text{ when regular}`,
-      fallbackHtml: 'Fixed P → Max Area at equal sides (Square 4w=P, Equilateral 3a=P) · Fixed A → Min P at equal sides',
-      legend: [['Rectangle (Fixed P)', 'Square maximizes area: w = l = P/4, A_max = w²'], ['Triangle (Fixed P)', 'Equilateral maximizes area: a = P/3, A_max = (√3/4)a²'], ['No Opposite Bound', 'No minimum area for fixed P and no maximum perimeter for fixed A']],
-      trap: 'Remember the one-way bound: for a fixed perimeter you can flatten a polygon toward zero area (so NO min area), and for a fixed area you can stretch it infinitely thin (so NO max perimeter).',
-      intuition: 'Symmetry maximizes enclosed area per unit boundary—spreading perimeter evenly across equal sides and equal angles.'
+      title: 'Optimal Regular Polygon Side (Max Area / Min Perim)',
+      latex: String.raw`s = \frac{P}{n}`,
+      fallbackHtml: 's = P / n (equal sides optimize Area & Perimeter)',
+      legend: [['P', 'fixed perimeter (gives max area when all n sides are equal)'], ['n', 'number of polygon sides (e.g., 4w = P square, 3a = P equilateral)']],
+      trap: 'One-way bound: for fixed perimeter there is NO minimum area, and for fixed area there is NO maximum perimeter.',
+      intuition: 'Symmetry maximizes enclosed area per unit boundary—spreading perimeter evenly across equal sides.'
     },
     {
-      id: 'opt-cylinder-min-sa',
+      id: 'opt-cyl-closed',
       subject: 'math', topics: ['diff-calc', 'prisms-cylinders'], category: '2d', measure: 'surface-area',
-      title: 'Minimum Surface Area Cylinder (Fixed Volume)',
-      latex: String.raw`\text{Closed Cylinder: } h = 2r = D\;\;(V=2\pi r^3) \qquad|\qquad \text{Open-Top Cylinder: } h = r\;\;(V=\pi r^3)`,
-      fallbackHtml: 'Closed cylinder (fixed V): h = 2r = D · Open-top cylinder (fixed V): h = r',
-      legend: [['Closed (2 lids)', 'A = 2πr² + 2V/r → dA/dr = 0 gives h = 2r = D'], ['Open-Top (1 base)', 'A = πr² + 2V/r → dA/dr = 0 gives h = r'], ['No Max Area', 'Surface area can grow unbounded for fixed volume V']],
-      trap: 'Read carefully whether the cylindrical tank is CLOSED (h = 2r = D) or OPEN-TOP / no lid (h = r). Eliminating one lid cuts the optimal height in half!',
-      intuition: 'At minimum material cost, the lateral wall area equals twice the total circular end-cap area: 2πrh = 2(2πr²) → h = 2r (closed), or 2πrh = 2(πr²) → h = r (open).'
+      title: 'Min Surface Area (Closed Cylinder)',
+      latex: String.raw`h = 2r`,
+      fallbackHtml: 'h = 2r = D (V = 2πr³)',
+      legend: [['h, r', 'optimal height and radius for fixed volume V with 2 lids'], ['V', '2πr³ at minimum surface area (no maximum area)']],
+      trap: 'Applies to a CLOSED cylinder (top + bottom lids). For an open-top cylinder with no lid, h = r instead!',
+      intuition: 'Setting dA/dr = 0 on A = 2πr² + 2V/r forces lateral area to equal twice the combined end-cap area → h = 2r.'
+    },
+    {
+      id: 'opt-cyl-open',
+      subject: 'math', topics: ['diff-calc', 'prisms-cylinders'], category: '2d', measure: 'surface-area',
+      title: 'Min Surface Area (Open-Top Cylinder)',
+      latex: String.raw`h = r`,
+      fallbackHtml: 'h = r (V = πr³)',
+      legend: [['h, r', 'optimal height and radius for fixed volume V with no top lid'], ['V', 'πr³ at minimum surface area']],
+      trap: 'Removing the top lid cuts the optimal height in half compared to a closed cylinder (h = r instead of h = 2r).',
+      intuition: 'Setting dA/dr = 0 on A = πr² + 2V/r yields V = πr³ → h = r.'
     },
     {
       id: 'ic-shell-method',
       subject: 'math', topics: ['int-calc-de', 'solids-general'], category: '2d', measure: 'volume',
       title: 'Cylindrical Shell Method (Parallel Strip)',
-      latex: String.raw`V = \int_{x_1}^{x_2} C(A_{\text{strip}}) = \int_{x_1}^{x_2} 2\pi\bar{x}\,(y\,dx) \qquad (\text{Strip } \parallel \text{ Axis})`,
-      fallbackHtml: 'V = ∫ 2π x̄ (y dx) · Parallel strip → Shell · Perpendicular strip → Disk / Washer',
-      legend: [['2πx̄', 'circumference swept by the strip centroid at radius x̄ from the rotation axis'], ['y dx', 'differential area of the vertical strip (height × thickness)'], ['Strip Choice Rule', 'Strip ⊥ axis → Disk or Washer · Strip ∥ axis → Cylindrical Shell']],
-      trap: 'Radius x̄ is ALWAYS the perpendicular distance from the strip to the ACTUAL axis of rotation (e.g., |x − a| if revolving around x = a, not just x).',
-      intuition: 'Revolving a thin vertical strip parallel to the rotation axis unrolls into a thin soup-can label of length 2πx̄, height y, and thickness dx.'
+      latex: String.raw`V = \int_{x_1}^{x_2} 2\pi\bar{x}\,y\,dx`,
+      fallbackHtml: 'V = ∫ 2π x̄ (y dx)',
+      legend: [['2πx̄', 'circumference swept by strip centroid at radius x̄ from rotation axis'], ['y dx', 'differential area of vertical strip PARALLEL (∥) to axis']],
+      trap: 'Radius x̄ is ALWAYS the perpendicular distance from the strip to the ACTUAL axis of rotation (e.g., |x − a| around x = a).',
+      intuition: 'Revolving a thin strip parallel to the axis unrolls into a cylindrical label of circumference 2πx̄, height y, and thickness dx.'
     }
   ];
 
@@ -133,7 +153,7 @@
       mono(300, 386, 'With one vertex at origin, half of |Vec B × Vec C|', p.muted, 12)
     ),
 
-    'circle-arc-sector-deg': (p, { hid, wrap, math, mono, box }) => wrap(
+    'circle-arc-deg': (p, { hid, wrap, math, mono, box }) => wrap(
       `<circle cx="216" cy="208" r="118" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.4"/>
        <path d="M 216,208 L 164,102 A 118,118 0 0 1 268,102 Z" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2"/>
        <path d="M 164,102 A 118,118 0 0 1 268,102" fill="none" stroke="${p.accent}" stroke-width="4.2"/>
@@ -147,28 +167,23 @@
       mono(300, 376, 'Central angle θ expressed as fraction of full 360°', p.muted, 12)
     ),
 
-    'circle-tangent-radius': (p, { wrap, math, mono }) => {
-      // Circle O(192, 212), r = 104, External P(484, 212) -> d = 292
-      // cos a = 104/292 = 0.3562, sin a = 0.9344 -> T = (229.0, 114.8)
-      return wrap(
-        `<circle cx="192" cy="212" r="104" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.5"/>
-         <line x1="192" y1="212" x2="229" y2="115" stroke="${p.sage}" stroke-width="2.8"/>
-         <line x1="229" y1="115" x2="484" y2="212" stroke="${p.accent}" stroke-width="3"/>
-         <line x1="192" y1="212" x2="484" y2="212" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 4"/>
-         <polyline points="223,130 238,136 244,121" fill="none" stroke="${p.stroke}" stroke-width="2"/>
-         <circle cx="192" cy="212" r="4.5" fill="${p.stroke}"/>
-         <circle cx="229" cy="115" r="5" fill="${p.accent}"/>
-         <circle cx="484" cy="212" r="5" fill="${p.stroke}"/>` +
-        math(194, 162, 'r', p.sage, 21) +
-        mono(374, 146, 'Tangent t', p.accent, 14) +
-        mono(346, 238, 'Distance d (hypotenuse)', p.stroke, 13) +
-        mono(258, 102, '90°', p.stroke, 13) +
-        mono(300, 372, 'Tangent line is perpendicular to radius at contact point', p.muted, 12)
-      );
-    },
+    'circle-tangent-radius': (p, { wrap, math, mono }) => wrap(
+      `<circle cx="192" cy="212" r="104" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.5"/>
+       <line x1="192" y1="212" x2="229" y2="115" stroke="${p.sage}" stroke-width="2.8"/>
+       <line x1="229" y1="115" x2="484" y2="212" stroke="${p.accent}" stroke-width="3"/>
+       <line x1="192" y1="212" x2="484" y2="212" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <polyline points="223,130 238,136 244,121" fill="none" stroke="${p.stroke}" stroke-width="2"/>
+       <circle cx="192" cy="212" r="4.5" fill="${p.stroke}"/>
+       <circle cx="229" cy="115" r="5" fill="${p.accent}"/>
+       <circle cx="484" cy="212" r="5" fill="${p.stroke}"/>` +
+      math(194, 162, 'r', p.sage, 21) +
+      mono(374, 146, 'Tangent t', p.accent, 14) +
+      mono(346, 238, 'Distance d (hypotenuse)', p.stroke, 13) +
+      mono(258, 102, '90°', p.stroke, 13) +
+      mono(300, 372, 'Tangent line is perpendicular to radius at contact point', p.muted, 12)
+    ),
 
     'opt-polygon-perim-area': (p, { hid, wrap, math, mono }) => wrap(
-      // Left: Square (all 4 sides equal)
       `<rect x="110" y="114" width="128" height="128" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.6"/>
        <line x1="174" y1="106" x2="174" y2="122" stroke="${p.stroke}" stroke-width="2.4"/>
        <line x1="174" y1="234" x2="174" y2="250" stroke="${p.stroke}" stroke-width="2.4"/>
@@ -176,7 +191,6 @@
        <line x1="230" y1="178" x2="246" y2="178" stroke="${p.stroke}" stroke-width="2.4"/>` +
       math(174, 276, 'w', p.accent, 21) +
       mono(174, 304, 'Square (4w = P)', p.stroke, 13) +
-      // Right: Equilateral Triangle (all 3 sides equal)
       `<polygon points="354,242 502,242 428,114" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.6" stroke-linejoin="round"/>
        <line x1="428" y1="234" x2="428" y2="250" stroke="${p.stroke}" stroke-width="2.4"/>
        <line x1="384" y1="174" x2="398" y2="182" stroke="${p.stroke}" stroke-width="2.4"/>
@@ -187,8 +201,7 @@
       mono(300, 382, 'No minimum area for fixed P · No maximum perimeter for fixed A', p.accent, 11.5)
     ),
 
-    'opt-cylinder-min-sa': (p, { hid, wrap, math, mono }) => wrap(
-      // Left: Closed Cylinder (2 lids, proportional 2r x 2r)
+    'opt-cyl-closed': (p, { hid, wrap, math, mono }) => wrap(
       mono(168, 86, 'Closed (2 Lids)', p.accent, 14) +
       `<rect x="108" y="138" width="120" height="128" fill="${p.accentSoft}" stroke="none"/>
        <line x1="108" y1="138" x2="108" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
@@ -198,9 +211,7 @@
        <path d="M 108,266 A 60,18 0 0 1 228,266" fill="none" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
       math(246, 208, 'h', p.accent, 21) +
       mono(168, 312, 'Diameter D = 2r', p.stroke, 12.5) +
-      // Divider
       `<line x1="300" y1="74" x2="300" y2="328" stroke="${p.grid}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
-      // Right: Open-Top Cylinder (no top lid, proportional 2r x r)
       mono(432, 86, 'Open-Top (No Lid)', p.sage, 14) +
       `<rect x="372" y="198" width="120" height="68" fill="${p.sageSoft}" stroke="none"/>
        <line x1="372" y1="198" x2="372" y2="266" stroke="${p.stroke}" stroke-width="2.4"/>
@@ -215,7 +226,6 @@
     ),
 
     'ic-shell-method': (p, { hid, wrap, axes, arrow, mono }) => wrap(
-      // Left: Vertical strip parallel to y-axis
       axes(110, 312, 74, 294, 78, 344, 'x', 'y') +
       `<path d="M 92,98 A 18,9 0 1 0 128,98" fill="none" stroke="${p.accent}" stroke-width="2" marker-end="url(#mArr-ic-shell-method-a)"/>
        <rect x="196" y="146" width="28" height="166" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2.4"/>
@@ -224,7 +234,6 @@
       mono(158, 216, 'x̄', p.sage, 14) +
       mono(210, 132, 'dx', p.accent, 13) +
       mono(240, 234, 'y', p.stroke, 14, 'start') +
-      // Right: Revolved cylindrical shell
       `<ellipse cx="446" cy="146" rx="92" ry="26" fill="none" stroke="${p.stroke}" stroke-width="2.2"/>
        <ellipse cx="446" cy="146" rx="76" ry="20" fill="none" stroke="${p.accent}" stroke-width="1.8"/>
        <line x1="354" y1="146" x2="354" y2="296" stroke="${p.stroke}" stroke-width="2.2"/>
@@ -236,4 +245,11 @@
       mono(300, 380, 'Strip PARALLEL (∥) to axis → Shell · PERPENDICULAR (⊥) → Disk/Washer', p.muted, 11.5)
     )
   });
+
+  if (typeof window.MeslDiagrams.registerAliases === 'function') {
+    window.MeslDiagrams.registerAliases({
+      'circle-sector-deg': 'circle-arc-deg',
+      'opt-cyl-open':      'opt-cyl-closed'
+    });
+  }
 })();
