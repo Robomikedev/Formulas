@@ -152,7 +152,50 @@ window.MeslDiagrams = (() => {
       return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${dashed ? 'stroke-dasharray="6 5"' : ''}/>`;
     };
 
-    return { hid, wrap, txt, mono, math, box, pill, arrow, axes, curve };
+    const cashFlow = (cfg) => {
+      const y0 = 212, xL = 78, xR = 522;
+      let inner = `<line x1="${xL}" y1="${y0}" x2="${xR}" y2="${y0}" stroke="${p.stroke}" stroke-width="2.4"/>`;
+
+      (cfg.arcs || []).forEach(({ from, to, side = 'top', label, color = 'a' }) => {
+        const xa = xL + from * (xR - xL);
+        const xb = xL + to * (xR - xL);
+        const xm = (xa + xb) / 2;
+        const yc = side === 'top' ? y0 - 118 : y0 + 118;
+        const ys = side === 'top' ? y0 - 12 : y0 + 12;
+        const col = color === 's' ? p.sage : p.accent;
+        inner += `<path d="M ${xa.toFixed(1)},${ys} Q ${xm.toFixed(1)},${yc} ${xb.toFixed(1)},${ys}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mArr-${id}-${color})"/>`;
+        if (label) {
+          inner += pill(xm, side === 'top' ? yc + 22 : yc - 22, label, { fill: p.surface, border: col, color: col, size: 11.5, h: 26 });
+        }
+      });
+
+      (cfg.ticks || []).forEach(([frac, lbl, pos = 'below', ox = 0]) => {
+        const x = xL + frac * (xR - xL);
+        inner += `<line x1="${x.toFixed(1)}" y1="${y0 - 5}" x2="${x.toFixed(1)}" y2="${y0 + 5}" stroke="${p.stroke}" stroke-width="1.6"/>`;
+        if (lbl) {
+          const ly = pos === 'above' ? y0 - 14 : y0 + 21;
+          inner += mono(x + ox, ly, lbl, p.muted, 11.5);
+        }
+      });
+
+      (cfg.arrows || []).forEach(({ frac, dir, len, label, color = 'k', sub, dashed = false, anchor = 'middle', ox = 0 }) => {
+        const x = xL + frac * (xR - xL);
+        const y2 = dir === 'up' ? y0 - len : y0 + len;
+        const k = color === 's' ? 's' : color === 'a' ? 'a' : 'k';
+        const col = k === 'a' ? p.accent : k === 's' ? p.sage : p.stroke;
+        inner += arrow(x, y0, x, y2, k, 2.5, dashed);
+        const lx = x + ox;
+        if (label) inner += txt(lx, dir === 'up' ? y2 - 12 : y2 + 20, label, col, 13.5, anchor);
+        if (sub) inner += mono(lx, dir === 'up' ? y2 - 29 : y2 + 37, sub, p.muted, 11, anchor);
+      });
+
+      if (cfg.note) {
+        inner += pill(300, 382, cfg.note, { fill: p.well, border: p.grid, color: p.stroke, size: 11.5, h: 28 });
+      }
+      return wrap(inner);
+    };
+
+    return { hid, wrap, txt, mono, math, box, pill, arrow, axes, curve, cashFlow };
   }
 
   function get2DSVG(id, ctx) {

@@ -1833,7 +1833,7 @@ function getProblemTopicGroup(prob) {
 }
 
 function getFilteredHomeProblems() {
-  const all = getAllSubjectProblems(activeSubject);
+  const all = getAllSubjectProblems('all');
   const q = homeProbQuery.trim().toLowerCase();
   return all.filter(p => {
     const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
@@ -2170,7 +2170,7 @@ function buildHomeGrid() {
 }
 
 function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic) {
-  const all = getAllSubjectProblems(activeSubject);
+  const all = getAllSubjectProblems('all');
   return all.filter(p => {
     const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
     if (type === 'computational' && isElement) return false;
@@ -2184,7 +2184,7 @@ function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic) {
 
 function renderCreateSetModal() {
   if (!createSetModal) return;
-  const allProbs = getAllSubjectProblems(activeSubject);
+  const allProbs = getAllSubjectProblems('all');
 
   if (setTopicSelect) {
     const topicSet = new Set();
@@ -2279,11 +2279,11 @@ function submitCreateSet() {
 
 function renderHomeProblemsPane() {
   if (!homeProblemsPane) return;
-  const allProbs = getAllSubjectProblems(activeSubject);
+  const allProbs = getAllSubjectProblems('all');
 
   // Render saved Exam Sets for active subject
   if (homeProbSetsList) {
-    const subSets = problemSets.filter(s => (s.subject || 'math') === activeSubject);
+    const subSets = problemSets.slice();
     if (subSets.length === 0) {
       homeProbSetsList.classList.add('hidden');
       homeProbSetsList.innerHTML = '';
