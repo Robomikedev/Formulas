@@ -1,6 +1,5 @@
 (() => {
   const PI = Math.PI;
-  const toRad = (val, unit) => (unit === 'deg' ? (val * PI) / 180 : val);
   const pos = (...vals) => vals.every((v) => Number.isFinite(v) && v > 0);
   const nonNeg = (...vals) => vals.every((v) => Number.isFinite(v) && v >= 0);
   const fin = (...vals) => vals.every((v) => Number.isFinite(v));
@@ -14,166 +13,147 @@
     return Number(num.toFixed(4)).toString();
   };
 
-  // ==================== 130 MESL FILL-IN-THE-BLANK DRILL SPECS ====================
+  // ==================== CURATED EXAM-TRAP FILL-IN-THE-BLANK SPECS ====================
   const BLANKS = {
-    // ---- MESL MATH 1: ALGEBRA ----
-    'alg-sig-figs':          { prompt: String.raw`\text{Trailing } 0 \text{ counts ONLY after a } \boxed{?}`, answer: String.raw`\text{decimal point}`, distractors: [String.raw`\text{comma}`, String.raw`\text{leading zero}`, String.raw`\text{plus sign}`] },
-    'alg-factoring-squares': { prompt: String.raw`x^2 - y^2 = (x + y)(\,\boxed{?}\,)`, answer: String.raw`x - y`, distractors: [String.raw`x + y`, String.raw`y - x`, String.raw`x^2 + y^2`] },
-    'alg-factoring-cubes':   { prompt: String.raw`x^3 - y^3 = (x - y)\left(\,\boxed{?}\,\right)`, answer: String.raw`x^2 + xy + y^2`, distractors: [String.raw`x^2 - xy + y^2`, String.raw`x^2 + 2xy + y^2`, String.raw`x^2 - y^2`] },
-    'alg-binomial-cube':     { prompt: String.raw`(x + y)^3 = x^3 + \boxed{?}\,x^2y + 3xy^2 + y^3`, answer: String.raw`3`, distractors: [String.raw`2`, String.raw`6`, String.raw`4`] },
-    'alg-exponents':         { prompt: String.raw`x^{a/b} = \boxed{?}`, answer: String.raw`\sqrt[b]{x^a}`, distractors: [String.raw`\sqrt[a]{x^b}`, String.raw`\frac{x^a}{b}`, String.raw`x^{a-b}`] },
+    // ---- MATH 1: ALGEBRA ----
+    'alg-sig-figs':          { prompt: String.raw`N = \boxed{?} \times 10^k`, answer: String.raw`a`, distractors: [String.raw`10^a`, String.raw`k`, String.raw`a^k`] },
+    'alg-diff-squares':      { prompt: String.raw`x^2 - y^2 = (x + y)(\,\boxed{?}\,)`, answer: String.raw`x - y`, distractors: [String.raw`x + y`, String.raw`y - x`, String.raw`x^2 + y^2`] },
+    'alg-perfect-square':    { prompt: String.raw`(x \pm y)^2 = x^2 \pm \boxed{?} + y^2`, answer: String.raw`2xy`, distractors: [String.raw`xy`, String.raw`4xy`, String.raw`x^2y^2`] },
+    'alg-factoring-cubes':   { prompt: String.raw`x^3 \pm y^3 = (x \pm y)\left(\,\boxed{?}\,\right)`, answer: String.raw`x^2 \mp xy + y^2`, distractors: [String.raw`x^2 \pm xy + y^2`, String.raw`x^2 \mp 2xy + y^2`, String.raw`x^2 - y^2`] },
+    'alg-binomial-cube':     { prompt: String.raw`(x \pm y)^3 = x^3 \pm \boxed{?}\,x^2y + 3xy^2 \pm y^3`, answer: String.raw`3`, distractors: [String.raw`2`, String.raw`6`, String.raw`4`] },
+    'alg-trinomial-square':  { prompt: String.raw`(x+y+z)^2 = x^2+y^2+z^2 + \boxed{?}\,(xy+yz+xz)`, answer: String.raw`2`, distractors: [String.raw`3`, String.raw`1`, String.raw`6`] },
+    'alg-exp-product':       { prompt: String.raw`x^a \cdot x^b = \boxed{?}`, answer: String.raw`x^{a+b}`, distractors: [String.raw`x^{ab}`, String.raw`x^{a-b}`, String.raw`2x^{a+b}`] },
+    'alg-exp-quotient':      { prompt: String.raw`\frac{x^a}{x^b} = \boxed{?}`, answer: String.raw`x^{a-b}`, distractors: [String.raw`x^{a+b}`, String.raw`x^{a/b}`, String.raw`x^{b-a}`] },
+    'alg-exp-power':         { prompt: String.raw`(x^a)^b = \boxed{?}`, answer: String.raw`x^{ab}`, distractors: [String.raw`x^{a+b}`, String.raw`x^{a-b}`, String.raw`b x^a`] },
+    'alg-exp-radical':       { prompt: String.raw`x^{a/b} = \boxed{?}`, answer: String.raw`\sqrt[b]{x^a}`, distractors: [String.raw`\sqrt[a]{x^b}`, String.raw`\frac{x^a}{b}`, String.raw`x^{a-b}`] },
+    'alg-exp-negative':      { prompt: String.raw`x^{-a} = \boxed{?}`, answer: String.raw`\frac{1}{x^a}`, distractors: [String.raw`-x^a`, String.raw`-\frac{1}{x^a}`, String.raw`\frac{a}{x}`] },
     'alg-quadratic':         { prompt: String.raw`x = \frac{-b \pm \sqrt{\,\boxed{?}\,}}{2a}`, answer: String.raw`b^2 - 4ac`, distractors: [String.raw`b^2 + 4ac`, String.raw`b^2 - 2ac`, String.raw`4ac - b^2`] },
-    'alg-vieta':             { prompt: String.raw`x_1 + x_2 = \boxed{?},\qquad x_1 x_2 = \frac{c}{a}`, answer: String.raw`-\frac{b}{a}`, distractors: [String.raw`\frac{b}{a}`, String.raw`-\frac{c}{a}`, String.raw`\frac{a}{b}`] },
-    'alg-matrix-inverse':    { prompt: String.raw`\operatorname{adj}(A) = \boxed{?},\qquad A^{-1} = \frac{\operatorname{adj}(A)}{|A|}`, answer: String.raw`C^T`, distractors: [String.raw`C^{-1}`, String.raw`-C`, String.raw`M^T`] },
-    'alg-complex-polar':     { prompt: String.raw`Z = r(\cos\theta + i\sin\theta) = \boxed{?}`, answer: String.raw`re^{i\theta}`, distractors: [String.raw`re^{-i\theta}`, String.raw`e^{ir\theta}`, String.raw`r\theta e^i`] },
-    'alg-demoivre':          { prompt: String.raw`[r(\cos\theta + i\sin\theta)]^n = r^n[\cos(\,\boxed{?}\,) + i\sin(n\theta)]`, answer: String.raw`n\theta`, distractors: [String.raw`\theta^n`, String.raw`\theta + n`, String.raw`\theta / n`] },
+    'alg-discriminant':      { prompt: String.raw`\Delta = \boxed{?}`, answer: String.raw`b^2 - 4ac`, distractors: [String.raw`b^2 + 4ac`, String.raw`4ac - b^2`, String.raw`b^2 - 2ac`] },
+    'alg-vieta-sum':         { prompt: String.raw`x_1 + x_2 = \boxed{?}`, answer: String.raw`-\frac{b}{a}`, distractors: [String.raw`\frac{b}{a}`, String.raw`-\frac{c}{a}`, String.raw`\frac{c}{a}`] },
+    'alg-vieta-prod':        { prompt: String.raw`x_1 x_2 = \boxed{?}`, answer: String.raw`\frac{c}{a}`, distractors: [String.raw`-\frac{c}{a}`, String.raw`-\frac{b}{a}`, String.raw`\frac{b}{a}`] },
+    'alg-matrix-cofactor':   { prompt: String.raw`C_{ij} = \boxed{?}\,M_{ij}`, answer: String.raw`(-1)^{i+j}`, distractors: [String.raw`(-1)^{ij}`, String.raw`(-1)^{i-j+1}`, String.raw`-1`] },
+    'alg-matrix-adjoint':    { prompt: String.raw`\operatorname{adj}(A) = \boxed{?}`, answer: String.raw`C^T`, distractors: [String.raw`C^{-1}`, String.raw`-C`, String.raw`M^T`] },
+    'alg-matrix-inverse':    { prompt: String.raw`A^{-1} = \frac{\operatorname{adj}(A)}{\,\boxed{?}\,}`, answer: String.raw`|A|`, distractors: [String.raw`|A|^2`, String.raw`A^T`, String.raw`\operatorname{tr}(A)`] },
+    'alg-complex-polar':     { prompt: String.raw`r(\cos\theta + i\sin\theta) = \boxed{?}`, answer: String.raw`re^{i\theta}`, distractors: [String.raw`re^{-i\theta}`, String.raw`e^{ir\theta}`, String.raw`r\theta e^i`] },
+    'alg-complex-modulus':   { prompt: String.raw`r = \sqrt{\,\boxed{?}\,}`, answer: String.raw`a^2 + b^2`, distractors: [String.raw`a^2 - b^2`, String.raw`(a+b)^2`, String.raw`a + b`] },
+    'alg-complex-arg':       { prompt: String.raw`\theta = \tan^{-1}\!\left(\,\boxed{?}\,\right)`, answer: String.raw`\frac{b}{a}`, distractors: [String.raw`\frac{a}{b}`, String.raw`\frac{b}{r}`, String.raw`\frac{a}{r}`] },
+    'alg-demoivre':          { prompt: String.raw`Z^n = r^n[\cos(\,\boxed{?}\,) + i\sin(n\theta)]`, answer: String.raw`n\theta`, distractors: [String.raw`\theta^n`, String.raw`\theta + n`, String.raw`\theta / n`] },
     'alg-vector-dot':        { prompt: String.raw`\mathbf{A}\cdot\mathbf{B} = |\mathbf{A}||\mathbf{B}|\,\boxed{?}`, answer: String.raw`\cos\theta`, distractors: [String.raw`\sin\theta`, String.raw`\tan\theta`, String.raw`\sec\theta`] },
-    'alg-vector-cross':      { prompt: String.raw`|\mathbf{A}\times\mathbf{B}| = |\mathbf{A}||\mathbf{B}|\,\boxed{?}`, answer: String.raw`\sin\theta`, distractors: [String.raw`\cos\theta`, String.raw`\tan\theta`, String.raw`-\sin\theta`] },
+    'alg-vector-cross-mag':  { prompt: String.raw`|\mathbf{A}\times\mathbf{B}| = |\mathbf{A}||\mathbf{B}|\,\boxed{?}`, answer: String.raw`\sin\theta`, distractors: [String.raw`\cos\theta`, String.raw`\tan\theta`, String.raw`-\sin\theta`] },
     'alg-rate-avg':          { prompt: String.raw`v_{\text{ave}} = \frac{S_1 + S_2}{\,\boxed{?}\,}`, answer: String.raw`t_1 + t_2`, distractors: [String.raw`2`, String.raw`v_1 + v_2`, String.raw`t_1 t_2`] },
     'alg-work-rate':         { prompt: String.raw`\frac{1}{A} + \frac{1}{B} = \boxed{?}`, answer: String.raw`\frac{1}{T}`, distractors: [String.raw`T`, String.raw`\frac{2}{T}`, String.raw`A + B`] },
-    'alg-mixture':           { prompt: String.raw`m_1(\%x_1) + m_2(\%x_2) = (\,\boxed{?}\,)(\%x_3)`, answer: String.raw`m_1 + m_2`, distractors: [String.raw`m_1 - m_2`, String.raw`m_1 m_2`, String.raw`\frac{m_1+m_2}{2}`] },
     'alg-clock':             { prompt: String.raw`t = \boxed{?}\,(\angle_{\text{ref}} \pm \theta)`, answer: String.raw`\frac{2}{11}`, distractors: [String.raw`\frac{11}{2}`, String.raw`\frac{1}{12}`, String.raw`\frac{12}{11}`] },
-    'alg-variation':         { prompt: String.raw`x \propto \frac{y}{z^2} \implies x = \boxed{?}`, answer: String.raw`k\frac{y}{z^2}`, distractors: [String.raw`k\frac{z^2}{y}`, String.raw`kyz^2`, String.raw`\frac{k}{yz^2}`] },
-    'alg-binomial-thm':      { prompt: String.raw`T_{r+1} = {}_nC_r\, x^{\,\boxed{?}\,}\, y^r`, answer: String.raw`n - r`, distractors: [String.raw`n + r`, String.raw`r - n`, String.raw`n - r + 1`] },
-    'alg-partial-fractions': { prompt: String.raw`\text{Irreducible quadratic factor numerator: } \boxed{?}`, answer: String.raw`Bx + C`, distractors: [String.raw`B`, String.raw`Bx^2 + C`, String.raw`B / x`] },
+    'alg-binomial-term':     { prompt: String.raw`T_{r+1} = {}_nC_r\, x^{\,\boxed{?}\,}\, y^r`, answer: String.raw`n - r`, distractors: [String.raw`n + r`, String.raw`r - n`, String.raw`n - r + 1`] },
 
-    // ---- MESL MATH 1: PROB & STAT ----
+    // ---- MATH 1: PROB & STAT, PROGRESSIONS, TRIG ----
     'stat-perm':             { prompt: String.raw`{}_nP_r = \frac{n!}{\,\boxed{?}\,}`, answer: String.raw`(n - r)!`, distractors: [String.raw`r!(n - r)!`, String.raw`r!`, String.raw`(n + r)!`] },
-    'stat-perm-alike':       { prompt: String.raw`P_{\text{circle}} = \boxed{?}`, answer: String.raw`(n - 1)!`, distractors: [String.raw`n!`, String.raw`(n - 2)!`, String.raw`\frac{n!}{2}`] },
+    'stat-perm-circle':      { prompt: String.raw`P = \boxed{?}`, answer: String.raw`(n - 1)!`, distractors: [String.raw`n!`, String.raw`(n - 2)!`, String.raw`\frac{n!}{2}`] },
     'stat-comb':             { prompt: String.raw`{}_nC_r = \frac{n!}{\,\boxed{?}\,(n - r)!}`, answer: String.raw`r!`, distractors: [String.raw`r`, String.raw`n!`, String.raw`(r - 1)!`] },
     'stat-prob-total':       { prompt: String.raw`P(A \cup B) = P(A) + P(B) - \boxed{?}`, answer: String.raw`P(A \cap B)`, distractors: [String.raw`P(A) + P(B)`, String.raw`1`, String.raw`P(\text{not } A)`] },
     'stat-binomial-dist':    { prompt: String.raw`P(r) = {}_nC_r\, p^r\,\boxed{?}`, answer: String.raw`q^{n-r}`, distractors: [String.raw`q^r`, String.raw`p^{n-r}`, String.raw`q^{n+r}`] },
-    'stat-mean-rms':         { prompt: String.raw`\text{RMS} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} \boxed{?}}`, answer: String.raw`x_i^2`, distractors: [String.raw`x_i`, String.raw`|x_i|`, String.raw`(x_i - \bar{x})`] },
-    'stat-sd-var':           { prompt: String.raw`s_{\text{sample}} = \sqrt{\frac{\sum(\bar{x} - x_i)^2}{\,\boxed{?}\,}}`, answer: String.raw`n - 1`, distractors: [String.raw`n`, String.raw`n + 1`, String.raw`2n`] },
-    'stat-venn3':            { prompt: String.raw`n(A\cup B\cup C) = \Sigma n(A) - \Sigma n(A\cap B) + \boxed{?}`, answer: String.raw`n(A\cap B\cap C)`, distractors: [String.raw`2n(A\cap B\cap C)`, String.raw`0`, String.raw`3n(A\cap B\cap C)`] },
-
-    // ---- MESL MATH 1: PROGRESSIONS ----
-    'prog-ap':               { prompt: String.raw`L = a + (\,\boxed{?}\,)\,d`, answer: String.raw`n - 1`, distractors: [String.raw`n`, String.raw`n + 1`, String.raw`2n - 1`] },
-    'prog-gp':               { prompt: String.raw`L = a\,\boxed{?}`, answer: String.raw`r^{n-1}`, distractors: [String.raw`r^n`, String.raw`r^{n+1}`, String.raw`(n - 1)r`] },
-    'prog-gp-inf':           { prompt: String.raw`S_\infty = \frac{a}{\,\boxed{?}\,} \quad (|r| < 1)`, answer: String.raw`1 - r`, distractors: [String.raw`r - 1`, String.raw`1 + r`, String.raw`1 - r^2`] },
-    'prog-means':            { prompt: String.raw`\text{GM}^2 = \text{AM} \cdot \boxed{?}`, answer: String.raw`\text{HM}`, distractors: [String.raw`2\,\text{HM}`, String.raw`\sqrt{\text{HM}}`, String.raw`\text{AM}`] },
-
-    // ---- MESL MATH 1: TRIG & DAY 6 GEOMETRY ----
+    'stat-rms':              { prompt: String.raw`\text{RMS} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} \boxed{?}}`, answer: String.raw`x_i^2`, distractors: [String.raw`x_i`, String.raw`|x_i|`, String.raw`(x_i - \bar{x})`] },
+    'stat-sd-sample':        { prompt: String.raw`s = \sqrt{\frac{\sum(\bar{x} - x_i)^2}{\,\boxed{?}\,}}`, answer: String.raw`n - 1`, distractors: [String.raw`n`, String.raw`n + 1`, String.raw`2n`] },
+    'prog-ap-term':          { prompt: String.raw`L = a + (\,\boxed{?}\,)\,d`, answer: String.raw`n - 1`, distractors: [String.raw`n`, String.raw`n + 1`, String.raw`2n - 1`] },
+    'prog-gp-term':          { prompt: String.raw`L = a\,\boxed{?}`, answer: String.raw`r^{n-1}`, distractors: [String.raw`r^n`, String.raw`r^{n+1}`, String.raw`(n - 1)r`] },
+    'prog-gp-inf':           { prompt: String.raw`S_\infty = \frac{a}{\,\boxed{?}\,}`, answer: String.raw`1 - r`, distractors: [String.raw`r - 1`, String.raw`1 + r`, String.raw`1 - r^2`] },
+    'prog-mean-rel':         { prompt: String.raw`\text{GM}^2 = \text{AM}\cdot\boxed{?}`, answer: String.raw`\text{HM}`, distractors: [String.raw`2\,\text{HM}`, String.raw`\sqrt{\text{HM}}`, String.raw`\text{AM}`] },
     'trig-angles':           { prompt: String.raw`1\text{ rev} = 360^\circ = 400\text{ grad} = \boxed{?}\text{ mils}`, answer: String.raw`6400`, distractors: [String.raw`3600`, String.raw`1000`, String.raw`3200`] },
-    'trig-right':            { prompt: String.raw`\tan A = \frac{\,\boxed{?}\,}{b}`, answer: String.raw`a`, distractors: [String.raw`c`, String.raw`b`, String.raw`1`] },
-    'trig-log-laws':         { prompt: String.raw`\log_b x = \frac{\ln x}{\,\boxed{?}\,}`, answer: String.raw`\ln b`, distractors: [String.raw`\ln 10`, String.raw`b`, String.raw`e^b`] },
-    'trig-exp-decay':        { prompt: String.raw`t_{1/2} = -\frac{\,\boxed{?}\,}{k}`, answer: String.raw`\ln 2`, distractors: [String.raw`\log 2`, String.raw`2`, String.raw`e^2`] },
-    'trig-pyth-ident':       { prompt: String.raw`1 + \tan^2\theta = \boxed{?}`, answer: String.raw`\sec^2\theta`, distractors: [String.raw`\csc^2\theta`, String.raw`\cot^2\theta`, String.raw`\cos^2\theta`] },
-    'trig-sum-double':       { prompt: String.raw`\cos(x + y) = \cos x\cos y \,\boxed{?}\, \sin x\sin y`, answer: String.raw`-`, distractors: [String.raw`+`, String.raw`\cdot`, String.raw`\div`] },
+    'trig-log-base':         { prompt: String.raw`\log_b x = \frac{\ln x}{\,\boxed{?}\,}`, answer: String.raw`\ln b`, distractors: [String.raw`\ln 10`, String.raw`b`, String.raw`e^b`] },
+    'trig-half-life':        { prompt: String.raw`t_{1/2} = -\frac{\,\boxed{?}\,}{k}`, answer: String.raw`\ln 2`, distractors: [String.raw`\log 2`, String.raw`2`, String.raw`e^2`] },
+    'trig-pyth-tan-sec':     { prompt: String.raw`1 + \tan^2\theta = \boxed{?}`, answer: String.raw`\sec^2\theta`, distractors: [String.raw`\csc^2\theta`, String.raw`\cot^2\theta`, String.raw`\cos^2\theta`] },
     'polygon-diagonals':     { prompt: String.raw`D = \frac{n(\,\boxed{?}\,)}{2}`, answer: String.raw`n - 3`, distractors: [String.raw`n - 2`, String.raw`n - 1`, String.raw`n + 3`] },
     'truncated-tri-prism':   { prompt: String.raw`V = A\left(\frac{h_1 + h_2 + h_3}{\,\boxed{?}\,}\right)`, answer: String.raw`3`, distractors: [String.raw`2`, String.raw`4`, String.raw`6`] },
     'truncated-cylinder':    { prompt: String.raw`V = \pi r^2\left(\frac{h_1 + h_2}{\,\boxed{?}\,}\right)`, answer: String.raw`2`, distractors: [String.raw`3`, String.raw`4`, String.raw`\pi`] },
 
-    // ---- MESL MATH 2: ANALYTIC GEOMETRY ----
-    'ag-midpoint-dist-slope':{ prompt: String.raw`m = \frac{y_2 - y_1}{\,\boxed{?}\,}`, answer: String.raw`x_2 - x_1`, distractors: [String.raw`x_1 - x_2`, String.raw`y_2 + y_1`, String.raw`x_2 + x_1`] },
-    'ag-coord-area':         { prompt: String.raw`A_{\triangle} = \boxed{?}\,\left|\det[x_i, y_i, 1]\right|`, answer: String.raw`\frac{1}{2}`, distractors: [String.raw`1`, String.raw`\frac{1}{3}`, String.raw`2`] },
-    'ag-line-forms':         { prompt: String.raw`\text{Intercept form: } \frac{x}{a} + \frac{y}{b} = \boxed{?}`, answer: String.raw`1`, distractors: [String.raw`0`, String.raw`ab`, String.raw`-1`] },
-    'ag-line-dist-angle':    { prompt: String.raw`\tan\theta = \frac{m_2 - m_1}{\,\boxed{?}\,}`, answer: String.raw`1 + m_1 m_2`, distractors: [String.raw`1 - m_1 m_2`, String.raw`m_1 + m_2`, String.raw`m_1 m_2 - 1`] },
-    'ag-circle':             { prompt: String.raw`h = \boxed{?},\qquad k = -\frac{E}{2A}`, answer: String.raw`-\frac{D}{2A}`, distractors: [String.raw`\frac{D}{2A}`, String.raw`-\frac{D}{A}`, String.raw`-\frac{F}{2A}`] },
-    'ag-parabola':           { prompt: String.raw`A_{LR} = \boxed{?}\,a^2`, answer: String.raw`\frac{8}{3}`, distractors: [String.raw`\frac{4}{3}`, String.raw`\frac{2}{3}`, String.raw`4`] },
-    'ag-ellipse':            { prompt: String.raw`LR_{\text{ellipse}} = \frac{\,\boxed{?}\,}{a}`, answer: String.raw`2b^2`, distractors: [String.raw`b^2`, String.raw`2a^2`, String.raw`4b^2`] },
-    'ag-hyperbola':          { prompt: String.raw`c = \sqrt{\,\boxed{?}\,},\qquad e = \frac{c}{a} > 1`, answer: String.raw`a^2 + b^2`, distractors: [String.raw`a^2 - b^2`, String.raw`b^2 - a^2`, String.raw`2ab`] },
-    'ag-conic-disc':         { prompt: String.raw`\Delta = \boxed{?} \quad (= 0\text{ Parabola})`, answer: String.raw`B^2 - 4AC`, distractors: [String.raw`B^2 + 4AC`, String.raw`A^2 - 4BC`, String.raw`4AC - B^2`] },
-    'ag-polar':              { prompt: String.raw`D = \sqrt{r_1^2 + r_2^2 - \boxed{?}\,\cos(\theta_2 - \theta_1)}`, answer: String.raw`2r_1 r_2`, distractors: [String.raw`r_1 r_2`, String.raw`2(r_1 + r_2)`, String.raw`4r_1 r_2`] },
-    'ag-solid-3d':           { prompt: String.raw`\cos^2\theta_x + \cos^2\theta_y + \cos^2\theta_z = \boxed{?}`, answer: String.raw`1`, distractors: [String.raw`0`, String.raw`2`, String.raw`3`] },
-
-    // ---- MESL MATH 2: DIFFERENTIAL CALCULUS ----
-    'dc-basic-rules':        { prompt: String.raw`d\!\left(\frac{u}{v}\right) = \frac{\,\boxed{?}\,}{v^2}`, answer: String.raw`v\,du - u\,dv`, distractors: [String.raw`u\,dv - v\,du`, String.raw`v\,du + u\,dv`, String.raw`du \cdot dv`] },
-    'dc-log-exp':            { prompt: String.raw`d(a^u) = a^u\,\boxed{?}\,du`, answer: String.raw`\ln a`, distractors: [String.raw`\log a`, String.raw`\frac{1}{\ln a}`, String.raw`u`] },
-    'dc-trig':               { prompt: String.raw`d(\tan u) = \boxed{?}\,du`, answer: String.raw`\sec^2 u`, distractors: [String.raw`\csc^2 u`, String.raw`\sec u\tan u`, String.raw`-\sec^2 u`] },
-    'dc-kinematics':         { prompt: String.raw`a = \frac{dv}{dt} = \boxed{?}`, answer: String.raw`\frac{d^2 S}{dt^2}`, distractors: [String.raw`\frac{dS}{dt}`, String.raw`\int v\,dt`, String.raw`v\frac{dt}{dS}`] },
-    'dc-tangent-normal':     { prompt: String.raw`\text{Normal line slope } m_N = \boxed{?}`, answer: String.raw`-\frac{1}{m}`, distractors: [String.raw`m`, String.raw`\frac{1}{m}`, String.raw`-m`] },
-    'dc-critical-pts':       { prompt: String.raw`y' = 0 \text{ and } y'' < 0 \implies \boxed{?}`, answer: String.raw`\text{Maximum}`, distractors: [String.raw`\text{Minimum}`, String.raw`\text{Inflection}`, String.raw`\text{Asymptote}`] },
-    'dc-curvature':          { prompt: String.raw`R_C = \frac{\left[1 + (y')^2\right]^{\,\boxed{?}\,}}{|y''|}`, answer: String.raw`3/2`, distractors: [String.raw`1/2`, String.raw`2`, String.raw`2/3`] },
-    'dc-lhopital':           { prompt: String.raw`\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\boxed{?} \quad \left(\frac{0}{0},\frac{\infty}{\infty}\right)`, answer: String.raw`\frac{f'(x)}{g'(x)}`, distractors: [String.raw`\frac{g'(x)}{f'(x)}`, String.raw`\left(\frac{f}{g}\right)'`, String.raw`\frac{f(a)}{g(a)}`] },
-    'dc-partial-rates':      { prompt: String.raw`\frac{dQ}{dt} = \frac{\partial Q}{\partial x}\frac{dx}{dt} + \boxed{?}`, answer: String.raw`\frac{\partial Q}{\partial y}\frac{dy}{dt}`, distractors: [String.raw`\frac{\partial Q}{\partial x}\frac{dy}{dt}`, String.raw`\frac{\partial x}{\partial y}`, String.raw`0`] },
-
-    // ---- MESL MATH 2: INTEGRAL CALCULUS & DE ----
-    'ic-power-exp':          { prompt: String.raw`\int a^u\,du = \boxed{?} + C`, answer: String.raw`\frac{a^u}{\ln a}`, distractors: [String.raw`a^u \ln a`, String.raw`\frac{a^{u+1}}{u+1}`, String.raw`a^u`] },
-    'ic-trig':               { prompt: String.raw`\int \sin u\,du = \boxed{?} + C`, answer: String.raw`-\cos u`, distractors: [String.raw`\cos u`, String.raw`\sin u`, String.raw`-\sin u`] },
-    'ic-plane-area':         { prompt: String.raw`A = \int_a^b \left(\,\boxed{?}\,\right)dx`, answer: String.raw`y_{\text{top}} - y_{\text{bot}}`, distractors: [String.raw`y_{\text{bot}} - y_{\text{top}}`, String.raw`y_{\text{top}} + y_{\text{bot}}`, String.raw`x_{\text{right}} - x_{\text{left}}`] },
-    'ic-vol-rev':            { prompt: String.raw`V_{\text{ring}} = \pi\int \left(\,\boxed{?}\,\right)dh`, answer: String.raw`r_o^2 - r_i^2`, distractors: [String.raw`(r_o - r_i)^2`, String.raw`r_o^2 + r_i^2`, String.raw`2(r_o - r_i)`] },
-    'de-separable-homog':    { prompt: String.raw`\text{Homogeneous DE substitution: } y = \boxed{?}`, answer: String.raw`vx`, distractors: [String.raw`v + x`, String.raw`v / x`, String.raw`e^{vx}`] },
-    'de-exact':              { prompt: String.raw`M\,dx + N\,dy = 0 \text{ is Exact } \iff \frac{\partial M}{\partial y} = \boxed{?}`, answer: String.raw`\frac{\partial N}{\partial x}`, distractors: [String.raw`-\frac{\partial N}{\partial x}`, String.raw`\frac{\partial M}{\partial x}`, String.raw`\frac{\partial N}{\partial y}`] },
-    'de-2nd-order':          { prompt: String.raw`\text{Equal roots } (m_1 = m_2 = m): y = \boxed{?}`, answer: String.raw`(C_1 + C_2 x)e^{mx}`, distractors: [String.raw`(C_1 + C_2)e^{mx}`, String.raw`C_1 e^{mx} + C_2 e^{-mx}`, String.raw`C_1 x^2 e^{mx}`] },
-
-    // ---- HANDWRITTEN MATH NOTES ----
+    // ---- MATH 2 & NOTES ----
+    'ag-slope':              { prompt: String.raw`m = \frac{y_2 - y_1}{\,\boxed{?}\,}`, answer: String.raw`x_2 - x_1`, distractors: [String.raw`x_1 - x_2`, String.raw`y_2 + y_1`, String.raw`x_2 + x_1`] },
+    'ag-angle-lines':        { prompt: String.raw`\tan\theta = \frac{m_2 - m_1}{\,\boxed{?}\,}`, answer: String.raw`1 + m_1 m_2`, distractors: [String.raw`1 - m_1 m_2`, String.raw`m_1 + m_2`, String.raw`m_1 m_2 - 1`] },
+    'ag-parabola-area':      { prompt: String.raw`A_{LR} = \boxed{?}\,a^2`, answer: String.raw`\frac{8}{3}`, distractors: [String.raw`\frac{4}{3}`, String.raw`\frac{2}{3}`, String.raw`4`] },
+    'ag-ellipse-lr':         { prompt: String.raw`LR = \frac{\,\boxed{?}\,}{a}`, answer: String.raw`2b^2`, distractors: [String.raw`b^2`, String.raw`2a^2`, String.raw`4b^2`] },
+    'ag-hyperbola-focus':    { prompt: String.raw`c = \sqrt{\,\boxed{?}\,}`, answer: String.raw`a^2 + b^2`, distractors: [String.raw`a^2 - b^2`, String.raw`b^2 - a^2`, String.raw`2ab`] },
+    'ag-conic-disc':         { prompt: String.raw`\Delta = \boxed{?}`, answer: String.raw`B^2 - 4AC`, distractors: [String.raw`B^2 + 4AC`, String.raw`A^2 - 4BC`, String.raw`4AC - B^2`] },
+    'dc-quotient-rule':      { prompt: String.raw`d\!\left(\frac{u}{v}\right) = \frac{\,\boxed{?}\,}{v^2}`, answer: String.raw`v\,du - u\,dv`, distractors: [String.raw`u\,dv - v\,du`, String.raw`v\,du + u\,dv`, String.raw`du \cdot dv`] },
+    'dc-radius-curv':        { prompt: String.raw`R_C = \frac{\left[1 + (y')^2\right]^{\,\boxed{?}\,}}{|y''|}`, answer: String.raw`3/2`, distractors: [String.raw`1/2`, String.raw`2`, String.raw`2/3`] },
+    'ic-vol-ring':           { prompt: String.raw`V = \pi\int\left(\,\boxed{?}\,\right)dh`, answer: String.raw`r_o^2 - r_i^2`, distractors: [String.raw`(r_o - r_i)^2`, String.raw`r_o^2 + r_i^2`, String.raw`2(r_o - r_i)`] },
     'tri-angle-bisector':    { prompt: String.raw`h_A = \boxed{?}\,\sqrt{bc\,s(s - a)}`, answer: String.raw`\frac{2}{b + c}`, distractors: [String.raw`\frac{1}{b + c}`, String.raw`\frac{2}{a}`, String.raw`\frac{1}{2}`] },
     'tri-median':            { prompt: String.raw`m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - \boxed{?}}`, answer: String.raw`a^2`, distractors: [String.raw`2a^2`, String.raw`a`, String.raw`4a^2`] },
-    'tri-vec-area':          { prompt: String.raw`A = \boxed{?}\,\left|\vec{B} \times \vec{C}\right|`, answer: String.raw`\frac{1}{2}`, distractors: [String.raw`1`, String.raw`2`, String.raw`\frac{1}{3}`] },
-    'circle-arc-sector-deg': { prompt: String.raw`S = \pi D\left(\frac{\theta}{\,\boxed{?}\,}\right)`, answer: String.raw`360^\circ`, distractors: [String.raw`180^\circ`, String.raw`2\pi`, String.raw`90^\circ`] },
-    'circle-tangent-radius': { prompt: String.raw`t \perp r \implies t = \sqrt{\,\boxed{?}\,}`, answer: String.raw`d^2 - r^2`, distractors: [String.raw`d^2 + r^2`, String.raw`r^2 - d^2`, String.raw`d - r`] },
-    'opt-polygon-perim-area':{ prompt: String.raw`\text{Fixed } P \implies A_{\max} \text{ when all sides are } \boxed{?}`, answer: String.raw`\text{equal}`, distractors: [String.raw`\text{different}`, String.raw`\text{perpendicular}`, String.raw`\text{doubled}`] },
-    'opt-cylinder-min-sa':   { prompt: String.raw`\text{Closed cylinder min SA: } h = \boxed{?}\qquad (\text{Open: } h = r)`, answer: String.raw`2r`, distractors: [String.raw`r`, String.raw`4r`, String.raw`\pi r`] },
-    'ic-shell-method':       { prompt: String.raw`V_{\text{shell}} = \int_{x_1}^{x_2} \boxed{?}\,(y\,dx)`, answer: String.raw`2\pi\bar{x}`, distractors: [String.raw`\pi\bar{x}^2`, String.raw`\pi\bar{x}`, String.raw`2\pi y`] },
+    'ic-shell-method':       { prompt: String.raw`V = \int_{x_1}^{x_2} \boxed{?}\,y\,dx`, answer: String.raw`2\pi\bar{x}`, distractors: [String.raw`\pi\bar{x}^2`, String.raw`\pi\bar{x}`, String.raw`2\pi y`] },
 
     // ---- ENG ECON ----
-    'econ-simple-interest':  { prompt: String.raw`F = P(\,\boxed{?}\,)`, answer: String.raw`1 + in`, distractors: [String.raw`(1 + i)^n`, String.raw`1 - in`, String.raw`e^{in}`] },
-    'econ-discount':         { prompt: String.raw`d = \frac{O - A}{\,\boxed{?}\,}`, answer: String.raw`O`, distractors: [String.raw`A`, String.raw`O + A`, String.raw`1 - A`] },
-    'econ-compound-interest':{ prompt: String.raw`P = F(\,\boxed{?}\,)`, answer: String.raw`(1 + i)^{-n}`, distractors: [String.raw`(1 + i)^n`, String.raw`(1 - i)^n`, String.raw`1 - in`] },
     'econ-effective-rate':   { prompt: String.raw`i_e = \left(1 + \frac{i_n}{m}\right)^{\,\boxed{?}\,} - 1`, answer: String.raw`m`, distractors: [String.raw`1/m`, String.raw`n`, String.raw`m - 1`] },
-    'econ-continuous':       { prompt: String.raw`i_e = \boxed{?} - 1`, answer: String.raw`e^i`, distractors: [String.raw`e^{-i}`, String.raw`1 + i`, String.raw`\ln i`] },
-    'econ-decreasing-value': { prompt: String.raw`F = P(\,\boxed{?}\,)^n`, answer: String.raw`1 - i`, distractors: [String.raw`1 + i`, String.raw`i - 1`, String.raw`e^{-i}`] },
-    'econ-breakeven':        { prompt: String.raw`\text{Break-Even: Income} = \text{Variable Cost} + \boxed{?}`, answer: String.raw`\text{Fixed Cost}`, distractors: [String.raw`\text{Profit}`, String.raw`\text{Sunk Cost}`, String.raw`\text{Salvage}`] },
-    'econ-ordinary-annuity': { prompt: String.raw`F = R\left[\frac{(1+i)^n - 1}{\,\boxed{?}\,}\right]`, answer: String.raw`i`, distractors: [String.raw`(1+i)^n i`, String.raw`1 + i`, String.raw`n`] },
-    'econ-continuous-annuity':{ prompt: String.raw`P = R\left[\frac{1 - e^{-in}}{\,\boxed{?}\,}\right]`, answer: String.raw`e^i - 1`, distractors: [String.raw`i`, String.raw`e^i`, String.raw`1 - e^{-i}`] },
+    'econ-ord-annuity-f':    { prompt: String.raw`F = R\left[\frac{(1+i)^n - 1}{\,\boxed{?}\,}\right]`, answer: String.raw`i`, distractors: [String.raw`(1+i)^n i`, String.raw`1 + i`, String.raw`n`] },
     'econ-deferred-annuity': { prompt: String.raw`P = \frac{P_1}{\,\boxed{?}\,}`, answer: String.raw`(1 + i)^k`, distractors: [String.raw`(1 + i)^n`, String.raw`1 + ik`, String.raw`e^{ik}`] },
-    'econ-annuity-due':      { prompt: String.raw`F_{\text{due}} = F_{\text{ordinary}} \cdot (\,\boxed{?}\,)`, answer: String.raw`1 + i`, distractors: [String.raw`1 - i`, String.raw`(1 + i)^{-1}`, String.raw`i`] },
-    'econ-perpetuity':       { prompt: String.raw`P = \boxed{?} \qquad (n \to \infty)`, answer: String.raw`\frac{R}{i}`, distractors: [String.raw`R \cdot i`, String.raw`\frac{i}{R}`, String.raw`R(1 + i)`] },
-    'econ-uniform-gradient': { prompt: String.raw`P = \sum_{x=1}^{n}\frac{A \pm G(\,\boxed{?}\,)}{(1+i)^x}`, answer: String.raw`x - 1`, distractors: [String.raw`x`, String.raw`x + 1`, String.raw`n - x`] },
+    'econ-perpetuity':       { prompt: String.raw`P = \boxed{?}`, answer: String.raw`\frac{R}{i}`, distractors: [String.raw`R \cdot i`, String.raw`\frac{i}{R}`, String.raw`R(1 + i)`] },
     'econ-dep-sl':           { prompt: String.raw`D = \frac{\,\boxed{?}\,}{n}`, answer: String.raw`FC - SV`, distractors: [String.raw`FC + SV`, String.raw`FC`, String.raw`BV - SV`] },
-    'econ-dep-sf':           { prompt: String.raw`D = \frac{(FC - SV)\,i}{\,\boxed{?}\,}`, answer: String.raw`(1+i)^n - 1`, distractors: [String.raw`(1+i)^n i`, String.raw`1 - (1+i)^{-n}`, String.raw`n`] },
-    'econ-dep-db':           { prompt: String.raw`k = 1 - \sqrt[n]{\,\boxed{?}\,}`, answer: String.raw`\frac{SV}{FC}`, distractors: [String.raw`\frac{FC}{SV}`, String.raw`\frac{FC - SV}{FC}`, String.raw`1 - \frac{SV}{FC}`] },
-    'econ-dep-soyd':         { prompt: String.raw`\text{SOYD} = \frac{\,\boxed{?}\,}{2}`, answer: String.raw`n(n + 1)`, distractors: [String.raw`n(n - 1)`, String.raw`n^2`, String.raw`(n + 1)^2`] },
-    'econ-dep-macrs':        { prompt: String.raw`\text{MACRS Year 1: } D_1 = \boxed{?}`, answer: String.raw`\frac{FC}{n}`, distractors: [String.raw`\frac{2FC}{n}`, String.raw`\frac{FC - SV}{n}`, String.raw`0`] },
-    'econ-capital-recovery': { prompt: String.raw`CR_{\text{SF}} = \frac{(FC - SV)\,i}{(1+i)^n - 1} + \boxed{?}`, answer: String.raw`FC(i)`, distractors: [String.raw`SV(i)`, String.raw`(FC - SV)i`, String.raw`OM`] },
-    'econ-capitalized-cost': { prompt: String.raw`CC_\infty = FC + \boxed{?}`, answer: String.raw`\frac{OM}{i}`, distractors: [String.raw`OM \cdot i`, String.raw`\frac{FC}{i}`, String.raw`OM \cdot n`] },
-    'econ-bond-value':       { prompt: String.raw`P = A(P/A,\,i,\,n) + \frac{C}{\,\boxed{?}\,},\quad A = Fr`, answer: String.raw`(1+i)^n`, distractors: [String.raw`(1+r)^n`, String.raw`1 + in`, String.raw`i`] },
-    'econ-annual-cost':      { prompt: String.raw`AC = \text{Dep.} + \boxed{?} + OM + \text{Others}`, answer: String.raw`\text{Int. on Inv.}`, distractors: [String.raw`\text{First Cost}`, String.raw`\text{Salvage}`, String.raw`\text{Revenue}`] },
-    'econ-bc-ratio':         { prompt: String.raw`\frac{B}{C} = \frac{B - OM}{C_{\text{ann}}} > \boxed{?}`, answer: String.raw`1`, distractors: [String.raw`0`, String.raw`0.5`, String.raw`2`] },
+    'econ-dep-db-rate':      { prompt: String.raw`k = 1 - \sqrt[n]{\,\boxed{?}\,}`, answer: String.raw`\frac{SV}{FC}`, distractors: [String.raw`\frac{FC}{SV}`, String.raw`\frac{FC - SV}{FC}`, String.raw`1 - \frac{SV}{FC}`] },
+    'econ-dep-soyd-sum':     { prompt: String.raw`\text{SOYD} = \frac{\,\boxed{?}\,}{2}`, answer: String.raw`n(n + 1)`, distractors: [String.raw`n(n - 1)`, String.raw`n^2`, String.raw`(n + 1)^2`] },
 
     // ---- ENG SCIENCES ----
-    'sci-statics-forces':    { prompt: String.raw`R = \sqrt{\,\boxed{?}\,}`, answer: String.raw`(\Sigma F_x)^2 + (\Sigma F_y)^2`, distractors: [String.raw`\Sigma F_x + \Sigma F_y`, String.raw`(\Sigma F_x)^2 - (\Sigma F_y)^2`, String.raw`2\Sigma F_x \Sigma F_y`] },
-    'sci-friction-block':    { prompt: String.raw`F_r = \boxed{?}`, answer: String.raw`fN`, distractors: [String.raw`\frac{N}{f}`, String.raw`fW\sin\theta`, String.raw`f + N`] },
     'sci-belt-friction':     { prompt: String.raw`\frac{F_1}{F_2} = \boxed{?}`, answer: String.raw`e^{f\theta}`, distractors: [String.raw`e^{-f\theta}`, String.raw`1 + f\theta`, String.raw`f\theta`] },
-    'sci-rectilinear':       { prompt: String.raw`v_f^2 = v_o^2 \pm \boxed{?}`, answer: String.raw`2aS`, distractors: [String.raw`aS`, String.raw`\frac{1}{2}aS`, String.raw`2at`] },
-    'sci-circular':          { prompt: String.raw`a_N = \frac{\,\boxed{?}\,}{r}`, answer: String.raw`v^2`, distractors: [String.raw`v`, String.raw`2v^2`, String.raw`\omega`] },
-    'sci-projectile':        { prompt: String.raw`R = \frac{v_o^2\,\boxed{?}}{g},\qquad H = \frac{v_o^2\sin^2\theta}{2g}`, answer: String.raw`\sin 2\theta`, distractors: [String.raw`\sin^2\theta`, String.raw`\cos 2\theta`, String.raw`2\sin\theta`] },
-    'sci-ref':               { prompt: String.raw`F_R = ma = \left(\,\boxed{?}\,\right)a`, answer: String.raw`\frac{W}{g}`, distractors: [String.raw`Wg`, String.raw`\frac{g}{W}`, String.raw`W`] },
-    'sci-work-energy':       { prompt: String.raw`KE_{\text{rot}} = \frac{1}{2}\,\boxed{?}`, answer: String.raw`I\omega^2`, distractors: [String.raw`mv^2`, String.raw`I\omega`, String.raw`T\omega^2`] },
-    'sci-impulse-momentum':  { prompt: String.raw`e = \left|\frac{\,\boxed{?}\,}{v_1 - v_2}\right|`, answer: String.raw`v_1' - v_2'`, distractors: [String.raw`v_2' - v_1'`, String.raw`v_1' + v_2'`, String.raw`m_1 v_1'`] },
-    'sci-centrifugal':       { prompt: String.raw`T_{\text{top}} = F_c - W,\qquad T_{\text{bot}} = \boxed{?}`, answer: String.raw`F_c + W`, distractors: [String.raw`F_c - W`, String.raw`W - F_c`, String.raw`2F_c`] },
-    'sci-banking':           { prompt: String.raw`\text{Ideal frictionless bank: } \tan\theta = \boxed{?}`, answer: String.raw`\frac{v^2}{gR}`, distractors: [String.raw`\frac{gR}{v^2}`, String.raw`\frac{v}{gR}`, String.raw`\frac{v^2}{2gR}`] },
-    'sci-specific-heat':     { prompt: String.raw`Q = \boxed{?}\,(t_2 - t_1)`, answer: String.raw`mc_p`, distractors: [String.raw`mL_f`, String.raw`\frac{m}{c_p}`, String.raw`\rho V`] },
-    'sci-water-phases':      { prompt: String.raw`\text{Water } L_f = \boxed{?}\text{ kJ/kg},\quad L_v = 2257\text{ kJ/kg}`, answer: String.raw`335`, distractors: [String.raw`144`, String.raw`970`, String.raw`4.187`] },
-    'sci-thermal-exp':       { prompt: String.raw`\Delta L = \boxed{?}\,L_0(t_2 - t_1)`, answer: String.raw`k_L`, distractors: [String.raw`3k_L`, String.raw`\frac{1}{k_L}`, String.raw`k_L^2`] },
-    'sci-ohms-wire':         { prompt: String.raw`R = \rho\frac{\,\boxed{?}\,}{A},\qquad A_{\text{CM}} = (1000\,d_{\text{in}})^2`, answer: String.raw`L`, distractors: [String.raw`L^2`, String.raw`I`, String.raw`V`] },
-    'sci-series-parallel':   { prompt: String.raw`\text{Parallel } R_T: \frac{1}{R_T} = \boxed{?}`, answer: String.raw`\frac{1}{R_1} + \frac{1}{R_2}`, distractors: [String.raw`R_1 + R_2`, String.raw`\frac{R_1 + R_2}{R_1 R_2}`, String.raw`R_1 R_2`] },
-    'sci-fluid-heads':       { prompt: String.raw`v = \sqrt{\,\boxed{?}\,}`, answer: String.raw`2gh`, distractors: [String.raw`gh`, String.raw`\frac{2h}{g}`, String.raw`2\gamma h`] },
-    'sci-bubbles':           { prompt: String.raw`\text{Absolute pressure at depth } h: P_1 = \gamma h + \boxed{?}`, answer: String.raw`P_{\text{atm}}`, distractors: [String.raw`0`, String.raw`P_{\text{gage}}`, String.raw`\rho g`] },
-    'sci-head-loss':         { prompt: String.raw`\text{Darcy: } h_L = \frac{fLv^2}{\,\boxed{?}\,}`, answer: String.raw`2gD`, distractors: [String.raw`gD`, String.raw`4gD`, String.raw`2gD^2`] },
-    'sci-venturi':           { prompt: String.raw`\frac{v_1}{v_2} = \left(\,\boxed{?}\,\right)^2`, answer: String.raw`\frac{D_2}{D_1}`, distractors: [String.raw`\frac{D_1}{D_2}`, String.raw`\sqrt{\frac{D_2}{D_1}}`, String.raw`\frac{P_2}{P_1}`] },
-    'sci-buoyancy':          { prompt: String.raw`F_b = \boxed{?}`, answer: String.raw`\gamma V_d`, distractors: [String.raw`\gamma V_e`, String.raw`\frac{\gamma}{V_d}`, String.raw`W_o + R`] },
-    'sci-beams':             { prompt: String.raw`M_{\max,\text{SS UDL}} = \frac{wL^2}{\,\boxed{?}\,},\qquad M_{\max,\text{Cant UDL}} = \frac{wL^2}{2}`, answer: String.raw`8`, distractors: [String.raw`4`, String.raw`2`, String.raw`12`] },
-    'sci-machine-shop':      { prompt: String.raw`\text{Cutting speed } v = \boxed{?}`, answer: String.raw`\pi DN`, distractors: [String.raw`2\pi DN`, String.raw`\frac{\pi D}{N}`, String.raw`\pi r^2 N`] },
-
-    // ---- HANDWRITTEN ENG SCIENCES NOTES ----
-    'sci-capacitance':       { prompt: String.raw`C = \boxed{?},\qquad C_{\text{parallel}} = C_1 + C_2`, answer: String.raw`\frac{Q}{V}`, distractors: [String.raw`QV`, String.raw`\frac{V}{Q}`, String.raw`It`] },
+    'sci-proj-range':        { prompt: String.raw`R = \frac{v_o^2\,\boxed{?}}{g}`, answer: String.raw`\sin 2\theta`, distractors: [String.raw`\sin^2\theta`, String.raw`\cos 2\theta`, String.raw`2\sin\theta`] },
+    'sci-darcy':             { prompt: String.raw`h_L = \frac{fLv^2}{\,\boxed{?}\,}`, answer: String.raw`2gD`, distractors: [String.raw`gD`, String.raw`4gD`, String.raw`2gD^2`] },
+    'sci-beam-ss-udl':       { prompt: String.raw`M_{\max} = \frac{wL^2}{\,\boxed{?}\,}`, answer: String.raw`8`, distractors: [String.raw`4`, String.raw`2`, String.raw`12`] },
     'sci-transformer-impedance':{ prompt: String.raw`Z_{\text{in}} = \left(\,\boxed{?}\,\right)^2 Z_L`, answer: String.raw`\frac{N_p}{N_s}`, distractors: [String.raw`\frac{N_s}{N_p}`, String.raw`\sqrt{\frac{N_p}{N_s}}`, String.raw`N_p N_s`] },
     'sci-ac-rms':            { prompt: String.raw`I_{\text{rms}} = \frac{I_{\max}}{\,\boxed{?}\,}`, answer: String.raw`\sqrt{2}`, distractors: [String.raw`2`, String.raw`\pi`, String.raw`\sqrt{3}`] },
-    'sci-ac-triangles':      { prompt: String.raw`\text{PF} = \cos\theta = \frac{P}{\,\boxed{?}\,} = \frac{R}{Z}`, answer: String.raw`S`, distractors: [String.raw`Q`, String.raw`P + Q`, String.raw`X`] },
-    'sci-gravitation':       { prompt: String.raw`g = G\frac{M}{\,\boxed{?}\,}`, answer: String.raw`R^2`, distractors: [String.raw`R`, String.raw`R^3`, String.raw`2R^2`] },
-    'sci-hydrostatic-plane': { prompt: String.raw`h_p = \bar{h} + \boxed{?}`, answer: String.raw`\frac{I_g}{A\bar{h}}`, distractors: [String.raw`\frac{A\bar{h}}{I_g}`, String.raw`\frac{I_g}{A}`, String.raw`-\frac{I_g}{A\bar{h}}`] },
-    'sci-hydrostatic-curved':{ prompt: String.raw`F_c = \sqrt{\,\boxed{?}\,}`, answer: String.raw`F_{cx}^2 + F_{cy}^2`, distractors: [String.raw`F_{cx} + F_{cy}`, String.raw`F_{cx}^2 - F_{cy}^2`, String.raw`2F_{cx}F_{cy}`] },
-    'sci-moment-inertia':    { prompt: String.raw`I_{g,\text{rect}} = \frac{bh^3}{\,\boxed{?}\,},\qquad I_{g,\text{tri}} = \frac{bh^3}{36}`, answer: String.raw`12`, distractors: [String.raw`3`, String.raw`36`, String.raw`64`] },
-    'sci-bernoulli-pitot':   { prompt: String.raw`\text{Total Head} = \frac{P}{\gamma} + \boxed{?} + z`, answer: String.raw`\frac{v^2}{2g}`, distractors: [String.raw`\frac{v^2}{g}`, String.raw`2gv^2`, String.raw`\frac{v}{2g}`] }
+    'sci-hydro-cp':          { prompt: String.raw`h_p = \bar{h} + \boxed{?}`, answer: String.raw`\frac{I_g}{A\bar{h}}`, distractors: [String.raw`\frac{A\bar{h}}{I_g}`, String.raw`\frac{I_g}{A}`, String.raw`-\frac{I_g}{A\bar{h}}`] },
+    'sci-ig-rect':           { prompt: String.raw`I_g = \frac{bh^3}{\,\boxed{?}\,}`, answer: String.raw`12`, distractors: [String.raw`3`, String.raw`36`, String.raw`64`] }
   };
 
   if (window.FormulaDrill && typeof window.FormulaDrill.register === 'function') {
     window.FormulaDrill.register(BLANKS);
+
+    // Deterministic RHS Blank Generator for every remaining split slide (guarantees 100% Blank Drill coverage)
+    if (window.FormulaRegistry) {
+      const all = window.FormulaRegistry.getFormulas();
+      const splitEq = (tex) => {
+        const idx = tex.indexOf('=');
+        if (idx <= 0 || idx >= tex.length - 1) return null;
+        const lhs = tex.slice(0, idx).trim();
+        const rhs = tex.slice(idx + 1).trim();
+        return (lhs && rhs) ? { lhs, rhs } : null;
+      };
+
+      const autoMap = {};
+      for (const f of all) {
+        if (window.FormulaDrill.hasBlank(f.id)) continue;
+        const eq = splitEq(f.latex);
+        if (!eq) continue;
+
+        const sameTopic = [];
+        const sameSub = [];
+        const other = [];
+        for (const c of all) {
+          if (c.id === f.id) continue;
+          const ceq = splitEq(c.latex);
+          if (!ceq || ceq.rhs === eq.rhs) continue;
+          const sharesTopic = (f.topics || []).some(t => (c.topics || []).includes(t));
+          if (sharesTopic) sameTopic.push(ceq.rhs);
+          else if (c.subject === f.subject) sameSub.push(ceq.rhs);
+          else other.push(ceq.rhs);
+        }
+
+        const seen = new Set([eq.rhs]);
+        const dists = [];
+        for (const cand of [...sameTopic, ...sameSub, ...other]) {
+          if (!seen.has(cand)) {
+            seen.add(cand);
+            dists.push(cand);
+            if (dists.length === 3) break;
+          }
+        }
+        if (dists.length === 3) {
+          autoMap[f.id] = {
+            prompt: `${eq.lhs} = \\boxed{?}`,
+            answer: eq.rhs,
+            distractors: dists
+          };
+        }
+      }
+      window.FormulaDrill.register(autoMap);
+    }
   }
 
-  // ==================== 48 INTERACTIVE BOARD-EXAM CALCULATORS ====================
+  // ==================== 48 INTERACTIVE BOARD-EXAM CALCULATORS (ALIGNED TO SPLIT IDS) ====================
   if (!window.FormulaCalc) return;
 
   const CALCS = {
@@ -203,7 +183,7 @@
         ];
       }
     },
-    'alg-vieta': {
+    'alg-vieta-sum': {
       inputs: [
         { key: 'a', label: 'a', desc: 'x² coeff', sample: 2, min: -20, max: 20, step: 1 },
         { key: 'b', label: 'b', desc: 'x coeff', sample: -7, min: -30, max: 30, step: 1 },
@@ -324,7 +304,7 @@
         ];
       }
     },
-    'prog-ap': {
+    'prog-ap-term': {
       inputs: [
         { key: 'a', label: 'a', desc: '1st term', sample: 2, min: -50, max: 50, step: 1 },
         { key: 'd', label: 'd', desc: 'diff', sample: 3, min: -25, max: 25, step: 1 },
@@ -339,7 +319,7 @@
         ];
       }
     },
-    'prog-gp': {
+    'prog-gp-term': {
       inputs: [
         { key: 'a', label: 'a', desc: '1st term', sample: 3, min: -50, max: 50, step: 1 },
         { key: 'r', label: 'r', desc: 'ratio', sample: 2, min: -10, max: 10, step: 0.1 },
@@ -365,7 +345,7 @@
         return [{ label: 'Infinite Sum (S∞)', value: a / (1 - r) }];
       }
     },
-    'prog-means': {
+    'prog-am': {
       inputs: [
         { key: 'a', label: 'a', desc: 'value a', sample: 4 },
         { key: 'b', label: 'b', desc: 'value b', sample: 16 }
@@ -407,7 +387,7 @@
     },
 
     // ---- MATH: ANALYTIC GEOMETRY & TRIANGLE/CIRCLE NOTES ----
-    'ag-midpoint-dist-slope': {
+    'ag-midpoint': {
       inputs: [
         { key: 'x_1', label: 'x₁', desc: 'x1', sample: 1, min: -25, max: 25, step: 1 },
         { key: 'y_1', label: 'y₁', desc: 'y1', sample: 2, min: -25, max: 25, step: 1 },
@@ -425,7 +405,7 @@
         ];
       }
     },
-    'ag-line-dist-angle': {
+    'ag-pt-to-line': {
       inputs: [
         { key: 'A', label: 'A', desc: 'Ax', sample: 3, min: -20, max: 20, step: 1 },
         { key: 'B', label: 'B', desc: 'By', sample: -4, min: -20, max: 20, step: 1 },
@@ -439,7 +419,7 @@
         return [{ label: 'Distance (d)', value: Math.abs(A * x_1 + B * y_1 + C) / den }];
       }
     },
-    'ag-ellipse': {
+    'ag-ellipse-std': {
       inputs: [
         { key: 'a', label: 'a', desc: 'semi-major', sample: 10 },
         { key: 'b', label: 'b', desc: 'semi-minor', sample: 6 }
@@ -454,7 +434,7 @@
         ];
       }
     },
-    'ag-hyperbola': {
+    'ag-hyperbola-std': {
       inputs: [
         { key: 'a', label: 'a', desc: 'semi-transv.', sample: 4 },
         { key: 'b', label: 'b', desc: 'semi-conj.', sample: 3 }
@@ -493,7 +473,7 @@
         return [{ label: 'Median (m_a)', value: 0.5 * Math.sqrt(2 * b * b + 2 * c * c - a * a) }];
       }
     },
-    'circle-arc-sector-deg': {
+    'circle-arc-deg': {
       inputs: [
         { key: 'r', label: 'r', desc: 'radius', sample: 10 },
         { key: 'θ', label: 'θ', desc: 'angle (deg)', sample: 60, min: 1, max: 360, step: 5 }
@@ -529,7 +509,7 @@
           ]
         : { error: 'Enter positive P, i, and n.' }
     },
-    'econ-discount': {
+    'econ-discount-rate': {
       inputs: [
         { key: 'O', label: 'O', desc: 'face value', sample: 2000, min: 100, max: 50000, step: 100 },
         { key: 'A', label: 'A', desc: 'proceeds', sample: 1850, min: 50, max: 50000, step: 50 }
@@ -542,7 +522,7 @@
             { label: 'Eff. Interest (i)', text: `${fmt(((O - A) / A) * 100)}%` }
           ]
     },
-    'econ-compound-interest': {
+    'econ-compound-future': {
       inputs: [
         { key: 'P', label: 'P', desc: 'principal', sample: 5000, min: 100, max: 100000, step: 500 },
         { key: 'i', label: 'i', desc: 'period rate', sample: 0.06, min: 0.005, max: 0.30, step: 0.005 },
@@ -567,7 +547,7 @@
           ]
         : { error: 'Enter positive nominal rate iₙ and frequency m.' }
     },
-    'econ-continuous': {
+    'econ-continuous-future': {
       inputs: [
         { key: 'P', label: 'P', desc: 'principal', sample: 10000, min: 100, max: 100000, step: 500 },
         { key: 'i', label: 'i', desc: 'nominal rate', sample: 0.08, min: 0.01, max: 0.30, step: 0.005 },
@@ -580,7 +560,7 @@
           ]
         : { error: 'Enter positive P, i, and n.' }
     },
-    'econ-ordinary-annuity': {
+    'econ-ord-annuity-p': {
       inputs: [
         { key: 'R', label: 'R', desc: 'payment', sample: 1000, min: 50, max: 20000, step: 50 },
         { key: 'i', label: 'i', desc: 'period rate', sample: 0.05, min: 0.005, max: 0.25, step: 0.005 },
@@ -593,7 +573,7 @@
           ]
         : { error: 'Enter positive R, i, and n.' }
     },
-    'econ-annuity-due': {
+    'econ-annuity-due-p': {
       inputs: [
         { key: 'R', label: 'R', desc: 'payment', sample: 1000, min: 50, max: 20000, step: 50 },
         { key: 'i', label: 'i', desc: 'period rate', sample: 0.05, min: 0.005, max: 0.25, step: 0.005 },
@@ -631,7 +611,7 @@
         ];
       }
     },
-    'econ-dep-soyd': {
+    'econ-dep-soyd-dm': {
       inputs: [
         { key: 'FC', label: 'FC', desc: 'first cost', sample: 40000, min: 1000, max: 500000, step: 1000 },
         { key: 'SV', label: 'SV', desc: 'salvage', sample: 4000, min: 0, max: 200000, step: 500 },
@@ -648,7 +628,7 @@
         ];
       }
     },
-    'econ-dep-db': {
+    'econ-dep-db-rate': {
       inputs: [
         { key: 'FC', label: 'FC', desc: 'first cost', sample: 50000, min: 1000, max: 500000, step: 1000 },
         { key: 'SV', label: 'SV', desc: 'salvage (>0)', sample: 5000, min: 100, max: 200000, step: 500 },
@@ -698,7 +678,7 @@
         ];
       }
     },
-    'sci-projectile': {
+    'sci-proj-range': {
       inputs: [
         { key: 'v_o', label: 'v₀', desc: 'speed (m/s)', sample: 30 },
         { key: 'θ', label: 'θ', desc: 'launch (deg)', sample: 45, min: 1, max: 89, step: 1 }
@@ -756,7 +736,7 @@
         ? [{ label: 'Heat Q (kJ)', value: m * c_p * (t_2 - t_1) }]
         : { error: 'Enter positive m, c_p and valid temperatures.' }
     },
-    'sci-thermal-exp': {
+    'sci-thermal-lin': {
       inputs: [
         { key: 'L_0', label: 'L₀', desc: 'length (m)', sample: 20 },
         { key: 'k_L', label: 'k_L', desc: '×10⁻⁶ /°C', sample: 11.7, min: 0.5, max: 50, step: 0.1 },
@@ -769,7 +749,7 @@
           ]
         : { error: 'Enter positive L₀, k_L and valid Δt.' }
     },
-    'sci-ohms-wire': {
+    'sci-ohms-law': {
       inputs: [
         { key: 'V', label: 'V', desc: 'volts (V)', sample: 220 },
         { key: 'R', label: 'R', desc: 'ohms (Ω)', sample: 44 }
@@ -781,7 +761,7 @@
           ]
         : { error: 'Resistance R must be positive.' }
     },
-    'sci-fluid-heads': {
+    'sci-press-head': {
       inputs: [
         { key: 'h', label: 'h', desc: 'head (m)', sample: 10 },
         { key: 'D', label: 'D', desc: 'orifice (m)', sample: 0.1, min: 0.01, max: 2, step: 0.01 }
@@ -797,7 +777,7 @@
         ];
       }
     },
-    'sci-head-loss': {
+    'sci-darcy': {
       inputs: [
         { key: 'f', label: 'f', desc: 'friction factor', sample: 0.02, min: 0.002, max: 0.1, step: 0.002 },
         { key: 'L', label: 'L', desc: 'length (m)', sample: 100 },
@@ -837,7 +817,7 @@
         ? [{ label: 'Reflected Z_in (Ω)', value: Math.pow(N_p / N_s, 2) * Z_L }]
         : { error: 'Enter positive N_p, N_s, and Z_L.' }
     },
-    'sci-ac-triangles': {
+    'sci-ac-power': {
       inputs: [
         { key: 'P', label: 'P', desc: 'real (kW)', sample: 80 },
         { key: 'Q', label: 'Q', desc: 'reactive (kVAR)', sample: 60, min: 0, max: 200, step: 5 }
