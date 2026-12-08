@@ -439,7 +439,16 @@ window.FormulaDrill = (() => {
     return false;
   }
 
+  function register(map) {
+    if (!map) return;
+    Object.entries(map).forEach(([id, spec]) => {
+      if (id && spec) BLANK_SPECS[id] = spec;
+    });
+  }
+
   return {
+    register,
+    hasBlank: (id) => !!(id && BLANK_SPECS[id]),
     start,
     stop,
     refreshTheme,

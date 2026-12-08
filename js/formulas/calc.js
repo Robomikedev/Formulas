@@ -501,6 +501,9 @@ window.FormulaCalc = (() => {
   }
 
   function getSliderBounds(def) {
+    if (def.min !== undefined && def.max !== undefined) {
+      return { min: def.min, max: def.max, step: def.step || 1 };
+    }
     if (currentSlideId === 'polygon-angles' && def.key === 'n') {
       return { min: 3, max: 20, step: 1 };
     }
