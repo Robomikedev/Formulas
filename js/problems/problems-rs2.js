@@ -5,7 +5,7 @@
  */
 const RS2_PROBLEMS = [
   {
-    id: 'rs2-001', subject: 'math', topics: ['Analytic Geom'], num: 1, set: 'refresher-2', title: 'RS2 #1',
+    id: 'rs2-001', subject: 'math', topics: ['Analytic Geom'], num: 101, set: 'refresher-2', title: '#101',
     statement: 'Determine the distance between the foci of a hyperbola if the lengths of the transverse and conjugate axes are 10 m and 8 m, respectively.',
     choices: ['A. 20.8 m', 'B. 12.8 m', 'C. 13.8 m', 'D. 25.6 m'],
     correctIndex: 1, answer: 'B. 12.8 m',
@@ -18,7 +18,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-002', subject: 'math', topics: ['Algebra', 'Physics & EE'], num: 2, set: 'refresher-2', title: 'RS2 #2',
+    id: 'rs2-002', subject: 'math', topics: ['Algebra', 'Physics & EE'], num: 102, set: 'refresher-2', title: '#102',
     statement: 'If vector A is 15 units and vector B, which makes 60° with vector A, is 20 units. What is the difference of vectors A and B?',
     choices: ['A. 15.34 units', 'B. 13.45 units', 'C. 18.76 units', 'D. 18.03 units'],
     correctIndex: 3, answer: 'D. 18.03 units',
@@ -30,7 +30,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-003', subject: 'math', topics: ['Analytic Geom', 'Trigonometry'], num: 3, set: 'refresher-2', title: 'RS2 #3',
+    id: 'rs2-003', subject: 'math', topics: ['Analytic Geom', 'Trigonometry'], num: 103, set: 'refresher-2', title: '#103',
     statement: 'Find the perimeter of triangle whose vertices has coordinates in polar form of (10, 15°), (0, 0°) and (15, 75°).',
     choices: ['A. 32.23 units', 'B. 34.23 units', 'C. 36.23 units', 'D. 38.23 units'],
     correctIndex: 3, answer: 'D. 38.23 units',
@@ -42,7 +42,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-004', subject: 'math', topics: ['Physics & EE'], num: 4, set: 'refresher-2', title: 'RS2 #4',
+    id: 'rs2-004', subject: 'math', topics: ['Physics & EE'], num: 104, set: 'refresher-2', title: '#104',
     statement: 'Determine the outside diameter of a hollow steel tube that will carry a tensile load of 500 kN at a stress of 140 MPa. Assume the wall thickness to be one-tenth of the outside diameter.',
     choices: ['A. 93 mm', 'B. 113 mm', 'C. 103 mm', 'D. 123 mm'],
     correctIndex: 1, answer: 'B. 113 mm',
@@ -54,7 +54,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-005', subject: 'math', topics: ['Calculus'], num: 5, set: 'refresher-2', title: 'RS2 #5',
+    id: 'rs2-005', subject: 'math', topics: ['Calculus'], num: 105, set: 'refresher-2', title: '#105',
     statement: 'Find the equation of the family of lines that passes through the points (h, k).',
     choices: ["A. y' = (y - k)/(x - h)", "B. y' = (x - h)/(y - k)", "C. y' = (y + k)/(x + h)", "D. y' = (x + h)/(y + k)"],
     correctIndex: 0, answer: "A. y' = (y - k)/(x - h)",
@@ -66,7 +66,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-006', subject: 'math', topics: ['Calculus'], num: 6, set: 'refresher-2', title: 'RS2 #6',
+    id: 'rs2-006', subject: 'math', topics: ['Calculus'], num: 106, set: 'refresher-2', title: '#106',
     statement: 'Evaluate the differential equation whose general solution is y = C₁e⁻²ˣ + C₂e³ˣ.',
     choices: ["A. y'' + 5y' + 6y = 0", "B. y'' + y' + 6y = 0", "C. y'' - 5y' + 6y = 0", "D. y'' - y' - 6y = 0"],
     correctIndex: 3, answer: "D. y'' - y' - 6y = 0",
@@ -78,7 +78,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-007', subject: 'math', topics: ['Prob & Stat'], num: 7, set: 'refresher-2', title: 'RS2 #7',
+    id: 'rs2-007', subject: 'math', topics: ['Prob & Stat'], num: 107, set: 'refresher-2', title: '#107',
     statement: 'The UN forces in Iraq use a type of missile that hits its target with a probability of 0.3. How many missiles should be fired that there is at least an 80% probability of hitting the target?',
     choices: ['A. 3', 'B. 4', 'C. 5', 'D. 6'],
     correctIndex: 2, answer: 'C. 5',
@@ -90,7 +90,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-008', subject: 'math', topics: ['Calculus'], num: 8, set: 'refresher-2', title: 'RS2 #8',
+    id: 'rs2-008', subject: 'math', topics: ['Calculus'], num: 108, set: 'refresher-2', title: '#108',
     statement: 'Determine the coordinate of the centroid of area by the curves x² = 4y and y² = 4x.',
     choices: ['A. (1.8, 1.8)', 'B. (2, 2)', 'C. (2.2, 2.2)', 'D. (1.5, 1.5)'],
     correctIndex: 0, answer: 'A. (1.8, 1.8)',
@@ -102,7 +102,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-009', subject: 'math', topics: ['prisms-cylinders'], num: 9, set: 'refresher-2', title: 'RS2 #9',
+    id: 'rs2-009', subject: 'math', topics: ['prisms-cylinders'], num: 109, set: 'refresher-2', title: '#109',
     statement: 'A cylindrical tank 30 cm × 40 cm is filled with water. Determine the number of pints of water contained in the tank.',
     choices: ['A. 59', 'B. 63', 'C. 68', 'D. 72'],
     correctIndex: 0, answer: 'A. 59',
@@ -114,7 +114,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-010', subject: 'math', topics: ['Calculus'], num: 10, set: 'refresher-2', title: 'RS2 #10',
+    id: 'rs2-010', subject: 'math', topics: ['Calculus'], num: 110, set: 'refresher-2', title: '#110',
     statement: 'Determine equation of the family of orthogonal trajectories of the curves y = cx³.',
     choices: ['A. x² - 3y² = k²', 'B. x² + 3y² = k²', 'C. x² + y² = k²', 'D. x² - y² = k²'],
     correctIndex: 1, answer: 'B. x² + 3y² = k²',
@@ -126,7 +126,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-011', subject: 'math', topics: ['Eng Econ'], num: 11, set: 'refresher-2', title: 'RS2 #11',
+    id: 'rs2-011', subject: 'math', topics: ['Eng Econ'], num: 111, set: 'refresher-2', title: '#111',
     statement: 'Find the number of years when P2,500.00 is compounded to P6,000.00 if invested at 12% compounded quarterly.',
     choices: ['A. 6.12 years', 'B. 7.40 years', 'C. 8.12 years', 'D. 5.40 years'],
     correctIndex: 1, answer: 'B. 7.40 years',
@@ -138,7 +138,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-012', subject: 'math', topics: ['Eng Econ'], num: 12, set: 'refresher-2', title: 'RS2 #12',
+    id: 'rs2-012', subject: 'math', topics: ['Eng Econ'], num: 112, set: 'refresher-2', title: '#112',
     statement: 'What is the effective rate equivalent of 13% compounded quarterly?',
     choices: ['A. 12.55%', 'B. 11.55%', 'C. 12.98%', 'D. 13.64%'],
     correctIndex: 3, answer: 'D. 13.64%',
@@ -149,7 +149,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-013', subject: 'math', topics: ['circles'], num: 13, set: 'refresher-2', title: 'RS2 #13',
+    id: 'rs2-013', subject: 'math', topics: ['circles'], num: 113, set: 'refresher-2', title: '#113',
     statement: 'The wall of hollow shaft has a cross-sectional area in the form of a ring that was formed by two concentric circles. A chord 25 cm long is drawn tangent to the inner circle. Find the outer radius of the ring if the inner radius is 10 cm.',
     choices: ['A. 14 cm', 'B. 16 cm', 'C. 18 cm', 'D. 20 cm'],
     correctIndex: 1, answer: 'B. 16 cm',
@@ -160,7 +160,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-014', subject: 'math', topics: ['Eng Econ'], num: 14, set: 'refresher-2', title: 'RS2 #14',
+    id: 'rs2-014', subject: 'math', topics: ['Eng Econ'], num: 114, set: 'refresher-2', title: '#114',
     statement: 'What rate compounded quarterly is equivalent to 15% compounded semi-annually?',
     choices: ['A. 14.73%', 'B. 11.76%', 'C. 12.76%', 'D. 13.76%'],
     correctIndex: 0, answer: 'A. 14.73%',
@@ -172,7 +172,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-015', subject: 'math', topics: ['Eng Econ'], num: 15, set: 'refresher-2', title: 'RS2 #15',
+    id: 'rs2-015', subject: 'math', topics: ['Eng Econ'], num: 115, set: 'refresher-2', title: '#115',
     statement: 'Determine the amount that must be deposited every 3 months in a fund paying 12% compounded quarterly to have P27,000 in 8 years.',
     choices: ['A. P746.71', 'B. P514.25', 'C. P674.71', 'D. P700.00'],
     correctIndex: 1, answer: 'B. P514.25',
@@ -183,7 +183,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-016', subject: 'math', topics: ['Physics & EE'], num: 16, set: 'refresher-2', title: 'RS2 #16',
+    id: 'rs2-016', subject: 'math', topics: ['Physics & EE'], num: 116, set: 'refresher-2', title: '#116',
     statement: 'A force of 250 lb acts on a block an angle of 28° with respect to horizontal. The block is pushed 2 ft horizontally. Find the work done by this force.',
     choices: ['A. 480 J', 'B. 408 J', 'C. 840 J', 'D. 598 J'],
     correctIndex: 3, answer: 'D. 598 J',
@@ -195,7 +195,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-017', subject: 'math', topics: ['Physics & EE'], num: 17, set: 'refresher-2', title: 'RS2 #17',
+    id: 'rs2-017', subject: 'math', topics: ['Physics & EE'], num: 117, set: 'refresher-2', title: '#117',
     statement: 'A truck starts from rest and moves with a constant acceleration of 6 m/s². Find the speed of the truck after 5 seconds.',
     choices: ['A. 18 m/s', 'B. 28 m/s', 'C. 30 m/s', 'D. 35 m/s'],
     correctIndex: 2, answer: 'C. 30 m/s',
@@ -206,7 +206,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-018', subject: 'math', topics: ['Physics & EE'], num: 18, set: 'refresher-2', title: 'RS2 #18',
+    id: 'rs2-018', subject: 'math', topics: ['Physics & EE'], num: 118, set: 'refresher-2', title: '#118',
     statement: 'A car starts from rest and has a constant acceleration of 4 ft/sec². Determine the average velocity during the first 10 seconds of motion.',
     choices: ['A. 15 fps', 'B. 20 fps', 'C. 12 fps', 'D. 18 fps'],
     correctIndex: 1, answer: 'B. 20 fps',
@@ -217,7 +217,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-019', subject: 'math', topics: ['Physics & EE'], num: 19, set: 'refresher-2', title: 'RS2 #19',
+    id: 'rs2-019', subject: 'math', topics: ['Physics & EE'], num: 119, set: 'refresher-2', title: '#119',
     statement: 'A ball is dropped from a height of 80 meters above ground. How long does it take to hit the ground?',
     choices: ['A. 4.0 seconds', 'B. 3.5 seconds', 'C. 2.5 seconds', 'D. 1.5 seconds'],
     correctIndex: 0, answer: 'A. 4.0 seconds',
@@ -228,7 +228,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-020', subject: 'math', topics: ['Algebra'], num: 20, set: 'refresher-2', title: 'RS2 #20',
+    id: 'rs2-020', subject: 'math', topics: ['Algebra'], num: 120, set: 'refresher-2', title: '#120',
     statement: 'From P(x) = [(x - 3)²]³. How many multiplicities of 3 as zero?',
     choices: ['A. 2', 'B. 4', 'C. 6', 'D. 8'],
     correctIndex: 2, answer: 'C. 6',
@@ -239,7 +239,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-021', subject: 'math', topics: ['Physics & EE'], num: 21, set: 'refresher-2', title: 'RS2 #21',
+    id: 'rs2-021', subject: 'math', topics: ['Physics & EE'], num: 121, set: 'refresher-2', title: '#121',
     statement: 'If a stone dropped from a balloon while ascending at the rate of 7.5 m/s reaches the ground in 8 seconds, what was the height of the balloon when the stone was dropped?',
     choices: ['A. 110.12 m', 'B. 120.25 m', 'C. 131.81 m', 'D. 253.91 m'],
     correctIndex: 3, answer: 'D. 253.91 m',
@@ -250,7 +250,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-022', subject: 'math', topics: ['polygons'], num: 22, set: 'refresher-2', title: 'RS2 #22',
+    id: 'rs2-022', subject: 'math', topics: ['polygons'], num: 122, set: 'refresher-2', title: '#122',
     statement: 'Determine the value of each interior angle of a regular pentagon.',
     choices: ['A. 108 deg', 'B. 120 deg', 'C. 98 deg', 'D. 135 deg'],
     correctIndex: 0, answer: 'A. 108 deg',
@@ -261,7 +261,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-023', subject: 'math', topics: ['Algebra'], num: 23, set: 'refresher-2', title: 'RS2 #23',
+    id: 'rs2-023', subject: 'math', topics: ['Algebra'], num: 123, set: 'refresher-2', title: '#123',
     statement: 'What is the determinant of the 2 × 2 matrix [[7, 6], [5, 9]]?',
     choices: ['A. -33', 'B. 33', 'C. -43', 'D. 43'],
     correctIndex: 1, answer: 'B. 33',
@@ -272,7 +272,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-024', subject: 'math', topics: ['Algebra'], num: 24, set: 'refresher-2', title: 'RS2 #24',
+    id: 'rs2-024', subject: 'math', topics: ['Algebra'], num: 124, set: 'refresher-2', title: '#124',
     statement: 'Which of the following functions is odd function?',
     choices: ['A. f(x) = x²', 'B. f(x) = x³', 'C. f(x) = x⁴', 'D. f(x) = x⁶'],
     correctIndex: 1, answer: 'B. f(x) = x³',
@@ -282,7 +282,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-025', subject: 'math', topics: ['Algebra'], num: 25, set: 'refresher-2', title: 'RS2 #25',
+    id: 'rs2-025', subject: 'math', topics: ['Algebra'], num: 125, set: 'refresher-2', title: '#125',
     statement: 'What is the determinant of the 3 × 3 matrix [[1, 2, -1], [2, -1, 1], [1, 1, 1]]?',
     choices: ['A. 6', 'B. 7', 'C. -6', 'D. -7'],
     correctIndex: 3, answer: 'D. -7',
@@ -293,7 +293,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-026', subject: 'math', topics: ['Algebra'], num: 26, set: 'refresher-2', title: 'RS2 #26',
+    id: 'rs2-026', subject: 'math', topics: ['Algebra'], num: 126, set: 'refresher-2', title: '#126',
     statement: 'What is the inverse of the 2 × 2 matrix A = [[cos θ, -sin θ], [sin θ, cos θ]]?',
     choices: [
       'A. [[cos θ, sin θ], [-sin θ, cos θ]]',
@@ -309,7 +309,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-027', subject: 'math', topics: ['Algebra', 'Physics & EE'], num: 27, set: 'refresher-2', title: 'RS2 #27',
+    id: 'rs2-027', subject: 'math', topics: ['Algebra', 'Physics & EE'], num: 127, set: 'refresher-2', title: '#127',
     statement: 'Determine the absolute value of resultant vector of the following vectors: F₁ = 4i + 7j + 6k, F₂ = 9i + 2j + 11k, F₃ = 5i - 3j - 8k.',
     choices: ['A. 21', 'B. 18', 'C. 25', 'D. 9'],
     correctIndex: 0, answer: 'A. 21',
@@ -321,7 +321,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-028', subject: 'math', topics: ['Algebra'], num: 28, set: 'refresher-2', title: 'RS2 #28',
+    id: 'rs2-028', subject: 'math', topics: ['Algebra'], num: 128, set: 'refresher-2', title: '#128',
     statement: 'Given the following vectors: A = 3i + 2j, B = 2i + 3j + k, C = 5i + 2k. Simplify the expression (A × B) · C.',
     choices: ['A. 20', 'B. 0', 'C. 60i + 24k', 'D. 5i + 2k'],
     correctIndex: 0, answer: 'A. 20',
@@ -333,7 +333,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-029', subject: 'math', topics: ['Algebra'], num: 29, set: 'refresher-2', title: 'RS2 #29',
+    id: 'rs2-029', subject: 'math', topics: ['Algebra'], num: 129, set: 'refresher-2', title: '#129',
     statement: 'Determine the rationalized value of the complex number (8 + 3i) / (3 + 4i).',
     choices: ['A. 1.44 - 0.92i', 'B. 0.32 - 0.66i', 'C. -32 + 0.66i', 'D. -1.12 + 0.66i'],
     correctIndex: 0, answer: 'A. 1.44 - 0.92i',
@@ -344,7 +344,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-030', subject: 'math', topics: ['Algebra'], num: 30, set: 'refresher-2', title: 'RS2 #30',
+    id: 'rs2-030', subject: 'math', topics: ['Algebra'], num: 130, set: 'refresher-2', title: '#130',
     statement: 'What is the sum of the roots of the equation: 2x² - 11x + 15 = 0?',
     choices: ['A. 5.5', 'B. 2.5', 'C. 2.25', 'D. -2.25'],
     correctIndex: 0, answer: 'A. 5.5',
@@ -355,7 +355,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-031', subject: 'math', topics: ['Prob & Stat'], num: 31, set: 'refresher-2', title: 'RS2 #31',
+    id: 'rs2-031', subject: 'math', topics: ['Prob & Stat'], num: 131, set: 'refresher-2', title: '#131',
     statement: 'Compute the Arithmetic Mean of the following set of numbers: 18, 24, 27, 30, 35, 42, 50, 55.',
     choices: ['A. 31.82', 'B. 35.12', 'C. 30', 'D. 29.96'],
     correctIndex: 1, answer: 'B. 35.12',
@@ -366,7 +366,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-032', subject: 'math', topics: ['Physics & EE', 'Calculus'], num: 32, set: 'refresher-2', title: 'RS2 #32',
+    id: 'rs2-032', subject: 'math', topics: ['Physics & EE', 'Calculus'], num: 132, set: 'refresher-2', title: '#132',
     statement: 'The charge in coulombs that passes through a wire after t seconds is given by the function Q(t) = t³ - 2t² + 5t + 2. Determine the average current during the first three seconds.',
     choices: ['A. 3A', 'B. 5A', 'C. 8A', 'D. 10A'],
     correctIndex: 2, answer: 'C. 8A',
@@ -378,7 +378,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-033', subject: 'math', topics: ['Analytic Geom'], num: 33, set: 'refresher-2', title: 'RS2 #33',
+    id: 'rs2-033', subject: 'math', topics: ['Analytic Geom'], num: 133, set: 'refresher-2', title: '#133',
     statement: 'In an ellipse, the product of major axis and eccentricity is the distance between:',
     choices: ['A. Focus to Focus', 'B. Center to Focus', 'C. Vertex to Vertex', 'D. Center to Directrix'],
     correctIndex: 0, answer: 'A. Focus to Focus',
@@ -389,7 +389,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-034', subject: 'math', topics: ['Calculus', 'pyramids-cones'], num: 34, set: 'refresher-2', title: 'RS2 #34',
+    id: 'rs2-034', subject: 'math', topics: ['Calculus', 'pyramids-cones'], num: 134, set: 'refresher-2', title: '#134',
     statement: 'Water is being pumped into the conical tank at the rate of 120 ft³/min. The height of the tank is 20 ft and its radius is 5 ft, how fast is the water level rising when the water height is 10 ft?',
     choices: ['A. 4.11 ft/min', 'B. 5.11 ft/min', 'C. 6.11 ft/min', 'D. 7.11 ft/min'],
     correctIndex: 2, answer: 'C. 6.11 ft/min',
@@ -400,7 +400,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-035', subject: 'math', topics: ['Analytic Geom'], num: 35, set: 'refresher-2', title: 'RS2 #35',
+    id: 'rs2-035', subject: 'math', topics: ['Analytic Geom'], num: 135, set: 'refresher-2', title: '#135',
     statement: 'Change the equation y = 2x from rectangular to polar coordinates.',
     choices: ['A. 1.107 rad', 'B. 2.107 rad', 'C. 3.107 rad', 'D. 4.107 rad'],
     correctIndex: 0, answer: 'A. 1.107 rad',
@@ -411,7 +411,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-036', subject: 'math', topics: ['Physics & EE'], num: 36, set: 'refresher-2', title: 'RS2 #36',
+    id: 'rs2-036', subject: 'math', topics: ['Physics & EE'], num: 136, set: 'refresher-2', title: '#136',
     statement: 'A helical spring in a BMW car needs 20 lbs of force to stretch from a natural length of 10 inches to 14 inches. Find the maximum force needed to stretch the spring from 13 inches to a length of 18 inches.',
     choices: ['A. 50 lbs', 'B. 55 lbs', 'C. 60 lbs', 'D. 65 lbs'],
     correctIndex: 1, answer: 'B. 55 lbs',
@@ -421,7 +421,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-037', subject: 'math', topics: ['Calculus'], num: 37, set: 'refresher-2', title: 'RS2 #37',
+    id: 'rs2-037', subject: 'math', topics: ['Calculus'], num: 137, set: 'refresher-2', title: '#137',
     statement: 'A runner and his trainer are standing together on a circular track of radius 100 meters. When the trainer gives a signal, the runner starts to run around the track at a speed of 10 m/s. How fast is the distance between the runner and the trainer increasing when the runner has run 1/4 of the way around the track?',
     choices: ['A. 5.07', 'B. 7.07', 'C. 9.07', 'D. 11.07'],
     correctIndex: 1, answer: 'B. 7.07',
@@ -432,7 +432,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-038', subject: 'math', topics: ['Calculus'], num: 38, set: 'refresher-2', title: 'RS2 #38',
+    id: 'rs2-038', subject: 'math', topics: ['Calculus'], num: 138, set: 'refresher-2', title: '#138',
     statement: 'Find the abscissa of the point on the graph y = x² + 1 that is closest to the point (3, 1).',
     choices: ['A. 1', 'B. 2', 'C. 3', 'D. 4'],
     correctIndex: 0, answer: 'A. 1',
@@ -443,7 +443,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-039', subject: 'math', topics: ['Analytic Geom', 'circles'], num: 39, set: 'refresher-2', title: 'RS2 #39',
+    id: 'rs2-039', subject: 'math', topics: ['Analytic Geom', 'circles'], num: 139, set: 'refresher-2', title: '#139',
     statement: 'What is the polar equation of the circle with the center at pole containing the given point (2, 2), rectangular coordinates?',
     choices: ['A. r = 1', 'B. r = 1/2', 'C. r = 2 sq.rt of 2', 'D. 2'],
     correctIndex: 2, answer: 'C. r = 2 sq.rt of 2',
@@ -454,7 +454,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-040', subject: 'math', topics: ['Physics & EE'], num: 40, set: 'refresher-2', title: 'RS2 #40',
+    id: 'rs2-040', subject: 'math', topics: ['Physics & EE'], num: 140, set: 'refresher-2', title: '#140',
     statement: 'An elevator carries two passengers from the first to the second floor, where an additional passenger enters, two people get out at the third floor and the remaining person rides to the fourth floor. Find the work in ft-lb required to lift the passengers if each passenger weighs 160 lb and the floors are 13 ft apart.',
     choices: ['A. 10800', 'B. 20800', 'C. 12480', 'D. 20800'],
     correctIndex: 2, answer: 'C. 12480',
@@ -465,7 +465,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-041', subject: 'math', topics: ['Prob & Stat'], num: 41, set: 'refresher-2', title: 'RS2 #41',
+    id: 'rs2-041', subject: 'math', topics: ['Prob & Stat'], num: 141, set: 'refresher-2', title: '#141',
     statement: 'A box containing 2 white socks and 2 blue socks. Two socks are drawn at random. Find the probability p they are a match (same color).',
     choices: ['A. 1/3', 'B. 1/8', 'C. 1/2', 'D. 1/4'],
     correctIndex: 0, answer: 'A. 1/3',
@@ -476,7 +476,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-042', subject: 'math', topics: ['Calculus'], num: 42, set: 'refresher-2', title: 'RS2 #42',
+    id: 'rs2-042', subject: 'math', topics: ['Calculus'], num: 142, set: 'refresher-2', title: '#142',
     statement: 'A long rectangular sheet of metal, 16 inches wide, is to be made into a gutter by turning up 2 sides so that they are perpendicular to the sheet. How many inches should be turned up to give the gutter its greatest capacity?',
     choices: ['A. 3', 'B. 1/8', 'C. 4', 'D. 1/2'],
     correctIndex: 2, answer: 'C. 4',
@@ -487,7 +487,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-043', subject: 'math', topics: ['Calculus', 'solids-general'], num: 43, set: 'refresher-2', title: 'RS2 #43',
+    id: 'rs2-043', subject: 'math', topics: ['Calculus', 'solids-general'], num: 143, set: 'refresher-2', title: '#143',
     statement: 'Revolve the area bounded by the pentagon with vertices (1, 0), (2, 2), (0, 4), (-2, 2), (-1, 0) about the x-axis and find the volume generated.',
     choices: ['A. 109', 'B. 119', 'C. 129', 'D. 139'],
     correctIndex: 0, answer: 'A. 109',
@@ -499,7 +499,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-044', subject: 'math', topics: ['Algebra'], num: 44, set: 'refresher-2', title: 'RS2 #44',
+    id: 'rs2-044', subject: 'math', topics: ['Algebra'], num: 144, set: 'refresher-2', title: '#144',
     statement: 'Two cars headed to a town. One is 60 km ahead of the other on the same road. The one in front is travelling 60 kph while the second car travelling 70 kph. How many km did the second car travel before overtaking the first car?',
     choices: ['A. 300 km', 'B. 420 km', 'C. 312 km', 'D. 350 km'],
     correctIndex: 1, answer: 'B. 420 km',
@@ -510,7 +510,7 @@ const RS2_PROBLEMS = [
     ]
   },
   {
-    id: 'rs2-045', subject: 'math', topics: ['Prob & Stat'], num: 45, set: 'refresher-2', title: 'RS2 #45',
+    id: 'rs2-045', subject: 'math', topics: ['Prob & Stat'], num: 145, set: 'refresher-2', title: '#145',
     statement: 'The proportions of blood phenotypes A, B, AB and O in the population of all Caucasians in the US are reported as 0.41, 0.10, 0.04 and 0.45, respectively. If the Caucasian is chosen randomly from the population, what is the probability that he or she will have either type A or type B blood?',
     choices: ['A. 0.35', 'B. 0.51', 'C. 0.15', 'D. 0.10'],
     correctIndex: 1, answer: 'B. 0.51',
@@ -520,46 +520,46 @@ const RS2_PROBLEMS = [
       { text: 'Add mutually exclusive probabilities:', latex: 'P(A \\cup B) = P(A) + P(B) = 0.41 + 0.10 = 0.51' }
     ]
   },
-  {"id":"rs2-046","subject":"math","topics":["Elements","Analytic Geom"],"num":46,"set":"refresher-2","title":"RS2 #46","statement":"If the eccentricity is less than one, then the curve is known as:","choices":["A. Ellipse","B. Hyperbola","C. Parabola","D. Circle"],"correctIndex":0,"answer":"A. Ellipse","formulaIds":["ag-ellipse-focus"]},
-  {"id":"rs2-047","subject":"math","topics":["Elements","prisms-cylinders"],"num":47,"set":"refresher-2","title":"RS2 #47","statement":"What can you say about the following statement: \"The volume of a circular cylinder is equal to the product of its base and altitude\"?","choices":["A. Postulate","B. Corollary","C. Theorem","D. Axiom"],"correctIndex":2,"answer":"C. Theorem","formulaIds":["cylinder-vol"]},
-  {"id":"rs2-048","subject":"math","topics":["Elements","solids-general"],"num":48,"set":"refresher-2","title":"RS2 #48","statement":"What is the study of the properties of figures of three dimensions?","choices":["A. Physics","B. Solid geometry","C. Plane geometry","D. Trigonometry"],"correctIndex":1,"answer":"B. Solid geometry"},
-  {"id":"rs2-049","subject":"math","topics":["Elements","Eng Econ"],"num":49,"set":"refresher-2","title":"RS2 #49","statement":"A type of bond, without any security behind it except a promise to pay by the issuing corporation, is known as:","choices":["A. Collateral trust bond","B. Mortgage bond","C. Debenture bond","D. Joint bond"],"correctIndex":2,"answer":"C. Debenture bond","formulaIds":["econ-bond-value"]},
-  {"id":"rs2-050","subject":"math","topics":["Elements","Eng Econ"],"num":50,"set":"refresher-2","title":"RS2 #50","statement":"A situation whereby payment is made for work not done. The term also applies to the case where more workers are used than a reasonable requirement for efficient operation.","choices":["A. Downtime pay","B. Check-in-pay","C. Feather bedding","D. Moonlighting"],"correctIndex":2,"answer":"C. Feather bedding"},
-  {"id":"rs2-051","subject":"math","topics":["Elements","Eng Econ"],"num":51,"set":"refresher-2","title":"RS2 #51","statement":"The difference between what a negotiable paper is worth in the future and its present worth is known as:","choices":["A. Book value","B. Salvage value","C. Sunk value","D. Discount"],"correctIndex":3,"answer":"D. Discount","formulaIds":["econ-discount-amt"]},
-  {"id":"rs2-052","subject":"math","topics":["Elements","Thermo & Fluids"],"num":52,"set":"refresher-2","title":"RS2 #52","statement":"The temperature to which the air must be cooled at constant temperature to produce saturation.","choices":["A. Absolute temperature","B. 273 K","C. Dew point","D. Critical temperature"],"correctIndex":2,"answer":"C. Dew point"},
-  {"id":"rs2-053","subject":"math","topics":["Elements","Physics & EE"],"num":53,"set":"refresher-2","title":"RS2 #53","statement":"A net force that will give to a mass of one gram an acceleration of 1 cm/s² is said to be:","choices":["A. Newton","B. Ergs","C. Kilogram force","D. Dyne"],"correctIndex":3,"answer":"D. Dyne","formulaIds":["sci-ref"]},
-  {"id":"rs2-054","subject":"math","topics":["Elements","Physics & EE"],"num":54,"set":"refresher-2","title":"RS2 #54","statement":"A change in position, specified by a length and a direction, is said to be:","choices":["A. Displacement","B. Acceleration","C. Velocity","D. Dynamic equilibrium"],"correctIndex":0,"answer":"A. Displacement"},
-  {"id":"rs2-055","subject":"math","topics":["Elements","Thermo & Fluids"],"num":55,"set":"refresher-2","title":"RS2 #55","statement":"The process of one substance mixing with another because of molecular motion is known as:","choices":["A. Adhesion","B. Diffusion","C. Cohesion","D. Confusion"],"correctIndex":1,"answer":"B. Diffusion"},
-  {"id":"rs2-056","subject":"math","topics":["Elements","Eng Econ"],"num":56,"set":"refresher-2","title":"RS2 #56","statement":"Those costs that arise as a result of a change in operations or policy, or the ratio of a small increment of cost to a small increment of output.","choices":["A. Increment cost","B. Differential cost","C. Marginal cost","D. Promotion cost"],"correctIndex":1,"answer":"B. Differential cost"},
-  {"id":"rs2-057","subject":"math","topics":["Elements","Eng Econ"],"num":57,"set":"refresher-2","title":"RS2 #57","statement":"The index that gives the rate earned per share based on the current price per share is called:","choices":["A. Price-earning ratio","B. Operating expense ratio","C. Dividend yield","D. Equity ratio"],"correctIndex":2,"answer":"C. Dividend yield"},
-  {"id":"rs2-058","subject":"math","topics":["Elements","solids-general"],"num":58,"set":"refresher-2","title":"RS2 #58","statement":"A regular polyhedron having 12 regular pentagons is called:","choices":["A. Icosahedron","B. Octahedron","C. Dodecahedron","D. Tetrahedron"],"correctIndex":2,"answer":"C. Dodecahedron"},
-  {"id":"rs2-059","subject":"math","topics":["Elements","Trigonometry"],"num":59,"set":"refresher-2","title":"RS2 #59","statement":"Two angles whose sum is 360° are called:","choices":["A. Explementary angles","B. Complementary angles","C. Supplementary angles","D. Elementary angles"],"correctIndex":0,"answer":"A. Explementary angles","formulaIds":["trig-angles"]},
-  {"id":"rs2-060","subject":"math","topics":["Elements","Eng Econ"],"num":60,"set":"refresher-2","title":"RS2 #60","statement":"When using net present worth calculations to compare two projects, which of the following could invalidate the calculation?","choices":["A. Use of the same discount rate for each period","B. Differences in the magnitudes of the projects","C. Evaluating over different time periods","D. Mutually exclusive projects"],"correctIndex":2,"answer":"C. Evaluating over different time periods"},
-  {"id":"rs2-062","subject":"math","topics":["Elements","Eng Econ"],"num":62,"set":"refresher-2","title":"RS2 #62","statement":"What must two investments with the same present worth and unequal lives have?","choices":["A. Different equivalent uniform annual cash flows","B. Identical salvage values","C. Different salvage values","D. Identical equivalent uniform annual cash flows"],"correctIndex":0,"answer":"A. Different equivalent uniform annual cash flows"},
-  {"id":"rs2-063","subject":"math","topics":["Elements","Eng Econ"],"num":63,"set":"refresher-2","title":"RS2 #63","statement":"Which of the following is true regarding the minimum attractive rate of return used in judging proposed investments?","choices":["A. It is much smaller than the interest rate used to discount expected cash flows from investments","B. It is frequently a policy decision made by an organization's management","C. It is larger than the interest rate used to discount expected cash flows from investments","D. It is not relevant in engineering economy studies"],"correctIndex":1,"answer":"B. It is frequently a policy decision made by an organization's management"},
-  {"id":"rs2-064","subject":"math","topics":["Elements","Eng Econ"],"num":64,"set":"refresher-2","title":"RS2 #64","statement":"Which of the following situations has a conventional cash flow so that an internal rate of return can be safely calculated and used?","choices":["A. Your company undertakes a mining project in which the land must be reclaimed at the end of the project.","B. You invest in a safe dividend stock and receive dividends each year.","C. You lease a car and pay by the month.","D. Your company invests heavily in a new product that will generate profits for two years. To keep profits high for 10 years, the company plans to reinvest heavily after two years."],"correctIndex":1,"answer":"B. You invest in a safe dividend stock and receive dividends each year."},
-  {"id":"rs2-065","subject":"math","topics":["Elements","Eng Econ"],"num":65,"set":"refresher-2","title":"RS2 #65","statement":"The economic order quantity (EOQ) is defined as the order quantity which minimizes the inventory cost per unit time. Which of the following is not an assumption of the basic EOQ model with no shortages?","choices":["A. Reordering is done when the inventory is zero","B. There is an upper bound on the quantity ordered","C. The entire reorder quantity is delivered instantaneously","D. The demand rate is uniform and constant"],"correctIndex":1,"answer":"B. There is an upper bound on the quantity ordered"},
-  {"id":"rs2-066","subject":"math","topics":["Elements","Eng Econ"],"num":66,"set":"refresher-2","title":"RS2 #66","statement":"Which of the following events will cause the optimal lot size, given by the classic EOQ model with no shortages, to increase?","choices":["A. A decrease in inventory carrying cost","B. A decrease in demand","C. An increase in demand","D. Both A and C above"],"correctIndex":3,"answer":"D. Both A and C above"},
-  {"id":"rs2-067","subject":"math","topics":["Elements","Eng Econ"],"num":67,"set":"refresher-2","title":"RS2 #67","statement":"What is a borrower of a particular loan almost always required to do during repayment?","choices":["A. Pay exactly the same amount of principal each payment","B. Repay the loan over an agreed-upon amount of time","C. Pay exactly the same amount of interest each payment","D. Pay the interest only whenever failure to pay the principal"],"correctIndex":1,"answer":"B. Repay the loan over an agreed-upon amount of time"},
-  {"id":"rs2-068","subject":"math","topics":["Elements","Eng Econ"],"num":68,"set":"refresher-2","title":"RS2 #68","statement":"How do you classify work-in-process?","choices":["A. A liability","B. An expense","C. A revenue","D. An asset"],"correctIndex":3,"answer":"D. An asset"},
-  {"id":"rs2-069","subject":"math","topics":["Elements","Eng Econ"],"num":69,"set":"refresher-2","title":"RS2 #69","statement":"What is the indirect product cost (IPC) spending variance?","choices":["A. The IPC volume adjusted budget minus the total IPC absorbed","B. The IPC volume adjusted budget [fixed + volume (variable IPC rate)]","C. The difference between actual IPC and IPC volume adjusted budget","D. The difference between actual IPC and IPC absorbed"],"correctIndex":2,"answer":"C. The difference between actual IPC and IPC volume adjusted budget"},
-  {"id":"rs2-070","subject":"math","topics":["Elements","Thermo & Fluids"],"num":70,"set":"refresher-2","title":"RS2 #70","statement":"A leak from a faucet comes out in separate drops. Which of the following is the main cause of this phenomenon?","choices":["A. Air resistance","B. Gravity","C. Surface tension","D. Viscosity of the fluid"],"correctIndex":2,"answer":"C. Surface tension"},
-  {"id":"rs2-071","subject":"math","topics":["Elements","Physics & EE"],"num":71,"set":"refresher-2","title":"RS2 #71","statement":"Which of the following elements and compounds is unstable in its pure form?","choices":["A. Hydrochloric acid","B. Carbon dioxide","C. Sodium","D. Helium"],"correctIndex":2,"answer":"C. Sodium"},
-  {"id":"rs2-072","subject":"math","topics":["Elements","Physics & EE"],"num":72,"set":"refresher-2","title":"RS2 #72","statement":"What is the actual geometric shape of the methane molecule?","choices":["A. Tetrahedral","B. Pyramidal","C. Square planar","D. Linear"],"correctIndex":0,"answer":"A. Tetrahedral"},
-  {"id":"rs2-073","subject":"math","topics":["Elements","Physics & EE"],"num":73,"set":"refresher-2","title":"RS2 #73","statement":"A substance is oxidized when which of the following occurs?","choices":["A. It loses electrons","B. It becomes more negative","C. It gives off heat","D. It absorbs energy"],"correctIndex":0,"answer":"A. It loses electrons"},
-  {"id":"rs2-074","subject":"math","topics":["Elements","Physics & EE"],"num":74,"set":"refresher-2","title":"RS2 #74","statement":"Reactions generally proceed faster at higher temperatures because of which of the following?","choices":["A. The molecules are less energetic","B. The activation energy is less","C. The molecules collide more frequently","D. Both B and C above"],"correctIndex":3,"answer":"D. Both B and C above"},
-  {"id":"rs2-075","subject":"math","topics":["Elements","Physics & EE"],"num":75,"set":"refresher-2","title":"RS2 #75","statement":"Which one of the following statements regarding organic substances is false?","choices":["A. Organic matter is generally stable at very high temperatures","B. Organic substances generally dissolve in high-concentration acids","C. All organic matter contains carbon","D. Organic substances generally do not dissolve in water."],"correctIndex":0,"answer":"A. Organic matter is generally stable at very high temperatures"},
-  {"id":"rs2-076","subject":"math","topics":["Elements","Physics & EE"],"num":76,"set":"refresher-2","title":"RS2 #76","statement":"Which of the following affects most of the electrical and thermal properties of materials?","choices":["A. The weight of the atoms","B. The weight of the protons","C. The electrons, particularly the outermost one","D. The magnitude of electrical charge of the protons"],"correctIndex":2,"answer":"C. The electrons, particularly the outermost one"},
-  {"id":"rs2-077","subject":"math","topics":["Elements","Physics & EE"],"num":77,"set":"refresher-2","title":"RS2 #77","statement":"What are the valence electrons?","choices":["A. The electrons of complete quantum shells","B. Electrons with positive charge","C. The outer-shell electrons","D. The K-quantum shell electrons"],"correctIndex":2,"answer":"C. The outer-shell electrons"},
-  {"id":"rs2-078","subject":"math","topics":["Elements","Physics & EE"],"num":78,"set":"refresher-2","title":"RS2 #78","statement":"How do you call the strong bond between hydrogen atoms?","choices":["A. Ionic and metallic bonds","B. The covalent bond","C. The ionic bond","D. The metallic bond"],"correctIndex":1,"answer":"B. The covalent bond"},
-  {"id":"rs2-079","subject":"math","topics":["Elements","Physics & EE"],"num":79,"set":"refresher-2","title":"RS2 #79","statement":"What are van der Waals forces?","choices":["A. Forces present only in gases","B. Forces not present in liquids","C. Primary bonds between atoms","D. Weak secondary bonds between atoms"],"correctIndex":3,"answer":"D. Weak secondary bonds between atoms"},
-  {"id":"rs2-080","subject":"math","topics":["Elements","Physics & EE"],"num":80,"set":"refresher-2","title":"RS2 #80","statement":"Which of the following materials is not a viscoelastic material?","choices":["A. Metal","B. Plastic","C. Rubber","D. Glass"],"correctIndex":0,"answer":"A. Metal"},
-  {"id":"rs2-081","subject":"math","topics":["Elements","Physics & EE"],"num":81,"set":"refresher-2","title":"RS2 #81","statement":"In molecules of the same composition, what are variations of atomic arrangements known as?","choices":["A. Isomers","B. Polymers","C. Monomers","D. Crystal systems"],"correctIndex":0,"answer":"A. Isomers"},
-  {"id":"rs2-093","subject":"math","topics":["Elements","circles"],"num":93,"set":"refresher-2","title":"RS2 #93","statement":"A plane closed curve, all points of which are the same distance from a point within, called the center.","choices":["A. Arc","B. Radius","C. Circle","D. Chord"],"correctIndex":2,"answer":"C. Circle","formulaIds":["circle-area"]},
-  {"id":"rs2-094","subject":"math","topics":["Elements","Eng Econ"],"num":94,"set":"refresher-2","title":"RS2 #94","statement":"What do you call the replacement of the original cost of an investment?","choices":["A. Pay off","B. Return on investment","C. Breakeven","D. Capital recovery"],"correctIndex":0,"answer":"A. Pay off"},
-  {"id":"rs2-098","subject":"math","topics":["Elements","Physics & EE"],"num":98,"set":"refresher-2","title":"RS2 #98","statement":"Adding more solute to an already saturated solution will cause the excess solute to settle to the bottom of the container. What is this process called?","choices":["A. Precipitation","B. Hydration","C. Dehydration","D. Saturation"],"correctIndex":0,"answer":"A. Precipitation"},
-  {"id":"rs2-099","subject":"math","topics":["Elements","Eng Econ"],"num":99,"set":"refresher-2","title":"RS2 #99","statement":"The length of time at which the original cost of capital used to purchase a unit has already been recovered.","choices":["A. Economic life","B. Write off period","C. Physical life","D. Salvage life"],"correctIndex":1,"answer":"B. Write off period"},
-  {"id":"rs2-100","subject":"math","topics":["Elements","Eng Econ"],"num":100,"set":"refresher-2","title":"RS2 #100","statement":"The actual interest earned by a given principal is known as:","choices":["A. Compound interest","B. Simple interest","C. Effective interest","D. Nominal interest"],"correctIndex":2,"answer":"C. Effective interest","formulaIds":["econ-effective-rate"]}
+  {"id":"rs2-046","subject":"math","topics":["Elements","Analytic Geom"],"num":146,"set":"refresher-2","title":"#146","statement":"If the eccentricity is less than one, then the curve is known as:","choices":["A. Ellipse","B. Hyperbola","C. Parabola","D. Circle"],"correctIndex":0,"answer":"A. Ellipse","formulaIds":["ag-ellipse-focus"]},
+  {"id":"rs2-047","subject":"math","topics":["Elements","prisms-cylinders"],"num":147,"set":"refresher-2","title":"#147","statement":"What can you say about the following statement: \"The volume of a circular cylinder is equal to the product of its base and altitude\"?","choices":["A. Postulate","B. Corollary","C. Theorem","D. Axiom"],"correctIndex":2,"answer":"C. Theorem","formulaIds":["cylinder-vol"]},
+  {"id":"rs2-048","subject":"math","topics":["Elements","solids-general"],"num":148,"set":"refresher-2","title":"#148","statement":"What is the study of the properties of figures of three dimensions?","choices":["A. Physics","B. Solid geometry","C. Plane geometry","D. Trigonometry"],"correctIndex":1,"answer":"B. Solid geometry"},
+  {"id":"rs2-049","subject":"math","topics":["Elements","Eng Econ"],"num":149,"set":"refresher-2","title":"#149","statement":"A type of bond, without any security behind it except a promise to pay by the issuing corporation, is known as:","choices":["A. Collateral trust bond","B. Mortgage bond","C. Debenture bond","D. Joint bond"],"correctIndex":2,"answer":"C. Debenture bond","formulaIds":["econ-bond-value"]},
+  {"id":"rs2-050","subject":"math","topics":["Elements","Eng Econ"],"num":150,"set":"refresher-2","title":"#150","statement":"A situation whereby payment is made for work not done. The term also applies to the case where more workers are used than a reasonable requirement for efficient operation.","choices":["A. Downtime pay","B. Check-in-pay","C. Feather bedding","D. Moonlighting"],"correctIndex":2,"answer":"C. Feather bedding"},
+  {"id":"rs2-051","subject":"math","topics":["Elements","Eng Econ"],"num":151,"set":"refresher-2","title":"#151","statement":"The difference between what a negotiable paper is worth in the future and its present worth is known as:","choices":["A. Book value","B. Salvage value","C. Sunk value","D. Discount"],"correctIndex":3,"answer":"D. Discount","formulaIds":["econ-discount-amt"]},
+  {"id":"rs2-052","subject":"math","topics":["Elements","Thermo & Fluids"],"num":152,"set":"refresher-2","title":"#152","statement":"The temperature to which the air must be cooled at constant temperature to produce saturation.","choices":["A. Absolute temperature","B. 273 K","C. Dew point","D. Critical temperature"],"correctIndex":2,"answer":"C. Dew point"},
+  {"id":"rs2-053","subject":"math","topics":["Elements","Physics & EE"],"num":153,"set":"refresher-2","title":"#153","statement":"A net force that will give to a mass of one gram an acceleration of 1 cm/s² is said to be:","choices":["A. Newton","B. Ergs","C. Kilogram force","D. Dyne"],"correctIndex":3,"answer":"D. Dyne","formulaIds":["sci-ref"]},
+  {"id":"rs2-054","subject":"math","topics":["Elements","Physics & EE"],"num":154,"set":"refresher-2","title":"#154","statement":"A change in position, specified by a length and a direction, is said to be:","choices":["A. Displacement","B. Acceleration","C. Velocity","D. Dynamic equilibrium"],"correctIndex":0,"answer":"A. Displacement"},
+  {"id":"rs2-055","subject":"math","topics":["Elements","Thermo & Fluids"],"num":155,"set":"refresher-2","title":"#155","statement":"The process of one substance mixing with another because of molecular motion is known as:","choices":["A. Adhesion","B. Diffusion","C. Cohesion","D. Confusion"],"correctIndex":1,"answer":"B. Diffusion"},
+  {"id":"rs2-056","subject":"math","topics":["Elements","Eng Econ"],"num":156,"set":"refresher-2","title":"#156","statement":"Those costs that arise as a result of a change in operations or policy, or the ratio of a small increment of cost to a small increment of output.","choices":["A. Increment cost","B. Differential cost","C. Marginal cost","D. Promotion cost"],"correctIndex":1,"answer":"B. Differential cost"},
+  {"id":"rs2-057","subject":"math","topics":["Elements","Eng Econ"],"num":157,"set":"refresher-2","title":"#157","statement":"The index that gives the rate earned per share based on the current price per share is called:","choices":["A. Price-earning ratio","B. Operating expense ratio","C. Dividend yield","D. Equity ratio"],"correctIndex":2,"answer":"C. Dividend yield"},
+  {"id":"rs2-058","subject":"math","topics":["Elements","solids-general"],"num":158,"set":"refresher-2","title":"#158","statement":"A regular polyhedron having 12 regular pentagons is called:","choices":["A. Icosahedron","B. Octahedron","C. Dodecahedron","D. Tetrahedron"],"correctIndex":2,"answer":"C. Dodecahedron"},
+  {"id":"rs2-059","subject":"math","topics":["Elements","Trigonometry"],"num":159,"set":"refresher-2","title":"#159","statement":"Two angles whose sum is 360° are called:","choices":["A. Explementary angles","B. Complementary angles","C. Supplementary angles","D. Elementary angles"],"correctIndex":0,"answer":"A. Explementary angles","formulaIds":["trig-angles"]},
+  {"id":"rs2-060","subject":"math","topics":["Elements","Eng Econ"],"num":160,"set":"refresher-2","title":"#160","statement":"When using net present worth calculations to compare two projects, which of the following could invalidate the calculation?","choices":["A. Use of the same discount rate for each period","B. Differences in the magnitudes of the projects","C. Evaluating over different time periods","D. Mutually exclusive projects"],"correctIndex":2,"answer":"C. Evaluating over different time periods"},
+  {"id":"rs2-062","subject":"math","topics":["Elements","Eng Econ"],"num":161,"set":"refresher-2","title":"#161","statement":"What must two investments with the same present worth and unequal lives have?","choices":["A. Different equivalent uniform annual cash flows","B. Identical salvage values","C. Different salvage values","D. Identical equivalent uniform annual cash flows"],"correctIndex":0,"answer":"A. Different equivalent uniform annual cash flows"},
+  {"id":"rs2-063","subject":"math","topics":["Elements","Eng Econ"],"num":162,"set":"refresher-2","title":"#162","statement":"Which of the following is true regarding the minimum attractive rate of return used in judging proposed investments?","choices":["A. It is much smaller than the interest rate used to discount expected cash flows from investments","B. It is frequently a policy decision made by an organization's management","C. It is larger than the interest rate used to discount expected cash flows from investments","D. It is not relevant in engineering economy studies"],"correctIndex":1,"answer":"B. It is frequently a policy decision made by an organization's management"},
+  {"id":"rs2-064","subject":"math","topics":["Elements","Eng Econ"],"num":163,"set":"refresher-2","title":"#163","statement":"Which of the following situations has a conventional cash flow so that an internal rate of return can be safely calculated and used?","choices":["A. Your company undertakes a mining project in which the land must be reclaimed at the end of the project.","B. You invest in a safe dividend stock and receive dividends each year.","C. You lease a car and pay by the month.","D. Your company invests heavily in a new product that will generate profits for two years. To keep profits high for 10 years, the company plans to reinvest heavily after two years."],"correctIndex":1,"answer":"B. You invest in a safe dividend stock and receive dividends each year."},
+  {"id":"rs2-065","subject":"math","topics":["Elements","Eng Econ"],"num":164,"set":"refresher-2","title":"#164","statement":"The economic order quantity (EOQ) is defined as the order quantity which minimizes the inventory cost per unit time. Which of the following is not an assumption of the basic EOQ model with no shortages?","choices":["A. Reordering is done when the inventory is zero","B. There is an upper bound on the quantity ordered","C. The entire reorder quantity is delivered instantaneously","D. The demand rate is uniform and constant"],"correctIndex":1,"answer":"B. There is an upper bound on the quantity ordered"},
+  {"id":"rs2-066","subject":"math","topics":["Elements","Eng Econ"],"num":165,"set":"refresher-2","title":"#165","statement":"Which of the following events will cause the optimal lot size, given by the classic EOQ model with no shortages, to increase?","choices":["A. A decrease in inventory carrying cost","B. A decrease in demand","C. An increase in demand","D. Both A and C above"],"correctIndex":3,"answer":"D. Both A and C above"},
+  {"id":"rs2-067","subject":"math","topics":["Elements","Eng Econ"],"num":166,"set":"refresher-2","title":"#166","statement":"What is a borrower of a particular loan almost always required to do during repayment?","choices":["A. Pay exactly the same amount of principal each payment","B. Repay the loan over an agreed-upon amount of time","C. Pay exactly the same amount of interest each payment","D. Pay the interest only whenever failure to pay the principal"],"correctIndex":1,"answer":"B. Repay the loan over an agreed-upon amount of time"},
+  {"id":"rs2-068","subject":"math","topics":["Elements","Eng Econ"],"num":167,"set":"refresher-2","title":"#167","statement":"How do you classify work-in-process?","choices":["A. A liability","B. An expense","C. A revenue","D. An asset"],"correctIndex":3,"answer":"D. An asset"},
+  {"id":"rs2-069","subject":"math","topics":["Elements","Eng Econ"],"num":168,"set":"refresher-2","title":"#168","statement":"What is the indirect product cost (IPC) spending variance?","choices":["A. The IPC volume adjusted budget minus the total IPC absorbed","B. The IPC volume adjusted budget [fixed + volume (variable IPC rate)]","C. The difference between actual IPC and IPC volume adjusted budget","D. The difference between actual IPC and IPC absorbed"],"correctIndex":2,"answer":"C. The difference between actual IPC and IPC volume adjusted budget"},
+  {"id":"rs2-070","subject":"math","topics":["Elements","Thermo & Fluids"],"num":169,"set":"refresher-2","title":"#169","statement":"A leak from a faucet comes out in separate drops. Which of the following is the main cause of this phenomenon?","choices":["A. Air resistance","B. Gravity","C. Surface tension","D. Viscosity of the fluid"],"correctIndex":2,"answer":"C. Surface tension"},
+  {"id":"rs2-071","subject":"math","topics":["Elements","Physics & EE"],"num":170,"set":"refresher-2","title":"#170","statement":"Which of the following elements and compounds is unstable in its pure form?","choices":["A. Hydrochloric acid","B. Carbon dioxide","C. Sodium","D. Helium"],"correctIndex":2,"answer":"C. Sodium"},
+  {"id":"rs2-072","subject":"math","topics":["Elements","Physics & EE"],"num":171,"set":"refresher-2","title":"#171","statement":"What is the actual geometric shape of the methane molecule?","choices":["A. Tetrahedral","B. Pyramidal","C. Square planar","D. Linear"],"correctIndex":0,"answer":"A. Tetrahedral"},
+  {"id":"rs2-073","subject":"math","topics":["Elements","Physics & EE"],"num":172,"set":"refresher-2","title":"#172","statement":"A substance is oxidized when which of the following occurs?","choices":["A. It loses electrons","B. It becomes more negative","C. It gives off heat","D. It absorbs energy"],"correctIndex":0,"answer":"A. It loses electrons"},
+  {"id":"rs2-074","subject":"math","topics":["Elements","Physics & EE"],"num":173,"set":"refresher-2","title":"#173","statement":"Reactions generally proceed faster at higher temperatures because of which of the following?","choices":["A. The molecules are less energetic","B. The activation energy is less","C. The molecules collide more frequently","D. Both B and C above"],"correctIndex":3,"answer":"D. Both B and C above"},
+  {"id":"rs2-075","subject":"math","topics":["Elements","Physics & EE"],"num":174,"set":"refresher-2","title":"#174","statement":"Which one of the following statements regarding organic substances is false?","choices":["A. Organic matter is generally stable at very high temperatures","B. Organic substances generally dissolve in high-concentration acids","C. All organic matter contains carbon","D. Organic substances generally do not dissolve in water."],"correctIndex":0,"answer":"A. Organic matter is generally stable at very high temperatures"},
+  {"id":"rs2-076","subject":"math","topics":["Elements","Physics & EE"],"num":175,"set":"refresher-2","title":"#175","statement":"Which of the following affects most of the electrical and thermal properties of materials?","choices":["A. The weight of the atoms","B. The weight of the protons","C. The electrons, particularly the outermost one","D. The magnitude of electrical charge of the protons"],"correctIndex":2,"answer":"C. The electrons, particularly the outermost one"},
+  {"id":"rs2-077","subject":"math","topics":["Elements","Physics & EE"],"num":176,"set":"refresher-2","title":"#176","statement":"What are the valence electrons?","choices":["A. The electrons of complete quantum shells","B. Electrons with positive charge","C. The outer-shell electrons","D. The K-quantum shell electrons"],"correctIndex":2,"answer":"C. The outer-shell electrons"},
+  {"id":"rs2-078","subject":"math","topics":["Elements","Physics & EE"],"num":177,"set":"refresher-2","title":"#177","statement":"How do you call the strong bond between hydrogen atoms?","choices":["A. Ionic and metallic bonds","B. The covalent bond","C. The ionic bond","D. The metallic bond"],"correctIndex":1,"answer":"B. The covalent bond"},
+  {"id":"rs2-079","subject":"math","topics":["Elements","Physics & EE"],"num":178,"set":"refresher-2","title":"#178","statement":"What are van der Waals forces?","choices":["A. Forces present only in gases","B. Forces not present in liquids","C. Primary bonds between atoms","D. Weak secondary bonds between atoms"],"correctIndex":3,"answer":"D. Weak secondary bonds between atoms"},
+  {"id":"rs2-080","subject":"math","topics":["Elements","Physics & EE"],"num":179,"set":"refresher-2","title":"#179","statement":"Which of the following materials is not a viscoelastic material?","choices":["A. Metal","B. Plastic","C. Rubber","D. Glass"],"correctIndex":0,"answer":"A. Metal"},
+  {"id":"rs2-081","subject":"math","topics":["Elements","Physics & EE"],"num":180,"set":"refresher-2","title":"#180","statement":"In molecules of the same composition, what are variations of atomic arrangements known as?","choices":["A. Isomers","B. Polymers","C. Monomers","D. Crystal systems"],"correctIndex":0,"answer":"A. Isomers"},
+  {"id":"rs2-093","subject":"math","topics":["Elements","circles"],"num":181,"set":"refresher-2","title":"#181","statement":"A plane closed curve, all points of which are the same distance from a point within, called the center.","choices":["A. Arc","B. Radius","C. Circle","D. Chord"],"correctIndex":2,"answer":"C. Circle","formulaIds":["circle-area"]},
+  {"id":"rs2-094","subject":"math","topics":["Elements","Eng Econ"],"num":182,"set":"refresher-2","title":"#182","statement":"What do you call the replacement of the original cost of an investment?","choices":["A. Pay off","B. Return on investment","C. Breakeven","D. Capital recovery"],"correctIndex":0,"answer":"A. Pay off"},
+  {"id":"rs2-098","subject":"math","topics":["Elements","Physics & EE"],"num":183,"set":"refresher-2","title":"#183","statement":"Adding more solute to an already saturated solution will cause the excess solute to settle to the bottom of the container. What is this process called?","choices":["A. Precipitation","B. Hydration","C. Dehydration","D. Saturation"],"correctIndex":0,"answer":"A. Precipitation"},
+  {"id":"rs2-099","subject":"math","topics":["Elements","Eng Econ"],"num":184,"set":"refresher-2","title":"#184","statement":"The length of time at which the original cost of capital used to purchase a unit has already been recovered.","choices":["A. Economic life","B. Write off period","C. Physical life","D. Salvage life"],"correctIndex":1,"answer":"B. Write off period"},
+  {"id":"rs2-100","subject":"math","topics":["Elements","Eng Econ"],"num":185,"set":"refresher-2","title":"#185","statement":"The actual interest earned by a given principal is known as:","choices":["A. Compound interest","B. Simple interest","C. Effective interest","D. Nominal interest"],"correctIndex":2,"answer":"C. Effective interest","formulaIds":["econ-effective-rate"]}
 ];
 
 if (window.FormulaRegistry) {

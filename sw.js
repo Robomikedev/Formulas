@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v78';
+const CACHE_NAME = 'formulas-v79';
 const APP_ASSETS = [
   './',
   './index.html',

@@ -1573,6 +1573,8 @@ let homeProbType = 'all';      // 'all' | 'computational' | 'elements'
 let homeProbTopic = 'all';     // 'all' | topic key
 let homeProbQuery = '';
 let homeProbShuffle = false;
+let homeProbPage = 0;
+const HOME_PROB_PAGE_SIZE = 100;
 
 const LEGACY_SLIDE_ID_MAP = {
   'trig-sine-law': 'law-of-sines',
@@ -2459,7 +2461,15 @@ function renderHomeProblemsPane() {
         </div>
       `;
     } else {
-      homeProbList.innerHTML = matches.map(p => `
+      const totalPages = Math.max(1, Math.ceil(matches.length / HOME_PROB_PAGE_SIZE));
+      if (homeProbPage >= totalPages) homeProbPage = totalPages - 1;
+      if (homeProbPage < 0) homeProbPage = 0;
+
+      const start = homeProbPage * HOME_PROB_PAGE_SIZE;
+      const pageItems = matches.slice(start, start + HOME_PROB_PAGE_SIZE);
+      const end = start + pageItems.length;
+
+      const rowsHtml = pageItems.map(p => `
           <button type="button" data-open-prob="${p.id}" class="prob-list-row">
             <div class="min-w-0 flex-1 flex items-center gap-2.5">
               <span class="text-xs font-bold font-mono nb-muted shrink-0">${p.title}</span>
@@ -2468,6 +2478,20 @@ function renderHomeProblemsPane() {
           </button>
         `).join('');
 
+      const pagerHtml = totalPages > 1 ? `
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="homeProbPrevPageBtn" class="nb-btn h-9 px-3 text-xs font-bold" ${homeProbPage === 0 ? 'disabled' : ''}>
+            &larr; Prev
+          </button>
+          <span class="text-xs font-bold font-mono nb-muted tabular-nums">${start + 1}&ndash;${end} of ${matches.length}</span>
+          <button type="button" id="homeProbNextPageBtn" class="nb-btn-primary h-9 px-3.5 text-xs font-bold" ${homeProbPage >= totalPages - 1 ? 'disabled' : ''}>
+            Next (${end + 1}+) &rarr;
+          </button>
+        </div>
+      ` : '';
+
+      homeProbList.innerHTML = rowsHtml + pagerHtml;
+
       homeProbList.querySelectorAll('[data-open-prob]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.openProb;
@@ -2475,6 +2499,23 @@ function renderHomeProblemsPane() {
           showProblemView(matches, { mode: homeProbMode, startIndex: startIdx, label: matches[startIdx]?.title || 'Problems' });
         });
       });
+
+      const prevPageBtn = document.getElementById('homeProbPrevPageBtn');
+      const nextPageBtn = document.getElementById('homeProbNextPageBtn');
+      const scrollTopHome = () => {
+        const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
+        if (scroller) scroller.scrollTop = 0;
+      };
+      if (prevPageBtn) {
+        prevPageBtn.addEventListener('click', () => {
+          if (homeProbPage > 0) { homeProbPage--; renderHomeProblemsPane(); scrollTopHome(); }
+        });
+      }
+      if (nextPageBtn) {
+        nextPageBtn.addEventListener('click', () => {
+          if (homeProbPage < totalPages - 1) { homeProbPage++; renderHomeProblemsPane(); scrollTopHome(); }
+        });
+      }
     }
   }
 
@@ -3587,6 +3628,7 @@ if (homeProblemSearch) {
   let probSearchTimer = null;
   homeProblemSearch.addEventListener('input', (e) => {
     homeProbQuery = e.target.value;
+    homeProbPage = 0;
     clearTimeout(probSearchTimer);
     probSearchTimer = setTimeout(renderHomeProblemsPane, 80);
   });
@@ -3596,6 +3638,7 @@ if (homeProbTypeChips) {
   homeProbTypeChips.querySelectorAll('[data-prob-type]').forEach(btn => {
     btn.addEventListener('click', () => {
       homeProbType = btn.dataset.probType;
+      homeProbPage = 0;
       renderHomeProblemsPane();
     });
   });
@@ -3604,6 +3647,7 @@ if (homeProbTypeChips) {
 if (homeProbTopicSelect) {
   homeProbTopicSelect.addEventListener('change', (e) => {
     homeProbTopic = e.target.value;
+    homeProbPage = 0;
     renderHomeProblemsPane();
   });
 }
