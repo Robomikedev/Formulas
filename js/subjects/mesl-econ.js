@@ -235,7 +235,7 @@
       title: 'Uniform Arithmetic Gradient (Present Worth)',
       latex: String.raw`P = \sum_{x=1}^{n}\frac{A \pm G(x - 1)}{(1 + i)^x}`,
       fallbackHtml: 'P = Σ [A ± G(x − 1)] / (1 + i)ˣ',
-      legend: [['A', 'base payment at t = 1'], ['G', 'constant arithmetic increment (+G) or decrement (−G) starting at t = 2']],
+      legend: [['A', 'base payment at t = 1'], ['G', 'constant arithmetic increment (+G) or decrement (−G) starting at t = 2'], ['±', '+ for increasing gradient (+G/period) · − for decreasing (−G/period)']],
       trap: 'CalTech shortcut: type this summation directly into the Σ key on Canon F-789SGA to avoid memorizing the long closed-form gradient factor!',
       intuition: 'Discounts each linearly growing cash flow A + G(x − 1) individually back to t = 0.'
     },
@@ -614,7 +614,7 @@
         { frac: 0.75, dir: 'up', len: 86, label: 'A+2G', color: 's' },
         { frac: 1, dir: 'up', len: 108, label: 'A+(n−1)G', color: 's', anchor: 'end', ox: 10 }
       ],
-      note: 'Arithmetic gradient step ±G starting at period 2'
+      note: '+ : increasing (+G / period)  ·  − : decreasing (−G / period)'
     }),
 
     'econ-dep-sl': (p, { wrap, axes, mono }) => wrap(

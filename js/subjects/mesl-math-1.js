@@ -29,7 +29,7 @@
       title: 'Perfect Square Binomial',
       latex: String.raw`(x \pm y)^2 = x^2 \pm 2xy + y^2`,
       fallbackHtml: '(x ± y)² = x² ± 2xy + y²',
-      legend: [['x, y', 'first and second terms of the binomial'], ['±2xy', 'middle cross-term (matches the sign between x and y)']],
+      legend: [['x, y', 'first and second terms of the binomial'], ['±2xy', 'middle cross-term (matches the sign between x and y)'], ['±', '+ for sum (x + y)² → +2xy · − for difference (x − y)² → −2xy']],
       trap: 'Never expand (x + y)² as x² + y²—forgetting the middle ±2xy term is one of the most common algebra exam errors.',
       intuition: 'A square of side (x + y) partitions into an x² square, a y² square, and two identical x × y rectangles.'
     },
@@ -39,7 +39,7 @@
       title: 'Sum & Difference of Cubes',
       latex: String.raw`x^3 \pm y^3 = (x \pm y)\left(x^2 \mp xy + y^2\right)`,
       fallbackHtml: 'x³ ± y³ = (x ± y)(x² ∓ xy + y²)',
-      legend: [['x, y', 'cube roots of the two terms'], ['SOAP', 'Same sign, Opposite sign, Always Positive']],
+      legend: [['x, y', 'cube roots of the two terms'], ['SOAP', 'Same sign, Opposite sign, Always Positive'], ['± / ∓', 'top signs (+, +, −) for sum x³ + y³ · bottom signs (−, −, +) for diff x³ − y³']],
       trap: 'There is NO factor of 2 on xy in the quadratic factor (unlike a perfect square). Use SOAP: Same, Opposite, Always Positive.',
       intuition: 'Expanding (x ± y)(x² ∓ xy + y²) produces opposing x²y and xy² pairs that cancel completely, leaving only x³ ± y³.'
     },
@@ -49,7 +49,7 @@
       title: 'Cube of a Binomial',
       latex: String.raw`(x \pm y)^3 = x^3 \pm 3x^2y + 3xy^2 \pm y^3`,
       fallbackHtml: '(x ± y)³ = x³ ± 3x²y + 3xy² ± y³',
-      legend: [['x, y', 'terms of the binomial'], ['1, 3, 3, 1', 'Pascal triangle row 3 coefficients']],
+      legend: [['x, y', 'terms of the binomial'], ['1, 3, 3, 1', 'Pascal triangle row 3 coefficients'], ['±', '+ keeps all terms positive · − alternates signs (+, −, +, −)']],
       trap: 'For (x − y)³, signs strictly alternate (+, −, +, −) because odd powers of (−y) stay negative while even powers turn positive.',
       intuition: 'A cube of side (x + y) splits into 1 cube x³, 3 slabs x²y, 3 bars xy², and 1 corner cube y³.'
     },
@@ -119,7 +119,7 @@
       title: 'Quadratic Formula',
       latex: String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`,
       fallbackHtml: 'x = (−b ± √(b² − 4ac)) / (2a)',
-      legend: [['a, b, c', 'coefficients of ax² + bx + c = 0 (a ≠ 0)'], ['x', 'roots / solutions of the quadratic equation']],
+      legend: [['a, b, c', 'coefficients of ax² + bx + c = 0 (a ≠ 0)'], ['x', 'roots / solutions of the quadratic equation'], ['±', '+ yields first root x₁ · − yields second root x₂']],
       trap: 'Always rearrange to standard form ax² + bx + c = 0 before reading the signs of a, b, and c.',
       intuition: 'Completing the square centers the parabola at x = −b/(2a) and steps symmetrically ±√(b²−4ac)/(2a) to its x-intercepts.'
     },
@@ -319,7 +319,7 @@
       title: 'Mixture Concentration Balance',
       latex: String.raw`m_1(\%x_1) \pm m_2(\%x_2) = (m_1 \pm m_2)(\%x_3)`,
       fallbackHtml: 'm₁(%x₁) ± m₂(%x₂) = (m₁ ± m₂)(%x₃)',
-      legend: [['m₁, m₂', 'mass or volume of each stream'], ['%x₁, %x₂, %x₃', 'solute concentration before and after mixing']],
+      legend: [['m₁, m₂', 'mass or volume of each stream'], ['%x₁, %x₂, %x₃', 'solute concentration before and after mixing'], ['±', '+ when adding/mixing stream 2 · − when removing/evaporating stream 2']],
       trap: 'When pure water is evaporated from a salt solution, use minus (−) with 100% water removed and 0% salt removed.',
       intuition: 'Conserves pure solute mass: total solute before mixing or evaporation equals total solute afterward.'
     },
@@ -329,7 +329,7 @@
       title: 'Clock Hand Angular Formula',
       latex: String.raw`t = \frac{2}{11}\left(\angle_{\text{ref}} \pm \theta\right)`,
       fallbackHtml: 't = (2/11)(∠ref ± θ)',
-      legend: [['t', 'minutes past hour H'], ['∠ref', 'starting hour-hand angle (30° × H)'], ['θ', 'target angle between hands (0° together, 90° perp., 180° opposite)']],
+      legend: [['t', 'minutes past hour H'], ['∠ref', 'starting hour-hand angle (30° × H)'], ['θ', 'target angle between hands (0° together, 90° perp., 180° opposite)'], ['±', '+ when minute hand is ahead of hour hand · − when behind hour hand']],
       trap: 'Use + when the minute hand is AHEAD of the hour hand and − when BEHIND. Minute hand moves 12× faster than hour hand.',
       intuition: 'The minute hand gains 5.5° (11/2 degrees) per minute on the hour hand, requiring 2/11 minutes per degree.'
     },
@@ -795,7 +795,7 @@
       title: 'Sine Sum & Difference Identity',
       latex: String.raw`\sin(x \pm y) = \sin x\cos y \pm \cos x\sin y`,
       fallbackHtml: 'sin(x ± y) = sin x cos y ± cos x sin y',
-      legend: [['x, y', 'two angles being added or subtracted']],
+      legend: [['x, y', 'two angles being added or subtracted'], ['±', '+ for sin(x + y) keeps + · − for sin(x − y) keeps −']],
       trap: 'Sine keeps the SAME sign (+ stays +, − stays −) and mixes sin with cos in each term.',
       intuition: 'Decomposes compound angles into exact values of known angles like 30°, 45°, and 60°.'
     },
@@ -805,7 +805,7 @@
       title: 'Cosine Sum & Difference Identity',
       latex: String.raw`\cos(x \pm y) = \cos x\cos y \mp \sin x\sin y`,
       fallbackHtml: 'cos(x ± y) = cos x cos y ∓ sin x sin y',
-      legend: [['x, y', 'two angles being added or subtracted']],
+      legend: [['x, y', 'two angles being added or subtracted'], ['± / ∓', 'sign flips: + in cos(x + y) uses − · − in cos(x − y) uses +']],
       trap: 'Cosine FLIPS the sign: cos(x + y) has a MINUS between terms, and cos(x − y) has a PLUS.',
       intuition: 'Groups cos·cos together and sin·sin together with opposite sign.'
     },
@@ -911,10 +911,11 @@
       mono(254, 160, 'x²', p.accent, 18) + mono(378, 284, 'y²', p.ochre, 17) +
       mono(378, 158, 'xy', p.sage, 15) + mono(254, 282, 'xy', p.sage, 15) +
       mono(254, 354, 'x', p.stroke, 15) + mono(378, 354, 'y', p.ochre, 15) +
-      mono(154, 158, 'x', p.stroke, 15) + mono(154, 282, 'y', p.ochre, 15)
+      mono(154, 158, 'x', p.stroke, 15) + mono(154, 282, 'y', p.ochre, 15) +
+      mono(300, 392, '+ : (x + y)² (+2xy)  ·  − : (x − y)² (−2xy)', p.muted, 11.5)
     ),
 
-    'alg-factoring-cubes': flowCard(['x³ ± y³', 'Two cubes'], 'factors', ['(Linear)(Quad)', 'SOAP signs'], 'Sum or difference of two cubes'),
+    'alg-factoring-cubes': flowCard(['x³ ± y³', 'Two cubes'], 'factors', ['(Linear)(Quad)', 'SOAP signs'], '+ : (x+y)(x²−xy+y²)  ·  − : (x−y)(x²+xy+y²)'),
     'alg-binomial-cube': (p, { wrap, mono, box }) => wrap(
       `<polygon points="180,132 340,132 412,86 252,86" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2"/>
        <polygon points="180,132 340,132 340,292 180,292" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
@@ -923,7 +924,8 @@
        <line x1="180" y1="238" x2="340" y2="238" stroke="${p.accent}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
       mono(232, 318, 'x', p.stroke, 15) + mono(314, 318, 'y', p.accent, 15) +
       mono(158, 190, 'x', p.stroke, 15) + mono(158, 268, 'y', p.accent, 15) +
-      box(442, 164, 122, 74, 'Pascal Row 3', { sub: '1 · 3 · 3 · 1', border: p.accent, color: p.accent })
+      box(442, 164, 122, 74, 'Pascal Row 3', { sub: '1 · 3 · 3 · 1', border: p.accent, color: p.accent }) +
+      mono(300, 374, '+ : all positive  ·  − : alternating (+, −, +, −)', p.muted, 12)
     ),
 
     'alg-trinomial-square': (p, { hid, wrap, math, mono }) => {
@@ -978,7 +980,7 @@
          <circle cx="${sx(-1.5)}" cy="264" r="6" fill="${p.accent}"/>
          <circle cx="${sx(1.5)}" cy="264" r="6" fill="${p.accent}"/>` +
         mono(sx(-1.5), 290, 'x₁', p.accent, 15) + mono(sx(1.5), 290, 'x₂', p.accent, 15) +
-        mono(300, 368, 'Roots x₁, x₂ of ax² + bx + c = 0', p.muted, 12.5)
+        mono(300, 368, '+ : root x₁  ·  − : root x₂  (ax² + bx + c = 0)', p.muted, 12)
       );
     },
 
@@ -1136,7 +1138,7 @@
       box(52, 230, 148, 66, 'Stream 2', { sub: 'm₂ · %x₂', border: p.accent, fill: p.accentSoft, color: p.accent }) +
       arrow(208, 143, 304, 188, 's', 2.4) + arrow(208, 263, 304, 218, 'a', 2.4) +
       box(314, 158, 224, 90, 'Final Mixture', { sub: '(m₁ ± m₂) · %x₃', size: 15 }) +
-      mono(300, 344, 'Solute mass conserved across mixing or evaporation', p.muted, 12)
+      mono(300, 344, '+ : add / mix stream 2  ·  − : remove / evaporate', p.muted, 12)
     ),
 
     'alg-clock': (p, { wrap, mono, math }) => {
@@ -1154,7 +1156,7 @@
          <path d="M ${cx + 42},${cy + 12} A 44,44 0 0 1 ${cx - 24},${cy + 36}" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
          <circle cx="${cx}" cy="${cy}" r="5" fill="${p.accent}"/>` +
         math(cx + 12, cy + 58, '&theta;', p.sage, 20) +
-        mono(300, 368, 'Minute hand gains 5.5°/min on hour hand', p.muted, 12)
+        mono(300, 368, '+ : minute hand ahead  ·  − : minute hand behind', p.muted, 12)
       );
     },
 
@@ -1504,7 +1506,8 @@
          <path d="M ${cx + 88},${cy} A 88,88 0 0 0 ${(cx + 88 * Math.cos(a1)).toFixed(1)},${(cy - 88 * Math.sin(a1)).toFixed(1)}" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
          <path d="M ${(cx + 124 * Math.cos(a1)).toFixed(1)},${(cy - 124 * Math.sin(a1)).toFixed(1)} A 124,124 0 0 0 ${(cx + 124 * Math.cos(a2)).toFixed(1)},${(cy - 124 * Math.sin(a2)).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="2.4"/>` +
         math(cx + 104, cy - 16, 'x', p.sage, 20) + math(cx + 114, cy - 78, 'y', p.accent, 20) +
-        mono(365, 118, 'sin(x ± y) · same sign', p.accent, 13)
+        mono(365, 118, 'sin(x ± y) · same sign', p.accent, 13) +
+        mono(300, 384, '+ : sin(x + y) keeps +  ·  − : sin(x − y) keeps −', p.muted, 12)
       );
     },
 
@@ -1517,7 +1520,8 @@
          <path d="M ${cx + 88},${cy} A 88,88 0 0 0 ${(cx + 88 * Math.cos(a1)).toFixed(1)},${(cy - 88 * Math.sin(a1)).toFixed(1)}" fill="none" stroke="${p.sage}" stroke-width="2.4"/>
          <path d="M ${(cx + 124 * Math.cos(a1)).toFixed(1)},${(cy - 124 * Math.sin(a1)).toFixed(1)} A 124,124 0 0 0 ${(cx + 124 * Math.cos(a2)).toFixed(1)},${(cy - 124 * Math.sin(a2)).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="2.4"/>` +
         math(cx + 104, cy - 16, 'x', p.sage, 20) + math(cx + 114, cy - 78, 'y', p.accent, 20) +
-        mono(365, 118, 'cos(x ± y) · opposite sign', p.sage, 13)
+        mono(365, 118, 'cos(x ± y) · opposite sign', p.sage, 13) +
+        mono(300, 384, '+ : cos(x + y) uses −  ·  − : cos(x − y) uses +', p.muted, 12)
       );
     },
 

@@ -139,7 +139,7 @@
       title: 'Parabola (Vertical Axis)',
       latex: String.raw`(x - h)^2 = \pm 4a(y - k)`,
       fallbackHtml: '(x − h)² = ±4a(y − k)',
-      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (vertex to focus = vertex to directrix)'], ['4a', 'length of latus rectum chord']],
+      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (vertex to focus = vertex to directrix)'], ['4a', 'length of latus rectum chord'], ['±', '+ opens upward · − opens downward']],
       trap: 'Only ONE variable is squared: x² opens UP (+4a) or DOWN (−4a). Ratio shortcut from vertex: x₁²/x₂² = y₁/y₂.',
       intuition: 'Every point on the parabola is equidistant from the focus and the horizontal directrix.'
     },
@@ -149,7 +149,7 @@
       title: 'Parabola (Horizontal Axis)',
       latex: String.raw`(y - k)^2 = \pm 4a(x - h)`,
       fallbackHtml: '(y − k)² = ±4a(x − h)',
-      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (LR = 4a)']],
+      legend: [['(h, k)', 'vertex of the parabola (e = 1)'], ['a', 'focal distance (LR = 4a)'], ['±', '+ opens right · − opens left']],
       trap: 'y² opens RIGHT (+4a) or LEFT (−4a). Ratio shortcut from vertex: y₁²/y₂² = x₁/x₂.',
       intuition: 'Symmetrical across the horizontal axis y = k with focus at (h ± a, k).'
     },
@@ -219,7 +219,7 @@
       title: 'Hyperbola Asymptotes',
       latex: String.raw`y - k = \pm\frac{b}{a}(x - h)`,
       fallbackHtml: 'y − k = ±(b / a)(x − h)',
-      legend: [['(h, k)', 'center where both asymptote lines intersect'], ['±b/a', 'asymptote slopes (use ±a/b for vertical transverse axis)']],
+      legend: [['(h, k)', 'center where both asymptote lines intersect'], ['±b/a', 'asymptote slopes (use ±a/b for vertical transverse axis)'], ['±', '+ rising asymptote (+b/a) · − falling asymptote (−b/a)']],
       trap: 'Replace the right-hand "= 1" in standard form with "= 0" and solve for y − k to get the exact asymptotes regardless of orientation.',
       intuition: 'Diagonal boundary lines through the center that the two open branches approach infinitely closely.'
     },
@@ -799,7 +799,8 @@
         `<line x1="106" y1="${sy(-1.2)}" x2="494" y2="${sy(-1.2)}" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 5"/>` +
         curve(x => [x, (x * x) / 4.8], -4.2, 4.2, 56, sx, sy, p.accent, 2.8) +
         `<circle cx="300" cy="${sy(1.2)}" r="5.5" fill="${p.accent}"/><circle cx="300" cy="282" r="5" fill="${p.stroke}"/>` +
-        mono(314, sy(1.2) + 4, 'Focus (a)', p.accent, 12.5, 'start') + mono(490, sy(-1.2) + 18, 'Directrix', p.sage, 12, 'end')
+        mono(314, sy(1.2) + 4, 'Focus (a)', p.accent, 12.5, 'start') + mono(490, sy(-1.2) + 18, 'Directrix', p.sage, 12, 'end') +
+        mono(300, 386, '+ : opens upward  ·  − : opens downward', p.muted, 12)
       );
     },
 
@@ -810,7 +811,8 @@
         `<line x1="${sx(-1.5)}" y1="74" x2="${sx(-1.5)}" y2="340" stroke="${p.sage}" stroke-width="2.2" stroke-dasharray="6 5"/>` +
         curve(y => [(y * y) / 6, y], -4.2, 4.2, 60, sx, sy, p.accent, 2.8) +
         `<circle cx="${sx(0)}" cy="204" r="5" fill="${p.stroke}"/><circle cx="${sx(1.5)}" cy="204" r="5.5" fill="${p.accent}"/>` +
-        mono(sx(-1.5), 362, 'Directrix', p.sage, 12) + mono(sx(1.5) + 12, 192, 'Focus (a)', p.accent, 12.5, 'start')
+        mono(sx(-1.5), 362, 'Directrix', p.sage, 12) + mono(sx(1.5) + 12, 192, 'Focus (a)', p.accent, 12.5, 'start') +
+        mono(300, 392, '+ : opens right  ·  − : opens left', p.muted, 12)
       );
     },
 
@@ -885,7 +887,8 @@
          <line x1="112" y1="56" x2="488" y2="352" stroke="${p.accent}" stroke-width="2.8" stroke-dasharray="7 5"/>` +
         curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
         curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
-        mono(444, 114, 'Asymptotes ±b/a', p.accent, 12.5)
+        mono(444, 114, 'Asymptotes ±b/a', p.accent, 12.5) +
+        mono(300, 386, '+ : rising slope (+b/a)  ·  − : falling (−b/a)', p.muted, 12)
       );
     },
 

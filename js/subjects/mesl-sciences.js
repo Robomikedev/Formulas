@@ -95,7 +95,7 @@
       title: 'Rectilinear Velocity–Time',
       latex: String.raw`v_f = v_o \pm at`,
       fallbackHtml: 'v_f = v_o ± at',
-      legend: [['v_o, v_f', 'initial and final velocities'], ['a (or g)', 'constant acceleration (g = 9.81 m/s² or 32.2 ft/s²)']],
+      legend: [['v_o, v_f', 'initial and final velocities'], ['a (or g)', 'constant acceleration (g = 9.81 m/s² or 32.2 ft/s²)'], ['±', '+ accelerating (speeding up / falling) · − decelerating (braking / rising)']],
       trap: 'Use − when decelerating or rising upward against gravity (v_f = 0 at peak height).',
       intuition: 'Constant acceleration adds (or removes) velocity linearly with elapsed time t.'
     },
@@ -105,7 +105,7 @@
       title: 'Rectilinear Velocity–Displacement',
       latex: String.raw`v_f^2 = v_o^2 \pm 2aS`,
       fallbackHtml: 'v_f² = v_o² ± 2aS',
-      legend: [['S', 'linear displacement along motion path'], ['a (or g)', 'constant acceleration']],
+      legend: [['S', 'linear displacement along motion path'], ['a (or g)', 'constant acceleration'], ['±', '+ accelerating (aids motion) · − decelerating (opposes motion)']],
       trap: 'Time-independent kinematic equation—ideal whenever elapsed time t is neither given nor requested.',
       intuition: 'Directly reflects Work–Energy: multiplying by ½m converts this into ΔKE = F·S.'
     },
@@ -115,7 +115,7 @@
       title: 'Rectilinear Displacement–Time',
       latex: String.raw`S = v_o t \pm \frac{1}{2}at^2`,
       fallbackHtml: 'S = v_o t ± (1/2)at²',
-      legend: [['S', 'displacement during time interval t'], ['v_o, a', 'initial velocity and constant acceleration']],
+      legend: [['S', 'displacement during time interval t'], ['v_o, a', 'initial velocity and constant acceleration'], ['±', '+ accelerating along v₀ · − decelerating against v₀']],
       trap: 'Match length and time units strictly (m/s with s, or ft/s with s).',
       intuition: 'Equals the trapezoid area under a linear velocity–time graph.'
     },
@@ -125,7 +125,7 @@
       title: 'Rotational Angular Velocity',
       latex: String.raw`\omega_f = \omega_o \pm \alpha t`,
       fallbackHtml: 'ω_f = ω_o ± αt',
-      legend: [['ω_o, ω_f', 'initial and final angular velocities (rad/s or rev/s)'], ['α', 'constant angular acceleration']],
+      legend: [['ω_o, ω_f', 'initial and final angular velocities (rad/s or rev/s)'], ['α', 'constant angular acceleration'], ['±', '+ angular acceleration (spinning up) · − angular deceleration (slowing down)']],
       trap: 'Never mix rpm with seconds—divide rpm by 60 for rev/s, or multiply by 2π/60 for rad/s.',
       intuition: 'Mirrors rectilinear v_f = v_o ± at 1-to-1 in rotational coordinates.'
     },
@@ -606,7 +606,8 @@
       axes(104, 320, 74, 524, 68, 348, 't', 'v') +
       `<line x1="104" y1="236" x2="466" y2="112" stroke="${p.accent}" stroke-width="3.2"/>
        <circle cx="104" cy="236" r="5" fill="${p.stroke}"/><circle cx="466" cy="112" r="5.5" fill="${p.accent}"/>` +
-      mono(94, 240, 'v₀', p.stroke, 13.5, 'end') + mono(476, 116, 'v_f', p.accent, 13.5, 'start') + mono(284, 152, 'slope = a', p.accent, 13)
+      mono(94, 240, 'v₀', p.stroke, 13.5, 'end') + mono(476, 116, 'v_f', p.accent, 13.5, 'start') + mono(284, 152, 'slope = a', p.accent, 13) +
+      mono(300, 386, '+ : accelerating  ·  − : decelerating', p.muted, 12)
     ),
 
     'sci-rect-v2': (p, { wrap, arrow, mono }) => wrap(
@@ -614,20 +615,23 @@
        <rect x="96" y="182" width="68" height="54" rx="6" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>
        <rect x="436" y="182" width="68" height="54" rx="6" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>` +
       arrow(176, 209, 424, 209, 'a', 2.8) +
-      mono(130, 166, 'v₀', p.stroke, 14) + mono(470, 166, 'v_f', p.accent, 14) + mono(300, 194, 'Accel a over S', p.accent, 13)
+      mono(130, 166, 'v₀', p.stroke, 14) + mono(470, 166, 'v_f', p.accent, 14) + mono(300, 194, 'Accel a over S', p.accent, 13) +
+      mono(300, 336, '+ : accelerating (aids v₀)  ·  − : decelerating (opposes v₀)', p.muted, 12)
     ),
 
     'sci-rect-s': (p, { hid, wrap, axes, mono }) => wrap(
       `<polygon points="104,320 104,232 466,112 466,320" fill="url(#${hid})" stroke="none"/>` +
       axes(104, 320, 74, 524, 68, 348, 't', 'v') +
       `<line x1="104" y1="232" x2="466" y2="112" stroke="${p.accent}" stroke-width="2.8"/>` +
-      mono(290, 256, 'Area = Displacement S', p.accent, 14) + mono(466, 344, 't', p.stroke, 13.5)
+      mono(290, 256, 'Area = Displacement S', p.accent, 14) + mono(466, 344, 't', p.stroke, 13.5) +
+      mono(300, 386, '+ : accelerating along v₀  ·  − : decelerating against v₀', p.muted, 12)
     ),
 
     'sci-circ-w': (p, { wrap, mono }) => wrap(
       `<circle cx="300" cy="204" r="98" fill="none" stroke="${p.stroke}" stroke-width="2.4" stroke-dasharray="6 5"/>
        <path d="M 300,88 A 116,116 0 0 1 416,204" fill="none" stroke="${p.accent}" stroke-width="3.2" marker-end="url(#mArr-sci-circ-w-a)"/>` +
-      mono(300, 208, 'ω₀ → ω_f', p.accent, 16) + mono(422, 122, 'α (rad/s²)', p.sage, 13.5, 'start')
+      mono(300, 208, 'ω₀ → ω_f', p.accent, 16) + mono(422, 122, 'α (rad/s²)', p.sage, 13.5, 'start') +
+      mono(300, 368, '+ : speeding up (+α)  ·  − : slowing down (−α)', p.muted, 12)
     ),
 
     'sci-circ-v': (p, { wrap, arrow, mono }) => wrap(
