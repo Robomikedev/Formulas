@@ -107,11 +107,12 @@
   <section id="homeView" class="home-view">
     <div class="home-scroll">
       <div class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-        <!-- Top-Level Bank Switcher: Formulas | Problems -->
+        <!-- Top-Level Bank Switcher: Formulas | Problems | Elements -->
         <div class="flex items-center justify-between gap-2">
           <div class="nb-seg inline-flex items-center" role="tablist" aria-label="Study Bank">
-            <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
-            <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
+            <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
+            <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
+            <button id="homeTabElements" type="button" data-home-tab="elements" class="nb-seg-btn px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Elements</button>
           </div>
           <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">—</span>
         </div>
@@ -130,8 +131,20 @@
         </div>
 
         <!-- ==================== PROBLEMS SECTION ==================== -->
-        <div id="homeProblemsPane" class="hidden space-y-3.5">
-          <!-- Custom Exam Sets -->
+        <div id="homeProblemsPane" class="hidden space-y-4">
+          <!-- 3 Major Categories: Math | Machine Design | Power Plant -->
+          <div id="homeProbSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+
+          <!-- Global Problem Search (typing auto-switches to flat list view) -->
+          <div class="relative">
+            <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="homeProblemSearch" type="search" placeholder="Search problems, #, or topics..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
+          </div>
+
+          <!-- Custom Exam Sets (shown on folder root) -->
           <div id="homeProbSetsSection" class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider nb-muted">Exam Sets</span>
@@ -146,32 +159,35 @@
             <div id="homeProbSetsList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <div class="border-t pt-3 space-y-3" style="border-color: var(--border-muted);">
-            <span class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Question Bank</span>
-          <!-- Search Bar -->
+          <!-- Folder Grid View (Bento style like Formulas) -->
+          <div id="homeProbFoldersWrap" class="space-y-2.5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Topics</span>
+            <div id="homeProbFolders" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- Folder / Search List View -->
+          <div id="homeProbListWrap" class="hidden space-y-2.5">
+            <div id="homeProbListHeader" class="flex items-center justify-between gap-2"></div>
+            <div id="homeProbList" class="space-y-2 pb-2"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ELEMENTS SECTION (NO SUBCATEGORIES) ==================== -->
+        <div id="homeElementsPane" class="hidden space-y-4">
+          <!-- 3 Major Categories: Math | Machine Design | Power Plant -->
+          <div id="homeElemSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+
+          <!-- Search Elements -->
           <div class="relative">
             <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="homeProblemSearch" type="search" placeholder="Search problems, #, topics, or terms..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
+            <input id="homeElemSearch" type="search" placeholder="Search elements, #, or terms..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
           </div>
 
-          <!-- Type & Topic Filters -->
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div id="homeProbTypeChips" class="flex items-center gap-1.5">
-              <button type="button" data-prob-type="all" class="subject-chip is-active">All</button>
-              <button type="button" data-prob-type="computational" class="subject-chip">Computational</button>
-              <button type="button" data-prob-type="elements" class="subject-chip">Elements</button>
-            </div>
-            <select id="homeProbTopicSelect" aria-label="Filter by topic" class="nb-input h-8 px-2.5 text-xs font-bold shrink-0 cursor-pointer">
-              <option value="all">All Topics</option>
-            </select>
-          </div>
-
-          <!-- Search & Filter Results -->
-          <div id="homeProbList" class="space-y-2 pb-2"></div>
-          </div>
+          <!-- Flat Paginated List -->
+          <div id="homeElemList" class="space-y-2 pb-2"></div>
         </div>
       </div>
     </div>
@@ -680,7 +696,7 @@
           <span class="block text-[11px] font-bold uppercase tracking-wider nb-muted">Type</span>
           <div id="setTypeChips" class="flex items-center gap-1.5 flex-wrap">
             <button type="button" data-set-type="all" class="subject-chip is-active">All</button>
-            <button type="button" data-set-type="computational" class="subject-chip">Computational</button>
+            <button type="button" data-set-type="computational" class="subject-chip">Problems</button>
             <button type="button" data-set-type="elements" class="subject-chip">Elements</button>
           </div>
         </div>

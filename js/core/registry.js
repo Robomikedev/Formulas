@@ -119,12 +119,21 @@ window.FormulaRegistry = (() => {
     invalidateIndexes();
   }
 
+  function normalizeSubjectId(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s || s === 'math' || s === 'mesl' || s === 'eng-econ' || s === 'eng-sciences') return 'math';
+    if (s.includes('machine') || s === 'mdsp') return 'machine-design';
+    if (s.includes('power') || s.includes('refrig') || s === 'pipe') return 'power-plant';
+    return s;
+  }
+
   function registerProblems(list) {
     if (!Array.isArray(list)) return;
     list.forEach((p) => {
       if (!p || !p.id) return;
       if (!problems.some(existing => existing.id === p.id)) {
-        problems.push(p);
+        const sub = normalizeSubjectId(p.subject);
+        problems.push(sub === p.subject ? p : Object.assign({}, p, { subject: sub }));
       }
     });
   }
