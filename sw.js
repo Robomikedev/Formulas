@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v62';
+const CACHE_NAME = 'formulas-v64';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const APP_ASSETS = [
   './subjects/mesl-math-2.js',
   './subjects/mesl-econ.js',
   './subjects/mesl-sciences.js',
+  './subjects/mesl-notes.js',
+  './subjects/mesl-sci-notes.js',
   './problems.js',
   './var-colors.js',
   './slide-notes.js',

@@ -138,7 +138,7 @@
       fallbackHtml: 'P₁ = R[(1+i)ⁿ−1]/[(1+i)ⁿ i] · P = P₁/(1+i)ᵏ',
       legend: [['n', 'actual number of equal payments R'], ['k', 'deferral periods before P₁ (first payment occurs at period k + 1)'], ['P₁', 'intermediate present worth sitting 1 period before first R']],
       trap: 'Count k carefully! If the first payment is at Year 5, ordinary annuity lands P₁ at Year 4, so the extra discount shift back to Year 0 is k = 4 (NOT 5).',
-      intuition: 'Treat the delayed stream as a normal ordinary annuity anchored at t = k, then single-payment discount P₁ back k periods to t = 0.'
+      intuition: 'Exam shortcut: Turn it into an Ordinary Annuity anchored at t = k, then single-payment discount P₁ back k periods to t = 0.'
     },
     {
       id: 'econ-annuity-due',
@@ -148,7 +148,7 @@
       fallbackHtml: 'P = R + R[(1+i)^(n−1)−1]/[(1+i)^(n−1)i] · F = R[(1+i)ⁿ−1]/i · (1+i)',
       legend: [['t = 0', 'first payment R occurs immediately at the beginning of period 1'], ['n − 1', 'remaining end-of-period payments discounted back to t = 0'], ['(1 + i)', 'extra 1-period compounding factor shifting F to the end of period n']],
       trap: 'For n total payments starting at t = 0, the last payment lands at t = n − 1—always verify whether F is asked at t = n (end of term) or t = n − 1.',
-      intuition: 'Separating the immediate cash payment R at t = 0 leaves an ordinary annuity of (n − 1) payments.'
+      intuition: 'Exam shortcut: Turn it into an Ordinary Annuity—peel off the immediate payment at t = 0 so the remaining (n − 1) flows form a standard ordinary annuity.'
     },
     {
       id: 'econ-perpetuity',
@@ -164,7 +164,7 @@
       id: 'econ-uniform-gradient',
       subject: 'eng-econ', topics: ['econ-annuities'], category: '2d', measure: 'length',
       title: 'Uniform Arithmetic Gradient Cash Flow',
-      latex: String.raw`P = R\left[\frac{(1+i)^n-1}{(1+i)^n i}\right] \pm G\left[\frac{(1+i)^n-1}{(1+i)^n i^2} - \frac{n}{(1+i)^n i}\right]`,
+      latex: String.raw`P = \sum_{x=1}^{n}\frac{A \pm G(x-1)}{(1+i)^x} = A\left[\frac{(1+i)^n-1}{(1+i)^n i}\right] \pm G\left[\frac{(1+i)^n-1}{(1+i)^n i^2} - \frac{n}{(1+i)^n i}\right]`,
       fallbackHtml: 'P = P_R ± G[(1+i)ⁿ−1]/[(1+i)ⁿ i²] ∓ Gn/[(1+i)ⁿ i]',
       legend: [['R', 'base cash flow at period 1 (0·G gradient term)'], ['G', 'constant arithmetic step added (+G) or subtracted (−G) each period'], ['F form', 'F = R[(1+i)ⁿ−1]/i ± G{[(1+i)ⁿ−1]/i² − n/i}']],
       trap: 'The gradient starts at 0·G in Period 1, 1·G in Period 2, ..., (n − 1)G in Period n. Use + for increasing series and − for decreasing series.',

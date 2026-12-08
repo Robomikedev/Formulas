@@ -10,7 +10,7 @@
       latex: String.raw`\text{Non-zero \& Sandwiched } 0 \;\checkmark \quad|\quad \text{Leading } 0 \;\times \quad|\quad \text{Trailing } 0 \text{ (after decimal)} \;\checkmark`,
       fallbackHtml: 'Non-zero &amp; sandwiched 0s count · Leading 0s never count · Trailing 0s count after decimal',
       legend: [['Leading 0', 'placeholder zeros before first non-zero digit (never significant)'], ['Trailing 0', 'zeros at the end (significant only if a decimal point is present)'], ['Sci. Notation', 'all digits in the mantissa a of a × 10ⁿ are significant']],
-      trap: '14000 has 2 significant figures, whereas 45.60 and 68.00 have 4 because trailing zeros after a decimal point indicate measured precision.',
+      trap: '14,000 has 2 significant figures (no decimal), whereas 14,000.00 has 7 significant figures because adding a decimal makes ALL trailing zeros significant.',
       intuition: 'Significant figures communicate instrument precision—leading zeros only set magnitude, while trailing zeros after a decimal verify measured digits.'
     },
     {
@@ -50,7 +50,7 @@
       latex: String.raw`x^a x^b = x^{a+b},\quad \frac{x^a}{x^b} = x^{a-b},\quad (x^a)^b = x^{ab},\quad x^{a/b} = \sqrt[b]{x^a},\quad x^{-a} = \frac{1}{x^a}`,
       fallbackHtml: 'xᵃ·xᵇ = xᵃ⁺ᵇ · (xᵃ)ᵇ = xᵃᵇ · xᵃ/ᵇ = ᵇ√(xᵃ)',
       legend: [['x', 'base (x⁰ = 1 for x ≠ 0)'], ['a, b', 'exponents; fractional exponent b is the root index']],
-      trap: 'Do not confuse (xᵃ)ᵇ = xᵃᵇ with xᵃ · xᵇ = xᵃ⁺ᵇ, and remember 0/0 and ∞/∞ are indeterminate forms (not 0 or 1).',
+      trap: 'Do not confuse (xᵃ)ᵇ = xᵃᵇ with xᵃ·xᵇ = xᵃ⁺ᵇ. Watch special forms: 1/0 = ∞ and 1/∞ = 0, whereas 0/0 and ∞/∞ are INDETERMINATE (never 0 or 1).',
       intuition: 'Exponents convert multiplication into addition, division into subtraction, and nested powers into multiplication.'
     },
     {
@@ -137,7 +137,7 @@
       id: 'alg-work-rate',
       subject: 'math', topics: ['algebra'], category: '2d', measure: 'length',
       title: 'Combined Work & Reservoir Pipe Rates',
-      latex: String.raw`\frac{1}{A} + \frac{1}{B} = \frac{1}{T},\qquad x\!\left(\frac{1}{A}+\frac{1}{B}\right) + y\!\left(\frac{1}{A}+\frac{1}{C}\right) = 1`,
+      latex: String.raw`t\!\left(\frac{A}{t_1} + \frac{B}{t_2}\right) = 1,\qquad \frac{1}{A} + \frac{1}{B} = \frac{1}{T},\qquad t_{\text{seq}} = t_1 + t_2`,
       fallbackHtml: '1/A + 1/B = 1/T',
       legend: [['1/A, 1/B', 'individual work rate per unit time'], ['T', 'total time to finish 1 complete job together'], ['Outlet pipe', 'subtract (−1/B) for draining/opposing rates']],
       trap: 'Never add times directly (A + B)—add RATES (1/A + 1/B). For draining outlet pipes, use a minus sign.',

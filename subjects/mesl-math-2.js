@@ -234,7 +234,7 @@
       latex: String.raw`A=\int_a^b (y_{\text{top}}-y_{\text{bot}})\,dx \qquad\text{or}\qquad A=\int_c^d (x_{\text{right}}-x_{\text{left}})\,dy`,
       fallbackHtml: 'Vertical strip: ∫(y₂−y₁)dx · Horizontal strip: ∫(x₂−x₁)dy',
       legend: [['Vertical strip (dx)', 'integrates height (y_top − y_bot) across x ∈ [a, b]'], ['Horizontal strip (dy)', 'integrates width (x_right − x_left) across y ∈ [c, d]']],
-      trap: 'Always subtract lower from upper (or left from right); if the two curves cross inside [a, b], split the integral at the intersection point.',
+      trap: 'Strip Validity Rule: both ends of the strip must stay on the SAME two curve/line equations across [a, b]. If a boundary switches mid-region, split the integral or swap dx ↔ dy. Always write f(x) for dx and f(y) for dy.',
       intuition: 'Sums infinitely many thin rectangular strips of length (upper − lower) and infinitesimal thickness dx or dy.'
     },
     {
