@@ -674,6 +674,12 @@ function get2DSVG(id) {
         });
         if (extraSvg) return extraSvg;
       }
+      if (window.MeslDiagrams && typeof window.MeslDiagrams.get2DSVG === 'function') {
+        const meslSvg = window.MeslDiagrams.get2DSVG(id, {
+          dark, stroke, fill, fillHighlight, accent, aux, bgHole, labelColor, vc, wrap, txt, subTxt
+        });
+        if (meslSvg) return meslSvg;
+      }
       return wrap('');
   }
 }
@@ -1568,6 +1574,13 @@ let homeProbTopic = 'all';     // 'all' | topic key
 let homeProbQuery = '';
 let homeProbShuffle = false;
 
+if (window.MeslData && typeof window.MeslData.getSlides === 'function') {
+  const _existingSlideIds = new Set(ALL_SLIDES.map(s => s.id));
+  const _meslSlides = window.MeslData.getSlides();
+  _meslSlides.forEach(s => { if (!_existingSlideIds.has(s.id)) ALL_SLIDES.push(s); });
+  if (window.FormulaRegistry) window.FormulaRegistry.registerFormulas(_meslSlides);
+}
+
 let activeSubject = 'math';
 let selectedTopics = []; // empty = all topics in activeSubject
 let filteredSlides = [...ALL_SLIDES];
@@ -2116,7 +2129,7 @@ function buildHomeGrid() {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           ${items.map(t => {
             const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
-            const vis = TOPIC_VISUALS[t.id] || { tint: 'tint-indigo', svg: '' };
+            const vis = TOPIC_VISUALS[t.id] || (window.MeslDiagrams && window.MeslDiagrams.getTopicVisual(t.id)) || { tint: 'tint-indigo', svg: '' };
             return `
               <button type="button" data-home-topic="${t.id}" class="bento-card">
                 <div class="flex items-start justify-between gap-2 w-full">
@@ -2795,7 +2808,7 @@ function setDetailTab(tab) {
 }
 
 function renderSlideNotes(slide) {
-  const meta = getSlideMeta(slide);
+  const meta = getSlideMeta(slide) || (slide && (slide.trap || slide.intuition) ? { trap: slide.trap, intuition: slide.intuition } : null);
   const masked = studyMode && !isFormulaRevealed;
 
   if (detailTabGuide) detailTabGuide.disabled = masked;

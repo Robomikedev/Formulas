@@ -1,13 +1,17 @@
 (() => {
   if (!window.FormulaRegistry) return;
 
-  // Active Subject: Mathematics (Geometry & Solid Mensuration)
+  // Active Subject: Mathematics (MESL Core + Geometry & Mensuration)
   window.FormulaRegistry.registerSubject({
     id: 'math',
-    name: 'Geometry & Mensuration',
+    name: 'Mathematics',
     shortName: 'Math',
     status: 'active',
     topics: [
+      { id: 'algebra',          name: 'Algebra',              group: 'Algebra & Trig' },
+      { id: 'prob-stat',        name: 'Prob & Stat',          group: 'Algebra & Trig' },
+      { id: 'progressions',     name: 'Progressions',         group: 'Algebra & Trig' },
+      { id: 'trigonometry',     name: 'Trigonometry',         group: 'Algebra & Trig' },
       { id: 'triangles',        name: 'Triangles',            group: '2D Plane Geometry' },
       { id: 'quadrilaterals',   name: 'Quadrilaterals',       group: '2D Plane Geometry' },
       { id: 'polygons',         name: 'Polygons',             group: '2D Plane Geometry' },
@@ -19,18 +23,18 @@
     ]
   });
 
-  // Future Mechanical Engineering Subject Slots (ready for plug-and-play subject files)
+  // MESL Subject Slots (Eng Econ activates Step 3, Eng Sciences activates Step 4)
   window.FormulaRegistry.registerSubject({
-    id: 'mechanics',
-    name: 'Engineering Mechanics',
-    shortName: 'Mechanics',
+    id: 'eng-econ',
+    name: 'Engineering Economics',
+    shortName: 'Eng Econ',
     status: 'planned',
     topics: []
   });
   window.FormulaRegistry.registerSubject({
-    id: 'thermo',
-    name: 'Thermodynamics',
-    shortName: 'Thermo',
+    id: 'eng-sciences',
+    name: 'Engineering Sciences',
+    shortName: 'Eng Sciences',
     status: 'planned',
     topics: []
   });

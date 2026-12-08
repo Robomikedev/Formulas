@@ -1,0 +1,175 @@
+window.MeslData = (() => {
+  const slides = [];
+  const slideMap = new Map();
+
+  function addSlides(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach((s) => {
+      if (!s || !s.id) return;
+      if (!slideMap.has(s.id)) {
+        slides.push(s);
+      } else {
+        const idx = slides.findIndex(x => x.id === s.id);
+        if (idx >= 0) slides[idx] = s;
+      }
+      slideMap.set(s.id, s);
+    });
+    if (window.FormulaRegistry) {
+      window.FormulaRegistry.registerFormulas(list);
+    }
+  }
+
+  return {
+    addSlides,
+    getSlides: () => slides.slice(),
+    getById: (id) => slideMap.get(id) || null
+  };
+})();
+
+window.MeslDiagrams = (() => {
+  const renderers = new Map();
+
+  const TOPIC_VISUALS = {
+    'algebra': {
+      tint: 'tint-rose',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full"><text x="20" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="currentColor">x²</text></svg>'
+    },
+    'prob-stat': {
+      tint: 'tint-emerald',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="22" width="6" height="11" rx="1"/><rect x="17" y="10" width="6" height="23" rx="1"/><rect x="27" y="16" width="6" height="17" rx="1"/></svg>'
+    },
+    'progressions': {
+      tint: 'tint-amber',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,30 15,24 24,18 34,9"/><circle cx="15" cy="24" r="2" fill="currentColor"/><circle cx="24" cy="18" r="2" fill="currentColor"/><circle cx="34" cy="9" r="2" fill="currentColor"/></svg>'
+    },
+    'trigonometry': {
+      tint: 'tint-indigo',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="8,31 33,31 33,10"/><path d="M 16,31 A 8,8 0 0 0 14,26"/></svg>'
+    },
+    'analytic-geom': {
+      tint: 'tint-emerald',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="20" x2="34" y2="20"/><line x1="20" y1="6" x2="20" y2="34"/><ellipse cx="20" cy="20" rx="12" ry="7"/></svg>'
+    },
+    'diff-calc': {
+      tint: 'tint-rose',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M 7,30 Q 20,26 33,8"/><line x1="16" y1="28" x2="33" y2="15" stroke-dasharray="3 3"/></svg>'
+    },
+    'int-calc-de': {
+      tint: 'tint-amber',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M 24,8 C 19,8 20,32 15,32"/><line x1="16" y1="20" x2="24" y2="20"/></svg>'
+    }
+  };
+
+  function register(map) {
+    if (!map) return;
+    Object.entries(map).forEach(([id, fn]) => renderers.set(id, fn));
+  }
+
+  function makePalette(dark) {
+    return {
+      dark,
+      stroke: dark ? '#EDEDED' : '#181818',
+      accent: dark ? '#E87452' : '#D45432',
+      accentSoft: dark ? 'rgba(232,116,82,0.16)' : 'rgba(212,84,50,0.12)',
+      sage: dark ? '#5AC18E' : '#2B7A57',
+      sageSoft: dark ? 'rgba(90,193,142,0.16)' : 'rgba(43,122,87,0.12)',
+      ochre: dark ? '#E6B14A' : '#B87B14',
+      ochreSoft: dark ? 'rgba(230,177,74,0.18)' : 'rgba(184,123,20,0.13)',
+      muted: dark ? '#9A9A9A' : '#5E5C56',
+      grid: dark ? '#343434' : '#D4CFC5',
+      surface: dark ? '#1F1F1F' : '#FFFFFF',
+      well: dark ? '#272727' : '#EDEAE2'
+    };
+  }
+
+  function makeHelpers(id, p) {
+    const hid = `mHatch-${id}`;
+    const wrap = (inner) => `
+      <svg viewBox="0 0 600 420" class="w-full h-full max-w-full max-h-full" role="img" aria-label="${id} diagram">
+        <defs>
+          <pattern id="${hid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="${p.accentSoft}"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="${p.accent}" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-${id}-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="${p.accent}"/>
+          </marker>
+          <marker id="mArr-${id}-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="${p.sage}"/>
+          </marker>
+          <marker id="mArr-${id}-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="${p.stroke}"/>
+          </marker>
+        </defs>
+        ${inner}
+      </svg>`;
+
+    const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${text}</text>`;
+
+    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${text}</text>`;
+
+    const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label">${text}</text>`;
+
+    const box = (x, y, w, h, label, opts = {}) => {
+      const sz = opts.size || 14;
+      const minW = Math.max(w, Math.ceil(String(label).length * sz * 0.62) + 32, opts.sub ? Math.ceil(String(opts.sub).length * 11 * 0.65) + 28 : 0);
+      const minH = Math.max(h, opts.sub ? 62 : 46);
+      const rx = x - (minW - w) / 2, ry = y - (minH - h) / 2;
+      const cx = rx + minW / 2;
+      const ty = opts.sub ? ry + minH / 2 - 4 : ry + minH / 2 + 5;
+      const sub = opts.sub ? mono(cx, ry + minH / 2 + 16, opts.sub, p.muted, 11) : '';
+      return `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${minW.toFixed(1)}" height="${minH.toFixed(1)}" rx="9" fill="${opts.fill || p.well}" stroke="${opts.border || p.stroke}" stroke-width="1.8"/>`
+        + txt(cx, ty, label, opts.color || p.stroke, sz) + sub;
+    };
+
+    const pill = (cx, cy, text, opts = {}) => {
+      const sz = opts.size || 12.5;
+      const w = Math.max(opts.minW || 0, Math.ceil(String(text).length * sz * 0.64) + 28);
+      const h = opts.h || 30;
+      return `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="8" fill="${opts.fill || p.well}" stroke="${opts.border || p.grid}" stroke-width="1.5"/>`
+        + mono(cx, cy + 4.5, text, opts.color || p.stroke, sz);
+    };
+
+    const arrow = (x1, y1, x2, y2, kind = 'k', width = 2.2, dashed = false) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${kind === 'a' ? p.accent : kind === 's' ? p.sage : p.stroke}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="6 5"' : ''} marker-end="url(#mArr-${id}-${kind})"/>`;
+
+    const axes = (ox, oy, x1, x2, y1, y2, lx = 'x', ly = 'y') =>
+      `<line x1="${x1}" y1="${oy}" x2="${x2}" y2="${oy}" stroke="${p.muted}" stroke-width="1.6"/>
+       <line x1="${ox}" y1="${y1}" x2="${ox}" y2="${y2}" stroke="${p.muted}" stroke-width="1.6"/>`
+      + math(x2 - 6, oy - 10, lx, p.muted, 15, 'end')
+      + math(ox + 12, y1 + 14, ly, p.muted, 15, 'start');
+
+    const curve = (fn, t0, t1, steps, sx, sy, col = p.accent, w = 2.6, dashed = false) => {
+      let d = '';
+      for (let i = 0; i <= steps; i++) {
+        const t = t0 + (t1 - t0) * (i / steps);
+        const [x, y] = fn(t);
+        d += (i === 0 ? 'M' : 'L') + sx(x).toFixed(1) + ',' + sy(y).toFixed(1) + ' ';
+      }
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${dashed ? 'stroke-dasharray="6 5"' : ''}/>`;
+    };
+
+    return { hid, wrap, txt, mono, math, box, pill, arrow, axes, curve };
+  }
+
+  function get2DSVG(id, ctx) {
+    const fn = renderers.get(id);
+    if (!fn) return null;
+    const p = makePalette(!!(ctx && ctx.dark));
+    return fn(p, makeHelpers(id, p));
+  }
+
+  function getTopicVisual(topicId) {
+    return TOPIC_VISUALS[topicId] || null;
+  }
+
+  function registerTopicVisuals(map) {
+    if (!map) return;
+    Object.assign(TOPIC_VISUALS, map);
+  }
+
+  return { register, get2DSVG, getTopicVisual, registerTopicVisuals, has: (id) => renderers.has(id) };
+})();
