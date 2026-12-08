@@ -888,34 +888,44 @@ body[data-screen="drill"] #installBtn {
   }
 
   #diagramCard {
-    flex: 1 1 0% !important;
-    min-height: 140px !important;
+    flex: 1.15 1 0% !important;
+    min-height: 150px !important;
     height: auto !important;
-    max-height: none !important;
+    max-height: 54dvh !important;
     padding: 0.5rem !important;
   }
 
   .right-pane {
-    flex: 0 0 auto !important;
+    flex: 0.85 1 0% !important;
+    min-height: 165px !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
     padding: 0 !important;
+    justify-content: center !important;
   }
 
   .right-pane-inner {
     margin: 0 !important;
-    gap: 0.45rem !important;
+    gap: 0.55rem !important;
+    height: 100%;
+    justify-content: center;
   }
 
   #slideTitle {
-    font-size: 1.12rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.22rem !important;
+    line-height: 1.22 !important;
   }
 
   .formula-box {
-    min-height: 82px !important;
-    padding: 0.9rem 0.85rem !important;
+    flex: 1 1 auto;
+    min-height: 116px !important;
+    max-height: 190px !important;
+    padding: 1.25rem 1rem !important;
+  }
+
+  .formula-display .katex {
+    font-size: clamp(1.48rem, 5.4vw, 2.5rem) !important;
   }
 
   #breakdownStrip { padding: 0.45rem 0.65rem !important; }

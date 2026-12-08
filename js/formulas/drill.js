@@ -232,27 +232,17 @@ window.FormulaDrill = (() => {
   function updateMeasureBadge(slide) {
     if (!measurePillEl || !measureLabelEl || !measureSwatchEl) return;
     const dark = document.documentElement.classList.contains('dark');
-    const m = slide.measure || (slide.category === '3d' ? 'volume' : 'area');
-    const labels = {
-      'area': 'Area',
-      'perimeter': 'Perimeter',
-      'length': 'Length',
-      'angle': 'Angle',
-      'volume': 'Volume',
-      'surface-area': 'Surface',
-      'lateral-area': 'Lateral'
+    const primaryTopic = Array.isArray(slide.topics) && slide.topics[0] ? slide.topics[0] : null;
+    const topicLabel = (primaryTopic && window.FormulaRegistry)
+      ? window.FormulaRegistry.getTopicLabel(primaryTopic)
+      : (slide.category === '3d' ? '3D Solids' : '2D Geometry');
+    const subColors = {
+      'math': dark ? '#E87452' : '#D45432',
+      'eng-econ': dark ? '#5AC18E' : '#2B7A57',
+      'eng-sciences': dark ? '#E6B14A' : '#B87B14'
     };
-    const colors = {
-      'area': dark ? '#E87452' : '#D45432',
-      'perimeter': dark ? '#EDEDED' : '#181818',
-      'length': dark ? '#E87452' : '#D45432',
-      'angle': dark ? '#E6B14A' : '#B87B14',
-      'volume': dark ? '#E87452' : '#D45432',
-      'surface-area': dark ? '#5AC18E' : '#2B7A57',
-      'lateral-area': dark ? '#5AC18E' : '#2B7A57'
-    };
-    measureLabelEl.textContent = labels[m] || 'Region';
-    measureSwatchEl.style.backgroundColor = colors[m] || (dark ? '#E87452' : '#D45432');
+    measureLabelEl.textContent = topicLabel;
+    measureSwatchEl.style.backgroundColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
   }
 
   function renderDiagram(slide) {
