@@ -535,7 +535,7 @@ window.ExtraSlides = (() => {
           <line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${cc}" stroke-width="3" stroke-linecap="round"/>
           <line x1="${cx}" y1="${cy}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${cR}" stroke-width="2.8" stroke-linecap="round"/>
           <circle cx="${cx}" cy="${cy}" r="4.2" fill="${cR}"/>
-          ${txt((cx + p2[0]) / 2 + 8, (cy + p2[1]) / 2 - 12, 'R', cR, 26)}
+          ${txt((cx + p2[0]) / 2 - 12, (cy + p2[1]) / 2 - 22, 'R', cR, 26)}
           ${txt((p2[0] + p3[0]) / 2, (p2[1] + p3[1]) / 2 + 30, 'a', ca, 26)}
           ${txt((p3[0] + p1[0]) / 2 - 24, (p3[1] + p1[1]) / 2 - 8, 'b', cb, 26)}
           ${txt((p1[0] + p2[0]) / 2 + 24, (p1[1] + p2[1]) / 2 - 8, 'c', cc, 26)}

@@ -496,7 +496,7 @@
         axes(104, 324, 74, 524, 72, 350, 'Periods n', 'Value') +
         curve(t => [t, Math.pow(0.72, t)], 0, 5, 50, sx, sy, p.accent, 3) +
         mono(94, sy(1) + 4, 'P', p.stroke, 13, 'end') +
-        mono(484, sy(Math.pow(0.72, 5)) - 14, 'F (decay @ i)', p.accent, 13, 'end')
+        mono(484, 218, 'F (decay @ i)', p.accent, 13, 'end')
       );
     },
 
@@ -622,7 +622,7 @@
       `<line x1="104" y1="114" x2="484" y2="286" stroke="${p.accent}" stroke-width="3"/>
        <circle cx="104" cy="114" r="5" fill="${p.stroke}"/><circle cx="484" cy="286" r="5" fill="${p.accent}"/>` +
       mono(94, 118, 'FC', p.stroke, 13, 'end') + mono(484, 268, 'SV (yr n)', p.accent, 12.5, 'end') +
-      mono(310, 178, 'Constant slope −D / yr', p.accent, 13)
+      mono(346, 148, 'Constant slope −D / yr', p.accent, 13)
     ),
 
     'econ-book-value': flowCard(['First Cost FC', 't = 0'], '− D_T', ['Book Value BV_m', 'At year m'], 'Remaining undepreciated value after m years', 'sage'),
@@ -633,7 +633,7 @@
         axes(104, 324, 74, 524, 72, 350, 'Year', 'BV') +
         curve(t => [t, 1 - 0.82 * (Math.pow(1.18, t) - 1) / (Math.pow(1.18, 5) - 1)], 0, 5, 50, sx, sy, p.sage, 3) +
         mono(94, sy(1) + 4, 'FC', p.stroke, 13, 'end') + mono(484, sy(0.18) - 18, 'SV', p.sage, 13, 'end') +
-        mono(356, 152, 'Sinking Fund Curve (interest i)', p.sage, 12.5)
+        mono(384, 122, 'Sinking Fund Curve (interest i)', p.sage, 12.5)
       );
     },
 

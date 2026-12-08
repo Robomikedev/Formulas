@@ -412,7 +412,7 @@
       arrow(404, 150, 492, 150, 'a', 2.6) +
       mono(154, 198, '1: P₁, v₁, z₁', p.stroke, 13) +
       mono(446, 112, '2: P₂, v₂, z₂', p.stroke, 13) +
-      mono(300, 232, '+ Head Loss H_L', p.accent, 13) +
+      mono(346, 268, '+ Head Loss H_L', p.accent, 13) +
       mono(520, 308, 'Datum (z = 0)', p.muted, 12, 'end') +
       mono(300, 376, 'Total Energy Head conserved from section 1 to section 2', p.muted, 12)
     ),

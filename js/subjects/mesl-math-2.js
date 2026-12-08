@@ -764,15 +764,15 @@
        <line x1="256" y1="136" x2="310" y2="207" stroke="${p.accent}" stroke-width="3"/>
        <circle cx="256" cy="136" r="6" fill="${p.accent}"/>` +
       mono(242, 122, 'P₁(x₁, y₁)', p.accent, 13.5, 'end') + math(306, 164, 'd', p.accent, 22) +
-      mono(444, 164, 'Ax + By + C = 0', p.muted, 12.5)
+      mono(438, 224, 'Ax + By + C = 0', p.muted, 12.5)
     ),
 
     'ag-parallel-lines': (p, { wrap, math, mono }) => wrap(
       `<line x1="96" y1="274" x2="466" y2="96" stroke="${p.stroke}" stroke-width="2.8"/>
        <line x1="134" y1="336" x2="504" y2="158" stroke="${p.sage}" stroke-width="2.8"/>
        <line x1="280" y1="186" x2="310" y2="251" stroke="${p.accent}" stroke-width="3"/>` +
-      mono(452, 88, 'Line 1 (C₁)', p.stroke, 12.5) + mono(488, 184, 'Line 2 (C₂)', p.sage, 12.5) +
-      math(314, 218, 'd∥', p.accent, 20)
+      mono(452, 88, 'Line 1 (C₁)', p.stroke, 12.5) + mono(476, 224, 'Line 2 (C₂)', p.sage, 12.5) +
+      math(328, 226, 'd∥', p.accent, 20)
     ),
 
     'ag-angle-lines': (p, { wrap, math, mono }) => wrap(
@@ -887,7 +887,7 @@
          <line x1="112" y1="56" x2="488" y2="352" stroke="${p.accent}" stroke-width="2.8" stroke-dasharray="7 5"/>` +
         curve(t => [a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
         curve(t => [-a * Math.cosh(t), b * Math.sinh(t)], -1.4, 1.4, 40, x => ox + x, y => oy - y, p.muted, 2.2) +
-        mono(444, 114, 'Asymptotes ±b/a', p.accent, 12.5) +
+        mono(300, 86, 'Asymptotes ±b/a', p.accent, 13) +
         mono(300, 386, '+ : rising slope (+b/a)  ·  − : falling (−b/a)', p.muted, 12)
       );
     },
@@ -969,7 +969,7 @@
         axes(260, 316, 82, 518, 68, 348) +
         curve(x => [x, Math.exp(x * 0.7)], -2.2, 2.3, 50, sx, sy, p.accent, 3) +
         `<circle cx="${sx(0)}" cy="${sy(1)}" r="5.5" fill="${p.sage}"/>` +
-        mono(418, 124, 'y = eᵘ (slope = height)', p.accent, 13.5)
+        mono(204, 124, 'y = eᵘ (slope = height)', p.accent, 13)
       );
     },
 
@@ -996,7 +996,7 @@
         curve(x => [x, 0.55 * x * x + 1], 0.2, 3.8, 44, sx, sy, p.stroke, 2.8) +
         `<line x1="176" y1="312" x2="438" y2="122" stroke="${p.accent}" stroke-width="3"/>
          <circle cx="${sx(2.2).toFixed(1)}" cy="${sy(3.662).toFixed(1)}" r="6" fill="${p.accent}"/>` +
-        mono(444, 114, 'Tangent (m)', p.accent, 13, 'start') + mono(276, 224, '(h, k)', p.stroke, 13, 'end')
+        mono(442, 174, 'Tangent (m)', p.accent, 13, 'start') + mono(276, 224, '(h, k)', p.stroke, 13, 'end')
       );
     },
 
@@ -1032,7 +1032,7 @@
         curve(x => [x, x ** 3], -1.65, 0, 30, sx, sy, p.sage, 3) +
         curve(x => [x, x ** 3], 0, 1.65, 30, sx, sy, p.accent, 3) +
         `<circle cx="300" cy="206" r="7.5" fill="${p.ochre}"/>` +
-        mono(356, 194, 'Inflection (y″ = 0)', p.ochre, 13, 'start')
+        mono(332, 248, 'Inflection (y″ = 0)', p.ochre, 13, 'start')
       );
     },
 

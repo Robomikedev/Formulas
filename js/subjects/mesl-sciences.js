@@ -583,7 +583,7 @@
       arrow(136, 304, 432, 304, 'k', 2.8) + arrow(136, 304, 136, 126, 's', 2.8) + arrow(136, 304, 432, 126, 'a', 3.4) +
       `<line x1="432" y1="304" x2="432" y2="126" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>
        <line x1="136" y1="126" x2="432" y2="126" stroke="${p.muted}" stroke-width="1.6" stroke-dasharray="5 5"/>` +
-      mono(284, 332, 'ΣF_x', p.stroke, 14) + mono(122, 218, 'ΣF_y', p.sage, 14, 'end') + mono(300, 196, 'Resultant R', p.accent, 15)
+      mono(284, 332, 'ΣF_x', p.stroke, 14) + mono(122, 218, 'ΣF_y', p.sage, 14, 'end') + mono(244, 178, 'Resultant R', p.accent, 14.5)
     ),
 
     'sci-friction-block': (p, { wrap, arrow, mono }) => wrap(
@@ -774,7 +774,7 @@
       `<line x1="156" y1="274" x2="456" y2="114" stroke="${p.accent}" stroke-width="3.2"/>
        <circle cx="156" cy="274" r="5" fill="${p.stroke}"/><circle cx="456" cy="114" r="5.5" fill="${p.accent}"/>` +
       mono(144, 278, 't₁', p.stroke, 14, 'end') + mono(468, 118, 't₂', p.accent, 14, 'start') +
-      mono(300, 228, 'Sensible Heat (m · c_p · Δt)', p.accent, 13)
+      mono(374, 256, 'Sensible Heat (m · c_p · Δt)', p.accent, 13)
     ),
 
     'sci-latent-heat': (p, { wrap, axes, mono }) => wrap(

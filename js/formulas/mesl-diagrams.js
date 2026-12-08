@@ -90,6 +90,169 @@ window.MeslDiagrams = (() => {
     };
   }
 
+  function resolveSvgCollisions(inner, p) {
+    const attr = (tag, name) => {
+      const m = tag.match(new RegExp(`\\b${name}="([^"]+)"`));
+      return m ? m[1] : null;
+    };
+    const segHitsBox = (x1, y1, x2, y2, bx1, by1, bx2, by2) => {
+      if (Math.max(x1, x2) < bx1 || Math.min(x1, x2) > bx2 || Math.max(y1, y2) < by1 || Math.min(y1, y2) > by2) return false;
+      const dx = x2 - x1, dy = y2 - y1;
+      let t0 = 0, t1 = 1;
+      for (const [pp, qq] of [[-dx, x1 - bx1], [dx, bx2 - x1], [-dy, y1 - by1], [dy, by2 - y1]]) {
+        if (pp === 0) { if (qq < 0) return false; }
+        else {
+          const r = qq / pp;
+          if (pp < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+          else { if (r < t0) return false; if (r < t1) t1 = r; }
+        }
+      }
+      return t0 <= t1;
+    };
+
+    // Collect compact box/pill rects & small node circles (labels inside them are intentionally anchored)
+    const shields = [];
+    for (const m of inner.matchAll(/<rect\b([^>]*)\/?>/g)) {
+      const a = m[1], fill = attr(a, 'fill') || '';
+      if (fill === 'none' || fill.startsWith('url(')) continue;
+      const x = parseFloat(attr(a, 'x') || '0'), y = parseFloat(attr(a, 'y') || '0');
+      const w = parseFloat(attr(a, 'width') || '0'), h = parseFloat(attr(a, 'height') || '0');
+      if (w > 20 && h > 16 && w <= 310 && h <= 115) shields.push({ kind: 'r', x1: x, y1: y, x2: x + w, y2: y + h });
+    }
+    for (const m of inner.matchAll(/<circle\b([^>]*)\/?>/g)) {
+      const a = m[1], r = parseFloat(attr(a, 'r') || '0');
+      if (r >= 10 && r <= 34) {
+        shields.push({ kind: 'c', cx: parseFloat(attr(a, 'cx') || '0'), cy: parseFloat(attr(a, 'cy') || '0'), r });
+      }
+    }
+
+    // Collect stroked line, polyline, and path curve/arc segments
+    const segs = [];
+    for (const m of inner.matchAll(/<line\b([^>]*)\/?>/g)) {
+      const a = m[1];
+      segs.push({
+        x1: parseFloat(attr(a, 'x1') || '0'), y1: parseFloat(attr(a, 'y1') || '0'),
+        x2: parseFloat(attr(a, 'x2') || '0'), y2: parseFloat(attr(a, 'y2') || '0'),
+        isArrow: a.includes('marker-end=')
+      });
+    }
+    for (const m of inner.matchAll(/<polyline\b([^>]*)\/?>/g)) {
+      const pts = (attr(m[1], 'points') || '').trim().split(/\s+/).map(q => q.split(',').map(Number));
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i].length === 2 && pts[i - 1].length === 2) {
+          segs.push({ x1: pts[i - 1][0], y1: pts[i - 1][1], x2: pts[i][0], y2: pts[i][1], isArrow: false });
+        }
+      }
+    }
+    for (const m of inner.matchAll(/<path\b([^>]*)\/?>/g)) {
+      const a = m[1], d = attr(a, 'd') || '', stroke = attr(a, 'stroke') || 'none';
+      if (stroke === 'none') continue;
+      // Linear M/L segments
+      const lin = [...d.matchAll(/[ML]\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)/g)].map(q => [parseFloat(q[1]), parseFloat(q[2])]);
+      for (let i = 1; i < lin.length; i++) {
+        segs.push({ x1: lin[i - 1][0], y1: lin[i - 1][1], x2: lin[i][0], y2: lin[i][1], isArrow: false });
+      }
+      // Quadratic Bezier Q arcs (e.g. cashFlow arcs)
+      const qm = d.match(/M\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)\s*Q\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)/);
+      if (qm) {
+        const [, x0, y0, cx, cy, x2, y2] = qm.map(Number);
+        let px = x0, py = y0;
+        for (let k = 1; k <= 14; k++) {
+          const t = k / 14, u = 1 - t;
+          const nx = u * u * x0 + 2 * u * t * cx + t * t * x2;
+          const ny = u * u * y0 + 2 * u * t * cy + t * t * y2;
+          segs.push({ x1: px, y1: py, x2: nx, y2: ny, isArrow: k === 14 && a.includes('marker-end=') });
+          px = nx; py = ny;
+        }
+      }
+    }
+
+    // Parse all <text> tokens
+    const items = [];
+    for (const m of inner.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1];
+      const plain = m[2].replace(/&theta;/g, 'θ').replace(/&deg;/g, '°').replace(/<[^>]+>/g, '').trim();
+      const x = parseFloat(attr(attrs, 'x') || '0'), y = parseFloat(attr(attrs, 'y') || '0');
+      const fsPx = parseFloat(attr(attrs, 'font-size') || '14'), anc = attr(attrs, 'text-anchor') || 'start';
+      const w = Math.max(fsPx * 0.6, plain.length * fsPx * 0.56), h = fsPx * 0.94;
+      const boxOf = (cx, cy) => {
+        let x1 = cx, x2 = cx + w;
+        if (anc === 'middle') { x1 = cx - w / 2; x2 = cx + w / 2; }
+        else if (anc === 'end') { x1 = cx - w; x2 = cx; }
+        return { x1, y1: cy - h * 0.85, x2, y2: cy + h * 0.15 };
+      };
+      const b = boxOf(x, y);
+      const midX = (b.x1 + b.x2) / 2, midY = (b.y1 + b.y2) / 2;
+      const shielded = shields.some(s => s.kind === 'r'
+        ? (midX >= s.x1 && midX <= s.x2 && midY >= s.y1 && midY <= s.y2)
+        : (Math.hypot(midX - s.cx, midY - s.cy) <= s.r));
+      items.push({ index: m.index, raw: m[0], attrs, body: m[2], plain, x, y, nx: x, ny: y, anc, w, h, b, boxOf, shielded, needsChip: false });
+    }
+
+    const hitsAt = (it, candBox, selfIdx) => {
+      if (candBox.x1 < 6 || candBox.x2 > 594 || candBox.y1 < 10 || candBox.y2 > 412) return 999;
+      if (candBox.x1 < 188 && candBox.y1 < 44) return 999;
+      let count = 0;
+      const pad = 3.5;
+      for (const s of segs) {
+        if (segHitsBox(s.x1, s.y1, s.x2, s.y2, candBox.x1 - pad, candBox.y1 - pad, candBox.x2 + pad, candBox.y2 + pad)) count++;
+        if (s.isArrow && s.x2 >= candBox.x1 - 7 && s.x2 <= candBox.x2 + 7 && s.y2 >= candBox.y1 - 7 && s.y2 <= candBox.y2 + 7) count += 2;
+      }
+      for (let j = 0; j < items.length; j++) {
+        if (j === selfIdx) continue;
+        const o = items[j].b;
+        if (Math.min(candBox.x2, o.x2) - Math.max(candBox.x1, o.x1) > -2 && Math.min(candBox.y2, o.y2) - Math.max(candBox.y1, o.y1) > -2) count += 3;
+      }
+      return count;
+    };
+
+    const DIRS = [
+      [0, -1], [0, 1], [-1, 0], [1, 0],
+      [0.707, -0.707], [-0.707, -0.707], [0.707, 0.707], [-0.707, 0.707],
+      [0.38, -0.92], [-0.38, -0.92], [0.92, -0.38], [-0.92, -0.38],
+      [0.38, 0.92], [-0.38, 0.92], [0.92, 0.38], [-0.92, 0.38]
+    ];
+    const RADII = [8, 14, 20, 26, 34, 44, 54];
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (!it.plain || it.shielded) continue;
+      if (hitsAt(it, it.b, i) === 0) continue;
+
+      let solved = false;
+      for (const r of RADII) {
+        for (const [dx, dy] of DIRS) {
+          const cx = Math.round(it.x + dx * r), cy = Math.round(it.y + dy * r);
+          const cb = it.boxOf(cx, cy);
+          if (hitsAt(it, cb, i) === 0) {
+            it.nx = cx; it.ny = cy; it.b = cb; solved = true;
+            break;
+          }
+        }
+        if (solved) break;
+      }
+      if (!solved) it.needsChip = true;
+    }
+
+    // Rebuild inner string from end to start preserving exact order
+    let out = inner;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      if (it.nx === it.x && it.ny === it.y && !it.needsChip) continue;
+      const updAttrs = it.attrs
+        .replace(/\bx="[^"]+"/, `x="${it.nx}"`)
+        .replace(/\by="[^"]+"/, `y="${it.ny}"`);
+      let rep = `<text${updAttrs}>${it.body}</text>`;
+      if (it.needsChip) {
+        const px = (it.b.x1 - 5).toFixed(1), py = (it.b.y1 - 3).toFixed(1);
+        const pw = (it.b.x2 - it.b.x1 + 10).toFixed(1), ph = (it.b.y2 - it.b.y1 + 6).toFixed(1);
+        rep = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5" fill="${p.surface}" stroke="${p.grid}" stroke-width="1.2"/>` + rep;
+      }
+      out = out.slice(0, it.index) + rep + out.slice(it.index + it.raw.length);
+    }
+    return out;
+  }
+
   function makeHelpers(id, p) {
     const hid = `mHatch-${id}`;
     const wrap = (inner) => `
@@ -109,7 +272,7 @@ window.MeslDiagrams = (() => {
             <path d="M 1 1 L 9 5 L 1 9 z" fill="${p.stroke}"/>
           </marker>
         </defs>
-        ${inner}
+        ${resolveSvgCollisions(inner, p)}
       </svg>`;
 
     const SUP_MAP = {

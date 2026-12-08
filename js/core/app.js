@@ -649,7 +649,7 @@ function get2DSVG(id) {
         <line x1="280" y1="210" x2="362" y2="210" stroke="${cr}" stroke-width="3" stroke-linecap="round"/>
         <line x1="280" y1="210" x2="174" y2="104" stroke="${cR}" stroke-width="3" stroke-linecap="round"/>
         ${txt(321, 198, 'r', cr, 26)}
-        ${txt(214, 166, 'R', cR, 28)}
+        ${txt(218, 114, 'R', cR, 28)}
       `);
     }
 

@@ -117,7 +117,7 @@
        <path d="M 264,137 A 54,54 0 0 0 294,121" fill="none" stroke="${p.sage}" stroke-width="2.4"/>` +
       math(254, 68, 'A', p.stroke, 21) + math(98, 326, 'B', p.stroke, 21) + math(504, 326, 'C', p.stroke, 21) +
       math(164, 194, 'c', p.stroke, 21) + math(392, 192, 'b', p.stroke, 21) +
-      math(262, 232, 'h_A', p.accent, 20) +
+      math(244, 232, 'h_A', p.accent, 20) +
       math(300, 348, 'a', p.stroke, 21) +
       mono(300, 384, 'Interior angle bisector h_A from vertex A', p.muted, 12)
     ),

@@ -1163,7 +1163,7 @@
     'alg-var-direct': (p, { wrap, axes, curve, mono }) => wrap(
       axes(112, 316, 82, 514, 72, 344, 'y', 'x') +
       curve(t => [t, t * 0.9], 0, 4.2, 20, x => 112 + x * 88, y => 316 - y * 54, p.sage, 3) +
-      mono(444, 122, 'Linear slope k', p.sage, 14) +
+      mono(278, 134, 'Linear slope k', p.sage, 14) +
       mono(300, 374, 'Direct Variation: x scales linearly with y', p.muted, 12)
     ),
 
@@ -1489,7 +1489,7 @@
          <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${p.accent}" stroke-width="2.8"/>
          <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${cy}" stroke="${p.sage}" stroke-width="2.6"/>
          <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${cy}" stroke="${p.ochre}" stroke-width="2.6"/>` +
-        math(336, 166, '1', p.accent, 19) + mono(px + 12, (cy + py) / 2, 'sin θ', p.sage, 12.5, 'start') +
+        math(332, 152, '1', p.accent, 19) + mono(px + 12, (cy + py) / 2, 'sin θ', p.sage, 12.5, 'start') +
         mono((cx + px) / 2, cy + 20, 'cos θ', p.ochre, 12.5)
       );
     },
