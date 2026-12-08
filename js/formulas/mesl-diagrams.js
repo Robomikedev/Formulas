@@ -152,33 +152,14 @@ window.MeslDiagrams = (() => {
       .replace(/[\^_{}()]/g, '')
       .length;
 
-    const looksLikeMath = (raw) => {
-      const s = String(raw ?? '').trim();
-      if (!s) return false;
-      if (/[\^_√∫∂ΣΔπθωαφ]|d\/dx|d\/dt|sin|cos|tan|sec|cot|csc|ln|log/.test(s)) return true;
-      if (/^[a-zA-Z0-9\s+\-−×·/=<>≤≥|()ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉ₙₘᵢⱼₓᵧ]+$/.test(s) && s.length <= 22 && !/^[A-Z][a-z]{3,}/.test(s)) {
-        return true;
-      }
-      return false;
-    };
+    const txt = (x, y, text, color = p.stroke, size = 14.5, anchor = 'middle', weight = 700) =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif">${formatSvgMath(text)}</text>`;
 
-    const halo = `paint-order="stroke" stroke="${p.surface}" stroke-width="4" stroke-linejoin="round"`;
+    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatSvgMath(text)}</text>`;
 
-    const txt = (x, y, text, color = p.stroke, size = 15, anchor = 'middle', weight = 700) => {
-      const formatted = formatSvgMath(text);
-      const isMath = looksLikeMath(text);
-      const family = isMath ? '"STIX Two Text", "Cambria Math", Georgia, serif' : 'Space Grotesk, sans-serif';
-      const fSize = isMath ? Math.round(size * 1.14) : size;
-      return `<text x="${x}" y="${y}" fill="${color}" font-size="${fSize}" font-weight="${weight}" text-anchor="${anchor}" font-family='${family}' ${halo}>${formatted}</text>`;
-    };
-
-    const mono = (x, y, text, color = p.muted, size = 12.5, anchor = 'middle', weight = 700) => {
-      const formatted = formatSvgMath(text);
-      return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" ${halo}>${formatted}</text>`;
-    };
-
-    const math = (x, y, text, color = p.stroke, size = 21, anchor = 'middle') =>
-      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" class="svg-label" ${halo}>${formatSvgMath(text)}</text>`;
+    const math = (x, y, text, color = p.stroke, size = 18, anchor = 'middle') =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${Math.round(size * 0.88)}" font-weight="700" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${formatSvgMath(text)}</text>`;
 
     const box = (x, y, w, h, label, opts = {}) => {
       const sz = opts.size || 14;

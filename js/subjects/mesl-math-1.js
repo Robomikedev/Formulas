@@ -894,21 +894,24 @@
       pill(300, 336, 'Every digit in mantissa a is significant', { size: 12, h: 30 })
     ),
 
-    'alg-diff-squares': (p, { hid, wrap, mono, math }) => wrap(
-      `<rect x="150" y="76" width="240" height="240" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4"/>
-       <rect x="300" y="76" width="90" height="90" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2" stroke-dasharray="6 4"/>` +
-      math(270, 344, 'x', p.stroke, 22) + math(130, 200, 'x', p.stroke, 22) + math(345, 126, 'y', p.accent, 20) +
-      mono(225, 250, 'x² − y²', p.accent, 15) + mono(475, 196, 'Cut y × y', p.muted, 12.5)
+    'alg-diff-squares': (p, { hid, wrap, mono }) => wrap(
+      `<rect x="160" y="88" width="240" height="240" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.4"/>
+       <rect x="310" y="88" width="90" height="90" fill="${p.surface}" stroke="${p.accent}" stroke-width="2.2" stroke-dasharray="6 4"/>` +
+      mono(280, 356, 'x', p.stroke, 16) + mono(136, 214, 'x', p.stroke, 16) +
+      mono(355, 74, 'y', p.accent, 15) + mono(418, 138, 'y', p.accent, 15) +
+      mono(355, 138, 'y²', p.accent, 15) + mono(240, 258, 'x² − y²', p.accent, 16)
     ),
 
-    'alg-perfect-square': (p, { hid, wrap, mono, math }) => wrap(
-      `<rect x="176" y="76" width="156" height="156" fill="url(#${hid})" stroke="${p.stroke}" stroke-width="2.2"/>
+    'alg-perfect-square': (p, { hid, wrap, mono }) => wrap(
+      `<rect x="176" y="76" width="156" height="156" fill="url(#${hid})" stroke="${p.accent}" stroke-width="2"/>
        <rect x="332" y="76" width="92" height="156" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2"/>
        <rect x="176" y="232" width="156" height="92" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2"/>
-       <rect x="332" y="232" width="92" height="92" fill="${p.ochreSoft}" stroke="${p.ochre}" stroke-width="2"/>` +
-      math(254, 162, 'x²', p.accent, 21) + math(378, 286, 'y²', p.ochre, 20) +
+       <rect x="332" y="232" width="92" height="92" fill="${p.ochreSoft}" stroke="${p.ochre}" stroke-width="2"/>
+       <rect x="176" y="76" width="248" height="248" fill="none" stroke="${p.stroke}" stroke-width="2.2"/>` +
+      mono(254, 160, 'x²', p.accent, 18) + mono(378, 284, 'y²', p.ochre, 17) +
       mono(378, 158, 'xy', p.sage, 15) + mono(254, 282, 'xy', p.sage, 15) +
-      mono(254, 354, 'x', p.stroke, 15) + mono(378, 354, 'y', p.ochre, 15)
+      mono(254, 354, 'x', p.stroke, 15) + mono(378, 354, 'y', p.ochre, 15) +
+      mono(154, 158, 'x', p.stroke, 15) + mono(154, 282, 'y', p.ochre, 15)
     ),
 
     'alg-factoring-cubes': flowCard(['x³ ± y³', 'Two cubes'], 'factors', ['(Linear)(Quad)', 'SOAP signs'], 'Sum or difference of two cubes'),
@@ -919,6 +922,7 @@
        <line x1="286" y1="132" x2="286" y2="292" stroke="${p.accent}" stroke-width="1.8" stroke-dasharray="5 4"/>
        <line x1="180" y1="238" x2="340" y2="238" stroke="${p.accent}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
       mono(232, 318, 'x', p.stroke, 15) + mono(314, 318, 'y', p.accent, 15) +
+      mono(158, 190, 'x', p.stroke, 15) + mono(158, 268, 'y', p.accent, 15) +
       box(442, 164, 122, 74, 'Pascal Row 3', { sub: '1 · 3 · 3 · 1', border: p.accent, color: p.accent })
     ),
 
