@@ -1593,3 +1593,55 @@ html.dark .calc-key.is-exec {
   padding: 0.6rem 0.85rem;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
+
+
+/* ==================== BALATRO VECTOR FIRE STREAK ==================== */
+.streak-fire-hud-row {
+  padding-top: 28px !important;
+  overflow: visible !important;
+}
+
+.streak-fire-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  z-index: 6;
+}
+
+.streak-fire-canvas {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.streak-fire-box {
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.streak-fire-box #drillStreak {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+@keyframes streakHitShake {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  14%  { transform: translate3d(calc(var(--sx, 1.5px) * -1), calc(var(--sy, 0.8px) * -1), 0) rotate(calc(var(--sr, 0.8deg) * -1)) scale(var(--ss, 1.02)); }
+  30%  { transform: translate3d(var(--sx, 1.5px), calc(var(--sy, 0.8px) * 0.65), 0) rotate(var(--sr, 0.8deg)) scale(var(--ss, 1.02)); }
+  48%  { transform: translate3d(calc(var(--sx, 1.5px) * -0.8), var(--sy, 0.8px), 0) rotate(calc(var(--sr, 0.8deg) * -0.75)) scale(1.012); }
+  66%  { transform: translate3d(calc(var(--sx, 1.5px) * 0.55), calc(var(--sy, 0.8px) * -0.45), 0) rotate(calc(var(--sr, 0.8deg) * 0.5)) scale(1.006); }
+  84%  { transform: translate3d(calc(var(--sx, 1.5px) * -0.2), 0, 0) rotate(calc(var(--sr, 0.8deg) * -0.18)) scale(1); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+.streak-hit-shake {
+  animation: streakHitShake var(--sd, 260ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
