@@ -67,7 +67,7 @@ window.FormulaDrill = (() => {
   let initialized = false;
 
   // DOM refs
-  let progressEl, streakEl, scoreEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
+  let hudEl, progressEl, streakEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
   let doneAccEl, doneStreakEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
 
@@ -82,9 +82,9 @@ window.FormulaDrill = (() => {
 
   function initDom() {
     if (initialized) return;
+    hudEl = document.querySelector('#drillStage .drill-hud');
     progressEl = document.getElementById('drillProgress');
     streakEl = document.getElementById('drillStreak');
-    scoreEl = document.getElementById('drillScore');
     modeBadgeEl = document.getElementById('drillModeBadge');
     svgEl = document.getElementById('drillSvg');
     canvasWrapEl = document.getElementById('drillCanvasWrap');
@@ -137,7 +137,6 @@ window.FormulaDrill = (() => {
     if (window.katex && typeof window.katex.render === 'function') {
       try {
         window.katex.render(tex, el, { displayMode, throwOnError: false });
-        if (slideId && window.VarColors) window.VarColors.colorizeFormula(el, slideId);
         return;
       } catch (e) {}
     }
@@ -225,9 +224,6 @@ window.FormulaDrill = (() => {
     if (progressEl) progressEl.textContent = `${Math.min(idx + 1, deck.length)} / ${deck.length}`;
     if (streakEl) streakEl.textContent = String(streak);
     StreakFire.update(streakEl, streak);
-    const answered = correctCount + wrongCount;
-    const pct = answered > 0 ? Math.round((correctCount / answered) * 100) : 100;
-    if (scoreEl) scoreEl.textContent = `${pct}%`;
   }
 
 
@@ -598,7 +594,7 @@ window.FormulaDrill = (() => {
       lastTime = now;
       const t = now * 0.001;
 
-      const dv = document.getElementById('drillView');
+      const dv = document.getElementById('drillStage');
       const hidden = !boxEl || !boxEl.isConnected || !wrap || (dv && dv.classList.contains('hidden')) || boxEl.offsetParent === null;
       if (hidden) {
         hidePortal();
@@ -871,6 +867,22 @@ window.FormulaDrill = (() => {
           updateBoxStyle(0, 0, 0, { active: false, x: 0, y: 0, rotRad: 0, rotDeg: 0, scale: 1 });
           hidePortal();
         }
+      },
+      hideNow() {
+        lastStreak = 0;
+        targetLevel = 0;
+        smoothOn = 0;
+        smoothProg = 0;
+        smoothColorT = 0;
+        sparks = [];
+        shakeElapsed = 99;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        updateBoxStyle(0, 0, 0, { active: false, x: 0, y: 0, rotRad: 0, rotDeg: 0, scale: 1 });
+        hidePortal();
       }
     };
   })();
@@ -912,6 +924,7 @@ window.FormulaDrill = (() => {
   function renderQuestion() {
     clearTimeout(autoTimer);
     locked = false;
+    if (hudEl) hudEl.classList.remove('hidden');
     if (nextBtnEl) nextBtnEl.classList.add('hidden');
     if (doneCardEl) doneCardEl.classList.add('hidden');
     if (activeGridEl) activeGridEl.classList.remove('hidden');
@@ -1009,7 +1022,9 @@ window.FormulaDrill = (() => {
 
   function showDone() {
     clearTimeout(autoTimer);
+    StreakFire.hideNow();
     if (window.AppBridge) window.AppBridge.Engine3D.stop();
+    if (hudEl) hudEl.classList.add('hidden');
     if (activeGridEl) activeGridEl.classList.add('hidden');
     if (doneCardEl) doneCardEl.classList.remove('hidden');
 
@@ -1027,6 +1042,7 @@ window.FormulaDrill = (() => {
   function start(slides, kind = null) {
     initDom();
     clearTimeout(autoTimer);
+    StreakFire.hideNow();
     if (kind === 'mix' || kind === 'match' || kind === 'blank') {
       drillKind = kind;
     }
@@ -1042,6 +1058,7 @@ window.FormulaDrill = (() => {
 
   function stop() {
     clearTimeout(autoTimer);
+    StreakFire.hideNow();
     activeQuestion = null;
   }
 

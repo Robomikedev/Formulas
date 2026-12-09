@@ -86,6 +86,9 @@ html.dark {
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+*:not(.streak-fire-box) {
   box-shadow: none !important;
 }
 
@@ -1475,12 +1478,6 @@ body[data-screen="problems"] #installBtn {
   text-align: left;
 }
 
-.prob-given-strip {
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-}
 
 .prob-step-num {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;

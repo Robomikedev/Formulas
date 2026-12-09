@@ -1799,8 +1799,6 @@ const FORMULA_TO_PROB_TOPICS = {
   'sci-fluids-shop': ['Thermo & Fluids']
 };
 
-const SUBJECT_TO_PROB_TOPICS = {};
-
 function getMatchingProblems(scope = 'selected') {
   if (!window.FormulaRegistry) return [];
   let topicFilter = null;
@@ -1812,11 +1810,9 @@ function getMatchingProblems(scope = 'selected') {
       else mapped.add(t);
     });
     topicFilter = [...mapped];
-  } else if (SUBJECT_TO_PROB_TOPICS[activeSubject]) {
-    topicFilter = SUBJECT_TO_PROB_TOPICS[activeSubject];
   }
   return window.FormulaRegistry.getProblems({
-    subjectId: 'all',
+    subjectId: activeSubject,
     topics: topicFilter
   });
 }
@@ -1851,7 +1847,7 @@ function loadProblemSets() {
             return {
               id: s.id,
               name: String(s.name || 'Exam Set'),
-              subject: s.subject || 'math',
+              subject: (s.subject === 'eng-econ' || s.subject === 'eng-sciences' || !s.subject) ? 'math' : s.subject,
               mode: s.mode === 'practice' ? 'practice' : 'quiz',
               ids: cleanIds,
               answers: cleanAns,
@@ -2293,8 +2289,8 @@ function buildHomeGrid() {
   });
 }
 
-function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic) {
-  const all = getAllSubjectProblems('all');
+function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic, subject = homeProbSubject) {
+  const all = getAllSubjectProblems(subject);
   return all.filter(p => {
     const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
     if (type === 'computational' && isElement) return false;
@@ -2308,7 +2304,7 @@ function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic) {
 
 function renderCreateSetModal() {
   if (!createSetModal) return;
-  const allProbs = getAllSubjectProblems('all');
+  const allProbs = getAllSubjectProblems(homeProbSubject);
 
   if (setTopicSelect) {
     const topicSet = new Set();
@@ -2387,7 +2383,7 @@ function submitCreateSet() {
   const newSet = {
     id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     name,
-    subject: activeSubject,
+    subject: homeProbSubject,
     mode: draftSetMode,
     ids: picked.map(p => p.id),
     answers: {},
@@ -2532,7 +2528,7 @@ function renderHomeProblemsPane() {
     homeProbSetsSection.classList.toggle('hidden', showList);
   }
   if (!showList && homeProbSetsList) {
-    const subSets = problemSets.slice();
+    const subSets = problemSets.filter(s => (s.subject || 'math') === homeProbSubject);
     if (subSets.length === 0) {
       homeProbSetsList.classList.add('hidden');
       homeProbSetsList.innerHTML = '';
@@ -2967,14 +2963,12 @@ function renderMath(slide) {
         displayMode: true,
         throwOnError: false
       });
-      if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
       applyFormulaSpotlight(formulaOutput, slide);
       fitAllMath();
       return;
     } catch (err) {}
   }
   formulaOutput.innerHTML = `<div class="math-fallback">${slide.fallbackHtml}</div>`;
-  if (window.VarColors) window.VarColors.colorizeFormula(formulaOutput, slide.id);
   fitAllMath();
 }
 
@@ -3001,7 +2995,6 @@ function renderBreakdown(slide) {
         displayMode: true,
         throwOnError: false
       });
-      if (window.VarColors) window.VarColors.colorizeFormula(breakdownOutput, slide.id);
       fitAllMath();
       return;
     } catch (e) {}
@@ -3114,10 +3107,9 @@ function renderLegend(slide) {
       const keys = parseLegendKeys(sym);
       const isActive = hasSpot && keys.length > 0 && keys.some(k => spotlightVars.has(k));
       const isDim = hasSpot && keys.length > 0 && !isActive;
-      const formatted = window.VarColors ? window.VarColors.formatLegendSymbol(sym, slide.id) : sym;
       return `
         <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-1.5 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
-          <span class="font-math italic font-semibold text-base nb-accent shrink-0">${formatted}</span>
+          <span class="font-math italic font-semibold text-base nb-accent shrink-0">${sym}</span>
           <span class="nb-muted leading-snug">= ${String(desc).replace(/\s+\|\s+/g, '<br>')}</span>
         </div>
       `;
@@ -3673,7 +3665,7 @@ function renderOverviewContent() {
               ? window.FormulaRegistry.getTopicLabel(item.topics[0])
               : '2D');
           const legendHtml = (item.legend || []).map(([sym, desc]) =>
-            `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${desc}</span></span>`
+            `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${String(desc).replace(/\s+\|\s+/g, '<br>')}</span></span>`
           ).join('');
 
           return `
