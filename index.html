@@ -104,13 +104,31 @@
         <!-- ==================== FORMULAS SECTION ==================== -->
         <div id="homeFormulasPane" class="space-y-4">
           <div id="homeSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
-          <div id="homeQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
-          <div class="space-y-4">
-            <div id="homeSelectedBar" class="home-status-bar">
-              <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
-              <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
+
+          <!-- Global Formula Search -->
+          <div class="relative">
+            <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="homeFormulaSearch" type="search" placeholder="Search formulas, topics, or variables..." autocomplete="off" class="nb-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
+          </div>
+
+          <div id="homeFormulaBrowseWrap" class="space-y-4">
+            <div id="homeQuickRow" class="hidden flex items-center gap-2 overflow-x-auto pb-0.5"></div>
+            <div class="space-y-4">
+              <div id="homeSelectedBar" class="home-status-bar">
+                <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
+                <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
+              </div>
+              <div id="homeTopicGroups" class="space-y-4"></div>
             </div>
-            <div id="homeTopicGroups" class="space-y-4"></div>
+          </div>
+
+          <!-- Formula Search Results List -->
+          <div id="homeFormulaSearchWrap" class="hidden space-y-2.5">
+            <div id="homeFormulaSearchHeader" class="flex items-center justify-between gap-2"></div>
+            <div id="homeFormulaSearchList" class="space-y-2 pb-2"></div>
           </div>
         </div>
 

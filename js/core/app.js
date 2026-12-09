@@ -130,6 +130,8 @@ let homeMode = 'view';      // 'view' | 'recall' | 'drill'
 let homeDrillKind = 'mix';  // 'mix' | 'match' | 'blank'
 let homeSelectedTopics = [];
 let homeShuffle = false;
+let homeFormulaQuery = '';
+let homeStateReady = false;
 let lastSavedSession = null;
 
 // Home Problems & Elements State
@@ -331,6 +333,11 @@ const homeBackBtn = document.getElementById('homeBackBtn');
 const homeBrandBtn = document.getElementById('homeBrandBtn');
 const homeBrandTitle = document.getElementById('homeBrandTitle');
 const homeSubjectChips = document.getElementById('homeSubjectChips');
+const homeFormulaSearch = document.getElementById('homeFormulaSearch');
+const homeFormulaBrowseWrap = document.getElementById('homeFormulaBrowseWrap');
+const homeFormulaSearchWrap = document.getElementById('homeFormulaSearchWrap');
+const homeFormulaSearchHeader = document.getElementById('homeFormulaSearchHeader');
+const homeFormulaSearchList = document.getElementById('homeFormulaSearchList');
 const homeMasteryPill = document.getElementById('homeMasteryPill');
 const homeQuickRow = document.getElementById('homeQuickRow');
 const homeSelectedBar = document.getElementById('homeSelectedBar');
@@ -685,6 +692,70 @@ function saveSessionState() {
     lastSavedSession = payload;
     localStorage.setItem('formulas-session', JSON.stringify(payload));
   } catch (e) {}
+}
+
+function saveHomeState() {
+  if (!homeStateReady) return;
+  try {
+    const payload = {
+      homeTab,
+      activeSubject,
+      homeMode,
+      homeDrillKind,
+      homeSelectedTopics,
+      homeShuffle,
+      homeProbSubject,
+      homeProbMode,
+      homeProbShuffle,
+      homeElemSubject
+    };
+    localStorage.setItem('formulas-home-state', JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function loadHomeState() {
+  try {
+    const raw = localStorage.getItem('formulas-home-state');
+    if (!raw) return false;
+    const st = JSON.parse(raw);
+    if (!st || typeof st !== 'object') return false;
+
+    const validSub = (id) => {
+      const norm = (id === 'eng-econ' || id === 'eng-sciences') ? 'math' : id;
+      const def = (norm && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(norm) : null;
+      return (def && def.status === 'active') ? def.id : null;
+    };
+
+    if (st.homeTab === 'formulas' || st.homeTab === 'problems' || st.homeTab === 'elements') {
+      homeTab = st.homeTab;
+    }
+    const sub = validSub(st.activeSubject);
+    if (sub) activeSubject = sub;
+
+    if (st.homeMode === 'view' || st.homeMode === 'recall' || st.homeMode === 'drill') {
+      homeMode = st.homeMode;
+    }
+    if (st.homeDrillKind === 'mix' || st.homeDrillKind === 'match' || st.homeDrillKind === 'blank') {
+      homeDrillKind = st.homeDrillKind;
+    }
+    if (Array.isArray(st.homeSelectedTopics)) {
+      const validTopics = new Set((window.FormulaRegistry ? window.FormulaRegistry.getTopics(activeSubject) : []).map(t => t.id));
+      homeSelectedTopics = st.homeSelectedTopics.filter(t => validTopics.has(t));
+    }
+    if (typeof st.homeShuffle === 'boolean') homeShuffle = st.homeShuffle;
+
+    const pSub = validSub(st.homeProbSubject);
+    if (pSub) homeProbSubject = pSub;
+    if (st.homeProbMode === 'practice' || st.homeProbMode === 'quiz') homeProbMode = st.homeProbMode;
+    if (typeof st.homeProbShuffle === 'boolean') homeProbShuffle = st.homeProbShuffle;
+
+    const eSub = validSub(st.homeElemSubject);
+    if (eSub) homeElemSubject = eSub;
+
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 function getActiveDeckLabel() {
@@ -1075,6 +1146,7 @@ function syncProblemDock(matchCount) {
 
 function renderHomeProblemsPane() {
   if (!homeProblemsPane) return;
+  saveHomeState();
 
   renderSubjectChipRow(homeProbSubjectChips, homeProbSubject, (nextSub) => {
     homeProbSubject = nextSub;
@@ -1252,6 +1324,7 @@ function renderHomeProblemsPane() {
 
 function renderHomeElementsPane() {
   if (!homeElementsPane) return;
+  saveHomeState();
 
   renderSubjectChipRow(homeElemSubjectChips, homeElemSubject, (nextSub) => {
     homeElemSubject = nextSub;
@@ -1276,8 +1349,69 @@ function renderHomeElementsPane() {
   syncProblemDock(matches.length);
 }
 
+function getFilteredHomeFormulas() {
+  const q = homeFormulaQuery.trim().toLowerCase();
+  if (!q) {
+    return queryDeckSlides({
+      subject: activeSubject,
+      topics: homeSelectedTopics,
+      doShuffle: false
+    });
+  }
+  return getAllFormulas().filter(item => slideMatchesQuery(item, q));
+}
+
+function renderHomeFormulaSearch(matches) {
+  if (!homeFormulaSearchWrap || !homeFormulaSearchList) return;
+  if (homeFormulaSearchHeader) {
+    homeFormulaSearchHeader.innerHTML = `
+      <span class="text-xs font-bold nb-muted">Search results (${matches.length})</span>
+      <button type="button" id="homeFormulaClearSearchBtn" class="text-xs font-bold nb-accent">Clear</button>
+    `;
+    const clr = document.getElementById('homeFormulaClearSearchBtn');
+    if (clr) {
+      clr.addEventListener('click', () => {
+        homeFormulaQuery = '';
+        if (homeFormulaSearch) homeFormulaSearch.value = '';
+        renderHomeView();
+      });
+    }
+  }
+
+  if (matches.length === 0) {
+    homeFormulaSearchList.innerHTML = `
+      <div class="nb-well p-6 text-center space-y-1">
+        <p class="text-xs sm:text-sm font-bold">No matching formulas</p>
+        <p class="text-xs nb-muted">Try a different title, topic, or variable name.</p>
+      </div>
+    `;
+    return;
+  }
+
+  homeFormulaSearchList.innerHTML = matches.map(item => {
+    const topicLbl = (item.topics && item.topics[0] && window.FormulaRegistry)
+      ? window.FormulaRegistry.getTopicLabel(item.topics[0])
+      : (item.category === '3d' ? '3D' : '2D');
+    return `
+      <button type="button" data-open-formula="${item.id}" class="prob-list-row">
+        <div class="min-w-0 flex-1 flex items-center justify-between gap-2.5">
+          <span class="text-xs sm:text-sm font-bold truncate">${item.title}</span>
+          <span class="prob-mode-pill shrink-0">${topicLbl}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  homeFormulaSearchList.querySelectorAll('[data-open-formula]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      jumpToSlideById(btn.dataset.openFormula);
+    });
+  });
+}
+
 function renderHomeView() {
   if (!homeView || !window.FormulaRegistry) return;
+  saveHomeState();
 
   const onFormulas = homeTab === 'formulas';
   const onProblems = homeTab === 'problems';
@@ -1407,12 +1541,15 @@ function renderHomeView() {
     homeShuffleBtn.setAttribute('aria-pressed', String(homeShuffle));
   }
 
-  const matchCount = queryDeckSlides({
-    subject: activeSubject,
-    topics: homeSelectedTopics,
-    doShuffle: false
-  }).length;
+  const isSearchingFormulas = homeFormulaQuery.trim().length > 0;
+  const formulaMatches = getFilteredHomeFormulas();
+  if (homeFormulaBrowseWrap) homeFormulaBrowseWrap.classList.toggle('hidden', isSearchingFormulas);
+  if (homeFormulaSearchWrap) homeFormulaSearchWrap.classList.toggle('hidden', !isSearchingFormulas);
+  if (isSearchingFormulas) {
+    renderHomeFormulaSearch(formulaMatches);
+  }
 
+  const matchCount = formulaMatches.length;
   const verb = homeMode === 'drill' ? 'Drill' : homeMode === 'recall' ? 'Recall' : 'Start';
   homeStartBtn.textContent = `${verb} (${matchCount})`;
   homeStartBtn.disabled = matchCount === 0;
@@ -2357,21 +2494,45 @@ document.querySelectorAll('[data-home-drill-kind]').forEach(btn => {
 });
 if (homeStartBtn) {
   homeStartBtn.addEventListener('click', () => {
+    saveHomeState();
+    const isSearching = homeFormulaQuery.trim().length > 0;
+    const matched = isSearching ? getFilteredHomeFormulas() : null;
+
     if (homeMode === 'drill') {
-      const drillSlides = queryDeckSlides({
-        subject: activeSubject,
-        topics: homeSelectedTopics,
-          doShuffle: true
-      });
+      const drillSlides = isSearching
+        ? shuffleArray(matched)
+        : queryDeckSlides({
+            subject: activeSubject,
+            topics: homeSelectedTopics,
+            doShuffle: true
+          });
+      if (!drillSlides.length) return;
       showDrillView(drillSlides);
       return;
     }
     studyMode = (homeMode === 'recall');
     showSlideView();
+    if (isSearching) {
+      filteredSlides = homeShuffle ? shuffleArray(matched) : matched.slice();
+      baseDeckCount = filteredSlides.length;
+      currentIndex = 0;
+      sessionMastered.clear();
+      renderSlide('fade');
+      return;
+    }
     applyDeckSelection({
       topics: homeSelectedTopics,
       doShuffle: homeShuffle
     });
+  });
+}
+
+if (homeFormulaSearch) {
+  let formulaSearchTimer = null;
+  homeFormulaSearch.addEventListener('input', (e) => {
+    homeFormulaQuery = e.target.value;
+    clearTimeout(formulaSearchTimer);
+    formulaSearchTimer = setTimeout(renderHomeView, 80);
   });
 }
 [homeTabFormulas, homeTabProblems, homeTabElements].forEach(btn => {
@@ -2533,6 +2694,7 @@ if (viewDoneRecallBtn) {
   viewDoneRecallBtn.addEventListener('click', () => {
     closeViewDoneModal();
     homeMode = 'recall';
+    saveHomeState();
     studyMode = true;
     sessionMastered.clear();
     currentIndex = 0;
@@ -2544,6 +2706,7 @@ if (viewDoneDrillBtn) {
   viewDoneDrillBtn.addEventListener('click', () => {
     closeViewDoneModal();
     homeMode = 'drill';
+    saveHomeState();
     showDrillView([...filteredSlides]);
   });
 }
@@ -2671,6 +2834,12 @@ window.addEventListener('keydown', (e) => {
     if (viewDoneOpen) { closeViewDoneModal(); return; }
     if (recallDoneOpen) { closeRecallSummary(); return; }
     if (overviewOpen) { closeOverview(); return; }
+    if (currentScreen === 'home' && homeTab === 'formulas' && homeFormulaQuery.trim()) {
+      homeFormulaQuery = '';
+      if (homeFormulaSearch) homeFormulaSearch.value = '';
+      renderHomeView();
+      return;
+    }
     if (currentScreen === 'home' && homeTab === 'problems' && homeProbFolder) {
       homeProbFolder = null;
       homeProbPage = 0;
@@ -3014,7 +3183,8 @@ window.addEventListener('DOMContentLoaded', () => {
     localStorage.removeItem('problems-mastered');
   } catch (e) {}
 
-  if (lastSavedSession) {
+  const restoredHome = loadHomeState();
+  if (!restoredHome && lastSavedSession) {
     const rawSub = lastSavedSession.subject;
     const savedSub = (rawSub === 'eng-econ' || rawSub === 'eng-sciences') ? 'math' : rawSub;
     const subDef = (savedSub && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(savedSub) : null;
@@ -3029,6 +3199,7 @@ window.addEventListener('DOMContentLoaded', () => {
     homeMode = lastSavedSession.studyMode ? 'recall' : 'view';
   }
 
+  homeStateReady = true;
   applyTheme(savedTheme);
   showHomeView();
 });
