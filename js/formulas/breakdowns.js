@@ -253,5 +253,12 @@ window.FormulaBreakdowns = (() => {
     return entry;
   }
 
-  return { get };
+  function register(map) {
+    if (!map || typeof map !== 'object') return;
+    Object.entries(map).forEach(([id, entry]) => {
+      if (id && entry) DATA[id] = entry;
+    });
+  }
+
+  return { get, register };
 })();

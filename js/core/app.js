@@ -325,6 +325,7 @@ if (window.ExtraSlides) {
 
 if (window.FormulaRegistry) {
   window.FormulaRegistry.registerFormulas(ALL_SLIDES);
+  if (typeof window.FormulaRegistry.flushPacks === 'function') window.FormulaRegistry.flushPacks();
   const enriched = window.FormulaRegistry.getFormulas();
   ALL_SLIDES.length = 0;
   ALL_SLIDES.push(...enriched);
@@ -1805,7 +1806,7 @@ function getMatchingProblems(scope = 'selected') {
   if (scope === 'selected' && selectedTopics.length > 0) {
     const mapped = new Set();
     selectedTopics.forEach(t => {
-      const alias = FORMULA_TO_PROB_TOPICS[t];
+      const alias = (window.FormulaRegistry && window.FormulaRegistry.getProblemTopicsForFormulaTopic(t)) || FORMULA_TO_PROB_TOPICS[t];
       if (alias) alias.forEach(a => mapped.add(a));
       else mapped.add(t);
     });
@@ -2249,7 +2250,7 @@ function buildHomeGrid() {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           ${items.map(t => {
             const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
-            const vis = TOPIC_VISUALS[t.id] || (window.MeslDiagrams && window.MeslDiagrams.getTopicVisual(t.id)) || { tint: 'tint-indigo', svg: '' };
+            const vis = TOPIC_VISUALS[t.id] || (window.FormulaRegistry && window.FormulaRegistry.getTopicVisual(t.id)) || (window.MeslDiagrams && window.MeslDiagrams.getTopicVisual(t.id)) || { tint: 'tint-indigo', svg: '' };
             return `
               <button type="button" data-home-topic="${t.id}" class="bento-card">
                 <div class="flex items-start justify-between gap-2 w-full">
@@ -2607,7 +2608,7 @@ function renderHomeProblemsPane() {
         homeProbFolders.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2.5';
         homeProbFolders.innerHTML = folderNames.map(name => {
           const cnt = counts.get(name) || 0;
-          const vis = PROB_FOLDER_VISUALS[name] || { tint: 'tint-indigo', svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>' };
+          const vis = PROB_FOLDER_VISUALS[name] || (window.FormulaRegistry && window.FormulaRegistry.getProblemFolderVisual(name)) || { tint: 'tint-indigo', svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>' };
           return `
             <button type="button" data-prob-folder="${name}" class="bento-card">
               <div class="flex items-start justify-between gap-2 w-full">
@@ -4430,6 +4431,9 @@ document.addEventListener('visibilitychange', () => {
 
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded', () => {
+  if (window.FormulaRegistry && typeof window.FormulaRegistry.flushPacks === 'function') {
+    window.FormulaRegistry.flushPacks();
+  }
   let savedTheme = 'light';
   try {
     savedTheme = localStorage.getItem('formulas-theme') || 'light';

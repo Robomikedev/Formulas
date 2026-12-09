@@ -215,16 +215,120 @@ window.FormulaRegistry = (() => {
     return total;
   }
 
+  const topicVisuals = new Map();
+  const problemFolderVisuals = new Map();
+  const formulaProblemTopics = new Map();
+  const pendingPacks = [];
+
+  function flushPacks() {
+    for (let i = pendingPacks.length - 1; i >= 0; i--) {
+      const p = pendingPacks[i];
+      if (p.diagrams && window.MeslDiagrams && typeof window.MeslDiagrams.register === 'function') {
+        window.MeslDiagrams.register(p.diagrams);
+        delete p.diagrams;
+      }
+      if (p.drills && window.FormulaDrill && typeof window.FormulaDrill.register === 'function') {
+        window.FormulaDrill.register(p.drills);
+        delete p.drills;
+      }
+      if (p.calcs && window.FormulaCalc && typeof window.FormulaCalc.register === 'function') {
+        Object.entries(p.calcs).forEach(([id, spec]) => window.FormulaCalc.register(id, spec));
+        delete p.calcs;
+      }
+      if (p.notes && window.SLIDE_NOTES) {
+        Object.assign(window.SLIDE_NOTES, p.notes);
+        delete p.notes;
+      }
+      if (p.breakdowns && window.FormulaBreakdowns && typeof window.FormulaBreakdowns.register === 'function') {
+        window.FormulaBreakdowns.register(p.breakdowns);
+        delete p.breakdowns;
+      }
+      if (p.varColors && window.VarColors && typeof window.VarColors.registerSlideMap === 'function') {
+        Object.entries(p.varColors).forEach(([id, map]) => window.VarColors.registerSlideMap(id, map));
+        delete p.varColors;
+      }
+      if (Object.keys(p).length === 0) {
+        pendingPacks.splice(i, 1);
+      }
+    }
+  }
+
+  function registerPack(pack) {
+    if (!pack || typeof pack !== 'object') return;
+    if (pack.subjectDef && pack.subjectDef.id) {
+      registerSubject(pack.subjectDef);
+    }
+    const subId = pack.subject || (pack.subjectDef && pack.subjectDef.id) || 'math';
+
+    if (Array.isArray(pack.topics) && pack.topics.length) {
+      addTopics(subId, pack.topics);
+    }
+    if (pack.meta && typeof pack.meta === 'object') {
+      registerMeta(pack.meta);
+    }
+    if (Array.isArray(pack.formulas) && pack.formulas.length) {
+      registerFormulas(pack.formulas.map(f => Object.assign({ subject: subId, category: '2d' }, f)));
+    }
+    if (Array.isArray(pack.problems) && pack.problems.length) {
+      registerProblems(pack.problems.map(pr => Object.assign({ subject: subId }, pr)));
+    }
+    if (pack.topicVisuals && typeof pack.topicVisuals === 'object') {
+      Object.entries(pack.topicVisuals).forEach(([id, vis]) => {
+        if (id && vis) topicVisuals.set(id, vis);
+      });
+    }
+    if (pack.problemFolderVisuals && typeof pack.problemFolderVisuals === 'object') {
+      Object.entries(pack.problemFolderVisuals).forEach(([name, vis]) => {
+        if (name && vis) problemFolderVisuals.set(name, vis);
+      });
+    }
+    if (pack.formulaProblemTopics && typeof pack.formulaProblemTopics === 'object') {
+      Object.entries(pack.formulaProblemTopics).forEach(([fTopic, pTopics]) => {
+        if (fTopic && Array.isArray(pTopics)) formulaProblemTopics.set(fTopic, pTopics.slice());
+      });
+    }
+
+    const deferred = {};
+    if (pack.diagrams) deferred.diagrams = pack.diagrams;
+    if (pack.drills) deferred.drills = pack.drills;
+    if (pack.calcs) deferred.calcs = pack.calcs;
+    if (pack.notes) deferred.notes = pack.notes;
+    if (pack.breakdowns) deferred.breakdowns = pack.breakdowns;
+    if (pack.varColors) deferred.varColors = pack.varColors;
+
+    if (Object.keys(deferred).length > 0) {
+      pendingPacks.push(deferred);
+      flushPacks();
+    }
+  }
+
+  function getTopicVisual(topicId) {
+    return topicVisuals.get(topicId) || null;
+  }
+
+  function getProblemFolderVisual(folderName) {
+    return problemFolderVisuals.get(folderName) || null;
+  }
+
+  function getProblemTopicsForFormulaTopic(topicId) {
+    return formulaProblemTopics.get(topicId) || null;
+  }
+
   return {
     registerSubject,
     addTopics,
     registerMeta,
     registerFormulas,
     registerProblems,
+    registerPack,
+    flushPacks,
     getSubjects,
     getSubject,
     getTopics,
     getTopicLabel,
+    getTopicVisual,
+    getProblemFolderVisual,
+    getProblemTopicsForFormulaTopic,
     getFormulas,
     getFormulaById,
     getProblems,
