@@ -139,54 +139,19 @@ window.ExtraSlides = (() => {
     Object.assign(window.SLIDE_NOTES, {
       'polygon-angles': {
         intuition: 'Any n-sided polygon splits into (n - 2) non-overlapping triangles of 180 degrees each; dividing by n gives one interior angle.',
-        trap: 'Exterior angles of ANY convex polygon always sum to 360 degrees, regardless of n.',
-        alts: [
-          {
-            label: 'Sum of Interior',
-            latex: String.raw`S = (n - 2) \cdot 180^\circ`,
-            fallbackHtml: `<span class="math-var">S</span><span class="math-op">=</span>(<span class="math-var">n</span>&minus;2)&middot;180&deg;`
-          },
-          {
-            label: 'Exterior Angle',
-            latex: String.raw`\phi = \frac{360^\circ}{n}`,
-            fallbackHtml: `<span class="math-var">&phi;</span><span class="math-op">=</span><span class="math-frac"><span class="num">360&deg;</span><span class="den"><span class="math-var">n</span></span></span>`,
-            extraLegend: [['&phi;', 'each exterior angle']]
-          }
-        ]
+        trap: 'Exterior angles of ANY convex polygon always sum to 360 degrees, regardless of n.'
       },
       'parabolic-segment': {
         intuition: 'Archimedes proved a parabolic segment fills exactly 2/3 of its bounding b-by-h rectangle, leaving 1/3 outside (the spandrel).',
-        trap: 'Valid when the base chord b is symmetric across the parabola axis (or h is measured parallel to the axis).',
-        alts: [
-          {
-            label: 'Spandrel (Outside)',
-            latex: String.raw`A_{\text{sp}} = \frac{1}{3}bh`,
-            fallbackHtml: `<span class="math-var">A</span><sub class="math-sub">sp</sub><span class="math-op">=</span><span class="math-frac"><span class="num">1</span><span class="den">3</span></span><span class="math-var">bh</span>`
-          }
-        ]
+        trap: 'Valid when the base chord b is symmetric across the parabola axis (or h is measured parallel to the axis).'
       },
       'triangle-inradius': {
         intuition: 'Connecting the incenter to all three vertices forms three triangles of altitude r and bases a, b, c: A = (1/2)r(a + b + c) = r*s.',
-        trap: 'Do not confuse the incircle (tangent to all 3 sides inside) with the circumcircle (passing through all 3 vertices).',
-        alts: [
-          {
-            label: 'Right Triangle',
-            latex: String.raw`r = \frac{a + b - c}{2}`,
-            fallbackHtml: `<span class="math-var">r</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span>+<span class="math-var">b</span>&minus;<span class="math-var">c</span></span><span class="den">2</span></span>`,
-            extraLegend: [['a, b', 'legs of right triangle'], ['c', 'hypotenuse']]
-          }
-        ]
+        trap: 'Do not confuse the incircle (tangent to all 3 sides inside) with the circumcircle (passing through all 3 vertices).'
       },
       'triangle-circumradius': {
         intuition: 'Eliminates the angle by combining the Law of Sines (a / sin A = 2R) with the SAS area formula (A = (1/2)bc sin A).',
-        trap: 'For any right triangle, the circumcenter is the hypotenuse midpoint, so R = c / 2.',
-        alts: [
-          {
-            label: 'From Angle',
-            latex: String.raw`R = \frac{a}{2\sin A}`,
-            fallbackHtml: `<span class="math-var">R</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span></span><span class="den">2&thinsp;sin&thinsp;<span class="math-var">A</span></span></span>`
-          }
-        ]
+        trap: 'For any right triangle, the circumcenter is the hypotenuse midpoint, so R = c / 2.'
       },
       'law-of-sines': {
         intuition: 'Every side divided by the sine of its opposite angle equals the diameter 2R of the triangle\'s circumcircle.',
@@ -194,47 +159,15 @@ window.ExtraSlides = (() => {
       },
       'law-of-cosines': {
         intuition: 'A generalized Pythagorean theorem: when C = 90 degrees, cos(90) = 0 and the -2ab cos C term vanishes.',
-        trap: 'Use Law of Cosines first for SSS/SAS (the largest angle is always opposite the longest side). When C > 90°, cos C is negative so c² > a² + b².',
-        alts: [
-          {
-            label: 'Solve for Angle',
-            latex: String.raw`\cos C = \frac{a^2 + b^2 - c^2}{2ab}`,
-            fallbackHtml: `cos&thinsp;<span class="math-var">C</span><span class="math-op">=</span><span class="math-frac"><span class="num"><span class="math-var">a</span><sup class="math-sup">2</sup>+<span class="math-var">b</span><sup class="math-sup">2</sup>&minus;<span class="math-var">c</span><sup class="math-sup">2</sup></span><span class="den">2<span class="math-var">ab</span></span></span>`
-          }
-        ]
+        trap: 'Use Law of Cosines first for SSS/SAS (the largest angle is always opposite the longest side). When C > 90°, cos C is negative so c² > a² + b².'
       },
       'hollow-cylinder-vol': {
         intuition: 'Extrudes an annulus cross-section pi(R^2 - r^2) through length h—outer cylinder minus inner hollow bore.',
-        trap: 'For Total Surface Area, include BOTH the outer wall (2piRh) AND the inner bore wall (2pirh), plus both ring ends.',
-        alts: [
-          {
-            label: 'Diameters (D, d)',
-            latex: String.raw`V = \frac{\pi}{4}(D^2 - d^2)h`,
-            fallbackHtml: `<span class="math-var">V</span><span class="math-op">=</span><span class="math-frac"><span class="num">&pi;</span><span class="den">4</span></span>(<span class="math-var">D</span><sup class="math-sup">2</sup>&minus;<span class="math-var">d</span><sup class="math-sup">2</sup>)<span class="math-var">h</span>`,
-            extraLegend: [['D, d', 'outer and inner diameters']]
-          },
-          {
-            label: 'Total SA',
-            latex: String.raw`SA = 2\pi(R + r)(h + R - r)`,
-            fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>2&pi;(<span class="math-var">R</span>+<span class="math-var">r</span>)(<span class="math-var">h</span>+<span class="math-var">R</span>&minus;<span class="math-var">r</span>)`
-          }
-        ]
+        trap: 'For Total Surface Area, include BOTH the outer wall (2piRh) AND the inner bore wall (2pirh), plus both ring ends.'
       },
       'hemisphere-vol': {
         intuition: 'Exactly half of a full sphere\'s volume: (1/2) * (4/3)pi*r^3 = (2/3)pi*r^3.',
-        trap: 'Curved Surface Area is 2*pi*r^2, while Total Surface Area adds the flat circular base to give 3*pi*r^2.',
-        alts: [
-          {
-            label: 'Total SA',
-            latex: String.raw`TSA = 3\pi r^2`,
-            fallbackHtml: `<span class="math-var">TSA</span><span class="math-op">=</span>3&pi;<span class="math-var">r</span><sup class="math-sup">2</sup>`
-          },
-          {
-            label: 'Curved SA',
-            latex: String.raw`CSA = 2\pi r^2`,
-            fallbackHtml: `<span class="math-var">CSA</span><span class="math-op">=</span>2&pi;<span class="math-var">r</span><sup class="math-sup">2</sup>`
-          }
-        ]
+        trap: 'Curved Surface Area is 2*pi*r^2, while Total Surface Area adds the flat circular base to give 3*pi*r^2.'
       },
       'spherical-zone-sa': {
         intuition: 'Archimedes\' Hat-Box Theorem: any slice of thickness h on a sphere has the exact same curved area as a bounding cylinder of height h (2*pi*R*h).',
@@ -242,15 +175,7 @@ window.ExtraSlides = (() => {
       },
       'spherical-sector-vol': {
         intuition: 'Like a pyramid or cone, its volume is (1/3) * (curved cap area 2*pi*R*h) * R = (2/3)pi*R^2*h.',
-        trap: 'h is the height of the top CAP only, not the full distance from the sphere center to the pole.',
-        alts: [
-          {
-            label: 'Total SA',
-            latex: String.raw`SA = \pi R(2h + a)`,
-            fallbackHtml: `<span class="math-var">SA</span><span class="math-op">=</span>&pi;<span class="math-var">R</span>(2<span class="math-var">h</span>+<span class="math-var">a</span>)`,
-            extraLegend: [['a', 'radius of the cap\'s base circle']]
-          }
-        ]
+        trap: 'h is the height of the top CAP only, not the full distance from the sphere center to the pole.'
       },
       'spherical-segment-2b': {
         intuition: 'Obtained by subtracting a smaller spherical cap from a larger one; setting b = 0 recovers the single-base spherical cap formula.',
@@ -258,15 +183,7 @@ window.ExtraSlides = (() => {
       },
       'pappus-guldinus': {
         intuition: 'Volume of revolution equals the generating area A times the circular path length 2*pi*r-bar traced by its centroid.',
-        trap: 'The axis of revolution must NOT cross through the interior of the generating area A.',
-        alts: [
-          {
-            label: 'Surface Area',
-            latex: String.raw`S = 2\pi \bar{r} L`,
-            fallbackHtml: `<span class="math-var">S</span><span class="math-op">=</span>2&pi;<span class="math-var" style="text-decoration:overline">r</span><span class="math-var">L</span>`,
-            extraLegend: [['L', 'length of the revolved generating curve']]
-          }
-        ]
+        trap: 'The axis of revolution must NOT cross through the interior of the generating area A.'
       }
     });
   }

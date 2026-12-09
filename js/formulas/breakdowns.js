@@ -35,27 +35,11 @@ window.FormulaBreakdowns = (() => {
     },
     'arc-length': {
       latex: String.raw`\underbrace{\left(\frac{\theta}{2\pi}\right)}_{\text{circle fraction}} \times \underbrace{(2\pi r)}_{\text{circumference}}`,
-      fallback: 'circle fraction (θ / 2π) × circumference (2πr)',
-      alts: {
-        'Degrees': {
-          latex: String.raw`\underbrace{\left(\frac{\theta^\circ}{360^\circ}\right)}_{\text{circle fraction}} \times \underbrace{(2\pi r)}_{\text{circumference}}`,
-          fallback: 'circle fraction (θ° / 360°) × circumference (2πr)'
-        }
-      }
+      fallback: 'circle fraction (θ / 2π) × circumference (2πr)'
     },
     'circular-sector': {
       latex: String.raw`\underbrace{\left(\frac{\theta}{2\pi}\right)}_{\text{circle fraction}} \times \underbrace{(\pi r^2)}_{\text{circle area}}`,
-      fallback: 'circle fraction (θ / 2π) × circle area (πr²)',
-      alts: {
-        'Degrees': {
-          latex: String.raw`\underbrace{\left(\frac{\theta^\circ}{360^\circ}\right)}_{\text{circle fraction}} \times \underbrace{(\pi r^2)}_{\text{circle area}}`,
-          fallback: 'circle fraction (θ° / 360°) × circle area (πr²)'
-        },
-        'Using Arc (s)': {
-          latex: String.raw`\frac{1}{2} \times \underbrace{s}_{\text{curved base}} \times \underbrace{r}_{\text{radius height}}`,
-          fallback: '1/2 × curved base (s) × radius (r)'
-        }
-      }
+      fallback: 'circle fraction (θ / 2π) × circle area (πr²)'
     },
     'circular-segment': {
       latex: String.raw`\underbrace{\left(\frac{1}{2}r^2\theta\right)}_{\text{sector area}} - \underbrace{\left(\frac{1}{2}r^2\sin\theta\right)}_{\text{triangle area}}`,
@@ -85,13 +69,7 @@ window.FormulaBreakdowns = (() => {
     },
     'cube-sa': {
       latex: String.raw`\underbrace{6}_{\text{faces}} \times \underbrace{(a^2)}_{\text{square area}}`,
-      fallback: '6 congruent faces × square area (a²)',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\underbrace{4}_{\text{side walls}} \times \underbrace{(a^2)}_{\text{square area}}`,
-          fallback: '4 side walls × square area (a²)'
-        }
-      }
+      fallback: '6 congruent faces × square area (a²)'
     },
     'rect-prism-vol': {
       latex: String.raw`\underbrace{(lw)}_{\text{base rectangle}} \times \underbrace{h}_{\text{height}}`,
@@ -99,13 +77,7 @@ window.FormulaBreakdowns = (() => {
     },
     'rect-prism-sa': {
       latex: String.raw`\underbrace{2(lw)}_{\text{top + bottom}} + \underbrace{2h(l + w)}_{\text{4 side walls}}`,
-      fallback: 'top & bottom 2(lw) + perimeter wall 2(l + w) × h',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\underbrace{2(l + w)}_{\text{base perimeter}} \times \underbrace{h}_{\text{height}}`,
-          fallback: 'base perimeter 2(l + w) × height (h)'
-        }
-      }
+      fallback: 'top & bottom 2(lw) + perimeter wall 2(l + w) × h'
     },
     'right-prism-vol': {
       latex: String.raw`\underbrace{B}_{\text{base area}} \times \underbrace{h}_{\text{extrusion height}}`,
@@ -117,23 +89,11 @@ window.FormulaBreakdowns = (() => {
     },
     'cylinder-sa': {
       latex: String.raw`\underbrace{2(\pi r^2)}_{\text{2 circular caps}} + \underbrace{(2\pi r)h}_{\text{unrolled wall}}`,
-      fallback: '2 circular caps (2πr²) + unrolled rectangle (2πr × h)',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\underbrace{(2\pi r)}_{\text{circumference}} \times \underbrace{h}_{\text{height}}`,
-          fallback: 'base circumference (2πr) × height (h)'
-        }
-      }
+      fallback: '2 circular caps (2πr²) + unrolled rectangle (2πr × h)'
     },
     'pyramid-vol': {
       latex: String.raw`\frac{1}{3} \times \underbrace{(Bh)}_{\text{bounding prism}}`,
-      fallback: '1/3 × bounding prism volume (B × h)',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\frac{1}{2} \times \underbrace{P}_{\text{base perimeter}} \times \underbrace{l}_{\text{slant height}}`,
-          fallback: '1/2 × base perimeter (P) × slant height (l)'
-        }
-      }
+      fallback: '1/3 × bounding prism volume (B × h)'
     },
     'cone-vol': {
       latex: String.raw`\frac{1}{3} \times \underbrace{(\pi r^2)}_{\text{circle base}} \times \underbrace{h}_{\text{height}}`,
@@ -145,33 +105,15 @@ window.FormulaBreakdowns = (() => {
     },
     'cone-sa': {
       latex: String.raw`\underbrace{(\pi r^2)}_{\text{circle base}} + \underbrace{\left(\frac{1}{2} \cdot 2\pi r \cdot l\right)}_{\text{lateral wall } \pi rl}`,
-      fallback: 'circle base (πr²) + unrolled sector (1/2 × 2πr × l)',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\frac{1}{2} \times \underbrace{(2\pi r)}_{\text{base arc}} \times \underbrace{l}_{\text{slant radius}}`,
-          fallback: '1/2 × base circumference (2πr) × slant radius (l)'
-        }
-      }
+      fallback: 'circle base (πr²) + unrolled sector (1/2 × 2πr × l)'
     },
     'frustum-cone-vol': {
       latex: String.raw`\underbrace{\frac{1}{3}\pi R^2 H}_{\text{full cone}} - \underbrace{\frac{1}{3}\pi r^2(H - h)}_{\text{removed top cone}}`,
-      fallback: 'full cone minus sliced-off top cone',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\underbrace{\left(\frac{2\pi R + 2\pi r}{2}\right)}_{\text{avg circumference}} \times \underbrace{l}_{\text{slant height}}`,
-          fallback: 'average circumference π(R + r) × slant height (l)'
-        }
-      }
+      fallback: 'full cone minus sliced-off top cone'
     },
     'frustum-pyramid-vol': {
       latex: String.raw`\frac{h}{3}\!\left(\underbrace{B_1}_{\text{lower}} + \underbrace{\sqrt{B_1 B_2}}_{\text{geom. mean}} + \underbrace{B_2}_{\text{upper}}\right)`,
-      fallback: '(h / 3) × (lower base + geometric mean + upper base)',
-      alts: {
-        'Lateral Area': {
-          latex: String.raw`\underbrace{\left(\frac{P_1 + P_2}{2}\right)}_{\text{avg perimeter}} \times \underbrace{l}_{\text{slant height}}`,
-          fallback: 'average perimeter (P₁ + P₂)/2 × slant height (l)'
-        }
-      }
+      fallback: '(h / 3) × (lower base + geometric mean + upper base)'
     },
     'sphere-vol': {
       latex: String.raw`\frac{2}{3} \times \underbrace{(\pi r^2 \cdot 2r)}_{\text{bounding cylinder}}`,
@@ -183,13 +125,7 @@ window.FormulaBreakdowns = (() => {
     },
     'torus-vol': {
       latex: String.raw`\underbrace{(\pi r^2)}_{\text{tube circle area}} \times \underbrace{(2\pi R)}_{\text{center circumference}}`,
-      fallback: 'tube cross-section area (πr²) × center circumference (2πR)',
-      alts: {
-        'Surface Area': {
-          latex: String.raw`\underbrace{(2\pi r)}_{\text{tube circumference}} \times \underbrace{(2\pi R)}_{\text{center circumference}}`,
-          fallback: 'tube circumference (2πr) × center circumference (2πR)'
-        }
-      }
+      fallback: 'tube cross-section area (πr²) × center circumference (2πR)'
     },
     'ellipsoid-vol': {
       latex: String.raw`\underbrace{\left(\frac{4}{3}\pi\right)}_{\text{unit sphere}} \times \underbrace{(a \cdot b \cdot c)}_{\text{3D axis scaling}}`,
@@ -201,27 +137,11 @@ window.FormulaBreakdowns = (() => {
     },
     'hollow-cylinder-vol': {
       latex: String.raw`\underbrace{\pi(R^2 - r^2)}_{\text{annulus ring area}} \times \underbrace{h}_{\text{pipe length}}`,
-      fallback: 'annulus ring area π(R² − r²) × length (h)',
-      alts: {
-        'Total SA': {
-          latex: String.raw`\underbrace{2\pi Rh}_{\text{outer wall}} + \underbrace{2\pi rh}_{\text{inner wall}} + \underbrace{2\pi(R^2 - r^2)}_{\text{2 ring ends}}`,
-          fallback: 'outer wall (2πRh) + inner wall (2πrh) + 2 ring ends'
-        }
-      }
+      fallback: 'annulus ring area π(R² − r²) × length (h)'
     },
     'hemisphere-vol': {
       latex: String.raw`\frac{1}{2} \times \underbrace{\left(\frac{4}{3}\pi r^3\right)}_{\text{full sphere volume}}`,
-      fallback: '1/2 × full sphere volume (4/3 πr³)',
-      alts: {
-        'Total SA': {
-          latex: String.raw`\underbrace{(2\pi r^2)}_{\text{curved dome}} + \underbrace{(\pi r^2)}_{\text{flat circle base}}`,
-          fallback: 'curved dome (2πr²) + flat circular base (πr²)'
-        },
-        'Curved SA': {
-          latex: String.raw`\frac{1}{2} \times \underbrace{(4\pi r^2)}_{\text{full sphere SA}}`,
-          fallback: '1/2 × full sphere surface area (4πr²)'
-        }
-      }
+      fallback: '1/2 × full sphere volume (4/3 πr³)'
     },
     'spherical-zone-sa': {
       latex: String.raw`\underbrace{(2\pi R)}_{\text{equator circumference}} \times \underbrace{h}_{\text{slice height}}`,
@@ -233,24 +153,12 @@ window.FormulaBreakdowns = (() => {
     },
     'pappus-guldinus': {
       latex: String.raw`\underbrace{A}_{\text{region area}} \times \underbrace{(2\pi\bar{r})}_{\text{centroid circle path}}`,
-      fallback: 'generating area (A) × centroid path circumference (2πr̄)',
-      alts: {
-        'Surface Area': {
-          latex: String.raw`\underbrace{L}_{\text{curve length}} \times \underbrace{(2\pi\bar{r})}_{\text{centroid circle path}}`,
-          fallback: 'generating curve length (L) × centroid path circumference (2πr̄)'
-        }
-      }
+      fallback: 'generating area (A) × centroid path circumference (2πr̄)'
     }
   };
 
-  function get(slideId, altLabel = null) {
-    const entry = DATA[slideId];
-    if (!entry) return null;
-    if (altLabel && entry.alts && entry.alts[altLabel]) {
-      return entry.alts[altLabel];
-    }
-    if (altLabel) return null;
-    return entry;
+  function get(slideId) {
+    return DATA[slideId] || null;
   }
 
   function register(map) {
