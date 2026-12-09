@@ -734,51 +734,33 @@ body[data-screen="drill"] #installBtn {
 .katex-spot-dim { opacity: 0.28; transition: opacity 0.14s ease; }
 .formula-display .katex .mord { cursor: pointer; }
 
-.calc-result {
+.example-given-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 7px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-muted);
+  font-size: 0.78rem;
+}
+
+.example-step-box {
   background-color: var(--surface-alt);
   border: 1px solid var(--border-muted);
   border-radius: 8px;
-  padding: 0.55rem 0.75rem;
+  padding: 0.45rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.calc-field input::-webkit-outer-spin-button,
-.calc-field input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.calc-field input[type="number"] { -moz-appearance: textfield; }
-
-.calc-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--border-muted);
-  outline: none;
-  margin-top: 2px;
-  cursor: pointer;
-}
-
-.calc-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 1.5px solid var(--border);
-  cursor: pointer;
-}
-
-.calc-slider::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 1.5px solid var(--border);
-  cursor: pointer;
+.example-answer-box {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
 }
 
 /* ==================== ZERO-SCROLL SLIDE & ON-DEMAND DETAILS DRAWER (ALL DEVICES) ==================== */

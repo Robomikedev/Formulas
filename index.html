@@ -378,7 +378,7 @@
               <button id="detailTabGuide" type="button" data-detail-tab="guide" class="detail-tab-btn" role="tab" aria-selected="false">
                 <span>Guide</span>
               </button>
-              <button id="detailTabCalc" type="button" data-detail-tab="calc" class="detail-tab-btn" role="tab" aria-selected="false">Calc</button>
+              <button id="detailTabExample" type="button" data-detail-tab="example" class="detail-tab-btn" role="tab" aria-selected="false">Example</button>
             </div>
 
             <div class="detail-panels">
@@ -400,16 +400,8 @@
                 <p id="guideEmptyMsg" class="hidden text-xs nb-muted">No notes.</p>
               </div>
 
-              <div id="panelCalc" class="hidden p-3.5 sm:p-4 space-y-3" role="tabpanel">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <button id="calcSampleBtn" type="button" class="alt-tab">Sample</button>
-                    <button id="calcClearBtn" type="button" class="alt-tab">Clear</button>
-                  </div>
-                  <button id="calcUnitToggle" type="button" class="hidden alt-tab">Rad</button>
-                </div>
-                <div id="calcInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-                <div id="calcResult" class="calc-result"></div>
+              <div id="panelExample" class="hidden p-3.5 sm:p-4" role="tabpanel">
+                <div id="exampleContent" class="space-y-2.5"></div>
               </div>
             </div>
           </div>
@@ -803,7 +795,7 @@
   <script src="./js/problems/problems-rs2.js"></script>
   <script src="./js/core/var-colors.js"></script>
   <script src="./js/formulas/slide-notes.js"></script>
-  <script src="./js/formulas/calc.js"></script>
+  <script src="./js/formulas/examples.js"></script>
   <script src="./js/formulas/extra-slides.js"></script>
   <script src="./js/formulas/breakdowns.js"></script>
   <script src="./js/formulas/drill.js"></script>

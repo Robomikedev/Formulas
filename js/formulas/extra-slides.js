@@ -188,192 +188,76 @@ window.ExtraSlides = (() => {
     });
   }
 
-  // ==================== REGISTER SANDBOX CALCULATORS ====================
-  if (window.FormulaCalc) {
-    const regs = {
+  // ==================== REGISTER WORKED EXAMPLES ====================
+  if (window.FormulaExamples) {
+    window.FormulaExamples.registerMap({
       'polygon-angles': {
-        inputs: [{ key: 'n', label: 'n', desc: 'sides', sample: 6 }],
-        compute: ({ n }) => {
-          if (!Number.isFinite(n) || n < 3 || !Number.isInteger(n)) {
-            return { error: 'Enter an integer n >= 3.' };
-          }
-          const sum = (n - 2) * 180;
-          return [
-            { label: 'Interior (θ)', text: `${fmt(sum / n)}°` },
-            { label: 'Sum (S)', text: `${fmt(sum)}°` },
-            { label: 'Exterior (φ)', text: `${fmt(360 / n)}°` }
-          ];
-        }
+        given: [['n', '6 (hexagon)']],
+        steps: [String.raw`\theta = \frac{(6 - 2)\cdot 180^\circ}{6} = 120^\circ`],
+        results: [{ label: 'Interior (θ)', text: '120°' }, { label: 'Exterior (φ)', text: '60°' }]
       },
       'parabolic-segment': {
-        inputs: [
-          { key: 'b', label: 'b', desc: 'base chord', sample: 12 },
-          { key: 'h', label: 'h', desc: 'height', sample: 6 }
-        ],
-        compute: ({ b, h }) => pos(b, h)
-          ? [
-              { label: 'Segment Area (A)', value: (2 / 3) * b * h },
-              { label: 'Spandrel', value: (1 / 3) * b * h }
-            ]
-          : { error: 'Enter positive values for b and h.' }
+        given: [['b', '12'], ['h', '6']],
+        steps: [String.raw`A = \frac{2}{3}(12)(6) = 48`],
+        results: [{ label: 'Segment Area (A)', text: '48' }, { label: 'Spandrel', text: '24' }]
       },
       'triangle-inradius': {
-        inputs: [
-          { key: 'a', label: 'a', desc: 'side a', sample: 5 },
-          { key: 'b', label: 'b', desc: 'side b', sample: 6 },
-          { key: 'c', label: 'c', desc: 'side c', sample: 7 }
+        given: [['a', '5'], ['b', '6'], ['c', '7']],
+        steps: [
+          String.raw`s = 9,\quad A = \sqrt{9(4)(3)(2)} = 6\sqrt{6} \approx 14.6969`,
+          String.raw`r = \frac{A}{s} = \frac{6\sqrt{6}}{9} = \frac{2\sqrt{6}}{3}`
         ],
-        compute: ({ a, b, c }) => {
-          if (!pos(a, b, c)) return { error: 'Enter positive side lengths.' };
-          if (a + b <= c || a + c <= b || b + c <= a) return { error: 'Sides violate the triangle inequality.' };
-          const s = (a + b + c) / 2;
-          const A = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-          return [
-            { label: 'Inradius (r)', value: A / s },
-            { label: 'Area (A)', value: A },
-            { label: 'Semi-perim (s)', value: s }
-          ];
-        }
+        results: [{ label: 'Inradius (r)', text: '1.633' }]
       },
       'triangle-circumradius': {
-        inputs: [
-          { key: 'a', label: 'a', desc: 'side a', sample: 5 },
-          { key: 'b', label: 'b', desc: 'side b', sample: 6 },
-          { key: 'c', label: 'c', desc: 'side c', sample: 7 }
+        given: [['a', '5'], ['b', '6'], ['c', '7']],
+        steps: [
+          String.raw`A = 6\sqrt{6} \approx 14.6969`,
+          String.raw`R = \frac{(5)(6)(7)}{4(14.6969)} \approx 3.5722`
         ],
-        compute: ({ a, b, c }) => {
-          if (!pos(a, b, c)) return { error: 'Enter positive side lengths.' };
-          if (a + b <= c || a + c <= b || b + c <= a) return { error: 'Sides violate the triangle inequality.' };
-          const s = (a + b + c) / 2;
-          const A = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-          return [
-            { label: 'Circumradius (R)', value: (a * b * c) / (4 * A) },
-            { label: 'Area (A)', value: A }
-          ];
-        }
+        results: [{ label: 'Circumradius (R)', text: '3.5722' }]
       },
       'law-of-sines': {
-        angleUnit: 'deg',
-        inputs: [
-          { key: 'a', label: 'a', desc: 'side a', sample: 10 },
-          { key: 'A', label: 'A', desc: 'angle A', sample: 45, sampleDeg: 45, isAngle: true },
-          { key: 'B', label: 'B', desc: 'angle B', sample: 60, sampleDeg: 60, isAngle: true }
-        ],
-        compute: ({ a, A, B }, unit) => {
-          if (!pos(a, A, B)) return { error: 'Enter positive values.' };
-          const rA = toRad(A, unit), rB = toRad(B, unit);
-          if (rA + rB >= PI) return { error: 'Angles A + B must be less than 180 deg (pi rad).' };
-          const rC = PI - rA - rB;
-          const b = (a * Math.sin(rB)) / Math.sin(rA);
-          const c = (a * Math.sin(rC)) / Math.sin(rA);
-          const R = a / (2 * Math.sin(rA));
-          return [
-            { label: 'Side b', value: b },
-            { label: 'Side c', value: c },
-            { label: 'Circumradius (R)', value: R }
-          ];
-        }
+        given: [['a', '10'], ['A', '45°'], ['B', '60°']],
+        steps: [String.raw`b = \frac{10\sin 60^\circ}{\sin 45^\circ} = 5\sqrt{6} \approx 12.2474`],
+        results: [{ label: 'Side b', text: '12.2474' }, { label: 'Circumradius (R)', text: '7.0711' }]
       },
       'law-of-cosines': {
-        angleUnit: 'deg',
-        inputs: [
-          { key: 'a', label: 'a', desc: 'side a', sample: 7 },
-          { key: 'b', label: 'b', desc: 'side b', sample: 9 },
-          { key: 'C', label: 'C', desc: 'included angle', sample: 60, sampleDeg: 60, isAngle: true }
-        ],
-        compute: ({ a, b, C }, unit) => {
-          if (!pos(a, b, C)) return { error: 'Enter positive values.' };
-          const rC = toRad(C, unit);
-          if (rC >= PI) return { error: 'Included angle must be less than 180 deg (pi rad).' };
-          const c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rC));
-          return [{ label: 'Side c', value: c }];
-        }
+        given: [['a', '7'], ['b', '9'], ['C', '60°']],
+        steps: [String.raw`c = \sqrt{7^2 + 9^2 - 2(7)(9)\cos 60^\circ} = \sqrt{67}`],
+        results: [{ label: 'Side c', text: '8.1854' }]
       },
       'hollow-cylinder-vol': {
-        inputs: [
-          { key: 'R', label: 'R', desc: 'outer radius', sample: 6 },
-          { key: 'r', label: 'r', desc: 'inner radius', sample: 4 },
-          { key: 'h', label: 'h', desc: 'height', sample: 10 }
-        ],
-        compute: ({ R, r, h }) => {
-          if (!pos(R, r, h)) return { error: 'Enter positive values.' };
-          if (R <= r) return { error: 'Outer radius R must be greater than inner radius r.' };
-          return [
-            { label: 'Volume (V)', value: PI * (R * R - r * r) * h },
-            { label: 'Exact', text: `${fmt((R * R - r * r) * h)}π` },
-            { label: 'Total SA', value: 2 * PI * (R + r) * (h + R - r) }
-          ];
-        }
+        given: [['R', '6'], ['r', '4'], ['h', '10']],
+        steps: [String.raw`V = \pi(6^2 - 4^2)(10) = 200\pi`],
+        results: [{ label: 'Volume (V)', text: '628.3185' }, { label: 'Exact', text: '200π' }]
       },
       'hemisphere-vol': {
-        inputs: [{ key: 'r', label: 'r', desc: 'radius', sample: 5 }],
-        compute: ({ r }) => pos(r)
-          ? [
-              { label: 'Volume (V)', value: (2 / 3) * PI * r * r * r },
-              { label: 'Total SA', value: 3 * PI * r * r },
-              { label: 'Curved SA', value: 2 * PI * r * r }
-            ]
-          : { error: 'Enter a positive radius.' }
+        given: [['r', '5']],
+        steps: [String.raw`V = \frac{2}{3}\pi(5^3) = \frac{250}{3}\pi`],
+        results: [{ label: 'Volume (V)', text: '261.7994' }, { label: 'Total SA', text: '75π' }]
       },
       'spherical-zone-sa': {
-        inputs: [
-          { key: 'R', label: 'R', desc: 'sphere radius', sample: 10 },
-          { key: 'h', label: 'h', desc: 'zone height', sample: 4 }
-        ],
-        compute: ({ R, h }) => {
-          if (!pos(R, h)) return { error: 'Enter positive values.' };
-          if (h > 2 * R) return { error: 'Zone height h cannot exceed sphere diameter (2R).' };
-          return [
-            { label: 'Zone Area (A)', value: 2 * PI * R * h },
-            { label: 'Exact', text: `${fmt(2 * R * h)}π` }
-          ];
-        }
+        given: [['R', '10'], ['h', '4']],
+        steps: [String.raw`A = 2\pi(10)(4) = 80\pi`],
+        results: [{ label: 'Zone Area (A)', text: '251.3274' }, { label: 'Exact', text: '80π' }]
       },
       'spherical-sector-vol': {
-        inputs: [
-          { key: 'R', label: 'R', desc: 'sphere radius', sample: 10 },
-          { key: 'h', label: 'h', desc: 'cap height', sample: 3 }
-        ],
-        compute: ({ R, h }) => {
-          if (!pos(R, h)) return { error: 'Enter positive values.' };
-          if (h > 2 * R) return { error: 'Cap height h cannot exceed sphere diameter (2R).' };
-          return [
-            { label: 'Volume (V)', value: (2 / 3) * PI * R * R * h },
-            { label: 'Exact', text: `${fmt((2 / 3) * R * R * h)}π` }
-          ];
-        }
+        given: [['R', '10'], ['h', '3']],
+        steps: [String.raw`V = \frac{2}{3}\pi(10^2)(3) = 200\pi`],
+        results: [{ label: 'Volume (V)', text: '628.3185' }, { label: 'Exact', text: '200π' }]
       },
       'spherical-segment-2b': {
-        inputs: [
-          { key: 'a', label: 'a', desc: 'lower radius', sample: 8 },
-          { key: 'b', label: 'b', desc: 'upper radius', sample: 5 },
-          { key: 'h', label: 'h', desc: 'thickness', sample: 4 }
-        ],
-        compute: ({ a, b, h }) => {
-          if (!pos(h) || !Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b < 0) {
-            return { error: 'Enter positive h and non-negative radii a, b.' };
-          }
-          const coef = (h * (3 * a * a + 3 * b * b + h * h)) / 6;
-          return [
-            { label: 'Volume (V)', value: PI * coef },
-            { label: 'Exact', text: `${fmt(coef)}π` }
-          ];
-        }
+        given: [['a', '8'], ['b', '5'], ['h', '4']],
+        steps: [String.raw`V = \frac{1}{6}\pi(4)\left(3(8^2) + 3(5^2) + 4^2\right) = \frac{566}{3}\pi`],
+        results: [{ label: 'Volume (V)', text: '592.7138' }]
       },
       'pappus-guldinus': {
-        inputs: [
-          { key: 'r', label: '<span style="text-decoration:overline">r</span>', desc: 'centroid radius', sample: 5 },
-          { key: 'A', label: 'A', desc: 'region area', sample: 12 }
-        ],
-        compute: ({ r, A }) => pos(r, A)
-          ? [
-              { label: 'Volume (V)', value: 2 * PI * r * A },
-              { label: 'Exact', text: `${fmt(2 * r * A)}π` }
-            ]
-          : { error: 'Enter positive centroid radius and area.' }
+        given: [['<span style="text-decoration:overline">r</span>', '5'], ['A', '12']],
+        steps: [String.raw`V = 2\pi(5)(12) = 120\pi`],
+        results: [{ label: 'Volume (V)', text: '376.9911' }, { label: 'Exact', text: '120π' }]
       }
-    };
-    Object.entries(regs).forEach(([id, spec]) => window.FormulaCalc.register(id, spec));
+    });
   }
 
   // ==================== 6 NEW 2D VECTOR SVG DIAGRAMS ====================

@@ -581,7 +581,7 @@ const summarySolveBtn = document.getElementById('summarySolveBtn');
 
 const detailTabVars = document.getElementById('detailTabVars');
 const detailTabGuide = document.getElementById('detailTabGuide');
-const detailTabCalc = document.getElementById('detailTabCalc');
+const detailTabExample = document.getElementById('detailTabExample');
 const detailCard = document.getElementById('detailCard');
 const detailSheetBackdrop = document.getElementById('detailSheetBackdrop');
 const detailSheetHead = document.getElementById('detailSheetHead');
@@ -619,7 +619,7 @@ function closeDetailSheet() {
 }
 const panelVars = document.getElementById('panelVars');
 const panelGuide = document.getElementById('panelGuide');
-const panelCalc = document.getElementById('panelCalc');
+const panelExample = document.getElementById('panelExample');
 
 const trapBox = document.getElementById('trapBox');
 const trapText = document.getElementById('trapText');
@@ -1835,7 +1835,7 @@ function setDetailTab(tab) {
   const tabs = [
     [detailTabVars, panelVars, 'vars'],
     [detailTabGuide, panelGuide, 'guide'],
-    [detailTabCalc, panelCalc, 'calc']
+    [detailTabExample, panelExample, 'example']
   ];
   tabs.forEach(([btn, panel, key]) => {
     const active = key === target;
@@ -1846,8 +1846,8 @@ function setDetailTab(tab) {
     if (panel) panel.classList.toggle('hidden', !active);
   });
 
-  if (target === 'calc' && window.FormulaCalc) {
-    window.FormulaCalc.refreshColors();
+  if (target === 'example' && window.FormulaExamples) {
+    setTimeout(() => window.FormulaExamples.fitMath(), 20);
   }
 }
 
@@ -1855,8 +1855,9 @@ function renderSlideNotes(slide) {
   const meta = getSlideMeta(slide) || (slide && (slide.trap || slide.intuition) ? { trap: slide.trap, intuition: slide.intuition } : null);
   const masked = studyMode && !isFormulaRevealed;
 
+  const hasEx = !!(window.FormulaExamples && window.FormulaExamples.hasExample(slide));
   if (detailTabGuide) detailTabGuide.disabled = masked;
-  if (detailTabCalc) detailTabCalc.disabled = masked || !(window.FormulaCalc && window.FormulaCalc.hasSpec(slide.id));
+  if (detailTabExample) detailTabExample.disabled = masked || !hasEx;
 
   const hasTrap = !!(meta && meta.trap);
   const hasIntuition = !!(meta && meta.intuition);
@@ -1882,11 +1883,11 @@ function renderSlideNotes(slide) {
 
   renderBreakdown(slide);
 
-  if (window.FormulaCalc) {
-    window.FormulaCalc.render(slide, masked);
+  if (window.FormulaExamples) {
+    window.FormulaExamples.render(slide, masked);
   }
 
-  if (masked && activeDetailTab !== 'vars') {
+  if ((masked && activeDetailTab !== 'vars') || (!hasEx && activeDetailTab === 'example')) {
     setDetailTab('vars');
   } else {
     setDetailTab(activeDetailTab);
@@ -1907,7 +1908,6 @@ function refreshCurrentSlideColors() {
     Engine3D.requestRender();
   }
   updateMeasurePill(slide);
-  if (window.FormulaCalc) window.FormulaCalc.refreshColors();
 }
 // ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '', syncNotes = true) {
@@ -2763,6 +2763,7 @@ document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     setDetailTab(btn.dataset.detailTab);
     if (btn.dataset.detailTab === 'guide') setTimeout(fitAllMath, 20);
+    if (btn.dataset.detailTab === 'example' && window.FormulaExamples) setTimeout(() => window.FormulaExamples.fitMath(), 20);
   });
 });
 
@@ -2887,15 +2888,13 @@ window.addEventListener('keydown', (e) => {
     if (isDetailSheetOpen()) closeDetailSheet();
     else openDetailSheet();
     return;
-  } else if (e.key === 'k' || e.key === 'K') {
+  } else if (e.key === 'e' || e.key === 'E') {
     e.preventDefault();
     if (studyMode) return;
-    if (!(studyMode && !isFormulaRevealed)) {
-      if (isDetailSheetOpen() && activeDetailTab === 'calc') closeDetailSheet();
-      else {
-        openDetailSheet('calc');
-        if (window.FormulaCalc) window.FormulaCalc.focusFirstInput();
-      }
+    const slide = filteredSlides[currentIndex];
+    if (slide && window.FormulaExamples && window.FormulaExamples.hasExample(slide)) {
+      if (isDetailSheetOpen() && activeDetailTab === 'example') closeDetailSheet();
+      else openDetailSheet('example');
     }
   } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const slide = filteredSlides[currentIndex];
@@ -3212,6 +3211,9 @@ if (typeof ResizeObserver !== 'undefined') {
 
 window.addEventListener('resize', () => {
   fitAllMath();
+  if (currentScreen === 'slides' && activeDetailTab === 'example' && window.FormulaExamples) {
+    window.FormulaExamples.fitMath();
+  }
   if (currentScreen === 'drill' && window.FormulaDrill) {
     window.FormulaDrill.fitAllDrillMath();
   }

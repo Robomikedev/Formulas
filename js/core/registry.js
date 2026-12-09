@@ -231,9 +231,9 @@ window.FormulaRegistry = (() => {
         window.FormulaDrill.register(p.drills);
         delete p.drills;
       }
-      if (p.calcs && window.FormulaCalc && typeof window.FormulaCalc.register === 'function') {
-        Object.entries(p.calcs).forEach(([id, spec]) => window.FormulaCalc.register(id, spec));
-        delete p.calcs;
+      if (p.examples && window.FormulaExamples && typeof window.FormulaExamples.registerMap === 'function') {
+        window.FormulaExamples.registerMap(p.examples);
+        delete p.examples;
       }
       if (p.notes && window.SLIDE_NOTES) {
         Object.assign(window.SLIDE_NOTES, p.notes);
@@ -291,7 +291,7 @@ window.FormulaRegistry = (() => {
     const deferred = {};
     if (pack.diagrams) deferred.diagrams = pack.diagrams;
     if (pack.drills) deferred.drills = pack.drills;
-    if (pack.calcs) deferred.calcs = pack.calcs;
+    if (pack.examples) deferred.examples = pack.examples;
     if (pack.notes) deferred.notes = pack.notes;
     if (pack.breakdowns) deferred.breakdowns = pack.breakdowns;
     if (pack.varColors) deferred.varColors = pack.varColors;

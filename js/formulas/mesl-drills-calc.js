@@ -154,7 +154,7 @@
   }
 
   // ==================== 48 INTERACTIVE BOARD-EXAM CALCULATORS (ALIGNED TO SPLIT IDS) ====================
-  if (!window.FormulaCalc) return;
+  if (!window.FormulaExamples) return;
 
   const CALCS = {
     // ---- MATH: ALGEBRA ----
@@ -836,5 +836,5 @@
     }
   };
 
-  Object.entries(CALCS).forEach(([id, spec]) => window.FormulaCalc.register(id, spec));
+  Object.entries(CALCS).forEach(([id, spec]) => window.FormulaExamples.registerFromSpec(id, spec));
 })();
