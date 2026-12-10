@@ -14,10 +14,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#1",
     "statement": "Find the root mean square of 9, 11, 23, and 35.",
     "choices": [
-      "A. 22.11",
-      "B. 27.62",
-      "C. 26.34",
-      "D. 24.34"
+      "22.11",
+      "27.62",
+      "26.34",
+      "24.34"
     ],
     "correctIndex": 0,
     "answer": "A. 22.11",
@@ -54,10 +54,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#2",
     "statement": "Determine the value of ∫ from -1 to 2 of (x³ + x⁵ + sin x) dx.",
     "choices": [
-      "A. 0",
-      "B. 1.75",
-      "C. 3.1416",
-      "D. 15.21"
+      "0",
+      "1.75",
+      "3.1416",
+      "15.21"
     ],
     "correctIndex": 3,
     "answer": "D. 15.21",
@@ -98,10 +98,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#3",
     "statement": "Think of a number. Double the number. Subtract 6 from the result and divide the answer by 2. The quotient will be 20. What is the number you think?",
     "choices": [
-      "A. 12",
-      "B. 20",
-      "C. 23",
-      "D. 32"
+      "12",
+      "20",
+      "23",
+      "32"
     ],
     "correctIndex": 2,
     "answer": "C. 23",
@@ -137,10 +137,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#4",
     "statement": "An Electrical Engineer obtained a loan of P50,000.00 at the rate of 6% compounded annually to repair his mistress' house. How much must the Electrical Engineer pay monthly to amortize the loan within a period of ten years?",
     "choices": [
-      "A. P605.20",
-      "B. P551.10",
-      "C. P505.90",
-      "D. P508.90"
+      "P605.20",
+      "P551.10",
+      "P505.90",
+      "P508.90"
     ],
     "correctIndex": 1,
     "answer": "B. P551.10",
@@ -178,10 +178,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#5",
     "statement": "A certain generator has an electrical output in the form of a sine wave whose equation is y = 5 sin 4x. Compute the sum of the amplitude and frequency.",
     "choices": [
-      "A. 7",
-      "B. 8",
-      "C. 9",
-      "D. 10"
+      "7",
+      "8",
+      "9",
+      "10"
     ],
     "correctIndex": 2,
     "answer": "C. 9",
@@ -214,10 +214,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#6",
     "statement": "Determine the diameter of a circle, x² + y² - 6x + 4y - 23 = 0.",
     "choices": [
-      "A. 9 units",
-      "B. 11 units",
-      "C. 12 units",
-      "D. 10 units"
+      "9 units",
+      "11 units",
+      "12 units",
+      "10 units"
     ],
     "correctIndex": 2,
     "answer": "C. 12 units",
@@ -253,10 +253,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#7",
     "statement": "What is the present value of P6,000.00 due in 8 years if money is worth 12% compounded semi-annually?",
     "choices": [
-      "A. P1,896.23",
-      "B. P1,869.23",
-      "C. P2,361.88",
-      "D. P1,968.23"
+      "P1,896.23",
+      "P1,869.23",
+      "P2,361.88",
+      "P1,968.23"
     ],
     "correctIndex": 2,
     "answer": "C. P2,361.88",
@@ -294,10 +294,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#8",
     "statement": "How many permutations can be made from the letters of the word ENGINEERING?",
     "choices": [
-      "A. 277 200",
-      "B. 272 700",
-      "C. 200 277",
-      "D. 227 700"
+      "277 200",
+      "272 700",
+      "200 277",
+      "227 700"
     ],
     "correctIndex": 0,
     "answer": "A. 277 200",
@@ -334,10 +334,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#9",
     "statement": "If the slope y = 4x + 1 is 4, using implicit differentiation, find the first derivative of 9x² + 18xy + 9y² - 16x² = 0.",
     "choices": [
-      "A. 1/2",
-      "B. 1/3",
-      "C. 1/4",
-      "D. 1/8"
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/8"
     ],
     "correctIndex": 1,
     "answer": "B. 1/3",
@@ -373,10 +373,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#10",
     "statement": "If a mechanical engineer borrowed money from his girlfriend with simple interest of 12%, determine the present worth of P70,000.00 which is due at the end of 7 months.",
     "choices": [
-      "A. P72,200",
-      "B. P70,200.20",
-      "C. P65,420.56",
-      "D. P70,093.20"
+      "P72,200",
+      "P70,200.20",
+      "P65,420.56",
+      "P70,093.20"
     ],
     "correctIndex": 2,
     "answer": "C. P65,420.56",
@@ -414,10 +414,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#11",
     "statement": "What is the least common denominator or simply LCD of 1/12 and 1/16?",
     "choices": [
-      "A. 30",
-      "B. 48",
-      "C. 72",
-      "D. 54"
+      "30",
+      "48",
+      "72",
+      "54"
     ],
     "correctIndex": 1,
     "answer": "B. 48",
@@ -449,10 +449,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#12",
     "statement": "A bag contains 4 white and 5 red balls. If two balls are drawn at random, find the probability that both are white.",
     "choices": [
-      "A. 0.375",
-      "B. 0.10714",
-      "C. 0.16667",
-      "D. 0.28571"
+      "0.375",
+      "0.10714",
+      "0.16667",
+      "0.28571"
     ],
     "correctIndex": 2,
     "answer": "C. 0.16667",
@@ -491,10 +491,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#13",
     "statement": "What time between 3 and 4 o'clock will the hands of the clock be opposite one another?",
     "choices": [
-      "A. 3:47.09",
-      "B. 3:48.09",
-      "C. 3:49.09",
-      "D. 3:50.09"
+      "3:47.09",
+      "3:48.09",
+      "3:49.09",
+      "3:50.09"
     ],
     "correctIndex": 2,
     "answer": "C. 3:49.09",
@@ -534,10 +534,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#14",
     "statement": "An equilateral triangular grass has sides of 15 m. A cow is tied to one of the corners with rope length of 15 m. Find the area covered by the cow on the grass.",
     "choices": [
-      "A. 67.43 m²",
-      "B. 77.43 m²",
-      "C. 87.43 m²",
-      "D. 97.43 m²"
+      "67.43 m²",
+      "77.43 m²",
+      "87.43 m²",
+      "97.43 m²"
     ],
     "correctIndex": 3,
     "answer": "D. 97.43 m²",
@@ -574,10 +574,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#15",
     "statement": "Determine the type of flow of fluid flowing inside 25.4 cm radius pipe at a velocity of 10 m/s and a viscosity of 1.131 × 10⁻² Pa-s.",
     "choices": [
-      "A. Laminar",
-      "B. Turbulent",
-      "C. Critical flow",
-      "D. Transition flow"
+      "Laminar",
+      "Turbulent",
+      "Critical flow",
+      "Transition flow"
     ],
     "correctIndex": 1,
     "answer": "B. Turbulent",
@@ -616,10 +616,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#16",
     "statement": "In the following identities, which one is different from the others?",
     "choices": [
-      "A. 2cos²x - 1",
-      "B. cos⁴x - sin⁴x",
-      "C. cos³x - sin³x",
-      "D. 1 - 2sin²x"
+      "2cos²x - 1",
+      "cos⁴x - sin⁴x",
+      "cos³x - sin³x",
+      "1 - 2sin²x"
     ],
     "correctIndex": 2,
     "answer": "C. cos³x - sin³x",
@@ -658,10 +658,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#17",
     "statement": "Estimate the median of the following set of numbers: 18, 24, 27, 30, 36, 42, 50, 60.",
     "choices": [
-      "A. 31.82",
-      "B. 32.29",
-      "C. 33",
-      "D. 29.96"
+      "31.82",
+      "32.29",
+      "33",
+      "29.96"
     ],
     "correctIndex": 2,
     "answer": "C. 33",
@@ -694,10 +694,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#18",
     "statement": "How many permutations can be made from the letters x, y and z taken two at a time?",
     "choices": [
-      "A. 6",
-      "B. 8",
-      "C. 18",
-      "D. 64"
+      "6",
+      "8",
+      "18",
+      "64"
     ],
     "correctIndex": 0,
     "answer": "A. 6",
@@ -733,10 +733,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#19",
     "statement": "Solve for the length of the hypotenuse of a right triangle if length of the two legs are 7 m and 14 m, respectively.",
     "choices": [
-      "A. 10.363 m",
-      "B. 12.567 m",
-      "C. 15.652 m",
-      "D. 17.464 m"
+      "10.363 m",
+      "12.567 m",
+      "15.652 m",
+      "17.464 m"
     ],
     "correctIndex": 2,
     "answer": "C. 15.652 m",
@@ -773,10 +773,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#20",
     "statement": "A car in overtaking a trailer, uniformly accelerated its speed from 40 km/hr to 90 km/hr in 8 seconds. Calculate the distance travelled during the period of acceleration (choices in ft).",
     "choices": [
-      "A. 464 ft",
-      "B. 474 ft",
-      "C. 484 ft",
-      "D. 494 ft"
+      "464 ft",
+      "474 ft",
+      "484 ft",
+      "494 ft"
     ],
     "correctIndex": 1,
     "answer": "B. 474 ft",
@@ -814,10 +814,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#21",
     "statement": "What is the simple interest rate if an investment of P37,500.00 accumulates to P45,937.5 in 16 months?",
     "choices": [
-      "A. 0.15",
-      "B. 0.20",
-      "C. 0.21",
-      "D. 0.17"
+      "0.15",
+      "0.20",
+      "0.21",
+      "0.17"
     ],
     "correctIndex": 3,
     "answer": "D. 0.17",
@@ -855,10 +855,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#22",
     "statement": "How much money should a man invest in a bank account paying 8 percent annual interest compounded continuously if he wants to use the money to buy 20,000 equipment in 5 years?",
     "choices": [
-      "A. P11,237.45",
-      "B. P15,346.76",
-      "C. P12,457.45",
-      "D. P13,406.40"
+      "P11,237.45",
+      "P15,346.76",
+      "P12,457.45",
+      "P13,406.40"
     ],
     "correctIndex": 3,
     "answer": "D. P13,406.40",
@@ -896,10 +896,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#23",
     "statement": "A Carpenter was charged P350 for food and lodging everyday even in 3 idle days. Find his daily wage if his net pay after 20 days period is P10,000.00.",
     "choices": [
-      "A. P1000",
-      "B. P1100",
-      "C. P1200",
-      "D. P1300"
+      "P1000",
+      "P1100",
+      "P1200",
+      "P1300"
     ],
     "correctIndex": 0,
     "answer": "A. P1000",
@@ -938,10 +938,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#24",
     "statement": "According to Newton's law of cooling the temperature of an object changes at a rate proportional to the difference in temperature between the object and the outside medium. If an object whose temperature is 70° is placed in a medium whose temperature is 20°F and 40°F after 3 minutes, what will its temperature be after 6 minutes?",
     "choices": [
-      "A. 26°F",
-      "B. 38°F",
-      "C. 28°F",
-      "D. 20°F"
+      "26°F",
+      "38°F",
+      "28°F",
+      "20°F"
     ],
     "correctIndex": 2,
     "answer": "C. 28°F",
@@ -980,10 +980,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#25",
     "statement": "Find the volume obtained if the region bounded by y = x² and y = 2x is rotated about x-axis.",
     "choices": [
-      "A. 64π/15",
-      "B. 32π/15",
-      "C. 16π/15",
-      "D. 12π/15"
+      "64π/15",
+      "32π/15",
+      "16π/15",
+      "12π/15"
     ],
     "correctIndex": 0,
     "answer": "A. 64π/15",
@@ -1020,10 +1020,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#26",
     "statement": "A police car is 20 ft away from a long straight wall, its beacon, rotating 1 revolution per second, shines a beam of light on the wall. How fast is the beam moving when it is closest to the police car?",
     "choices": [
-      "A. 15π ft/s",
-      "B. 20π ft/s",
-      "C. 30π ft/s",
-      "D. 40π ft/s"
+      "15π ft/s",
+      "20π ft/s",
+      "30π ft/s",
+      "40π ft/s"
     ],
     "correctIndex": 3,
     "answer": "D. 40π ft/s",
@@ -1063,10 +1063,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#27",
     "statement": "A rectangle is to be inscribed in the ellipse x²/200 + y²/100 = 1. (Find the maximum area.)",
     "choices": [
-      "A. 263",
-      "B. 273",
-      "C. 283",
-      "D. 293"
+      "263",
+      "273",
+      "283",
+      "293"
     ],
     "correctIndex": 2,
     "answer": "C. 283",
@@ -1107,10 +1107,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#28",
     "statement": "A spherical wedge made of gold with 100 degrees angle is cut from a sphere with 30 cm diameter. The wedge is melted down to form a rectangular gold bar with cross-sectional area of 100 cm². Find the length of the bar.",
     "choices": [
-      "A. 33.27 cm",
-      "B. 35.27 cm",
-      "C. 37.27 cm",
-      "D. 39.27 cm"
+      "33.27 cm",
+      "35.27 cm",
+      "37.27 cm",
+      "39.27 cm"
     ],
     "correctIndex": 3,
     "answer": "D. 39.27 cm",
@@ -1152,10 +1152,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#29",
     "statement": "An open box is to be constructed from a 12 × 12 inches piece of cardboard by cutting away squares of equal size from the four corners and folding up the sides. Determine the size of the cut out that maximizes the volume of the box.",
     "choices": [
-      "A. 2 in",
-      "B. 3 in",
-      "C. 4 in",
-      "D. 1 in"
+      "2 in",
+      "3 in",
+      "4 in",
+      "1 in"
     ],
     "correctIndex": 0,
     "answer": "A. 2 in",
@@ -1192,10 +1192,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#30",
     "statement": "An electric motor has a cash price of P9,000. It can also be bought on installment basis with down payment of P2000 and with periodic equal payments at the end of every 6 months for 5 years if interest is fixed at 8% compounded semi-annually, how much is each periodic payment?",
     "choices": [
-      "A. P122.56",
-      "B. P439.56",
-      "C. P863",
-      "D. P874.32"
+      "P122.56",
+      "P439.56",
+      "P863",
+      "P874.32"
     ],
     "correctIndex": 2,
     "answer": "C. P863",
@@ -1234,10 +1234,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#31",
     "statement": "A ski resort installs two new ski lift at a cost of P2,250,000. The resort expects annual gross revenue to increase P500,000 while it incurs an annual expense of P50,000 for lift operations and maintenance. What is the payback period?",
     "choices": [
-      "A. 4 years",
-      "B. 3 years",
-      "C. 2 years",
-      "D. 5 years"
+      "4 years",
+      "3 years",
+      "2 years",
+      "5 years"
     ],
     "correctIndex": 3,
     "answer": "D. 5 years",
@@ -1271,10 +1271,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#32",
     "statement": "From a deck of ordinary cards, what is the probability of drawing a spade or face card?",
     "choices": [
-      "A. 48.08%",
-      "B. 42.31%",
-      "C. 5.77%",
-      "D. 33.33%"
+      "48.08%",
+      "42.31%",
+      "5.77%",
+      "33.33%"
     ],
     "correctIndex": 1,
     "answer": "B. 42.31%",
@@ -1313,10 +1313,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#33",
     "statement": "A perfect gas is expanded polytropically with an initial volume and temperature of 0.06 m³ and 147°C respectively. If the final volume and temperature are 0.21 m³ and 21°C respectively, what is the index of the expansion?",
     "choices": [
-      "A. 1.285",
-      "B. 1.212",
-      "C. 1.333",
-      "D. 1.400"
+      "1.285",
+      "1.212",
+      "1.333",
+      "1.400"
     ],
     "correctIndex": 0,
     "answer": "A. 1.285",
@@ -1353,10 +1353,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#34",
     "statement": "Celestino owes P500 due in 3 years and P800 due in 8 years. He is allowed to settle these obligations by a single payment on the 6th year. Find how much he must pay on the 6th year if money is worth 14% compounded semi-annually.",
     "choices": [
-      "A. P1,360.68",
-      "B. P1,559.12",
-      "C. P1,339.68",
-      "D. P1,669.12"
+      "P1,360.68",
+      "P1,559.12",
+      "P1,339.68",
+      "P1,669.12"
     ],
     "correctIndex": 0,
     "answer": "A. P1,360.68",
@@ -1395,10 +1395,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#35",
     "statement": "If x² + y² - 6x = 0 is a circle, then the equation 3xy = 7 is an equation of:",
     "choices": [
-      "A. Parabola",
-      "B. Hyperbola",
-      "C. Circle",
-      "D. Ellipse"
+      "Parabola",
+      "Hyperbola",
+      "Circle",
+      "Ellipse"
     ],
     "correctIndex": 1,
     "answer": "B. Hyperbola",
@@ -1434,10 +1434,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#36",
     "statement": "Cleofas borrowed P2,000.00 from a bank and agreed to pay the loan at the end of one year. The bank discounted the loan and gave him P1850 in cash. Determine the rate of discount.",
     "choices": [
-      "A. 3.75%",
-      "B. 3.12%",
-      "C. 7.50%",
-      "D. 1.20%"
+      "3.75%",
+      "3.12%",
+      "7.50%",
+      "1.20%"
     ],
     "correctIndex": 2,
     "answer": "C. 7.50%",
@@ -1471,10 +1471,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#37",
     "statement": "A machine was purchased under these terms: P40,000 down and P5,000 each month for 5 years. If money is worth 12% compounded monthly, what is the cash price of the machine?",
     "choices": [
-      "A. P144,775.19",
-      "B. P245,775.19",
-      "C. P542,775.91",
-      "D. P264,775.19"
+      "P144,775.19",
+      "P245,775.19",
+      "P542,775.91",
+      "P264,775.19"
     ],
     "correctIndex": 3,
     "answer": "D. P264,775.19",
@@ -1514,10 +1514,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#38",
     "statement": "In triangle ABC, side a = 30, b = 35 and c = 40. Find the perimeter of an escribed circle tangent to 35 cm side.",
     "choices": [
-      "A. 162.51 cm",
-      "B. 172.51 cm",
-      "C. 182.51 cm",
-      "D. 192.51 cm"
+      "162.51 cm",
+      "172.51 cm",
+      "182.51 cm",
+      "192.51 cm"
     ],
     "correctIndex": 2,
     "answer": "C. 182.51 cm",
@@ -1559,10 +1559,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#39",
     "statement": "A 5-meter extension ladder leans against the wall; the bottom is 3 m from the wall. If the bottom stays at the same place, how much should the ladder be extended so that the top would lean against the wall 2 meter higher?",
     "choices": [
-      "A. 1.21 m",
-      "B. 1.71 m",
-      "C. 0.50 m",
-      "D. 0.83095 m"
+      "1.21 m",
+      "1.71 m",
+      "0.50 m",
+      "0.83095 m"
     ],
     "correctIndex": 1,
     "answer": "B. 1.71 m",
@@ -1601,10 +1601,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#40",
     "statement": "The salary of an employee's job has five levels, each one 5% greater than the one below it. Due to circumstances, the salary of the employee must be reduced from the top (fifth) level to the second level, which means a reduction of P3,000.00 per month. What is the employee's present salary per month?",
     "choices": [
-      "A. P22,032.50",
-      "B. P23,022.50",
-      "C. P22,320.50",
-      "D. P22,302.50"
+      "P22,032.50",
+      "P23,022.50",
+      "P22,320.50",
+      "P22,302.50"
     ],
     "correctIndex": 0,
     "answer": "A. P22,032.50",
@@ -1646,10 +1646,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#41",
     "statement": "A cubical container that measures 60 mm on a side is tightly packed with eight marbles and is filled with water. All eight marbles are in contact with the walls of the container and the adjacent marbles. All the marbles are the same size. What is the volume of water in the container?",
     "choices": [
-      "A. 131,096.51 mm³",
-      "B. 102,902.66 mm³",
-      "C. 68,641.97 mm³",
-      "D. 131,960.51 mm³"
+      "131,096.51 mm³",
+      "102,902.66 mm³",
+      "68,641.97 mm³",
+      "131,960.51 mm³"
     ],
     "correctIndex": 1,
     "answer": "B. 102,902.66 mm³",
@@ -1686,10 +1686,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#42",
     "statement": "Determine the distance traveled by a particle between a time interval of 0.3 second to 0.5 second if its velocity is v = 12t⁴ + 7/t, where v is in cm/s and t is in seconds.",
     "choices": [
-      "A. 3.75 cm",
-      "B. 2.84 cm",
-      "C. 2.75 cm",
-      "D. 3.64 cm"
+      "3.75 cm",
+      "2.84 cm",
+      "2.75 cm",
+      "3.64 cm"
     ],
     "correctIndex": 3,
     "answer": "D. 3.64 cm",
@@ -1726,10 +1726,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#43",
     "statement": "Five years ago, the father is three times as old as his son. Ten years from now, the father will be twice as old as his son. How old is the son 15 years from now?",
     "choices": [
-      "A. 35 years old",
-      "B. 20 years old",
-      "C. 50 years old",
-      "D. 38 years old"
+      "35 years old",
+      "20 years old",
+      "50 years old",
+      "38 years old"
     ],
     "correctIndex": 0,
     "answer": "A. 35 years old",
@@ -1767,10 +1767,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#44",
     "statement": "From the top of tower A, the angle of elevation of the top of the tower B is 46°. From the foot of tower B, the angle of elevation of the top of tower A is 28°. Both towers are on a level ground. If the height of tower B is 140 m, how high is tower A?",
     "choices": [
-      "A. 47.5 m",
-      "B. 44.1 m",
-      "C. 42.3 m",
-      "D. 38.6 m"
+      "47.5 m",
+      "44.1 m",
+      "42.3 m",
+      "38.6 m"
     ],
     "correctIndex": 0,
     "answer": "A. 47.5 m",
@@ -1809,10 +1809,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#45",
     "statement": "Find the equation of line tangent to the hyperbola 3x² - 2y² + 4x + 25 = 0 at P(1, 4).",
     "choices": [
-      "A. 2x - 8y + 21 = 0",
-      "B. 3x - 8y + 23 = 0",
-      "C. 4x - 8y + 25 = 0",
-      "D. 5x - 8y + 27 = 0"
+      "2x - 8y + 21 = 0",
+      "3x - 8y + 23 = 0",
+      "4x - 8y + 25 = 0",
+      "5x - 8y + 27 = 0"
     ],
     "correctIndex": 3,
     "answer": "D. 5x - 8y + 27 = 0",
@@ -1850,10 +1850,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#46",
     "statement": "What is the acid test ratio?",
     "choices": [
-      "A. The ratio of owner's equity to total current liabilities",
-      "B. The ratio of all assets to actual current liabilities",
-      "C. The ratio of current assets (exclusive of inventory) to the total current liabilities",
-      "D. The ratio of gross margin to operating, sales, and administrative expenses"
+      "The ratio of owner's equity to total current liabilities",
+      "The ratio of all assets to actual current liabilities",
+      "The ratio of current assets (exclusive of inventory) to the total current liabilities",
+      "The ratio of gross margin to operating, sales, and administrative expenses"
     ],
     "correctIndex": 2,
     "answer": "C. The ratio of current assets (exclusive of inventory) to the total current liabilities",
@@ -1882,10 +1882,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#47",
     "statement": "How do you call the energy required to move 1 Coulomb of charge through an element?",
     "choices": [
-      "A. Current",
-      "B. Voltage",
-      "C. Power",
-      "D. Resonance"
+      "Current",
+      "Voltage",
+      "Power",
+      "Resonance"
     ],
     "correctIndex": 1,
     "answer": "B. Voltage",
@@ -1914,10 +1914,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#48",
     "statement": "This is a number sequence where the succeeding term is obtained by adding the last pair of preceding terms, such as the sequence (1, 1, 2, 3, 5, 8, ...). How do you call this number sequence?",
     "choices": [
-      "A. Euler's number",
-      "B. Fermat number",
-      "C. Fibonacci number",
-      "D. Fourier series"
+      "Euler's number",
+      "Fermat number",
+      "Fibonacci number",
+      "Fourier series"
     ],
     "correctIndex": 2,
     "answer": "C. Fibonacci number",
@@ -1946,10 +1946,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#49",
     "statement": "If the roots of an equation are zero, then how do you classify the solutions?",
     "choices": [
-      "A. Extraneous solutions",
-      "B. Trivial solutions",
-      "C. Conditional solutions",
-      "D. Ambiguous solutions"
+      "Extraneous solutions",
+      "Trivial solutions",
+      "Conditional solutions",
+      "Ambiguous solutions"
     ],
     "correctIndex": 1,
     "answer": "B. Trivial solutions",
@@ -1978,10 +1978,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#50",
     "statement": "In electricity, how do you call the rate of charge flow?",
     "choices": [
-      "A. Potential difference",
-      "B. Current",
-      "C. Voltage",
-      "D. Power"
+      "Potential difference",
+      "Current",
+      "Voltage",
+      "Power"
     ],
     "correctIndex": 1,
     "answer": "B. Current",
@@ -2010,10 +2010,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#51",
     "statement": "This law in electrical circuits states, \"The algebraic sum of currents entering a node (or a closed boundary) is zero.\" How do you call this law?",
     "choices": [
-      "A. Kirchhoff's current law",
-      "B. Ohm's current law",
-      "C. Kirchhoff's voltage law",
-      "D. Ohm's voltage law"
+      "Kirchhoff's current law",
+      "Ohm's current law",
+      "Kirchhoff's voltage law",
+      "Ohm's voltage law"
     ],
     "correctIndex": 0,
     "answer": "A. Kirchhoff's current law",
@@ -2042,10 +2042,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#52",
     "statement": "This law in electrical circuits states, \"The algebraic sum of all voltages around a closed path (or loop) is zero.\" How do you call this law?",
     "choices": [
-      "A. Kirchhoff's current law",
-      "B. Ohm's current law",
-      "C. Kirchhoff's voltage law",
-      "D. Ohm's voltage law"
+      "Kirchhoff's current law",
+      "Ohm's current law",
+      "Kirchhoff's voltage law",
+      "Ohm's voltage law"
     ],
     "correctIndex": 2,
     "answer": "C. Kirchhoff's voltage law",
@@ -2074,10 +2074,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#53",
     "statement": "In electrical, what is the SI unit of conductance?",
     "choices": [
-      "A. Ohm",
-      "B. Mho",
-      "C. Siemens",
-      "D. Ampere"
+      "Ohm",
+      "Mho",
+      "Siemens",
+      "Ampere"
     ],
     "correctIndex": 2,
     "answer": "C. Siemens",
@@ -2106,10 +2106,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#54",
     "statement": "Which of the following is the equivalent of 1 Ampere?",
     "choices": [
-      "A. 1 Coulomb per second",
-      "B. 1 Joule per Coulomb",
-      "C. 1 Volt per Ampere",
-      "D. 1 Ampere per Coulomb"
+      "1 Coulomb per second",
+      "1 Joule per Coulomb",
+      "1 Volt per Ampere",
+      "1 Ampere per Coulomb"
     ],
     "correctIndex": 0,
     "answer": "A. 1 Coulomb per second",
@@ -2138,10 +2138,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#55",
     "statement": "This is the process of expressing a polynomial as the product of another polynomial or monomial of lower degree. What is this mathematical process?",
     "choices": [
-      "A. Decomposition",
-      "B. Rationalization",
-      "C. Factoring",
-      "D. Polynomial damping"
+      "Decomposition",
+      "Rationalization",
+      "Factoring",
+      "Polynomial damping"
     ],
     "correctIndex": 2,
     "answer": "C. Factoring",
@@ -2170,10 +2170,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#56",
     "statement": "This is a point where the concavity of a curve changes or when the slope of the curve is neither increasing nor decreasing. What is this point commonly called?",
     "choices": [
-      "A. Maximum point",
-      "B. Minimum point",
-      "C. Point of tangency",
-      "D. Point of inflection"
+      "Maximum point",
+      "Minimum point",
+      "Point of tangency",
+      "Point of inflection"
     ],
     "correctIndex": 3,
     "answer": "D. Point of inflection",
@@ -2202,10 +2202,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#57",
     "statement": "How do you call the axis of the hyperbola that passes through the center, the foci and vertices?",
     "choices": [
-      "A. Transverse axis",
-      "B. Conjugate axis",
-      "C. Asymptotic axis",
-      "D. Major axis"
+      "Transverse axis",
+      "Conjugate axis",
+      "Asymptotic axis",
+      "Major axis"
     ],
     "correctIndex": 0,
     "answer": "A. Transverse axis",
@@ -2233,10 +2233,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#58",
     "statement": "What is a number which could not be expressed as a quotient of two integers?",
     "choices": [
-      "A. Natural",
-      "B. Rational",
-      "C. Irrational",
-      "D. Surd"
+      "Natural",
+      "Rational",
+      "Irrational",
+      "Surd"
     ],
     "correctIndex": 2,
     "answer": "C. Irrational",
@@ -2265,10 +2265,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#59",
     "statement": "How do you call the opposite of the prefix nano?",
     "choices": [
-      "A. Peta",
-      "B. Tera",
-      "C. Giga",
-      "D. Hexa"
+      "Peta",
+      "Tera",
+      "Giga",
+      "Hexa"
     ],
     "correctIndex": 2,
     "answer": "C. Giga",
@@ -2297,10 +2297,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#60",
     "statement": "What do you call a triangle having three unequal sides?",
     "choices": [
-      "A. Obtuse",
-      "B. Oblique",
-      "C. Scalene",
-      "D. Isosceles"
+      "Obtuse",
+      "Oblique",
+      "Scalene",
+      "Isosceles"
     ],
     "correctIndex": 2,
     "answer": "C. Scalene",
@@ -2328,10 +2328,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#61",
     "statement": "How do you call the distance of a point from the y-axis?",
     "choices": [
-      "A. Polar distance",
-      "B. Coordinate",
-      "C. Abscissa",
-      "D. Ordinate"
+      "Polar distance",
+      "Coordinate",
+      "Abscissa",
+      "Ordinate"
     ],
     "correctIndex": 2,
     "answer": "C. Abscissa",
@@ -2359,10 +2359,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#62",
     "statement": "This is the measure of central tendency defined as the most frequent score. How do you call this measure of central tendency?",
     "choices": [
-      "A. Median",
-      "B. Mode",
-      "C. Mean",
-      "D. Deviation"
+      "Median",
+      "Mode",
+      "Mean",
+      "Deviation"
     ],
     "correctIndex": 1,
     "answer": "B. Mode",
@@ -2390,10 +2390,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#63",
     "statement": "Which of the following is the equivalent of 1 mil?",
     "choices": [
-      "A. One-tenth of an inch",
-      "B. One-thousandth of an inch",
-      "C. One millionth of an inch",
-      "D. One-half of an inch"
+      "One-tenth of an inch",
+      "One-thousandth of an inch",
+      "One millionth of an inch",
+      "One-half of an inch"
     ],
     "correctIndex": 1,
     "answer": "B. One-thousandth of an inch",
@@ -2422,10 +2422,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#64",
     "statement": "A polygon with ten sides is said to be:",
     "choices": [
-      "A. Dodecagon",
-      "B. Decagon",
-      "C. Decahedron",
-      "D. Dodecahedron"
+      "Dodecagon",
+      "Decagon",
+      "Decahedron",
+      "Dodecahedron"
     ],
     "correctIndex": 1,
     "answer": "B. Decagon",
@@ -2453,10 +2453,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#65",
     "statement": "Any number expressed in place-value notation with base 12 is known as:",
     "choices": [
-      "A. Duodecimal",
-      "B. Deontic",
-      "C. Decile",
-      "D. Dedekind"
+      "Duodecimal",
+      "Deontic",
+      "Decile",
+      "Dedekind"
     ],
     "correctIndex": 0,
     "answer": "A. Duodecimal",
@@ -2484,10 +2484,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#66",
     "statement": "Another name for derivative is said to be:",
     "choices": [
-      "A. Differential manifold",
-      "B. Partial derivative",
-      "C. Differential form",
-      "D. Differential coefficient"
+      "Differential manifold",
+      "Partial derivative",
+      "Differential form",
+      "Differential coefficient"
     ],
     "correctIndex": 3,
     "answer": "D. Differential coefficient",
@@ -2516,10 +2516,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#67",
     "statement": "Another term for rhombus is said to be:",
     "choices": [
-      "A. Dichotomy",
-      "B. Diamond",
-      "C. Cyclic quadrilateral",
-      "D. Bi-rectangular"
+      "Dichotomy",
+      "Diamond",
+      "Cyclic quadrilateral",
+      "Bi-rectangular"
     ],
     "correctIndex": 1,
     "answer": "B. Diamond",
@@ -2547,10 +2547,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#68",
     "statement": "A prefix denoting a multiple of ten times any of the physical units of the International System.",
     "choices": [
-      "A. Deka",
-      "B. Nano",
-      "C. Hecto",
-      "D. Exa"
+      "Deka",
+      "Nano",
+      "Hecto",
+      "Exa"
     ],
     "correctIndex": 0,
     "answer": "A. Deka",
@@ -2578,10 +2578,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#69",
     "statement": "The father of plane geometry.",
     "choices": [
-      "A. Euclid",
-      "B. Pythagoras",
-      "C. Aristotle",
-      "D. Galileo"
+      "Euclid",
+      "Pythagoras",
+      "Aristotle",
+      "Galileo"
     ],
     "correctIndex": 0,
     "answer": "A. Euclid",
@@ -2612,10 +2612,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#70",
     "statement": "This is the case of a solution of a plane triangle where the given data leads to two solutions. How do you call this case?",
     "choices": [
-      "A. Ambiguous case",
-      "B. Quadratic case",
-      "C. Extraneous case",
-      "D. Conditional case"
+      "Ambiguous case",
+      "Quadratic case",
+      "Extraneous case",
+      "Conditional case"
     ],
     "correctIndex": 0,
     "answer": "A. Ambiguous case",
@@ -2644,10 +2644,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#71",
     "statement": "It is a type of polygon in which each interior angle must be less than or equal to 180°, and all vertices point outwards away from the interior. How do you call this polygon?",
     "choices": [
-      "A. Concave polygon",
-      "B. Convex polygon",
-      "C. Regular polygon",
-      "D. Irregular polygon"
+      "Concave polygon",
+      "Convex polygon",
+      "Regular polygon",
+      "Irregular polygon"
     ],
     "correctIndex": 1,
     "answer": "B. Convex polygon",
@@ -2675,10 +2675,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#72",
     "statement": "It is a series of equal payments occurring at equal intervals of time where the first payment is made after several periods. How do you call this payment?",
     "choices": [
-      "A. Deferred annuity",
-      "B. Delayed annuity",
-      "C. Progressive annuity",
-      "D. Simple annuity"
+      "Deferred annuity",
+      "Delayed annuity",
+      "Progressive annuity",
+      "Simple annuity"
     ],
     "correctIndex": 0,
     "answer": "A. Deferred annuity",
@@ -2706,10 +2706,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#73",
     "statement": "What do you think is the negotiation of wage rates, conditions of employment, etc. by representatives of the labor force and management?",
     "choices": [
-      "A. Union trade",
-      "B. Union rally",
-      "C. Collective bargaining",
-      "D. Cooperative"
+      "Union trade",
+      "Union rally",
+      "Collective bargaining",
+      "Cooperative"
     ],
     "correctIndex": 2,
     "answer": "C. Collective bargaining",
@@ -2737,10 +2737,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#74",
     "statement": "How do you call a type of bond where the corporation's owner name is recorded and the interest is paid periodically to the owners without their asking for it?",
     "choices": [
-      "A. Registered bond",
-      "B. Preferred bond",
-      "C. Incorporator's bond",
-      "D. Bail bond"
+      "Registered bond",
+      "Preferred bond",
+      "Incorporator's bond",
+      "Bail bond"
     ],
     "correctIndex": 0,
     "answer": "A. Registered bond",
@@ -2768,10 +2768,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#75",
     "statement": "How do you call the integral of any quotient whose numerator is the differential of the denominator?",
     "choices": [
-      "A. Co-logarithm",
-      "B. Logarithm",
-      "C. Product",
-      "D. Derivative"
+      "Co-logarithm",
+      "Logarithm",
+      "Product",
+      "Derivative"
     ],
     "correctIndex": 1,
     "answer": "B. Logarithm",
@@ -2799,10 +2799,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#76",
     "statement": "What is a regular polygon that has 27 diagonals?",
     "choices": [
-      "A. Nonagon",
-      "B. Hexagon",
-      "C. Pentagon",
-      "D. Heptagon"
+      "Nonagon",
+      "Hexagon",
+      "Pentagon",
+      "Heptagon"
     ],
     "correctIndex": 0,
     "answer": "A. Nonagon",
@@ -2839,10 +2839,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#77",
     "statement": "How do you call the formula used to compute the value of n factorial, which is in symbolic form (n!), where n is a large number?",
     "choices": [
-      "A. Matheson formula",
-      "B. Diophantine formula",
-      "C. Richardson-Duchman formula",
-      "D. Stirling's Approximation"
+      "Matheson formula",
+      "Diophantine formula",
+      "Richardson-Duchman formula",
+      "Stirling's Approximation"
     ],
     "correctIndex": 3,
     "answer": "D. Stirling's Approximation",
@@ -2871,10 +2871,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#78",
     "statement": "What is the reason why an Ivory soap floats in water?",
     "choices": [
-      "A. All matter has mass",
-      "B. The specific gravity of Ivory soap is greater than that of water",
-      "C. The density of Ivory soap is unity",
-      "D. The specific gravity of Ivory soap is less than that of water"
+      "All matter has mass",
+      "The specific gravity of Ivory soap is greater than that of water",
+      "The density of Ivory soap is unity",
+      "The specific gravity of Ivory soap is less than that of water"
     ],
     "correctIndex": 3,
     "answer": "D. The specific gravity of Ivory soap is less than that of water",
@@ -2903,10 +2903,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#79",
     "statement": "When two planes intersect with each other, the amount of divergence between the two planes is expressed by measuring the:",
     "choices": [
-      "A. Reflex angle",
-      "B. Dihedral angle",
-      "C. Polyhedral angle",
-      "D. Plane angle"
+      "Reflex angle",
+      "Dihedral angle",
+      "Polyhedral angle",
+      "Plane angle"
     ],
     "correctIndex": 1,
     "answer": "B. Dihedral angle",
@@ -2934,10 +2934,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#80",
     "statement": "What do you think is the output or sales at which income is insufficient to equal operating cost?",
     "choices": [
-      "A. Break-even point",
-      "B. Depreciation",
-      "C. Investment",
-      "D. Cash flow"
+      "Break-even point",
+      "Depreciation",
+      "Investment",
+      "Cash flow"
     ],
     "correctIndex": 0,
     "answer": "A. Break-even point",
@@ -2966,10 +2966,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#81",
     "statement": "What is an estimate of an asset's net market value at the end of its estimated life?",
     "choices": [
-      "A. Book value",
-      "B. Depreciation",
-      "C. Salvage value",
-      "D. Cash flow"
+      "Book value",
+      "Depreciation",
+      "Salvage value",
+      "Cash flow"
     ],
     "correctIndex": 2,
     "answer": "C. Salvage value",
@@ -2997,10 +2997,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#82",
     "statement": "What do you think is the lessening of the value of an asset due to a decrease in the quantity available, as in coal, oil, and timber in forests?",
     "choices": [
-      "A. Depletion",
-      "B. Amortization",
-      "C. Depreciation",
-      "D. Investment"
+      "Depletion",
+      "Amortization",
+      "Depreciation",
+      "Investment"
     ],
     "correctIndex": 0,
     "answer": "A. Depletion",
@@ -3028,10 +3028,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#83",
     "statement": "What can you say about the present worth of all depreciation over the economic life of the item?",
     "choices": [
-      "A. Maintenance",
-      "B. Capital recovery",
-      "C. Annuity",
-      "D. Depreciation recovery"
+      "Maintenance",
+      "Capital recovery",
+      "Annuity",
+      "Depreciation recovery"
     ],
     "correctIndex": 3,
     "answer": "D. Depreciation recovery",
@@ -3059,10 +3059,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#84",
     "statement": "What do you think is the provision in the contract that indicates the possible adjustment of material cost and labor cost?",
     "choices": [
-      "A. Secondary clause",
-      "B. Specification",
-      "C. Escalatory clause",
-      "D. General provision"
+      "Secondary clause",
+      "Specification",
+      "Escalatory clause",
+      "General provision"
     ],
     "correctIndex": 2,
     "answer": "C. Escalatory clause",
@@ -3090,10 +3090,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#85",
     "statement": "This is the process of determining the value of certain property for specific reasons. Guess, what is this?",
     "choices": [
-      "A. Amortization",
-      "B. Investment",
-      "C. Appraisal",
-      "D. Depreciation"
+      "Amortization",
+      "Investment",
+      "Appraisal",
+      "Depreciation"
     ],
     "correctIndex": 2,
     "answer": "C. Appraisal",
@@ -3121,10 +3121,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#86",
     "statement": "How do you call those products or services that are directly used by people to satisfy their wants?",
     "choices": [
-      "A. Consumer goods and services",
-      "B. Producer goods and services",
-      "C. Necessity products and services",
-      "D. Luxury products and services"
+      "Consumer goods and services",
+      "Producer goods and services",
+      "Necessity products and services",
+      "Luxury products and services"
     ],
     "correctIndex": 0,
     "answer": "A. Consumer goods and services",
@@ -3152,10 +3152,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#87",
     "statement": "These are used to produce consumer goods and services. Guess, what are these?",
     "choices": [
-      "A. Consumer goods and services",
-      "B. Producer goods and services",
-      "C. Necessity products and services",
-      "D. Luxury products and services"
+      "Consumer goods and services",
+      "Producer goods and services",
+      "Necessity products and services",
+      "Luxury products and services"
     ],
     "correctIndex": 1,
     "answer": "B. Producer goods and services",
@@ -3183,10 +3183,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#88",
     "statement": "What do you think are those products or services that are required to support human life and activities that will be purchased in somewhat the same quantity even though the price varies considerably?",
     "choices": [
-      "A. Consumer goods and services",
-      "B. Producer goods and services",
-      "C. Necessity products and services",
-      "D. Luxury products and services"
+      "Consumer goods and services",
+      "Producer goods and services",
+      "Necessity products and services",
+      "Luxury products and services"
     ],
     "correctIndex": 2,
     "answer": "C. Necessity products and services",
@@ -3214,10 +3214,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#89",
     "statement": "How do you call a cylinder with elliptical cross section?",
     "choices": [
-      "A. Ellipsoid",
-      "B. Cylindroid",
-      "C. Hyperboloid",
-      "D. Paraboloid"
+      "Ellipsoid",
+      "Cylindroid",
+      "Hyperboloid",
+      "Paraboloid"
     ],
     "correctIndex": 1,
     "answer": "B. Cylindroid",
@@ -3246,10 +3246,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#90",
     "statement": "How do you call a market whereby there is only one buyer of an item for which there are no goods substitutes?",
     "choices": [
-      "A. Monopoly",
-      "B. Monopsony",
-      "C. Oligopoly",
-      "D. Oligopsony"
+      "Monopoly",
+      "Monopsony",
+      "Oligopoly",
+      "Oligopsony"
     ],
     "correctIndex": 1,
     "answer": "B. Monopsony",
@@ -3277,10 +3277,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#91",
     "statement": "Which statement about a charge placed on a dielectric material is true?",
     "choices": [
-      "A. The charge increases the conductivity of the material",
-      "B. The charge is confined to the region in which the charge was placed",
-      "C. The charge is immediately lost to the atmosphere",
-      "D. The charge is instantly carried to the material's surface"
+      "The charge increases the conductivity of the material",
+      "The charge is confined to the region in which the charge was placed",
+      "The charge is immediately lost to the atmosphere",
+      "The charge is instantly carried to the material's surface"
     ],
     "correctIndex": 1,
     "answer": "B. The charge is confined to the region in which the charge was placed",
@@ -3308,10 +3308,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#92",
     "statement": "Which of the following is not a property of magnetic field lines?",
     "choices": [
-      "A. Magnetic field lines have no beginnings and no ends",
-      "B. The lines cross themselves only at right angles",
-      "C. The lines intersect surfaces of equal intensity at right angles",
-      "D. The field is stronger where the lines are closer together"
+      "Magnetic field lines have no beginnings and no ends",
+      "The lines cross themselves only at right angles",
+      "The lines intersect surfaces of equal intensity at right angles",
+      "The field is stronger where the lines are closer together"
     ],
     "correctIndex": 1,
     "answer": "B. The lines cross themselves only at right angles",
@@ -3339,10 +3339,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#93",
     "statement": "Tesla is a unit of which of the following?",
     "choices": [
-      "A. Magnetic induction",
-      "B. Inductance",
-      "C. Capacitance",
-      "D. Magnetic flux"
+      "Magnetic induction",
+      "Inductance",
+      "Capacitance",
+      "Magnetic flux"
     ],
     "correctIndex": 0,
     "answer": "A. Magnetic induction",
@@ -3371,10 +3371,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#94",
     "statement": "What is a pole pitch?",
     "choices": [
-      "A. The angle at which the pole windings are wound",
-      "B. The space on the stator allocated to two poles",
-      "C. The space on the stator allocated to one pole",
-      "D. The mica used to insulate the poles from each other"
+      "The angle at which the pole windings are wound",
+      "The space on the stator allocated to two poles",
+      "The space on the stator allocated to one pole",
+      "The mica used to insulate the poles from each other"
     ],
     "correctIndex": 2,
     "answer": "C. The space on the stator allocated to one pole",
@@ -3403,10 +3403,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#95",
     "statement": "How do you call a polygon with 10,000 sides?",
     "choices": [
-      "A. Hectogon",
-      "B. Chiliagon",
-      "C. Myriagon",
-      "D. Octacontagon"
+      "Hectogon",
+      "Chiliagon",
+      "Myriagon",
+      "Octacontagon"
     ],
     "correctIndex": 2,
     "answer": "C. Myriagon",
@@ -3434,10 +3434,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#96",
     "statement": "Any line segment joining a vertex of a triangle to a point on the opposite side is called as:",
     "choices": [
-      "A. Newton line",
-      "B. Secant",
-      "C. Cevian",
-      "D. Euclidian line"
+      "Newton line",
+      "Secant",
+      "Cevian",
+      "Euclidian line"
     ],
     "correctIndex": 2,
     "answer": "C. Cevian",
@@ -3465,10 +3465,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#97",
     "statement": "It is any influence capable of producing a change in the motion of an object.",
     "choices": [
-      "A. Force",
-      "B. Acceleration",
-      "C. Friction",
-      "D. Velocity"
+      "Force",
+      "Acceleration",
+      "Friction",
+      "Velocity"
     ],
     "correctIndex": 0,
     "answer": "A. Force",
@@ -3497,10 +3497,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#98",
     "statement": "How do you call the amount needed at the beginning of operations that permits the enterprise to begin functioning before it receives any income from the sales of its product or service?",
     "choices": [
-      "A. Initial working capital",
-      "B. Regular working capital",
-      "C. Equity",
-      "D. Annuity"
+      "Initial working capital",
+      "Regular working capital",
+      "Equity",
+      "Annuity"
     ],
     "correctIndex": 0,
     "answer": "A. Initial working capital",
@@ -3528,10 +3528,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#99",
     "statement": "In the problem of writing the equation of a certain curve with respect to another set of axes in which the new axes are parallel to the original axes and similarly directed, this is known as:",
     "choices": [
-      "A. Translation of axes",
-      "B. Reversal of axes",
-      "C. Notation of axes",
-      "D. Relocation of axes"
+      "Translation of axes",
+      "Reversal of axes",
+      "Notation of axes",
+      "Relocation of axes"
     ],
     "correctIndex": 0,
     "answer": "A. Translation of axes",
@@ -3563,10 +3563,10 @@ const HARDCODED_PROBLEMS = [
     "title": "#100",
     "statement": "How do you call a ring-shaped surface or solid obtained by rotating a circle about a coplanar line that does not intersect it?",
     "choices": [
-      "A. Torus",
-      "B. Annulus",
-      "C. Circoloid",
-      "D. Annular"
+      "Torus",
+      "Annulus",
+      "Circoloid",
+      "Annular"
     ],
     "correctIndex": 0,
     "answer": "A. Torus",

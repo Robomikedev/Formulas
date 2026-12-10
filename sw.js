@@ -1,5 +1,7 @@
-const CACHE_NAME = 'formulas-v107';
-const APP_ASSETS = [
+const CACHE_NAME = 'formulas-v108';
+const NAV_TIMEOUT_MS = 2500;
+
+const PRECACHE_ASSETS = [
   './',
   './index.html',
   './icon-192.png',
@@ -37,39 +39,84 @@ const APP_ASSETS = [
   './js/subjects/mesl-sciences.js'
 ];
 
+function isHttpUrl(url) {
+  return url.protocol === 'http:' || url.protocol === 'https:';
+}
+
+function fetchWithTimeout(request, ms) {
+  if (typeof AbortController === 'undefined') return fetch(request);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(request, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const local = PRECACHE_ASSETS.filter(u => !/^https?:\/\//i.test(u));
+      const remote = PRECACHE_ASSETS.filter(u => /^https?:\/\//i.test(u));
+      await cache.addAll(local);
+      if (remote.length) {
+        await Promise.allSettled(remote.map(u => cache.add(u)));
+      }
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k.startsWith('formulas-') && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && (response.status === 200 || response.type === 'opaque')) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(event.request).then((cached) => {
-          if (cached) return cached;
-          if (event.request.mode === 'navigate') return caches.match('./index.html');
-          return cached;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (!isHttpUrl(url)) return;
+
+  const sameOrigin = url.origin === self.location.origin;
+  const isNav = req.mode === 'navigate' ||
+    (sameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));
+
+  // 1. HTML Navigation: Network-first with short timeout so flaky connections never stall
+  if (isNav) {
+    event.respondWith(
+      fetchWithTimeout(req, NAV_TIMEOUT_MS)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
         })
-      )
+        .catch(() =>
+          caches.match(req)
+            .then((hit) => hit || caches.match('./index.html'))
+            .then((hit) => hit || caches.match('./'))
+        )
+    );
+    return;
+  }
+
+  // 2. Static Assets (Same-Origin & Cross-Origin): Cache-first for instant load & weak-network resilience
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && (res.ok || res.type === 'opaque')) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
+    })
   );
 });
