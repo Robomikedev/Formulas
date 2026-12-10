@@ -507,9 +507,17 @@ function isElementProblem(p) {
 
 function problemMatchesSearch(p, q) {
   if (!q) return true;
+  const sourceList = Array.isArray(p.sources) ? p.sources : (p.set ? [p.set] : []);
+  const sourceAliases = [];
+  sourceList.forEach(src => {
+    sourceAliases.push(src);
+    const m = String(src).match(/refresher\s*set\s*(\d+)/i);
+    if (m) sourceAliases.push(`rs${m[1]}`, `set ${m[1]}`);
+  });
   const hay = [
     p.id,
     p.set || '',
+    sourceAliases.join(' '),
     p.title || '',
     p.statement || '',
     Array.isArray(p.tags) ? p.tags.join(' ') : '',
@@ -1067,10 +1075,10 @@ function renderPaginatedProblemRows(containerEl, matches, pageState, setPageFn, 
   const pageItems = matches.slice(start, start + HOME_PROB_PAGE_SIZE);
   const end = start + pageItems.length;
 
-  const rowsHtml = pageItems.map(p => `
+  const rowsHtml = pageItems.map((p, i) => `
       <button type="button" data-open-prob="${p.id}" class="prob-list-row">
         <div class="min-w-0 flex-1 flex items-center gap-2.5">
-          <span class="text-xs font-bold font-mono nb-muted shrink-0">${p.title}</span>
+          <span class="text-xs font-bold font-mono nb-muted shrink-0 tabular-nums">#${start + i + 1}</span>
           <p class="text-xs sm:text-sm font-medium truncate">${p.statement}</p>
         </div>
       </button>

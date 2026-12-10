@@ -4,7 +4,7 @@ if (window.FormulaRegistry) {
   {
     "id": "rs4-01",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -13,7 +13,7 @@ if (window.FormulaRegistry) {
       "rate-of-change",
       "square"
     ],
-    "title": "RS4 #1",
+    "title": "#1",
     "statement": "Find the rate of change of the area of a square with respect to its side when x = 6.",
     "choices": [
       "10",
@@ -31,12 +31,15 @@ if (window.FormulaRegistry) {
       "Area Function: Express area in terms of side x. -> A = x^2",
       "Differentiate: Differentiate A with respect to x. -> \\frac{dA}{dx} = 2x",
       "Evaluate: Substitute x = 6. -> \\frac{dA}{dx}\\Big|_{x=6} = 2(6) = 12"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-02",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -45,7 +48,7 @@ if (window.FormulaRegistry) {
       "sphere",
       "surface-area"
     ],
-    "title": "RS4 #2",
+    "title": "#2",
     "statement": "A spherical snow ball melting in such a way that its surface area decreases at rate of 1 cm^2/min. How fast is its radius shrinking when it is 3 cm?",
     "choices": [
       "-1/22 pi",
@@ -63,12 +66,15 @@ if (window.FormulaRegistry) {
       "Differentiate: Differentiate surface area with respect to time t. -> \\frac{dS}{dt} = 8\\pi r \\frac{dr}{dt}",
       "Substitute: Plug in dS/dt = -1 and r = 3. -> -1 = 8\\pi(3)\\frac{dr}{dt}",
       "Solve: Isolate dr/dt. -> \\frac{dr}{dt} = -\\frac{1}{24\\pi}\\text{ cm/min}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-03",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Algebra"
     ],
@@ -77,7 +83,7 @@ if (window.FormulaRegistry) {
       "sequence",
       "progression"
     ],
-    "title": "RS4 #3",
+    "title": "#3",
     "statement": "The lengths of 10 wooden poles is in Fibonacci sequence 4 m, 7m, 11 m, 18 m,........ Find the sum of the lengths of the 6th and 8th poles.",
     "choices": [
       "170 m",
@@ -97,12 +103,15 @@ if (window.FormulaRegistry) {
       "Generate Terms: Each term equals the sum of the previous two terms. -> a_5 = 11+18 = 29,\\; a_6 = 18+29 = 47",
       "Continue to 8th: Compute a_7 and a_8. -> a_7 = 29+47 = 76,\\; a_8 = 47+76 = 123",
       "Sum: Add the 6th and 8th terms. -> a_6 + a_8 = 47 + 123 = 170\\text{ m}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-04",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -111,7 +120,7 @@ if (window.FormulaRegistry) {
       "radians",
       "meridian"
     ],
-    "title": "RS4 #4",
+    "title": "#4",
     "statement": "Two cities 270 km apart lie on the same meridian. Find their difference in altitude if the Earth's radius is 4230 km.",
     "choices": [
       "3/47 rad",
@@ -128,12 +137,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Arc Length Formula: Relate arc distance s, radius R, and central angle theta. -> \\theta = \\frac{s}{R}",
       "Simplify Fraction: Divide by 90. -> \\theta = \\frac{270}{4230} = \\frac{3}{47}\\text{ rad}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-05",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -142,7 +154,7 @@ if (window.FormulaRegistry) {
       "maxima",
       "rectangle"
     ],
-    "title": "RS4 #5",
+    "title": "#5",
     "statement": "Find the maximum area of rectangle circumscribed about a fixed rectangle of length 8 cm and width of 6 cm.",
     "choices": [
       "100",
@@ -159,12 +171,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Area at Angle θ: Circumscribed sides are L cos θ + W sin θ and L sin θ + W cos θ. -> A(\\theta) = LW + \\frac{L^2 + W^2}{2}\\sin 2\\theta",
       "Maximize: Maximum occurs at sin(2θ) = 1 (θ = 45°), giving (L + W)^2 / 2. -> A_{\\max} = \\frac{(8 + 6)^2}{2} = \\frac{196}{2} = 98\\text{ cm}^2"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-06",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -173,7 +188,7 @@ if (window.FormulaRegistry) {
       "isosceles-right",
       "area"
     ],
-    "title": "RS4 #6",
+    "title": "#6",
     "statement": "The perimeter of an isosceles right triangle is 13.657. Compute the area of the triangle in square units.",
     "choices": [
       "4",
@@ -189,12 +204,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Solve for Leg x: Perimeter equals x + x + x√2. -> x = \\frac{13.657}{2 + \\sqrt{2}} \\approx \\frac{13.657}{3.4142} = 4",
       "Compute Area: Area of right triangle with equal legs x. -> A = \\frac{1}{2}(4)^2 = 8"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-07",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Algebra"
     ],
@@ -203,7 +221,7 @@ if (window.FormulaRegistry) {
       "proportion",
       "fourth-proportional"
     ],
-    "title": "RS4 #7",
+    "title": "#7",
     "statement": "Using ratio and proportion method, find the sum of squares of the 2nd and the 4th term if 6 is the fourth proportional to 36 and x, and 12.",
     "choices": [
       "350",
@@ -219,12 +237,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Set Up Proportion: 6 is the 4th term corresponding to 36, x, 12. -> \\frac{36}{x} = \\frac{12}{6} \\implies x = 18",
       "Sum of Squares: Add squares of 2nd term (18) and 4th term (6). -> 18^2 + 6^2 = 324 + 36 = 360"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-08",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -234,7 +255,7 @@ if (window.FormulaRegistry) {
       "tank",
       "centroid"
     ],
-    "title": "RS4 #8",
+    "title": "#8",
     "statement": "A right circular tank of depth 12 feet and radius of 4 feet is half full of oil weighing 60 pounds per cubic foot. Find the work done in pumping the oil to a height 5 feet above the tank.",
     "choices": [
       "252 ft-tons",
@@ -255,12 +276,15 @@ if (window.FormulaRegistry) {
       "Oil Weight: Half-full oil height is 6 ft. -> W_{\\text{oil}} = 60 \\cdot \\pi(4^2)(6) = 5760\\pi \\approx 18095.57\\text{ lb}",
       "Centroid Lift: Oil centroid is at 3 ft from bottom; pump to 12 + 5 = 17 ft. -> \\bar{y} = 17 - 3 = 14\\text{ ft}",
       "Work in ft-tons: Multiply weight by lift and divide by 2000 lb/ton. -> W = \\frac{5760\\pi(14)}{2000} \\approx 126.67 \\approx 127\\text{ ft-tons}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-09",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Physics & EE"
     ],
@@ -269,7 +293,7 @@ if (window.FormulaRegistry) {
       "spring",
       "work"
     ],
-    "title": "RS4 #9",
+    "title": "#9",
     "statement": "Hooke's law states that within the limits of elasticity the displacement produced in a body is proportional to the force applied. That is F = kx, where k is called modulus. Thus, if the modulus of a spring is 20 pounds per inch, the work required to stretch or compress the spring a distance of 8 inches is",
     "choices": [
       "32 in-lb",
@@ -286,12 +310,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Spring Work: Integrate F = kx from 0 to 8 in. -> W = \\int_0^8 20x\\,dx = \\frac{1}{2}(20)(8^2)",
       "Evaluate: Compute work in in-lb. -> W = 10(64) = 640\\text{ in-lb}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-10",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Analytic Geom"
     ],
@@ -300,7 +327,7 @@ if (window.FormulaRegistry) {
       "triangle",
       "line-equation"
     ],
-    "title": "RS4 #10",
+    "title": "#10",
     "statement": "The points A(1, 0), B(9, 2) and C(3, 6) are vertices of triangle which of the following is an equation of one of medians?",
     "choices": [
       "x + 7y = 25",
@@ -322,12 +349,15 @@ if (window.FormulaRegistry) {
       "Midpoint of BC: Average coordinates of B and C. -> M_{BC} = \\left(\\frac{9+3}{2},\\frac{2+6}{2}\\right) = (6, 4)",
       "Slope of Median AM: Compute slope from A(1, 0) to M(6, 4). -> m = \\frac{4 - 0}{6 - 1} = \\frac{4}{5}",
       "Line Equation: Use point-slope form through A(1, 0). -> y = \\frac{4}{5}(x - 1) \\implies 4x - 5y = 4"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-11",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Analytic Geom"
     ],
@@ -336,7 +366,7 @@ if (window.FormulaRegistry) {
       "intercepts",
       "triangle-area"
     ],
-    "title": "RS4 #11",
+    "title": "#11",
     "statement": "Find the area of the triangle which the line 4x - 6y + 24 = 0 forms with the coordinate axes.",
     "choices": [
       "12",
@@ -352,12 +382,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Find Intercepts: Set y = 0 for x-intercept and x = 0 for y-intercept. -> a = -6,\\quad b = 4",
       "Compute Area: Use right-triangle intercept area formula. -> A = \\frac{1}{2}|-6||4| = 12"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-12",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -365,7 +398,7 @@ if (window.FormulaRegistry) {
       "definite-integral",
       "plane-area"
     ],
-    "title": "RS4 #12",
+    "title": "#12",
     "statement": "Find the area of the region bounded by y = x^3 - 3x^2 + 2x + 1 the axis, and vertical lines x = 0 and x = 3.",
     "choices": [
       "4",
@@ -383,12 +416,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Integrate: Since y > 0 on [0, 3], integrate directly. -> A = \\left[\\frac{x^4}{4} - x^3 + x^2 + x\\right]_0^3",
       "Evaluate: Substitute upper and lower limits. -> A = \\frac{81}{4} - 27 + 9 + 3 = \\frac{81}{4} - 15 = \\frac{21}{4}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-13",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Trigonometry"
     ],
@@ -397,7 +433,7 @@ if (window.FormulaRegistry) {
       "amplitude",
       "extremes"
     ],
-    "title": "RS4 #13",
+    "title": "#13",
     "statement": "A sine wave graph has an amplitude of 12. If the minimum value is -10, determine the maximum value of the graph.",
     "choices": [
       "12",
@@ -414,12 +450,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Apply Amplitude Relation: Total peak-to-peak height equals 2 × Amplitude. -> \\text{Max} - (-10) = 2(12) = 24",
       "Solve for Max: Subtract 10 from 24. -> \\text{Max} = 24 - 10 = 14"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-14",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -429,7 +468,7 @@ if (window.FormulaRegistry) {
       "perimeter",
       "area"
     ],
-    "title": "RS4 #14",
+    "title": "#14",
     "statement": "A piece of wire is shaped in enclosed a rectangle with a length of 15 cm and whose area is 180 sq. cm. It is then reshaped to enclose a square. Find the area of the square in cm^2.",
     "choices": [
       "147.45",
@@ -446,12 +485,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Width & Wire Length: Find W and total perimeter P. -> W = \\frac{180}{15} = 12\\text{ cm},\\; P = 2(15+12) = 54\\text{ cm}",
       "Square Area: Divide perimeter by 4 and square. -> s = \\frac{54}{4} = 13.5\\text{ cm} \\implies A = 13.5^2 = 182.25\\text{ cm}^2"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-15",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -460,7 +502,7 @@ if (window.FormulaRegistry) {
       "parabola",
       "integration"
     ],
-    "title": "RS4 #15",
+    "title": "#15",
     "statement": "Find the area of the region bounded by the parabola x = y^2 and the line 2y = x - 3.",
     "choices": [
       "11/2",
@@ -477,12 +519,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Intersections: Equate x values to get y limits. -> y^2 = 2y + 3 \\implies (y-3)(y+1) = 0 \\implies y = -1, 3",
       "Integrate in y: Integrate right curve minus left curve. -> A = \\int_{-1}^3 (2y + 3 - y^2)\\,dy = \\left[y^2 + 3y - \\frac{y^3}{3}\\right]_{-1}^3 = \\frac{32}{3}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-16",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Prob & Stat"
     ],
@@ -490,7 +535,7 @@ if (window.FormulaRegistry) {
       "probability",
       "combinations"
     ],
-    "title": "RS4 #16",
+    "title": "#16",
     "statement": "Five horses are in a race. A woman picks three of the horses in random, and bets one of them. Find the probability \"p\" that a person picked the winner.",
     "choices": [
       "7/10",
@@ -507,12 +552,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Count Combinations: Number of ways to select 3 horses from 5. -> C(5, 3) = \\frac{5!}{3!\\,2!} = 10",
       "Probability: One winning selection out of 10 combinations. -> p = \\frac{1}{10}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-17",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Prob & Stat"
     ],
@@ -520,7 +568,7 @@ if (window.FormulaRegistry) {
       "probability",
       "independent-events"
     ],
-    "title": "RS4 #17",
+    "title": "#17",
     "statement": "The probability that A hits the target is 1/4 and the probability that B hits target is 1/5 they both fire at the target. Find the probability that one of them hits the target.",
     "choices": [
       "7/20",
@@ -537,12 +585,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Exactly One Hits: Either A hits & B misses, or A misses & B hits. -> P = \\left(\\frac{1}{4}\\right)\\left(\\frac{4}{5}\\right) + \\left(\\frac{3}{4}\\right)\\left(\\frac{1}{5}\\right)",
       "Simplify: Combine fractions. -> P = \\frac{4}{20} + \\frac{3}{20} = \\frac{7}{20}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-18",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Analytic Geom"
     ],
@@ -551,7 +602,7 @@ if (window.FormulaRegistry) {
       "asymptotes",
       "conics"
     ],
-    "title": "RS4 #18",
+    "title": "#18",
     "statement": "In analytic geometry under hyperbola, the acute angle formed by the asymptotes of 9x^2 - ky^2 - 18x - 8y - 4 = 0 is 67.38 deg. Find the value of k.",
     "choices": [
       "1",
@@ -568,12 +619,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Half-Angle Tangent: Compute tan(θ/2) for the acute angle between asymptotes. -> \\tan\\left(\\frac{67.38^\\circ}{2}\\right) = \\tan(33.69^\\circ) = \\frac{2}{3}",
       "Solve for k: Asymptote slope ratio gives √k / 3 = 2/3. -> \\frac{\\sqrt{k}}{3} = \\frac{2}{3} \\implies \\sqrt{k} = 2 \\implies k = 4"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-19",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -582,7 +636,7 @@ if (window.FormulaRegistry) {
       "parabola",
       "maxima"
     ],
-    "title": "RS4 #19",
+    "title": "#19",
     "statement": "What is the maximum area of the rectangle whose base is on the x-axis and whose upper two vertices line on the parabola y = 27 - x^2.",
     "choices": [
       "160",
@@ -598,12 +652,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Differentiate Area: Set dA/dx = 0 to find critical x. -> A'(x) = 54 - 6x^2 = 0 \\implies x = 3",
       "Evaluate Max Area: Substitute x = 3 into A(x). -> y = 27 - 9 = 18 \\implies A_{\\max} = 2(3)(18) = 108"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-20",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Analytic Geom"
     ],
@@ -611,7 +668,7 @@ if (window.FormulaRegistry) {
       "perpendicular-line",
       "linear-equation"
     ],
-    "title": "RS4 #20",
+    "title": "#20",
     "statement": "Find the equation of a line through point A(3, 1) perpendicular to the line 2x - 3y + 4 = 0",
     "choices": [
       "5x - 3y = 14",
@@ -629,12 +686,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Perpendicular Form: Swap x, y coefficients and negate one sign. -> 3x + 2y = C",
       "Substitute Point: Plug in A(3, 1) to find C. -> C = 3(3) + 2(1) = 11 \\implies 3x + 2y = 11"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-21",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -642,7 +702,7 @@ if (window.FormulaRegistry) {
       "volume-of-revolution",
       "disk-method"
     ],
-    "title": "RS4 #21",
+    "title": "#21",
     "statement": "Find the volume of the solid of revolution formed by rotating the region bounded by the parabola y = x^2 and line y = 0 and x = 3 about x-axis.",
     "choices": [
       "16pi/5",
@@ -660,12 +720,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Disk Method: Set up the volume integral from 0 to 3. -> V = \\pi \\int_0^3 (x^2)^2\\,dx = \\pi\\left[\\frac{x^5}{5}\\right]_0^3",
       "Evaluate: Compute 3^5 = 243. -> V = \\frac{243\\pi}{5}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-22",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -673,7 +736,7 @@ if (window.FormulaRegistry) {
       "volume-of-revolution",
       "washer-method"
     ],
-    "title": "RS4 #22",
+    "title": "#22",
     "statement": "Find the volume obtained if the region bounded by y = x^2 and y - 3x = 0 is rotated about the x-axis",
     "choices": [
       "164pi/5",
@@ -690,12 +753,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Intersections: Solve x^2 = 3x for bounds. -> x = 0,\\; x = 3",
       "Washer Method: Integrate outer radius squared minus inner radius squared. -> V = \\pi\\int_0^3 (9x^2 - x^4)\\,dx = \\pi\\left[3x^3 - \\frac{x^5}{5}\\right]_0^3 = \\frac{162\\pi}{5}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-23",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -704,7 +770,7 @@ if (window.FormulaRegistry) {
       "spherical-cone",
       "chord-theorem"
     ],
-    "title": "RS4 #23",
+    "title": "#23",
     "statement": "The zone of a spherical cone has a height of 2 inches and a base diameter of 8 inches. Find the diameter of the sphere.",
     "choices": [
       "4 inches",
@@ -721,12 +787,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Intersecting Chords: Apply the chord theorem on the great circle cross-section. -> 4^2 = 2(D - 2)",
       "Solve for D: Isolate sphere diameter D. -> 16 = 2D - 4 \\implies D = 10\\text{ inches}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-24",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -735,7 +804,7 @@ if (window.FormulaRegistry) {
       "homogeneous",
       "repeated-roots"
     ],
-    "title": "RS4 #24",
+    "title": "#24",
     "statement": "Which of the following are the solutions to the following y''' - 3y'' + 3y' - y = 0\nI. e^x\nII. x(e^x)\nIII. e^-x",
     "choices": [
       "I only",
@@ -751,12 +820,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Auxiliary Equation: Factor the cubic characteristic polynomial. -> r^3 - 3r^2 + 3r - 1 = (r - 1)^3 = 0 \\implies r = 1, 1, 1",
       "General Solution: Repeated root r = 1 gives e^x, xe^x, and x^2 e^x. -> y = C_1 e^x + C_2 x e^x + C_3 x^2 e^x \\implies \\text{I and II only}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-25",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -764,7 +836,7 @@ if (window.FormulaRegistry) {
       "differential-equations",
       "characteristic-equation"
     ],
-    "title": "RS4 #25",
+    "title": "#25",
     "statement": "Find all the values of m for which; y = e(to power mx) is a solution of 12y\" + y' - y = 0 on (-infinity, + infinity)",
     "choices": [
       "m = -1/2, 2/3",
@@ -781,12 +853,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Characteristic Equation: Substitute y = e^(mx) into the ODE. -> 12m^2 + m - 1 = 0",
       "Factor: Solve for the roots m. -> (3m + 1)(4m - 1) = 0 \\implies m = -\\frac{1}{3},\\; \\frac{1}{4}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-26",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Prob & Stat"
     ],
@@ -795,7 +870,7 @@ if (window.FormulaRegistry) {
       "biased-coin",
       "probability"
     ],
-    "title": "RS4 #26",
+    "title": "#26",
     "statement": "A coin is raised so that a head is twice as likely to occur as a tail. If the coin is tossed 3 times, what is the probability of getting 1 tail and 2 heads?",
     "choices": [
       "3/7",
@@ -813,12 +888,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Single-Toss Probabilities: P(H) = 2P(T) and P(H) + P(T) = 1. -> P(H) = \\frac{2}{3},\\quad P(T) = \\frac{1}{3}",
       "Binomial Formula: Compute P(2 heads, 1 tail) in 3 tosses. -> P = C(3,2)\\left(\\frac{2}{3}\\right)^2\\left(\\frac{1}{3}\\right) = 3\\cdot\\frac{4}{27} = \\frac{4}{9}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-27",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Trigonometry"
     ],
@@ -827,7 +905,7 @@ if (window.FormulaRegistry) {
       "amplitude",
       "period"
     ],
-    "title": "RS4 #27",
+    "title": "#27",
     "statement": "In the curve y = 4 cos (1/3) x, what is the amplitude and period?",
     "choices": [
       "4, 3pi/2",
@@ -843,12 +921,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Amplitude: Read leading coefficient. -> A = |4| = 4",
       "Period: Divide 2π by frequency b = 1/3. -> T = \\frac{2\\pi}{1/3} = 6\\pi"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-28",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -857,7 +938,7 @@ if (window.FormulaRegistry) {
       "lune",
       "sphere"
     ],
-    "title": "RS4 #28",
+    "title": "#28",
     "statement": "A spherical wedge of a sphere has a volume of 989 cm^3. It is cut at an angle of 85 deg. Find the surface area of the lune cut from the spherical wedge?",
     "choices": [
       "266.71 cm^2",
@@ -874,12 +955,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Find Sphere Radius R: Solve wedge volume formula for R. -> 989 = \\frac{85}{360}\\cdot\\frac{4}{3}\\pi R^3 \\implies R \\approx 10\\text{ cm}",
       "Surface Area of Lune: Use A = (θ/360°)·4πR^2 or A = 3V/R. -> A = \\frac{85}{360}(4\\pi)(10^2) = 296.71\\text{ cm}^2"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-29",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Algebra"
     ],
@@ -888,7 +972,7 @@ if (window.FormulaRegistry) {
       "investment",
       "linear-equation"
     ],
-    "title": "RS4 #29",
+    "title": "#29",
     "statement": "A man invested Php 50,000. Part of it he put in an oil stock from which he hoped to received a 20% return per year. The rest he invested in a bank stock which was paying 6% per year. If he received Php 400 more the first year from the bank stock that from the oil stock, how much did he invest in the bank stock?",
     "choices": [
       "10,000",
@@ -907,12 +991,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Form Equation: Let x be the bank stock investment. -> 0.06x - 0.20(50000 - x) = 400",
       "Solve for x: Expand and combine like terms. -> 0.26x = 10400 \\implies x = 40,000"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-30",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Analytic Geom"
     ],
@@ -921,7 +1008,7 @@ if (window.FormulaRegistry) {
       "discriminant",
       "hyperbola"
     ],
-    "title": "RS4 #30",
+    "title": "#30",
     "statement": "In the non-generate conic 2x^2 + 6xy + 4y^2 - x + y = 0",
     "choices": [
       "Parabola",
@@ -939,12 +1026,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Compute Discriminant: Evaluate B^2 - 4AC. -> B^2 - 4AC = 6^2 - 4(2)(4) = 36 - 32 = 4 > 0",
       "Classify Conic: B^2 - 4AC > 0 identifies a hyperbola. -> \\text{Hyperbola}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-31",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -953,7 +1043,7 @@ if (window.FormulaRegistry) {
       "baseball-diamond",
       "pythagorean"
     ],
-    "title": "RS4 #31",
+    "title": "#31",
     "statement": "A baseball diamond is a square whose sides are 90 ft long. If a batter hits the ball and runs to first base at the rate of 20 ft/sec, how fast is his distance from the second base changing when he runs 40 ft?",
     "choices": [
       "9.71",
@@ -971,12 +1061,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Distance to 2nd Base: Remaining distance to 1st base is x = 90 - 40 = 50 ft. -> s = \\sqrt{50^2 + 90^2} = \\sqrt{10600} \\approx 102.96\\text{ ft}",
       "Differentiate: Find magnitude of ds/dt. -> \\left|\\frac{ds}{dt}\\right| = \\frac{x}{s}\\left|\\frac{dx}{dt}\\right| = \\frac{50(20)}{102.96} = 9.71\\text{ ft/s}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-32",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Trigonometry"
     ],
@@ -984,7 +1077,7 @@ if (window.FormulaRegistry) {
       "law-of-cosines",
       "triangle-angles"
     ],
-    "title": "RS4 #32",
+    "title": "#32",
     "statement": "From triangle MNP, the lengths of the sides are m, n and square root of (m^2 + n^2 + 0.5mn). Find the sum of the minimum and the intermediate angle of the triangle.",
     "choices": [
       "75.52 deg",
@@ -1000,12 +1093,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Find Largest Angle P: Compare p^2 with Law of Cosines. -> -2mn\\cos P = 0.5mn \\implies \\cos P = -0.25 \\implies P = 104.48^\\circ",
       "Sum of Other Two Angles: Subtract P from 180°. -> M + N = 180^\\circ - 104.48^\\circ = 75.52^\\circ"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-33",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -1014,7 +1110,7 @@ if (window.FormulaRegistry) {
       "product-rule",
       "rectangle"
     ],
-    "title": "RS4 #33",
+    "title": "#33",
     "statement": "The dimensions of a rectangle are continuously changing. The width increases at the rate of 3 in/s while the length decreases at the rate of 2 in/s. At one instant the rectangle is a 25-in square. How fast is this area changing 3 seconds later?",
     "choices": [
       "11",
@@ -1033,12 +1129,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Dimensions at t = 3 s: Update width and length after 3 seconds. -> w = 25 + 3(3) = 34\\text{ in},\\quad l = 25 - 2(3) = 19\\text{ in}",
       "Rate of Area Change: Apply the product rule. -> \\frac{dA}{dt} = 19(3) + 34(-2) = 57 - 68 = -11\\text{ in}^2/\\text{s}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-34",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Calculus"
     ],
@@ -1047,7 +1146,7 @@ if (window.FormulaRegistry) {
       "trapezoid-trough",
       "volume"
     ],
-    "title": "RS4 #34",
+    "title": "#34",
     "statement": "A trough filled with water is 2 m long and has a cross section in the shape of an isosceles trapezoid 30 cm wide at the bottom, 60 cm wide at the top, and height of 50 cm. If the trough leaks water at the rate of 2500 cm^3/min, how fast is the water level falling when the water is 20 cm deep?",
     "choices": [
       "-25/84",
@@ -1068,12 +1167,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Water Surface Width: Interpolate trapezoid width at h = 20 cm. -> w(20) = 30 + \\frac{60 - 30}{50}(20) = 42\\text{ cm}",
       "Solve for dh/dt: Divide volume rate by surface area L·w. -> \\frac{dh}{dt} = \\frac{-2500}{(200)(42)} = -\\frac{25}{84}\\text{ cm/min}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-35",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Physics & EE"
     ],
@@ -1082,7 +1184,7 @@ if (window.FormulaRegistry) {
       "projectile",
       "time-of-flight"
     ],
-    "title": "RS4 #35",
+    "title": "#35",
     "statement": "The height (in feet) at any time t (in seconds) of a projectile thrown vertically is : h(t) = -32t^2 + 256t. What is the time when it reached the ground?",
     "choices": [
       "16 s",
@@ -1098,12 +1200,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Set Height to Zero: Factor out -32t. -> -32t(t - 8) = 0",
       "Positive Root: t = 0 is launch; t = 8 s is ground impact. -> t = 8\\text{ s}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-36",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Physics & EE"
     ],
@@ -1112,7 +1217,7 @@ if (window.FormulaRegistry) {
       "projectile",
       "velocity"
     ],
-    "title": "RS4 #36",
+    "title": "#36",
     "statement": "The height (in feet) at any time t (in seconds) of a projectile thrown vertically is : h(t) = -16t^2 + 192t. What is the velocity when it reached the ground?",
     "choices": [
       "312",
@@ -1128,12 +1233,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Time to Hit Ground: Solve h(t) = 0. -> -16t(t - 12) = 0 \\implies t = 12\\text{ s}",
       "Impact Velocity: Differentiate h(t) and evaluate at t = 12. -> v(12) = -32(12) + 192 = -192\\text{ ft/s}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-37",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Thermo & Fluids"
     ],
@@ -1142,7 +1250,7 @@ if (window.FormulaRegistry) {
       "thermal-efficiency",
       "power-plant"
     ],
-    "title": "RS4 #37",
+    "title": "#37",
     "statement": "A diesel engine with indicated power of 100 HP uses fuel oil with heating value of 19,000 Btu/lb. The air fuel ratio of engine is 15 and the mass of air requirement is 630 lb/hr. Find the indicated thermal efficiency.",
     "choices": [
       "31.89%",
@@ -1162,12 +1270,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Fuel Mass Flow: Divide air flow by A/F ratio. -> \\dot{m}_f = \\frac{630}{15} = 42\\text{ lb/hr}",
       "Indicated Efficiency: Convert 100 HP × 2545 Btu/(hr·HP) and divide by fuel heat input. -> e_{ti} = \\frac{100(2545)}{42(19000)} = 0.3189 = 31.89\\%"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-38",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Thermo & Fluids"
     ],
@@ -1177,7 +1288,7 @@ if (window.FormulaRegistry) {
       "coal",
       "hhv"
     ],
-    "title": "RS4 #38",
+    "title": "#38",
     "statement": "Sample of coal has the following ultimate analysis: 72% C, 4% H2, 10% O2. If higher heating value of fuel is 28,502 KJ/kg, find the percent sulfur.",
     "choices": [
       "4%",
@@ -1197,12 +1308,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Apply Dulong Formula: Substitute C, H, O mass fractions. -> 28502 = 33820(0.72) + 144212\\left(0.04 - \\frac{0.10}{8}\\right) + 9304S",
       "Solve for Sulfur: Isolate S and convert to percent. -> 9304S = 28502 - 28316.23 = 185.77 \\implies S \\approx 0.02 = 2\\%"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-39",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Thermo & Fluids"
     ],
@@ -1211,7 +1325,7 @@ if (window.FormulaRegistry) {
       "combustion",
       "sensible-heat"
     ],
-    "title": "RS4 #39",
+    "title": "#39",
     "statement": "Methane gas with 50,000 KJ/kg is burned at the rate of 5 kg/s to heat up water for industrial plant. At 65% efficiency of gas find the mass of boiled water produced from initial water temperature of 32 deg C.",
     "choices": [
       "510 kg/s",
@@ -1232,12 +1346,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Useful Heat Rate: Compute effective heat transferred to water. -> Q = 0.65(5)(50000) = 162,500\\text{ kJ/s}",
       "Water Mass Flow: Divide by sensible heat to reach boiling (100°C). -> \\dot{m}_w = \\frac{162500}{4.187(100 - 32)} \\approx 570.7 \\approx 570\\text{ kg/s}"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-40",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Geometry"
     ],
@@ -1246,7 +1363,7 @@ if (window.FormulaRegistry) {
       "spherical-tank",
       "surface-area"
     ],
-    "title": "RS4 #40",
+    "title": "#40",
     "statement": "Brine solution used in a refrigeration system is stored in a spherical tank 40 inches across the top and 15 inches deep. Find the surface area of the zone formed by the brine in the tank.",
     "choices": [
       "1953.46 in^2",
@@ -1263,12 +1380,15 @@ if (window.FormulaRegistry) {
     "steps": [
       "Find Sphere Radius R: Apply chord theorem a^2 = h(2R - h). -> 20^2 = 15(2R - 15) \\implies R = \\frac{625}{30} = 20.833\\text{ in}",
       "Zone Surface Area: Compute A = 2πRh. -> A = 2\\pi(20.833)(15) = 1963.46\\text{ in}^2"
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-41",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1276,7 +1396,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #41",
+    "title": "#41",
     "statement": "What is a process of finding maximum or minimum values of a linear function under limiting conditions or constraints?",
     "choices": [
       "Iteration",
@@ -1288,12 +1408,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Linear programming",
     "steps": [
       "Concept: Linear programming optimizes a linear objective function subject to linear equality/inequality constraints."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-42",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1301,7 +1424,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #42",
+    "title": "#42",
     "statement": "Which of the following items classifies a polygon?",
     "choices": [
       "Angles",
@@ -1313,12 +1436,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Sides",
     "steps": [
       "Concept: Polygons are named and classified by their number of sides (triangle, quadrilateral, pentagon, etc.)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-43",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1326,7 +1452,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #43",
+    "title": "#43",
     "statement": "When a line y = mx + b slopes downwards from left to right, the slope m is:",
     "choices": [
       "Less than zero",
@@ -1338,12 +1464,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Less than zero",
     "steps": [
       "Concept: A downward-sloping line decreases in y as x increases, giving a negative slope (m < 0)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-44",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1351,7 +1480,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #44",
+    "title": "#44",
     "statement": "It is the additional cost of producing one more unit of a product.",
     "choices": [
       "Sunk cost",
@@ -1363,12 +1492,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Marginal cost",
     "steps": [
       "Concept: Marginal cost is the incremental change in total cost from producing one additional unit."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-45",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1376,7 +1508,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #45",
+    "title": "#45",
     "statement": "What is the quantity in addition to the economic order quantity used to anticipate sudden changes in demand and delays in the ordered quantity?",
     "choices": [
       "Safety stock",
@@ -1388,12 +1520,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Safety stock",
     "steps": [
       "Concept: Safety stock is buffer inventory held above EOQ to protect against demand spikes or lead-time delays."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-46",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1401,7 +1536,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #46",
+    "title": "#46",
     "statement": "The ratio of two numbers is 4:7, where 4 is referred to as the antecedent. How do you call the number 7 in this ratio?",
     "choices": [
       "Consequent",
@@ -1413,12 +1548,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Consequent",
     "steps": [
       "Concept: In a ratio a:b, the first term (a) is the antecedent and the second term (b) is the consequent."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-47",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1426,7 +1564,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #47",
+    "title": "#47",
     "statement": "What is a pair of angles whose sum is equal to 360 deg?",
     "choices": [
       "Supplementary angle",
@@ -1438,12 +1576,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Conjugate angle",
     "steps": [
       "Concept: Two angles whose sum is 360° are called conjugate (or explementary) angles; Board key uses Conjugate angle."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-48",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1451,7 +1592,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #48",
+    "title": "#48",
     "statement": "For a given function, it is found that f(t) = f(-t). What type of symmetry does f(t) have?",
     "choices": [
       "Odd symmetry",
@@ -1463,12 +1604,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Even symmetry",
     "steps": [
       "Concept: A function satisfying f(-t) = f(t) is symmetric about the vertical axis (even symmetry)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-49",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1476,7 +1620,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #49",
+    "title": "#49",
     "statement": "Which is true regarding the signs of the natural trigonometric functions for angles between 90 deg and 180 deg?",
     "choices": [
       "The tangent is positive",
@@ -1488,12 +1632,15 @@ if (window.FormulaRegistry) {
     "answer": "C. The cosine is negative",
     "steps": [
       "Concept: In Quadrant II (90° to 180°), sine and cosecant are positive while cosine, secant, tangent, and cotangent are negative."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-50",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1501,7 +1648,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #50",
+    "title": "#50",
     "statement": "What is the reciprocal trigonometric function of the cosecant?",
     "choices": [
       "Secant",
@@ -1513,12 +1660,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Sine",
     "steps": [
       "Concept: csc θ = 1 / sin θ, so sine is the reciprocal of cosecant."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-51",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1526,7 +1676,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #51",
+    "title": "#51",
     "statement": "What type of curve is generated by a point which moves in uniform circular motion about an axis while traveling with a constant speed, V, parallel to the axis?",
     "choices": [
       "A cycloid",
@@ -1538,12 +1688,15 @@ if (window.FormulaRegistry) {
     "answer": "D. A helix",
     "steps": [
       "Concept: Combining uniform circular motion with constant axial translation traces a 3D helix."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-52",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1551,7 +1704,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #52",
+    "title": "#52",
     "statement": "How do you call the area bounded by two concentric circles?",
     "choices": [
       "Disk",
@@ -1563,12 +1716,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Annulus",
     "steps": [
       "Concept: An annulus is the planar region enclosed between two concentric circles of radii R and r."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-53",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1576,7 +1732,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #53",
+    "title": "#53",
     "statement": "Which of the following statements regarding leasing versus outright purchase of equipment is incorrect?",
     "choices": [
       "Leasing fees require working capital",
@@ -1588,12 +1744,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Leasing offers less flexibility with respect to technical obsolescence",
     "steps": [
       "Concept: Leasing actually provides MORE flexibility against technical obsolescence because equipment can be upgraded at lease end."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-54",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1601,7 +1760,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #54",
+    "title": "#54",
     "statement": "Under RA 8495, which subsection of Section 3 defines the practice of mechanical engineering?",
     "choices": [
       "Section 3a",
@@ -1613,12 +1772,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Section 3a",
     "steps": [
       "Concept: Section 3(a) of RA 8495 (Philippine Mechanical Engineering Act of 1998) defines the practice of mechanical engineering."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-55",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1626,7 +1788,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #55",
+    "title": "#55",
     "statement": "Which subsection of Section 3 of RA 8495 defines mechanical equipment or machinery?",
     "choices": [
       "Section 3a",
@@ -1638,12 +1800,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Section 3b",
     "steps": [
       "Concept: Section 3(b) of RA 8495 defines mechanical equipment or machinery."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-56",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1651,7 +1816,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #56",
+    "title": "#56",
     "statement": "Under RA 8495, mechanical processes, works, projects, or plants are defined under which provision?",
     "choices": [
       "Section 3a",
@@ -1663,12 +1828,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Section 3c",
     "steps": [
       "Concept: Section 3(c) of RA 8495 defines mechanical processes, works, projects, or plants."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-57",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1676,7 +1844,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #57",
+    "title": "#57",
     "statement": "Which provision of RA 8495 defines the capacity of mechanical works, projects, or plants?",
     "choices": [
       "Section 3a",
@@ -1688,12 +1856,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Section 3d",
     "steps": [
       "Concept: Section 3(d) of RA 8495 defines the capacity of mechanical works, projects, or plants."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-58",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1701,7 +1872,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #58",
+    "title": "#58",
     "statement": "Under RA 8495, the teaching of mechanical engineering professional subjects in recognized and accredited engineering schools is included in which definition?",
     "choices": [
       "Mechanical equipment or machinery",
@@ -1713,12 +1884,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Practice of mechanical engineering",
     "steps": [
       "Concept: Teaching professional ME subjects in accredited schools falls under Section 3(a): Practice of mechanical engineering."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-59",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1726,7 +1900,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #59",
+    "title": "#59",
     "statement": "Which of the following is included in the definition of mechanical equipment or machinery under Section 3 of RA 8495?",
     "choices": [
       "Electrical distribution networks",
@@ -1738,12 +1912,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Steam turbines and compressors",
     "steps": [
       "Concept: Steam turbines, compressors, pumps, boilers, and prime movers are expressly covered under Section 3(b)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-60",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1751,7 +1928,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #60",
+    "title": "#60",
     "statement": "Under RA 8495, the rated capacity of a mechanical plant is determined primarily by the:",
     "choices": [
       "Maximum electrical demand of the plant",
@@ -1763,12 +1940,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Total ratings of installed prime movers",
     "steps": [
       "Concept: Under Section 3(d), plant capacity is based on the total kW/HP ratings of all installed prime movers and mechanical equipment."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-61",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1776,7 +1956,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #61",
+    "title": "#61",
     "statement": "Which of the following is classified as a mechanical process, work, project, or plant under RA 8495?",
     "choices": [
       "Geothermal power plant",
@@ -1788,12 +1968,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Geothermal power plant",
     "steps": [
       "Concept: Geothermal and other thermal/power generation plants are classified as mechanical plants under Section 3(c)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-62",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1801,7 +1984,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #62",
+    "title": "#62",
     "statement": "Under RA 8495, piping systems with a working pressure of not less than what value are expressly included in the definition of mechanical equipment or machinery?",
     "choices": [
       "50 kPa",
@@ -1813,12 +1996,15 @@ if (window.FormulaRegistry) {
     "answer": "C. 70 kPa",
     "steps": [
       "Concept: Section 3(b) specifies piping systems with a working pressure of not less than 70 kPa."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-63",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1826,7 +2012,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #63",
+    "title": "#63",
     "statement": "A chemical reaction has Kc = 0.0002. Which statement best describes the reaction at equilibrium?",
     "choices": [
       "Products are strongly favored.",
@@ -1838,12 +2024,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Reactants are strongly favored.",
     "steps": [
       "Concept: When Kc << 1, the denominator (reactants) is much larger than the numerator (products), so reactants are strongly favored."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-64",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1851,7 +2040,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #64",
+    "title": "#64",
     "statement": "At equilibrium, which statement is always true for a reversible chemical reaction?",
     "choices": [
       "The forward reaction has stopped.",
@@ -1863,12 +2052,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Forward and reverse reaction rates are equal.",
     "steps": [
       "Concept: Chemical equilibrium is dynamic: both forward and reverse reactions continue at equal rates."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-65",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1876,7 +2068,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #65",
+    "title": "#65",
     "statement": "If the equilibrium constant of a reaction increases with temperature, what can be concluded about the forward reaction?",
     "choices": [
       "It is endothermic",
@@ -1888,12 +2080,15 @@ if (window.FormulaRegistry) {
     "answer": "A. It is endothermic",
     "steps": [
       "Concept: By Le Chatelier / van 't Hoff, adding heat shifts an endothermic reaction forward, increasing K."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-66",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1901,7 +2096,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #66",
+    "title": "#66",
     "statement": "Which of the following factors changes the equilibrium constant of a given reaction?",
     "choices": [
       "Addition of a catalyst",
@@ -1913,12 +2108,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Change in temperature",
     "steps": [
       "Concept: Only temperature changes the numerical value of the equilibrium constant K."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-67",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1926,7 +2124,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #67",
+    "title": "#67",
     "statement": "What document generally certifies that a proposed project has complied with the requirements of the Philippine Environmental Impact Statement System?",
     "choices": [
       "Environmental Compliance Certificate",
@@ -1938,12 +2136,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Environmental Compliance Certificate",
     "steps": [
       "Concept: The DENR-EMB issues an Environmental Compliance Certificate (ECC) under PD 1586 (PEISS)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-68",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1951,7 +2152,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #68",
+    "title": "#68",
     "statement": "Which environmental principle emphasizes preventing pollution before it is generated?",
     "choices": [
       "End-of-pipe treatment",
@@ -1963,12 +2164,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Pollution prevention",
     "steps": [
       "Concept: Pollution prevention (source reduction) eliminates waste at the source rather than treating it afterward."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-69",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -1976,7 +2180,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #69",
+    "title": "#69",
     "statement": "Which of the following is considered an air pollutant associated with incomplete combustion?",
     "choices": [
       "Nitrogen",
@@ -1988,12 +2192,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Carbon monoxide",
     "steps": [
       "Concept: Incomplete combustion of carbon-based fuels produces toxic carbon monoxide (CO) instead of CO2."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-70",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2001,7 +2208,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #70",
+    "title": "#70",
     "statement": "Which waste management practice is generally preferred over disposal in a sanitary landfill?",
     "choices": [
       "Open dumping",
@@ -2013,12 +2220,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Recycling",
     "steps": [
       "Concept: In the waste management hierarchy, recycling sits above landfill disposal."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-71",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2026,7 +2236,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #71",
+    "title": "#71",
     "statement": "How many categories of registration are recognized under RA 8495?",
     "choices": [
       "Two",
@@ -2038,12 +2248,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Three",
     "steps": [
       "Concept: RA 8495 recognizes three categories: Professional Mechanical Engineer (PME), Mechanical Engineer (ME), and Certified Plant Mechanic (CPM)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-72",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2051,7 +2264,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #72",
+    "title": "#72",
     "statement": "Who appoints the members of the Board of Mechanical Engineering?",
     "choices": [
       "Secretary of Labor",
@@ -2063,12 +2276,15 @@ if (window.FormulaRegistry) {
     "answer": "D. President of the Philippines",
     "steps": [
       "Concept: The President of the Philippines appoints the Chairman and members of the Board of Mechanical Engineering from PRC nominees."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-73",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2076,7 +2292,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #73",
+    "title": "#73",
     "statement": "How many years of active mechanical engineering practice are required for an applicant for Professional Mechanical Engineer under RA 8495?",
     "choices": [
       "Two years",
@@ -2088,12 +2304,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Four years",
     "steps": [
       "Concept: Section 14 requires at least four (4) years of active mechanical engineering practice as a registered ME for PME licensure."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-74",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2101,7 +2320,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #74",
+    "title": "#74",
     "statement": "Which section of RA 8495 specifies the field of action authorized for each registration category?",
     "choices": [
       "Section 17",
@@ -2113,12 +2332,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Section 33",
     "steps": [
       "Concept: Section 33 of RA 8495 defines the Field of Action Authorized for Each Category (PME, ME, CPM)."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-75",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2126,7 +2348,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #75",
+    "title": "#75",
     "statement": "What is the primary function of a safety valve in a pressurized mechanical system?",
     "choices": [
       "To prevent excessive pressure",
@@ -2138,12 +2360,15 @@ if (window.FormulaRegistry) {
     "answer": "A. To prevent excessive pressure",
     "steps": [
       "Concept: A safety valve automatically relieves fluid to prevent overpressurization and vessel failure."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-76",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2151,7 +2376,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #76",
+    "title": "#76",
     "statement": "Which device is commonly installed to prevent reverse flow in a piping system?",
     "choices": [
       "Gate valve",
@@ -2163,12 +2388,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Check valve",
     "steps": [
       "Concept: A check (non-return) valve allows fluid to flow in only one direction and automatically blocks backflow."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-77",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2176,7 +2404,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #77",
+    "title": "#77",
     "statement": "What is the principal purpose of a pressure gauge?",
     "choices": [
       "To regulate fluid temperature",
@@ -2188,12 +2416,15 @@ if (window.FormulaRegistry) {
     "answer": "B. To indicate system pressure",
     "steps": [
       "Concept: A pressure gauge measures and displays the gauge pressure of a fluid inside a system."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-78",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2201,7 +2432,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #78",
+    "title": "#78",
     "statement": "Which of the following is the primary purpose of thermal insulation on hot piping?",
     "choices": [
       "To increase heat dissipation",
@@ -2213,12 +2444,15 @@ if (window.FormulaRegistry) {
     "answer": "C. To reduce heat loss",
     "steps": [
       "Concept: Thermal insulation lowers heat transfer to the surroundings, conserving energy and protecting personnel."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-79",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2226,7 +2460,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #79",
+    "title": "#79",
     "statement": "Which device is intended to compensate for thermal expansion in a piping system?",
     "choices": [
       "Strainer",
@@ -2238,12 +2472,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Expansion joint",
     "steps": [
       "Concept: Expansion joints absorb thermal growth/contraction and prevent excessive thermal stress on piping and anchors."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-80",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2251,7 +2488,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #80",
+    "title": "#80",
     "statement": "What should an engineer prioritize when selecting materials for a mechanical system?",
     "choices": [
       "The lowest possible cost regardless of performance",
@@ -2263,12 +2500,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Safety, suitability, and engineering requirements",
     "steps": [
       "Concept: Engineering ethics and design standards place public safety, functional suitability, and technical requirements first."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-81",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2276,7 +2516,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #81",
+    "title": "#81",
     "statement": "Which of the following is NOT one of the sources of obligations under Article 1157?",
     "choices": [
       "Law",
@@ -2288,12 +2528,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Personal preference",
     "steps": [
       "Concept: Civil Code Art. 1157 lists five sources of obligations: law, contracts, quasi-contracts, acts/omissions punished by law (delicts), and quasi-delicts."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-82",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2301,7 +2544,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #82",
+    "title": "#82",
     "statement": "Which statement best describes a bilateral contract?",
     "choices": [
       "Only one party has contractual obligations",
@@ -2313,12 +2556,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Both parties undertake reciprocal obligations",
     "steps": [
       "Concept: In a bilateral contract, both parties are mutually bound to perform reciprocal obligations."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-83",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2326,7 +2572,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #83",
+    "title": "#83",
     "statement": "Which subatomic particle determines the identity of a chemical element?",
     "choices": [
       "Neutron",
@@ -2338,12 +2584,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Proton",
     "steps": [
       "Concept: The number of protons (atomic number Z) uniquely defines a chemical element."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-84",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2351,7 +2600,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #84",
+    "title": "#84",
     "statement": "The atomic number of an element represents the number of:",
     "choices": [
       "Neutrons in the nucleus",
@@ -2363,12 +2612,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Protons in the nucleus",
     "steps": [
       "Concept: Atomic number Z equals the number of protons in an atom's nucleus."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-85",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2376,7 +2628,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #85",
+    "title": "#85",
     "statement": "Atoms of the same element having different numbers of neutrons are called:",
     "choices": [
       "Isotopes",
@@ -2388,12 +2640,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Isotopes",
     "steps": [
       "Concept: Isotopes have identical proton counts (same element) but different neutron counts and mass numbers."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-86",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2401,7 +2656,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #86",
+    "title": "#86",
     "statement": "Which atomic model describes electrons as occupying regions of probability rather than definite circular paths?",
     "choices": [
       "Dalton's model",
@@ -2413,12 +2668,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Quantum mechanical model",
     "steps": [
       "Concept: The quantum mechanical (Schrodinger) model describes electrons via wavefunctions and probability orbitals."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-87",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2426,7 +2684,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #87",
+    "title": "#87",
     "statement": "Which subatomic particle has approximately the same mass as a proton but carries no electrical charge?",
     "choices": [
       "Electron",
@@ -2438,12 +2696,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Neutron",
     "steps": [
       "Concept: A neutron has ~1 amu mass (similar to a proton) and zero net electrical charge."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-88",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2451,7 +2712,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #88",
+    "title": "#88",
     "statement": "Which principle states that electrons occupy the lowest available energy orbitals first?",
     "choices": [
       "Hund's rule",
@@ -2463,12 +2724,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Aufbau principle",
     "steps": [
       "Concept: The Aufbau (building-up) principle states electrons fill orbitals in order of increasing energy."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-89",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2476,7 +2740,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #89",
+    "title": "#89",
     "statement": "According to the Pauli exclusion principle, an atomic orbital can accommodate a maximum of:",
     "choices": [
       "Two electrons with opposite spins",
@@ -2488,12 +2752,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Two electrons with opposite spins",
     "steps": [
       "Concept: No two electrons in an atom can share all four quantum numbers, limiting each orbital to two opposite-spin electrons."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-90",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2501,7 +2768,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #90",
+    "title": "#90",
     "statement": "The tendency of an atom to attract electrons in a chemical bond is called:",
     "choices": [
       "Ionization energy",
@@ -2513,12 +2780,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Electronegativity",
     "steps": [
       "Concept: Electronegativity measures an atom's ability to attract shared bonding electrons toward itself."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-91",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2526,7 +2796,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #91",
+    "title": "#91",
     "statement": "Which atomic theory first proposed that matter consists of indivisible particles called atoms?",
     "choices": [
       "Bohr's atomic theory",
@@ -2538,12 +2808,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Dalton's atomic theory",
     "steps": [
       "Concept: John Dalton's atomic theory (1803) proposed that matter is composed of indivisible atoms."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-92",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2551,7 +2824,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #92",
+    "title": "#92",
     "statement": "For a reaction with an equilibrium constant much greater than unity, which side is favored at equilibrium?",
     "choices": [
       "Products",
@@ -2563,12 +2836,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Products",
     "steps": [
       "Concept: When K >> 1, product concentrations dominate the equilibrium mixture."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-93",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2576,7 +2852,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #93",
+    "title": "#93",
     "statement": "According to Le Chatelier's principle, increasing the concentration of a reactant generally causes the equilibrium to shift toward:",
     "choices": [
       "The reactants",
@@ -2588,12 +2864,15 @@ if (window.FormulaRegistry) {
     "answer": "C. The products",
     "steps": [
       "Concept: Adding a reactant shifts equilibrium forward (toward products) to consume the added reactant."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-94",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2601,7 +2880,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #94",
+    "title": "#94",
     "statement": "According to Hess's law, the enthalpy change of a reaction depends on:",
     "choices": [
       "The number of intermediate steps",
@@ -2613,12 +2892,15 @@ if (window.FormulaRegistry) {
     "answer": "C. The initial and final states",
     "steps": [
       "Concept: Enthalpy is a state function, so ΔH depends solely on the initial and final states, independent of pathway."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-95",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2626,7 +2908,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #95",
+    "title": "#95",
     "statement": "Which type of chemical bond is formed primarily through the transfer of electrons between atoms?",
     "choices": [
       "Metallic bond",
@@ -2638,12 +2920,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Ionic bond",
     "steps": [
       "Concept: Ionic bonding involves electrostatic attraction between ions created by electron transfer."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-96",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2651,7 +2936,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #96",
+    "title": "#96",
     "statement": "Which chemical bond involves the sharing of electron pairs between atoms?",
     "choices": [
       "Covalent bond",
@@ -2663,12 +2948,15 @@ if (window.FormulaRegistry) {
     "answer": "A. Covalent bond",
     "steps": [
       "Concept: Covalent bonds form when atoms share one or more pairs of valence electrons."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-97",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2676,7 +2964,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #97",
+    "title": "#97",
     "statement": "Which type of bonding is characterized by delocalized electrons moving throughout a metallic structure?",
     "choices": [
       "Ionic bonding",
@@ -2688,12 +2976,15 @@ if (window.FormulaRegistry) {
     "answer": "D. Metallic bonding",
     "steps": [
       "Concept: Metallic bonding consists of metal cations immersed in a mobile sea of delocalized valence electrons."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-98",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2701,7 +2992,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #98",
+    "title": "#98",
     "statement": "Which intermolecular interaction is particularly important between water molecules?",
     "choices": [
       "Ionic bonding",
@@ -2713,12 +3004,15 @@ if (window.FormulaRegistry) {
     "answer": "B. Hydrogen bonding",
     "steps": [
       "Concept: Strong hydrogen bonds between H and O atoms give water its high boiling point and cohesive properties."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-99",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2726,7 +3020,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #99",
+    "title": "#99",
     "statement": "Which type of chemical bond is generally formed between a metal and a nonmetal with a large electronegativity difference?",
     "choices": [
       "Nonpolar covalent bond",
@@ -2738,12 +3032,15 @@ if (window.FormulaRegistry) {
     "answer": "C. Ionic bond",
     "steps": [
       "Concept: A large electronegativity difference between a metal and nonmetal leads to electron transfer and an ionic bond."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   },
   {
     "id": "rs4-100",
     "subject": "math",
-    "set": "Math Refresher Set 4",
+    "set": "Refresher Set 4",
     "topics": [
       "Elements"
     ],
@@ -2751,7 +3048,7 @@ if (window.FormulaRegistry) {
       "elements",
       "math-refresher-set-4"
     ],
-    "title": "RS4 #100",
+    "title": "#100",
     "statement": "Which law describes the convective heat transfer rate as proportional to the temperature difference between a surface and the surrounding fluid?",
     "choices": [
       "Fourier's law",
@@ -2763,6 +3060,9 @@ if (window.FormulaRegistry) {
     "answer": "B. Newton's law of cooling",
     "steps": [
       "Concept: Newton's law of cooling states q = hA(Ts - T∞) for convective heat transfer."
+    ],
+    "sources": [
+      "Refresher Set 4"
     ]
   }
 ]);

@@ -127,14 +127,98 @@ window.FormulaRegistry = (() => {
     return s;
   }
 
+  function normalizeProblemStatement(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/°/g, ' deg ')
+      .replace(/\bdegrees?\b/g, 'deg')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function canonicalizeSourceLabel(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const mRef = s.match(/(?:math\s+)?refresher\s*set\s*(\d+)/i);
+    if (mRef) return `Refresher Set ${mRef[1]}`;
+    const mRs = s.match(/^rs\s*[-_]?\s*(\d+)$/i);
+    if (mRs) return `Refresher Set ${mRs[1]}`;
+    return s;
+  }
+
+  function extractProblemSources(p) {
+    const set = new Set();
+    const add = (val) => {
+      const c = canonicalizeSourceLabel(val);
+      if (c) set.add(c);
+    };
+    if (Array.isArray(p.sources)) p.sources.forEach(add);
+    if (p.set) add(p.set);
+    if (Array.isArray(p.tags)) {
+      p.tags.forEach(t => {
+        if (/refresher[-\s]*set[-\s]*\d+|^rs\d+$/i.test(String(t || ''))) {
+          add(String(t).replace(/[-_]+/g, ' '));
+        }
+      });
+    }
+    const idMatch = String(p.id || '').match(/^rs(\d+)[-_]/i);
+    if (idMatch) add(`Refresher Set ${idMatch[1]}`);
+    const titleMatch = String(p.title || '').match(/^rs\s*(\d+)\b/i);
+    if (titleMatch) add(`Refresher Set ${titleMatch[1]}`);
+    return [...set];
+  }
+
+  const problemByStem = new Map();
+  const subjectProblemSeq = new Map();
+
   function registerProblems(list) {
     if (!Array.isArray(list)) return;
     list.forEach((p) => {
       if (!p || !p.id) return;
-      if (!problems.some(existing => existing.id === p.id)) {
-        const sub = normalizeSubjectId(p.subject);
-        problems.push(sub === p.subject ? p : Object.assign({}, p, { subject: sub }));
+      const sub = normalizeSubjectId(p.subject);
+      const sources = extractProblemSources(p);
+      const stem = normalizeProblemStatement(p.statement);
+      const stemKey = stem ? `${sub}:${stem}` : '';
+
+      // Deduplicate by ID or normalized statement within the same subject, merging sources/tags/topics
+      let existing = problems.find(ex => ex.id === p.id) || (stemKey ? problemByStem.get(stemKey) : null);
+      if (existing) {
+        const mergedSources = new Set(Array.isArray(existing.sources) ? existing.sources : []);
+        sources.forEach(s => mergedSources.add(s));
+        existing.sources = [...mergedSources];
+        if (!existing.set && existing.sources.length) existing.set = existing.sources[0];
+
+        if (Array.isArray(p.tags) && p.tags.length) {
+          const mergedTags = new Set(Array.isArray(existing.tags) ? existing.tags : []);
+          p.tags.forEach(t => mergedTags.add(t));
+          existing.tags = [...mergedTags];
+        }
+        if (Array.isArray(p.topics) && p.topics.length) {
+          const mergedTopics = new Set(Array.isArray(existing.topics) ? existing.topics : []);
+          p.topics.forEach(t => mergedTopics.add(t));
+          existing.topics = [...mergedTopics];
+        }
+        if ((!existing.steps || !existing.steps.length) && Array.isArray(p.steps) && p.steps.length) {
+          existing.steps = p.steps;
+        }
+        if (!existing.formula && p.formula) existing.formula = p.formula;
+        if (!existing.given && p.given) existing.given = p.given;
+        if (!existing.explanation && p.explanation) existing.explanation = p.explanation;
+        return;
       }
+
+      const nextNum = (subjectProblemSeq.get(sub) || 0) + 1;
+      subjectProblemSeq.set(sub, nextNum);
+
+      const clean = Object.assign({}, p, {
+        subject: sub,
+        title: `#${nextNum}`,
+        sources
+      });
+      if (!clean.set && sources.length) clean.set = sources[0];
+
+      problems.push(clean);
+      if (stemKey) problemByStem.set(stemKey, clean);
     });
   }
 
