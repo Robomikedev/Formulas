@@ -296,10 +296,10 @@ const RS2_PROBLEMS = [
     id: 'rs2-026', subject: 'math', topics: ['Algebra'], num: 126, set: 'refresher-2', title: '#126',
     statement: 'What is the inverse of the 2 × 2 matrix A = [[cos θ, -sin θ], [sin θ, cos θ]]?',
     choices: [
-      'A. [[cos θ, sin θ], [-sin θ, cos θ]]',
-      'B. [[cos θ, -sin θ], [sin θ, cos θ]]',
-      'C. [[-cos θ, sin θ], [sin θ, cos θ]]',
-      'D. [[cos θ sin θ, 0], [0, sin² θ]]'
+      '[[cos θ, sin θ], [-sin θ, cos θ]]',
+      '[[cos θ, -sin θ], [sin θ, cos θ]]',
+      '[[-cos θ, sin θ], [sin θ, cos θ]]',
+      '[[cos θ sin θ, 0], [0, sin² θ]]'
     ],
     correctIndex: 0, answer: 'A. [[cos θ, sin θ], [-sin θ, cos θ]]',
     given: ['|A| = cos²θ + sin²θ = 1'],
@@ -542,7 +542,7 @@ const RS2_PROBLEMS = [
   {"id":"rs2-066","subject":"math","topics":["Elements","Eng Econ"],"num":165,"set":"refresher-2","title":"#165","statement":"Which of the following events will cause the optimal lot size, given by the classic EOQ model with no shortages, to increase?","choices":["A decrease in inventory carrying cost","A decrease in demand","An increase in demand","Both A and C above"],"correctIndex":3,"answer":"D. Both A and C above"},
   {"id":"rs2-067","subject":"math","topics":["Elements","Eng Econ"],"num":166,"set":"refresher-2","title":"#166","statement":"What is a borrower of a particular loan almost always required to do during repayment?","choices":["Pay exactly the same amount of principal each payment","Repay the loan over an agreed-upon amount of time","Pay exactly the same amount of interest each payment","Pay the interest only whenever failure to pay the principal"],"correctIndex":1,"answer":"B. Repay the loan over an agreed-upon amount of time"},
   {"id":"rs2-068","subject":"math","topics":["Elements","Eng Econ"],"num":167,"set":"refresher-2","title":"#167","statement":"How do you classify work-in-process?","choices":["A liability","An expense","A revenue","An asset"],"correctIndex":3,"answer":"D. An asset"},
-  {"id":"rs2-069","subject":"math","topics":["Elements","Eng Econ"],"num":168,"set":"refresher-2","title":"#168","statement":"What is the indirect product cost (IPC) spending variance?","choices":["A. The IPC volume adjusted budget minus the total IPC absorbed","B. The IPC volume adjusted budget [fixed + volume (variable IPC rate)]","C. The difference between actual IPC and IPC volume adjusted budget","D. The difference between actual IPC and IPC absorbed"],"correctIndex":2,"answer":"C. The difference between actual IPC and IPC volume adjusted budget"},
+  {"id":"rs2-069","subject":"math","topics":["Elements","Eng Econ"],"num":168,"set":"refresher-2","title":"#168","statement":"What is the indirect product cost (IPC) spending variance?","choices":["The IPC volume adjusted budget minus the total IPC absorbed","The IPC volume adjusted budget [fixed + volume (variable IPC rate)]","The difference between actual IPC and IPC volume adjusted budget","The difference between actual IPC and IPC absorbed"],"correctIndex":2,"answer":"C. The difference between actual IPC and IPC volume adjusted budget"},
   {"id":"rs2-070","subject":"math","topics":["Elements","Thermo & Fluids"],"num":169,"set":"refresher-2","title":"#169","statement":"A leak from a faucet comes out in separate drops. Which of the following is the main cause of this phenomenon?","choices":["Air resistance","Gravity","Surface tension","Viscosity of the fluid"],"correctIndex":2,"answer":"C. Surface tension"},
   {"id":"rs2-071","subject":"math","topics":["Elements","Physics & EE"],"num":170,"set":"refresher-2","title":"#170","statement":"Which of the following elements and compounds is unstable in its pure form?","choices":["Hydrochloric acid","Carbon dioxide","Sodium","Helium"],"correctIndex":2,"answer":"C. Sodium"},
   {"id":"rs2-072","subject":"math","topics":["Elements","Physics & EE"],"num":171,"set":"refresher-2","title":"#171","statement":"What is the actual geometric shape of the methane molecule?","choices":["Tetrahedral","Pyramidal","Square planar","Linear"],"correctIndex":0,"answer":"A. Tetrahedral"},

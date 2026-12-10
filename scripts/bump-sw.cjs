@@ -2,10 +2,23 @@
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const swPath = path.join(ROOT, 'sw.js');
 const noBump = process.argv.includes('--no-bump');
+const skipValidate = process.argv.includes('--skip-validate');
+
+if (!skipValidate) {
+  const valPath = path.join(__dirname, 'validate.cjs');
+  if (fs.existsSync(valPath)) {
+    const valRes = spawnSync(process.execPath, [valPath, '--pre-bump'], { cwd: ROOT, stdio: 'inherit' });
+    if (valRes.status !== 0) {
+      console.error('Aborting sw.js update because validation failed.');
+      process.exit(valRes.status || 1);
+    }
+  }
+}
 
 if (!fs.existsSync(swPath)) {
   console.error('sw.js not found in project root.');
