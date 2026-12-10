@@ -240,8 +240,7 @@ window.ProblemStage = (() => {
         <circle cx="300" cy="175" r="34" fill="none" stroke="${accent}" stroke-width="2.4"/>
         <line x1="286" y1="175" x2="314" y2="175" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
         <line x1="300" y1="161" x2="300" y2="189" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="300" y="242" text-anchor="middle" fill="${stroke}" font-size="16" font-weight="700" font-family="Space Grotesk, sans-serif">${esc(topic)}</text>
-        <text x="300" y="268" text-anchor="middle" fill="${muted}" font-size="12.5" font-weight="600" font-family="JetBrains Mono, monospace">Visual setup — solve to unlock step-by-step</text>
+        <text x="300" y="248" text-anchor="middle" fill="${stroke}" font-size="16" font-weight="700" font-family="Space Grotesk, sans-serif">${esc(topic)}</text>
       </svg>`;
   }
 
@@ -477,8 +476,6 @@ window.ProblemStage = (() => {
               : esc(note);
             extraHtml = `<p class="text-xs sm:text-sm leading-relaxed mt-1.5 opacity-90">${noteHtml}</p>`;
           }
-        } else if (steps.length > 0 && stepIdx === 0) {
-          extraHtml = `<p class="text-[11px] font-semibold mt-1 opacity-85">Use <strong>Step 1 →</strong> in the diagram box to walk through the solution.</p>`;
         }
 
         feedbackEl.className = `prob-feedback ${ans.isCorrect ? 'is-correct' : 'is-wrong'}`;
