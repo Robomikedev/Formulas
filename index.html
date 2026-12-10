@@ -455,63 +455,63 @@
     </div>
   </footer>
 
-  <!-- ==================== 1-PROBLEM-PER-SLIDE STAGE ==================== -->
+  <!-- ==================== 1-PROBLEM-PER-SLIDE STAGE (VISUAL STEPPER) ==================== -->
   <main id="problemStage" class="hidden flex-1 min-h-0 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-2.5 sm:py-4 lg:py-5 overflow-hidden">
     <div id="probSwipeStamp" class="swipe-stamp" aria-hidden="true"></div>
     <div id="probSlideContainer" class="w-full h-full flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-7">
 
-      <!-- Left / Top: Always-Visible Diagram Card (2D SVG or Interactive 3D Canvas) -->
-      <section id="probDiagramCard" class="hidden nb-card w-full lg:w-[48%] lg:h-full lg:max-h-[660px] shrink-0 relative flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
-        <div id="probMeasurePill" class="measure-pill">
-          <span id="probMeasureSwatch" class="measure-swatch"></span>
-          <span id="probMeasureLabel">Visual</span>
+      <!-- Left / Top: Visual-Aid & 1-Step-at-a-Time Interactive Stepper -->
+      <section id="probDiagramCard" class="hidden nb-card prob-visual-card w-full lg:w-[52%] lg:h-full lg:max-h-[660px] shrink-0 relative flex flex-col overflow-hidden">
+        <!-- Top Strip -->
+        <div class="prob-visual-top">
+          <div id="probMeasurePill" class="measure-pill prob-inline-pill">
+            <span id="probMeasureSwatch" class="measure-swatch"></span>
+            <span id="probMeasureLabel">Visual</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="probStepBadge" class="prob-step-badge">Visual</span>
+            <button id="probRotateBtn" type="button" title="Toggle Auto-Rotate" class="hidden rotate-pill prob-inline-rotate is-active" aria-pressed="true">
+              Rotate
+            </button>
+          </div>
         </div>
-        <button id="probRotateBtn" type="button" title="Toggle Auto-Rotate" class="hidden rotate-pill is-active" aria-pressed="true">
-          Rotate
-        </button>
-        <div id="probSvgContainer" class="w-full h-full flex items-center justify-center"></div>
-        <div id="probCanvasWrap" class="hidden w-full h-full relative">
-          <canvas id="probCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+
+        <!-- Visual Viewport (SVG / Table / 3D Canvas) -->
+        <div id="probVisualViewport" class="prob-visual-viewport">
+          <div id="probSvgContainer" class="w-full h-full flex items-center justify-center"></div>
+          <div id="probTableContainer" class="hidden w-full overflow-x-auto"></div>
+          <div id="probCanvasWrap" class="hidden w-full h-full relative">
+            <canvas id="probCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+          </div>
+        </div>
+
+        <!-- Active Step Caption (1 step at a time, revealed on Step 1..N) -->
+        <div id="probStepCaption" class="hidden prob-step-caption"></div>
+
+        <!-- Stepper Controls (unlocked only after answering) -->
+        <div id="probStepperBar" class="hidden prob-stepper-bar">
+          <button id="probStepPrevBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold shrink-0">← Setup</button>
+          <div id="probStepDots" class="prob-step-dots"></div>
+          <button id="probStepNextBtn" type="button" class="nb-btn-primary h-8 px-3 text-xs font-bold shrink-0">Step 1 →</button>
         </div>
       </section>
 
-      <!-- Right / Bottom: Spacious Tabbed Pane (Problem | Steps | Concept) Side-by-Side with Diagram -->
-      <section id="probRightPane" class="prob-right-pane flex-1 min-h-0 w-full lg:w-[52%] lg:h-full lg:max-h-[660px] flex flex-col overflow-hidden">
-        <!-- Pane Header: Mode/Topic + Segmented Switcher -->
-        <div class="flex items-center justify-between gap-2 pb-2.5 shrink-0 flex-wrap">
+      <!-- Right / Bottom: Clean Question + 4 Choices + Answer Feedback -->
+      <section id="probRightPane" class="prob-right-pane flex-1 min-h-0 w-full lg:w-[48%] lg:h-full lg:max-h-[660px] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-2 pb-2 shrink-0">
           <div id="probTagRow" class="flex items-center gap-1.5 flex-wrap min-w-0"></div>
-          <div class="nb-seg inline-flex items-center shrink-0" role="tablist" aria-label="Problem View">
-            <button id="probTabProblem" type="button" data-prob-tab="problem" class="nb-seg-btn is-active px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="true">Problem</button>
-            <button id="probTabSteps" type="button" data-prob-tab="steps" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Steps</button>
-            <button id="probTabCaltech" type="button" data-prob-tab="caltech" class="hidden nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">CalTech</button>
-            <button id="probTabConcept" type="button" data-prob-tab="concept" class="nb-seg-btn px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold" role="tab" aria-selected="false">Concept</button>
-          </div>
         </div>
 
-        <!-- Scrollable Active Tab Body -->
-        <div id="probPaneScroll" class="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-3">
-          <!-- TAB 1: PROBLEM -->
-          <div id="probPanelProblem" class="space-y-3 pb-2" role="tabpanel">
-            <h2 id="probTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight"></h2>
+        <div id="probPaneScroll" class="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-3 pb-2">
+          <h2 id="probTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight"></h2>
 
-            <div class="nb-well p-3.5 sm:p-5 space-y-2">
-              <p id="probStatement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
-              <p id="probGiven" class="hidden text-xs nb-muted font-mono"></p>
-            </div>
-
-            <div id="probChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-
-            <div id="probFeedback" class="hidden"></div>
+          <div class="nb-well p-3.5 sm:p-5">
+            <p id="probStatement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
           </div>
 
-          <!-- TAB 2: BIG STEP-BY-STEP SOLVER (Shown alongside Diagram) -->
-          <div id="probPanelSteps" class="hidden space-y-3 pb-3" role="tabpanel"></div>
+          <div id="probChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
-          <!-- TAB 3: CANON F-789SGA CALTECH SHORTCUTS -->
-          <div id="probPanelCaltech" class="hidden space-y-3 pb-3" role="tabpanel"></div>
-
-          <!-- TAB 4: CONCEPT REFERENCE (Big Original Formula + Intuition) -->
-          <div id="probPanelConcept" class="hidden space-y-3 pb-3" role="tabpanel"></div>
+          <div id="probFeedback" class="hidden"></div>
         </div>
       </section>
     </div>
@@ -524,18 +524,7 @@
     </div>
 
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
-      <div class="flex items-center gap-2">
-        <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">—</span>
-        <button id="probStepsBtn" type="button" class="nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
-          <span>Steps</span>
-        </button>
-        <button id="probCaltechBtn" type="button" class="hidden nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold items-center gap-1" aria-pressed="false">
-          <span>CalTech</span>
-        </button>
-        <button id="probConceptBtn" type="button" class="nb-btn h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1" aria-pressed="false">
-          <span>Concept</span>
-        </button>
-      </div>
+      <span id="probCounter" class="text-xs sm:text-sm font-bold tabular-nums">—</span>
 
       <div class="flex items-center gap-2">
         <button id="probPrevBtn" type="button" class="flex items-center justify-center gap-1 h-10 w-10 sm:w-auto sm:px-4 text-xs sm:text-sm font-semibold nb-btn" aria-label="Previous Problem">
@@ -802,8 +791,7 @@
   <script src="./js/formulas/breakdowns.js"></script>
   <script src="./js/formulas/drill.js"></script>
   <script src="./js/formulas/mesl-drills-calc.js"></script>
-  <script src="./js/problems/problem-concepts.js"></script>
-  <script src="./js/problems/problem-caltech.js"></script>
+  <script src="./js/problems/walkthrough-engine.js"></script>
   <script src="./js/problems/problem-diagrams.js"></script>
   <script src="./js/problems/problem-stage.js"></script>
   <script src="./js/subjects/geometry-base.js"></script>

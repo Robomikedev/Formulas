@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v110';
+const CACHE_NAME = 'formulas-v111';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -43,14 +43,13 @@ const PRECACHE_ASSETS = [
   './js/formulas/mesl-diagrams.js',
   './js/formulas/mesl-drills-calc.js',
   './js/formulas/slide-notes.js',
-  './js/problems/problem-caltech.js',
-  './js/problems/problem-concepts.js',
   './js/problems/problem-diagrams.js',
   './js/problems/problem-stage.js',
   './js/problems/problems-rs2.js',
   './js/problems/problems-rs3.js',
   './js/problems/problems-rs4.js',
   './js/problems/problems.js',
+  './js/problems/walkthrough-engine.js',
   './js/subjects/geometry-base.js',
   './js/subjects/math.js',
   './js/subjects/mesl-econ.js',

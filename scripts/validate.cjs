@@ -369,6 +369,52 @@ for (const p of allProblems) {
   }
 }
 
+// 4c. Audit ProblemWalkthroughs (bare visual + every step visual, table, and KaTeX in Light & Dark)
+let walkthroughCount = 0;
+if (sandbox.window.ProblemWalkthroughs) {
+  const probIdSet = new Set(allProblems.map(p => p.id));
+  const wts = sandbox.window.ProblemWalkthroughs.getAll();
+  walkthroughCount = wts.length;
+  for (const w of wts) {
+    if (!probIdSet.has(w.id)) fail(`Walkthrough "${w.id}" does not match any registered problem ID.`);
+    if (!Array.isArray(w.steps) || w.steps.length === 0) fail(`Walkthrough "${w.id}" has no steps.`);
+    if (w.bare) {
+      for (const dark of [false, true]) {
+        const res = sandbox.window.ProblemWalkthroughs.renderVisual(w.bare, `${w.id}-bare`, dark);
+        if (!res || (!res.svg && !res.table)) fail(`Walkthrough "${w.id}" bare visual returned empty (${dark ? 'dark' : 'light'}).`);
+        if (res.svg && (!res.svg.includes('<svg') || res.svg.includes('NaN') || res.svg.includes('undefined'))) {
+          fail(`Walkthrough "${w.id}" bare SVG invalid (${dark ? 'dark' : 'light'}).`);
+        }
+      }
+    }
+    (w.steps || []).forEach((st, i) => {
+      if (st.latex) checkLatex(st.latex, `walkthrough:${w.id}:step[${i}].latex`, true);
+      if (st.explain) {
+        for (const m of String(st.explain).matchAll(/\$([^$]+)\$/g)) {
+          checkLatex(m[1], `walkthrough:${w.id}:step[${i}].explain`, false);
+        }
+      }
+      if (st.visual) {
+        for (const dark of [false, true]) {
+          const res = sandbox.window.ProblemWalkthroughs.renderVisual(st.visual, `${w.id}-s${i + 1}`, dark);
+          if (!res || (!res.svg && !res.table)) fail(`Walkthrough "${w.id}" step[${i}] visual empty.`);
+          if (res.svg && (!res.svg.includes('<svg') || res.svg.includes('NaN') || res.svg.includes('undefined'))) {
+            fail(`Walkthrough "${w.id}" step[${i}] SVG invalid (${dark ? 'dark' : 'light'}).`);
+          }
+        }
+      }
+      if (st.table && Array.isArray(st.table.rows)) {
+        const cells = [...(st.table.headers || []), ...st.table.rows.flat()];
+        cells.forEach((c) => {
+          for (const m of String(c).matchAll(/\$([^$]+)\$/g)) {
+            checkLatex(m[1], `walkthrough:${w.id}:step[${i}].table`, false);
+          }
+        });
+      }
+    });
+  }
+}
+
 // ==================== 5. SUMMARY ====================
 if (warnings.length) {
   console.warn(`Warnings (${warnings.length}):`);
@@ -382,5 +428,5 @@ if (errors.length) {
 }
 
 console.log(
-  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs, ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw), ${latexChecked} LaTeX expressions verified in KaTeX.`
+  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs, ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs), ${latexChecked} LaTeX expressions verified in KaTeX.`
 );

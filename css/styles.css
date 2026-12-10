@@ -1430,49 +1430,203 @@ body[data-screen="problems"] #installBtn {
   border-color: var(--trap-border);
 }
 
-.prob-formula-card {
-  border-color: var(--border);
+/* ==================== VISUAL STEPPER & WALKTHROUGH TABLES ==================== */
+.prob-visual-card {
+  padding: 0 !important;
 }
 
-.prob-big-math .katex {
-  font-size: clamp(1.22rem, 2.3vw, 1.7rem);
-  line-height: 1.4;
+.prob-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border-muted);
+  background-color: var(--surface-alt);
+  flex-shrink: 0;
 }
 
-.prob-big-math .katex-display {
-  margin: 0.25rem 0;
+.prob-inline-pill {
+  position: static !important;
 }
 
-.prob-step-card {
+.prob-inline-rotate {
+  position: static !important;
+}
+
+.prob-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   background-color: var(--surface);
-  border: 1.5px solid var(--border-muted);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
+  color: var(--text-muted);
+  border: 1.25px solid var(--border-muted);
 }
 
-.prob-step-math .katex {
-  font-size: clamp(1.08rem, 2vw, 1.42rem);
-  line-height: 1.38;
+.prob-step-badge.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
-.prob-step-math .katex-display {
-  margin: 0.2rem 0;
-  text-align: left;
+.prob-visual-viewport {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow-y: auto;
 }
 
+.prob-step-caption {
+  flex-shrink: 0;
+  padding: 0.65rem 0.85rem;
+  border-top: 1.5px solid var(--border);
+  background-color: var(--surface-alt);
+}
 
-.prob-step-num {
+.prob-step-pill {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--accent-text);
-  flex-shrink: 0;
 }
 
-.nb-seg-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+.prob-step-eq-box {
+  background-color: var(--surface);
+  border: 1.25px solid var(--border-muted);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.prob-stepper-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-top: 1.5px solid var(--border);
+  background-color: var(--surface);
+}
+
+.prob-step-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.prob-step-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-muted);
+  background-color: var(--surface-alt);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.prob-step-dot.is-done {
+  background-color: var(--sage);
+  border-color: var(--sage);
+}
+
+.prob-step-dot.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.28);
+}
+
+/* Walkthrough Compact Tables */
+.wt-table-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.wt-table-caption {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  text-align: left;
+}
+
+.wt-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.wt-table th,
+.wt-table td {
+  padding: 0.42rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-muted);
+  border-right: 1px solid var(--border-muted);
+}
+
+.wt-table th:last-child,
+.wt-table td:last-child {
+  border-right: 0;
+}
+
+.wt-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.wt-table thead th {
+  background-color: var(--surface-alt);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wt-table tbody tr.is-hl-row td {
+  background-color: var(--accent-soft);
+  font-weight: 700;
+}
+
+.wt-table td.is-hl-col,
+.wt-table th.is-hl-col {
+  background-color: var(--sage-soft);
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  #probDiagramCard:not(.hidden) {
+    height: auto !important;
+    min-height: 220px !important;
+    max-height: 52dvh !important;
+  }
 }
 
 /* ==================== PROBLEM DIAGRAM ANIMATIONS ==================== */
@@ -1510,69 +1664,6 @@ body[data-screen="problems"] #installBtn {
     animation: none !important;
   }
 }
-
-/* ==================== CANON F-789SGA CALTECH KEYCAPS ==================== */
-.calc-key-seq {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.32rem;
-}
-
-.calc-key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.7rem;
-  height: 1.65rem;
-  padding: 0 0.45rem;
-  border-radius: 6px;
-  border: 1.25px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--text);
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.calc-key.is-shift {
-  background-color: var(--ochre-soft);
-  color: var(--trap-text);
-  border-color: var(--ochre);
-}
-
-.calc-key.is-alpha {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-
-.calc-key.is-mode {
-  background-color: var(--sage-soft);
-  color: var(--success-text);
-  border-color: var(--sage);
-}
-
-.calc-key.is-exec {
-  background-color: var(--primary-bg);
-  color: var(--primary-text);
-  border-color: var(--border);
-}
-
-html.dark .calc-key.is-exec {
-  border-color: var(--accent);
-}
-
-.calc-lcd {
-  background-color: var(--surface-alt);
-  border: 1.5px solid var(--border);
-  border-radius: 9px;
-  padding: 0.6rem 0.85rem;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-}
-
 
 /* ==================== BALATRO BLENDED PORTAL FIRE STREAK ==================== */
 .streak-fire-hud-row {
