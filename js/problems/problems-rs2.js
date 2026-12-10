@@ -456,7 +456,7 @@ const RS2_PROBLEMS = [
   {
     id: 'rs2-040', subject: 'math', topics: ['Physics & EE'], num: 140, set: 'refresher-2', title: '#140',
     statement: 'An elevator carries two passengers from the first to the second floor, where an additional passenger enters, two people get out at the third floor and the remaining person rides to the fourth floor. Find the work in ft-lb required to lift the passengers if each passenger weighs 160 lb and the floors are 13 ft apart.',
-    choices: ['A. 10800', 'B. 20800', 'C. 12480', 'D. 20800'],
+    choices: ['A. 10800', 'B. 20800', 'C. 12480', 'D. 20400'],
     correctIndex: 2, answer: 'C. 12480',
     given: ['Weight = 160 lb/person', 'Floor height = 13 ft', 'Pax per leg: 2, 3, 1'],
     formulaIds: ['sci-pe'],

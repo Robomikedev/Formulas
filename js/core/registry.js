@@ -132,14 +132,23 @@ window.FormulaRegistry = (() => {
       .toLowerCase()
       .replace(/°/g, ' deg ')
       .replace(/\bdegrees?\b/g, 'deg')
-      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/[−–—]/g, '-')
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/²/g, '^2')
+      .replace(/³/g, '^3')
+      .replace(/([+=*/^<>])/g, ' $1 ')
+      .replace(/(^|[\s(])-(?=[\s\d])/g, '$1 - ')
+      .replace(/(\d|[a-z])-(?=\d)/g, '$1 - ')
+      .replace(/[^a-z0-9+\-=/^*<>]+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
   function canonicalizeSourceLabel(raw) {
     const s = String(raw || '').trim();
     if (!s) return '';
-    const mRef = s.match(/(?:math\s+)?refresher\s*set\s*(\d+)/i);
+    const mRef = s.match(/(?:math\s+)?refresher[\s_-]*(?:set[\s_-]*)?(\d+)/i);
     if (mRef) return `Refresher Set ${mRef[1]}`;
     const mRs = s.match(/^rs\s*[-_]?\s*(\d+)$/i);
     if (mRs) return `Refresher Set ${mRs[1]}`;
@@ -156,7 +165,7 @@ window.FormulaRegistry = (() => {
     if (p.set) add(p.set);
     if (Array.isArray(p.tags)) {
       p.tags.forEach(t => {
-        if (/refresher[-\s]*set[-\s]*\d+|^rs\d+$/i.test(String(t || ''))) {
+        if (/refresher[\s_-]*(?:set[\s_-]*)?\d+|^rs\d+$/i.test(String(t || ''))) {
           add(String(t).replace(/[-_]+/g, ' '));
         }
       });
@@ -186,7 +195,7 @@ window.FormulaRegistry = (() => {
         const mergedSources = new Set(Array.isArray(existing.sources) ? existing.sources : []);
         sources.forEach(s => mergedSources.add(s));
         existing.sources = [...mergedSources];
-        if (!existing.set && existing.sources.length) existing.set = existing.sources[0];
+        if (existing.sources.length) existing.set = existing.sources[0];
 
         if (Array.isArray(p.tags) && p.tags.length) {
           const mergedTags = new Set(Array.isArray(existing.tags) ? existing.tags : []);
@@ -215,7 +224,7 @@ window.FormulaRegistry = (() => {
         title: `#${nextNum}`,
         sources
       });
-      if (!clean.set && sources.length) clean.set = sources[0];
+      if (sources.length) clean.set = sources[0];
 
       problems.push(clean);
       if (stemKey) problemByStem.set(stemKey, clean);

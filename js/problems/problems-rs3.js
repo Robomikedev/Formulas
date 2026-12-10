@@ -155,7 +155,7 @@ if (window.FormulaRegistry) {
     "choices": [
       "3/5",
       "2/7",
-      "3/5",
+      "4/5",
       "5/6"
     ],
     "correctIndex": 3,
@@ -1497,7 +1497,7 @@ if (window.FormulaRegistry) {
       "980.66 fps²",
       "32.2 fps²",
       "9.8066 fps²",
-      "32.2 fps²"
+      "3.22 fps²"
     ],
     "correctIndex": 1,
     "answer": "B. 32.2 fps²",

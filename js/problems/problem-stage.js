@@ -934,6 +934,7 @@ window.ProblemStage = (() => {
   }
 
   function handleKey(e) {
+    if (e && (e.ctrlKey || e.metaKey || e.altKey)) return false;
     const key = e.key;
     if (key === 'Escape') {
       if (isDoneModalOpen()) { closeDoneModal(); return true; }

@@ -2826,6 +2826,7 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const overviewOpen = !overviewModal.classList.contains('hidden');
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
