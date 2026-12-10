@@ -393,6 +393,8 @@ if (sandbox.window.ProblemWalkthroughs) {
         for (const m of String(st.explain).matchAll(/\$([^$]+)\$/g)) {
           checkLatex(m[1], `walkthrough:${w.id}:step[${i}].explain`, false);
         }
+        const htmlOut = sandbox.window.ProblemWalkthroughs.renderInlineMathText(st.explain);
+        if (htmlOut.includes('**')) fail(`Walkthrough "${w.id}" step[${i}].explain contains unrendered "**".`);
       }
       if (st.visual) {
         for (const dark of [false, true]) {

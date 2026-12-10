@@ -435,29 +435,35 @@ window.ProblemWalkthroughs = (() => {
     };
   }
 
+  function formatInlineMarkdown(escaped) {
+    return escaped
+      .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(?<![A-Za-z0-9*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?![A-Za-z0-9*])/g, '<em>$1</em>')
+      .replace(/`([^`]+?)`/g, '<code class="font-mono text-[0.92em]">$1</code>');
+  }
+
   function renderInlineMathText(raw) {
     const str = String(raw ?? '');
-    if (!str.includes('$')) return escapeHtml(str);
-    let out = '';
-    let last = 0;
-    const re = /\$([^$]+)\$/g;
-    let m;
-    while ((m = re.exec(str)) !== null) {
-      out += escapeHtml(str.slice(last, m.index));
-      const tex = m[1];
+    const mathSlots = [];
+    const tokenized = str.replace(/\$([^$]+)\$/g, (_, tex) => {
+      let rendered;
       if (window.katex && typeof window.katex.renderToString === 'function') {
         try {
-          out += window.katex.renderToString(tex, { displayMode: false, throwOnError: false });
+          rendered = window.katex.renderToString(tex, { displayMode: false, throwOnError: false });
         } catch (e) {
-          out += escapeHtml(tex);
+          rendered = escapeHtml(tex);
         }
       } else {
-        out += `<span class="font-mono">${escapeHtml(tex)}</span>`;
+        rendered = `<span class="font-mono">${escapeHtml(tex)}</span>`;
       }
-      last = m.index + m[0].length;
-    }
-    out += escapeHtml(str.slice(last));
-    return out;
+      const idx = mathSlots.length;
+      mathSlots.push(rendered);
+      return `\u0000MATH${idx}\u0000`;
+    });
+
+    const formatted = formatInlineMarkdown(escapeHtml(tokenized));
+    if (!mathSlots.length) return formatted;
+    return formatted.replace(/\u0000MATH(\d+)\u0000/g, (_, i) => mathSlots[Number(i)] || '');
   }
 
   function renderTableHtml(table) {
