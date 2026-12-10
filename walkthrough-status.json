@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T07:01:14.458Z",
+  "updatedAt": "2026-12-10T07:05:08.939Z",
   "totalProblems": 354,
   "computationalTotal": 174,
   "elementsTotal": 180,
-  "analyzedCount": 50,
-  "remainingCount": 124,
+  "analyzedCount": 75,
+  "remainingCount": 99,
   "batches": {
     "1": [
       "rs1-001",
@@ -59,6 +59,33 @@
       "rs2-003",
       "rs2-004",
       "rs2-005"
+    ],
+    "3": [
+      "rs2-006",
+      "rs2-007",
+      "rs2-008",
+      "rs2-009",
+      "rs2-010",
+      "rs2-011",
+      "rs2-012",
+      "rs2-013",
+      "rs2-014",
+      "rs2-015",
+      "rs2-016",
+      "rs2-017",
+      "rs2-018",
+      "rs2-019",
+      "rs2-020",
+      "rs2-021",
+      "rs2-022",
+      "rs2-023",
+      "rs2-024",
+      "rs2-025",
+      "rs2-026",
+      "rs2-027",
+      "rs2-028",
+      "rs2-029",
+      "rs2-030"
     ]
   },
   "analyzedIds": [
@@ -111,23 +138,7 @@
     "rs2-002",
     "rs2-003",
     "rs2-004",
-    "rs2-005"
-  ],
-  "remainingByTopic": {
-    "Calculus": 36,
-    "Prob & Stat": 7,
-    "prisms-cylinders": 1,
-    "Eng Econ": 8,
-    "circles": 1,
-    "Physics & EE": 14,
-    "Algebra": 20,
-    "polygons": 1,
-    "Analytic Geom": 16,
-    "Trigonometry": 7,
-    "Geometry": 8,
-    "Thermo & Fluids": 5
-  },
-  "next25Ids": [
+    "rs2-005",
     "rs2-006",
     "rs2-007",
     "rs2-008",
@@ -153,5 +164,43 @@
     "rs2-028",
     "rs2-029",
     "rs2-030"
+  ],
+  "remainingByTopic": {
+    "Prob & Stat": 6,
+    "Physics & EE": 9,
+    "Analytic Geom": 16,
+    "Calculus": 33,
+    "Algebra": 11,
+    "Trigonometry": 7,
+    "Geometry": 8,
+    "Thermo & Fluids": 5,
+    "Eng Econ": 4
+  },
+  "next25Ids": [
+    "rs2-031",
+    "rs2-032",
+    "rs2-033",
+    "rs2-034",
+    "rs2-035",
+    "rs2-036",
+    "rs2-037",
+    "rs2-038",
+    "rs2-039",
+    "rs2-040",
+    "rs2-041",
+    "rs2-042",
+    "rs2-043",
+    "rs2-044",
+    "rs2-045",
+    "rs3-01",
+    "rs3-02",
+    "rs3-03",
+    "rs3-04",
+    "rs3-05",
+    "rs3-06",
+    "rs3-07",
+    "rs3-08",
+    "rs3-09",
+    "rs3-10"
   ]
 }
