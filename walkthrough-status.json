@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T07:05:08.939Z",
+  "updatedAt": "2026-12-10T08:57:35.634Z",
   "totalProblems": 354,
   "computationalTotal": 174,
   "elementsTotal": 180,
-  "analyzedCount": 75,
-  "remainingCount": 99,
+  "analyzedCount": 100,
+  "remainingCount": 74,
   "batches": {
     "1": [
       "rs1-001",
@@ -86,6 +86,33 @@
       "rs2-028",
       "rs2-029",
       "rs2-030"
+    ],
+    "4": [
+      "rs2-031",
+      "rs2-032",
+      "rs2-033",
+      "rs2-034",
+      "rs2-035",
+      "rs2-036",
+      "rs2-037",
+      "rs2-038",
+      "rs2-039",
+      "rs2-040",
+      "rs2-041",
+      "rs2-042",
+      "rs2-043",
+      "rs2-044",
+      "rs2-045",
+      "rs3-01",
+      "rs3-02",
+      "rs3-03",
+      "rs3-04",
+      "rs3-05",
+      "rs3-06",
+      "rs3-07",
+      "rs3-08",
+      "rs3-09",
+      "rs3-10"
     ]
   },
   "analyzedIds": [
@@ -163,20 +190,7 @@
     "rs2-027",
     "rs2-028",
     "rs2-029",
-    "rs2-030"
-  ],
-  "remainingByTopic": {
-    "Prob & Stat": 6,
-    "Physics & EE": 9,
-    "Analytic Geom": 16,
-    "Calculus": 33,
-    "Algebra": 11,
-    "Trigonometry": 7,
-    "Geometry": 8,
-    "Thermo & Fluids": 5,
-    "Eng Econ": 4
-  },
-  "next25Ids": [
+    "rs2-030",
     "rs2-031",
     "rs2-032",
     "rs2-033",
@@ -202,5 +216,43 @@
     "rs3-08",
     "rs3-09",
     "rs3-10"
+  ],
+  "remainingByTopic": {
+    "Analytic Geom": 9,
+    "Physics & EE": 6,
+    "Algebra": 10,
+    "Calculus": 24,
+    "Geometry": 8,
+    "Trigonometry": 5,
+    "Thermo & Fluids": 5,
+    "Eng Econ": 4,
+    "Prob & Stat": 3
+  },
+  "next25Ids": [
+    "rs3-11",
+    "rs3-12",
+    "rs3-13",
+    "rs3-14",
+    "rs3-15",
+    "rs3-16",
+    "rs3-17",
+    "rs3-18",
+    "rs3-19",
+    "rs3-20",
+    "rs3-21",
+    "rs3-22",
+    "rs3-23",
+    "rs3-24",
+    "rs3-25",
+    "rs3-26",
+    "rs3-27",
+    "rs3-28",
+    "rs3-29",
+    "rs3-30",
+    "rs3-31",
+    "rs3-33",
+    "rs3-34",
+    "rs3-35",
+    "rs3-36"
   ]
 }
