@@ -109,6 +109,11 @@
       {"id":"pp-thermo","name":"Thermodynamics","group":"Power Plant"},
       {"id":"pp-fluids","name":"Fluid Mechanics","group":"Power Plant"},
       {"id":"pp-gas-cycles","name":"Gas Power Cycles","group":"Power Plant"}
+    ,
+      {"id":"pp-fuels","name":"Fuels & Combustion","group":"Power Plant"},
+      {"id":"pp-diesel","name":"Diesel Power Plant","group":"Power Plant"},
+      {"id":"pp-gas-turbine","name":"Gas Turbine Plant","group":"Power Plant"},
+      {"id":"pp-combined","name":"Combined Gas-Steam Cycle","group":"Power Plant"}
     ]
   });
 })();

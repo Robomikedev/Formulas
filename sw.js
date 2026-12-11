@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v134';
+const CACHE_NAME = 'formulas-v135';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -68,7 +68,8 @@ const PRECACHE_ASSETS = [
   './js/subjects/mesl-sci-notes.js',
   './js/subjects/mesl-sciences.js',
   './js/subjects/mesl-study-notes.js',
-  './js/subjects/pipe-b1.js'
+  './js/subjects/pipe-b1.js',
+  './js/subjects/pipe-b2.js'
 ];
 
 function isHttpUrl(url) {
