@@ -40,15 +40,18 @@ window.ProblemStage = (() => {
 
   function getStepsForProblem(p) {
     const wt = getWalkthrough(p);
-    if (wt && Array.isArray(wt.steps) && wt.steps.length) {
-      return wt.steps.map((s, i) => ({
-        title: s.title || `Step ${i + 1}`,
-        explain: s.explain || s.text || '',
-        latex: s.latex || '',
-        visual: s.visual || null,
-        table: s.table || null
-      }));
+    if (wt) {
+      return Array.isArray(wt.steps)
+        ? wt.steps.map((s, i) => ({
+            title: s.title || `Step ${i + 1}`,
+            explain: s.explain || s.text || '',
+            latex: s.latex || '',
+            visual: s.visual || null,
+            table: s.table || null
+          }))
+        : [];
     }
+    if (isElement(p)) return [];
     if (!p || !Array.isArray(p.steps) || !p.steps.length) return [];
     return p.steps.map((s, i) => {
       if (typeof s === 'string') {
@@ -64,16 +67,24 @@ window.ProblemStage = (() => {
     });
   }
 
-  function hasVisualCard(p) {
-    if (!p || isElement(p)) return false;
+  function hasExplicitVisual(p) {
+    if (!p) return false;
     const wt = getWalkthrough(p);
-    if (wt && (wt.bare || (Array.isArray(wt.steps) && wt.steps.length > 0))) return true;
-    const steps = getStepsForProblem(p);
-    if (steps.length > 0) return true;
-    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.has === 'function' && window.ProblemDiagrams.has(p.id)) {
+    if (wt && (wt.bare || (Array.isArray(wt.steps) && wt.steps.some(s => s && (s.visual || s.table))))) {
+      return true;
+    }
+    if (!isElement(p) && window.ProblemDiagrams && typeof window.ProblemDiagrams.has === 'function' && window.ProblemDiagrams.has(p.id)) {
       return true;
     }
     return false;
+  }
+
+  function hasVisualCard(p) {
+    if (!p) return false;
+    if (isElement(p)) return hasExplicitVisual(p);
+    if (hasExplicitVisual(p)) return true;
+    const steps = getStepsForProblem(p);
+    return steps.length > 0;
   }
 
   function initDom() {

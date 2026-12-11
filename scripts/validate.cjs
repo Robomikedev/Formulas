@@ -377,7 +377,7 @@ if (sandbox.window.ProblemWalkthroughs) {
   walkthroughCount = wts.length;
   for (const w of wts) {
     if (!probIdSet.has(w.id)) fail(`Walkthrough "${w.id}" does not match any registered problem ID.`);
-    if (!Array.isArray(w.steps) || w.steps.length === 0) fail(`Walkthrough "${w.id}" has no steps.`);
+    if (!w.bare && (!Array.isArray(w.steps) || w.steps.length === 0)) fail(`Walkthrough "${w.id}" has neither bare visual nor steps.`);
     if (w.bare) {
       for (const dark of [false, true]) {
         const res = sandbox.window.ProblemWalkthroughs.renderVisual(w.bare, `${w.id}-bare`, dark);
