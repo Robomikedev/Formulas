@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v132';
+const CACHE_NAME = 'formulas-v133';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -63,6 +63,7 @@ const PRECACHE_ASSETS = [
   './js/subjects/mesl-math-1.js',
   './js/subjects/mesl-math-2.js',
   './js/subjects/mesl-notes.js',
+  './js/subjects/mesl-ode-char.js',
   './js/subjects/mesl-orthogonal-notes.js',
   './js/subjects/mesl-sci-notes.js',
   './js/subjects/mesl-sciences.js',
