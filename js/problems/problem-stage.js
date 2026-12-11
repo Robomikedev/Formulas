@@ -34,6 +34,10 @@ window.ProblemStage = (() => {
     return false;
   }
 
+  function isElementPractice(p) {
+    return mode === 'practice' && isElement(p);
+  }
+
   function getWalkthrough(p) {
     return (p && window.ProblemWalkthroughs) ? window.ProblemWalkthroughs.get(p.id) : null;
   }
@@ -289,7 +293,7 @@ window.ProblemStage = (() => {
     const wt = getWalkthrough(p);
     const steps = getStepsForProblem(p);
     const totalSteps = steps.length;
-    const isAnswered = !!answers[p.id];
+    const isAnswered = !!answers[p.id] || isElementPractice(p);
 
     // Clamp stepIdx strictly: before answering, ALWAYS 0 (bare visual-aid, zero hints)
     if (!isAnswered) stepIdx = 0;
@@ -448,7 +452,8 @@ window.ProblemStage = (() => {
     }
 
     const ans = answers[p.id] || null;
-    const isAnswered = !!ans;
+    const autoReveal = isElementPractice(p);
+    const isAnswered = !!ans || autoReveal;
 
     if (choicesEl) {
       const choices = Array.isArray(p.choices) ? p.choices : [];
@@ -456,7 +461,7 @@ window.ProblemStage = (() => {
         let cls = 'prob-stage-choice';
         if (isAnswered) {
           if (ci === p.correctIndex) cls += ' is-correct';
-          else if (ci === ans.pickedIndex && !ans.isCorrect) cls += ' is-wrong';
+          else if (ans && ci === ans.pickedIndex && !ans.isCorrect) cls += ' is-wrong';
         }
         const renderedText = window.ProblemWalkthroughs
           ? window.ProblemWalkthroughs.renderInlineMathText(text)
@@ -486,13 +491,19 @@ window.ProblemStage = (() => {
         const correctText = (Array.isArray(p.choices) && p.choices[p.correctIndex] !== undefined)
           ? p.choices[p.correctIndex]
           : (p.answer || '');
-        const head = ans.isCorrect
-          ? `Correct — ${correctLetter}. ${esc(correctText)}`
-          : `Answer: ${correctLetter}. ${esc(correctText)}`;
+        const renderedCorrect = window.ProblemWalkthroughs
+          ? window.ProblemWalkthroughs.renderInlineMathText(correctText)
+          : esc(correctText);
+        const head = (ans && ans.isCorrect)
+          ? `Correct — ${correctLetter}. ${renderedCorrect}`
+          : `Answer: ${correctLetter}. ${renderedCorrect}`;
 
         let extraHtml = '';
         if (isElement(p)) {
-          const note = p.explanation || (steps[0] && steps[0].explain) || p.concept || '';
+          const rawStep0 = Array.isArray(p.steps) && p.steps[0]
+            ? (typeof p.steps[0] === 'string' ? p.steps[0] : (p.steps[0].text || p.steps[0].desc || p.steps[0].explain || ''))
+            : '';
+          const note = p.explanation || (steps[0] && steps[0].explain) || rawStep0 || p.concept || '';
           if (note) {
             const noteHtml = window.ProblemWalkthroughs
               ? window.ProblemWalkthroughs.renderInlineMathText(note)
@@ -501,7 +512,8 @@ window.ProblemStage = (() => {
           }
         }
 
-        feedbackEl.className = `prob-feedback ${ans.isCorrect ? 'is-correct' : 'is-wrong'}`;
+        const toneClass = (autoReveal && !ans) || (ans && ans.isCorrect) ? 'is-correct' : 'is-wrong';
+        feedbackEl.className = `prob-feedback ${toneClass}`;
         feedbackEl.innerHTML = `<p class="text-xs sm:text-sm font-bold">${head}</p>${extraHtml}`;
       }
     }
@@ -537,7 +549,7 @@ window.ProblemStage = (() => {
 
   function handlePick(choiceIdx) {
     const p = list[idx];
-    if (!p || answers[p.id]) return;
+    if (!p || answers[p.id] || isElementPractice(p)) return;
     const isCorrect = choiceIdx === p.correctIndex;
     answers[p.id] = { pickedIndex: choiceIdx, isCorrect };
     stepIdx = 0; // Stays on bare visual until user clicks Step 1 ->
@@ -552,7 +564,7 @@ window.ProblemStage = (() => {
 
   function stepNext() {
     const p = list[idx];
-    if (!p || !answers[p.id]) return;
+    if (!p || (!answers[p.id] && !isElementPractice(p))) return;
     const totalSteps = getStepsForProblem(p).length;
     if (stepIdx < totalSteps) {
       stepIdx++;
@@ -564,7 +576,7 @@ window.ProblemStage = (() => {
 
   function stepPrev() {
     const p = list[idx];
-    if (!p || !answers[p.id]) return;
+    if (!p || (!answers[p.id] && !isElementPractice(p))) return;
     if (stepIdx > 0) {
       stepIdx--;
       if (window.AppBridge) window.AppBridge.haptic(6);
@@ -597,11 +609,12 @@ window.ProblemStage = (() => {
     if (!doneModalEl) return;
     const total = list.length || 1;
     const entries = Object.values(answers);
-    const correct = entries.filter(a => a && a.isCorrect).length;
+    const allAutoReveal = entries.length === 0 && list.length > 0 && list.every(isElementPractice);
+    const correct = allAutoReveal ? list.length : entries.filter(a => a && a.isCorrect).length;
     const pct = Math.round((correct / total) * 100);
 
     if (doneCorrectEl) doneCorrectEl.textContent = `${correct} / ${total}`;
-    if (doneScoreEl) doneScoreEl.textContent = `${pct}%`;
+    if (doneScoreEl) doneScoreEl.textContent = allAutoReveal ? 'Done' : `${pct}%`;
     if (doneSubEl) {
       doneSubEl.textContent = sessionLabel || '';
       doneSubEl.classList.toggle('hidden', !sessionLabel);
@@ -693,7 +706,7 @@ window.ProblemStage = (() => {
     if (doneOpen) return false;
 
     const p = list[idx];
-    const isAnswered = !!answers[p.id];
+    const isAnswered = !!answers[p.id] || isElementPractice(p);
     const key = e.key;
 
     if (!isAnswered) {
