@@ -105,6 +105,10 @@
     name: 'Power Plant',
     shortName: 'Power Plant',
     status: 'active',
-    topics: []
+    topics: [
+      {"id":"pp-thermo","name":"Thermodynamics","group":"Power Plant"},
+      {"id":"pp-fluids","name":"Fluid Mechanics","group":"Power Plant"},
+      {"id":"pp-gas-cycles","name":"Gas Power Cycles","group":"Power Plant"}
+    ]
   });
 })();
