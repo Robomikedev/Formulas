@@ -1,487 +1,867 @@
 // Power & Industrial Plant Engineering (PIPE) — Batch 3 (Pages 12–15)
 // Steam Power Plant, Geothermal Power Plant & Nuclear Power Plant
+// Strict 1-Formula-Per-Slide Pack (44 formulas)
 (() => {
   if (!window.FormulaRegistry) return;
 
   window.FormulaRegistry.registerPack({
     subject: 'power-plant',
     formulas: [
-      // ==================== STEAM POWER PLANT (Pages 12–13) ====================
+      // ==================== STEAM POWER PLANT (Pages 12–13, 28 cards) ====================
       {
-        id: 'pp-st-rankine',
+        id: 'pp-st-rankine-qa',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Simple Rankine Cycle',
-        latex: String.raw`Q_A = m(h_1 - h_4),\qquad W_t = m(h_1 - h_2),\qquad Q_R = m(h_2 - h_3),\qquad W_p \approx m v_{f3}(P_4 - P_3)`,
-        fallbackHtml: 'Q<sub>A</sub> = m(h<sub>1</sub>&minus;h<sub>4</sub>), W<sub>t</sub> = m(h<sub>1</sub>&minus;h<sub>2</sub>), Q<sub>R</sub> = m(h<sub>2</sub>&minus;h<sub>3</sub>), W<sub>p</sub> &approx; mv<sub>f3</sub>(P<sub>4</sub>&minus;P<sub>3</sub>)',
+        title: 'Simple Rankine Boiler Heat Added',
+        latex: String.raw`Q_A = m(h_1 - h_4)`,
+        fallbackHtml: 'Q<sub>A</sub> = m(h<sub>1</sub> &minus; h<sub>4</sub>)',
         legend: [
           ['States 1&ndash;4', '1 turbine in, 2 turbine out, 3 condenser out, 4 pump out'],
-          ['W<sub>p</sub> (exact)', 'm(h<sub>4</sub> &minus; h<sub>3</sub>); incompressible approx. mv<sub>f3</sub>(P<sub>4</sub> &minus; P<sub>3</sub>) with P in kPa']
+          ['m, h', 'steam mass flow (kg/s) and specific enthalpy (kJ/kg)']
         ]
       },
       {
-        id: 'pp-st-reheat',
+        id: 'pp-st-rankine-wt',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Reheat Rankine Cycle',
-        latex: String.raw`Q_A = m(h_1 - h_6) + m(h_3 - h_2),\qquad W_t = m(h_1 - h_2) + m(h_3 - h_4),\qquad Q_R = m(h_4 - h_5)`,
-        fallbackHtml: 'Q<sub>A</sub> = m(h<sub>1</sub>&minus;h<sub>6</sub>) + m(h<sub>3</sub>&minus;h<sub>2</sub>), W<sub>t</sub> = m(h<sub>1</sub>&minus;h<sub>2</sub>) + m(h<sub>3</sub>&minus;h<sub>4</sub>)',
+        title: 'Simple Rankine Turbine Work',
+        latex: String.raw`W_t = m(h_1 - h_2)`,
+        fallbackHtml: 'W<sub>t</sub> = m(h<sub>1</sub> &minus; h<sub>2</sub>)',
+        legend: [
+          ['h<sub>1</sub>, h<sub>2</sub>', 'turbine inlet and ideal isentropic exit enthalpy (s<sub>2</sub> = s<sub>1</sub>)'],
+          ['Actual W<sub>ta</sub>', 'W<sub>ta</sub> = e<sub>t</sub> W<sub>t</sub> = m(h<sub>1</sub> &minus; h<sub>2a</sub>)']
+        ]
+      },
+      {
+        id: 'pp-st-rankine-qr',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Simple Rankine Condenser Heat Rejected',
+        latex: String.raw`Q_R = m(h_2 - h_3)`,
+        fallbackHtml: 'Q<sub>R</sub> = m(h<sub>2</sub> &minus; h<sub>3</sub>)',
+        legend: [
+          ['h<sub>2</sub>, h<sub>3</sub>', 'turbine exhaust enthalpy and saturated liquid condensate enthalpy h<sub>f3</sub>'],
+          ['Q<sub>R</sub>', 'heat rejected to condenser cooling water (kW)']
+        ]
+      },
+      {
+        id: 'pp-st-rankine-wp',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Feedwater Pump Work (Incompressible)',
+        latex: String.raw`W_p \approx m v_{f3}(P_4 - P_3)`,
+        fallbackHtml: 'W<sub>p</sub> &approx; m v<sub>f3</sub>(P<sub>4</sub> &minus; P<sub>3</sub>)',
+        legend: [
+          ['Exact W<sub>p</sub>', 'm(h<sub>4</sub> &minus; h<sub>3</sub>); actual pump input W<sub>pa</sub> = W<sub>p</sub> / e<sub>p</sub>'],
+          ['v<sub>f3</sub>, P', 'saturated liquid specific volume (m³/kg) and boiler/condenser pressures (kPa)']
+        ]
+      },
+      {
+        id: 'pp-st-reheat-qa',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Reheat Rankine Total Heat Added',
+        latex: String.raw`Q_A = m(h_1 - h_6) + m(h_3 - h_2)`,
+        fallbackHtml: 'Q<sub>A</sub> = m(h<sub>1</sub> &minus; h<sub>6</sub>) + m(h<sub>3</sub> &minus; h<sub>2</sub>)',
         legend: [
           ['States 1&ndash;6', '1 HP in, 2 HP out, 3 reheated LP in, 4 LP out, 5 cond. out, 6 pump out'],
-          ['W<sub>p</sub>', 'm(h<sub>6</sub> &minus; h<sub>5</sub>) &approx; mv<sub>f5</sub>(P<sub>6</sub> &minus; P<sub>5</sub>)']
+          ['Reheater', 'm(h<sub>3</sub> &minus; h<sub>2</sub>) adds heat at intermediate pressure to dry LP exhaust']
         ]
       },
       {
-        id: 'pp-st-regen',
+        id: 'pp-st-reheat-wt',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Regenerative Rankine Cycle (Open Heater)',
-        latex: String.raw`m_1 = \frac{m(h_6 - h_5)}{h_2 - h_5},\qquad W_t = m(h_1 - h_2) + (m - m_1)(h_2 - h_3),\qquad Q_A = m(h_1 - h_7)`,
-        fallbackHtml: 'm<sub>1</sub> = m(h<sub>6</sub>&minus;h<sub>5</sub>)/(h<sub>2</sub>&minus;h<sub>5</sub>), W<sub>t</sub> = m(h<sub>1</sub>&minus;h<sub>2</sub>) + (m&minus;m<sub>1</sub>)(h<sub>2</sub>&minus;h<sub>3</sub>)',
+        title: 'Reheat Rankine Total Turbine Work',
+        latex: String.raw`W_t = m(h_1 - h_2) + m(h_3 - h_4)`,
+        fallbackHtml: 'W<sub>t</sub> = m(h<sub>1</sub> &minus; h<sub>2</sub>) + m(h<sub>3</sub> &minus; h<sub>4</sub>)',
         legend: [
-          ['States 1&ndash;7', '1 turb. in, 2 bleed, 3 cond. in, 4 cond. out, 5 pump 1 out, 6 OFWH out, 7 pump 2 out'],
-          ['Q<sub>R</sub>, W<sub>p</sub>', 'Q<sub>R</sub> = (m&minus;m<sub>1</sub>)(h<sub>3</sub>&minus;h<sub>4</sub>); W<sub>p</sub>/m &approx; v<sub>f4</sub>(P<sub>5</sub>&minus;P<sub>4</sub>) + v<sub>f6</sub>(P<sub>7</sub>&minus;P<sub>6</sub>)']
+          ['HP + LP', 'high-pressure turbine drop (1&rarr;2) plus low-pressure turbine drop (3&rarr;4)'],
+          ['Q<sub>R</sub>, W<sub>p</sub>', 'Q<sub>R</sub> = m(h<sub>4</sub> &minus; h<sub>5</sub>); W<sub>p</sub> &approx; m v<sub>f5</sub>(P<sub>6</sub> &minus; P<sub>5</sub>)']
         ]
       },
       {
-        id: 'pp-st-reheat-regen',
+        id: 'pp-st-regen-m1',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Reheat-Regenerative Steam Cycle',
-        latex: String.raw`m_1 = \frac{m(h_8 - h_7)}{h_2 - h_7},\qquad Q_A = m(h_1 - h_9) + (m - m_1)(h_4 - h_3),\qquad W_t = m(h_1 - h_2) + (m - m_1)(h_2 - h_3 + h_4 - h_5)`,
-        fallbackHtml: 'm<sub>1</sub> = m(h<sub>8</sub>&minus;h<sub>7</sub>)/(h<sub>2</sub>&minus;h<sub>7</sub>), Q<sub>A</sub> = m(h<sub>1</sub>&minus;h<sub>9</sub>) + (m&minus;m<sub>1</sub>)(h<sub>4</sub>&minus;h<sub>3</sub>)',
+        title: 'Regenerative Rankine Bleed Steam Mass (OFWH)',
+        latex: String.raw`m_1 = \frac{m(h_6 - h_5)}{h_2 - h_5}`,
+        fallbackHtml: 'm<sub>1</sub> = m(h<sub>6</sub> &minus; h<sub>5</sub>) / (h<sub>2</sub> &minus; h<sub>5</sub>)',
         legend: [
-          ['States 1&ndash;9', '1 in, 2 bleed, 3 reheat in, 4 reheat out, 5 cond. in, 6 cond. out, 7 P1 out, 8 OFWH out, 9 P2 out'],
-          ['Q<sub>R</sub>, W<sub>p</sub>', 'Q<sub>R</sub> = (m&minus;m<sub>1</sub>)(h<sub>5</sub>&minus;h<sub>6</sub>); W<sub>p</sub>/m &approx; v<sub>f6</sub>(P<sub>7</sub>&minus;P<sub>6</sub>) + v<sub>f8</sub>(P<sub>9</sub>&minus;P<sub>8</sub>)']
+          ['States 1&ndash;7', '1 turb. in, 2 bleed, 3 cond. in, 4 cond. out, 5 P1 out, 6 OFWH out, 7 P2 out'],
+          ['m<sub>1</sub>', 'extracted steam mass entering open feedwater heater']
         ]
       },
       {
-        id: 'pp-st-turbine',
+        id: 'pp-st-regen-wt',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Steam Cycle Performance, Steam Rate & Turbine Eff.',
-        latex: String.raw`e = \frac{W_{\text{net}}}{Q_A},\qquad SR = \frac{3600}{W_{\text{net}}},\qquad e_{rt} = \frac{h_1 - h_2}{h_1 - h_{f2}},\qquad e_{tc} = \frac{(h_1 - h_2)e_t e_g}{h_1 - h_{f2}}`,
-        fallbackHtml: 'e = W<sub>net</sub>/Q<sub>A</sub>, SR = 3600/W<sub>net</sub>, e<sub>rt</sub> = (h<sub>1</sub>&minus;h<sub>2</sub>)/(h<sub>1</sub>&minus;h<sub>f2</sub>)',
+        title: 'Regenerative Rankine Turbine Work',
+        latex: String.raw`W_t = m(h_1 - h_2) + (m - m_1)(h_2 - h_3)`,
+        fallbackHtml: 'W<sub>t</sub> = m(h<sub>1</sub> &minus; h<sub>2</sub>) + (m &minus; m<sub>1</sub>)(h<sub>2</sub> &minus; h<sub>3</sub>)',
         legend: [
-          ['Actual work', 'W<sub>ta</sub> = e<sub>t</sub>W<sub>t</sub> = m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>2a</sub>) = W<sub>t</sub>e<sub>st</sub>; W<sub>pa</sub> = W<sub>p</sub>/e<sub>p</sub>'],
-          ['e<sub>tb</sub>, e<sub>eb</sub>, e<sub>eo</sub>', 'e<sub>tb</sub> = (h<sub>1</sub>&minus;h<sub>2</sub>)e<sub>t</sub>/(h<sub>1</sub>&minus;h<sub>f2</sub>); e<sub>eb</sub> = P<sub>b</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>2</sub>)]; e<sub>eo</sub> = P<sub>gen</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>2</sub>)]']
+          ['m &minus; m<sub>1</sub>', 'remaining steam expanding to condenser after extraction at state 2'],
+          ['Q<sub>A</sub>, Q<sub>R</sub>', 'Q<sub>A</sub> = m(h<sub>1</sub> &minus; h<sub>7</sub>); Q<sub>R</sub> = (m &minus; m<sub>1</sub>)(h<sub>3</sub> &minus; h<sub>4</sub>)']
         ]
       },
       {
-        id: 'pp-st-engine',
+        id: 'pp-st-rhreg-qa',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Reciprocating Steam Engine & Willan\'s Line',
-        latex: String.raw`V_D = \frac{\pi}{4}LN(2D^2 - d^2),\qquad P_{\text{ind}} = P_{mi}V_D,\qquad m_s = (m_{sFL} - m_{sNL})(\%\text{load}) + m_{sNL}`,
-        fallbackHtml: 'V<sub>D</sub> = (&pi;/4)LN(2D&sup2;&minus;d&sup2;), m<sub>s</sub> = (m<sub>sFL</sub>&minus;m<sub>sNL</sub>)(%load) + m<sub>sNL</sub>',
+        title: 'Reheat-Regenerative Total Heat Added',
+        latex: String.raw`Q_A = m(h_1 - h_9) + (m - m_1)(h_4 - h_3)`,
+        fallbackHtml: 'Q<sub>A</sub> = m(h<sub>1</sub> &minus; h<sub>9</sub>) + (m &minus; m<sub>1</sub>)(h<sub>4</sub> &minus; h<sub>3</sub>)',
         legend: [
-          ['No rod / P<sub>bp</sub>', 'V<sub>D</sub> = 2(&pi;/4)D&sup2;LN (double-acting); P<sub>bp</sub> = P<sub>mb</sub>V<sub>D</sub> = 2&pi;TN; FP = P<sub>ind</sub> &minus; P<sub>bp</sub>'],
-          ['Thermal / SR', 'e<sub>ti</sub> = P<sub>ind</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>f2</sub>)], e<sub>tb</sub> = P<sub>bp</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>f2</sub>)]; SR = m<sub>s</sub>/L (kg/kWh)']
+          ['States 1&ndash;9', '1 in, 2 bleed, 3 reheat in, 4 reheat out, 5 cond. in, 6 cond. out, 7 P1, 8 OFWH, 9 P2'],
+          ['m<sub>1</sub>', 'open-heater bleed m<sub>1</sub> = m(h<sub>8</sub> &minus; h<sub>7</sub>) / (h<sub>2</sub> &minus; h<sub>7</sub>)']
         ]
       },
       {
-        id: 'pp-st-condenser',
+        id: 'pp-st-rhreg-wt',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Steam Condenser, Vacuum Eff. & Feedwater Heaters',
-        latex: String.raw`m_w C_{pw}(t_2 - t_1) = m_s(h_2 - h_{f2})(HEF),\qquad e_v = \frac{P_{\text{atm}} - P_{\text{total}}}{P_{\text{atm}} - P_{\text{sat}}},\qquad y = \frac{h_C - h_B}{h_A - h_B}`,
-        fallbackHtml: 'm<sub>w</sub>C<sub>pw</sub>(t<sub>2</sub>&minus;t<sub>1</sub>) = m<sub>s</sub>(h<sub>2</sub>&minus;h<sub>f2</sub>)(HEF), e<sub>v</sub> = (P<sub>atm</sub>&minus;P<sub>total</sub>)/(P<sub>atm</sub>&minus;P<sub>sat</sub>)',
+        title: 'Reheat-Regenerative Turbine Work',
+        latex: String.raw`W_t = m(h_1 - h_2) + (m - m_1)(h_2 - h_3 + h_4 - h_5)`,
+        fallbackHtml: 'W<sub>t</sub> = m(h<sub>1</sub>&minus;h<sub>2</sub>) + (m&minus;m<sub>1</sub>)(h<sub>2</sub>&minus;h<sub>3</sub> + h<sub>4</sub>&minus;h<sub>5</sub>)',
         legend: [
-          ['HWD, TTD', 'hot-well depression HWD = T<sub>sat,P</sub> &minus; T<sub>cond</sub>; closed heater TTD = T<sub>steam,sat</sub> &minus; T<sub>fw,out</sub>'],
-          ['Pump / Bleed y', 'W<sub>in</sub> = m(h<sub>2</sub>&minus;h<sub>1</sub>)/e<sub>p</sub>; open heater bleed y = (h<sub>C</sub>&minus;h<sub>B</sub>)/(h<sub>A</sub>&minus;h<sub>B</sub>)']
+          ['Flow split', 'full flow m through stage 1&rarr;2; remaining (m &minus; m<sub>1</sub>) through reheat &amp; LP'],
+          ['Q<sub>R</sub>', 'Q<sub>R</sub> = (m &minus; m<sub>1</sub>)(h<sub>5</sub> &minus; h<sub>6</sub>)']
         ]
       },
       {
-        id: 'pp-st-boiler-hp',
+        id: 'pp-st-eff',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Boiler Horsepower, Factor of Evaporation & Rating',
-        latex: String.raw`DBH = \frac{m_s(h_s - h_f)}{35,322},\qquad FE = \frac{h_s - h_f}{2257},\qquad PR = \frac{DBH}{RBH}\times 100\%,\qquad ESE = \frac{m_s}{m_f}\cdot FE`,
-        fallbackHtml: 'DBH = m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>)/35,322, FE = (h<sub>s</sub>&minus;h<sub>f</sub>)/2257, PR = (DBH/RBH)&times;100%',
+        title: 'Steam Cycle Thermal Efficiency',
+        latex: String.raw`e = \frac{W_{\text{net}}}{Q_A} = \frac{W_t - W_p}{Q_A}`,
+        fallbackHtml: 'e = W<sub>net</sub> / Q<sub>A</sub> = (W<sub>t</sub> &minus; W<sub>p</sub>) / Q<sub>A</sub>',
         legend: [
-          ['1 Bo.hp', '35,322 kJ/h = 15.65 kg/h from &amp; at 100 &deg;C (h<sub>fg</sub> = 2257 kJ/kg); AEU = m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>)'],
-          ['RBH &amp; HS', 'fire-tube RBH = HS/1.1, water-tube RBH = HS/0.91; fire-tube HS = &frac12;A<sub>1</sub> + A<sub>2</sub> + &frac23;A<sub>3</sub> &minus; A<sub>4</sub>'],
-          ['EE, ASE', 'equivalent evaporation EE = m<sub>s</sub>&middot;FE; actual specific evaporation ASE = m<sub>s</sub>/m<sub>f</sub>']
+          ['W<sub>net</sub>', 'net cycle work Q<sub>A</sub> &minus; Q<sub>R</sub> = W<sub>t</sub> &minus; W<sub>p</sub>'],
+          ['Q<sub>A</sub>', 'total boiler + reheater heat supplied']
         ]
       },
       {
-        id: 'pp-st-boiler-eff',
+        id: 'pp-st-sr',
         subject: 'power-plant',
         topics: ['pp-steam'],
         category: '2d',
         measure: 'other',
-        title: 'Boiler Efficiencies, Circulation Ratio & Blowdown',
-        latex: String.raw`e_b = \frac{m_s(h_s - h_f)}{m_f Q_h},\qquad e_g = 1 - \frac{m_c Q_c}{m_f Q_h},\qquad CR = \frac{m_w}{m_s} = \frac{1}{x},\qquad m_{fw} = m_s + m_{bd}`,
-        fallbackHtml: 'e<sub>b</sub> = m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>)/(m<sub>f</sub>Q<sub>h</sub>), CR = m<sub>w</sub>/m<sub>s</sub> = 1/x, m<sub>fw</sub> = m<sub>s</sub> + m<sub>bd</sub>',
+        title: 'Steam Rate (Specific Steam Consumption)',
+        latex: String.raw`SR = \frac{3600}{W_{\text{net}}}`,
+        fallbackHtml: 'SR = 3600 / W<sub>net</sub>',
         legend: [
-          ['e<sub>bnet</sub>, e<sub>bf</sub>', 'e<sub>bnet</sub> = [m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>)&minus;Q<sub>aux</sub>]/(m<sub>f</sub>Q<sub>h</sub>); e<sub>bf</sub> = m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>)/(m<sub>f</sub>Q<sub>h</sub>&minus;m<sub>ash</sub>Q<sub>ash</sub>)'],
-          ['TDS blowdown', 'm<sub>fw</sub>(ppm)<sub>fw</sub> = m<sub>bd</sub>(ppm)<sub>drum</sub> + (1&minus;x)m<sub>s</sub>(ppm)<sub>carry</sub>']
+          ['SR', 'steam rate in kg steam per kWh of net output'],
+          ['W<sub>net</sub>', 'net work per kg of steam (kJ/kg)']
+        ]
+      },
+      {
+        id: 'pp-st-ert',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Ideal Rankine Turbine Thermal Efficiency',
+        latex: String.raw`e_{rt} = \frac{h_1 - h_2}{h_1 - h_{f2}}`,
+        fallbackHtml: 'e<sub>rt</sub> = (h<sub>1</sub> &minus; h<sub>2</sub>) / (h<sub>1</sub> &minus; h<sub>f2</sub>)',
+        legend: [
+          ['h<sub>1</sub>, h<sub>2</sub>', 'inlet and ideal isentropic exhaust enthalpy'],
+          ['h<sub>f2</sub>', 'saturated liquid enthalpy at exhaust pressure (neglects pump work)']
+        ]
+      },
+      {
+        id: 'pp-st-etc',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Combined Steam Turbine-Generator Efficiency',
+        latex: String.raw`e_{tc} = \frac{(h_1 - h_2)e_t e_g}{h_1 - h_{f2}}`,
+        fallbackHtml: 'e<sub>tc</sub> = (h<sub>1</sub> &minus; h<sub>2</sub>) e<sub>t</sub> e<sub>g</sub> / (h<sub>1</sub> &minus; h<sub>f2</sub>)',
+        legend: [
+          ['e<sub>t</sub>, e<sub>g</sub>', 'turbine internal/stage efficiency and generator efficiency (e<sub>tb</sub> omits e<sub>g</sub>)'],
+          ['Engine eff.', 'e<sub>eb</sub> = P<sub>b</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>2</sub>)], e<sub>eo</sub> = P<sub>gen</sub>/[m<sub>s</sub>(h<sub>1</sub>&minus;h<sub>2</sub>)]']
+        ]
+      },
+      {
+        id: 'pp-st-eng-vd',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'volume',
+        title: 'Double-Acting Steam Engine Displacement',
+        latex: String.raw`V_D = \frac{\pi}{4}LN(2D^2 - d^2)`,
+        fallbackHtml: 'V<sub>D</sub> = (&pi;/4) L N (2D&sup2; &minus; d&sup2;)',
+        legend: [
+          ['D, d', 'cylinder bore diameter and piston rod diameter (if rod neglected: 2(&pi;/4)D&sup2;LN)'],
+          ['L, N', 'piston stroke (m) and rotational speed (rev/s); P<sub>ind</sub> = P<sub>mi</sub>V<sub>D</sub>']
+        ]
+      },
+      {
+        id: 'pp-st-willan',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Willan\'s Line (Steam Consumption vs. Load)',
+        latex: String.raw`m_s = (m_{sFL} - m_{sNL})(\%\text{load}) + m_{sNL}`,
+        fallbackHtml: 'm<sub>s</sub> = (m<sub>sFL</sub> &minus; m<sub>sNL</sub>)(%load) + m<sub>sNL</sub>',
+        legend: [
+          ['m<sub>sFL</sub>, m<sub>sNL</sub>', 'full-load and no-load steam flow rates (kg/h)'],
+          ['SR', 'steam rate at load L (kW): SR = m<sub>s</sub> / L']
+        ]
+      },
+      {
+        id: 'pp-st-cond-bal',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Surface Condenser Heat Balance',
+        latex: String.raw`m_w C_{pw}(t_2 - t_1) = m_s(h_2 - h_{f2})(HEF)`,
+        fallbackHtml: 'm<sub>w</sub> C<sub>pw</sub>(t<sub>2</sub> &minus; t<sub>1</sub>) = m<sub>s</sub>(h<sub>2</sub> &minus; h<sub>f2</sub>)(HEF)',
+        legend: [
+          ['m<sub>w</sub>, t<sub>1</sub>, t<sub>2</sub>', 'cooling water flow and inlet/outlet temperatures'],
+          ['HEF', 'heat extraction factor (= 1 if not given); HWD = T<sub>sat,P</sub> &minus; T<sub>condensate</sub>']
+        ]
+      },
+      {
+        id: 'pp-st-vac-eff',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Condenser Vacuum Efficiency',
+        latex: String.raw`e_v = \frac{P_{\text{atm}} - P_{\text{total}}}{P_{\text{atm}} - P_{\text{sat}}}`,
+        fallbackHtml: 'e<sub>v</sub> = (P<sub>atm</sub> &minus; P<sub>total</sub>) / (P<sub>atm</sub> &minus; P<sub>sat</sub>)',
+        legend: [
+          ['P<sub>total</sub>', 'actual condenser absolute pressure (steam + air leakage)'],
+          ['P<sub>sat</sub>', 'saturation pressure corresponding to exhaust steam temperature']
+        ]
+      },
+      {
+        id: 'pp-st-fwh-y',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Open Feedwater Heater Bleed Fraction',
+        latex: String.raw`y = \frac{h_C - h_B}{h_A - h_B}`,
+        fallbackHtml: 'y = (h<sub>C</sub> &minus; h<sub>B</sub>) / (h<sub>A</sub> &minus; h<sub>B</sub>)',
+        legend: [
+          ['A, B, C', 'bled steam in (A), cold feedwater in (B), mixed liquid out (C)'],
+          ['y', 'fraction of total steam bled into open heater']
+        ]
+      },
+      {
+        id: 'pp-st-ttd',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Closed Feedwater Heater TTD',
+        latex: String.raw`TTD = T_{\text{steam,sat}} - T_{fw,\text{out}}`,
+        fallbackHtml: 'TTD = T<sub>steam,sat</sub> &minus; T<sub>fw,out</sub>',
+        legend: [
+          ['TTD', 'terminal temperature difference across a closed shell-and-tube heater'],
+          ['T<sub>steam,sat</sub>, T<sub>fw,out</sub>', 'condensing bleed-steam saturation temp and outlet feedwater temp']
+        ]
+      },
+      {
+        id: 'pp-st-dbh',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Developed Boiler Horsepower (DBH)',
+        latex: String.raw`DBH = \frac{m_s(h_s - h_f)}{35,322}`,
+        fallbackHtml: 'DBH = m<sub>s</sub>(h<sub>s</sub> &minus; h<sub>f</sub>) / 35,322',
+        legend: [
+          ['1 Bo.hp', '35,322 kJ/h = 15.65 kg/h evaporated from &amp; at 100 &deg;C (AEU = m<sub>s</sub>(h<sub>s</sub>&minus;h<sub>f</sub>))'],
+          ['m<sub>s</sub>', 'steam generation rate in kg/h (NOT kg/s)']
+        ]
+      },
+      {
+        id: 'pp-st-fe',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Factor of Evaporation (FE)',
+        latex: String.raw`FE = \frac{h_s - h_f}{2257}`,
+        fallbackHtml: 'FE = (h<sub>s</sub> &minus; h<sub>f</sub>) / 2257',
+        legend: [
+          ['2257 kJ/kg', 'latent heat h<sub>fg</sub> of water at 100 &deg;C and 1 atm'],
+          ['EE', 'equivalent evaporation EE = m<sub>s</sub> &middot; FE (and DBH = EE / 15.65)']
+        ]
+      },
+      {
+        id: 'pp-st-pr',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Percent Rating (PR)',
+        latex: String.raw`PR = \frac{DBH}{RBH}\times 100\%`,
+        fallbackHtml: 'PR = (DBH / RBH) &times; 100%',
+        legend: [
+          ['RBH', 'rated boiler hp: fire-tube HS(m²)/1.1 | water-tube HS(m²)/0.91'],
+          ['Fire-tube HS', 'HS = &frac12;A<sub>1</sub> + A<sub>2</sub> + &frac23;A<sub>3</sub> &minus; A<sub>4</sub>']
+        ]
+      },
+      {
+        id: 'pp-st-ese',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Equivalent Specific Evaporation (ESE)',
+        latex: String.raw`ESE = \left(\frac{m_s}{m_f}\right)FE`,
+        fallbackHtml: 'ESE = (m<sub>s</sub> / m<sub>f</sub>) &middot; FE',
+        legend: [
+          ['ASE', 'actual specific evaporation m<sub>s</sub> / m<sub>f</sub> (kg steam / kg fuel)'],
+          ['FE', 'factor of evaporation (h<sub>s</sub> &minus; h<sub>f</sub>) / 2257']
+        ]
+      },
+      {
+        id: 'pp-st-eb',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Thermal Efficiency',
+        latex: String.raw`e_b = \frac{m_s(h_s - h_f)}{m_f Q_h}`,
+        fallbackHtml: 'e<sub>b</sub> = m<sub>s</sub>(h<sub>s</sub> &minus; h<sub>f</sub>) / (m<sub>f</sub> Q<sub>h</sub>)',
+        legend: [
+          ['e<sub>bnet</sub>', 'net boiler eff. subtracts Q<sub>aux</sub> from numerator'],
+          ['e<sub>bf</sub>', 'boiler-and-furnace eff. subtracts refuse ash heat m<sub>ash</sub>Q<sub>ash</sub> from denominator']
+        ]
+      },
+      {
+        id: 'pp-st-egrate',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Grate Efficiency',
+        latex: String.raw`e_g = 1 - \frac{m_c Q_c}{m_f Q_h}`,
+        fallbackHtml: 'e<sub>g</sub> = 1 &minus; (m<sub>c</sub> Q<sub>c</sub>) / (m<sub>f</sub> Q<sub>h</sub>)',
+        legend: [
+          ['m<sub>c</sub>, Q<sub>c</sub>', 'unburned refuse carbon rate and carbon heating value'],
+          ['m<sub>f</sub>, Q<sub>h</sub>', 'total fuel firing rate and fuel higher heating value']
+        ]
+      },
+      {
+        id: 'pp-st-cr',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Circulation Ratio (CR)',
+        latex: String.raw`CR = \frac{m_w}{m_s} = \frac{1}{x}`,
+        fallbackHtml: 'CR = m<sub>w</sub> / m<sub>s</sub> = 1 / x',
+        legend: [
+          ['m<sub>w</sub>, m<sub>s</sub>', 'water circulating through riser tubes vs. steam leaving drum'],
+          ['x', 'steam quality at riser outlet (e.g. x = 0.10 &rarr; CR = 10)']
+        ]
+      },
+      {
+        id: 'pp-st-blowdown',
+        subject: 'power-plant',
+        topics: ['pp-steam'],
+        category: '2d',
+        measure: 'other',
+        title: 'Boiler Drum Mass & Blowdown Balance',
+        latex: String.raw`m_{fw} = m_s + m_{bd}`,
+        fallbackHtml: 'm<sub>fw</sub> = m<sub>s</sub> + m<sub>bd</sub>',
+        legend: [
+          ['m<sub>fw</sub>, m<sub>bd</sub>', 'feedwater flow entering drum and continuous blowdown flow'],
+          ['TDS balance', 'm<sub>fw</sub>(ppm)<sub>fw</sub> = m<sub>bd</sub>(ppm)<sub>drum</sub> + (1&minus;x)m<sub>s</sub>(ppm)<sub>carry</sub>']
         ]
       },
 
-      // ==================== GEOTHERMAL POWER PLANT (Page 14) ====================
+      // ==================== GEOTHERMAL POWER PLANT (Page 14, 8 cards) ====================
       {
-        id: 'pp-geo-flash',
+        id: 'pp-geo-x2',
         subject: 'power-plant',
         topics: ['pp-geothermal'],
         category: '2d',
         measure: 'other',
-        title: 'Single-Flash Geothermal Throttling & Expansion',
-        latex: String.raw`h_1 = h_2,\qquad x_2 = \frac{h_2 - h_{f2}}{h_{fg2}},\qquad m_s = x_2 m_g,\qquad x_4 = \frac{s_3 - s_{f4}}{s_{fg4}}`,
-        fallbackHtml: 'h<sub>1</sub> = h<sub>2</sub>, x<sub>2</sub> = (h<sub>2</sub>&minus;h<sub>f2</sub>)/h<sub>fg2</sub>, m<sub>s</sub> = x<sub>2</sub>m<sub>g</sub>, x<sub>4</sub> = (s<sub>3</sub>&minus;s<sub>f4</sub>)/s<sub>fg4</sub>',
+        title: 'Geothermal Flash Quality After Throttling',
+        latex: String.raw`x_2 = \frac{h_2 - h_{f2}}{h_{fg2}}`,
+        fallbackHtml: 'x<sub>2</sub> = (h<sub>2</sub> &minus; h<sub>f2</sub>) / h<sub>fg2</sub>',
         legend: [
-          ['States 1&ndash;6', '1 well, 2 after flash (h=c), 3 sat. steam to turbine, 4 turb. exit (s<sub>3</sub>=s<sub>4</sub>), 5 cond. out, 6 reinjection'],
-          ['m<sub>s</sub>, m<sub>g</sub>', 'separated steam flow to turbine and total geofluid well flow']
+          ['h<sub>1</sub> = h<sub>2</sub>', 'isenthalpic throttling across flash valve from wellhead (1) to separator (2)'],
+          ['h<sub>f2</sub>, h<sub>fg2</sub>', 'saturated liquid and evaporation enthalpies at separator pressure']
         ]
       },
       {
-        id: 'pp-geo-power',
+        id: 'pp-geo-ms',
         subject: 'power-plant',
         topics: ['pp-geothermal'],
         category: '2d',
         measure: 'other',
-        title: 'Geothermal Output, Condenser, Efficiency & Wells',
-        latex: String.raw`W_{\text{gen}} = m_s(h_3 - h_4)e_t e_{\text{gen}},\qquad Q_R = m_s(h_4 - h_5) = m_w C_{pw}(t_2 - t_1),\qquad e_o = \frac{W_{\text{gen}}}{m_g h_1},\qquad n = \frac{m_g}{m_d}`,
-        fallbackHtml: 'W<sub>gen</sub> = m<sub>s</sub>(h<sub>3</sub>&minus;h<sub>4</sub>)e<sub>t</sub>e<sub>gen</sub>, e<sub>o</sub> = W<sub>gen</sub>/(m<sub>g</sub>h<sub>1</sub>), n = m<sub>g</sub>/m<sub>d</sub>',
+        title: 'Separated Geothermal Steam Flow',
+        latex: String.raw`m_s = x_2 m_g`,
+        fallbackHtml: 'm<sub>s</sub> = x<sub>2</sub> m<sub>g</sub>',
         legend: [
-          ['W<sub>t</sub>', 'turbine power m<sub>s</sub>(h<sub>3</sub> &minus; h<sub>4</sub>)e<sub>t</sub> (e<sub>t</sub> = 1 if ideal)'],
-          ['n = m<sub>g</sub>/m<sub>d</sub>', 'number of production wells needed for discharge m<sub>d</sub> per well']
+          ['m<sub>s</sub>', 'dry saturated steam flow sent to turbine (state 3: h<sub>3</sub> = h<sub>g2</sub>)'],
+          ['m<sub>g</sub>', 'total geofluid mass flow from production wells (brine (1&minus;x<sub>2</sub>)m<sub>g</sub> reinjected)']
         ]
       },
       {
-        id: 'pp-geo-types',
+        id: 'pp-geo-x4',
         subject: 'power-plant',
         topics: ['pp-geothermal'],
         category: '2d',
         measure: 'other',
-        title: 'Double-Flash, Dry-Steam & Binary Geothermal Plants',
-        latex: String.raw`m_{s1} = x_2 m_g,\qquad m_{s2} = x_{2'}(m_g - m_{s1}),\qquad m_g(h_{\text{in}} - h_{\text{out}}) = m_{wf}(h_{wf,\text{out}} - h_{wf,\text{in}})`,
-        fallbackHtml: 'm<sub>s1</sub> = x<sub>2</sub>m<sub>g</sub>, m<sub>s2</sub> = x<sub>2\'</sub>(m<sub>g</sub>&minus;m<sub>s1</sub>), binary: m<sub>g</sub>&Delta;h<sub>brine</sub> = m<sub>wf</sub>&Delta;h<sub>wf</sub>',
+        title: 'Geothermal Isentropic Exhaust Quality',
+        latex: String.raw`x_4 = \frac{s_3 - s_{f4}}{s_{fg4}}`,
+        fallbackHtml: 'x<sub>4</sub> = (s<sub>3</sub> &minus; s<sub>f4</sub>) / s<sub>fg4</sub>',
         legend: [
-          ['Dry-steam', 'superheated steam goes straight to turbine: W<sub>t</sub> = m<sub>s</sub>(h<sub>in</sub> &minus; h<sub>out</sub>)e<sub>t</sub>'],
-          ['Double-flash', 'second flash acts on separated brine (m<sub>g</sub> &minus; m<sub>s1</sub>) to feed LP turbine'],
-          ['Binary plant', 'closed-loop heat exchanger transfers brine heat to organic working fluid m<sub>wf</sub>']
+          ['s<sub>3</sub> = s<sub>4</sub>', 'ideal isentropic expansion from separator vapor (3) to condenser (4)'],
+          ['h<sub>4</sub>', 'compute h<sub>4</sub> = h<sub>f4</sub> + x<sub>4</sub> h<sub>fg4</sub> for turbine enthalpy drop']
+        ]
+      },
+      {
+        id: 'pp-geo-wgen',
+        subject: 'power-plant',
+        topics: ['pp-geothermal'],
+        category: '2d',
+        measure: 'other',
+        title: 'Geothermal Plant Generator Output',
+        latex: String.raw`W_{\text{gen}} = m_s(h_3 - h_4)e_t e_{\text{gen}}`,
+        fallbackHtml: 'W<sub>gen</sub> = m<sub>s</sub>(h<sub>3</sub> &minus; h<sub>4</sub>) e<sub>t</sub> e<sub>gen</sub>',
+        legend: [
+          ['W<sub>t</sub>', 'turbine shaft output m<sub>s</sub>(h<sub>3</sub> &minus; h<sub>4</sub>)e<sub>t</sub> (e<sub>t</sub> = 1 if ideal)'],
+          ['Q<sub>R</sub>', 'condenser heat m<sub>s</sub>(h<sub>4</sub> &minus; h<sub>5</sub>) = m<sub>w</sub>C<sub>pw</sub>(t<sub>2</sub> &minus; t<sub>1</sub>)']
+        ]
+      },
+      {
+        id: 'pp-geo-eo',
+        subject: 'power-plant',
+        topics: ['pp-geothermal'],
+        category: '2d',
+        measure: 'other',
+        title: 'Geothermal Overall Plant Efficiency',
+        latex: String.raw`e_o = \frac{W_{\text{gen}}}{m_g h_1}`,
+        fallbackHtml: 'e<sub>o</sub> = W<sub>gen</sub> / (m<sub>g</sub> h<sub>1</sub>)',
+        legend: [
+          ['W<sub>gen</sub>', 'net electrical generator output (kW)'],
+          ['m<sub>g</sub> h<sub>1</sub>', 'total wellhead geofluid thermal energy input (kW)']
+        ]
+      },
+      {
+        id: 'pp-geo-wells',
+        subject: 'power-plant',
+        topics: ['pp-geothermal'],
+        category: '2d',
+        measure: 'other',
+        title: 'Number of Geothermal Production Wells',
+        latex: String.raw`n = \frac{m_g}{m_d}`,
+        fallbackHtml: 'n = m<sub>g</sub> / m<sub>d</sub>',
+        legend: [
+          ['m<sub>g</sub>, m<sub>d</sub>', 'total required geofluid mass flow and discharge capacity per well'],
+          ['PH plants', 'Tiwi 330 MW, Mak-Ban 330 MW, Tongonan 112.5 MW, Palinpinon 112.5 MW']
+        ]
+      },
+      {
+        id: 'pp-geo-double',
+        subject: 'power-plant',
+        topics: ['pp-geothermal'],
+        category: '2d',
+        measure: 'other',
+        title: 'Double-Flash Geothermal LP Steam Flow',
+        latex: String.raw`m_{s2} = x_{2'}(m_g - m_{s1})`,
+        fallbackHtml: 'm<sub>s2</sub> = x<sub>2\'</sub>(m<sub>g</sub> &minus; m<sub>s1</sub>)',
+        legend: [
+          ['m<sub>g</sub> &minus; m<sub>s1</sub>', 'separated hot brine leaving first flasher (m<sub>s1</sub> = x<sub>2</sub> m<sub>g</sub>)'],
+          ["x<sub>2'</sub>", 'quality after second lower-pressure flash feeding LP turbine']
+        ]
+      },
+      {
+        id: 'pp-geo-binary',
+        subject: 'power-plant',
+        topics: ['pp-geothermal'],
+        category: '2d',
+        measure: 'other',
+        title: 'Binary Geothermal Heat-Exchanger Balance',
+        latex: String.raw`m_g(h_{\text{in}} - h_{\text{out}}) = m_{wf}(h_{wf,\text{out}} - h_{wf,\text{in}})`,
+        fallbackHtml: 'm<sub>g</sub>(h<sub>in</sub> &minus; h<sub>out</sub>) = m<sub>wf</sub>(h<sub>wf,out</sub> &minus; h<sub>wf,in</sub>)',
+        legend: [
+          ['m<sub>g</sub>, m<sub>wf</sub>', 'hot brine mass flow and closed-loop organic working-fluid mass flow'],
+          ['Zero release', 'brine stays pressurized and returns directly to reinjection well']
         ]
       },
 
-      // ==================== NUCLEAR POWER PLANT (Page 15) ====================
+      // ==================== NUCLEAR POWER PLANT (Page 15, 8 cards) ====================
+      {
+        id: 'pp-nuc-emc2',
+        subject: 'power-plant',
+        topics: ['pp-nuclear'],
+        category: '2d',
+        measure: 'other',
+        title: 'Mass-Energy Equivalence (Einstein)',
+        latex: String.raw`\Delta E = \Delta m\,c^2`,
+        fallbackHtml: '&Delta;E = &Delta;m c&sup2;',
+        legend: [
+          ['&Delta;E, &Delta;m', 'nuclear binding/fission energy (J) and mass defect (kg)'],
+          ['c', 'speed of light 3 &times; 10<sup>8</sup> m/s (also E = mc&sup2;)']
+        ]
+      },
       {
         id: 'pp-nuc-defect',
         subject: 'power-plant',
         topics: ['pp-nuclear'],
         category: '2d',
         measure: 'other',
-        title: 'Mass-Energy Equivalence & Nuclear Mass Defect',
-        latex: String.raw`E = mc^2,\qquad \Delta E = \Delta m\,c^2,\qquad \Delta m = Z m_H + (A - Z)m_n - M`,
-        fallbackHtml: 'E = mc&sup2;, &Delta;E = &Delta;m c&sup2;, &Delta;m = Zm<sub>H</sub> + (A&minus;Z)m<sub>n</sub> &minus; M',
+        title: 'Nuclear Mass Defect (amu)',
+        latex: String.raw`\Delta m = Z m_H + (A - Z)m_n - M`,
+        fallbackHtml: '&Delta;m = Z m<sub>H</sub> + (A &minus; Z) m<sub>n</sub> &minus; M',
         legend: [
-          ['c', 'speed of light 3 &times; 10<sup>8</sup> m/s (1 amu &approx; 1.6605 &times; 10<sup>&minus;27</sup> kg &approx; 931.5 MeV)'],
-          ['Z, A, M', 'protons (atomic no.), nucleons (mass no.), and actual atomic mass M in amu'],
+          ['Z, A, M', 'atomic number (protons), mass number (nucleons), and actual atomic mass (amu)'],
           ['m<sub>H</sub>, m<sub>n</sub>', 'H-1 atom mass 1.0078 amu; neutron mass 1.008665 amu']
         ]
       },
       {
-        id: 'pp-nuc-particle',
+        id: 'pp-nuc-ke-rel',
         subject: 'power-plant',
         topics: ['pp-nuclear'],
         category: '2d',
         measure: 'other',
-        title: 'Relativistic KE, Neutron Energy & Photon Energy',
-        latex: String.raw`KE = mc^2(\gamma - 1),\qquad \gamma = \frac{1}{\sqrt{1 - (v/c)^2}},\qquad E_n = \frac{1}{2}m_n v^2,\qquad E_p = \frac{hc}{\lambda} = hf`,
-        fallbackHtml: 'KE = mc&sup2;(&gamma;&minus;1), &gamma; = 1/&radic;(1&minus;(v/c)&sup2;), E<sub>n</sub> = &frac12;m<sub>n</sub>v&sup2;, E<sub>p</sub> = hc/&lambda; = hf',
+        title: 'Relativistic Kinetic Energy',
+        latex: String.raw`KE = mc^2(\gamma - 1)`,
+        fallbackHtml: 'KE = mc&sup2;(&gamma; &minus; 1)',
         legend: [
-          ['&gamma; (Lorentz)', 'use relativistic KE when v is close to c; classical E<sub>n</sub> = &frac12;m<sub>n</sub>v&sup2; for slow neutrons'],
-          ['h', 'Planck\'s constant 6.625 &times; 10<sup>&minus;34</sup> J&middot;s; f frequency, &lambda; wavelength']
+          ['m, c', 'particle rest mass (kg) and speed of light (3 &times; 10<sup>8</sup> m/s)'],
+          ['&gamma;', 'Lorentz factor (use whenever particle speed v is close to c)']
         ]
       },
       {
-        id: 'pp-nuc-u235',
+        id: 'pp-nuc-lorentz',
         subject: 'power-plant',
         topics: ['pp-nuclear'],
         category: '2d',
         measure: 'other',
-        title: 'Energy Released from U-235 Fission (PWR & BWR)',
-        latex: String.raw`n_a = 1\text{ g}\!\left(\frac{N_A}{\text{Atomic weight}}\right),\qquad E_r = \frac{n_a}{2.68 \times 10^{15}\text{ atoms/W}\cdot\text{day}}`,
-        fallbackHtml: 'n<sub>a</sub> = 1 g (N<sub>A</sub> / Atomic wt), E<sub>r</sub> = n<sub>a</sub> / (2.68&times;10<sup>15</sup> fissions/W-day)',
+        title: 'Relativistic Lorentz Factor (γ)',
+        latex: String.raw`\gamma = \frac{1}{\sqrt{1 - (v/c)^2}}`,
+        fallbackHtml: '&gamma; = 1 / &radic;[1 &minus; (v/c)&sup2;]',
         legend: [
-          ['N<sub>A</sub>', 'Avogadro\'s number 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>; U-235 atomic wt = 235 g/mol'],
-          ['E<sub>r</sub>', 'energy released per gram U-235 in watt-days (~0.956 MW-day/g &approx; 1 MW-day/g)'],
-          ['PWR vs. BWR', 'PWR heats a separate secondary steam loop; BWR sends reactor steam directly to turbine']
+          ['v/c', 'particle velocity as a fraction of the speed of light'],
+          ['&gamma; &ge; 1', 'approaches 1 at low speeds and &infin; as v &rarr; c']
+        ]
+      },
+      {
+        id: 'pp-nuc-en',
+        subject: 'power-plant',
+        topics: ['pp-nuclear'],
+        category: '2d',
+        measure: 'other',
+        title: 'Non-Relativistic Neutron Kinetic Energy',
+        latex: String.raw`E_n = \frac{1}{2}m_n v^2`,
+        fallbackHtml: 'E<sub>n</sub> = &frac12; m<sub>n</sub> v&sup2;',
+        legend: [
+          ['m<sub>n</sub>, v', 'neutron mass (1.675 &times; 10<sup>&minus;27</sup> kg) and thermal/slow speed v &ll; c'],
+          ['E<sub>n</sub>', 'classical kinetic energy in Joules']
+        ]
+      },
+      {
+        id: 'pp-nuc-photon',
+        subject: 'power-plant',
+        topics: ['pp-nuclear'],
+        category: '2d',
+        measure: 'other',
+        title: 'Photon Energy (Planck-Einstein)',
+        latex: String.raw`E_p = \frac{hc}{\lambda} = hf`,
+        fallbackHtml: 'E<sub>p</sub> = hc / &lambda; = hf',
+        legend: [
+          ['h', 'Planck\'s constant 6.625 &times; 10<sup>&minus;34</sup> J&middot;s'],
+          ['&lambda;, f', 'wavelength (m) and frequency (Hz = c/&lambda;)']
+        ]
+      },
+      {
+        id: 'pp-nuc-na',
+        subject: 'power-plant',
+        topics: ['pp-nuclear'],
+        category: '2d',
+        measure: 'other',
+        title: 'Atoms of U-235 per Gram',
+        latex: String.raw`n_a = 1\text{ g}\left(\frac{N_A}{\text{Atomic weight}}\right)`,
+        fallbackHtml: 'n<sub>a</sub> = 1 g (N<sub>A</sub> / Atomic weight)',
+        legend: [
+          ['N<sub>A</sub>', 'Avogadro\'s number 6.02 &times; 10<sup>23</sup> atoms/mol'],
+          ['U-235', 'atomic weight 235 g/mol &rarr; 2.562 &times; 10<sup>21</sup> atoms/g']
+        ]
+      },
+      {
+        id: 'pp-nuc-er',
+        subject: 'power-plant',
+        topics: ['pp-nuclear'],
+        category: '2d',
+        measure: 'other',
+        title: 'U-235 Fission Energy Released (W-day)',
+        latex: String.raw`E_r = \frac{n_a}{2.68 \times 10^{15}\text{ atoms/W}\cdot\text{day}}`,
+        fallbackHtml: 'E<sub>r</sub> = n<sub>a</sub> / (2.68 &times; 10<sup>15</sup> fissions/W-day)',
+        legend: [
+          ['E<sub>r</sub>', 'thermal energy released in watt-days (~0.956 MW-day per gram U-235)'],
+          ['PWR vs. BWR', 'PWR heats a separate secondary steam loop; BWR boils reactor steam directly']
         ]
       }
     ],
     problems: [],
     varColors: {
-      'pp-st-rankine': { Q_A: 'c1', W_t: 'c2', W_p: 'c4' },
-      'pp-st-reheat': { Q_A: 'c1', W_t: 'c2' },
-      'pp-st-regen': { m_1: 'c1', W_t: 'c2', Q_A: 'c4' },
-      'pp-st-reheat-regen': { m_1: 'c1', Q_A: 'c2', W_t: 'c4' },
-      'pp-st-turbine': { e: 'c1', SR: 'c2', e_tc: 'c4' },
-      'pp-st-engine': { V_D: 'c1', m_s: 'c2' },
-      'pp-st-condenser': { e_v: 'c1', y: 'c2' },
-      'pp-st-boiler-hp': { DBH: 'c1', FE: 'c2', PR: 'c4' },
-      'pp-st-boiler-eff': { e_b: 'c1', CR: 'c2', m_bd: 'c4' },
-      'pp-geo-flash': { x_2: 'c1', m_s: 'c2', x_4: 'c4' },
-      'pp-geo-power': { W_gen: 'c1', e_o: 'c2', n: 'c4' },
-      'pp-geo-types': { m_s1: 'c1', m_s2: 'c2', m_wf: 'c4' },
-      'pp-nuc-defect': { E: 'c1', m: 'c2', c: 'c4' },
-      'pp-nuc-particle': { KE: 'c1', E_p: 'c2', h: 'c4' },
-      'pp-nuc-u235': { n_a: 'c1', E_r: 'c2' }
+      'pp-st-rankine-qa': { Q_A: 'c1', h_1: 'c2', h_4: 'c4' },
+      'pp-st-rankine-wt': { W_t: 'c1', h_1: 'c2', h_2: 'c4' },
+      'pp-st-rankine-qr': { Q_R: 'c1', h_2: 'c2', h_3: 'c4' },
+      'pp-st-rankine-wp': { W_p: 'c1', P_4: 'c2', P_3: 'c4' },
+      'pp-st-reheat-qa': { Q_A: 'c1', h_3: 'c2', h_2: 'c4' },
+      'pp-st-reheat-wt': { W_t: 'c1', h_1: 'c2', h_3: 'c4' },
+      'pp-st-regen-m1': { m_1: 'c1', h_6: 'c2', h_2: 'c4' },
+      'pp-st-regen-wt': { W_t: 'c1', m_1: 'c2' },
+      'pp-st-rhreg-qa': { Q_A: 'c1', m_1: 'c2' },
+      'pp-st-rhreg-wt': { W_t: 'c1', m_1: 'c2' },
+      'pp-st-eff': { e: 'c1', W_net: 'c2', Q_A: 'c4' },
+      'pp-st-sr': { SR: 'c1', W_net: 'c2' },
+      'pp-st-ert': { e_rt: 'c1', h_1: 'c2', h_f2: 'c4' },
+      'pp-st-etc': { e_tc: 'c1', e_t: 'c2', e_g: 'c4' },
+      'pp-st-eng-vd': { V_D: 'c1', D: 'c2', d: 'c4' },
+      'pp-st-willan': { m_s: 'c1', m_sFL: 'c2', m_sNL: 'c4' },
+      'pp-st-cond-bal': { m_w: 'c1', m_s: 'c2' },
+      'pp-st-vac-eff': { e_v: 'c1', P_total: 'c2', P_sat: 'c4' },
+      'pp-st-fwh-y': { y: 'c1', h_C: 'c2', h_A: 'c4' },
+      'pp-st-ttd': { TTD: 'c1' },
+      'pp-st-dbh': { DBH: 'c1', m_s: 'c2' },
+      'pp-st-fe': { FE: 'c1', h_s: 'c2', h_f: 'c4' },
+      'pp-st-pr': { PR: 'c1', DBH: 'c2', RBH: 'c4' },
+      'pp-st-ese': { ESE: 'c1', FE: 'c2' },
+      'pp-st-eb': { e_b: 'c1', m_s: 'c2', Q_h: 'c4' },
+      'pp-st-egrate': { e_g: 'c1', m_c: 'c2', Q_h: 'c4' },
+      'pp-st-cr': { CR: 'c1', x: 'c2' },
+      'pp-st-blowdown': { m_fw: 'c1', m_s: 'c2', m_bd: 'c4' },
+      'pp-geo-x2': { x_2: 'c1', h_2: 'c2', h_fg2: 'c4' },
+      'pp-geo-ms': { m_s: 'c1', x_2: 'c2', m_g: 'c4' },
+      'pp-geo-x4': { x_4: 'c1', s_3: 'c2' },
+      'pp-geo-wgen': { W_gen: 'c1', m_s: 'c2', e_t: 'c4' },
+      'pp-geo-eo': { e_o: 'c1', W_gen: 'c2', m_g: 'c4' },
+      'pp-geo-wells': { n: 'c1', m_g: 'c2', m_d: 'c4' },
+      'pp-geo-double': { m_s2: 'c1', m_s1: 'c2' },
+      'pp-geo-binary': { m_g: 'c1', m_wf: 'c2' },
+      'pp-nuc-emc2': { E: 'c1', m: 'c2', c: 'c4' },
+      'pp-nuc-defect': { Z: 'c1', A: 'c2', M: 'c4' },
+      'pp-nuc-ke-rel': { KE: 'c1', m: 'c2' },
+      'pp-nuc-lorentz': { v: 'c1', c: 'c2' },
+      'pp-nuc-en': { E_n: 'c1', m_n: 'c2', v: 'c4' },
+      'pp-nuc-photon': { E_p: 'c1', h: 'c2', f: 'c4' },
+      'pp-nuc-na': { n_a: 'c1', N_A: 'c2' },
+      'pp-nuc-er': { E_r: 'c1', n_a: 'c2' }
     },
     breakdowns: {
-      'pp-st-rankine': {
-        latex: String.raw`W_{\text{net}} = W_t - W_p = m(h_1 - h_2) - m(h_4 - h_3),\qquad e = \frac{W_{\text{net}}}{m(h_1 - h_4)}`,
-        fallback: 'Simple Rankine: Boiler QA (4->1), Turbine Wt (1->2), Condenser QR (2->3), Pump Wp (3->4)'
-      },
-      'pp-st-reheat': {
-        latex: String.raw`\text{Reheating } (2 \to 3) \text{ boosts LP exhaust quality } x_4 \text{ and total work } W_t`,
-        fallback: 'Returning HP exhaust to boiler dries LP steam and adds second expansion stage'
-      },
-      'pp-st-regen': {
-        latex: String.raw`\text{OFWH energy balance:}\quad m_1 h_2 + (m - m_1)h_5 = m h_6 \implies m_1 = m\frac{h_6 - h_5}{h_2 - h_5}`,
-        fallback: 'Bled steam m1 mixes with condensate (m - m1) to preheat feedwater before boiler'
-      },
-      'pp-st-reheat-regen': {
-        latex: String.raw`\text{Only } (m - m_1) \text{ continues through reheater } (3\to 4) \text{ and LP turbine } (4\to 5)`,
-        fallback: 'Subtract extracted bleed m1 from flow entering reheater, LP turbine, and condenser'
-      },
-      'pp-st-turbine': {
-        latex: String.raw`SR = \frac{3600\text{ kJ/kWh}}{W_{\text{net}}\text{ (kJ/kg)}} = \text{kg steam / kWh}`,
-        fallback: 'Steam rate equals 3600 divided by net work per kg of steam'
-      },
-      'pp-st-engine': {
-        latex: String.raw`\text{Willan's line: straight-line steam consumption } m_s \text{ from no-load } m_{sNL} \text{ to full-load } m_{sFL}`,
-        fallback: 'Linear interpolation between no-load and full-load steam flow vs. % load'
-      },
-      'pp-st-condenser': {
-        latex: String.raw`e_v = \frac{\text{actual vacuum } (P_{\text{atm}} - P_{\text{total}})}{\text{ideal vacuum } (P_{\text{atm}} - P_{\text{sat}})},\qquad TTD = T_{\text{steam,sat}} - T_{fw,\text{out}}`,
-        fallback: 'Vacuum efficiency compares actual condenser vacuum against pure-steam saturation vacuum'
-      },
-      'pp-st-boiler-hp': {
-        latex: String.raw`DBH = \frac{m_s(h_s - h_f)}{15.65(2257)} = \frac{EE}{15.65},\qquad FE = \frac{h_s - h_f}{2257}`,
-        fallback: 'Factor of evaporation scales actual enthalpy rise against 2257 kJ/kg (at 100 °C, 1 atm)'
-      },
-      'pp-st-boiler-eff': {
-        latex: String.raw`CR = \frac{\text{water circulating in risers } m_w}{\text{steam leaving drum } m_s} = \frac{1}{x}`,
-        fallback: 'Circulation ratio is the reciprocal of steam quality x leaving riser tubes'
-      },
-      'pp-geo-flash': {
-        latex: String.raw`\text{Well fluid } 1 \xrightarrow{\text{flash } h_1=h_2} \text{wet mix } 2 \xrightarrow{\text{separator}} \text{steam } m_s = x_2 m_g`,
-        fallback: 'Isenthalpic throttling flashes hot pressurized brine; only vapor fraction x2 drives turbine'
-      },
-      'pp-geo-power': {
-        latex: String.raw`W_{\text{gen}} = \underbrace{x_2 m_g}_{m_s}(h_3 - h_4)e_t e_{\text{gen}},\qquad e_o = \frac{W_{\text{gen}}}{m_g h_1}`,
-        fallback: 'Overall geothermal efficiency divides generator kW by total wellhead thermal input mg·h1'
-      },
-      'pp-geo-types': {
-        latex: String.raw`\text{Double-flash recovers extra steam } m_{s2} = x_{2'}(m_g - m_{s1}) \text{ from separated brine}`,
-        fallback: 'Second lower-pressure flash extracts more power from separator liquid before reinjection'
-      },
-      'pp-nuc-defect': {
-        latex: String.raw`\Delta m = \underbrace{Z m_H + (A - Z)m_n}_{\text{separated nucleons}} - \underbrace{M}_{\text{bound atom}} > 0`,
-        fallback: 'Missing mass Δm converted into nuclear binding energy ΔE = Δm·c²'
-      },
-      'pp-nuc-particle': {
-        latex: String.raw`\gamma = (1 - v^2/c^2)^{-1/2} \ge 1 \implies KE_{\text{rel}} = (\gamma - 1)mc^2`,
-        fallback: 'Relativistic kinetic energy grows sharply as particle speed v approaches c'
-      },
-      'pp-nuc-u235': {
-        latex: String.raw`E_r = \frac{6.02\times 10^{23} / 235}{2.68\times 10^{15}} \approx 9.56\times 10^5\text{ W}\cdot\text{day/g} \approx 0.956\text{ MW}\cdot\text{day/g}`,
-        fallback: 'Complete fission of 1 gram of U-235 releases roughly 0.956 MW-day of thermal energy'
-      }
+      'pp-st-rankine-qa': { latex: String.raw`Q_A = m(\underbrace{h_1}_{\text{boiler out}} - \underbrace{h_4}_{\text{pump out}})`, fallback: 'Boiler heat input from compressed feedwater (4) to superheated steam (1)' },
+      'pp-st-rankine-wt': { latex: String.raw`W_t = m(h_1 - h_2)\quad(\text{isentropic } s_1 = s_2)`, fallback: 'Ideal adiabatic turbine shaft work equals enthalpy drop across blades' },
+      'pp-st-rankine-qr': { latex: String.raw`Q_R = m(h_2 - h_3)\quad(\text{condensation at constant } P_2 = P_3)`, fallback: 'Latent heat removed in condenser to return exhaust vapor to liquid' },
+      'pp-st-rankine-wp': { latex: String.raw`w_p = \int_3^4 v\,dP \approx v_{f3}(P_4 - P_3)`, fallback: 'Incompressible liquid specific volume stays nearly constant across pump' },
+      'pp-st-reheat-qa': { latex: String.raw`Q_A = \underbrace{m(h_1 - h_6)}_{\text{main boiler}} + \underbrace{m(h_3 - h_2)}_{\text{reheater}}`, fallback: 'Total heat added includes both primary boiler and intermediate reheater' },
+      'pp-st-reheat-wt': { latex: String.raw`W_t = \underbrace{m(h_1 - h_2)}_{\text{HP stage}} + \underbrace{m(h_3 - h_4)}_{\text{LP stage}}`, fallback: 'Sum of high-pressure and low-pressure turbine expansion stages' },
+      'pp-st-regen-m1': { latex: String.raw`m_1 h_2 + (m - m_1)h_5 = m h_6 \implies m_1 = m\frac{h_6 - h_5}{h_2 - h_5}`, fallback: 'Direct-contact enthalpy balance inside the open feedwater heater' },
+      'pp-st-regen-wt': { latex: String.raw`W_t = \underbrace{m(h_1 - h_2)}_{\text{before bleed}} + \underbrace{(m - m_1)(h_2 - h_3)}_{\text{after bleed}}`, fallback: 'Subtract bled steam m1 from mass flow expanding to condenser' },
+      'pp-st-rhreg-qa': { latex: String.raw`Q_A = m(h_1 - h_9) + (m - m_1)(h_4 - h_3)`, fallback: 'Only remaining flow (m − m1) passes through the reheater' },
+      'pp-st-rhreg-wt': { latex: String.raw`W_t = m(h_1 - h_2) + (m - m_1)\big[(h_2 - h_3) + (h_4 - h_5)\big]`, fallback: 'Full flow before bleed, reduced flow (m − m1) across remaining stages' },
+      'pp-st-eff': { latex: String.raw`e = \frac{W_{\text{net}}}{Q_A} = 1 - \frac{Q_R}{Q_A}`, fallback: 'Fraction of boiler heat converted into net mechanical work' },
+      'pp-st-sr': { latex: String.raw`SR = \frac{3600\text{ kJ/kWh}}{W_{\text{net}}\text{ (kJ/kg)}} = \text{kg/kWh}`, fallback: 'Mass of steam required to produce 1 kilowatt-hour of work' },
+      'pp-st-ert': { latex: String.raw`e_{rt} = \frac{h_1 - h_2}{h_1 - h_{f2}}\quad(\text{neglecting } W_p)`, fallback: 'Ideal Rankine cycle efficiency approximating boiler inlet h4 ≈ hf2' },
+      'pp-st-etc': { latex: String.raw`e_{tc} = e_{rt} \cdot e_t \cdot e_g = \frac{(h_1 - h_2)e_t e_g}{h_1 - h_{f2}}`, fallback: 'Chains ideal Rankine, turbine stage, and electrical generator efficiencies' },
+      'pp-st-eng-vd': { latex: String.raw`V_D = \underbrace{\frac{\pi}{4}D^2 LN}_{\text{head end}} + \underbrace{\frac{\pi}{4}(D^2 - d^2)LN}_{\text{crank end}}`, fallback: 'Double-acting cylinder subtracts piston-rod cross-section on crank side' },
+      'pp-st-willan': { latex: String.raw`m_s = m_{sNL} + (\text{slope})(\%\text{load})`, fallback: 'Linear steam consumption law for throttle-governed steam engines' },
+      'pp-st-cond-bal': { latex: String.raw`Q_{\text{water gained}} = Q_{\text{steam condensed}} \times HEF`, fallback: 'Cooling water sensible rise absorbs exhaust steam latent heat' },
+      'pp-st-vac-eff': { latex: String.raw`e_v = \frac{\text{actual vacuum}}{\text{ideal pure-steam vacuum}}`, fallback: 'Air leakage raises P_total above P_sat, reducing condenser vacuum' },
+      'pp-st-fwh-y': { latex: String.raw`y h_A + (1 - y)h_B = h_C \implies y = \frac{h_C - h_B}{h_A - h_B}`, fallback: 'Unit-mass energy balance for an open direct-contact heater' },
+      'pp-st-ttd': { latex: String.raw`TTD = T_{\text{steam,sat}} - T_{fw,\text{out}} \ge 0`, fallback: 'Temperature gap between condensing steam and exiting feedwater' },
+      'pp-st-dbh': { latex: String.raw`DBH = \frac{m_s(h_s - h_f)}{15.65(2257)} = \frac{m_s(h_s - h_f)}{35,322}`, fallback: 'Divides actual boiler heat output (kJ/h) by 1 Bo.hp standard (35,322 kJ/h)' },
+      'pp-st-fe': { latex: String.raw`FE = \frac{\text{actual }\Delta h}{\text{standard } h_{fg}\text{ at }100^\circ\text{C}} = \frac{h_s - h_f}{2257}`, fallback: 'Normalizes steam enthalpy rise against standard 100 °C evaporation' },
+      'pp-st-pr': { latex: String.raw`PR = \frac{\text{Developed } DBH}{\text{Rated } RBH}\times 100\%`, fallback: 'Percentage of nominal boiler capacity currently being developed' },
+      'pp-st-ese': { latex: String.raw`ESE = \underbrace{\left(\frac{m_s}{m_f}\right)}_{ASE} \times FE`, fallback: 'Equivalent kg of steam evaporated from & at 100 °C per kg fuel' },
+      'pp-st-eb': { latex: String.raw`e_b = \frac{\text{steam heat absorbed } m_s(h_s - h_f)}{\text{fuel heat supplied } m_f Q_h}`, fallback: 'Overall thermal efficiency of the steam generator' },
+      'pp-st-egrate': { latex: String.raw`e_g = \frac{m_f Q_h - m_c Q_c}{m_f Q_h} = 1 - \frac{m_c Q_c}{m_f Q_h}`, fallback: 'Fraction of fuel heating value not lost as unburned carbon in ash' },
+      'pp-st-cr': { latex: String.raw`CR = \frac{m_w}{m_s} = \frac{1}{x}\quad(\text{riser outlet quality } x)`, fallback: 'Reciprocal of riser steam quality prevents tube dry-out' },
+      'pp-st-blowdown': { latex: String.raw`\text{Feedwater in } (m_{fw}) = \text{Steam out } (m_s) + \text{Blowdown } (m_{bd})`, fallback: 'Steady drum mass conservation including continuous solids purge' },
+      'pp-geo-x2': { latex: String.raw`h_1 = h_2 = h_{f2} + x_2 h_{fg2} \implies x_2 = \frac{h_2 - h_{f2}}{h_{fg2}}`, fallback: 'Constant-enthalpy flashing turns pressurized hot water into wet steam' },
+      'pp-geo-ms': { latex: String.raw`m_s = x_2 m_g,\qquad m_{\text{brine}} = (1 - x_2)m_g`, fallback: 'Only the flashed vapor fraction x2 enters the geothermal turbine' },
+      'pp-geo-x4': { latex: String.raw`s_3 = s_4 = s_{f4} + x_4 s_{fg4} \implies x_4 = \frac{s_3 - s_{f4}}{s_{fg4}}`, fallback: 'Isentropic turbine expansion determines condenser exhaust quality' },
+      'pp-geo-wgen': { latex: String.raw`W_{\text{gen}} = \underbrace{m_s(h_3 - h_4)}_{\text{ideal } W_t}\cdot e_t \cdot e_{\text{gen}}`, fallback: 'Ideal steam power scaled by turbine and generator efficiencies' },
+      'pp-geo-eo': { latex: String.raw`e_o = \frac{\text{electrical output } W_{\text{gen}}}{\text{wellhead enthalpy flow } m_g h_1}`, fallback: 'Overall conversion efficiency from total geofluid heat to electricity' },
+      'pp-geo-wells': { latex: String.raw`n = \frac{\text{total geofluid needed } m_g}{\text{flow per well } m_d}`, fallback: 'Always round up to whole production wells in plant design' },
+      'pp-geo-double': { latex: String.raw`m_{s2} = x_{2'}\underbrace{(m_g - m_{s1})}_{\text{brine from 1st separator}}`, fallback: 'Second lower-pressure flash harvests extra LP steam from hot brine' },
+      'pp-geo-binary': { latex: String.raw`Q_{\text{brine lost}} = Q_{\text{working fluid gained}}`, fallback: 'Closed-loop heat exchanger boils low-boiling-point organic fluid' },
+      'pp-nuc-emc2': { latex: String.raw`\Delta E = \Delta m \cdot (3\times 10^8\text{ m/s})^2 = 9\times 10^{16}\Delta m`, fallback: 'Tiny mass conversion releases enormous nuclear energy' },
+      'pp-nuc-defect': { latex: String.raw`\Delta m = \underbrace{Z m_H + (A - Z)m_n}_{\text{free nucleons}} - \underbrace{M}_{\text{bound atom}}`, fallback: 'Difference between separated nucleon masses and bound nucleus mass' },
+      'pp-nuc-ke-rel': { latex: String.raw`KE = E_{\text{total}} - E_{\text{rest}} = \gamma mc^2 - mc^2`, fallback: 'Total relativistic energy minus rest-mass energy mc²' },
+      'pp-nuc-lorentz': { latex: String.raw`\gamma = \left(1 - \frac{v^2}{c^2}\right)^{-1/2} \ge 1`, fallback: 'Relativistic scaling factor governing time, mass, and kinetic energy' },
+      'pp-nuc-en': { latex: String.raw`E_n = \frac{1}{2}m_n v^2 \quad(\text{valid when } v \ll c)`, fallback: 'Standard Newtonian kinetic energy for slow/thermal neutrons' },
+      'pp-nuc-photon': { latex: String.raw`c = \lambda f \implies E_p = hf = \frac{hc}{\lambda}`, fallback: 'Shorter wavelength (higher frequency) gamma rays carry higher energy' },
+      'pp-nuc-na': { latex: String.raw`n_a = \frac{6.02\times 10^{23}}{235} = 2.562\times 10^{21}\text{ atoms/g}`, fallback: 'Moles per gram (1 / AW) multiplied by Avogadro\'s number' },
+      'pp-nuc-er': { latex: String.raw`E_r = \frac{2.562\times 10^{21}}{2.68\times 10^{15}} \approx 0.956\text{ MW}\cdot\text{day/g}`, fallback: 'Complete fission of 1 g of U-235 yields nearly 1 MW-day of heat' }
     },
     notes: {
-      'pp-st-rankine': {
-        intuition: 'Simple Rankine is the baseline steam cycle: pump liquid to boiler pressure (3->4), boil/superheat (4->1), expand in turbine (1->2), and condense back to saturated liquid (2->3).',
-        trap: 'When using Wp = m·vf3(P4 − P3), keep pressures in kPa and vf3 in m³/kg so the product comes out directly in kJ/kg (or kW with m in kg/s).'
-      },
-      'pp-st-reheat': {
-        intuition: 'Reheating expands steam partially in an HP turbine, sends it back to the boiler to reheat, then expands through an LP turbine—preventing wet-steam blade erosion.',
-        trap: 'Do not forget to add the reheater heat m(h3 − h2) into total heat supplied QA.'
-      },
-      'pp-st-regen': {
-        intuition: 'Bleeding a fraction m1 of steam from the turbine into an open feedwater heater (OFWH) raises boiler inlet temperature and increases cycle thermal efficiency.',
-        trap: 'Only the remaining (m − m1) passes through the LP section of the turbine, the condenser, and Pump 1—while full flow m passes through Pump 2 and the boiler.'
-      },
-      'pp-st-reheat-regen': {
-        intuition: 'Combines both reheat (higher LP quality) and open-heater regeneration (higher average heat-addition temperature) for high-efficiency utility steam plants.',
-        trap: 'Verify whether extraction occurs before or after the reheater—here bleed m1 leaves at state 2 before reheat (3->4), so reheater flow is (m − m1).'
-      },
-      'pp-st-turbine': {
-        intuition: 'Steam rate SR (kg/kWh) tells how much steam is needed to generate 1 kWh; ideal Rankine efficiency e_rt neglects pump work by using (h1 − hf2) in the denominator.',
-        trap: 'In e_rt and e_tb, denominator is (h1 − hf2) using saturated liquid enthalpy at exhaust pressure, NOT (h1 − h2).'
-      },
-      'pp-st-engine': {
-        intuition: 'Willan\'s line shows that total steam flow m_s of a throttle-governed steam engine rises linearly with load from a positive no-load intercept m_sNL.',
-        trap: 'A double-acting steam cylinder has two working faces per revolution; subtract piston rod area (π/4)d² on the crank end when rod diameter d is given.'
-      },
-      'pp-st-condenser': {
-        intuition: 'Surface condensers keep cooling water separate from condensate. Air leaks raise P_total above P_sat, lowering vacuum efficiency e_v below 100%.',
-        trap: 'Hot-well depression (HWD) measures subcooling of condensate below condenser saturation temperature; closed heater TTD measures steam saturation minus outlet feedwater temp.'
-      },
-      'pp-st-boiler-hp': {
-        intuition: 'One Boiler Horsepower (Bo.hp) equals evaporating 15.65 kg/h of water from and at 100 °C (35,322 kJ/h). Percent rating compares developed Bo.hp against rated Bo.hp.',
-        trap: 'Ensure m_s is in kg/h (not kg/s) when dividing m_s(h_s − h_f) by 35,322 to get DBH; fire-tube RBH divides HS(m²) by 1.1, water-tube by 0.91.'
-      },
-      'pp-st-boiler-eff': {
-        intuition: 'Boiler efficiency measures steam enthalpy absorbed divided by fuel heating input. Continuous blowdown removes dissolved solids (TDS) to prevent drum scaling.',
-        trap: 'In TDS balance, steam carryover moisture is (1 − x)m_s; if steam is dry saturated (x = 1), carryover term drops to zero.'
-      },
-      'pp-geo-flash': {
-        intuition: 'Pressurized hot geofluid flashes across a throttling valve at constant enthalpy (h1 = h2) into wet steam; the separator sends dry vapor (x2·mg) to the turbine and reinjects brine.',
-        trap: 'State 3 entering the turbine is saturated vapor at separator pressure (h3 = hg2, s3 = sg2), NOT the wet mixture h2.'
-      },
-      'pp-geo-power': {
-        intuition: 'Geothermal overall efficiency divides electrical output by total wellhead enthalpy flow mg·h1 (typically 10%–20% because only fraction x2 flashes to steam).',
-        trap: 'Major Philippine geothermal references: Tiwi 330 MW, Mak-Ban 330 MW, Tongonan 112.5 MW, Palinpinon-Dauin 112.5 MW.'
-      },
-      'pp-geo-types': {
-        intuition: 'Double-flash harvests 15%–25% more power by flashing separator brine a second time; binary plants use low-temperature brine in a closed organic loop with zero emissions.',
-        trap: 'In double-flash, the second flash acts strictly on the remaining liquid (mg − ms1), NOT on total well flow mg.'
-      },
-      'pp-nuc-defect': {
-        intuition: 'A bound nucleus weighs slightly less than the sum of its free protons and neutrons; that missing mass defect Δm equals the binding energy holding the nucleus together.',
-        trap: 'Convert mass defect Δm from amu to kg (× 1.6605 × 10⁻²⁷ kg/amu) before multiplying by c² = 9 × 10¹⁶ m²/s² to get Joules.'
-      },
-      'pp-nuc-particle': {
-        intuition: 'Use classical ½mv² for thermal/slow neutrons, relativistic mc²(γ − 1) whenever particle speed v is a noticeable fraction of c, and hf = hc/λ for gamma photons.',
-        trap: 'Always check units: wavelength λ must be in meters when using c = 3 × 10⁸ m/s and h = 6.625 × 10⁻³⁴ J·s.'
-      },
-      'pp-nuc-u235': {
-        intuition: 'Each gram of U-235 contains 2.56 × 10²¹ atoms; dividing by 2.68 × 10¹⁵ fissions per watt-day yields ~0.956 MW-day of heat. Steam-side calculations use standard Rankine formulas.',
-        trap: 'PWR isolates radioactive primary water inside a steam generator; BWR boils water directly in the reactor vessel, making turbine steam mildly radioactive.'
-      }
+      'pp-st-rankine-qa': { intuition: 'Boiler converts compressed liquid from the feedwater pump (state 4) into high-pressure superheated steam (state 1).', trap: 'If pump work is neglected, h4 ≈ h3 = hf3.' },
+      'pp-st-rankine-wt': { intuition: 'High-pressure steam expands isentropically through turbine blades to generate shaft power.', trap: 'Multiply by turbine efficiency et to get actual shaft work Wta.' },
+      'pp-st-rankine-qr': { intuition: 'Condenser turns wet turbine exhaust back into saturated liquid so the pump can pressurize it with minimal work.', trap: 'State 3 is saturated liquid at condenser pressure (h3 = hf3).' },
+      'pp-st-rankine-wp': { intuition: 'Pumping incompressible liquid takes less than 2% of turbine output—why Rankine plants beat gas turbines on BWR.', trap: 'Keep P in kPa and vf3 in m³/kg so v·ΔP comes out directly in kJ/kg.' },
+      'pp-st-reheat-qa': { intuition: 'Reheating sends HP exhaust back to the boiler to restore superheat before entering the LP turbine.', trap: 'Never omit the reheater term m(h3 − h2) when computing cycle efficiency.' },
+      'pp-st-reheat-wt': { intuition: 'Total shaft output is the sum of HP and LP turbine stages, keeping LP exhaust drier to prevent blade erosion.', trap: 'Apply stage efficiencies separately if HP and LP turbines have different et.' },
+      'pp-st-regen-m1': { intuition: 'Bleeding steam m1 into an open feedwater heater preheats boiler feedwater and raises average heat-addition temperature.', trap: 'Ensure h6 is saturated liquid at the extraction (bleed) pressure P2.' },
+      'pp-st-regen-wt': { intuition: 'Bled steam m1 does work only in the HP section (1→2) and does not expand through the LP section (2→3).', trap: 'Condenser heat rejection also uses (m − m1), while boiler QA uses full flow m.' },
+      'pp-st-rhreg-qa': { intuition: 'Combines reheat and open-heater regeneration for high-efficiency utility steam stations.', trap: 'Verify where extraction occurs: here bleed m1 leaves before reheat (3→4), so reheater flow is (m − m1).' },
+      'pp-st-rhreg-wt': { intuition: 'Tracks mass flow m before extraction and (m − m1) across all downstream stages.', trap: 'Pump 1 handles (m − m1) while Pump 2 handles full flow m.' },
+      'pp-st-eff': { intuition: 'Standard thermal efficiency for all Rankine, reheat, and regenerative steam cycles.', trap: 'Do not forget to subtract pump work Wp when exact efficiency is requested.' },
+      'pp-st-sr': { intuition: 'Lower steam rate means fewer kg of steam are needed per kWh of electricity.', trap: 'W_net must be in kJ/kg (not kW); 1 kWh = 3600 kJ.' },
+      'pp-st-ert': { intuition: 'Classic board-exam Rankine efficiency shortcut that omits tiny pump work.', trap: 'Denominator is (h1 − hf2), NOT (h1 − h2).' },
+      'pp-st-etc': { intuition: 'Overall thermal efficiency from boiler heat to electrical generator terminals.', trap: 'Multiply ideal drop (h1 − h2) by both turbine eff. et and generator eff. eg.' },
+      'pp-st-eng-vd': { intuition: 'Double-acting steam pistons admit steam on both sides of the piston per revolution.', trap: 'Subtract rod diameter squared d² only ONCE (not 2d²) because the rod sits on the crank end only.' },
+      'pp-st-willan': { intuition: 'Throttle-governed steam engines exhibit a straight-line plot of steam flow vs. kW load.', trap: 'Enter %load as a decimal (e.g. 75% load -> 0.75).' },
+      'pp-st-cond-bal': { intuition: 'Sizes condenser cooling-water flow mw from exhaust steam enthalpy drop.', trap: 'Hot-well depression HWD = T_sat − T_cond measures condensate subcooling.' },
+      'pp-st-vac-eff': { intuition: 'Air leaking into sub-atmospheric condensers raises total pressure and hurts turbine work.', trap: 'Use consistent pressure units (all kPa or all mmHg).' },
+      'pp-st-fwh-y': { intuition: 'Unit-mass version of the open feedwater heater energy balance (y = m1/m).', trap: 'A = bleed steam in, B = cold feedwater in, C = mixed outlet.' },
+      'pp-st-ttd': { intuition: 'Closed heaters keep bleed steam separate from feedwater inside tubes, leaving a small temperature gap TTD.', trap: 'Smaller TTD means a larger, more expensive heat exchanger.' },
+      'pp-st-dbh': { intuition: 'One Boiler HP equals evaporating 15.65 kg/h of water from and at 100 °C (35,322 kJ/h).', trap: 'Steam flow ms MUST be in kg/h (multiply kg/s by 3600 first).' },
+      'pp-st-fe': { intuition: 'Ratios actual steam enthalpy pickup against standard 100 °C latent heat (2257 kJ/kg).', trap: 'FE is typically slightly greater than 1.0 (around 1.05–1.30).' },
+      'pp-st-pr': { intuition: 'Modern boilers routinely run above 100% percent rating.', trap: 'Fire-tube RBH divides heating surface HS (m²) by 1.1; water-tube divides by 0.91.' },
+      'pp-st-ese': { intuition: 'Standardizes boiler evaporation per kg of fuel so boilers at different pressures can be compared fairly.', trap: 'ASE = ms/mf is actual evaporation; multiply by FE to get equivalent ESE.' },
+      'pp-st-eb': { intuition: 'Fraction of fuel heating value transferred into steam.', trap: 'Keep ms and mf in identical mass-flow units (both kg/s or both kg/h).' },
+      'pp-st-egrate': { intuition: 'Measures combustion completeness on solid-fuel grates by penalizing unburned carbon in refuse.', trap: 'Subtract mc·Qc / (mf·Qh) from 1.' },
+      'pp-st-cr': { intuition: 'High circulation ratios (CR = 5–20) keep water-tube boiler risers flooded so tubes do not overheat.', trap: 'CR = 1/x uses steam quality x leaving the riser tubes.' },
+      'pp-st-blowdown': { intuition: 'Continuous blowdown bleeds mineral-laden drum water to control total dissolved solids (TDS).', trap: 'If steam is dry (x = 1), carryover term (1 − x)ms(ppm) vanishes.' },
+      'pp-geo-x2': { intuition: 'Throttling pressurized geothermal liquid at constant enthalpy flashes a fraction x2 into steam.', trap: 'Use h1 = h2 at separator pressure; typical single-flash quality is 15%–25%.' },
+      'pp-geo-ms': { intuition: 'Separator routes dry vapor ms to the turbine and liquid brine to reinjection.', trap: 'State 3 entering the turbine is saturated vapor (h3 = hg2, s3 = sg2).' },
+      'pp-geo-x4': { intuition: 'Finds ideal turbine exhaust quality at condenser pressure using s3 = s4.', trap: 'Always use entropy s (not enthalpy h) for isentropic expansion.' },
+      'pp-geo-wgen': { intuition: 'Electrical output of a single-flash geothermal turbine-generator set.', trap: 'Uses separated steam flow ms (= x2·mg), NOT total well flow mg.' },
+      'pp-geo-eo': { intuition: 'Overall geothermal efficiency is typically 10%–20% because most wellhead heat stays in reinjected brine.', trap: 'Denominator uses TOTAL wellhead flow mg·h1, not ms·h3.' },
+      'pp-geo-wells': { intuition: 'Determines how many production wells are needed to supply the plant.', trap: 'Always round up to the next whole well if fractional.' },
+      'pp-geo-double': { intuition: 'Second lower-pressure flash boosts geothermal output by 15%–25% using hot brine from the first separator.', trap: 'Second flash acts ONLY on remaining brine (mg − ms1), NOT on total mg.' },
+      'pp-geo-binary': { intuition: 'Used for moderate-temperature geothermal fields; organic working fluid boils in a closed loop.', trap: 'Keep enthalpies consistent on both brine and working-fluid sides.' },
+      'pp-nuc-emc2': { intuition: 'Converts nuclear mass defect Δm directly into released binding/fission energy.', trap: 'Convert Δm from amu to kg (× 1.6605 × 10⁻²⁷) before multiplying by c² = 9 × 10¹⁶.' },
+      'pp-nuc-defect': { intuition: 'Bound nucleus is lighter than its separated protons and neutrons by mass defect Δm.', trap: 'Number of neutrons is (A − Z), NOT A.' },
+      'pp-nuc-ke-rel': { intuition: 'Required whenever particle speed v exceeds ~0.1c where classical ½mv² underestimates energy.', trap: 'Subtract 1 from γ: (γ − 1)mc², not γmc².' },
+      'pp-nuc-lorentz': { intuition: 'Grows rapidly as v approaches c (at v = 0.6c, γ = 1.25; at 0.8c, γ = 1.667).', trap: 'Square the ratio (v/c)² inside the square root.' },
+      'pp-nuc-en': { intuition: 'Classical kinetic energy for thermal and slow neutrons in nuclear reactors.', trap: 'Use kg and m/s for Joules (1 eV = 1.602 × 10⁻¹⁹ J).' },
+      'pp-nuc-photon': { intuition: 'Links electromagnetic/gamma photon energy to frequency f and wavelength λ.', trap: 'Convert wavelength λ to meters when using h = 6.625 × 10⁻³⁴ J·s and c = 3 × 10⁸ m/s.' },
+      'pp-nuc-na': { intuition: 'Counts fissile U-235 nuclei contained in 1 gram of pure U-235.', trap: 'Atomic weight of U-235 is 235 g/mol.' },
+      'pp-nuc-er': { intuition: 'Dividing atoms by 2.68 × 10¹⁵ fissions per W-day gives ~0.956 MW-day of thermal energy per gram.', trap: 'PWR isolates radioactive water in a steam generator; BWR sends reactor steam directly to the turbine.' }
     },
     examples: {
-      'pp-st-rankine': {
-        prompt: 'Rankine cycle has h1 = 3200, h2 = 2300, h3 = 200, h4 = 208 kJ/kg. Find net work and thermal efficiency.',
-        given: [['Wt', '900 kJ/kg'], ['Wp', '8 kJ/kg'], ['QA', '2992 kJ/kg']],
-        steps: [String.raw`W_{\text{net}} = 900 - 8 = 892\text{ kJ/kg},\qquad e = \frac{892}{2992} = 29.81\%`],
-        results: [{ label: 'W_net / e', text: '892 kJ/kg / 29.81%' }]
-      },
-      'pp-st-reheat': {
-        prompt: 'Reheat cycle has h1 = 3400, h2 = 2900, h3 = 3450, h4 = 2450 kJ/kg. Find total turbine work per kg.',
-        given: [['HP drop', '500 kJ/kg'], ['LP drop', '1000 kJ/kg']],
-        steps: [String.raw`w_t = (3400 - 2900) + (3450 - 2450) = 1500\text{ kJ/kg}`],
-        results: [{ label: 'Total w_t', text: '1500 kJ/kg' }]
-      },
-      'pp-st-regen': {
-        prompt: 'Open feedwater heater receives bleed steam h2 = 2800 and condensate h5 = 200, exiting at h6 = 650 kJ/kg. Find bleed fraction m1/m.',
-        given: [['h2', '2800'], ['h5', '200'], ['h6', '650']],
-        steps: [String.raw`\frac{m_1}{m} = \frac{650 - 200}{2800 - 200} = \frac{450}{2600} = 0.1731 = 17.31\%`],
-        results: [{ label: 'Bleed m1/m', text: '17.31%' }]
-      },
-      'pp-st-reheat-regen': {
-        prompt: 'With 20% bleed (m1/m = 0.20), h1 − h2 = 400, h2 − h3 = 200, h4 − h5 = 900 kJ/kg. Find turbine work per kg.',
-        given: [['m1/m', '0.20'], ['1 − m1/m', '0.80']],
-        steps: [String.raw`w_t = 1(400) + 0.80(200 + 900) = 400 + 880 = 1280\text{ kJ/kg}`],
-        results: [{ label: 'Turbine w_t', text: '1280 kJ/kg' }]
-      },
-      'pp-st-turbine': {
-        prompt: 'Steam cycle develops W_net = 900 kJ/kg. Find its steam rate SR in kg/kWh.',
-        given: [['W_net', '900 kJ/kg']],
-        steps: [String.raw`SR = \frac{3600}{900} = 4.0\text{ kg/kWh}`],
-        results: [{ label: 'Steam Rate SR', text: '4.0 kg/kWh' }]
-      },
-      'pp-st-engine': {
-        prompt: 'Steam engine uses 200 kg/h at no load and 2200 kg/h at full load. Find steam flow at 60% load.',
-        given: [['m_sNL', '200 kg/h'], ['m_sFL', '2200 kg/h'], ['%load', '0.60']],
-        steps: [String.raw`m_s = (2200 - 200)(0.60) + 200 = 1400\text{ kg/h}`],
-        results: [{ label: 'm_s at 60%', text: '1400 kg/h' }]
-      },
-      'pp-st-condenser': {
-        prompt: 'Barometer is 101.3 kPa, condenser pressure is 12 kPa, and saturation pressure at exhaust temp is 9 kPa. Find vacuum eff.',
-        given: [['P_atm', '101.3 kPa'], ['P_total', '12 kPa'], ['P_sat', '9 kPa']],
-        steps: [String.raw`e_v = \frac{101.3 - 12}{101.3 - 9} = \frac{89.3}{92.3} = 96.75\%`],
-        results: [{ label: 'Vacuum eff. e_v', text: '96.75%' }]
-      },
-      'pp-st-boiler-hp': {
-        prompt: 'Boiler generates 5000 kg/h of steam with (hs − hf) = 2700 kJ/kg. Find FE and developed boiler hp (DBH).',
-        given: [['m_s', '5000 kg/h'], ['hs − hf', '2700 kJ/kg']],
-        steps: [String.raw`FE = \frac{2700}{2257} = 1.196,\qquad DBH = \frac{5000(2700)}{35,322} = 382.2\text{ Bo.hp}`],
-        results: [{ label: 'FE / DBH', text: '1.196 / 382.2 Bo.hp' }]
-      },
-      'pp-st-boiler-eff': {
-        prompt: 'Boiler makes 10 kg/s steam (Δh = 2600 kJ/kg) burning 0.75 kg/s fuel (Qh = 42,000 kJ/kg). Find boiler eff. e_b.',
-        given: [['m_s Δh', '26,000 kW'], ['m_f Qh', '31,500 kW']],
-        steps: [String.raw`e_b = \frac{26,000}{31,500} = 82.54\%`],
-        results: [{ label: 'Boiler eff. e_b', text: '82.54%' }]
-      },
-      'pp-geo-flash': {
-        prompt: 'Wellhead brine at h1 = 1000 kJ/kg flashes to separator pressure where hf2 = 600, hfg2 = 2000 kJ/kg (mg = 50 kg/s). Find x2 and ms.',
-        given: [['h2 = h1', '1000 kJ/kg'], ['hf2', '600'], ['hfg2', '2000']],
-        steps: [String.raw`x_2 = \frac{1000 - 600}{2000} = 0.20,\qquad m_s = 0.20(50) = 10\text{ kg/s}`],
-        results: [{ label: 'x2 / ms', text: '20% / 10 kg/s' }]
-      },
-      'pp-geo-power': {
-        prompt: 'Separated steam (10 kg/s) expands across Δh = 600 kJ/kg with et = 80%, egen = 95%. Find W_gen.',
-        given: [['m_s', '10 kg/s'], ['h3 − h4', '600 kJ/kg'], ['et, egen', '0.80, 0.95']],
-        steps: [String.raw`W_{\text{gen}} = 10(600)(0.80)(0.95) = 4,560\text{ kW} = 4.56\text{ MW}`],
-        results: [{ label: 'W_gen', text: '4.56 MW' }]
-      },
-      'pp-geo-types': {
-        prompt: 'Double-flash plant has mg = 50 kg/s, first flash ms1 = 10 kg/s, and second flash quality x2\' = 0.10. Find LP steam ms2.',
-        given: [['mg − ms1', '40 kg/s'], ["x2'", '0.10']],
-        steps: [String.raw`m_{s2} = 0.10(50 - 10) = 4.0\text{ kg/s}`],
-        results: [{ label: 'LP steam ms2', text: '4.0 kg/s' }]
-      },
-      'pp-nuc-defect': {
-        prompt: 'A nuclear reaction converts mass defect Δm = 0.001 kg into energy. Find ΔE in Joules.',
-        given: [['Δm', '0.001 kg'], ['c', '3 × 10⁸ m/s']],
-        steps: [String.raw`\Delta E = (0.001)(3 \times 10^8)^2 = 9.0 \times 10^{13}\text{ J}`],
-        results: [{ label: 'Energy ΔE', text: '9.0 × 10¹³ J' }]
-      },
-      'pp-nuc-particle': {
-        prompt: 'Find Lorentz factor γ for a particle moving at v = 0.6c.',
-        given: [['v/c', '0.6']],
-        steps: [String.raw`\gamma = \frac{1}{\sqrt{1 - 0.6^2}} = \frac{1}{\sqrt{0.64}} = 1.25`],
-        results: [{ label: 'Lorentz γ', text: '1.25' }]
-      },
-      'pp-nuc-u235': {
-        prompt: 'Compute atoms n_a and energy E_r released by complete fission of 1 g of U-235.',
-        given: [['NA', '6.02 × 10²³'], ['AW', '235 g/mol']],
-        steps: [
-          String.raw`n_a = \frac{6.02 \times 10^{23}}{235} = 2.562 \times 10^{21}\text{ atoms}`,
-          String.raw`E_r = \frac{2.562 \times 10^{21}}{2.68 \times 10^{15}} = 9.56 \times 10^5\text{ W}\cdot\text{day} = 0.956\text{ MW}\cdot\text{day}`
-        ],
-        results: [{ label: 'Energy E_r', text: '0.956 MW-day/g' }]
-      }
+      'pp-st-rankine-qa': { prompt: 'Boiler heats 10 kg/s steam from h4 = 208 to h1 = 3200 kJ/kg. Find Q_A.', given: [['m', '10 kg/s'], ['h1 − h4', '2992 kJ/kg']], steps: [String.raw`Q_A = 10(3200 - 208) = 29,920\text{ kW}`], results: [{ label: 'Q_A', text: '29.92 MW' }] },
+      'pp-st-rankine-wt': { prompt: 'Turbine expands 10 kg/s steam from h1 = 3200 to h2 = 2300 kJ/kg. Find W_t.', given: [['m', '10 kg/s'], ['h1 − h2', '900 kJ/kg']], steps: [String.raw`W_t = 10(3200 - 2300) = 9,000\text{ kW}`], results: [{ label: 'W_t', text: '9.0 MW' }] },
+      'pp-st-rankine-qr': { prompt: 'Condenser cools 10 kg/s exhaust from h2 = 2300 to h3 = 200 kJ/kg. Find Q_R.', given: [['m', '10 kg/s'], ['h2 − h3', '2100 kJ/kg']], steps: [String.raw`Q_R = 10(2300 - 200) = 21,000\text{ kW}`], results: [{ label: 'Q_R', text: '21.0 MW' }] },
+      'pp-st-rankine-wp': { prompt: 'Pump lifts 10 kg/s water (vf3 = 0.001 m³/kg) from 10 kPa to 8010 kPa. Find W_p.', given: [['m vf3', '0.01'], ['ΔP', '8000 kPa']], steps: [String.raw`W_p = 10(0.001)(8010 - 10) = 80\text{ kW}`], results: [{ label: 'W_p', text: '80 kW' }] },
+      'pp-st-reheat-qa': { prompt: 'Reheat cycle (1 kg/s) has h1 − h6 = 3100 and h3 − h2 = 550 kJ/kg. Find Q_A.', given: [['Boiler', '3100'], ['Reheat', '550']], steps: [String.raw`Q_A = 3100 + 550 = 3,650\text{ kJ/kg}`], results: [{ label: 'Q_A', text: '3,650 kJ/kg' }] },
+      'pp-st-reheat-wt': { prompt: 'Reheat cycle has h1 = 3400, h2 = 2900, h3 = 3450, h4 = 2450 kJ/kg. Find w_t.', given: [['HP drop', '500'], ['LP drop', '1000']], steps: [String.raw`w_t = (3400 - 2900) + (3450 - 2450) = 1,500\text{ kJ/kg}`], results: [{ label: 'w_t', text: '1,500 kJ/kg' }] },
+      'pp-st-regen-m1': { prompt: 'OFWH receives bleed h2 = 2800 and condensate h5 = 200, exiting at h6 = 650 (m = 10 kg/s). Find m1.', given: [['h6 − h5', '450'], ['h2 − h5', '2600']], steps: [String.raw`m_1 = \frac{10(650 - 200)}{2800 - 200} = 1.73\text{ kg/s}`], results: [{ label: 'Bleed m1', text: '1.73 kg/s' }] },
+      'pp-st-regen-wt': { prompt: 'With m = 10 kg/s, m1 = 2 kg/s, h1 − h2 = 400 and h2 − h3 = 700 kJ/kg. Find W_t.', given: [['m', '10'], ['m − m1', '8']], steps: [String.raw`W_t = 10(400) + 8(700) = 9,600\text{ kW}`], results: [{ label: 'W_t', text: '9.6 MW' }] },
+      'pp-st-rhreg-qa': { prompt: 'With m = 10, m1 = 2 kg/s, h1 − h9 = 2800 and h4 − h3 = 500 kJ/kg. Find Q_A.', given: [['m', '10'], ['m − m1', '8']], steps: [String.raw`Q_A = 10(2800) + 8(500) = 32,000\text{ kW}`], results: [{ label: 'Q_A', text: '32.0 MW' }] },
+      'pp-st-rhreg-wt': { prompt: 'With 20% bleed (m1/m = 0.20), h1 − h2 = 400, h2 − h3 = 200, h4 − h5 = 900. Find w_t.', given: [['1 − m1/m', '0.80']], steps: [String.raw`w_t = 400 + 0.80(200 + 900) = 1,280\text{ kJ/kg}`], results: [{ label: 'w_t', text: '1,280 kJ/kg' }] },
+      'pp-st-eff': { prompt: 'Steam cycle has W_t = 900, W_p = 8, Q_A = 2992 kJ/kg. Find thermal efficiency e.', given: [['W_net', '892 kJ/kg'], ['Q_A', '2992']], steps: [String.raw`e = \frac{900 - 8}{2992} = 29.81\%`], results: [{ label: 'Efficiency e', text: '29.81%' }] },
+      'pp-st-sr': { prompt: 'Steam cycle produces W_net = 900 kJ/kg. Find steam rate SR.', given: [['W_net', '900 kJ/kg']], steps: [String.raw`SR = \frac{3600}{900} = 4.0\text{ kg/kWh}`], results: [{ label: 'SR', text: '4.0 kg/kWh' }] },
+      'pp-st-ert': { prompt: 'Steam expands ideally from h1 = 3200 to h2 = 2300 kJ/kg with hf2 = 200 kJ/kg. Find e_rt.', given: [['h1 − h2', '900'], ['h1 − hf2', '3000']], steps: [String.raw`e_{rt} = \frac{3200 - 2300}{3200 - 200} = 30.0\%`], results: [{ label: 'e_rt', text: '30.0%' }] },
+      'pp-st-etc': { prompt: 'Same steam (e_rt = 30%) drives turbine (et = 85%) and generator (eg = 96%). Find e_tc.', given: [['e_rt', '0.30'], ['et, eg', '0.85, 0.96']], steps: [String.raw`e_{tc} = 0.30(0.85)(0.96) = 24.48\%`], results: [{ label: 'e_tc', text: '24.48%' }] },
+      'pp-st-eng-vd': { prompt: 'Double-acting steam engine has D = 0.3 m, d = 0.05 m, L = 0.4 m at 5 rev/s. Find V_D.', given: [['2D² − d²', '0.1775'], ['LN', '2.0']], steps: [String.raw`V_D = \frac{\pi}{4}(0.4)(5)(0.1775) = 0.279\text{ m}^3/\text{s}`], results: [{ label: 'V_D', text: '0.279 m³/s' }] },
+      'pp-st-willan': { prompt: 'Engine uses 200 kg/h at no load and 2200 kg/h at full load. Find m_s at 60% load.', given: [['m_sNL', '200'], ['m_sFL', '2200'], ['%load', '0.60']], steps: [String.raw`m_s = (2200 - 200)(0.60) + 200 = 1,400\text{ kg/h}`], results: [{ label: 'm_s', text: '1,400 kg/h' }] },
+      'pp-st-cond-bal': { prompt: 'Condense 10 kg/s steam (Δh = 2093.5 kJ/kg, HEF = 1) with cooling water Δt = 10 °C. Find m_w.', given: [['m_s Δh', '20,935 kW'], ['Cpw Δt', '41.87']], steps: [String.raw`m_w = \frac{10(2093.5)}{4.187(10)} = 500\text{ kg/s}`], results: [{ label: 'Water m_w', text: '500 kg/s' }] },
+      'pp-st-vac-eff': { prompt: 'P_atm = 101.3 kPa, P_total = 12 kPa, P_sat = 9 kPa. Find condenser vacuum eff. e_v.', given: [['Actual vac', '89.3'], ['Ideal vac', '92.3']], steps: [String.raw`e_v = \frac{101.3 - 12}{101.3 - 9} = 96.75\%`], results: [{ label: 'e_v', text: '96.75%' }] },
+      'pp-st-fwh-y': { prompt: 'Open heater mixes steam hA = 2800 with feedwater hB = 200 to exit at hC = 650 kJ/kg. Find y.', given: [['hC − hB', '450'], ['hA − hB', '2600']], steps: [String.raw`y = \frac{650 - 200}{2800 - 200} = 0.1731 = 17.31\%`], results: [{ label: 'Bleed y', text: '17.31%' }] },
+      'pp-st-ttd': { prompt: 'Closed heater steam condenses at 180 °C and feedwater leaves at 174 °C. Find TTD.', given: [['T_sat', '180 °C'], ['T_fw,out', '174 °C']], steps: [String.raw`TTD = 180 - 174 = 6^\circ\text{C}`], results: [{ label: 'TTD', text: '6 °C' }] },
+      'pp-st-dbh': { prompt: 'Boiler produces 5000 kg/h steam with hs − hf = 2700 kJ/kg. Find DBH.', given: [['m_s', '5000 kg/h'], ['Δh', '2700 kJ/kg']], steps: [String.raw`DBH = \frac{5000(2700)}{35,322} = 382.2\text{ Bo.hp}`], results: [{ label: 'DBH', text: '382.2 Bo.hp' }] },
+      'pp-st-fe': { prompt: 'Boiler raises feedwater enthalpy by hs − hf = 2700 kJ/kg. Find Factor of Evaporation.', given: [['hs − hf', '2700 kJ/kg']], steps: [String.raw`FE = \frac{2700}{2257} = 1.196`], results: [{ label: 'FE', text: '1.196' }] },
+      'pp-st-pr': { prompt: 'Boiler develops 382.2 Bo.hp on a 250 Bo.hp rated unit. Find Percent Rating PR.', given: [['DBH', '382.2'], ['RBH', '250']], steps: [String.raw`PR = \frac{382.2}{250}\times 100\% = 152.9\%`], results: [{ label: 'PR', text: '152.9%' }] },
+      'pp-st-ese': { prompt: 'Boiler evaporates 12 kg steam per kg fuel (ASE = 12) with FE = 1.15. Find ESE.', given: [['ASE', '12'], ['FE', '1.15']], steps: [String.raw`ESE = 12(1.15) = 13.8\text{ kg/kg fuel}`], results: [{ label: 'ESE', text: '13.8 kg/kg' }] },
+      'pp-st-eb': { prompt: 'Boiler makes 10 kg/s steam (Δh = 2600) burning 0.75 kg/s fuel (Qh = 42,000). Find e_b.', given: [['m_s Δh', '26,000'], ['m_f Qh', '31,500']], steps: [String.raw`e_b = \frac{26,000}{31,500} = 82.54\%`], results: [{ label: 'e_b', text: '82.54%' }] },
+      'pp-st-egrate': { prompt: 'Refuse carries 1200 kJ/kg fuel of unburned carbon out of Qh = 30,000 kJ/kg. Find grate eff.', given: [['mc Qc / mf', '1200'], ['Qh', '30,000']], steps: [String.raw`e_g = 1 - \frac{1200}{30,000} = 96.0\%`], results: [{ label: 'Grate eff. e_g', text: '96.0%' }] },
+      'pp-st-cr': { prompt: 'Water-tube risers leave at steam quality x = 0.125 (12.5%). Find circulation ratio CR.', given: [['x', '0.125']], steps: [String.raw`CR = \frac{1}{0.125} = 8`], results: [{ label: 'CR', text: '8' }] },
+      'pp-st-blowdown': { prompt: 'Boiler produces 18 kg/s steam with 2 kg/s continuous blowdown. Find feedwater m_fw.', given: [['m_s', '18 kg/s'], ['m_bd', '2 kg/s']], steps: [String.raw`m_{fw} = 18 + 2 = 20\text{ kg/s}`], results: [{ label: 'm_fw', text: '20 kg/s' }] },
+      'pp-geo-x2': { prompt: 'Brine at h1 = h2 = 1000 kJ/kg flashes to hf2 = 600, hfg2 = 2000 kJ/kg. Find x2.', given: [['h2 − hf2', '400'], ['hfg2', '2000']], steps: [String.raw`x_2 = \frac{1000 - 600}{2000} = 0.20 = 20\%`], results: [{ label: 'Quality x2', text: '20%' }] },
+      'pp-geo-ms': { prompt: 'Well delivers mg = 50 kg/s geofluid with flash quality x2 = 0.20. Find turbine steam ms.', given: [['x2', '0.20'], ['mg', '50 kg/s']], steps: [String.raw`m_s = 0.20(50) = 10\text{ kg/s}`], results: [{ label: 'Steam m_s', text: '10 kg/s' }] },
+      'pp-geo-x4': { prompt: 'Steam enters turbine at s3 = 6.6 kJ/kg·K; condenser has sf4 = 0.6, sfg4 = 7.5. Find x4.', given: [['s3 − sf4', '6.0'], ['sfg4', '7.5']], steps: [String.raw`x_4 = \frac{6.6 - 0.6}{7.5} = 0.80 = 80\%`], results: [{ label: 'Exhaust x4', text: '80%' }] },
+      'pp-geo-wgen': { prompt: 'Steam (10 kg/s) expands across Δh = 600 kJ/kg with et = 80%, egen = 95%. Find W_gen.', given: [['ms Δh', '6000 kW'], ['et, egen', '0.80, 0.95']], steps: [String.raw`W_{\text{gen}} = 10(600)(0.80)(0.95) = 4,560\text{ kW} = 4.56\text{ MW}`], results: [{ label: 'W_gen', text: '4.56 MW' }] },
+      'pp-geo-eo': { prompt: 'Plant outputs W_gen = 4560 kW from mg = 50 kg/s brine at h1 = 1000 kJ/kg. Find e_o.', given: [['W_gen', '4560 kW'], ['mg h1', '50,000 kW']], steps: [String.raw`e_o = \frac{4560}{50(1000)} = 9.12\%`], results: [{ label: 'Overall e_o', text: '9.12%' }] },
+      'pp-geo-wells': { prompt: 'Plant requires mg = 240 kg/s geofluid and each well yields md = 40 kg/s. Find well count n.', given: [['mg', '240'], ['md', '40']], steps: [String.raw`n = \frac{240}{40} = 6\text{ wells}`], results: [{ label: 'Wells n', text: '6 wells' }] },
+      'pp-geo-double': { prompt: 'Double-flash plant has mg = 50, first flash ms1 = 10 kg/s, second flash x2\' = 0.10. Find ms2.', given: [['mg − ms1', '40 kg/s'], ["x2'", '0.10']], steps: [String.raw`m_{s2} = 0.10(50 - 10) = 4.0\text{ kg/s}`], results: [{ label: 'LP steam ms2', text: '4.0 kg/s' }] },
+      'pp-geo-binary': { prompt: 'Brine (40 kg/s) drops Δh = 200 kJ/kg to heat organic fluid (Δh_wf = 400 kJ/kg). Find m_wf.', given: [['mg Δh', '8000 kW'], ['Δh_wf', '400']], steps: [String.raw`m_{wf} = \frac{40(200)}{400} = 20\text{ kg/s}`], results: [{ label: 'm_wf', text: '20 kg/s' }] },
+      'pp-nuc-emc2': { prompt: 'Nuclear reaction converts Δm = 0.001 kg into energy. Find ΔE in Joules.', given: [['Δm', '0.001 kg'], ['c', '3 × 10⁸ m/s']], steps: [String.raw`\Delta E = (0.001)(3 \times 10^8)^2 = 9.0 \times 10^{13}\text{ J}`], results: [{ label: 'Energy ΔE', text: '9.0 × 10¹³ J' }] },
+      'pp-nuc-defect': { prompt: 'He-4 (Z = 2, A = 4) has M = 4.0026 amu (mH = 1.0078, mn = 1.0087). Find Δm.', given: [['2mH + 2mn', '4.0330 amu'], ['M', '4.0026 amu']], steps: [String.raw`\Delta m = 2(1.0078) + 2(1.0087) - 4.0026 = 0.0304\text{ amu}`], results: [{ label: 'Defect Δm', text: '0.0304 amu' }] },
+      'pp-nuc-ke-rel': { prompt: 'Particle with rest energy mc² = 0.511 MeV moves at γ = 1.25. Find relativistic KE.', given: [['mc²', '0.511 MeV'], ['γ − 1', '0.25']], steps: [String.raw`KE = 0.511(1.25 - 1) = 0.128\text{ MeV}`], results: [{ label: 'KE', text: '0.128 MeV' }] },
+      'pp-nuc-lorentz': { prompt: 'Find Lorentz factor γ for a particle moving at v = 0.6c.', given: [['v/c', '0.6']], steps: [String.raw`\gamma = \frac{1}{\sqrt{1 - 0.6^2}} = \frac{1}{0.8} = 1.25`], results: [{ label: 'Lorentz γ', text: '1.25' }] },
+      'pp-nuc-en': { prompt: 'Thermal neutron (mn = 1.675 × 10⁻²⁷ kg) moves at v = 2200 m/s. Find E_n.', given: [['mn', '1.675×10⁻²⁷'], ['v', '2200 m/s']], steps: [String.raw`E_n = \frac{1}{2}(1.675 \times 10^{-27})(2200)^2 = 4.05 \times 10^{-21}\text{ J}`], results: [{ label: 'E_n', text: '4.05 × 10⁻²¹ J' }] },
+      'pp-nuc-photon': { prompt: 'Find energy of a photon with frequency f = 10²⁰ Hz (h = 6.625 × 10⁻³⁴ J·s).', given: [['h', '6.625×10⁻³⁴'], ['f', '10²⁰ Hz']], steps: [String.raw`E_p = (6.625 \times 10^{-34})(10^{20}) = 6.625 \times 10^{-14}\text{ J}`], results: [{ label: 'E_p', text: '6.625 × 10⁻¹⁴ J' }] },
+      'pp-nuc-na': { prompt: 'Find number of U-235 atoms in 1 gram (NA = 6.02 × 10²³, AW = 235).', given: [['NA', '6.02×10²³'], ['AW', '235']], steps: [String.raw`n_a = \frac{6.02 \times 10^{23}}{235} = 2.562 \times 10^{21}\text{ atoms/g}`], results: [{ label: 'Atoms n_a', text: '2.562 × 10²¹ /g' }] },
+      'pp-nuc-er': { prompt: 'Complete fission of 1 g U-235 (2.562 × 10²¹ atoms). Find thermal energy E_r in MW-days.', given: [['n_a', '2.562×10²¹']], steps: [String.raw`E_r = \frac{2.562 \times 10^{21}}{2.68 \times 10^{15}} = 9.56 \times 10^5\text{ W}\cdot\text{day} = 0.956\text{ MW}\cdot\text{day}`], results: [{ label: 'Energy E_r', text: '0.956 MW-day/g' }] }
     },
     drills: {
-      'pp-st-rankine': { prompt: String.raw`\text{Incompressible pump work:}\quad W_p \approx m v_{f3}(\boxed{?})`, answer: String.raw`P_4 - P_3`, distractors: [String.raw`P_3 - P_4`, String.raw`T_4 - T_3`, String.raw`h_1 - h_2`] },
-      'pp-st-reheat': { prompt: String.raw`\text{Reheat Rankine total heat:}\quad Q_A = m(h_1 - h_6) + \boxed{?}`, answer: String.raw`m(h_3 - h_2)`, distractors: [String.raw`m(h_4 - h_5)`, String.raw`m(h_1 - h_2)`, String.raw`m(h_6 - h_5)`] },
-      'pp-st-regen': { prompt: String.raw`\text{Open heater bleed mass:}\quad m_1 = m\frac{h_6 - h_5}{\boxed{?}}`, answer: String.raw`h_2 - h_5`, distractors: [String.raw`h_1 - h_7`, String.raw`h_2 - h_6`, String.raw`h_3 - h_4`] },
-      'pp-st-reheat-regen': { prompt: String.raw`\text{Reheat-regen condenser rejection:}\quad Q_R = (\boxed{?})(h_5 - h_6)`, answer: String.raw`m - m_1`, distractors: [String.raw`m`, String.raw`m_1`, String.raw`m + m_1`] },
-      'pp-st-turbine': { prompt: String.raw`\text{Steam rate (kg/kWh):}\quad SR = \frac{\boxed{?}}{W_{\text{net}}}`, answer: String.raw`3600`, distractors: [String.raw`2257`, String.raw`35,322`, String.raw`1000`] },
-      'pp-st-engine': { prompt: String.raw`\text{Double-acting cylinder with rod:}\quad V_D = \frac{\pi}{4}LN(\boxed{?})`, answer: String.raw`2D^2 - d^2`, distractors: [String.raw`2D^2 + d^2`, String.raw`D^2 - d^2`, String.raw`2(D - d)^2`] },
-      'pp-st-condenser': { prompt: String.raw`\text{Condenser vacuum efficiency:}\quad e_v = \frac{P_{\text{atm}} - P_{\text{total}}}{\boxed{?}}`, answer: String.raw`P_{\text{atm}} - P_{\text{sat}}`, distractors: [String.raw`P_{\text{atm}}`, String.raw`P_{\text{total}} - P_{\text{sat}}`, String.raw`P_{\text{sat}}`] },
-      'pp-st-boiler-hp': { prompt: String.raw`\text{Factor of evaporation:}\quad FE = \frac{h_s - h_f}{\boxed{?}}`, answer: String.raw`2257`, distractors: [String.raw`35,322`, String.raw`3600`, String.raw`4.187`] },
-      'pp-st-boiler-eff': { prompt: String.raw`\text{Boiler circulation ratio:}\quad CR = \frac{m_w}{m_s} = \boxed{?}`, answer: String.raw`\frac{1}{x}`, distractors: [String.raw`x`, String.raw`1 - x`, String.raw`x^2`] },
-      'pp-geo-flash': { prompt: String.raw`\text{Geothermal flash valve process:}\quad h_1 = \boxed{?}`, answer: String.raw`h_2`, distractors: [String.raw`h_3`, String.raw`h_{f2}`, String.raw`0`] },
-      'pp-geo-power': { prompt: String.raw`\text{Overall geothermal efficiency:}\quad e_o = \frac{W_{\text{gen}}}{\boxed{?}}`, answer: String.raw`m_g h_1`, distractors: [String.raw`m_s h_3`, String.raw`m_s(h_3 - h_4)`, String.raw`Q_R`] },
-      'pp-geo-types': { prompt: String.raw`\text{Double-flash LP steam:}\quad m_{s2} = x_{2'}(\boxed{?})`, answer: String.raw`m_g - m_{s1}`, distractors: [String.raw`m_g`, String.raw`m_{s1}`, String.raw`m_g + m_{s1}`] },
-      'pp-nuc-defect': { prompt: String.raw`\text{Nuclear mass defect:}\quad \Delta m = Z m_H + (\boxed{?})m_n - M`, answer: String.raw`A - Z`, distractors: [String.raw`A + Z`, String.raw`Z - A`, String.raw`A`] },
-      'pp-nuc-particle': { prompt: String.raw`\text{Photon energy:}\quad E_p = \frac{hc}{\boxed{?}} = hf`, answer: String.raw`\lambda`, distractors: [String.raw`f`, String.raw`v`, String.raw`\gamma`] },
-      'pp-nuc-u235': { prompt: String.raw`\text{Fissions per W}\cdot\text{day of U-235:}\quad E_r = \frac{n_a}{\boxed{?}}`, answer: String.raw`2.68 \times 10^{15}`, distractors: [String.raw`6.02 \times 10^{23}`, String.raw`3 \times 10^8`, String.raw`6.625 \times 10^{-34}`] }
+      'pp-st-rankine-qa': { prompt: String.raw`\text{Simple Rankine boiler heat:}\quad Q_A = m(\boxed{?})`, answer: String.raw`h_1 - h_4`, distractors: [String.raw`h_1 - h_2`, String.raw`h_2 - h_3`, String.raw`h_4 - h_3`] },
+      'pp-st-rankine-wt': { prompt: String.raw`\text{Simple Rankine turbine work:}\quad W_t = m(\boxed{?})`, answer: String.raw`h_1 - h_2`, distractors: [String.raw`h_1 - h_4`, String.raw`h_2 - h_3`, String.raw`h_4 - h_3`] },
+      'pp-st-rankine-qr': { prompt: String.raw`\text{Simple Rankine condenser heat:}\quad Q_R = m(\boxed{?})`, answer: String.raw`h_2 - h_3`, distractors: [String.raw`h_1 - h_4`, String.raw`h_1 - h_2`, String.raw`h_4 - h_3`] },
+      'pp-st-rankine-wp': { prompt: String.raw`W_p \approx m v_{f3}(\boxed{?})`, answer: String.raw`P_4 - P_3`, distractors: [String.raw`P_3 - P_4`, String.raw`T_4 - T_3`, String.raw`h_1 - h_2`] },
+      'pp-st-reheat-qa': { prompt: String.raw`Q_A = m(h_1 - h_6) + \boxed{?}`, answer: String.raw`m(h_3 - h_2)`, distractors: [String.raw`m(h_4 - h_5)`, String.raw`m(h_1 - h_2)`, String.raw`m(h_6 - h_5)`] },
+      'pp-st-reheat-wt': { prompt: String.raw`W_t = m(h_1 - h_2) + \boxed{?}`, answer: String.raw`m(h_3 - h_4)`, distractors: [String.raw`m(h_3 - h_2)`, String.raw`m(h_4 - h_5)`, String.raw`m(h_1 - h_6)`] },
+      'pp-st-regen-m1': { prompt: String.raw`m_1 = m\frac{h_6 - h_5}{\boxed{?}}`, answer: String.raw`h_2 - h_5`, distractors: [String.raw`h_1 - h_7`, String.raw`h_2 - h_6`, String.raw`h_3 - h_4`] },
+      'pp-st-regen-wt': { prompt: String.raw`W_t = m(h_1 - h_2) + (\boxed{?})(h_2 - h_3)`, answer: String.raw`m - m_1`, distractors: [String.raw`m`, String.raw`m_1`, String.raw`m + m_1`] },
+      'pp-st-rhreg-qa': { prompt: String.raw`Q_A = m(h_1 - h_9) + (\boxed{?})(h_4 - h_3)`, answer: String.raw`m - m_1`, distractors: [String.raw`m`, String.raw`m_1`, String.raw`m + m_1`] },
+      'pp-st-rhreg-wt': { prompt: String.raw`W_t = m(h_1 - h_2) + (m - m_1)(\boxed{?})`, answer: String.raw`h_2 - h_3 + h_4 - h_5`, distractors: [String.raw`h_1 - h_9`, String.raw`h_5 - h_6`, String.raw`h_4 - h_3`] },
+      'pp-st-eff': { prompt: String.raw`e = \frac{W_t - \boxed{?}}{Q_A}`, answer: String.raw`W_p`, distractors: [String.raw`Q_R`, String.raw`W_c`, String.raw`0`] },
+      'pp-st-sr': { prompt: String.raw`SR = \frac{\boxed{?}}{W_{\text{net}}}`, answer: String.raw`3600`, distractors: [String.raw`2257`, String.raw`35,322`, String.raw`1000`] },
+      'pp-st-ert': { prompt: String.raw`e_{rt} = \frac{h_1 - h_2}{\boxed{?}}`, answer: String.raw`h_1 - h_{f2}`, distractors: [String.raw`h_1 - h_2`, String.raw`h_2 - h_{f2}`, String.raw`h_1`] },
+      'pp-st-etc': { prompt: String.raw`e_{tc} = \frac{(h_1 - h_2)\,\boxed{?}}{h_1 - h_{f2}}`, answer: String.raw`e_t e_g`, distractors: [String.raw`e_t / e_g`, String.raw`e_p`, String.raw`1`] },
+      'pp-st-eng-vd': { prompt: String.raw`V_D = \frac{\pi}{4}LN(\boxed{?})`, answer: String.raw`2D^2 - d^2`, distractors: [String.raw`2D^2 + d^2`, String.raw`D^2 - d^2`, String.raw`2(D - d)^2`] },
+      'pp-st-willan': { prompt: String.raw`m_s = (m_{sFL} - m_{sNL})(\%\text{load}) + \boxed{?}`, answer: String.raw`m_{sNL}`, distractors: [String.raw`m_{sFL}`, String.raw`0`, String.raw`SR`] },
+      'pp-st-cond-bal': { prompt: String.raw`m_w C_{pw}(t_2 - t_1) = m_s(\boxed{?})(HEF)`, answer: String.raw`h_2 - h_{f2}`, distractors: [String.raw`h_1 - h_2`, String.raw`h_1 - h_{f2}`, String.raw`h_{f2}`] },
+      'pp-st-vac-eff': { prompt: String.raw`e_v = \frac{P_{\text{atm}} - P_{\text{total}}}{\boxed{?}}`, answer: String.raw`P_{\text{atm}} - P_{\text{sat}}`, distractors: [String.raw`P_{\text{atm}}`, String.raw`P_{\text{total}} - P_{\text{sat}}`, String.raw`P_{\text{sat}}`] },
+      'pp-st-fwh-y': { prompt: String.raw`y = \frac{h_C - h_B}{\boxed{?}}`, answer: String.raw`h_A - h_B`, distractors: [String.raw`h_A - h_C`, String.raw`h_B - h_C`, String.raw`h_A`] },
+      'pp-st-ttd': { prompt: String.raw`TTD = T_{\text{steam,sat}} - \boxed{?}`, answer: String.raw`T_{fw,\text{out}}`, distractors: [String.raw`T_{fw,\text{in}}`, String.raw`T_{\text{cond}}`, String.raw`T_1`] },
+      'pp-st-dbh': { prompt: String.raw`DBH = \frac{m_s(h_s - h_f)}{\boxed{?}}`, answer: String.raw`35,322`, distractors: [String.raw`2257`, String.raw`3600`, String.raw`15.65`] },
+      'pp-st-fe': { prompt: String.raw`FE = \frac{h_s - h_f}{\boxed{?}}`, answer: String.raw`2257`, distractors: [String.raw`35,322`, String.raw`3600`, String.raw`4.187`] },
+      'pp-st-pr': { prompt: String.raw`PR = \frac{DBH}{\boxed{?}}\times 100\%`, answer: String.raw`RBH`, distractors: [String.raw`FE`, String.raw`HS`, String.raw`EE`] },
+      'pp-st-ese': { prompt: String.raw`ESE = \left(\frac{m_s}{m_f}\right)\boxed{?}`, answer: String.raw`FE`, distractors: [String.raw`PR`, String.raw`CR`, String.raw`e_b`] },
+      'pp-st-eb': { prompt: String.raw`e_b = \frac{m_s(h_s - h_f)}{\boxed{?}}`, answer: String.raw`m_f Q_h`, distractors: [String.raw`m_s h_s`, String.raw`35,322`, String.raw`W_t`] },
+      'pp-st-egrate': { prompt: String.raw`e_g = 1 - \frac{\boxed{?}}{m_f Q_h}`, answer: String.raw`m_c Q_c`, distractors: [String.raw`Q_{\text{aux}}`, String.raw`m_s h_f`, String.raw`m_{bd}`] },
+      'pp-st-cr': { prompt: String.raw`CR = \frac{m_w}{m_s} = \boxed{?}`, answer: String.raw`\frac{1}{x}`, distractors: [String.raw`x`, String.raw`1 - x`, String.raw`x^2`] },
+      'pp-st-blowdown': { prompt: String.raw`m_{fw} = m_s + \boxed{?}`, answer: String.raw`m_{bd}`, distractors: [String.raw`m_f`, String.raw`m_w`, String.raw`m_c`] },
+      'pp-geo-x2': { prompt: String.raw`x_2 = \frac{h_2 - h_{f2}}{\boxed{?}}`, answer: String.raw`h_{fg2}`, distractors: [String.raw`h_{g2}`, String.raw`h_1`, String.raw`s_{fg2}`] },
+      'pp-geo-ms': { prompt: String.raw`m_s = \boxed{?}\,m_g`, answer: String.raw`x_2`, distractors: [String.raw`1 - x_2`, String.raw`x_4`, String.raw`e_t`] },
+      'pp-geo-x4': { prompt: String.raw`x_4 = \frac{s_3 - s_{f4}}{\boxed{?}}`, answer: String.raw`s_{fg4}`, distractors: [String.raw`h_{fg4}`, String.raw`s_{g4}`, String.raw`s_3`] },
+      'pp-geo-wgen': { prompt: String.raw`W_{\text{gen}} = m_s(h_3 - h_4)\,\boxed{?}`, answer: String.raw`e_t e_{\text{gen}}`, distractors: [String.raw`e_o`, String.raw`x_2`, String.raw`C_{pw}`] },
+      'pp-geo-eo': { prompt: String.raw`e_o = \frac{W_{\text{gen}}}{\boxed{?}}`, answer: String.raw`m_g h_1`, distractors: [String.raw`m_s h_3`, String.raw`m_s(h_3 - h_4)`, String.raw`Q_R`] },
+      'pp-geo-wells': { prompt: String.raw`n = \frac{m_g}{\boxed{?}}`, answer: String.raw`m_d`, distractors: [String.raw`m_s`, String.raw`m_w`, String.raw`x_2`] },
+      'pp-geo-double': { prompt: String.raw`m_{s2} = x_{2'}(\boxed{?})`, answer: String.raw`m_g - m_{s1}`, distractors: [String.raw`m_g`, String.raw`m_{s1}`, String.raw`m_g + m_{s1}`] },
+      'pp-geo-binary': { prompt: String.raw`m_g(h_{\text{in}} - h_{\text{out}}) = \boxed{?}(h_{wf,\text{out}} - h_{wf,\text{in}})`, answer: String.raw`m_{wf}`, distractors: [String.raw`m_s`, String.raw`m_w`, String.raw`x_2`] },
+      'pp-nuc-emc2': { prompt: String.raw`\Delta E = \Delta m\,\boxed{?}`, answer: String.raw`c^2`, distractors: [String.raw`c`, String.raw`\gamma`, String.raw`hf`] },
+      'pp-nuc-defect': { prompt: String.raw`\Delta m = Z m_H + (\boxed{?})m_n - M`, answer: String.raw`A - Z`, distractors: [String.raw`A + Z`, String.raw`Z - A`, String.raw`A`] },
+      'pp-nuc-ke-rel': { prompt: String.raw`KE = mc^2(\boxed{?})`, answer: String.raw`\gamma - 1`, distractors: [String.raw`\gamma`, String.raw`\gamma + 1`, String.raw`1 - \gamma`] },
+      'pp-nuc-lorentz': { prompt: String.raw`\gamma = \frac{1}{\sqrt{1 - \boxed{?}}}`, answer: String.raw`(v/c)^2`, distractors: [String.raw`v/c`, String.raw`(c/v)^2`, String.raw`v^2`] },
+      'pp-nuc-en': { prompt: String.raw`E_n = \boxed{?}\,m_n v^2`, answer: String.raw`\frac{1}{2}`, distractors: [String.raw`1`, String.raw`2`, String.raw`\gamma - 1`] },
+      'pp-nuc-photon': { prompt: String.raw`E_p = \frac{hc}{\boxed{?}} = hf`, answer: String.raw`\lambda`, distractors: [String.raw`f`, String.raw`v`, String.raw`\gamma`] },
+      'pp-nuc-na': { prompt: String.raw`n_a = 1\text{ g}\left(\frac{\boxed{?}}{\text{Atomic weight}}\right)`, answer: String.raw`N_A`, distractors: [String.raw`c^2`, String.raw`h`, String.raw`Z`] },
+      'pp-nuc-er': { prompt: String.raw`E_r = \frac{n_a}{\boxed{?}}`, answer: String.raw`2.68 \times 10^{15}`, distractors: [String.raw`6.02 \times 10^{23}`, String.raw`3 \times 10^8`, String.raw`6.625 \times 10^{-34}`] }
     },
     diagrams: {
-      'pp-st-rankine': (p, h) => {
+      'pp-st-rankine-qa': (p, h) => {
         const sx = s => 110 + s * 390, sy = t => 330 - t * 245;
         return h.wrap(
           h.axes(110, 330, 80, 520, 48, 355, 's', 'T') +
@@ -496,7 +876,7 @@
           h.pill(285, 76, 'Simple Rankine Cycle (T-s)', { fill: p.surface, border: p.accent, color: p.accent })
         );
       },
-      'pp-st-reheat': (p, h) => {
+      'pp-st-reheat-qa': (p, h) => {
         const sx = s => 110 + s * 390, sy = t => 330 - t * 245;
         return h.wrap(
           h.axes(110, 330, 80, 520, 48, 355, 's', 'T') +
@@ -509,7 +889,7 @@
           h.pill(285, 72, 'Reheat (2→3) raises LP steam quality x₄', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
         );
       },
-      'pp-st-regen': (p, h) => h.wrap(
+      'pp-st-regen-m1': (p, h) => h.wrap(
         h.txt(300, 40, 'Regenerative Rankine with Open Feedwater Heater (OFWH)', p.stroke, 13.5) +
         h.box(46, 108, 108, 148, 'Boiler', { sub: 'm (7→1)', border: p.accent, color: p.accent, fill: p.accentSoft }) +
         h.arrow(158, 132, 224, 132, 'a', 2.4) +
@@ -522,7 +902,7 @@
         h.arrow(224, 248, 158, 248, 's', 2.4) + h.mono(191, 236, 'Pump 2', p.sage, 11.5) +
         h.pill(300, 326, 'm₁ = m(h₆ − h₅) / (h₂ − h₅)', { fill: p.surface, border: p.stroke })
       ),
-      'pp-st-reheat-regen': (p, h) => h.wrap(
+      'pp-st-rhreg-qa': (p, h) => h.wrap(
         h.txt(300, 42, 'Reheat-Regenerative Steam Flow Split', p.stroke, 15) +
         h.box(48, 118, 115, 76, 'HP Turb', { sub: 'm (1→2)', border: p.accent, color: p.accent }) +
         h.arrow(168, 156, 215, 156, 'a', 2.4) +
@@ -533,7 +913,7 @@
         h.box(220, 206, 170, 58, 'OFWH (8)', { sub: 'Bleed m₁ mixes w/ 7', border: p.stroke, fill: p.well }) +
         h.pill(300, 320, 'Q_A = m(h₁−h₉) + (m−m₁)(h₄−h₃)', { fill: p.surface, border: p.stroke })
       ),
-      'pp-st-turbine': (p, h) => h.wrap(
+      'pp-st-eff': (p, h) => h.wrap(
         h.txt(300, 46, 'Steam Turbine Work & Efficiency Chain', p.stroke, 15) +
         h.box(55, 122, 155, 84, 'Ideal Drop', { sub: 'm_s(h₁ − h₂)', border: p.stroke }) +
         h.arrow(215, 164, 248, 164, 'a', 2.4) + h.mono(231, 148, '× e_t', p.accent, 12) +
@@ -542,7 +922,7 @@
         h.box(424, 122, 124, 84, 'Gen. P_gen', { sub: 'e_tc = e_tb·e_g', border: p.sage, color: p.sage, fill: p.sageSoft }) +
         h.pill(300, 278, 'e_rt = (h₁ − h₂)/(h₁ − h_f2)   ·   SR = 3600 / W_net', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
       ),
-      'pp-st-engine': (p, h) => {
+      'pp-st-willan': (p, h) => {
         const sx = l => 115 + l * 3.8, sy = ms => 325 - ms * 1.95;
         return h.wrap(
           h.txt(300, 36, "Willan's Line: Steam Consumption vs. Load", p.stroke, 15) +
@@ -556,7 +936,7 @@
           h.pill(315, 255, 'm_s = (m_sFL − m_sNL)(%load) + m_sNL', { fill: p.surface, border: p.stroke, size: 11.5 })
         );
       },
-      'pp-st-condenser': (p, h) => h.wrap(
+      'pp-st-cond-bal': (p, h) => h.wrap(
         h.txt(300, 40, 'Surface Condenser & Open vs. Closed Heaters', p.stroke, 14.5) +
         h.box(55, 112, 210, 122, 'Surface Condenser', { sub: 'm_w C_pw Δt = m_s Δh (HEF)', border: p.sage, color: p.sage, fill: p.sageSoft }) +
         h.arrow(160, 68, 160, 108, 'a', 2.4) + h.mono(215, 88, 'Exhaust h₂', p.accent, 12) +
@@ -565,13 +945,13 @@
         h.box(442, 112, 112, 122, 'Closed FWH', { sub: 'Shell & tube (TTD)', border: p.accent, color: p.accent }) +
         h.pill(300, 332, 'HWD = T_sat − T_cond  ·  TTD = T_sat − T_fw,out', { fill: p.surface, border: p.stroke, size: 11.5 })
       ),
-      'pp-st-boiler-hp': (p, h) => h.wrap(
+      'pp-st-dbh': (p, h) => h.wrap(
         h.txt(300, 42, 'Fire-Tube vs. Water-Tube Boilers & 1 Bo.hp Standard', p.stroke, 14) +
         h.box(55, 102, 225, 118, 'Fire-Tube (HRT)', { sub: 'Gas in tubes · RBH = HS / 1.1', border: p.accent, color: p.accent, fill: p.accentSoft }) +
         h.box(320, 102, 225, 118, 'Water-Tube', { sub: 'Water in tubes · RBH = HS / 0.91', border: p.sage, color: p.sage, fill: p.sageSoft }) +
         h.box(95, 252, 410, 74, '1 Bo.hp = 35,322 kJ/h = 15.65 kg/h @ 100 °C', { sub: 'h_fg (1 atm, 100 °C) = 2,257 kJ/kg  ·  PR = (DBH/RBH)×100%', border: p.stroke, fill: p.well })
       ),
-      'pp-st-boiler-eff': (p, h) => h.wrap(
+      'pp-st-cr': (p, h) => h.wrap(
         h.txt(300, 42, 'Steam Drum Circulation Ratio (CR) & Blowdown Balance', p.stroke, 14) +
         `<ellipse cx="300" cy="115" rx="95" ry="30" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
         h.mono(300, 119, 'Steam Drum', p.sage, 13.5) +
@@ -586,7 +966,7 @@
         h.arrow(378, 270, 495, 270, 'a', 2.2) + h.mono(442, 256, 'Blowdown m_bd', p.accent, 12) +
         h.pill(300, 336, 'CR = m_w / m_s = 1 / x   ·   m_fw = m_s + m_bd', { fill: p.surface, border: p.stroke, size: 11.5 })
       ),
-      'pp-geo-flash': (p, h) => {
+      'pp-geo-x2': (p, h) => {
         const sx = s => 110 + s * 390, sy = t => 330 - t * 245;
         return h.wrap(
           h.axes(110, 330, 80, 520, 48, 355, 's', 'T') +
@@ -602,7 +982,7 @@
           h.pill(295, 76, 'Single-Flash Geothermal (T-s): h₁ = h₂, s₃ = s₄', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 })
         );
       },
-      'pp-geo-power': (p, h) => h.wrap(
+      'pp-geo-wgen': (p, h) => h.wrap(
         h.txt(300, 42, 'Single-Flash Geothermal Power Plant Flow', p.stroke, 14.5) +
         h.box(42, 134, 96, 76, 'Well (1)', { sub: 'm_g, h₁', border: p.accent, color: p.accent }) +
         h.arrow(142, 172, 168, 172, 'a', 2.2) +
@@ -614,7 +994,7 @@
         h.arrow(228, 214, 228, 266, 'k', 2.2) + h.mono(228, 286, 'Brine (6) → Reinjection', p.muted, 12) +
         h.pill(300, 336, 'e_o = W_gen / (m_g h₁)   ·   Wells n = m_g / m_d', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
       ),
-      'pp-geo-types': (p, h) => h.wrap(
+      'pp-geo-binary': (p, h) => h.wrap(
         h.txt(300, 42, 'Binary Geothermal Cycle (Closed Secondary Loop)', p.stroke, 14.5) +
         h.box(55, 118, 135, 112, 'Brine Loop', { sub: 'm_g: h_in → h_out', border: p.accent, color: p.accent, fill: p.accentSoft }) +
         h.arrow(195, 174, 232, 174, 'a', 2.6) +
@@ -632,7 +1012,7 @@
         h.box(444, 122, 110, 86, 'Δm > 0', { sub: 'ΔE = Δm·c²', border: p.sage, color: p.sage, fill: p.sageSoft }) +
         h.pill(300, 282, 'c = 3 × 10⁸ m/s   ·   m_H = 1.0078 amu', { fill: p.surface, border: p.stroke })
       ),
-      'pp-nuc-particle': (p, h) => {
+      'pp-nuc-lorentz': (p, h) => {
         const sx = b => 105 + b * 390, sy = g => 325 - (g - 1) * 54;
         return h.wrap(
           h.txt(300, 34, 'Lorentz Factor γ = 1 / √(1 − (v/c)²)', p.stroke, 14.5) +
@@ -641,7 +1021,7 @@
           h.pill(285, 115, 'v ≪ c: E_n = ½m_n v²  ·  v → c: KE = mc²(γ − 1)', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
         );
       },
-      'pp-nuc-u235': (p, h) => h.wrap(
+      'pp-nuc-er': (p, h) => h.wrap(
         h.txt(300, 42, 'PWR (Two Loops) vs. BWR (Direct Steam Loop)', p.stroke, 14.5) +
         h.box(55, 92, 490, 92, 'PWR: Pressurized Water Reactor', { sub: 'Reactor (liquid high-P) → Steam Gen. → Isolated Turbine Loop', border: p.sage, color: p.sage, fill: p.sageSoft }) +
         h.box(55, 206, 490, 92, 'BWR: Boiling Water Reactor', { sub: 'Reactor boils steam directly → Turbine (leak makes steam radioactive)', border: p.accent, color: p.accent, fill: p.accentSoft }) +
@@ -649,4 +1029,38 @@
       )
     }
   });
+
+  if (window.MeslDiagrams && typeof window.MeslDiagrams.registerAliases === 'function') {
+    window.MeslDiagrams.registerAliases({
+      'pp-st-rankine-wt': 'pp-st-rankine-qa',
+      'pp-st-rankine-qr': 'pp-st-rankine-qa',
+      'pp-st-rankine-wp': 'pp-st-rankine-qa',
+      'pp-st-reheat-wt': 'pp-st-reheat-qa',
+      'pp-st-regen-wt': 'pp-st-regen-m1',
+      'pp-st-rhreg-wt': 'pp-st-rhreg-qa',
+      'pp-st-sr': 'pp-st-eff',
+      'pp-st-ert': 'pp-st-eff',
+      'pp-st-etc': 'pp-st-eff',
+      'pp-st-eng-vd': 'pp-st-willan',
+      'pp-st-vac-eff': 'pp-st-cond-bal',
+      'pp-st-fwh-y': 'pp-st-cond-bal',
+      'pp-st-ttd': 'pp-st-cond-bal',
+      'pp-st-fe': 'pp-st-dbh',
+      'pp-st-pr': 'pp-st-dbh',
+      'pp-st-ese': 'pp-st-dbh',
+      'pp-st-eb': 'pp-st-cr',
+      'pp-st-egrate': 'pp-st-cr',
+      'pp-st-blowdown': 'pp-st-cr',
+      'pp-geo-ms': 'pp-geo-x2',
+      'pp-geo-x4': 'pp-geo-x2',
+      'pp-geo-eo': 'pp-geo-wgen',
+      'pp-geo-wells': 'pp-geo-wgen',
+      'pp-geo-double': 'pp-geo-wgen',
+      'pp-nuc-emc2': 'pp-nuc-defect',
+      'pp-nuc-ke-rel': 'pp-nuc-lorentz',
+      'pp-nuc-en': 'pp-nuc-lorentz',
+      'pp-nuc-photon': 'pp-nuc-lorentz',
+      'pp-nuc-na': 'pp-nuc-er'
+    });
+  }
 })();
