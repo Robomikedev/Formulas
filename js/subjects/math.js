@@ -125,6 +125,11 @@
       {"id":"pp-foundation","name":"Machine Foundation","group":"Power Plant"},
       {"id":"pp-chimney","name":"Chimney","group":"Power Plant"},
       {"id":"pp-var-load","name":"Variable Load","group":"Power Plant"}
+    ,
+      {"id":"pp-heat-transfer","name":"Heat Transfer","group":"Industrial Plant"},
+      {"id":"pp-pumps","name":"Pumps","group":"Industrial Plant"},
+      {"id":"pp-compressors","name":"Compressors","group":"Industrial Plant"},
+      {"id":"pp-fans","name":"Fans & Blowers","group":"Industrial Plant"}
     ]
   });
 })();
