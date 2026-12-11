@@ -142,6 +142,7 @@ let homeProbQuery = '';
 let homeProbShuffle = false;
 let homeProbPage = 0;
 
+let homeLessonSubject = 'math'; // 'math' | 'machine-design' | 'power-plant'
 let homeElemSubject = 'math';  // 'math' | 'machine-design' | 'power-plant'
 let homeElemQuery = '';
 let homeElemPage = 0;
@@ -290,9 +291,15 @@ const slideContainer = document.getElementById('slideContainer');
 const themeColorMeta = document.getElementById('themeColorMeta');
 
 const homeView = document.getElementById('homeView');
+const homeTabLessons = document.getElementById('homeTabLessons');
 const homeTabFormulas = document.getElementById('homeTabFormulas');
 const homeTabProblems = document.getElementById('homeTabProblems');
 const homeTabElements = document.getElementById('homeTabElements');
+const homeLessonsPane = document.getElementById('homeLessonsPane');
+const homeLessonSubjectChips = document.getElementById('homeLessonSubjectChips');
+const homeLessonRoadmap = document.getElementById('homeLessonRoadmap');
+const homeLessonDockRow = document.getElementById('homeLessonDockRow');
+const homeLessonStartBtn = document.getElementById('homeLessonStartBtn');
 const homeFormulasPane = document.getElementById('homeFormulasPane');
 const homeProblemsPane = document.getElementById('homeProblemsPane');
 const homeElementsPane = document.getElementById('homeElementsPane');
@@ -329,6 +336,8 @@ const slideStageEl = document.getElementById('slideStage');
 const slideFooter = document.getElementById('slideFooter');
 const problemStageEl = document.getElementById('problemStage');
 const problemFooterEl = document.getElementById('problemFooter');
+const lessonStageEl = document.getElementById('lessonStage');
+const lessonFooterEl = document.getElementById('lessonFooter');
 const homeBackBtn = document.getElementById('homeBackBtn');
 const homeBrandBtn = document.getElementById('homeBrandBtn');
 const homeBrandTitle = document.getElementById('homeBrandTitle');
@@ -734,7 +743,7 @@ function loadHomeState() {
       return (def && def.status === 'active') ? def.id : null;
     };
 
-    if (st.homeTab === 'formulas' || st.homeTab === 'problems' || st.homeTab === 'elements') {
+    if (st.homeTab === 'lessons' || st.homeTab === 'formulas' || st.homeTab === 'problems' || st.homeTab === 'elements') {
       homeTab = st.homeTab;
     }
     const sub = validSub(st.activeSubject);
@@ -817,6 +826,7 @@ function syncHeaderForScreen() {
   const onSlides = currentScreen === 'slides';
   const onDrill = currentScreen === 'drill';
   const onProblems = currentScreen === 'problems';
+  const onLessons = currentScreen === 'lessons';
 
   if (homeView) homeView.classList.toggle('hidden', !onHome);
   if (slideStageEl) slideStageEl.classList.toggle('hidden', !onSlides);
@@ -824,6 +834,8 @@ function syncHeaderForScreen() {
   if (drillStageEl) drillStageEl.classList.toggle('hidden', !onDrill);
   if (problemStageEl) problemStageEl.classList.toggle('hidden', !onProblems);
   if (problemFooterEl) problemFooterEl.classList.toggle('hidden', !onProblems);
+  if (lessonStageEl) lessonStageEl.classList.toggle('hidden', !onLessons);
+  if (lessonFooterEl) lessonFooterEl.classList.toggle('hidden', !onLessons);
 
   if (homeBackBtn) {
     homeBackBtn.classList.toggle('hidden', onHome);
@@ -1330,6 +1342,108 @@ function renderHomeProblemsPane() {
   syncProblemDock(matches.length);
 }
 
+function renderHomeLessonsPane() {
+  if (!homeLessonsPane || !window.LessonPlans) return;
+  saveHomeState();
+
+  renderSubjectChipRow(homeLessonSubjectChips, homeLessonSubject, (nextSub) => {
+    homeLessonSubject = nextSub;
+    renderHomeLessonsPane();
+  });
+
+  const prog = window.LessonPlans.getProgress(homeLessonSubject);
+  if (homeMasteryPill) {
+    homeMasteryPill.classList.remove('hidden');
+    homeMasteryPill.textContent = prog.total > 0 ? `${prog.done}/${prog.total} done` : '—';
+  }
+
+  const units = window.LessonPlans.getUnits(homeLessonSubject);
+  const subObj = window.FormulaRegistry ? window.FormulaRegistry.getSubject(homeLessonSubject) : null;
+  const subName = subObj ? subObj.name : homeLessonSubject;
+
+  if (!units.length) {
+    if (homeLessonRoadmap) {
+      homeLessonRoadmap.innerHTML = `
+        <div class="nb-well p-6 text-center space-y-1">
+          <p class="text-sm font-bold">No ${subName} lessons yet</p>
+          <p class="text-xs nb-muted">Guided lesson plans for ${subName} will appear here.</p>
+        </div>
+      `;
+    }
+    if (homeLessonStartBtn) {
+      homeLessonStartBtn.textContent = 'No Lessons Yet';
+      homeLessonStartBtn.disabled = true;
+    }
+    return;
+  }
+
+  let seq = 0;
+  let htmlOut = '';
+  units.forEach((u) => {
+    const uLessons = window.LessonPlans.getLessons(homeLessonSubject, u.id);
+    if (uLessons.length === 0) {
+      htmlOut += `
+        <div class="lesson-unit-upcoming flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">${u.title}</p>
+            <p class="text-[11px] nb-muted truncate">${u.desc || ''}</p>
+          </div>
+          <span class="prob-mode-pill shrink-0">Next Batch</span>
+        </div>
+      `;
+      return;
+    }
+
+    htmlOut += `
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between gap-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider nb-muted">${u.title}</p>
+          <span class="text-[11px] font-mono nb-muted">${uLessons.filter(l => window.LessonPlans.isCompleted(l.id)).length}/${uLessons.length}</span>
+        </div>
+        <div class="space-y-2">
+          ${uLessons.map((l) => {
+            seq++;
+            const done = window.LessonPlans.isCompleted(l.id);
+            const num = String(seq).padStart(2, '0');
+            return `
+              <button type="button" data-open-lesson="${l.id}" class="lesson-roadmap-card ${done ? 'is-done' : ''}">
+                <span class="lesson-num-badge">${done ? '✓' : num}</span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs sm:text-sm font-bold leading-snug truncate">${l.title}</p>
+                  <p class="text-[11px] sm:text-xs nb-muted truncate">${l.subtitle || ''}</p>
+                </div>
+                <span class="text-[11px] font-mono nb-muted shrink-0 tabular-nums">${l.cards.length} cards</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  if (homeLessonRoadmap) {
+    homeLessonRoadmap.innerHTML = htmlOut;
+    homeLessonRoadmap.querySelectorAll('[data-open-lesson]').forEach(btn => {
+      btn.addEventListener('click', () => showLessonView(btn.dataset.openLesson));
+    });
+  }
+
+  const nextLesson = window.LessonPlans.getNextLesson(homeLessonSubject);
+  if (homeLessonStartBtn) {
+    if (nextLesson) {
+      homeLessonStartBtn.disabled = false;
+      homeLessonStartBtn.textContent = prog.done > 0 && prog.done < prog.total
+        ? `Continue: ${nextLesson.title}`
+        : `Start: ${nextLesson.title}`;
+      homeLessonStartBtn.dataset.targetLesson = nextLesson.id;
+    } else {
+      homeLessonStartBtn.disabled = true;
+      homeLessonStartBtn.textContent = 'No Lessons';
+      homeLessonStartBtn.dataset.targetLesson = '';
+    }
+  }
+}
+
 function renderHomeElementsPane() {
   if (!homeElementsPane) return;
   saveHomeState();
@@ -1421,10 +1535,15 @@ function renderHomeView() {
   if (!homeView || !window.FormulaRegistry) return;
   saveHomeState();
 
+  const onLessons = homeTab === 'lessons';
   const onFormulas = homeTab === 'formulas';
   const onProblems = homeTab === 'problems';
   const onElements = homeTab === 'elements';
 
+  if (homeTabLessons) {
+    homeTabLessons.classList.toggle('is-active', onLessons);
+    homeTabLessons.setAttribute('aria-selected', String(onLessons));
+  }
   if (homeTabFormulas) {
     homeTabFormulas.classList.toggle('is-active', onFormulas);
     homeTabFormulas.setAttribute('aria-selected', String(onFormulas));
@@ -1438,15 +1557,21 @@ function renderHomeView() {
     homeTabElements.setAttribute('aria-selected', String(onElements));
   }
 
+  if (homeLessonsPane) homeLessonsPane.classList.toggle('hidden', !onLessons);
   if (homeFormulasPane) homeFormulasPane.classList.toggle('hidden', !onFormulas);
   if (homeProblemsPane) homeProblemsPane.classList.toggle('hidden', !onProblems);
   if (homeElementsPane) homeElementsPane.classList.toggle('hidden', !onElements);
+  if (homeLessonDockRow) homeLessonDockRow.classList.toggle('hidden', !onLessons);
   if (homeFormulaDockRow) homeFormulaDockRow.classList.toggle('hidden', !onFormulas);
-  if (homeProblemDockRow) homeProblemDockRow.classList.toggle('hidden', onFormulas);
+  if (homeProblemDockRow) homeProblemDockRow.classList.toggle('hidden', !(onProblems || onElements));
   if (homeDrillKindBar) homeDrillKindBar.classList.toggle('hidden', !onFormulas || homeMode !== 'drill');
 
-  if (homeMasteryPill) homeMasteryPill.classList.toggle('hidden', !onFormulas);
+  if (homeMasteryPill) homeMasteryPill.classList.toggle('hidden', !(onFormulas || onLessons));
 
+  if (onLessons) {
+    renderHomeLessonsPane();
+    return;
+  }
   if (onProblems) {
     renderHomeProblemsPane();
     return;
@@ -1568,6 +1693,7 @@ function showHomeView() {
   currentScreen = 'home';
   if (window.FormulaDrill) window.FormulaDrill.stop();
   if (window.ProblemStage) window.ProblemStage.stop();
+  if (window.LessonStage) window.LessonStage.stop();
   Engine3D.stop();
   closeDetailSheet();
   closeRecallSummary();
@@ -1600,6 +1726,19 @@ function showDrillView(slidesList) {
   currentScreen = 'drill';
   syncHeaderForScreen();
   if (window.FormulaDrill) window.FormulaDrill.start(slidesList, homeDrillKind);
+}
+
+function showLessonView(lessonId) {
+  clearSpotlight(true);
+  closeDetailSheet();
+  closeRecallSummary();
+  closeViewDoneModal();
+  if (window.FormulaDrill) window.FormulaDrill.stop();
+  if (window.ProblemStage) window.ProblemStage.stop();
+  Engine3D.stop();
+  currentScreen = 'lessons';
+  syncHeaderForScreen();
+  if (window.LessonStage) window.LessonStage.start(lessonId);
 }
 // ==================== DECK SELECTION ====================
 function applyDeckSelection({ topics = [], doShuffle = shuffleMode, targetSlideId = null } = {}) {
@@ -2462,6 +2601,9 @@ function applyTheme(mode) {
   if (currentScreen === 'problems' && window.ProblemStage) {
     window.ProblemStage.refreshTheme();
   }
+  if (currentScreen === 'lessons' && window.LessonStage) {
+    window.LessonStage.refreshTheme();
+  }
 }
 
 // ==================== EVENT LISTENERS ====================
@@ -2543,7 +2685,13 @@ if (homeFormulaSearch) {
     formulaSearchTimer = setTimeout(renderHomeView, 80);
   });
 }
-[homeTabFormulas, homeTabProblems, homeTabElements].forEach(btn => {
+if (homeLessonStartBtn) {
+  homeLessonStartBtn.addEventListener('click', () => {
+    const id = homeLessonStartBtn.dataset.targetLesson;
+    if (id) showLessonView(id);
+  });
+}
+[homeTabLessons, homeTabFormulas, homeTabProblems, homeTabElements].forEach(btn => {
   if (!btn) return;
   btn.addEventListener('click', () => {
     homeTab = btn.dataset.homeTab;
@@ -2835,6 +2983,12 @@ window.addEventListener('keydown', (e) => {
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
   if (currentScreen === 'problems' && !isTyping) {
     if (window.ProblemStage && window.ProblemStage.handleKey(e)) {
+      e.preventDefault();
+    }
+    return;
+  }
+  if (currentScreen === 'lessons' && !isTyping) {
+    if (window.LessonStage && window.LessonStage.handleKey(e)) {
       e.preventDefault();
     }
     return;
@@ -3226,6 +3380,9 @@ window.addEventListener('resize', () => {
   if (currentScreen === 'drill' && window.FormulaDrill) {
     window.FormulaDrill.fitAllDrillMath();
   }
+  if (currentScreen === 'lessons' && window.LessonStage) {
+    window.LessonStage.fitMath();
+  }
 });
 
 window.AppBridge = {
@@ -3240,6 +3397,25 @@ window.AppBridge = {
   clearSpotlight,
   openProblemsModal,
   showProblemView,
+  showLessonView,
+  launchLessonFormulas(topics, mode = 'view') {
+    const list = queryDeckSlides({ subject: activeSubject, topics: topics || [], doShuffle: false });
+    if (!list.length) return;
+    if (mode === 'drill') {
+      showDrillView(shuffleArray(list));
+      return;
+    }
+    studyMode = (mode === 'recall');
+    showSlideView();
+    applyDeckSelection({ topics: topics || [], doShuffle: false });
+  },
+  launchLessonProblems(problemTopics, label) {
+    if (!window.FormulaRegistry) return;
+    const list = window.FormulaRegistry.getProblems({ subjectId: activeSubject, topics: problemTopics || null })
+      .filter(p => !isElementProblem(p));
+    if (!list.length) return;
+    showProblemView(list, { mode: 'practice', startIndex: 0, label: label || 'Practice' });
+  },
   updateProblemSetProgress,
   deleteProblemSet,
   resetProblemSet,
