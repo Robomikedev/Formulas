@@ -230,8 +230,10 @@ const ctx = vm.createContext(sandbox);
 const seenProblemIds = new Map();
 const seenFormulaIds = new Map();
 let rawProblemCount = 0;
+let activeScriptName = '';
 
 for (const relScript of scripts) {
+  activeScriptName = relScript;
   const full = path.join(ROOT, relScript);
   vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: relScript });
 
@@ -271,11 +273,7 @@ for (const relScript of scripts) {
       return origRegFormulas.call(this, list);
     };
   }
-  var activeScriptName = relScript;
 }
-
-// Track exact script filename during execution (re-assign cleanly via loop wrapper)
-// Note: seenProblemIds captured script before current; let's re-verify duplicate IDs cleanly via raw file scan below too
 for (const fn of domLoaded) fn();
 
 // 4a. Audit Formulas, Breakdowns, Examples, Drills & 2D SVGs

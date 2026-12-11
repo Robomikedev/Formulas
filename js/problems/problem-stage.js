@@ -13,8 +13,8 @@ window.ProblemStage = (() => {
 
   // DOM refs
   let stageEl, slideContainerEl, swipeStampEl;
-  let diagramCardEl, measureSwatchEl, measureLabelEl, stepBadgeEl, rotateBtnEl;
-  let svgContainerEl, tableContainerEl, canvasWrapEl, canvasEl;
+  let diagramCardEl, measureSwatchEl, measureLabelEl, stepBadgeEl;
+  let svgContainerEl, tableContainerEl;
   let stepCaptionEl, stepperBarEl, stepPrevBtnEl, stepDotsEl, stepNextBtnEl;
   let rightPaneEl, paneScrollEl, tagRowEl, titleEl, statementEl, choicesEl, feedbackEl;
   let progressTrackEl, progressFillEl, counterEl, prevBtnEl, nextBtnEl, nextLabelEl;
@@ -74,13 +74,7 @@ window.ProblemStage = (() => {
   function hasExplicitVisual(p) {
     if (!p) return false;
     const wt = getWalkthrough(p);
-    if (wt && (wt.bare || (Array.isArray(wt.steps) && wt.steps.some(s => s && (s.visual || s.table))))) {
-      return true;
-    }
-    if (!isElement(p) && window.ProblemDiagrams && typeof window.ProblemDiagrams.has === 'function' && window.ProblemDiagrams.has(p.id)) {
-      return true;
-    }
-    return false;
+    return !!(wt && (wt.bare || (Array.isArray(wt.steps) && wt.steps.some(s => s && (s.visual || s.table)))));
   }
 
   function hasVisualCard(p) {
@@ -101,12 +95,9 @@ window.ProblemStage = (() => {
     measureSwatchEl = document.getElementById('probMeasureSwatch');
     measureLabelEl = document.getElementById('probMeasureLabel');
     stepBadgeEl = document.getElementById('probStepBadge');
-    rotateBtnEl = document.getElementById('probRotateBtn');
 
     svgContainerEl = document.getElementById('probSvgContainer');
     tableContainerEl = document.getElementById('probTableContainer');
-    canvasWrapEl = document.getElementById('probCanvasWrap');
-    canvasEl = document.getElementById('probCanvas');
 
     stepCaptionEl = document.getElementById('probStepCaption');
     stepperBarEl = document.getElementById('probStepperBar');
@@ -143,16 +134,6 @@ window.ProblemStage = (() => {
 
     if (stepPrevBtnEl) stepPrevBtnEl.addEventListener('click', stepPrev);
     if (stepNextBtnEl) stepNextBtnEl.addEventListener('click', stepNext);
-
-    if (rotateBtnEl) {
-      rotateBtnEl.addEventListener('click', () => {
-        if (window.ProblemDiagrams && typeof window.ProblemDiagrams.toggleAutoRotate === 'function') {
-          const on = window.ProblemDiagrams.toggleAutoRotate();
-          rotateBtnEl.classList.toggle('is-active', !!on);
-          rotateBtnEl.setAttribute('aria-pressed', String(!!on));
-        }
-      });
-    }
 
     if (progressTrackEl) {
       progressTrackEl.addEventListener('click', (e) => {
@@ -218,12 +199,6 @@ window.ProblemStage = (() => {
     }
   }
 
-  function stop3D() {
-    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
-      window.ProblemDiagrams.stop3D();
-    }
-  }
-
   function renderLatexInto(el, tex, displayMode = true) {
     if (!el) return;
     if (window.katex && typeof window.katex.render === 'function') {
@@ -277,7 +252,6 @@ window.ProblemStage = (() => {
       rightPaneEl.classList.toggle('mx-auto', !showCard);
     }
     if (!showCard) {
-      stop3D();
       if (svgContainerEl) svgContainerEl.innerHTML = '';
       if (tableContainerEl) { tableContainerEl.classList.add('hidden'); tableContainerEl.innerHTML = ''; }
       if (stepCaptionEl) { stepCaptionEl.classList.add('hidden'); stepCaptionEl.innerHTML = ''; }
@@ -313,7 +287,7 @@ window.ProblemStage = (() => {
       }
     }
 
-    // Resolve visual for current step (walkthrough step visual -> walkthrough bare -> ProblemDiagrams -> fallback)
+    // Resolve visual for current step (walkthrough step visual -> walkthrough bare -> fallback)
     let rendered = null;
     if (wt && window.ProblemWalkthroughs) {
       if (stepIdx > 0) {
@@ -333,13 +307,8 @@ window.ProblemStage = (() => {
       }
     }
 
-    // Render into SVG / Table / 3D Canvas viewport
-    let used3D = false;
+    // Render into SVG / Table viewport
     if (rendered && (rendered.svg || rendered.table)) {
-      stop3D();
-      if (canvasWrapEl) canvasWrapEl.classList.add('hidden');
-      if (rotateBtnEl) rotateBtnEl.classList.add('hidden');
-
       if (svgContainerEl) {
         svgContainerEl.classList.toggle('hidden', !rendered.svg);
         svgContainerEl.innerHTML = rendered.svg || '';
@@ -349,19 +318,7 @@ window.ProblemStage = (() => {
         tableContainerEl.classList.toggle('hidden', !hasTbl);
         tableContainerEl.innerHTML = hasTbl ? window.ProblemWalkthroughs.renderTableHtml(rendered.table) : '';
       }
-    } else if (window.ProblemDiagrams && typeof window.ProblemDiagrams.render === 'function' && window.ProblemDiagrams.has && window.ProblemDiagrams.has(p.id)) {
-      if (tableContainerEl) { tableContainerEl.classList.add('hidden'); tableContainerEl.innerHTML = ''; }
-      const info = window.ProblemDiagrams.render(p, {
-        svgContainer: svgContainerEl,
-        canvasWrap: canvasWrapEl,
-        canvas: canvasEl,
-        rotateBtn: rotateBtnEl
-      });
-      used3D = !!(info && info.is3D);
     } else {
-      stop3D();
-      if (canvasWrapEl) canvasWrapEl.classList.add('hidden');
-      if (rotateBtnEl) rotateBtnEl.classList.add('hidden');
       if (tableContainerEl) { tableContainerEl.classList.add('hidden'); tableContainerEl.innerHTML = ''; }
       if (svgContainerEl) {
         svgContainerEl.classList.remove('hidden');
@@ -369,7 +326,7 @@ window.ProblemStage = (() => {
       }
     }
 
-    if (stepBadgeEl) stepBadgeEl.classList.toggle('hidden', used3D);
+    if (stepBadgeEl) stepBadgeEl.classList.remove('hidden');
 
     // Active Step Caption Box (ONLY shown when answered AND stepIdx >= 1 — 1 step at a time!)
     if (stepCaptionEl) {
@@ -639,7 +596,7 @@ window.ProblemStage = (() => {
     stageEl.addEventListener('touchstart', (e) => {
       if (!active || (e.touches && e.touches.length > 1)) return;
       const t = e.target;
-      if (!t || t.id === 'probCanvas' || t.closest('button') || t.closest('.wt-table-wrap')) return;
+      if (!t || t.closest('button') || t.closest('.wt-table-wrap')) return;
       down = true; axis = null; dx = 0;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY;
     }, { passive: true });
@@ -682,7 +639,6 @@ window.ProblemStage = (() => {
 
   function stop() {
     active = false;
-    stop3D();
     closeDoneModal();
   }
 

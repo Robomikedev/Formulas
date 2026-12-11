@@ -24,7 +24,7 @@ sandbox.globalThis = sandbox;
 
 const ctx = vm.createContext(sandbox);
 for (const rel of scripts) {
-  if (rel.endsWith('problem-stage.js') || rel.endsWith('problem-diagrams.js')) continue;
+  if (rel.endsWith('problem-stage.js')) continue;
   const full = path.join(ROOT, rel);
   if (fs.existsSync(full)) {
     vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: rel });

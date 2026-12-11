@@ -74,11 +74,6 @@ window.VarColors = (() => {
     return dark ? '#E87452' : '#D45432';
   }
 
-  function hasMappedColor(slideId, varKey) {
-    const m = SLIDE_MAP[slideId];
-    return !!(m && m[normKey(varKey)]);
-  }
-
   function getColor(slideId, varKey, fallback = null) {
     const dark = document.documentElement.classList.contains('dark');
     const pal = dark ? PALETTE_DARK : PALETTE_LIGHT;
@@ -88,17 +83,8 @@ window.VarColors = (() => {
     return fallback || getAccent();
   }
 
-  function colorizeFormula() {}
-  function formatLegendSymbol(sym) { return sym; }
-
   return {
-    load: () => false,
-    isEnabled: () => false,
-    toggle: () => false,
     registerSlideMap,
-    hasMappedColor,
-    getColor,
-    colorizeFormula,
-    formatLegendSymbol
+    getColor
   };
 })();

@@ -1441,9 +1441,6 @@ body[data-screen="problems"] #installBtn {
   position: static !important;
 }
 
-.prob-inline-rotate {
-  position: static !important;
-}
 
 .prob-step-badge {
   display: inline-flex;

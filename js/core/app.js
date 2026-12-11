@@ -3188,9 +3188,6 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     Engine3D.stop();
-    if (window.ProblemDiagrams && typeof window.ProblemDiagrams.stop3D === 'function') {
-      window.ProblemDiagrams.stop3D();
-    }
   } else if (currentScreen === 'slides') {
     const slide = filteredSlides[currentIndex];
     if (slide && slide.category === '3d') Engine3D.start(slide.id);
