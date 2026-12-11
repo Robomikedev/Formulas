@@ -842,8 +842,8 @@ function syncHeaderForScreen() {
     homeBackBtn.classList.toggle('flex', !onHome);
   }
   if (homeBrandBtn) {
-    homeBrandBtn.classList.toggle('hidden', !onHome);
-    homeBrandBtn.classList.toggle('flex', onHome);
+    homeBrandBtn.classList.remove('hidden');
+    homeBrandBtn.classList.add('flex');
   }
 
   if (overviewBtnEl) {
@@ -2613,7 +2613,16 @@ nextBtn.addEventListener('click', goNext);
 if (homeBackBtn) homeBackBtn.addEventListener('click', showHomeView);
 if (homeBrandBtn) {
   homeBrandBtn.addEventListener('click', () => {
-    if (currentScreen !== 'home') showHomeView();
+    homeTab = 'formulas';
+    homeFormulaQuery = '';
+    if (homeFormulaSearch) homeFormulaSearch.value = '';
+    if (currentScreen !== 'home') {
+      showHomeView();
+    } else {
+      renderHomeView();
+      const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
+      if (scroller) scroller.scrollTop = 0;
+    }
   });
 }
 if (homeClearTopicsBtn) {

@@ -26,7 +26,12 @@ window.ProblemStage = (() => {
   }
 
   function isElement(p) {
-    return !!(p && Array.isArray(p.topics) && p.topics.includes('Elements'));
+    if (!p) return false;
+    const topics = Array.isArray(p.topics) ? p.topics : [];
+    if (topics.some(t => /\belements?\b|\btheor(y|ies)\b/i.test(String(t || '')))) return true;
+    const tags = Array.isArray(p.tags) ? p.tags : [];
+    if (tags.some(t => /^elements?$|^theor(y|ies)$/i.test(String(t || '').trim()))) return true;
+    return false;
   }
 
   function getWalkthrough(p) {
@@ -60,10 +65,9 @@ window.ProblemStage = (() => {
   }
 
   function hasVisualCard(p) {
-    if (!p) return false;
+    if (!p || isElement(p)) return false;
     const wt = getWalkthrough(p);
     if (wt && (wt.bare || (Array.isArray(wt.steps) && wt.steps.length > 0))) return true;
-    if (isElement(p)) return false;
     const steps = getStepsForProblem(p);
     if (steps.length > 0) return true;
     if (window.ProblemDiagrams && typeof window.ProblemDiagrams.has === 'function' && window.ProblemDiagrams.has(p.id)) {
@@ -246,7 +250,11 @@ window.ProblemStage = (() => {
 
   function renderVisualStage(p) {
     const showCard = hasVisualCard(p);
-    if (diagramCardEl) diagramCardEl.classList.toggle('hidden', !showCard);
+    if (diagramCardEl) {
+      diagramCardEl.classList.toggle('hidden', !showCard);
+      diagramCardEl.classList.toggle('flex', showCard);
+      diagramCardEl.style.display = showCard ? '' : 'none';
+    }
     if (rightPaneEl) {
       rightPaneEl.classList.toggle('lg:w-[52%]', showCard);
       rightPaneEl.classList.toggle('lg:w-full', !showCard);
@@ -255,6 +263,10 @@ window.ProblemStage = (() => {
     }
     if (!showCard) {
       stop3D();
+      if (svgContainerEl) svgContainerEl.innerHTML = '';
+      if (tableContainerEl) { tableContainerEl.classList.add('hidden'); tableContainerEl.innerHTML = ''; }
+      if (stepCaptionEl) { stepCaptionEl.classList.add('hidden'); stepCaptionEl.innerHTML = ''; }
+      if (stepperBarEl) stepperBarEl.classList.add('hidden');
       return;
     }
 
