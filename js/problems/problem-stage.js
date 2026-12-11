@@ -9,6 +9,9 @@ window.ProblemStage = (() => {
   let answers = {};      // { [probId]: { pickedIndex, isCorrect } }
   let stepIdx = 0;       // 0 = bare visual-aid (setup), 1..N = step 1..N
   let active = false;
+  let timerMin = 0;
+  let remainingSec = 0;
+  let timerInterval = null;
   let initialized = false;
 
   // DOM refs
@@ -17,7 +20,7 @@ window.ProblemStage = (() => {
   let svgContainerEl, tableContainerEl;
   let stepCaptionEl, stepperBarEl, stepPrevBtnEl, stepDotsEl, stepNextBtnEl;
   let rightPaneEl, paneScrollEl, tagRowEl, titleEl, statementEl, choicesEl, feedbackEl;
-  let progressTrackEl, progressFillEl, counterEl, prevBtnEl, nextBtnEl, nextLabelEl;
+  let progressTrackEl, progressFillEl, counterEl, timerBadgeEl, prevBtnEl, nextBtnEl, nextLabelEl;
   let doneModalEl, doneSubEl, closeDoneBtnEl, doneCorrectEl, doneScoreEl, doneDeleteBtnEl, doneRestartBtnEl, doneHomeBtnEl;
 
   function esc(s) {
@@ -116,6 +119,7 @@ window.ProblemStage = (() => {
     progressTrackEl = document.getElementById('probProgressTrack');
     progressFillEl = document.getElementById('probProgressFill');
     counterEl = document.getElementById('probCounter');
+    timerBadgeEl = document.getElementById('probTimerBadge');
     prevBtnEl = document.getElementById('probPrevBtn');
     nextBtnEl = document.getElementById('probNextBtn');
     nextLabelEl = document.getElementById('probNextLabel');
@@ -166,6 +170,7 @@ window.ProblemStage = (() => {
         if (setId && window.AppBridge && window.AppBridge.resetProblemSet) {
           window.AppBridge.resetProblemSet(setId);
         }
+        startTimer(timerMin);
         renderCurrent('fade');
       });
     }
@@ -193,6 +198,47 @@ window.ProblemStage = (() => {
     initialized = true;
   }
 
+  function areDiagramsVisible() {
+    return !(document.body && document.body.classList.contains('hide-diagrams'));
+  }
+
+  function clearTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function updateTimerUI() {
+    if (!timerBadgeEl) return;
+    if (!timerMin || timerMin <= 0) {
+      timerBadgeEl.classList.add('hidden');
+      return;
+    }
+    const mins = Math.floor(Math.max(0, remainingSec) / 60);
+    const secs = Math.max(0, remainingSec) % 60;
+    timerBadgeEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    timerBadgeEl.classList.remove('hidden');
+    timerBadgeEl.classList.toggle('is-low', remainingSec > 0 && remainingSec <= 60);
+  }
+
+  function startTimer(minutes) {
+    clearTimer();
+    timerMin = Math.max(0, Number(minutes) || 0);
+    remainingSec = timerMin * 60;
+    updateTimerUI();
+    if (timerMin <= 0) return;
+    timerInterval = setInterval(() => {
+      if (!active) { clearTimer(); return; }
+      remainingSec = Math.max(0, remainingSec - 1);
+      updateTimerUI();
+      if (remainingSec <= 0) {
+        clearTimer();
+        openDoneModal();
+      }
+    }, 1000);
+  }
+
   function persistProgress() {
     if (setId && window.AppBridge && typeof window.AppBridge.updateProblemSetProgress === 'function') {
       window.AppBridge.updateProblemSetProgress(setId, idx, Object.assign({}, answers));
@@ -211,11 +257,14 @@ window.ProblemStage = (() => {
   }
 
   function fitStepMath() {
-    if (!stepCaptionEl || !window.AppBridge || typeof window.AppBridge.fitMathToBox !== 'function') return;
+    if (!window.AppBridge || typeof window.AppBridge.fitMathToBox !== 'function') return;
     requestAnimationFrame(() => {
-      stepCaptionEl.querySelectorAll('[data-step-math-box]').forEach((box) => {
-        const inner = box.querySelector('[data-step-math]');
-        if (inner) window.AppBridge.fitMathToBox(box, inner);
+      [stepCaptionEl, feedbackEl].forEach((root) => {
+        if (!root || root.classList.contains('hidden')) return;
+        root.querySelectorAll('[data-step-math-box]').forEach((box) => {
+          const inner = box.querySelector('[data-step-math]');
+          if (inner) window.AppBridge.fitMathToBox(box, inner);
+        });
       });
     });
   }
@@ -239,7 +288,7 @@ window.ProblemStage = (() => {
   }
 
   function renderVisualStage(p) {
-    const showCard = hasVisualCard(p);
+    const showCard = areDiagramsVisible() && hasVisualCard(p);
     if (diagramCardEl) {
       diagramCardEl.classList.toggle('hidden', !showCard);
       diagramCardEl.classList.toggle('flex', showCard);
@@ -469,9 +518,51 @@ window.ProblemStage = (() => {
           }
         }
 
+        let inlineStepperHtml = '';
+        if (!areDiagramsVisible() && !isElement(p) && steps.length > 0) {
+          const totalSteps = steps.length;
+          stepIdx = Math.max(0, Math.min(totalSteps, stepIdx));
+          const activeStep = stepIdx >= 1 ? steps[stepIdx - 1] : null;
+          const stepExplainHtml = activeStep && activeStep.explain
+            ? (window.ProblemWalkthroughs ? window.ProblemWalkthroughs.renderInlineMathText(activeStep.explain) : esc(activeStep.explain))
+            : '';
+          const stepBodyHtml = activeStep ? `
+            <div class="mt-2 space-y-1.5">
+              <span class="prob-step-pill">${stepIdx === totalSteps ? 'Final Step' : `Step ${stepIdx}`} · ${esc(activeStep.title)}</span>
+              ${stepExplainHtml ? `<p class="text-xs sm:text-sm leading-snug">${stepExplainHtml}</p>` : ''}
+              ${activeStep.latex ? `<div data-step-math-box class="prob-step-eq-box"><div data-step-math class="breakdown-display"></div></div>` : ''}
+            </div>
+          ` : '';
+          const nextLbl = stepIdx === 0 ? 'Steps →' : (stepIdx >= totalSteps ? 'Done' : `Step ${stepIdx + 1} →`);
+          const prevLbl = stepIdx <= 1 ? '← Hide' : '← Prev';
+          inlineStepperHtml = `
+            <div class="prob-inline-stepper">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-inline-step="prev" class="nb-btn h-7 px-2.5 text-[11px] font-bold" ${stepIdx === 0 ? 'disabled' : ''}>${prevLbl}</button>
+                <span class="text-[11px] font-bold font-mono nb-muted tabular-nums">${stepIdx === 0 ? `${totalSteps} ${totalSteps === 1 ? 'Step' : 'Steps'}` : `Step ${stepIdx} / ${totalSteps}`}</span>
+                <button type="button" data-inline-step="next" class="nb-btn-primary h-7 px-2.5 text-[11px] font-bold" ${stepIdx >= totalSteps ? 'disabled' : ''}>${nextLbl}</button>
+              </div>
+              ${stepBodyHtml}
+            </div>
+          `;
+        }
+
         const toneClass = (autoReveal && !ans) || (ans && ans.isCorrect) ? 'is-correct' : 'is-wrong';
         feedbackEl.className = `prob-feedback ${toneClass}`;
-        feedbackEl.innerHTML = `<p class="text-xs sm:text-sm font-bold">${head}</p>${extraHtml}`;
+        feedbackEl.innerHTML = `<p class="text-xs sm:text-sm font-bold">${head}</p>${extraHtml}${inlineStepperHtml}`;
+
+        if (inlineStepperHtml) {
+          const pBtn = feedbackEl.querySelector('[data-inline-step="prev"]');
+          const nBtn = feedbackEl.querySelector('[data-inline-step="next"]');
+          if (pBtn) pBtn.addEventListener('click', stepPrev);
+          if (nBtn) nBtn.addEventListener('click', stepNext);
+          const activeStep = stepIdx >= 1 ? steps[stepIdx - 1] : null;
+          if (activeStep && activeStep.latex) {
+            const mEl = feedbackEl.querySelector('[data-step-math]');
+            renderLatexInto(mEl, activeStep.latex, true);
+            fitStepMath();
+          }
+        }
       }
     }
   }
@@ -563,6 +654,7 @@ window.ProblemStage = (() => {
   }
 
   function openDoneModal() {
+    clearTimer();
     if (!doneModalEl) return;
     const total = list.length || 1;
     const entries = Object.values(answers);
@@ -634,17 +726,26 @@ window.ProblemStage = (() => {
     idx = Math.max(0, Math.min(Math.max(0, list.length - 1), Number(opts.startIndex) || 0));
     stepIdx = 0;
     active = true;
+    startTimer(opts.timerMin || 0);
     renderCurrent('fade');
   }
 
   function stop() {
     active = false;
+    clearTimer();
     closeDoneModal();
+  }
+
+  function refreshDiagrams() {
+    if (!active || !list[idx]) return;
+    renderVisualStage(list[idx]);
+    renderQuestionPane(list[idx]);
   }
 
   function refreshTheme() {
     if (!active || !list[idx]) return;
     renderVisualStage(list[idx]);
+    renderQuestionPane(list[idx]);
   }
 
   function handleKey(e) {
@@ -702,6 +803,7 @@ window.ProblemStage = (() => {
   return {
     start,
     stop,
+    refreshDiagrams,
     refreshTheme,
     handleKey
   };

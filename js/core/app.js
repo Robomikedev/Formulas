@@ -233,6 +233,7 @@ let sessionMastered = new Set();
 let masteredIds = new Set();        // Formulas Mastered Pool
 let baseDeckCount = filteredSlides.length;
 let shuffleMode = false;
+let showDiagrams = true;
 let activeDetailTab = 'vars';
 
 // DOM Elements
@@ -334,6 +335,7 @@ const homeModeRecallBtn = document.getElementById('homeModeRecallBtn');
 const homeModeDrillBtn = document.getElementById('homeModeDrillBtn');
 const homeDrillKindBar = document.getElementById('homeDrillKindBar');
 const overviewBtnEl = document.getElementById('overviewBtn');
+const diagramToggleBtn = document.getElementById('diagramToggleBtn');
 const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
 
@@ -739,6 +741,11 @@ function syncHeaderForScreen() {
   if (overviewBtnEl) {
     overviewBtnEl.classList.toggle('hidden', !onHome);
     overviewBtnEl.classList.toggle('flex', onHome);
+  }
+  if (diagramToggleBtn) {
+    const showToggle = onSlides || onDrill || onProblems;
+    diagramToggleBtn.classList.toggle('hidden', !showToggle);
+    diagramToggleBtn.classList.toggle('flex', showToggle);
   }
 }
 let builtHomeSubject = null;
@@ -1838,7 +1845,8 @@ function renderSlide(direction = 'fade') {
     svgContainer.classList.add('hidden');
     canvas3dWrapper.classList.remove('hidden');
     if (autoRotateBtn) autoRotateBtn.classList.remove('hidden');
-    Engine3D.start(slide.id);
+    if (showDiagrams) Engine3D.start(slide.id);
+    else Engine3D.stop();
   }
 
   const total = filteredSlides.length;
@@ -1910,6 +1918,30 @@ function applyTheme(mode) {
   }
   if (currentScreen === 'problems' && window.ProblemStage) {
     window.ProblemStage.refreshTheme();
+  }
+}
+
+function applyDiagramVisibility(visible, save = true) {
+  showDiagrams = !!visible;
+  document.body.classList.toggle('hide-diagrams', !showDiagrams);
+  if (diagramToggleBtn) {
+    diagramToggleBtn.setAttribute('aria-pressed', String(showDiagrams));
+    diagramToggleBtn.title = showDiagrams ? 'Hide Diagrams (V)' : 'Show Diagrams (V)';
+  }
+  if (save) {
+    try { localStorage.setItem('formulas-show-diagrams', showDiagrams ? '1' : '0'); } catch (e) {}
+  }
+  if (currentScreen === 'slides') {
+    const slide = filteredSlides[currentIndex];
+    if (slide && slide.category === '3d') {
+      if (showDiagrams) Engine3D.start(slide.id);
+      else Engine3D.stop();
+    }
+    fitAllMath();
+  } else if (currentScreen === 'drill' && window.FormulaDrill && typeof window.FormulaDrill.refreshDiagrams === 'function') {
+    window.FormulaDrill.refreshDiagrams();
+  } else if (currentScreen === 'problems' && window.ProblemStage && typeof window.ProblemStage.refreshDiagrams === 'function') {
+    window.ProblemStage.refreshDiagrams();
   }
 }
 
@@ -2209,6 +2241,13 @@ if (autoRotateBtn) {
   });
 }
 
+if (diagramToggleBtn) {
+  diagramToggleBtn.addEventListener('click', () => {
+    haptic(6);
+    applyDiagramVisibility(!showDiagrams, true);
+  });
+}
+
 document.getElementById('themeToggle').addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
   applyTheme(next);
@@ -2222,6 +2261,12 @@ window.addEventListener('keydown', (e) => {
   const createSetOpen = !!(window.ExamSets && window.ExamSets.isCreateModalOpen());
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
+  if (!isTyping && !createSetOpen && !viewDoneOpen && !recallDoneOpen && !overviewOpen && currentScreen !== 'home' && (e.key === 'v' || e.key === 'V')) {
+    e.preventDefault();
+    haptic(6);
+    applyDiagramVisibility(!showDiagrams, true);
+    return;
+  }
   if (currentScreen === 'problems' && !isTyping) {
     if (window.ProblemStage && window.ProblemStage.handleKey(e)) {
       e.preventDefault();
@@ -2364,7 +2409,7 @@ document.addEventListener('visibilitychange', () => {
     Engine3D.stop();
   } else if (currentScreen === 'slides') {
     const slide = filteredSlides[currentIndex];
-    if (slide && slide.category === '3d') Engine3D.start(slide.id);
+    if (slide && slide.category === '3d' && showDiagrams) Engine3D.start(slide.id);
   } else if (currentScreen === 'drill' && window.FormulaDrill) {
     window.FormulaDrill.refreshTheme();
   } else if (currentScreen === 'problems' && window.ProblemStage) {
@@ -2434,6 +2479,9 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   homeStateReady = true;
+  let savedDiagrams = true;
+  try { savedDiagrams = localStorage.getItem('formulas-show-diagrams') !== '0'; } catch (e) {}
+  applyDiagramVisibility(savedDiagrams, false);
   applyTheme(savedTheme);
   showHomeView();
 });

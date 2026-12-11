@@ -907,6 +907,7 @@ window.FormulaDrill = (() => {
     const bridge = window.AppBridge;
     if (!bridge || !slide) return;
     updateMeasureBadge(slide);
+    const diagramsHidden = document.body && document.body.classList.contains('hide-diagrams');
     if (slide.category === '2d') {
       bridge.Engine3D.stop();
       if (canvasWrapEl) canvasWrapEl.classList.add('hidden');
@@ -917,7 +918,8 @@ window.FormulaDrill = (() => {
     } else {
       if (svgEl) svgEl.classList.add('hidden');
       if (canvasWrapEl) canvasWrapEl.classList.remove('hidden');
-      bridge.Engine3D.start(slide.id, canvasEl);
+      if (diagramsHidden) bridge.Engine3D.stop();
+      else bridge.Engine3D.start(slide.id, canvasEl);
     }
   }
 
@@ -1069,6 +1071,12 @@ window.FormulaDrill = (() => {
     activeQuestion = null;
   }
 
+  function refreshDiagrams() {
+    if (!activeQuestion) return;
+    renderDiagram(activeQuestion.slide);
+    fitAllDrillMath();
+  }
+
   function refreshTheme() {
     if (!activeQuestion) return;
     renderDiagram(activeQuestion.slide);
@@ -1111,6 +1119,7 @@ window.FormulaDrill = (() => {
     hasBlank: (id) => !!(id && BLANK_SPECS[id]),
     start,
     stop,
+    refreshDiagrams,
     refreshTheme,
     fitAllDrillMath,
     handleKey

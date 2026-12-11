@@ -1691,3 +1691,104 @@ body[data-screen="problems"] #installBtn {
   color: inherit !important;
 }
 
+
+/* ==================== TOGGLEABLE DIAGRAM VISIBILITY (ALL MODES) ==================== */
+.diagram-icon-on { display: block; }
+.diagram-icon-off { display: none; }
+body.hide-diagrams .diagram-icon-on { display: none; }
+body.hide-diagrams .diagram-icon-off { display: block; }
+body.hide-diagrams #diagramToggleBtn {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+/* Formulas: Review & Recall — hide diagram card completely & center Title + Formula */
+body.hide-diagrams #diagramCard {
+  display: none !important;
+}
+
+body.hide-diagrams #slideContainer {
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+body.hide-diagrams .right-pane {
+  width: 100% !important;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+}
+
+/* Formulas: Drill — hide diagram card & center Title + Prompt + Choices */
+body.hide-diagrams #drillDiagramCard {
+  display: none !important;
+}
+
+body.hide-diagrams #drillActiveGrid {
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+body.hide-diagrams #drillActiveGrid > div:last-child {
+  width: 100% !important;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Problems — hide diagram card completely & center question pane */
+body.hide-diagrams #probDiagramCard {
+  display: none !important;
+}
+
+body.hide-diagrams #probRightPane {
+  width: 100% !important;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Compact inline step-by-step box when diagrams are hidden in Problems */
+.prob-inline-stepper {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--border-muted);
+  padding-top: 0.55rem;
+}
+
+/* Exam Set Builder custom count & timer badge */
+.set-custom-count {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  -moz-appearance: textfield;
+}
+.set-custom-count::-webkit-outer-spin-button,
+.set-custom-count::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.set-custom-count.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.prob-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1.25px solid var(--border);
+}
+
+.prob-timer-badge.is-low {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-text);
+}

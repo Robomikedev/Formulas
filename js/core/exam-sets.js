@@ -1,14 +1,32 @@
 window.ExamSets = (() => {
+  const TIMER_OPTIONS = [0, 15, 30, 60, 90];
+
   let problemSets = [];
-  let draftSetType = 'all';
-  let draftSetTopic = 'all';
-  let draftSetCount = '20';
-  let draftSetMode = 'quiz';
-  let draftSetShuffle = true;
+  let draftSubjects = [];   // empty = all subjects with problems
+  let draftType = 'all';    // 'all' | 'computational' | 'elements'
+  let draftSources = [];    // empty = all sources
+  let draftTopics = [];     // empty = all topics
+  let draftCount = '20';    // '10' | '20' | '30' | '50' | 'all' | 'custom'
+  let draftCustomCount = 25;
+  let draftMode = 'quiz';   // 'quiz' | 'practice'
+  let draftTimerMin = 0;    // 0 = off, else minutes
+  let draftShuffle = true;
   let initialized = false;
 
   let openCreateSetBtn, createSetModal, closeCreateSetBtn, setNameInput;
-  let setTypeChips, setTopicSelect, setAvailCount, setCountChips, setShuffleBtn, createSetSubmitBtn;
+  let setSubjectWrap, setSubjectChips, setTypeChips;
+  let setSourceWrap, setSourceChips, setTopicWrap, setTopicChips;
+  let setAvailCount, setCountChips, setCustomCountInput;
+  let setTimerBtn, setTimerLabel, setShuffleBtn, createSetSubmitBtn;
+
+  function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function shortSource(src) {
+    const m = String(src || '').match(/refresher\s*set\s*(\d+)/i);
+    return m ? `RS ${m[1]}` : String(src || '');
+  }
 
   function getAllProblems(subjectId = 'all') {
     return window.FormulaRegistry
@@ -21,6 +39,10 @@ window.ExamSets = (() => {
       return window.AppBridge.getProblemTopicGroup(prob);
     }
     return Array.isArray(prob && prob.topics) ? prob.topics.filter(t => t !== 'Elements') : [];
+  }
+
+  function isElementProb(p) {
+    return !!(p && Array.isArray(p.topics) && p.topics.includes('Elements'));
   }
 
   function shuffle(list) {
@@ -69,6 +91,7 @@ window.ExamSets = (() => {
                 name: String(s.name || 'Exam Set'),
                 subject: (s.subject === 'eng-econ' || s.subject === 'eng-sciences' || !s.subject) ? 'math' : s.subject,
                 mode: s.mode === 'practice' ? 'practice' : 'quiz',
+                timerMin: Math.max(0, Number(s.timerMin) || 0),
                 ids: cleanIds,
                 answers: cleanAns,
                 currentIndex: Math.max(0, Math.min(Math.max(0, cleanIds.length - 1), Number(s.currentIndex) || 0)),
@@ -127,6 +150,7 @@ window.ExamSets = (() => {
     if (window.AppBridge && typeof window.AppBridge.showProblemView === 'function') {
       window.AppBridge.showProblemView(list, {
         mode: s.mode,
+        timerMin: s.timerMin || 0,
         startIndex: s.currentIndex || 0,
         label: s.name,
         setId: s.id,
@@ -135,59 +159,204 @@ window.ExamSets = (() => {
     }
   }
 
-  function getCandidateProblems(type = draftSetType, topic = draftSetTopic, subject = getContext().subject) {
-    const all = getAllProblems(subject);
+  function getBasePool() {
+    const all = getAllProblems('all');
+    const subSet = draftSubjects.length ? new Set(draftSubjects) : null;
     return all.filter(p => {
-      const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
-      if (type === 'computational' && isElement) return false;
-      if (type === 'elements' && !isElement) return false;
-      if (topic !== 'all' && !getTopicGroups(p).includes(topic)) return false;
+      if (subSet && !subSet.has(p.subject || 'math')) return false;
+      const isElem = isElementProb(p);
+      if (draftType === 'computational' && isElem) return false;
+      if (draftType === 'elements' && !isElem) return false;
       return true;
     });
   }
 
+  function getCandidateProblems() {
+    const base = getBasePool();
+    const srcSet = draftSources.length ? new Set(draftSources) : null;
+    const topSet = draftTopics.length ? new Set(draftTopics) : null;
+
+    return base.filter(p => {
+      if (srcSet) {
+        const pSrcs = Array.isArray(p.sources) ? p.sources : (p.set ? [p.set] : []);
+        if (!pSrcs.some(s => srcSet.has(s))) return false;
+      }
+      if (topSet && draftType !== 'elements') {
+        const groups = getTopicGroups(p);
+        if (!groups.some(g => topSet.has(g))) return false;
+      }
+      return true;
+    });
+  }
+
+  function resolveDesiredCount(avail) {
+    if (avail <= 0) return 0;
+    if (draftCount === 'all') return avail;
+    if (draftCount === 'custom') return Math.max(1, Math.min(avail, Number(draftCustomCount) || 1));
+    return Math.min(avail, Number(draftCount) || 20);
+  }
+
+  function buildAutoName(pickedCount) {
+    const parts = [];
+    if (draftSubjects.length === 1 && window.FormulaRegistry) {
+      const sub = window.FormulaRegistry.getSubject(draftSubjects[0]);
+      if (sub && draftSubjects[0] !== 'math') parts.push(sub.shortName);
+    }
+    if (draftSources.length > 0) {
+      parts.push(draftSources.length <= 2 ? draftSources.map(shortSource).join('+') : `${draftSources.length} Sets`);
+    }
+    if (draftTopics.length > 0 && draftType !== 'elements') {
+      parts.push(draftTopics.length <= 2 ? draftTopics.join(' + ') : `${draftTopics.length} Topics`);
+    } else if (!parts.length) {
+      parts.push(draftType === 'computational' ? 'Problems' : draftType === 'elements' ? 'Elements' : 'Mixed');
+    }
+    const timerTag = draftTimerMin > 0 ? ` · ${draftTimerMin}m` : '';
+    return `${parts.join(' · ')} (${pickedCount})${timerTag}`;
+  }
+
   function renderCreateModal() {
     if (!createSetModal) return;
-    const ctx = getContext();
-    const allProbs = getAllProblems(ctx.subject);
 
-    if (setTopicSelect) {
-      const topicSet = new Set();
-      allProbs.forEach(p => getTopicGroups(p).forEach(g => topicSet.add(g)));
-      const topics = ['all', ...[...topicSet].sort()];
-      if (!topics.includes(draftSetTopic)) draftSetTopic = 'all';
-      setTopicSelect.innerHTML = topics.map(t => `<option value="${t}">${t === 'all' ? 'All Topics' : t}</option>`).join('');
-      setTopicSelect.value = draftSetTopic;
+    // 1. Subject chips (multi-select, only shown if >= 2 subjects have problems)
+    const allProbs = getAllProblems('all');
+    const subsWithProbs = (window.FormulaRegistry ? window.FormulaRegistry.getSubjects() : [])
+      .filter(s => allProbs.some(p => (p.subject || 'math') === s.id));
+    if (setSubjectWrap && setSubjectChips) {
+      const showSubs = subsWithProbs.length > 1;
+      setSubjectWrap.classList.toggle('hidden', !showSubs);
+      if (showSubs) {
+        const validSubIds = new Set(subsWithProbs.map(s => s.id));
+        draftSubjects = draftSubjects.filter(id => validSubIds.has(id));
+        const allOn = draftSubjects.length === 0;
+        setSubjectChips.innerHTML = [
+          `<button type="button" data-set-sub="all" class="subject-chip ${allOn ? 'is-active' : ''}">All</button>`,
+          ...subsWithProbs.map(s =>
+            `<button type="button" data-set-sub="${s.id}" class="subject-chip ${draftSubjects.includes(s.id) ? 'is-active' : ''}">${esc(s.shortName)}</button>`
+          )
+        ].join('');
+        setSubjectChips.querySelectorAll('[data-set-sub]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.setSub;
+            if (id === 'all') draftSubjects = [];
+            else if (draftSubjects.includes(id)) draftSubjects = draftSubjects.filter(x => x !== id);
+            else draftSubjects = [...draftSubjects, id];
+            renderCreateModal();
+          });
+        });
+      }
     }
 
+    // 2. Type chips
     if (setTypeChips) {
       setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.setType === draftSetType);
+        btn.classList.toggle('is-active', btn.dataset.setType === draftType);
       });
     }
 
-    const avail = getCandidateProblems(draftSetType, draftSetTopic, ctx.subject).length;
-    const desired = draftSetCount === 'all' ? avail : Math.min(avail, Number(draftSetCount) || 20);
+    const basePool = getBasePool();
 
-    if (setAvailCount) setAvailCount.textContent = `${avail} available`;
+    // 3. Source chips (RS 1, RS 2, ... multi-select)
+    if (setSourceWrap && setSourceChips) {
+      const srcCounts = new Map();
+      basePool.forEach(p => {
+        const list = Array.isArray(p.sources) ? p.sources : (p.set ? [p.set] : []);
+        list.forEach(s => srcCounts.set(s, (srcCounts.get(s) || 0) + 1));
+      });
+      const sources = [...srcCounts.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      draftSources = draftSources.filter(s => srcCounts.has(s));
+      const showSrc = sources.length > 1;
+      setSourceWrap.classList.toggle('hidden', !showSrc);
+      if (showSrc) {
+        const allOn = draftSources.length === 0;
+        setSourceChips.innerHTML = [
+          `<button type="button" data-set-src="all" class="alt-tab ${allOn ? 'is-active' : ''}">All</button>`,
+          ...sources.map(s =>
+            `<button type="button" data-set-src="${esc(s)}" class="alt-tab ${draftSources.includes(s) ? 'is-active' : ''}">${esc(shortSource(s))}</button>`
+          )
+        ].join('');
+        setSourceChips.querySelectorAll('[data-set-src]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.dataset.setSrc;
+            if (s === 'all') draftSources = [];
+            else if (draftSources.includes(s)) draftSources = draftSources.filter(x => x !== s);
+            else draftSources = [...draftSources, s];
+            renderCreateModal();
+          });
+        });
+      }
+    }
+
+    // 4. Multi-select Topic chips (hidden when Elements-only)
+    if (setTopicWrap && setTopicChips) {
+      const srcSet = draftSources.length ? new Set(draftSources) : null;
+      const topicCounts = new Map();
+      basePool.forEach(p => {
+        if (srcSet) {
+          const pSrcs = Array.isArray(p.sources) ? p.sources : (p.set ? [p.set] : []);
+          if (!pSrcs.some(s => srcSet.has(s))) return;
+        }
+        getTopicGroups(p).forEach(g => topicCounts.set(g, (topicCounts.get(g) || 0) + 1));
+      });
+      const topics = [...topicCounts.keys()].sort();
+      draftTopics = draftTopics.filter(t => topicCounts.has(t));
+      const showTopics = draftType !== 'elements' && topics.length > 0;
+      setTopicWrap.classList.toggle('hidden', !showTopics);
+      if (showTopics) {
+        const allOn = draftTopics.length === 0;
+        setTopicChips.innerHTML = [
+          `<button type="button" data-set-topic="all" class="alt-tab ${allOn ? 'is-active' : ''}">All</button>`,
+          ...topics.map(t =>
+            `<button type="button" data-set-topic="${esc(t)}" class="alt-tab ${draftTopics.includes(t) ? 'is-active' : ''}">${esc(t)}</button>`
+          )
+        ].join('');
+        setTopicChips.querySelectorAll('[data-set-topic]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.setTopic;
+            if (t === 'all') draftTopics = [];
+            else if (draftTopics.includes(t)) draftTopics = draftTopics.filter(x => x !== t);
+            else draftTopics = [...draftTopics, t];
+            renderCreateModal();
+          });
+        });
+      }
+    }
+
+    // 5. Available & Question Count
+    const avail = getCandidateProblems().length;
+    const desired = resolveDesiredCount(avail);
+
+    if (setAvailCount) setAvailCount.textContent = `${avail} avail`;
 
     if (setCountChips) {
       setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.setCount === draftSetCount);
+        btn.classList.toggle('is-active', btn.dataset.setCount === draftCount);
       });
     }
+    if (setCustomCountInput) {
+      setCustomCountInput.classList.toggle('is-active', draftCount === 'custom');
+      if (draftCount !== 'custom') setCustomCountInput.value = '';
+    }
 
+    // 6. Mode, Timer & Shuffle
     createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.setMode === draftSetMode);
+      btn.classList.toggle('is-active', btn.dataset.setMode === draftMode);
     });
 
+    if (setTimerBtn) {
+      setTimerBtn.classList.toggle('is-active', draftTimerMin > 0);
+      setTimerBtn.setAttribute('aria-pressed', String(draftTimerMin > 0));
+    }
+    if (setTimerLabel) {
+      setTimerLabel.textContent = draftTimerMin > 0 ? `${draftTimerMin}m` : 'Timer';
+    }
+
     if (setShuffleBtn) {
-      setShuffleBtn.classList.toggle('is-active', draftSetShuffle);
-      setShuffleBtn.setAttribute('aria-pressed', String(draftSetShuffle));
+      setShuffleBtn.classList.toggle('is-active', draftShuffle);
+      setShuffleBtn.setAttribute('aria-pressed', String(draftShuffle));
     }
 
     if (createSetSubmitBtn) {
-      createSetSubmitBtn.textContent = `Create & Start (${desired})`;
+      createSetSubmitBtn.textContent = desired > 0 ? `Start (${desired})` : 'No Matches';
       createSetSubmitBtn.disabled = desired === 0;
     }
   }
@@ -195,12 +364,17 @@ window.ExamSets = (() => {
   function openCreateModal() {
     if (!createSetModal) return;
     const ctx = getContext();
-    draftSetType = ctx.tab === 'elements' ? 'elements' : 'computational';
-    draftSetTopic = ctx.folder || 'all';
-    draftSetCount = '20';
-    draftSetMode = 'quiz';
-    draftSetShuffle = true;
+    draftSubjects = ctx.subject ? [ctx.subject] : [];
+    draftType = ctx.tab === 'elements' ? 'elements' : 'computational';
+    draftSources = [];
+    draftTopics = ctx.folder ? [ctx.folder] : [];
+    draftCount = '20';
+    draftCustomCount = 25;
+    draftMode = 'quiz';
+    draftTimerMin = 0;
+    draftShuffle = true;
     if (setNameInput) setNameInput.value = '';
+    if (setCustomCountInput) setCustomCountInput.value = '';
     renderCreateModal();
     createSetModal.classList.remove('hidden');
     createSetModal.classList.add('flex');
@@ -213,23 +387,22 @@ window.ExamSets = (() => {
   }
 
   function submitCreateSet() {
-    const ctx = getContext();
-    const candidates = getCandidateProblems(draftSetType, draftSetTopic, ctx.subject);
+    const candidates = getCandidateProblems();
     if (!candidates.length) return;
-    const pool = draftSetShuffle ? shuffle(candidates) : candidates.slice();
-    const count = draftSetCount === 'all' ? pool.length : Math.min(pool.length, Number(draftSetCount) || 20);
+    const pool = draftShuffle ? shuffle(candidates) : candidates.slice();
+    const count = resolveDesiredCount(pool.length);
     const picked = pool.slice(0, count);
 
     const customName = setNameInput ? setNameInput.value.trim() : '';
-    const typeLbl = draftSetType === 'computational' ? 'Computational' : draftSetType === 'elements' ? 'Elements' : 'Mixed';
-    const scopeLbl = draftSetTopic !== 'all' ? draftSetTopic : typeLbl;
-    const name = customName || `${scopeLbl} | ${picked.length}`;
+    const name = customName || buildAutoName(picked.length);
+    const subId = draftSubjects.length === 1 ? draftSubjects[0] : (getContext().subject || 'math');
 
     const newSet = {
       id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       name,
-      subject: ctx.subject,
-      mode: draftSetMode,
+      subject: subId,
+      mode: draftMode,
+      timerMin: draftTimerMin,
       ids: picked.map(p => p.id),
       answers: {},
       currentIndex: 0,
@@ -244,7 +417,7 @@ window.ExamSets = (() => {
 
   function renderSetsGrid(containerEl, subjectId) {
     if (!containerEl) return;
-    const subSets = problemSets.filter(s => (s.subject || 'math') === subjectId);
+    const subSets = problemSets.filter(s => !subjectId || (s.subject || 'math') === subjectId);
     if (subSets.length === 0) {
       containerEl.classList.add('hidden');
       containerEl.innerHTML = '';
@@ -259,13 +432,14 @@ window.ExamSets = (() => {
       const correct = ansEntries.filter(a => a && a.isCorrect).length;
       const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
       const scorePart = answered > 0 ? ` | ${Math.round((correct / answered) * 100)}%` : '';
-      const safeName = String(s.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const timerPill = s.timerMin > 0 ? `<span class="prob-mode-pill shrink-0">${s.timerMin}m</span>` : '';
       return `
         <div data-open-set="${s.id}" class="exam-set-card" role="button" tabindex="0">
           <div class="min-w-0 flex-1 space-y-1.5">
             <div class="flex items-center gap-1.5">
-              <span class="text-xs sm:text-sm font-bold truncate">${safeName}</span>
+              <span class="text-xs sm:text-sm font-bold truncate">${esc(s.name)}</span>
               <span class="prob-mode-pill shrink-0">${s.mode}</span>
+              ${timerPill}
             </div>
             <div class="exam-set-bar-track">
               <div class="exam-set-bar-fill" style="width:${pct}%"></div>
@@ -304,10 +478,18 @@ window.ExamSets = (() => {
     createSetModal = document.getElementById('createSetModal');
     closeCreateSetBtn = document.getElementById('closeCreateSetBtn');
     setNameInput = document.getElementById('setNameInput');
+    setSubjectWrap = document.getElementById('setSubjectWrap');
+    setSubjectChips = document.getElementById('setSubjectChips');
     setTypeChips = document.getElementById('setTypeChips');
-    setTopicSelect = document.getElementById('setTopicSelect');
+    setSourceWrap = document.getElementById('setSourceWrap');
+    setSourceChips = document.getElementById('setSourceChips');
+    setTopicWrap = document.getElementById('setTopicWrap');
+    setTopicChips = document.getElementById('setTopicChips');
     setAvailCount = document.getElementById('setAvailCount');
     setCountChips = document.getElementById('setCountChips');
+    setCustomCountInput = document.getElementById('setCustomCountInput');
+    setTimerBtn = document.getElementById('setTimerBtn');
+    setTimerLabel = document.getElementById('setTimerLabel');
     setShuffleBtn = document.getElementById('setShuffleBtn');
     createSetSubmitBtn = document.getElementById('createSetSubmitBtn');
 
@@ -319,7 +501,7 @@ window.ExamSets = (() => {
       });
       createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          draftSetMode = btn.dataset.setMode;
+          draftMode = btn.dataset.setMode;
           renderCreateModal();
         });
       });
@@ -327,28 +509,50 @@ window.ExamSets = (() => {
     if (setTypeChips) {
       setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
         btn.addEventListener('click', () => {
-          draftSetType = btn.dataset.setType;
+          draftType = btn.dataset.setType;
           renderCreateModal();
         });
-      });
-    }
-    if (setTopicSelect) {
-      setTopicSelect.addEventListener('change', (e) => {
-        draftSetTopic = e.target.value;
-        renderCreateModal();
       });
     }
     if (setCountChips) {
       setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
         btn.addEventListener('click', () => {
-          draftSetCount = btn.dataset.setCount;
+          draftCount = btn.dataset.setCount;
           renderCreateModal();
         });
       });
     }
+    if (setCustomCountInput) {
+      setCustomCountInput.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (Number.isFinite(val) && val > 0) {
+          draftCustomCount = val;
+          draftCount = 'custom';
+          renderCreateModal();
+        } else if (!e.target.value.trim()) {
+          draftCount = '20';
+          renderCreateModal();
+        }
+      });
+      setCustomCountInput.addEventListener('focus', () => {
+        const val = parseInt(setCustomCountInput.value, 10);
+        if (Number.isFinite(val) && val > 0) {
+          draftCustomCount = val;
+          draftCount = 'custom';
+          renderCreateModal();
+        }
+      });
+    }
+    if (setTimerBtn) {
+      setTimerBtn.addEventListener('click', () => {
+        const idx = TIMER_OPTIONS.indexOf(draftTimerMin);
+        draftTimerMin = TIMER_OPTIONS[(idx + 1) % TIMER_OPTIONS.length];
+        renderCreateModal();
+      });
+    }
     if (setShuffleBtn) {
       setShuffleBtn.addEventListener('click', () => {
-        draftSetShuffle = !draftSetShuffle;
+        draftShuffle = !draftShuffle;
         renderCreateModal();
       });
     }
