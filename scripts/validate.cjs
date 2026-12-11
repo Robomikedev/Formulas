@@ -286,6 +286,10 @@ for (const f of allFormulas) {
   if (!f.title || !String(f.title).trim()) fail(`Formula "${f.id}" missing title.`);
   if (!f.latex || !String(f.latex).trim()) fail(`Formula "${f.id}" missing latex.`);
   checkLatex(f.latex, `formula:${f.id}`, true);
+  if (/\\qquad|\\quad\s*\|\s*\\quad/.test(f.latex) || /,\s*\\(?:quad|;)\s*[^,]+=/.test(f.latex)) {
+    if (f.subject === 'power-plant') fail(`Formula "${f.id}" violates strict 1-formula-per-slide rule.`);
+    else warn(`Formula "${f.id}" bundles multiple formulas (strict 1-formula-per-slide recommended).`);
+  }
 
   const bd = sandbox.window.FormulaBreakdowns ? sandbox.window.FormulaBreakdowns.get(f.id) : null;
   if (bd && bd.latex) checkLatex(bd.latex, `breakdown:${f.id}`, true);
