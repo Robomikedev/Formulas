@@ -118,6 +118,13 @@
       {"id":"pp-steam","name":"Steam Power Plant","group":"Power Plant"},
       {"id":"pp-geothermal","name":"Geothermal Power Plant","group":"Power Plant"},
       {"id":"pp-nuclear","name":"Nuclear Power Plant","group":"Power Plant"}
+    ,
+      {"id":"pp-hydro","name":"Hydroelectric Plant","group":"Power Plant"},
+      {"id":"pp-solar","name":"Solar Power Plant","group":"Power Plant"},
+      {"id":"pp-wind","name":"Wind Power Plant","group":"Power Plant"},
+      {"id":"pp-foundation","name":"Machine Foundation","group":"Power Plant"},
+      {"id":"pp-chimney","name":"Chimney","group":"Power Plant"},
+      {"id":"pp-var-load","name":"Variable Load","group":"Power Plant"}
     ]
   });
 })();
