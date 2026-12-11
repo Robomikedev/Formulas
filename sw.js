@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v128';
+const CACHE_NAME = 'formulas-v129';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [

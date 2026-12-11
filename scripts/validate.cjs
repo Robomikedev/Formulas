@@ -425,8 +425,23 @@ if (sandbox.window.LessonPlans && sandbox.window.ProblemWalkthroughs) {
   for (const l of allLessons) {
     if (!Array.isArray(l.cards) || l.cards.length === 0) fail(`Lesson "${l.id}" has no cards.`);
     (l.cards || []).forEach((c, i) => {
-      if (c.formula) checkLatex(c.formula, `lesson:${l.id}:card[${i}].formula`, true);
-      if (c.example && c.example.work) checkLatex(c.example.work, `lesson:${l.id}:card[${i}].example.work`, true);
+      const fLines = Array.isArray(c.formula) ? c.formula : (c.formula ? [c.formula] : []);
+      fLines.forEach((tex, fi) => checkLatex(tex, `lesson:${l.id}:card[${i}].formula[${fi}]`, true));
+      const wLines = c.example && c.example.work
+        ? (Array.isArray(c.example.work) ? c.example.work : [c.example.work])
+        : [];
+      wLines.forEach((tex, wi) => checkLatex(tex, `lesson:${l.id}:card[${i}].example.work[${wi}]`, true));
+      if (Array.isArray(c.points)) {
+        c.points.forEach((pt, pi) => {
+          for (const m of String(pt).matchAll(/\$([^$]+)\$/g)) {
+            checkLatex(m[1], `lesson:${l.id}:card[${i}].points[${pi}]`, false);
+          }
+          const out = sandbox.window.ProblemWalkthroughs.renderInlineMathText(pt);
+          if (out.includes('**')) fail(`Lesson "${l.id}" card[${i}].points[${pi}] has unrendered "**".`);
+          const words = String(pt).replace(/\$[^$]+\$/g, 'x').trim().split(/\s+/).length;
+          if (words > 24) fail(`Lesson "${l.id}" card[${i}].points[${pi}] too wordy (${words} words > 24).`);
+        });
+      }
       for (const field of ['body', 'takeaway']) {
         if (c[field]) {
           for (const m of String(c[field]).matchAll(/\$([^$]+)\$/g)) {

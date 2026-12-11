@@ -1,85 +1,111 @@
-// Lesson Plans — Module 1: Unit 1 (Algebra & Foundations) + Unit 2 (Geometry & Mensuration)
+// Lesson Plans — Module 1 Overhaul (Units 1 & 2: Conceptual Diagrams, Concise Rules, Non-Spoiler Toy Examples)
 if (window.LessonPlans) {
   window.LessonPlans.registerLessons([
-    // ==================== LESSON 1: EQUATIONS, QUADRATICS & VIETA ====================
+    // ==================== LESSON 1: LINEAR & QUADRATIC EQUATIONS ====================
     {
       id: 'l-alg-linear-quad',
       unitId: 'u1-algebra',
       subject: 'math',
       order: 1,
       title: 'Equations, Quadratics & Vieta',
-      subtitle: 'Undo operations cleanly, read roots, and skip factoring with Vieta shortcuts.',
-      estMin: 4,
       formulaTopics: ['algebra'],
       problemTopics: ['Algebra'],
       cards: [
         {
           tag: 'Core Idea',
-          title: 'Undo Operations in Reverse Order',
-          body: String.raw`Think of an equation like wrapping a gift: to solve for $x$, **unwrap from the outside in** using opposite operations ($\div \leftrightarrow \times$, $- \leftrightarrow +$).`,
-          formula: String.raw`\frac{2x - 6}{2} = 20 \;\Longrightarrow\; 2x - 6 = 40 \;\Longrightarrow\; x = 23`,
+          title: 'Isolating a Variable',
+          points: [
+            String.raw`Undo outer operations first: $+$ / $-$ before $\times$ / $\div$.`,
+            String.raw`Apply every step to the **entire** opposite side.`,
+            String.raw`Multiply all terms by the LCD to clear fractions early.`
+          ],
+          formula: [String.raw`ax + b = c \implies x = \frac{c - b}{a}`],
+          example: {
+            prompt: String.raw`Solve $3x - 5 = 16$.`,
+            work: [
+              String.raw`3x = 16 + 5 = 21`,
+              String.raw`x = \frac{21}{3} = 7`
+            ],
+            answer: 'x = 7'
+          },
           visual: (p, h) => h.wrap(
-            h.txt(300, 46, 'Reverse-Operation Unwrapping', p.stroke, 15) +
-            h.box(46, 120, 82, 52, 'x = 23', { border: p.sage, color: p.sage, fill: p.sageSoft }) +
-            h.arrow(132, 146, 166, 146, 'k', 2) +
-            h.box(170, 120, 74, 52, '× 2') +
-            h.arrow(248, 146, 282, 146, 'k', 2) +
-            h.box(286, 120, 74, 52, '− 6') +
-            h.arrow(364, 146, 398, 146, 'k', 2) +
-            h.box(402, 120, 74, 52, '÷ 2') +
-            h.arrow(480, 146, 510, 146, 'k', 2) +
-            h.box(514, 120, 56, 52, '20', { border: p.accent, color: p.accent }) +
-            h.arrow(512, 232, 132, 232, 'a', 2.4) +
-            h.pill(322, 268, 'Undo backward: ×2 (40) → +6 (46) → ÷2 (23)', { fill: p.surface, border: p.accent, color: p.accent, size: 12 })
-          ),
-          takeaway: String.raw`Whatever you do to one side, do to the **entire** other side—especially when multiplying or dividing fractions.`
+            h.txt(300, 44, 'Inverse Operation Pairs', p.stroke, 15) +
+            h.box(75, 96, 175, 56, 'Add  (+b)', { border: p.stroke }) +
+            h.arrow(260, 124, 340, 124, 'a', 2.2) +
+            h.box(350, 96, 175, 56, 'Subtract  (−b)', { border: p.accent, color: p.accent }) +
+            h.box(75, 176, 175, 56, 'Multiply  (×a)', { border: p.stroke }) +
+            h.arrow(260, 204, 340, 204, 's', 2.2) +
+            h.box(350, 176, 175, 56, 'Divide  (÷a)', { border: p.sage, color: p.sage }) +
+            h.box(75, 256, 175, 56, 'Square  (x²)', { border: p.stroke }) +
+            h.arrow(260, 284, 340, 284, 'o', 2.2) +
+            h.box(350, 256, 175, 56, 'Root  (±√)', { border: p.ochre, color: p.ochre }) +
+            h.pill(300, 354, 'Undo from outside in to isolate x', { fill: p.surface, border: p.grid })
+          )
         },
         {
           tag: 'Formula',
           title: 'Quadratic Formula & Discriminant',
-          body: String.raw`Every parabola $ax^2 + bx + c = 0$ crosses the $x$-axis at its **roots**. The discriminant $\Delta = b^2 - 4ac$ inside the square root tells you immediately how many real crossings exist.`,
-          formula: String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a},\qquad \Delta = b^2 - 4ac`,
+          points: [
+            String.raw`Move all terms to one side ($ax^2 + bx + c = 0$) first.`,
+            String.raw`The discriminant $\Delta = b^2 - 4ac$ counts real $x$-intercepts.`
+          ],
+          formula: [
+            String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`,
+            String.raw`\Delta = b^2 - 4ac`
+          ],
           visual: (p, h) => {
             const sx = x => 300 + x * 62, sy = y => 260 - y * 36;
             return h.wrap(
               h.axes(300, 260, 80, 520, 45, 355, 'x', 'y') +
-              h.curve(x => [x, x * x - 2.2], -2.5, 2.5, 50, sx, sy, p.sage, 2.8) +
-              h.curve(x => [x, x * x], -2.3, 2.3, 50, sx, sy, p.ochre, 2.4, true) +
-              h.curve(x => [x, x * x + 1.8], -2.0, 2.0, 50, sx, sy, p.accent, 2.4, true) +
-              h.pill(160, 85, 'Δ > 0: 2 real roots', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 }) +
-              h.pill(440, 85, 'Δ < 0: complex roots', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 }) +
-              h.pill(300, 342, 'Δ = 0: 1 repeated root (touches axis)', { fill: p.surface, border: p.ochre, color: p.ochre, size: 11.5 })
+              h.curve(x => [x, x * x - 2.25], -2.5, 2.5, 50, sx, sy, p.sage, 2.8) +
+              h.curve(x => [x, x * x], -2.3, 2.3, 50, sx, sy, p.ochre, 2.2, true) +
+              h.curve(x => [x, x * x + 1.8], -2.0, 2.0, 50, sx, sy, p.accent, 2.2, true) +
+              h.dot(sx(-1.5), sy(0), p.sage, 5) + h.dot(sx(1.5), sy(0), p.sage, 5) +
+              h.dot(sx(0), sy(0), p.ochre, 5) +
+              h.pill(150, 84, 'Δ > 0: 2 real roots', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 }) +
+              h.pill(450, 84, 'Δ < 0: complex', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 }) +
+              h.pill(300, 342, 'Δ = 0: 1 repeated root', { fill: p.surface, border: p.ochre, color: p.ochre, size: 11.5 })
             );
           },
           table: {
-            headers: ['Discriminant $\\Delta$', 'Root Type', 'Graph Behavior'],
+            headers: ['Discriminant $\\Delta$', 'Roots', 'Graph'],
             rows: [
-              ['$\\Delta > 0$', '2 distinct real roots', 'Crosses $x$-axis twice'],
-              ['$\\Delta = 0$', '1 repeated real root', 'Vertex touches $x$-axis'],
-              ['$\\Delta < 0$', '2 complex conjugates', 'Never touches $x$-axis']
+              ['$\\Delta > 0$', '2 distinct real', 'Crosses $x$-axis twice'],
+              ['$\\Delta = 0$', '1 repeated real', 'Touches $x$-axis once'],
+              ['$\\Delta < 0$', '2 complex', 'No $x$-axis crossing']
             ]
           }
         },
         {
           tag: 'Shortcut',
           title: 'Vieta’s Sum & Product of Roots',
-          body: String.raw`When a question asks for the **sum** or **product** of roots, never waste time factoring. Read $a$, $b$, and $c$ directly from $ax^2 + bx + c = 0$.`,
-          formula: String.raw`r_1 + r_2 = -\frac{b}{a},\qquad r_1 \cdot r_2 = \frac{c}{a}`,
+          points: [
+            String.raw`Read root sums and products straight from $a, b, c$—skip factoring.`,
+            String.raw`Axis of symmetry sits halfway between roots at $x = -\frac{b}{2a}$.`
+          ],
+          formula: [
+            String.raw`r_1 + r_2 = -\frac{b}{a}`,
+            String.raw`r_1 \cdot r_2 = \frac{c}{a}`
+          ],
           example: {
-            prompt: String.raw`Find the sum and product of the roots of $2x^2 - 11x + 15 = 0$.`,
-            given: 'a = 2, b = −11, c = 15',
-            work: String.raw`r_1 + r_2 = -\frac{-11}{2} = 5.5,\qquad r_1 r_2 = \frac{15}{2} = 7.5`,
-            answer: 'Sum = 5.5, Product = 7.5'
+            prompt: String.raw`Find the sum and product of roots of $x^2 - 7x + 10 = 0$.`,
+            work: [
+              String.raw`r_1 + r_2 = -\frac{-7}{1} = 7,\qquad r_1 r_2 = \frac{10}{1} = 10`
+            ],
+            answer: 'Sum = 7, Prod = 10'
           },
-          visual: (p, h) => h.wrap(
-            h.txt(300, 50, 'Read Directly From Standard Form', p.stroke, 15) +
-            h.box(95, 115, 115, 72, 'a = 2', { sub: 'x² coeff' }) +
-            h.box(242, 115, 115, 72, 'b = −11', { sub: 'x coeff', border: p.accent, color: p.accent }) +
-            h.box(390, 115, 115, 72, 'c = 15', { sub: 'constant', border: p.sage, color: p.sage }) +
-            h.pill(195, 270, 'Sum = −b/a = 5.5', { fill: p.surface, border: p.accent, color: p.accent }) +
-            h.pill(405, 270, 'Product = c/a = 7.5', { fill: p.surface, border: p.sage, color: p.sage })
-          ),
-          takeaway: String.raw`Always move all terms to one side ($= 0$) before reading $a$, $b$, and $c$, and watch the **minus sign** in $-b/a$.`
+          visual: (p, h) => {
+            const sx = x => 170 + x * 70, sy = y => 255 - y * 36;
+            return h.wrap(
+              h.axes(170, 255, 80, 520, 45, 355, 'x', 'y') +
+              h.curve(x => [x, (x - 1) * (x - 3)], 0.1, 3.9, 50, sx, sy, p.accent, 2.6) +
+              `<line x1="${sx(2)}" y1="68" x2="${sx(2)}" y2="330" stroke="${p.sage}" stroke-width="1.8" stroke-dasharray="6 4"/>` +
+              h.dot(sx(1), sy(0), p.accent, 5.5) + h.mono(sx(1) - 10, sy(0) + 20, 'r₁', p.accent, 14) +
+              h.dot(sx(3), sy(0), p.accent, 5.5) + h.mono(sx(3) + 10, sy(0) + 20, 'r₂', p.accent, 14) +
+              h.pill(sx(2), 68, 'Midpoint = (r₁ + r₂)/2 = −b/(2a)', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
+            );
+          },
+          takeaway: String.raw`Keep the leading minus sign in $-b/a$ and verify the equation equals $0$ first.`
         }
       ]
     },
@@ -91,78 +117,98 @@ if (window.LessonPlans) {
       subject: 'math',
       order: 2,
       title: 'Word Problems: Age, Rate & Clock',
-      subtitle: 'Turn messy word problems into clean tables, timelines, and one-line equations.',
-      estMin: 5,
       formulaTopics: ['algebra'],
       problemTopics: ['Algebra'],
       cards: [
         {
-          tag: 'Blueprint 1',
-          title: 'Age Problems: Anchor Everything to Today',
-          body: String.raw`Always define variables ($F$, $S$) as **present ages**. Moving $k$ years into the past or future shifts **every person** by the exact same $\pm k$.`,
-          formula: String.raw`\text{Past }(-k):\; F - k,\; S - k \qquad|\qquad \text{Future }(+k):\; F + k,\; S + k`,
+          tag: 'Age',
+          title: 'Anchor All Ages to Today',
+          points: [
+            String.raw`Let variables ($A, B$) represent **present** ages.`,
+            String.raw`Shifting $k$ years moves **every** person by the same $\pm k$.`,
+            String.raw`Re-read the final question for any extra future offset.`
+          ],
+          formula: [String.raw`\text{Age at } \pm k\text{ yrs} = \text{Present} \pm k`],
           example: {
-            prompt: String.raw`5 yrs ago $F = 3S$; in 10 yrs $F = 2S$. Find $S$ today.`,
-            given: 'F − 5 = 3(S − 5) and F + 10 = 2(S + 10)',
-            work: String.raw`3S - 10 = 2S + 10 \implies S = 20\text{ yrs old}`,
-            answer: 'S = 20 today (F = 50)'
+            prompt: String.raw`Ana is twice Ben’s age ($A = 2B$). In 4 yrs their sum is 38. Find $B$.`,
+            work: [
+              String.raw`(2B + 4) + (B + 4) = 38`,
+              String.raw`3B = 30 \implies B = 10`
+            ],
+            answer: 'B = 10 yrs'
           },
           visual: (p, h) => h.wrap(
-            h.txt(300, 44, 'Same Shift Applies to Everyone', p.stroke, 15) +
+            h.txt(300, 46, 'Parallel Age Shift Timeline', p.stroke, 15) +
             h.numberLine(
               [
-                { frac: 0.12, label: '−5 yrs', dot: true, above: 'F−5, S−5' },
-                { frac: 0.45, label: 'Today', dot: true, highlight: true, above: 'F, S' },
-                { frac: 0.84, label: '+10 yrs', dot: true, above: 'F+10, S+10' }
+                { frac: 0.14, label: '−k yrs', dot: true, above: 'A−k, B−k' },
+                { frac: 0.50, label: 'Today', dot: true, highlight: true, above: 'A, B' },
+                { frac: 0.86, label: '+m yrs', dot: true, above: 'A+m, B+m' }
               ],
-              { y: 215, spans: [{ from: 0.12, to: 0.84, color: p.sage, label: '15-year total span' }] }
+              { y: 215, spans: [{ from: 0.14, to: 0.86, color: p.sage, label: 'Same shift for everyone' }] }
             )
-          ),
-          takeaway: String.raw`Re-read the last sentence—exams love asking for age **in 15 years**, not today.`
+          )
         },
         {
-          tag: 'Blueprint 2',
-          title: 'Motion & Overtaking: Relative Speed',
-          body: String.raw`For catching up on the same road, subtract speeds ($v_{\text{rel}} = v_{\text{fast}} - v_{\text{slow}}$). For two objects heading toward each other, **add** speeds.`,
-          formula: String.raw`t_{\text{catch-up}} = \frac{\text{Head Start}}{v_{\text{fast}} - v_{\text{slow}}},\qquad d = v \cdot t`,
+          tag: 'Motion',
+          title: 'Relative Speed: Chase vs. Head-On',
+          points: [
+            String.raw`Same direction (overtaking): **subtract** speeds ($v_1 - v_2$).`,
+            String.raw`Opposite directions (meeting): **add** speeds ($v_1 + v_2$).`
+          ],
+          formula: [
+            String.raw`d = v \cdot t`,
+            String.raw`t_{\text{meet}} = \frac{d_0}{v_1 \pm v_2}`
+          ],
           example: {
-            prompt: String.raw`Car 2 ($70\text{ kph}$) chases Car 1 ($60\text{ kph}$) starting $60\text{ km}$ behind.`,
-            given: 'Gap = 60 km, v_rel = 70 − 60 = 10 kph',
-            work: String.raw`t = \frac{60}{10} = 6\text{ hr} \implies d_2 = 70(6) = 420\text{ km}`,
-            answer: '420 km'
+            prompt: String.raw`Two runners $100\text{ m}$ apart run toward each other at $6$ and $4\text{ m/s}$. Find $t$.`,
+            work: [String.raw`t = \frac{100}{6 + 4} = \frac{100}{10} = 10\text{ s}`],
+            answer: '10 s'
+          },
+          visual: (p, h) => h.wrap(
+            h.txt(300, 42, 'Two Relative-Motion Cases', p.stroke, 15) +
+            h.box(65, 86, 470, 108, '', { fill: p.well }) +
+            h.mono(90, 112, 'Same Direction (Chase): v_rel = v₁ − v₂', p.accent, 12.5, 'start') +
+            h.arrow(95, 154, 230, 154, 'a', 3) + h.mono(162, 142, 'v₁ (faster)', p.accent, 12) +
+            h.arrow(315, 154, 415, 154, 'k', 2.4) + h.mono(365, 142, 'v₂', p.stroke, 12) +
+            h.box(65, 224, 470, 108, '', { fill: p.well }) +
+            h.mono(90, 250, 'Opposite Directions (Meet): v_rel = v₁ + v₂', p.sage, 12.5, 'start') +
+            h.arrow(95, 292, 235, 292, 's', 3) + h.mono(165, 280, 'v₁', p.sage, 12) +
+            h.arrow(490, 292, 355, 292, 's', 3) + h.mono(422, 280, 'v₂', p.sage, 12)
+          )
+        },
+        {
+          tag: 'Clocks',
+          title: 'The 11/12 Minute-Mark Rule',
+          points: [
+            String.raw`Measure the dial in **60 minute-marks** ($1\text{ hr} = 5\text{ marks}$).`,
+            String.raw`Minute hand moves $1$ mark/min; hour hand moves $\frac{1}{12}$ mark/min.`,
+            String.raw`Net catch-up speed is always $\frac{11}{12}$ mark/min.`
+          ],
+          formula: [String.raw`x = \frac{12}{11}\left(M_0 \pm \Delta M\right)`],
+          example: {
+            prompt: String.raw`When after 1:00 ($M_0 = 5$ marks) do the hands coincide ($\Delta M = 0$)?`,
+            work: [String.raw`x = \frac{12}{11}(5) = \frac{60}{11} = 5.45\text{ min}`],
+            answer: '1:05.45'
           },
           visual: (p, h) => {
-            const sx = t => 100 + t * 64, sy = d => 330 - (d / 460) * 235;
+            const cx = 300, cy = 200, R = 118;
+            let ticks = '';
+            for (let k = 1; k <= 12; k++) {
+              const a = (k * 30 - 90) * Math.PI / 180;
+              ticks += `<line x1="${(cx + (R - 9) * Math.cos(a)).toFixed(1)}" y1="${(cy + (R - 9) * Math.sin(a)).toFixed(1)}" x2="${(cx + R * Math.cos(a)).toFixed(1)}" y2="${(cy + R * Math.sin(a)).toFixed(1)}" stroke="${p.grid}" stroke-width="1.8"/>`;
+              if (k % 3 === 0) ticks += h.mono((cx + (R - 24) * Math.cos(a)).toFixed(1), (cy + (R - 24) * Math.sin(a) + 4).toFixed(1), String(k), p.muted, 12);
+            }
             return h.wrap(
-              h.txt(300, 34, 'Overtaking Intersection on d-t Graph', p.stroke, 14.5) +
-              h.axes(100, 330, 80, 525, 55, 355, 't (hr)', 'd (km)') +
-              `<line x1="${sx(0)}" y1="${sy(60)}" x2="${sx(6)}" y2="${sy(420)}" stroke="${p.sage}" stroke-width="2.6"/>` +
-              `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(6)}" y2="${sy(420)}" stroke="${p.accent}" stroke-width="2.8"/>` +
-              h.dot(sx(6), sy(420), p.stroke, 6) +
-              h.pill(sx(6) - 85, sy(420) - 6, 'Meet: t = 6 hr, 420 km', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 })
+              `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${p.well}" stroke="${p.stroke}" stroke-width="2.2"/>` +
+              ticks +
+              h.arrow(cx, cy, cx, cy - 84, 'a', 2.8) +
+              h.arrow(cx, cy, cx + 52, cy - 30, 's', 3.8) +
+              h.dot(cx, cy, p.stroke, 5) +
+              h.pill(160, 88, 'Min: 1 mark/min', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 }) +
+              h.pill(445, 88, 'Hr: 1/12 mark/min', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 }) +
+              h.pill(300, 354, 'Together: ΔM=0 · 90°: ΔM=15 · 180°: ΔM=30', { fill: p.surface, border: p.stroke, size: 11.5 })
             );
-          }
-        },
-        {
-          tag: 'Blueprint 3',
-          title: 'Clock Hands: The 11/12 Minute-Mark Rule',
-          body: String.raw`Measure around the clock in **60 minute-marks**. Every minute, the minute hand moves $1$ mark while the hour hand moves $\frac{1}{12}$ mark—so the minute hand gains $\frac{11}{12}$ mark per minute.`,
-          formula: String.raw`\frac{11}{12}x = \text{Initial Hour Marks} + \text{Target Separation}`,
-          example: {
-            prompt: String.raw`When between 3:00 and 4:00 are the hands opposite ($180^\circ = 30$ marks)?`,
-            given: 'At 3:00 hour hand is at 15 marks; opposite = +30 marks',
-            work: String.raw`\frac{11}{12}x = 15 + 30 = 45 \implies x = \frac{540}{11} = 49.09\text{ min}`,
-            answer: '3:49.09'
-          },
-          table: {
-            caption: 'Target Separations in Minute-Marks',
-            headers: ['Clock Condition', 'Angle', 'Marks'],
-            rows: [
-              ['Together / Coincide', '$0^\\circ$', '0 marks'],
-              ['Perpendicular (Right Angle)', '$90^\\circ$', '$\\pm 15$ marks'],
-              ['Opposite (Straight Line)', '$180^\\circ$', '$\\pm 30$ marks']
-            ],
-            highlightRow: 2
           }
         }
       ]
@@ -175,69 +221,86 @@ if (window.LessonPlans) {
       subject: 'math',
       order: 3,
       title: 'Arithmetic & Geometric Progressions',
-      subtitle: 'Spot adding vs. multiplying sequences and compute any term or sum in seconds.',
-      estMin: 4,
       formulaTopics: ['progressions'],
       problemTopics: ['Algebra'],
       cards: [
         {
           tag: 'Core Idea',
-          title: 'Adding (AP) vs. Multiplying (GP)',
-          body: String.raw`Check consecutive terms: if the **difference** $d = a_2 - a_1$ is constant, it is an **Arithmetic Progression (AP)**. If the **ratio** $r = a_2 / a_1$ is constant, it is a **Geometric Progression (GP)**.`,
-          formula: String.raw`\text{AP: } a_n = a_1 + (n-1)d \qquad|\qquad \text{GP: } a_n = a_1 r^{n-1}`,
-          visual: (p, h) => h.wrap(
-            h.txt(300, 36, 'Linear Growth (AP: +3) vs. Exponential Growth (GP: ×2)', p.stroke, 14) +
-            h.barChart([
-              { label: 'AP n=1', value: 2, display: '2' },
-              { label: 'AP n=2', value: 5, display: '5' },
-              { label: 'AP n=3', value: 8, display: '8' },
-              { label: 'GP n=1', value: 2, display: '2', highlight: true },
-              { label: 'GP n=2', value: 4, display: '4', highlight: true },
-              { label: 'GP n=3', value: 8, display: '8', highlight: true },
-              { label: 'GP n=4', value: 16, display: '16', highlight: true }
-            ], { max: 19, y: 330, h: 225 })
-          ),
-          takeaway: String.raw`Both formulas use $(n - 1)$ steps because term $1$ is already your starting point.`
-        },
-        {
-          tag: 'Formula',
-          title: 'Sum Formulas & Infinite GP',
-          body: String.raw`An AP sum is simply **count × average of first and last terms**. A GP with $|r| < 1$ shrinks forever toward a finite total $S_\infty = \frac{a_1}{1 - r}$.`,
-          formula: String.raw`S_{\text{AP}} = \frac{n}{2}(a_1 + a_n),\qquad S_{\infty} = \frac{a_1}{1 - r}\;\;(|r| < 1)`,
+          title: 'Constant Step (+d) vs. Constant Ratio (×r)',
+          points: [
+            String.raw`**AP:** subtract neighbors to find constant step $d = a_2 - a_1$.`,
+            String.raw`**GP:** divide neighbors to find constant ratio $r = a_2 / a_1$.`,
+            String.raw`Both take $(n - 1)$ steps from term $a_1$.`
+          ],
+          formula: [
+            String.raw`\text{AP: } a_n = a_1 + (n - 1)d`,
+            String.raw`\text{GP: } a_n = a_1 r^{n - 1}`
+          ],
           example: {
-            prompt: String.raw`Find the $n$-th term of $5, 0, -5, -10, \dots$`,
-            given: 'a₁ = 5, constant step d = −5',
-            work: String.raw`a_n = 5 + (n - 1)(-5) = 10 - 5n`,
-            answer: '10 − 5n'
+            prompt: String.raw`Find the 10th term of $3, 7, 11, \dots$ ($d = 4$).`,
+            work: [String.raw`a_{10} = 3 + (10 - 1)(4) = 3 + 36 = 39`],
+            answer: '39'
           },
-          table: {
-            headers: ['Sequence', '$n$-th Term', 'Sum of $n$ Terms'],
-            rows: [
-              ['AP (constant $+d$)', '$a_1 + (n-1)d$', '$\\frac{n}{2}(a_1 + a_n)$'],
-              ['GP (constant $\\times r$)', '$a_1 r^{n-1}$', '$a_1\\frac{1 - r^n}{1 - r}$'],
-              ['Infinite GP ($|r|<1$)', 'Shrinks to $0$', '$\\frac{a_1}{1 - r}$']
-            ]
+          visual: (p, h) => {
+            const sx = n => 105 + (n - 1) * 95, sy = y => 325 - y * 24;
+            return h.wrap(
+              h.txt(300, 34, 'Linear Jumps (AP) vs. Multiplying Jumps (GP)', p.stroke, 14) +
+              h.axes(105, 325, 80, 520, 55, 350, 'n', 'a_n') +
+              h.curve(n => [n, 1 + (n - 1) * 2], 1, 4.5, 20, sx, sy, p.sage, 2.6) +
+              h.curve(n => [n, Math.pow(1.75, n - 1)], 1, 4.5, 40, sx, sy, p.accent, 2.8) +
+              h.mono(435, 195, 'AP (+d)', p.sage, 13.5, 'start') +
+              h.mono(385, 88, 'GP (×r)', p.accent, 13.5, 'end')
+            );
           }
         },
         {
-          tag: 'Application',
-          title: 'Percent Steps Are Always Geometric (GP)',
-          body: String.raw`Whenever salaries, prices, or populations grow by a fixed percentage $p\%$ per level, each step multiplies by $r = (1 + p)$. Going $k$ levels apart multiplies by $(1 + p)^k$.`,
-          formula: String.raw`S_{\text{high}} = S_{\text{low}}(1 + p)^k \;\Longleftrightarrow\; S_{\text{low}} = S_{\text{high}}(1 + p)^{-k}`,
+          tag: 'Series',
+          title: 'Finite & Infinite Sums',
+          points: [
+            String.raw`AP sum = count $\times$ average of first and last terms.`,
+            String.raw`Infinite GP converges **only** when $|r| < 1$.`
+          ],
+          formula: [
+            String.raw`S_{\text{AP}} = \frac{n}{2}(a_1 + a_n)`,
+            String.raw`S_{\text{GP}} = a_1\frac{1 - r^n}{1 - r},\qquad S_\infty = \frac{a_1}{1 - r}`
+          ],
           example: {
-            prompt: String.raw`Each job level is $5\%$ higher. Moving from Level 5 down to Level 2 cuts salary by P3,000. Find Level 5 salary.`,
-            given: 'k = 5 − 2 = 3 steps, r = 1.05',
-            work: String.raw`S_5(1 - 1.05^{-3}) = 3000 \implies S_5 = \frac{3000}{0.13616} = \text{P}22,032.50`,
-            answer: 'P22,032.50 / mo'
+            prompt: String.raw`Sum the infinite GP $8 + 4 + 2 + 1 + \cdots$ ($r = 0.5$).`,
+            work: [String.raw`S_\infty = \frac{8}{1 - 0.5} = 16`],
+            answer: '16'
+          },
+          table: {
+            headers: ['Type', '$n$-th Term', 'Sum'],
+            rows: [
+              ['AP ($+d$)', '$a_1 + (n-1)d$', '$\\frac{n}{2}(a_1 + a_n)$'],
+              ['GP ($\\times r$)', '$a_1 r^{n-1}$', '$a_1\\frac{1-r^n}{1-r}$'],
+              ['Infinite GP ($|r|<1$)', '$\\to 0$', '$\\frac{a_1}{1-r}$']
+            ],
+            highlightRow: 2
+          }
+        },
+        {
+          tag: 'Pattern',
+          title: 'Percent Steps & Fibonacci Rules',
+          points: [
+            String.raw`Fixed $+p\%$ per level is a GP with $r = 1 + p$.`,
+            String.raw`Moving $k$ levels multiplies by $(1 + p)^k$ (or $(1+p)^{-k}$ going down).`,
+            String.raw`Fibonacci adds the previous two terms: $a_n = a_{n-1} + a_{n-2}$.`
+          ],
+          formula: [String.raw`a_{m+k} = a_m(1 + p)^k`],
+          example: {
+            prompt: String.raw`A P1,000 value grows $10\%$ per step for $2$ steps.`,
+            work: [String.raw`1000(1.10)^2 = 1000(1.21) = \text{P}1,210`],
+            answer: 'P1,210'
           },
           visual: (p, h) => h.wrap(
-            h.txt(300, 36, '3 Geometric Steps (+5% Each): 1.05³ = 1.1576', p.stroke, 14) +
-            h.barChart([
-              { label: 'Lvl 2', value: 100, display: '1.000', highlight: true },
-              { label: 'Lvl 3', value: 105, display: '1.050' },
-              { label: 'Lvl 4', value: 110.25, display: '1.103' },
-              { label: 'Lvl 5', value: 115.76, display: '1.158', highlight: true }
-            ], { max: 132, y: 330, h: 220 })
+            h.txt(300, 48, 'Compounding k Percent Steps = (1 + p)ᵏ', p.stroke, 15) +
+            h.box(55, 140, 100, 66, 'a_m', { border: p.stroke }) +
+            h.arrow(160, 173, 212, 173, 'a', 2.2) + h.mono(186, 156, '×(1+p)', p.accent, 11.5) +
+            h.box(218, 140, 100, 66, 'a_{m+1}', { border: p.accent, color: p.accent }) +
+            h.arrow(323, 173, 375, 173, 'a', 2.2) + h.mono(349, 156, '×(1+p)', p.accent, 11.5) +
+            h.box(381, 140, 158, 66, 'a_{m+k}', { sub: '= a_m (1+p)ᵏ', border: p.sage, color: p.sage, fill: p.sageSoft }) +
+            h.pill(300, 280, 'Going backward k steps divides by (1 + p)ᵏ', { fill: p.surface, border: p.grid, size: 12 })
           )
         }
       ]
@@ -250,42 +313,55 @@ if (window.LessonPlans) {
       subject: 'math',
       order: 1,
       title: 'Triangles: Right, Heron & Laws',
-      subtitle: 'Pick the right triangle formula immediately based on what sides or angles you know.',
-      estMin: 5,
       formulaTopics: ['triangles'],
       problemTopics: ['Geometry', 'Trigonometry'],
       cards: [
         {
           tag: 'Core Idea',
-          title: 'Right Triangles & Equilateral Shortcuts',
-          body: String.raw`Any right triangle obeys $c^2 = a^2 + b^2$ with area $\frac{1}{2}ab$. Memorize the two special triangles: **45°-45°-90°** ($x, x, x\sqrt{2}$) and **equilateral** ($A = \frac{\sqrt{3}}{4}s^2$).`,
-          formula: String.raw`c = \sqrt{a^2 + b^2},\qquad A_{\text{equil}} = \frac{\sqrt{3}}{4}s^2`,
+          title: 'Right & Special Triangles',
+          points: [
+            String.raw`Right triangle: $c^2 = a^2 + b^2$ and $A = \frac{1}{2}ab$.`,
+            String.raw`$45^\circ$-$45^\circ$-$90^\circ$ sides scale as $x : x : x\sqrt{2}$.`,
+            String.raw`Equilateral triangle has all $60^\circ$ angles and $A = \frac{\sqrt{3}}{4}s^2$.`
+          ],
+          formula: [
+            String.raw`c = \sqrt{a^2 + b^2}`,
+            String.raw`A_{\text{equil}} = \frac{\sqrt{3}}{4}s^2`
+          ],
           example: {
-            prompt: String.raw`Find the hypotenuse of a right triangle with legs $7\text{ m}$ and $14\text{ m}$.`,
-            given: 'a = 7 m, b = 14 m',
-            work: String.raw`c = \sqrt{7^2 + 14^2} = \sqrt{245} = 15.652\text{ m}`,
-            answer: '15.652 m'
+            prompt: String.raw`Right triangle with legs $a = 3$ and $b = 4$. Find $c$ and area $A$.`,
+            work: [String.raw`c = \sqrt{3^2 + 4^2} = 5,\qquad A = \frac{1}{2}(3)(4) = 6`],
+            answer: 'c = 5, A = 6'
           },
           visual: (p, h) => h.wrap(
-            `<polygon points="105,310 315,310 105,155" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
-            h.rightAngle(105, 310, 1, 0, 0, -1, 14, p.stroke) +
-            h.mono(90, 235, 'a', p.accent, 15, 'end') + h.mono(210, 336, 'b', p.accent, 15) + h.mono(222, 222, 'c', p.sage, 15, 'start') +
-            `<polygon points="365,310 515,310 440,180" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4" stroke-linejoin="round"/>` +
-            h.mono(440, 336, 's', p.sage, 15) + h.mono(440, 265, '60°', p.sage, 13) +
-            h.pill(210, 74, 'Right: c² = a² + b²', { fill: p.surface, border: p.accent, color: p.accent, size: 12 }) +
-            h.pill(440, 74, 'Equil: A = (√3/4)s²', { fill: p.surface, border: p.sage, color: p.sage, size: 12 })
+            `<polygon points="75,300 225,300 75,180" fill="${p.accentSoft}" stroke="${p.stroke}" stroke-width="2.2" stroke-linejoin="round"/>` +
+            h.rightAngle(75, 300, 1, 0, 0, -1, 12, p.stroke) +
+            h.mono(62, 240, 'a', p.accent, 14, 'end') + h.mono(150, 322, 'b', p.accent, 14) + h.mono(164, 224, 'c', p.stroke, 14, 'start') +
+            `<polygon points="260,300 380,300 260,180" fill="${p.ochreSoft}" stroke="${p.ochre}" stroke-width="2.2" stroke-linejoin="round"/>` +
+            h.rightAngle(260, 300, 1, 0, 0, -1, 12, p.ochre) +
+            h.mono(320, 322, 'x', p.ochre, 13.5) + h.mono(336, 228, 'x√2', p.ochre, 13, 'start') +
+            `<polygon points="415,300 545,300 480,187" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2" stroke-linejoin="round"/>` +
+            h.mono(480, 322, 's', p.sage, 14) + h.mono(480, 265, '60°', p.sage, 12.5) +
+            h.pill(150, 96, 'Right', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 }) +
+            h.pill(320, 96, '45°-45°-90°', { fill: p.surface, border: p.ochre, color: p.ochre, size: 11.5 }) +
+            h.pill(480, 96, 'Equilateral', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
           )
         },
         {
-          tag: 'Formula',
+          tag: 'Circles in Triangles',
           title: 'Heron’s Area, Inradius & Exradius',
-          body: String.raw`Know all 3 sides ($a, b, c$) with no angles? Start with semi-perimeter $s = \frac{a+b+c}{2}$. Once you have area $A$, you instantly get both the **inscribed** circle ($r$) and **escribed** circle ($r_b$).`,
-          formula: String.raw`A = \sqrt{s(s-a)(s-b)(s-c)},\qquad r = \frac{A}{s},\qquad r_b = \frac{A}{s - b}`,
+          points: [
+            String.raw`Given 3 sides ($a, b, c$), compute semi-perimeter $s = \frac{a+b+c}{2}$ first.`,
+            String.raw`Divide area $A$ by $s$ for the incircle, or by $(s - b)$ for the excircle on side $b$.`
+          ],
+          formula: [
+            String.raw`A = \sqrt{s(s - a)(s - b)(s - c)}`,
+            String.raw`r = \frac{A}{s},\qquad r_b = \frac{A}{s - b}`
+          ],
           example: {
-            prompt: String.raw`Sides $a = 30$, $b = 35$, $c = 40$. Find exradius $r_b$ tangent to side $b = 35$.`,
-            given: 's = 52.5, A = 508.33',
-            work: String.raw`r_b = \frac{508.33}{52.5 - 35} = \frac{508.33}{17.5} = 29.05\text{ cm}`,
-            answer: '29.05 cm (C = 182.51 cm)'
+            prompt: String.raw`For a $3$-$4$-$5$ triangle ($s = 6$, $A = 6$), find $r$ and $r_4$.`,
+            work: [String.raw`r = \frac{6}{6} = 1,\qquad r_4 = \frac{6}{6 - 4} = 3`],
+            answer: 'r = 1, r₄ = 3'
           },
           visual: (p, h) => h.wrap(
             `<polygon points="105,300 250,300 180,155" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
@@ -297,21 +373,31 @@ if (window.LessonPlans) {
           )
         },
         {
-          tag: 'Decision Guide',
+          tag: 'Oblique Laws',
           title: 'Law of Sines vs. Law of Cosines',
-          body: String.raw`Look for an **opposite pair** (a known side and the angle directly across from it). Have one? Use **Law of Sines**. No opposite pair (SAS or SSS)? Start with **Law of Cosines**.`,
-          formula: String.raw`\frac{a}{\sin A} = \frac{b}{\sin B} = 2R \qquad|\qquad c^2 = a^2 + b^2 - 2ab\cos C`,
+          points: [
+            String.raw`Know an **opposite side-angle pair**? Start with Law of Sines.`,
+            String.raw`Given **SAS** or **SSS**? Start with Law of Cosines.`
+          ],
+          formula: [
+            String.raw`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}`,
+            String.raw`c^2 = a^2 + b^2 - 2ab\cos C`
+          ],
+          example: {
+            prompt: String.raw`SAS triangle with $a = 4$, $b = 6$, $C = 60^\circ$. Find side $c$.`,
+            work: [String.raw`c = \sqrt{4^2 + 6^2 - 2(4)(6)\cos 60^\circ} = \sqrt{28} \approx 5.29`],
+            answer: 'c ≈ 5.29'
+          },
           table: {
-            caption: 'Which Oblique Triangle Law to Pick First?',
-            headers: ['Given Info', 'First Law to Use', 'Why'],
+            headers: ['Given', 'Start With', 'Reason'],
             rows: [
-              ['AAS / ASA / SSA', 'Law of Sines', 'You already have an opposite side-angle pair'],
-              ['SAS (2 sides + included $\\angle$)', 'Law of Cosines', 'Solves the missing opposite side directly'],
-              ['SSS (all 3 sides)', 'Law of Cosines', 'Finds the largest angle safely (handles $>90^\\circ$)']
+              ['AAS / ASA / SSA', 'Law of Sines', 'Opposite pair is known'],
+              ['SAS', 'Law of Cosines', 'Solves missing opposite side'],
+              ['SSS', 'Law of Cosines', 'Finds obtuse angles safely']
             ],
             highlightRow: 2
           },
-          takeaway: String.raw`Never use Law of Sines to find the **largest angle** first—$\sin^{-1}$ can never output an obtuse angle ($> 90^\circ$).`
+          takeaway: String.raw`Never find the **largest angle** with $\sin^{-1}$—it cannot return angles $> 90^\circ$.`
         }
       ]
     },
@@ -323,25 +409,28 @@ if (window.LessonPlans) {
       subject: 'math',
       order: 2,
       title: 'Circles, Chords & Polygons',
-      subtitle: 'Master radian arcs, tangent-chord right triangles, and polygon angle splits.',
-      estMin: 4,
       formulaTopics: ['circles', 'polygons'],
       problemTopics: ['Geometry'],
       cards: [
         {
-          tag: 'Core Idea',
-          title: 'Arcs & Sectors: Always Convert θ to Radians',
-          body: String.raw`One radian is the angle where arc length equals radius $r$. That makes arc length $s = r\theta$ and sector area $A = \frac{1}{2}r^2\theta$ effortless—as long as $\theta$ is in **radians**.`,
-          formula: String.raw`s = r\theta,\qquad A_{\text{sector}} = \frac{1}{2}r^2\theta,\qquad \theta_{\text{rad}} = \theta^\circ \cdot \frac{\pi}{180^\circ}`,
+          tag: 'Arcs & Sectors',
+          title: 'Always Use Radians for Arcs & Sectors',
+          points: [
+            String.raw`Central angle $\theta$ **must** be in radians ($\theta^\circ \cdot \frac{\pi}{180^\circ}$).`,
+            String.raw`Arc length is $r\theta$; sector area is $\frac{1}{2}r^2\theta = \frac{1}{2}rs$.`
+          ],
+          formula: [
+            String.raw`s = r\theta`,
+            String.raw`A_{\text{sector}} = \frac{1}{2}r^2\theta`
+          ],
           example: {
-            prompt: String.raw`Two cities $270\text{ km}$ apart lie on a meridian ($R = 4,230\text{ km}$). Find central angle $\theta$.`,
-            given: 's = 270 km, R = 4,230 km',
-            work: String.raw`\theta = \frac{s}{R} = \frac{270}{4230} = \frac{3}{47}\text{ rad}`,
-            answer: '3/47 rad'
+            prompt: String.raw`Circle with $r = 6$ and $\theta = \frac{\pi}{3}$ ($60^\circ$). Find $s$ and $A$.`,
+            work: [String.raw`s = 6\left(\frac{\pi}{3}\right) = 2\pi,\qquad A = \frac{1}{2}(6^2)\left(\frac{\pi}{3}\right) = 6\pi`],
+            answer: 's = 2π, A = 6π'
           },
           visual: (p, h) => {
-            const cx = 290, cy = 245, R = 135;
-            const a = 62 * Math.PI / 180;
+            const cx = 290, cy = 245, R = 132;
+            const a = 60 * Math.PI / 180;
             const x2 = cx + R * Math.cos(a), y2 = cy - R * Math.sin(a);
             return h.wrap(
               `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${p.grid}" stroke-width="1.6" stroke-dasharray="6 4"/>` +
@@ -349,60 +438,75 @@ if (window.LessonPlans) {
               `<path d="M ${cx + R},${cy} A ${R},${R} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="3.6"/>` +
               h.mono(cx + 64, cy + 20, 'r', p.stroke, 14) +
               h.mono(cx + 38, cy - 18, 'θ (rad)', p.sage, 13) +
-              h.mono(cx + 128, cy - 82, 's = rθ', p.accent, 14, 'start')
+              h.mono(cx + 125, cy - 82, 's = rθ', p.accent, 14, 'start')
             );
           }
         },
         {
-          tag: 'Pattern',
-          title: 'Two Killer Circle-Chord Tricks',
-          body: String.raw`1) A chord tangent to an inner concentric circle forms a **right triangle** with legs $r$ and $L/2$ and hypotenuse $R$. 2) Any two intersecting chords split so the products of their segments are equal: $a \cdot b = c \cdot d$.`,
-          formula: String.raw`R^2 = r^2 + \left(\frac{L}{2}\right)^2 \qquad|\qquad a \cdot b = c \cdot d`,
+          tag: 'Chords',
+          title: 'Tangent Chords & Intersecting Chords',
+          points: [
+            String.raw`Radius to a tangent point meets at **$90^\circ$** and halves the outer chord.`,
+            String.raw`Crossing chords split into equal products: $a \cdot b = c \cdot d$.`
+          ],
+          formula: [
+            String.raw`R^2 = r^2 + \left(\frac{L}{2}\right)^2`,
+            String.raw`a \cdot b = c \cdot d`
+          ],
           example: {
-            prompt: String.raw`A $25\text{ cm}$ chord is tangent to an inner circle of radius $10\text{ cm}$. Find outer radius $R$.`,
-            given: 'r = 10 cm, half-chord = 12.5 cm',
-            work: String.raw`R = \sqrt{10^2 + 12.5^2} = \sqrt{256.25} \approx 16\text{ cm}`,
-            answer: '16 cm'
+            prompt: String.raw`Inner radius $r = 3$, tangent chord $L = 8$ ($L/2 = 4$). Find outer radius $R$.`,
+            work: [String.raw`R = \sqrt{3^2 + 4^2} = 5`],
+            answer: 'R = 5'
           },
           visual: (p, h) => {
-            const cx = 300, cy = 205, R = 132, r = 80;
-            const half = Math.sqrt(R * R - r * r);
+            const c1x = 165, cy = 205, R1 = 96, r1 = 58, half = Math.sqrt(R1 * R1 - r1 * r1);
+            const c2x = 435, R2 = 96;
             return h.wrap(
-              `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${p.grid}" stroke-width="2"/>` +
-              `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.grid}" stroke-width="1.8"/>` +
-              `<line x1="${(cx - half).toFixed(1)}" y1="${cy - r}" x2="${(cx + half).toFixed(1)}" y2="${cy - r}" stroke="${p.accent}" stroke-width="2.6"/>` +
-              `<polygon points="${cx},${cy} ${cx},${cy - r} ${(cx + half).toFixed(1)},${cy - r}" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.6"/>` +
-              h.rightAngle(cx, cy - r, 1, 0, 0, 1, 13, p.sage) +
-              h.mono(cx - 12, cy - r / 2, 'r', p.stroke, 14, 'end') +
-              h.mono(cx + half / 2, cy - r - 12, 'L/2', p.accent, 13.5) +
-              h.mono(cx + half / 2 + 18, cy - r / 2 + 12, 'R', p.sage, 14, 'start')
+              `<circle cx="${c1x}" cy="${cy}" r="${R1}" fill="none" stroke="${p.grid}" stroke-width="1.8"/>` +
+              `<circle cx="${c1x}" cy="${cy}" r="${r1}" fill="none" stroke="${p.grid}" stroke-width="1.6"/>` +
+              `<line x1="${(c1x - half).toFixed(1)}" y1="${cy - r1}" x2="${(c1x + half).toFixed(1)}" y2="${cy - r1}" stroke="${p.accent}" stroke-width="2.4"/>` +
+              `<polygon points="${c1x},${cy} ${c1x},${cy - r1} ${(c1x + half).toFixed(1)},${cy - r1}" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.4"/>` +
+              h.rightAngle(c1x, cy - r1, 1, 0, 0, 1, 11, p.sage) +
+              h.mono(c1x - 10, cy - r1 / 2, 'r', p.stroke, 12.5, 'end') +
+              h.mono(c1x + half / 2, cy - r1 - 10, 'L/2', p.accent, 12) +
+              h.mono(c1x + half / 2 + 12, cy - r1 / 2 + 12, 'R', p.sage, 12.5, 'start') +
+              h.pill(c1x, 344, 'Tangent Chord', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 }) +
+              `<circle cx="${c2x}" cy="${cy}" r="${R2}" fill="${p.well}" stroke="${p.stroke}" stroke-width="2"/>` +
+              `<line x1="${c2x - 84}" y1="${cy - 45}" x2="${c2x + 76}" y2="${cy + 58}" stroke="${p.accent}" stroke-width="2.6"/>` +
+              `<line x1="${c2x - 62}" y1="${cy + 72}" x2="${c2x + 74}" y2="${cy - 60}" stroke="${p.sage}" stroke-width="2.6"/>` +
+              h.mono(c2x - 42, cy - 28, 'a', p.accent, 13.5) + h.mono(c2x + 42, cy + 44, 'b', p.accent, 13.5) +
+              h.mono(c2x - 32, cy + 52, 'c', p.sage, 13.5) + h.mono(c2x + 42, cy - 36, 'd', p.sage, 13.5) +
+              h.pill(c2x, 344, 'a·b = c·d', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 })
             );
           },
-          takeaway: String.raw`The intersecting-chords rule $a^2 = h(D - h)$ also solves spherical cap & brine tank problems in one line!`
+          takeaway: String.raw`For a spherical cap of half-width $a$ and depth $h$, $a^2 = h(D - h)$ uses the exact same chord rule.`
         },
         {
-          tag: 'Formula',
-          title: 'Polygon Interior Angles = (n − 2) Triangles',
-          body: String.raw`Drawing diagonals from one vertex splits any $n$-sided polygon into $(n - 2)$ triangles of $180^\circ$ each. For a **regular** polygon, divide equally by $n$.`,
-          formula: String.raw`\text{Sum} = (n - 2)\cdot 180^\circ,\qquad \theta_{\text{each}} = \frac{(n - 2)\cdot 180^\circ}{n}`,
+          tag: 'Polygons',
+          title: 'Interior & Exterior Polygon Angles',
+          points: [
+            String.raw`Diagonals from one corner split an $n$-gon into $(n - 2)$ triangles.`,
+            String.raw`Exterior angles of any convex polygon always sum to $360^\circ$.`
+          ],
+          formula: [
+            String.raw`\theta_{\text{int}} = \frac{(n - 2)\cdot 180^\circ}{n}`,
+            String.raw`\theta_{\text{ext}} = \frac{360^\circ}{n}`
+          ],
           example: {
-            prompt: String.raw`Find each interior angle of a regular pentagon ($n = 5$).`,
-            given: 'n = 5 → 3 triangles',
-            work: String.raw`\theta = \frac{(5 - 2)\cdot 180^\circ}{5} = \frac{540^\circ}{5} = 108^\circ`,
-            answer: '108°'
+            prompt: String.raw`Find the exterior and interior angle of a regular hexagon ($n = 6$).`,
+            work: [String.raw`\theta_{\text{ext}} = \frac{360^\circ}{6} = 60^\circ,\qquad \theta_{\text{int}} = 180^\circ - 60^\circ = 120^\circ`],
+            answer: '60° ext, 120° int'
           },
           visual: (p, h) => {
-            const cx = 300, cy = 205, R = 122;
-            const pts = Array.from({ length: 5 }, (_, i) => {
-              const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+            const cx = 300, cy = 200, R = 112;
+            const pts = Array.from({ length: 6 }, (_, i) => {
+              const a = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
               return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
             });
             return h.wrap(
               `<polygon points="${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${p.sageSoft}" stroke="${p.stroke}" stroke-width="2.4" stroke-linejoin="round"/>` +
-              `<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[2][0].toFixed(1)}" y2="${pts[2][1].toFixed(1)}" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 4"/>` +
-              `<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[3][0].toFixed(1)}" y2="${pts[3][1].toFixed(1)}" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 4"/>` +
-              h.mono(300, 240, '180°', p.sage, 14) + h.mono(232, 198, '180°', p.sage, 13) + h.mono(368, 198, '180°', p.sage, 13) +
-              h.pill(300, 360, '5 sides → 3 triangles → 540° ÷ 5 = 108°', { fill: p.surface, border: p.sage, color: p.sage })
+              [2, 3, 4].map(i => `<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[i][0].toFixed(1)}" y2="${pts[i][1].toFixed(1)}" stroke="${p.accent}" stroke-width="1.8" stroke-dasharray="6 4"/>`).join('') +
+              h.pill(300, 354, 'n sides → (n − 2) triangles of 180°', { fill: p.surface, border: p.sage, color: p.sage })
             );
           }
         }
@@ -416,60 +520,76 @@ if (window.LessonPlans) {
       subject: 'math',
       order: 3,
       title: '3D Solids: Prisms, Cones, Spheres & Pappus',
-      subtitle: 'Group every 3D volume formula into 3 easy families so you stop memorizing blind.',
-      estMin: 5,
       formulaTopics: ['prisms-cylinders', 'pyramids-cones', 'spheres', 'solids-general'],
       problemTopics: ['Geometry'],
       cards: [
         {
           tag: 'Family 1',
-          title: 'Uniform Extrusions vs. Pointed Solids (1 vs. 1/3)',
-          body: String.raw`Every straight-walled solid (prism, cylinder, box) has volume **Base × Height** ($Bh$). Tapering that exact same base to a point (pyramid, cone) always cuts the volume to **$\frac{1}{3}Bh$**.`,
-          formula: String.raw`V_{\text{prism/cyl}} = Bh \qquad|\qquad V_{\text{pyramid/cone}} = \frac{1}{3}Bh`,
+          title: 'Extruded Walls vs. Pointed Apex (1 vs. 1/3)',
+          points: [
+            String.raw`Uniform cross-section (prism, cylinder): $V = Bh$.`,
+            String.raw`Tapered to a point (pyramid, cone): $V = \frac{1}{3}Bh$.`,
+            String.raw`Melting or recasting conserves total volume ($V_1 = V_2$).`
+          ],
+          formula: [
+            String.raw`V_{\text{prism/cyl}} = Bh`,
+            String.raw`V_{\text{pyr/cone}} = \frac{1}{3}Bh`
+          ],
+          example: {
+            prompt: String.raw`Cylinder with $r = 3$, $h = 5$. Compare its volume with a cone of the same base and height.`,
+            work: [String.raw`V_{\text{cyl}} = \pi(3^2)(5) = 45\pi,\qquad V_{\text{cone}} = \frac{1}{3}(45\pi) = 15\pi`],
+            answer: '45π vs. 15π'
+          },
           visual: (p, h) => h.wrap(
             h.txt(175, 48, 'Uniform Walls: V = Bh', p.sage, 14) +
             `<ellipse cx="175" cy="115" rx="68" ry="20" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
-            `<path d="M 107,115 V 280 A 68,20 0 0 0 243,280 V 115" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
-            h.mono(175, 325, 'Full Cylinder = πr²h', p.stroke, 12.5) +
-            h.txt(425, 48, 'Tapered to Apex: V = (1/3)Bh', p.accent, 14) +
-            `<path d="M 425,115 L 357,280 A 68,20 0 0 0 493,280 Z" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>` +
-            `<ellipse cx="425" cy="280" rx="68" ry="20" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-            h.mono(425, 325, 'Cone = (1/3)πr²h', p.stroke, 12.5)
-          ),
-          takeaway: String.raw`When a solid is melted and recast (e.g., gold wedge → rectangular bar), **volume stays 100% conserved**: $V_{\text{before}} = V_{\text{after}}$.`
+            `<path d="M 107,115 V 275 A 68,20 0 0 0 243,275 V 115" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
+            h.mono(175, 322, 'Base B × Height h', p.stroke, 12.5) +
+            h.txt(425, 48, 'Pointed Apex: V = (1/3)Bh', p.accent, 14) +
+            `<path d="M 425,115 L 357,275 A 68,20 0 0 0 493,275 Z" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.2"/>` +
+            `<ellipse cx="425" cy="275" rx="68" ry="20" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
+            h.mono(425, 322, 'One-Third of Prism', p.stroke, 12.5)
+          )
         },
         {
           tag: 'Family 2',
-          title: 'Spheres, Wedges, Lunes & Zones',
-          body: String.raw`A wedge or lune of angle $\theta$ is just the fraction $\frac{\theta}{360^\circ}$ of a full sphere. And any spherical zone/cap of thickness $h$ has curved area $A = 2\pi Rh$ (Archimedes’ hat-box rule).`,
-          formula: String.raw`V_{\text{wedge}} = \frac{\theta^\circ}{360^\circ}\!\left(\frac{4}{3}\pi R^3\right),\qquad A_{\text{zone}} = 2\pi Rh`,
+          title: 'Spheres, Wedges & Spherical Zones',
+          points: [
+            String.raw`A wedge or lune of angle $\theta$ is simply $\frac{\theta^\circ}{360^\circ}$ of a full sphere.`,
+            String.raw`Curved zone area depends **only** on sphere radius $R$ and slice height $h$.`
+          ],
+          formula: [
+            String.raw`V = \frac{4}{3}\pi R^3,\qquad SA = 4\pi R^2`,
+            String.raw`A_{\text{zone}} = 2\pi Rh`
+          ],
           example: {
-            prompt: String.raw`Find the curved area of a brine zone $h = 15\text{ in}$ deep inside a sphere of radius $R = 20.833\text{ in}$.`,
-            given: 'R = 20.833 in, h = 15 in',
-            work: String.raw`A = 2\pi(20.833)(15) = 1,963.46\text{ in}^2`,
-            answer: '1,963.46 in²'
+            prompt: String.raw`Sphere of radius $R = 3$. Find full volume and a $90^\circ$ wedge volume.`,
+            work: [String.raw`V = \frac{4}{3}\pi(3^3) = 36\pi,\qquad V_{90^\circ} = \frac{90}{360}(36\pi) = 9\pi`],
+            answer: '36π full, 9π wedge'
           },
-          table: {
-            caption: 'Sphere Family Quick Reference',
-            headers: ['Solid / Surface', 'Formula'],
-            rows: [
-              ['Full Sphere Volume / SA', '$\\frac{4}{3}\\pi R^3$ / $4\\pi R^2$'],
-              ['Wedge ($\\theta^\\circ$) / Lune', 'Multiply full sphere by $\\theta / 360^\\circ$'],
-              ['Spherical Zone Curved Area', '$2\\pi R h$ (depends only on $R$ and $h$!)']
-            ],
-            highlightRow: 2
-          }
+          visual: (p, h) => h.wrap(
+            `<circle cx="170" cy="200" r="95" fill="none" stroke="${p.grid}" stroke-width="1.6" stroke-dasharray="5 4"/>` +
+            `<path d="M 170,105 A 95,95 0 0 1 265,200 L 170,200 Z" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="2.4"/>` +
+            h.mono(202, 178, 'θ', p.accent, 14) +
+            h.pill(170, 338, 'Wedge = (θ/360°) × Full', { fill: p.surface, border: p.accent, color: p.accent, size: 11.5 }) +
+            `<circle cx="430" cy="200" r="95" fill="none" stroke="${p.grid}" stroke-width="1.8"/>` +
+            `<rect x="342" y="160" width="176" height="65" fill="${p.sageSoft}" stroke="${p.sage}" stroke-width="2.2"/>` +
+            h.dimLine(534, 160, 534, 225, 'h', { kind: 's', ox: 18, oy: 0 }) +
+            h.pill(430, 338, 'Zone Area = 2πRh', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
+          )
         },
         {
           tag: 'Family 3',
-          title: 'Pappus-Guldinus Theorem (Revolved Shapes)',
-          body: String.raw`To revolve any flat polygon or composite area $A$ around an external axis, skip multi-part integrals: multiply **area $A$** by the circular distance **$2\pi\bar{r}$** traveled by its centroid.`,
-          formula: String.raw`V = 2\pi\bar{r}A = 2\pi\sum(A_i \bar{r}_i)`,
+          title: 'Pappus-Guldinus Theorem',
+          points: [
+            String.raw`Revolve any flat area $A$ around an external axis without integrating.`,
+            String.raw`Multiply area $A$ by its centroid’s circular path $2\pi\bar{r}$.`
+          ],
+          formula: [String.raw`V = 2\pi\bar{r}A = 2\pi\sum(A_i \bar{r}_i)`],
           example: {
-            prompt: String.raw`A composite pentagon splits into a trapezoid ($A_1 = 6$, $\bar{y}_1 = 10/9$) and triangle ($A_2 = 4$, $\bar{y}_2 = 8/3$) revolved about the $x$-axis.`,
-            given: 'Σ(Aᵢȳᵢ) = 6(10/9) + 4(8/3) = 52/3',
-            work: String.raw`V = 2\pi\left(\frac{52}{3}\right) = \frac{104\pi}{3} \approx 109`,
-            answer: '109 cubic units'
+            prompt: String.raw`Revolve a $2 \times 2$ square ($A = 4$) whose center is $\bar{r} = 5$ from the axis.`,
+            work: [String.raw`V = 2\pi(5)(4) = 40\pi`],
+            answer: '40π'
           },
           visual: (p, h) => h.wrap(
             `<line x1="75" y1="315" x2="525" y2="315" stroke="${p.stroke}" stroke-width="2.4"/>` +
@@ -480,7 +600,7 @@ if (window.LessonPlans) {
             h.mono(300, 160, 'Area A', p.accent, 14) +
             h.pill(300, 62, 'V = Area A × Centroid Path (2πr̄)', { fill: p.surface, border: p.sage, color: p.sage })
           ),
-          takeaway: String.raw`The axis of revolution must **never cross through the interior** of the generating area $A$.`
+          takeaway: String.raw`The axis of revolution must **never cut through** the interior of area $A$.`
         }
       ]
     }

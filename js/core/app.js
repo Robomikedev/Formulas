@@ -1410,7 +1410,6 @@ function renderHomeLessonsPane() {
                 <span class="lesson-num-badge">${done ? '✓' : num}</span>
                 <div class="min-w-0 flex-1">
                   <p class="text-xs sm:text-sm font-bold leading-snug truncate">${l.title}</p>
-                  <p class="text-[11px] sm:text-xs nb-muted truncate">${l.subtitle || ''}</p>
                 </div>
                 <span class="text-[11px] font-mono nb-muted shrink-0 tabular-nums">${l.cards.length} cards</span>
               </button>

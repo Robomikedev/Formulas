@@ -1714,7 +1714,7 @@ body[data-screen="lessons"] #installBtn {
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  padding: 0.78rem 0.9rem;
+  padding: 0.6rem 0.85rem;
   display: flex;
   align-items: center;
   gap: 0.78rem;
@@ -1788,4 +1788,72 @@ body[data-screen="lessons"] #installBtn {
     min-height: 210px !important;
     max-height: 44dvh !important;
   }
+}
+
+.lesson-body {
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+
+.lesson-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.lesson-points li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.lesson-points li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.52em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+.lesson-formula-box {
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.lesson-formula-math,
+.lesson-ex-math {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  width: 100%;
+}
+
+.lesson-math-line {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lesson-math-line .katex-display {
+  margin: 0 !important;
+}
+
+.lesson-ex-math-box {
+  background-color: var(--surface-alt);
+  border: 1.25px solid var(--border-muted);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  overflow-x: auto;
+  max-width: 100%;
 }

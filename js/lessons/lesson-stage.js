@@ -3,8 +3,8 @@ window.LessonStage = (() => {
   let cardIdx = 0;
   let active = false;
   let initialized = false;
+  let resizeObserver = null;
 
-  // DOM refs
   let stageEl, containerEl;
   let visualCardEl, topicSwatchEl, topicLabelEl, stepBadgeEl, svgEl, tableEl;
   let rightPaneEl, scrollEl, tagEl, lessonTitleEl, cardTitleEl, bodyEl;
@@ -32,19 +32,48 @@ window.LessonStage = (() => {
     el.textContent = tex;
   }
 
-  function fitMath() {
-    if (!window.AppBridge || typeof window.AppBridge.fitMathToBox !== 'function') return;
-    requestAnimationFrame(() => {
-      if (formulaWrapEl && formulaOutEl && !formulaWrapEl.classList.contains('hidden')) {
-        window.AppBridge.fitMathToBox(formulaWrapEl, formulaOutEl);
-      }
-      if (exampleWrapEl) {
-        exampleWrapEl.querySelectorAll('[data-les-ex-box]').forEach(box => {
-          const inner = box.querySelector('[data-les-ex-math]');
-          if (inner) window.AppBridge.fitMathToBox(box, inner);
-        });
+  function renderMathLines(container, value, lineClass = 'lesson-math-line') {
+    if (!container) return false;
+    const lines = Array.isArray(value)
+      ? value.filter(Boolean)
+      : (value ? [value] : []);
+    container.innerHTML = '';
+    if (!lines.length) return false;
+    lines.forEach((tex) => {
+      const row = document.createElement('div');
+      row.className = lineClass;
+      renderLatexInto(row, tex, true);
+      container.appendChild(row);
+    });
+    return true;
+  }
+
+  function fitMathContainer(boxEl, baseRem = 1.18, minRem = 0.72) {
+    if (!boxEl || boxEl.classList.contains('hidden')) return;
+    const avail = boxEl.clientWidth - 26;
+    if (avail <= 40) return;
+
+    boxEl.querySelectorAll('.lesson-math-line').forEach((line) => {
+      const katexEl = line.querySelector('.katex') || line;
+      katexEl.style.fontSize = `${baseRem}rem`;
+      const measured = katexEl.getBoundingClientRect().width || line.scrollWidth;
+      if (measured > avail) {
+        const scaled = Math.max(minRem, baseRem * (avail / measured) * 0.96);
+        katexEl.style.fontSize = `${scaled.toFixed(3)}rem`;
       }
     });
+  }
+
+  function fitMath() {
+    const run = () => {
+      fitMathContainer(formulaWrapEl, 1.18, 0.72);
+      if (exampleWrapEl) {
+        exampleWrapEl.querySelectorAll('[data-les-ex-box]').forEach((box) => {
+          fitMathContainer(box, 1.02, 0.70);
+        });
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(run));
   }
 
   function initDom() {
@@ -94,6 +123,19 @@ window.LessonStage = (() => {
           cardIdx = target;
           renderCard(dir);
         }
+      });
+    }
+
+    if (typeof ResizeObserver === 'function' && rightPaneEl) {
+      resizeObserver = new ResizeObserver(() => {
+        if (active) fitMath();
+      });
+      resizeObserver.observe(rightPaneEl);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (active) fitMath();
       });
     }
 
@@ -154,16 +196,20 @@ window.LessonStage = (() => {
     if (tagEl) tagEl.textContent = card.tag || `Part ${cardIdx + 1}`;
     if (lessonTitleEl) lessonTitleEl.textContent = lesson.title;
     if (cardTitleEl) cardTitleEl.textContent = card.title || '';
-    if (bodyEl) bodyEl.innerHTML = fmtInline(card.body || '');
+
+    if (bodyEl) {
+      if (Array.isArray(card.points) && card.points.length) {
+        bodyEl.innerHTML = `<ul class="lesson-points">${card.points.map(pt => `<li>${fmtInline(pt)}</li>`).join('')}</ul>`;
+      } else if (card.body) {
+        bodyEl.innerHTML = `<p class="text-sm leading-relaxed">${fmtInline(card.body)}</p>`;
+      } else {
+        bodyEl.innerHTML = '';
+      }
+    }
 
     if (formulaWrapEl && formulaOutEl) {
-      if (card.formula) {
-        formulaWrapEl.classList.remove('hidden');
-        renderLatexInto(formulaOutEl, card.formula, true);
-      } else {
-        formulaWrapEl.classList.add('hidden');
-        formulaOutEl.innerHTML = '';
-      }
+      const hasFormula = renderMathLines(formulaOutEl, card.formula);
+      formulaWrapEl.classList.toggle('hidden', !hasFormula);
     }
 
     if (exampleWrapEl) {
@@ -172,16 +218,14 @@ window.LessonStage = (() => {
         exampleWrapEl.classList.remove('hidden');
         exampleWrapEl.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="lesson-ex-pill">Short Example</span>
-            ${ex.answer ? `<span class="text-[11px] font-bold font-mono nb-accent truncate">Ans: ${esc(ex.answer)}</span>` : ''}
+            <span class="lesson-ex-pill">Example</span>
+            ${ex.answer ? `<span class="text-[11px] font-bold font-mono nb-accent truncate">${esc(ex.answer)}</span>` : ''}
           </div>
-          ${ex.prompt ? `<p class="text-xs sm:text-sm font-medium leading-snug mt-1.5">${fmtInline(ex.prompt)}</p>` : ''}
-          ${ex.given ? `<p class="text-[11px] font-mono nb-muted mt-1">${esc(ex.given)}</p>` : ''}
-          ${ex.work ? `<div data-les-ex-box class="prob-step-eq-box mt-2"><div data-les-ex-math class="breakdown-display"></div></div>` : ''}
+          ${ex.prompt ? `<p class="text-xs sm:text-sm font-medium leading-snug mt-1">${fmtInline(ex.prompt)}</p>` : ''}
+          ${ex.work ? `<div data-les-ex-box class="lesson-ex-math-box mt-2"><div data-les-ex-math class="lesson-ex-math"></div></div>` : ''}
         `;
         if (ex.work) {
-          const mEl = exampleWrapEl.querySelector('[data-les-ex-math]');
-          renderLatexInto(mEl, ex.work, true);
+          renderMathLines(exampleWrapEl.querySelector('[data-les-ex-math]'), ex.work);
         }
       } else {
         exampleWrapEl.classList.add('hidden');
@@ -192,7 +236,7 @@ window.LessonStage = (() => {
     if (takeawayWrapEl) {
       if (card.takeaway) {
         takeawayWrapEl.classList.remove('hidden');
-        takeawayWrapEl.innerHTML = `<span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Key Check:</span><span>${fmtInline(card.takeaway)}</span>`;
+        takeawayWrapEl.innerHTML = `<span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Watch Out:</span><span>${fmtInline(card.takeaway)}</span>`;
       } else {
         takeawayWrapEl.classList.add('hidden');
         takeawayWrapEl.innerHTML = '';
@@ -210,9 +254,9 @@ window.LessonStage = (() => {
         finishActionsEl.classList.remove('hidden');
         finishActionsEl.innerHTML = `
           <div class="flex flex-wrap gap-2">
-            ${hasF ? `<button type="button" data-les-act="formulas" class="nb-btn h-9 px-3 text-xs font-bold">Review Formulas</button>` : ''}
-            ${hasF ? `<button type="button" data-les-act="drill" class="nb-btn h-9 px-3 text-xs font-bold">Drill Formulas</button>` : ''}
-            ${hasP ? `<button type="button" data-les-act="problems" class="nb-btn-primary h-9 px-3.5 text-xs font-bold">Solve Problems</button>` : ''}
+            ${hasF ? `<button type="button" data-les-act="formulas" class="nb-btn h-9 px-3 text-xs font-bold">Formulas</button>` : ''}
+            ${hasF ? `<button type="button" data-les-act="drill" class="nb-btn h-9 px-3 text-xs font-bold">Drill</button>` : ''}
+            ${hasP ? `<button type="button" data-les-act="problems" class="nb-btn-primary h-9 px-3.5 text-xs font-bold">Practice Problems</button>` : ''}
             ${nextLesson ? `<button type="button" data-les-act="next-lesson" class="nb-btn h-9 px-3 text-xs font-bold">Next Lesson →</button>` : ''}
           </div>
         `;
@@ -292,7 +336,7 @@ window.LessonStage = (() => {
     stageEl.addEventListener('touchstart', (e) => {
       if (!active || (e.touches && e.touches.length > 1)) return;
       const t = e.target;
-      if (!t || t.closest('button') || t.closest('.wt-table-wrap')) return;
+      if (!t || t.closest('button') || t.closest('.wt-table-wrap') || t.closest('.lesson-formula-box')) return;
       down = true; axis = null; dx = 0;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY;
     }, { passive: true });
