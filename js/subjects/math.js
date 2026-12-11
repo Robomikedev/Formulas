@@ -130,6 +130,15 @@
       {"id":"pp-pumps","name":"Pumps","group":"Industrial Plant"},
       {"id":"pp-compressors","name":"Compressors","group":"Industrial Plant"},
       {"id":"pp-fans","name":"Fans & Blowers","group":"Industrial Plant"}
+    ,
+      {"id":"pp-refrigeration","name":"Refrigeration","group":"Industrial Plant"},
+      {"id":"pp-aircon","name":"Airconditioning","group":"Industrial Plant"},
+      {"id":"pp-cooling-tower","name":"Cooling Tower","group":"Industrial Plant"},
+      {"id":"pp-evaporators","name":"Evaporators","group":"Industrial Plant"},
+      {"id":"pp-dryers","name":"Dryers","group":"Industrial Plant"},
+      {"id":"pp-piping","name":"Piping Systems","group":"Industrial Plant"},
+      {"id":"pp-mat-handling","name":"Materials Handling","group":"Industrial Plant"},
+      {"id":"pp-ac-dc","name":"AC & DC Machinery","group":"Industrial Plant"}
     ]
   });
 })();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v138';
+const CACHE_NAME = 'formulas-v139';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -72,7 +72,8 @@ const PRECACHE_ASSETS = [
   './js/subjects/pipe-b2.js',
   './js/subjects/pipe-b3.js',
   './js/subjects/pipe-b4.js',
-  './js/subjects/pipe-b5.js'
+  './js/subjects/pipe-b5.js',
+  './js/subjects/pipe-b6.js'
 ];
 
 function isHttpUrl(url) {
