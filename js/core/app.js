@@ -231,12 +231,6 @@ let studyMode = false;
 let isFormulaRevealed = true;
 let sessionMastered = new Set();
 let masteredIds = new Set();        // Formulas Mastered Pool
-let problemSets = [];               // Custom Exam Sets (per-set isolated progress)
-let draftSetType = 'all';
-let draftSetTopic = 'all';
-let draftSetCount = '20';           // '10' | '20' | '30' | '50' | 'all'
-let draftSetMode = 'quiz';          // 'quiz' | 'practice'
-let draftSetShuffle = true;
 let baseDeckCount = filteredSlides.length;
 let shuffleMode = false;
 let activeDetailTab = 'vars';
@@ -310,16 +304,6 @@ const homeProbList = document.getElementById('homeProbList');
 const homeElemSubjectChips = document.getElementById('homeElemSubjectChips');
 const homeElemSearch = document.getElementById('homeElemSearch');
 const homeElemList = document.getElementById('homeElemList');
-const openCreateSetBtn = document.getElementById('openCreateSetBtn');
-const createSetModal = document.getElementById('createSetModal');
-const closeCreateSetBtn = document.getElementById('closeCreateSetBtn');
-const setNameInput = document.getElementById('setNameInput');
-const setTypeChips = document.getElementById('setTypeChips');
-const setTopicSelect = document.getElementById('setTopicSelect');
-const setAvailCount = document.getElementById('setAvailCount');
-const setCountChips = document.getElementById('setCountChips');
-const setShuffleBtn = document.getElementById('setShuffleBtn');
-const createSetSubmitBtn = document.getElementById('createSetSubmitBtn');
 const homeProbModePracticeBtn = document.getElementById('homeProbModePracticeBtn');
 const homeProbModeQuizBtn = document.getElementById('homeProbModeQuizBtn');
 const homeProbShuffleBtn = document.getElementById('homeProbShuffleBtn');
@@ -401,96 +385,6 @@ function getAllSubjectProblems(subject = activeSubject) {
   return window.FormulaRegistry
     ? window.FormulaRegistry.getProblems({ subjectId: subject })
     : [];
-}
-
-function getValidProblemIdSet() {
-  return new Set(getAllSubjectProblems('all').map(p => p.id));
-}
-
-function loadProblemSets() {
-  const valid = getValidProblemIdSet();
-  try {
-    const raw = localStorage.getItem('problem-sets');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        problemSets = parsed
-          .filter(s => s && typeof s.id === 'string' && Array.isArray(s.ids))
-          .map(s => {
-            const cleanIds = s.ids.filter(id => valid.has(id));
-            const cleanAns = {};
-            if (s.answers && typeof s.answers === 'object') {
-              cleanIds.forEach(id => {
-                if (s.answers[id]) cleanAns[id] = s.answers[id];
-              });
-            }
-            return {
-              id: s.id,
-              name: String(s.name || 'Exam Set'),
-              subject: (s.subject === 'eng-econ' || s.subject === 'eng-sciences' || !s.subject) ? 'math' : s.subject,
-              mode: s.mode === 'practice' ? 'practice' : 'quiz',
-              ids: cleanIds,
-              answers: cleanAns,
-              currentIndex: Math.max(0, Math.min(Math.max(0, cleanIds.length - 1), Number(s.currentIndex) || 0)),
-              createdAt: Number(s.createdAt) || Date.now()
-            };
-          })
-          .filter(s => s.ids.length > 0);
-      }
-    }
-  } catch (e) {
-    problemSets = [];
-  }
-}
-
-function saveProblemSets() {
-  try { localStorage.setItem('problem-sets', JSON.stringify(problemSets)); } catch (e) {}
-}
-
-function getProblemSetById(setId) {
-  return problemSets.find(s => s.id === setId) || null;
-}
-
-function deleteProblemSet(setId) {
-  problemSets = problemSets.filter(s => s.id !== setId);
-  saveProblemSets();
-  if (currentScreen === 'home') renderHomeProblemsPane();
-}
-
-function updateProblemSetProgress(setId, currentIdx, answersObj) {
-  const s = getProblemSetById(setId);
-  if (!s) return;
-  if (Number.isInteger(currentIdx)) {
-    s.currentIndex = Math.max(0, Math.min(Math.max(0, s.ids.length - 1), currentIdx));
-  }
-  if (answersObj && typeof answersObj === 'object') {
-    s.answers = answersObj;
-  }
-  saveProblemSets();
-}
-
-function resetProblemSet(setId) {
-  const s = getProblemSetById(setId);
-  if (!s) return;
-  s.answers = {};
-  s.currentIndex = 0;
-  saveProblemSets();
-  if (currentScreen === 'home') renderHomeProblemsPane();
-}
-
-function openProblemSet(setId) {
-  const s = getProblemSetById(setId);
-  if (!s) return;
-  const map = new Map(getAllSubjectProblems('all').map(p => [p.id, p]));
-  const list = s.ids.map(id => map.get(id)).filter(Boolean);
-  if (!list.length) return;
-  showProblemView(list, {
-    mode: s.mode,
-    startIndex: s.currentIndex || 0,
-    label: s.name,
-    setId: s.id,
-    initialAnswers: s.answers || {}
-  });
 }
 
 const GEOMETRY_TOPIC_IDS = new Set([
@@ -941,114 +835,6 @@ function buildHomeGrid() {
   });
 }
 
-function getSetCandidateProblems(type = draftSetType, topic = draftSetTopic, subject = homeProbSubject) {
-  const all = getAllSubjectProblems(subject);
-  return all.filter(p => {
-    const isElement = Array.isArray(p.topics) && p.topics.includes('Elements');
-    if (type === 'computational' && isElement) return false;
-    if (type === 'elements' && !isElement) return false;
-    if (topic !== 'all') {
-      if (!getProblemTopicGroup(p).includes(topic)) return false;
-    }
-    return true;
-  });
-}
-
-function renderCreateSetModal() {
-  if (!createSetModal) return;
-  const allProbs = getAllSubjectProblems(homeProbSubject);
-
-  if (setTopicSelect) {
-    const topicSet = new Set();
-    allProbs.forEach(p => getProblemTopicGroup(p).forEach(g => topicSet.add(g)));
-    const topics = ['all', ...[...topicSet].sort()];
-    if (!topics.includes(draftSetTopic)) draftSetTopic = 'all';
-    setTopicSelect.innerHTML = topics.map(t => `<option value="${t}">${t === 'all' ? 'All Topics' : t}</option>`).join('');
-    setTopicSelect.value = draftSetTopic;
-  }
-
-  if (setTypeChips) {
-    setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.setType === draftSetType);
-    });
-  }
-
-  const avail = getSetCandidateProblems(draftSetType, draftSetTopic).length;
-  const desired = draftSetCount === 'all' ? avail : Math.min(avail, Number(draftSetCount) || 20);
-
-  if (setAvailCount) {
-    setAvailCount.textContent = `${avail} available`;
-  }
-
-  if (setCountChips) {
-    setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.setCount === draftSetCount);
-    });
-  }
-
-  createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.setMode === draftSetMode);
-  });
-
-  if (setShuffleBtn) {
-    setShuffleBtn.classList.toggle('is-active', draftSetShuffle);
-    setShuffleBtn.setAttribute('aria-pressed', String(draftSetShuffle));
-  }
-
-  if (createSetSubmitBtn) {
-    createSetSubmitBtn.textContent = `Create & Start (${desired})`;
-    createSetSubmitBtn.disabled = desired === 0;
-  }
-}
-
-function openCreateSetModal() {
-  if (!createSetModal) return;
-  draftSetType = homeTab === 'elements' ? 'elements' : 'computational';
-  draftSetTopic = homeProbFolder || 'all';
-  draftSetCount = '20';
-  draftSetMode = 'quiz';
-  draftSetShuffle = true;
-  if (setNameInput) setNameInput.value = '';
-  renderCreateSetModal();
-  createSetModal.classList.remove('hidden');
-  createSetModal.classList.add('flex');
-}
-
-function closeCreateSetModal() {
-  if (!createSetModal) return;
-  createSetModal.classList.add('hidden');
-  createSetModal.classList.remove('flex');
-}
-
-function submitCreateSet() {
-  const candidates = getSetCandidateProblems(draftSetType, draftSetTopic);
-  if (!candidates.length) return;
-  const pool = draftSetShuffle ? shuffleArray(candidates) : candidates.slice();
-  const count = draftSetCount === 'all' ? pool.length : Math.min(pool.length, Number(draftSetCount) || 20);
-  const picked = pool.slice(0, count);
-
-  const customName = setNameInput ? setNameInput.value.trim() : '';
-  const typeLbl = draftSetType === 'computational' ? 'Computational' : draftSetType === 'elements' ? 'Elements' : 'Mixed';
-  const scopeLbl = draftSetTopic !== 'all' ? draftSetTopic : typeLbl;
-  const name = customName || `${scopeLbl} | ${picked.length}`;
-
-  const newSet = {
-    id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    name,
-    subject: homeProbSubject,
-    mode: draftSetMode,
-    ids: picked.map(p => p.id),
-    answers: {},
-    currentIndex: 0,
-    createdAt: Date.now()
-  };
-
-  problemSets.unshift(newSet);
-  saveProblemSets();
-  closeCreateSetModal();
-  openProblemSet(newSet.id);
-}
-
 const PROB_FOLDER_VISUALS = {
   'Algebra':        { tint: 'tint-rose',    svg: '<svg viewBox="0 0 40 40" class="w-full h-full"><text x="20" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="currentColor">x²</text></svg>' },
   'Trigonometry':   { tint: 'tint-indigo',  svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="8,31 33,31 33,10"/><path d="M 16,31 A 8,8 0 0 0 14,26"/></svg>' },
@@ -1186,55 +972,8 @@ function renderHomeProblemsPane() {
   if (homeProbSetsSection) {
     homeProbSetsSection.classList.toggle('hidden', showList);
   }
-  if (!showList && homeProbSetsList) {
-    const subSets = problemSets.filter(s => (s.subject || 'math') === homeProbSubject);
-    if (subSets.length === 0) {
-      homeProbSetsList.classList.add('hidden');
-      homeProbSetsList.innerHTML = '';
-    } else {
-      homeProbSetsList.classList.remove('hidden');
-      homeProbSetsList.innerHTML = subSets.map(s => {
-        const total = s.ids.length;
-        const ansEntries = Object.values(s.answers || {});
-        const answered = ansEntries.length;
-        const correct = ansEntries.filter(a => a && a.isCorrect).length;
-        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-        const scorePart = answered > 0 ? ` | ${Math.round((correct / answered) * 100)}%` : '';
-        return `
-          <div data-open-set="${s.id}" class="exam-set-card" role="button" tabindex="0">
-            <div class="min-w-0 flex-1 space-y-1.5">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs sm:text-sm font-bold truncate">${String(s.name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
-                <span class="prob-mode-pill shrink-0">${s.mode}</span>
-              </div>
-              <div class="exam-set-bar-track">
-                <div class="exam-set-bar-fill" style="width:${pct}%"></div>
-              </div>
-              <p class="text-[11px] font-bold nb-muted tabular-nums">${answered} / ${total}${scorePart}</p>
-            </div>
-            <button type="button" data-del-set="${s.id}" class="exam-set-del" title="Delete Set" aria-label="Delete Set">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-        `;
-      }).join('');
-
-      homeProbSetsList.querySelectorAll('[data-open-set]').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-del-set]')) return;
-          openProblemSet(card.dataset.openSet);
-        });
-      });
-      homeProbSetsList.querySelectorAll('[data-del-set]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          deleteProblemSet(btn.dataset.delSet);
-        });
-      });
-    }
+  if (!showList && homeProbSetsList && window.ExamSets) {
+    window.ExamSets.renderSetsGrid(homeProbSetsList, homeProbSubject);
   }
 
   if (homeProbFoldersWrap) homeProbFoldersWrap.classList.toggle('hidden', showList);
@@ -1380,7 +1119,7 @@ function getFilteredHomeFormulas() {
       doShuffle: false
     });
   }
-  return getAllFormulas().filter(item => slideMatchesQuery(item, q));
+  return getAllFormulas().filter(item => window.OverviewModal ? window.OverviewModal.slideMatchesQuery(item, q) : true);
 }
 
 function renderHomeFormulaSearch(matches) {
@@ -2131,113 +1870,6 @@ function goPrev() {
   }
 }
 
-// ==================== OVERVIEW & QUICK SHEET MODAL ====================
-const overviewModal = document.getElementById('overviewModal');
-const overviewContent = document.getElementById('overviewContent');
-const overviewModalTitle = document.getElementById('overviewModalTitle');
-const overviewSearchInput = document.getElementById('overviewSearchInput');
-const overviewFilterChips = document.getElementById('overviewFilterChips');
-const overviewResultCount = document.getElementById('overviewResultCount');
-const printSheetBtn = document.getElementById('printSheetBtn');
-
-let overviewMode = 'index';
-let overviewFilter = 'all'; // 'all' | subjectId ('math' | 'eng-econ' | 'eng-sciences') | '3d'
-let overviewQuery = '';
-let qsObserver = null;
-
-function buildOverviewFilters() {
-  if (!overviewFilterChips) return;
-  const activeSubs = window.FormulaRegistry
-    ? window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned')
-    : [];
-  const items = [
-    { id: 'all', label: 'All' },
-    ...activeSubs.map(s => ({ id: s.id, label: s.shortName })),
-    { id: '3d', label: '3D' }
-  ];
-  const validIds = new Set(items.map(x => x.id));
-  if (!validIds.has(overviewFilter)) overviewFilter = 'all';
-
-  overviewFilterChips.innerHTML = items.map(it =>
-    `<button type="button" data-ov-filter="${it.id}" class="ov-filter-btn alt-tab ${it.id === overviewFilter ? 'is-active' : ''}">${it.label}</button>`
-  ).join('');
-
-  overviewFilterChips.querySelectorAll('.ov-filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      overviewFilter = btn.dataset.ovFilter;
-      renderOverviewContent();
-    });
-  });
-}
-
-function slideMatchesQuery(item, q) {
-  if (!q) return true;
-  const sub = window.FormulaRegistry ? window.FormulaRegistry.getSubject(item.subject || 'math') : null;
-  const topicNames = (item.topics || []).map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t).join(' ');
-  const hay = [
-    item.title,
-    sub ? `${sub.name} ${sub.shortName}` : '',
-    topicNames,
-    item.category === '3d' ? '3d solid mensuration volume' : '2d',
-    (item.legend || []).map(([s, d]) => `${s} ${d}`).join(' ')
-  ];
-  if (item.intuition) hay.push(item.intuition);
-  if (item.trap) hay.push(item.trap);
-  const meta = window.SLIDE_NOTES && window.SLIDE_NOTES[item.id];
-  if (meta) {
-    if (meta.intuition) hay.push(meta.intuition);
-    if (meta.trap) hay.push(meta.trap);
-  }
-  return hay.join(' ').toLowerCase().includes(q);
-}
-
-function getOverviewMatches() {
-  const q = overviewQuery.trim().toLowerCase();
-  return getAllFormulas().filter((item) => {
-    if (overviewFilter === '3d') {
-      if (item.category !== '3d') return false;
-    } else if (overviewFilter !== 'all') {
-      if ((item.subject || 'math') !== overviewFilter) return false;
-    }
-    return slideMatchesQuery(item, q);
-  });
-}
-
-function buildOverviewGroups(matches) {
-  if (!window.FormulaRegistry) {
-    return [{ label: 'Formulas', items: matches }];
-  }
-
-  // Filter = All -> Group by Active Subject
-  if (overviewFilter === 'all') {
-    const subs = window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned');
-    const buckets = new Map(subs.map(s => [s.id, { label: s.name, items: [] }]));
-    matches.forEach(item => {
-      const sid = item.subject || 'math';
-      if (!buckets.has(sid)) buckets.set(sid, { label: sid, items: [] });
-      buckets.get(sid).items.push(item);
-    });
-    return [...buckets.values()].filter(g => g.items.length > 0);
-  }
-
-  // Filter = Specific Subject or 3D -> Group by canonical Topic (each formula placed once in its primary topic)
-  const topicSourceSub = overviewFilter === '3d' ? 'math' : overviewFilter;
-  const topics = window.FormulaRegistry.getTopics(topicSourceSub);
-  const buckets = new Map(topics.map(t => [t.id, { label: t.name, items: [] }]));
-  const topicIds = new Set(topics.map(t => t.id));
-  const other = { label: 'Other', items: [] };
-
-  matches.forEach(item => {
-    const primary = (item.topics || []).find(t => topicIds.has(t));
-    if (primary && buckets.has(primary)) buckets.get(primary).items.push(item);
-    else other.items.push(item);
-  });
-
-  const out = [...buckets.values()].filter(g => g.items.length > 0);
-  if (other.items.length > 0) out.push(other);
-  return out;
-}
-
 function jumpToSlideById(targetId) {
   const targetSlide = window.FormulaRegistry
     ? window.FormulaRegistry.getFormulaById(targetId)
@@ -2254,219 +1886,14 @@ function jumpToSlideById(targetId) {
   let idx = filteredSlides.findIndex(s => s.id === targetId);
   if (idx === -1 || (targetSlide && filteredSlides[idx] && filteredSlides[idx].subject !== activeSubject)) {
     applyDeckSelection({ topics: [], doShuffle: false, targetSlideId: targetId });
-    closeOverview();
+    if (window.OverviewModal) window.OverviewModal.close();
     return;
   }
   currentIndex = Math.max(0, idx);
-  closeOverview();
+  if (window.OverviewModal) window.OverviewModal.close();
   renderSlide('fade');
 }
 
-function updateOverviewToolbarUI() {
-  if (overviewModalTitle) {
-    overviewModalTitle.textContent = overviewMode === 'sheet' ? 'Quick Sheet' : 'Index';
-  }
-
-  document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.ovMode === overviewMode);
-  });
-  if (overviewFilterChips) {
-    if (!overviewFilterChips.children.length) buildOverviewFilters();
-    overviewFilterChips.querySelectorAll('.ov-filter-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.ovFilter === overviewFilter);
-    });
-  }
-
-  if (printSheetBtn) {
-    const showPrint = overviewMode === 'sheet';
-    printSheetBtn.classList.toggle('hidden', !showPrint);
-    printSheetBtn.classList.toggle('flex', showPrint);
-  }
-}
-
-function hydrateQuickSheetCard(card) {
-  if (!card || card.dataset.qsReady === '1') return;
-  card.dataset.qsReady = '1';
-  const id = card.dataset.jump;
-  const item = window.FormulaRegistry ? window.FormulaRegistry.getFormulaById(id) : getAllFormulas().find(s => s.id === id);
-  if (!item) return;
-
-  const formulaEl = card.querySelector('[data-qs-formula]');
-  if (formulaEl) {
-    if (window.katex && typeof window.katex.render === 'function') {
-      try {
-        window.katex.render(item.latex, formulaEl, { displayMode: true, throwOnError: false });
-      } catch (e) {
-        formulaEl.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
-      }
-    } else {
-      formulaEl.innerHTML = `<div class="math-fallback">${item.fallbackHtml}</div>`;
-    }
-  }
-
-  const thumbBox = card.querySelector('[data-qs-thumb]');
-  if (thumbBox) {
-    if (item.category === '2d') {
-      thumbBox.innerHTML = get2DSVG(item.id);
-    } else {
-      const cv = document.createElement('canvas');
-      cv.className = 'w-full h-full block';
-      thumbBox.innerHTML = '';
-      thumbBox.appendChild(cv);
-      Engine3D.renderThumbnail(item.id, cv);
-    }
-  }
-}
-
-function hydrateAllQuickSheetCards() {
-  if (!overviewContent || overviewMode !== 'sheet') return;
-  overviewContent.querySelectorAll('.qs-card').forEach(hydrateQuickSheetCard);
-}
-
-window.addEventListener('beforeprint', hydrateAllQuickSheetCards);
-
-function renderOverviewContent() {
-  if (qsObserver) {
-    qsObserver.disconnect();
-    qsObserver = null;
-  }
-
-  updateOverviewToolbarUI();
-  const allList = getAllFormulas();
-  const matches = getOverviewMatches();
-  const currentSlideId = filteredSlides[currentIndex]?.id;
-
-  if (overviewResultCount) {
-    overviewResultCount.textContent = String(matches.length);
-  }
-
-  if (matches.length === 0) {
-    overviewContent.innerHTML = `
-      <div class="py-12 text-center">
-        <p class="text-sm font-bold mb-1">No matches</p>
-      </div>
-    `;
-    return;
-  }
-
-  const groups = buildOverviewGroups(matches);
-
-  if (overviewMode === 'index') {
-    overviewContent.innerHTML = groups.map(group => `
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-2.5">${group.label} (${group.items.length})</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          ${group.items.map(item => {
-            const globalNum = allList.indexOf(item) + 1;
-            const isActive = item.id === currentSlideId;
-            const topicLbl = (item.topics && item.topics[0] && window.FormulaRegistry)
-              ? window.FormulaRegistry.getTopicLabel(item.topics[0])
-              : '';
-            const showTopic = overviewFilter === 'all' && topicLbl;
-            return `
-              <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
-                <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-                <div class="min-w-0 flex-1">
-                  <span class="block text-xs sm:text-sm font-semibold truncate">${item.title}</span>
-                  ${showTopic ? `<span class="block text-[10px] font-mono nb-muted truncate">${topicLbl}</span>` : ''}
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `).join('');
-
-    overviewContent.querySelectorAll('.jump-btn').forEach(btn => {
-      btn.addEventListener('click', () => jumpToSlideById(btn.dataset.jump));
-    });
-    return;
-  }
-
-  // Lazy Quick Sheet: build lightweight DOM shells, hydrate visible cards via IntersectionObserver
-  overviewContent.innerHTML = groups.map(group => `
-    <div>
-      <h4 class="text-xs font-bold uppercase tracking-wider nb-muted mb-3">${group.label} (${group.items.length})</h4>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        ${group.items.map(item => {
-          const globalNum = allList.indexOf(item) + 1;
-          const badgeClass = item.category === '3d' ? 'nb-badge-3d' : 'nb-badge-2d';
-          const badgeText = item.category === '3d'
-            ? '3D'
-            : ((item.topics && item.topics[0] && window.FormulaRegistry)
-              ? window.FormulaRegistry.getTopicLabel(item.topics[0])
-              : '2D');
-          const legendHtml = (item.legend || []).map(([sym, desc]) =>
-            `<span class="inline-flex items-baseline gap-1 mr-2.5"><span class="font-math italic font-semibold">${sym}</span><span class="nb-muted">= ${String(desc).replace(/\s+\|\s+/g, '<br>')}</span></span>`
-          ).join('');
-
-          return `
-            <div data-jump="${item.id}" class="qs-card p-3 flex flex-col gap-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
-                  <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${badgeText}</span>
-                  <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <div data-qs-thumb class="qs-thumb w-28 sm:w-32 h-24 shrink-0 p-1.5 flex items-center justify-center overflow-hidden"></div>
-                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-                  <div data-qs-formula="${item.id}" class="qs-formula overflow-x-auto py-0.5 min-h-[2rem]"></div>
-                  <div class="text-[11px] leading-snug">${legendHtml}</div>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `).join('');
-
-  const cards = [...overviewContent.querySelectorAll('.qs-card')];
-  if (typeof IntersectionObserver !== 'undefined') {
-    qsObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          hydrateQuickSheetCard(entry.target);
-          qsObserver.unobserve(entry.target);
-        }
-      });
-    }, { root: overviewContent, rootMargin: '180px 0px' });
-    cards.forEach(card => qsObserver.observe(card));
-  } else {
-    cards.forEach(hydrateQuickSheetCard);
-  }
-
-  cards.forEach(card => {
-    card.addEventListener('click', () => jumpToSlideById(card.dataset.jump));
-  });
-}
-
-function openOverview(mode = null, focusSearch = false) {
-  if (mode === 'index' || mode === 'sheet') {
-    overviewMode = mode;
-  }
-  buildOverviewFilters();
-  overviewModal.classList.remove('hidden');
-  overviewModal.classList.add('flex');
-  renderOverviewContent();
-  if (focusSearch && overviewSearchInput) {
-    setTimeout(() => {
-      overviewSearchInput.focus();
-      overviewSearchInput.select();
-    }, 20);
-  }
-}
-
-function closeOverview() {
-  if (qsObserver) {
-    qsObserver.disconnect();
-    qsObserver = null;
-  }
-  overviewModal.classList.add('hidden');
-  overviewModal.classList.remove('flex');
-}
 // ==================== THEME ====================
 function applyTheme(mode) {
   const html = document.documentElement;
@@ -2601,49 +2028,6 @@ if (homeElemSearch) {
     elemSearchTimer = setTimeout(renderHomeElementsPane, 80);
   });
 }
-
-if (openCreateSetBtn) openCreateSetBtn.addEventListener('click', openCreateSetModal);
-if (closeCreateSetBtn) closeCreateSetBtn.addEventListener('click', closeCreateSetModal);
-if (createSetModal) {
-  createSetModal.addEventListener('click', (e) => {
-    if (e.target === createSetModal) closeCreateSetModal();
-  });
-  createSetModal.querySelectorAll('[data-set-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      draftSetMode = btn.dataset.setMode;
-      renderCreateSetModal();
-    });
-  });
-}
-if (setTypeChips) {
-  setTypeChips.querySelectorAll('[data-set-type]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      draftSetType = btn.dataset.setType;
-      renderCreateSetModal();
-    });
-  });
-}
-if (setTopicSelect) {
-  setTopicSelect.addEventListener('change', (e) => {
-    draftSetTopic = e.target.value;
-    renderCreateSetModal();
-  });
-}
-if (setCountChips) {
-  setCountChips.querySelectorAll('[data-set-count]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      draftSetCount = btn.dataset.setCount;
-      renderCreateSetModal();
-    });
-  });
-}
-if (setShuffleBtn) {
-  setShuffleBtn.addEventListener('click', () => {
-    draftSetShuffle = !draftSetShuffle;
-    renderCreateSetModal();
-  });
-}
-if (createSetSubmitBtn) createSetSubmitBtn.addEventListener('click', submitCreateSet);
 
 [homeProbModePracticeBtn, homeProbModeQuizBtn].forEach(btn => {
   if (!btn) return;
@@ -2806,32 +2190,6 @@ document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
   });
 });
 
-document.getElementById('overviewBtn').addEventListener('click', () => openOverview('index', false));
-if (printSheetBtn) printSheetBtn.addEventListener('click', () => {
-  hydrateAllQuickSheetCards();
-  window.print();
-});
-document.getElementById('closeOverviewBtn').addEventListener('click', closeOverview);
-overviewModal.addEventListener('click', (e) => {
-  if (e.target === overviewModal) closeOverview();
-});
-
-document.querySelectorAll('.ov-mode-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    overviewMode = btn.dataset.ovMode;
-    renderOverviewContent();
-  });
-});
-
-if (overviewSearchInput) {
-  let searchDebounce = null;
-  overviewSearchInput.addEventListener('input', (e) => {
-    overviewQuery = e.target.value;
-    clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(renderOverviewContent, overviewMode === 'sheet' ? 160 : 40);
-  });
-}
-
 document.getElementById('progressBarTrack').addEventListener('click', (e) => {
   const rect = e.currentTarget.getBoundingClientRect();
   const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -2858,10 +2216,10 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const overviewOpen = !overviewModal.classList.contains('hidden');
+  const overviewOpen = !!(window.OverviewModal && window.OverviewModal.isOpen());
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
-  const createSetOpen = createSetModal && !createSetModal.classList.contains('hidden');
+  const createSetOpen = !!(window.ExamSets && window.ExamSets.isCreateModalOpen());
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
   if (currentScreen === 'problems' && !isTyping) {
@@ -2871,10 +2229,10 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape') {
-    if (createSetOpen) { closeCreateSetModal(); return; }
+    if (createSetOpen) { if (window.ExamSets) window.ExamSets.closeCreateModal(); return; }
     if (viewDoneOpen) { closeViewDoneModal(); return; }
     if (recallDoneOpen) { closeRecallSummary(); return; }
-    if (overviewOpen) { closeOverview(); return; }
+    if (overviewOpen) { if (window.OverviewModal) window.OverviewModal.close(); return; }
     if (currentScreen === 'home' && homeTab === 'formulas' && homeFormulaQuery.trim()) {
       homeFormulaQuery = '';
       if (homeFormulaSearch) homeFormulaSearch.value = '';
@@ -2891,20 +2249,20 @@ window.addEventListener('keydown', (e) => {
   }
   if (isTyping || createSetOpen || viewDoneOpen || recallDoneOpen) return;
 
-  if (currentScreen === 'home') {
+  if (currentScreen === 'home' && window.OverviewModal) {
     if (e.key === '/') {
       e.preventDefault();
-      openOverview(overviewOpen ? overviewMode : 'index', true);
+      window.OverviewModal.open(overviewOpen ? window.OverviewModal.getMode() : 'index', true);
       return;
     }
     if (e.key === 'g' || e.key === 'G') {
-      if (overviewOpen && overviewMode === 'index') closeOverview();
-      else openOverview('index', false);
+      if (overviewOpen && window.OverviewModal.getMode() === 'index') window.OverviewModal.close();
+      else window.OverviewModal.open('index', false);
       return;
     }
     if (e.key === 'q' || e.key === 'Q') {
-      if (overviewOpen && overviewMode === 'sheet') closeOverview();
-      else openOverview('sheet', false);
+      if (overviewOpen && window.OverviewModal.getMode() === 'sheet') window.OverviewModal.close();
+      else window.OverviewModal.open('sheet', false);
       return;
     }
   }
@@ -2969,190 +2327,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Unified Horizontal Swipe Navigation (Consistent across View & Recall)
-(() => {
-  const stage = document.getElementById('slideStage');
-  const stamp = document.getElementById('swipeStamp');
-  if (!stage || !slideContainer) return;
-
-  const THRESHOLD = 78;
-  const FLICK_MIN_DIST = 34;
-  const FLICK_VELOCITY = 0.52;
-
-  let active = false;
-  let busy = false;
-  let axis = null;
-  let startX = 0, startY = 0, startTime = 0;
-  let curDx = 0;
-  let armedAction = null;
-
-  function canStartSwipe(e) {
-    if (busy || currentScreen !== 'slides' || isDetailSheetOpen()) return false;
-    if (e.touches && e.touches.length > 1) return false;
-    const t = e.target;
-    if (!t) return false;
-    if (t.id === 'canvas3d' || t.closest('#detailCard') || t.closest('button') || t.closest('input')) {
-      return false;
-    }
-    return true;
-  }
-
-  function hideStamp() {
-    if (!stamp) return;
-    stamp.style.opacity = '0';
-    stamp.style.transform = 'translate(-50%, -50%) scale(0.86)';
-    stamp.className = 'swipe-stamp';
-  }
-
-  function showStamp(label, kindClass, progress, isArmed) {
-    if (!stamp) return;
-    const clamped = Math.max(0, Math.min(1, progress));
-    const scale = 0.86 + clamped * 0.18;
-    stamp.textContent = label;
-    stamp.className = `swipe-stamp ${kindClass}${isArmed ? ' is-armed' : ''}`;
-    stamp.style.opacity = String(clamped.toFixed(2));
-    stamp.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-  }
-
-  function resolveAction(dx) {
-    if (dx < 0) {
-      if (currentIndex < filteredSlides.length - 1) return 'next';
-      return studyMode ? 'finish-recall' : 'finish-view';
-    }
-    if (dx > 0 && currentIndex > 0) return 'prev';
-    return null;
-  }
-
-  function springBack() {
-    hideStamp();
-    slideContainer.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-    slideContainer.style.transform = 'translate3d(0, 0, 0)';
-    slideContainer.style.opacity = '1';
-    setTimeout(() => {
-      if (!active && !busy) {
-        slideContainer.style.transition = '';
-        slideContainer.style.transform = '';
-        slideContainer.style.opacity = '';
-      }
-    }, 230);
-  }
-
-  function commitSwipe(action) {
-    busy = true;
-    hideStamp();
-
-    const isPrev = action === 'prev';
-    const tx = (isPrev ? 1 : -1) * Math.min(window.innerWidth * 0.72, 340);
-    const rot = isPrev ? 5 : -5;
-
-    haptic(12);
-    slideContainer.style.transition = 'transform 0.16s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.16s ease';
-    slideContainer.style.transform = `translate3d(${tx}px, 0, 0) rotate(${rot}deg)`;
-    slideContainer.style.opacity = '0.15';
-
-    setTimeout(() => {
-      slideContainer.style.transition = '';
-      slideContainer.style.transform = '';
-      slideContainer.style.opacity = '';
-      busy = false;
-
-      if (action === 'next') goNext();
-      else if (action === 'prev') goPrev();
-      else if (action === 'finish-view') openViewDoneModal();
-      else if (action === 'finish-recall') openRecallSummary();
-    }, 160);
-  }
-
-  stage.addEventListener('touchstart', (e) => {
-    if (!canStartSwipe(e)) return;
-    active = true;
-    axis = null;
-    armedAction = null;
-    curDx = 0;
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    startTime = Date.now();
-    slideContainer.style.transition = 'none';
-  }, { passive: true });
-
-  stage.addEventListener('touchmove', (e) => {
-    if (!active || busy) return;
-    if (e.touches.length > 1) {
-      active = false;
-      springBack();
-      return;
-    }
-
-    const dx = e.touches[0].clientX - startX;
-    const dy = e.touches[0].clientY - startY;
-    const absX = Math.abs(dx);
-    const absY = Math.abs(dy);
-
-    if (!axis) {
-      if (absX < 10 && absY < 10) return;
-      axis = absX >= absY ? 'x' : 'y';
-      if (axis === 'y') {
-        active = false;
-        slideContainer.style.transition = '';
-        return;
-      }
-    }
-
-    curDx = dx;
-    e.preventDefault();
-
-    const candidate = resolveAction(dx);
-    const progress = absX / THRESHOLD;
-    const isArmed = !!(candidate && absX >= THRESHOLD);
-
-    if (isArmed && armedAction !== candidate) {
-      armedAction = candidate;
-      haptic(8);
-    } else if (!isArmed) {
-      armedAction = null;
-    }
-
-    const resist = candidate ? 0.85 : 0.22;
-    const moveX = dx * resist;
-    const rot = candidate ? Math.max(-7, Math.min(7, dx * 0.032)) : 0;
-    slideContainer.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
-    slideContainer.style.opacity = candidate ? String(Math.max(0.58, 1 - progress * 0.25).toFixed(2)) : '1';
-
-    if (candidate === 'next') showStamp('Next', 'is-nav', progress, isArmed);
-    else if (candidate === 'prev') showStamp('Prev', 'is-nav', progress, isArmed);
-    else if (candidate === 'finish-view' || candidate === 'finish-recall') showStamp('Done', 'is-gotit', progress, isArmed);
-    else hideStamp();
-  }, { passive: false });
-
-  function finishTouch() {
-    if (!active) return;
-    active = false;
-
-    if (axis !== 'x') {
-      slideContainer.style.transition = '';
-      hideStamp();
-      return;
-    }
-
-    const elapsed = Math.max(1, Date.now() - startTime);
-    const dist = Math.abs(curDx);
-    const velocity = dist / elapsed;
-    const candidate = resolveAction(curDx);
-
-    if (candidate && (dist >= THRESHOLD || (dist >= FLICK_MIN_DIST && velocity >= FLICK_VELOCITY))) {
-      commitSwipe(candidate);
-    } else {
-      springBack();
-    }
-  }
-
-  stage.addEventListener('touchend', finishTouch, { passive: true });
-  stage.addEventListener('touchcancel', () => {
-    if (!active) return;
-    active = false;
-    springBack();
-  }, { passive: true });
-})();
 // ==================== PWA INSTALL & SERVICE WORKER ====================
 let deferredPrompt = null;
 const installBtn = document.getElementById('installBtn');
@@ -3211,7 +2385,31 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadMasteredIds();
-  loadProblemSets();
+  if (window.ExamSets) window.ExamSets.init();
+  if (window.OverviewModal) window.OverviewModal.init();
+  if (window.SlideSwipe) {
+    window.SlideSwipe.init({
+      stage: slideStageEl,
+      container: slideContainer,
+      stamp: document.getElementById('swipeStamp'),
+      canSwipe: () => currentScreen === 'slides' && !isDetailSheetOpen(),
+      resolveAction: (dx) => {
+        if (dx < 0) {
+          if (currentIndex < filteredSlides.length - 1) return 'next';
+          return studyMode ? 'finish-recall' : 'finish-view';
+        }
+        if (dx > 0 && currentIndex > 0) return 'prev';
+        return null;
+      },
+      onCommit: (action) => {
+        if (action === 'next') goNext();
+        else if (action === 'prev') goPrev();
+        else if (action === 'finish-view') openViewDoneModal();
+        else if (action === 'finish-recall') openRecallSummary();
+      },
+      haptic
+    });
+  }
   try {
     localStorage.removeItem('formulas-missed');
     localStorage.removeItem('formulas-review-queue');
@@ -3268,9 +2466,15 @@ window.AppBridge = {
   clearSpotlight,
   openProblemsModal,
   showProblemView,
-  updateProblemSetProgress,
-  deleteProblemSet,
-  resetProblemSet,
+  updateProblemSetProgress: (...args) => window.ExamSets && window.ExamSets.updateProgress(...args),
+  deleteProblemSet: (...args) => window.ExamSets && window.ExamSets.deleteSet(...args),
+  resetProblemSet: (...args) => window.ExamSets && window.ExamSets.resetSet(...args),
+  getCurrentSlideId: () => filteredSlides[currentIndex]?.id || null,
+  jumpToSlideById,
+  refreshHomeProblems: () => { if (currentScreen === 'home') renderHomeProblemsPane(); },
+  getHomeBankContext: () => ({ tab: homeTab, subject: homeProbSubject, folder: homeProbFolder }),
+  getProblemTopicGroup,
+  shuffleArray,
   getMatchingProblemsCount: () => getMatchingProblems('selected').length,
   getSubjectProblemsCount: () => getMatchingProblems('all').length,
   recordDrillResult(slideId, isCorrect) {
