@@ -114,6 +114,10 @@
       {"id":"pp-diesel","name":"Diesel Power Plant","group":"Power Plant"},
       {"id":"pp-gas-turbine","name":"Gas Turbine Plant","group":"Power Plant"},
       {"id":"pp-combined","name":"Combined Gas-Steam Cycle","group":"Power Plant"}
+    ,
+      {"id":"pp-steam","name":"Steam Power Plant","group":"Power Plant"},
+      {"id":"pp-geothermal","name":"Geothermal Power Plant","group":"Power Plant"},
+      {"id":"pp-nuclear","name":"Nuclear Power Plant","group":"Power Plant"}
     ]
   });
 })();
