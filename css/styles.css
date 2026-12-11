@@ -1323,15 +1323,6 @@ body[data-screen="problems"] #installBtn {
   flex-direction: column;
 }
 
-@media (max-width: 1023px) {
-  #probDiagramCard:not(.hidden) {
-    height: 31dvh;
-    min-height: 175px;
-    max-height: 265px;
-    padding: 0.45rem !important;
-  }
-}
-
 .prob-mode-pill {
   background-color: var(--surface-alt);
   color: var(--text-muted);

@@ -354,6 +354,14 @@ const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
 
 const FORMULA_TO_PROB_TOPICS = {
+  'triangles':        ['triangles', 'Geometry'],
+  'quadrilaterals':   ['quadrilaterals', 'Geometry'],
+  'polygons':         ['polygons', 'Geometry'],
+  'circles':          ['circles', 'Geometry'],
+  'prisms-cylinders': ['prisms-cylinders', 'Geometry'],
+  'pyramids-cones':   ['pyramids-cones', 'Geometry'],
+  'spheres':          ['spheres', 'Geometry'],
+  'solids-general':   ['solids-general', 'Geometry'],
   'algebra':         ['Algebra'],
   'prob-stat':       ['Prob & Stat'],
   'progressions':    ['Algebra'],
@@ -1075,11 +1083,17 @@ function renderPaginatedProblemRows(containerEl, matches, pageState, setPageFn, 
   const pageItems = matches.slice(start, start + HOME_PROB_PAGE_SIZE);
   const end = start + pageItems.length;
 
+  const escText = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
   const rowsHtml = pageItems.map((p, i) => `
       <button type="button" data-open-prob="${p.id}" class="prob-list-row">
         <div class="min-w-0 flex-1 flex items-center gap-2.5">
           <span class="text-xs font-bold font-mono nb-muted shrink-0 tabular-nums">#${start + i + 1}</span>
-          <p class="text-xs sm:text-sm font-medium truncate">${p.statement}</p>
+          <p class="text-xs sm:text-sm font-medium truncate">${escText(p.statement)}</p>
         </div>
       </button>
     `).join('');
@@ -1955,10 +1969,13 @@ function openRecallSummary() {
   summaryGotItCount.textContent = String(sessionMastered.size);
 
   if (summarySolveBtn) {
-    const probCount = getMatchingProblems('selected').length;
-    summarySolveBtn.textContent = probCount > 0
-      ? `Solve Problems (${probCount})`
-      : 'Solve Problems';
+    const scopedCnt = getMatchingProblems('selected').length;
+    const allCnt = getMatchingProblems('all').length;
+    summarySolveBtn.classList.toggle('hidden', allCnt === 0);
+    if (allCnt > 0) {
+      const n = scopedCnt > 0 ? scopedCnt : allCnt;
+      summarySolveBtn.textContent = `Solve Problems (${n})`;
+    }
   }
 
   recallSummaryModal.classList.remove('hidden');
@@ -1976,8 +1993,13 @@ function openViewDoneModal() {
   const label = getActiveDeckLabel();
   if (viewDoneSub) viewDoneSub.textContent = label;
   if (viewDoneSolveBtn) {
-    const pCnt = getMatchingProblems('selected').length;
-    viewDoneSolveBtn.textContent = pCnt > 0 ? `Solve Problems (${pCnt})` : 'Solve Problems';
+    const scopedCnt = getMatchingProblems('selected').length;
+    const allCnt = getMatchingProblems('all').length;
+    viewDoneSolveBtn.classList.toggle('hidden', allCnt === 0);
+    if (allCnt > 0) {
+      const n = scopedCnt > 0 ? scopedCnt : allCnt;
+      viewDoneSolveBtn.textContent = `Solve Problems (${n})`;
+    }
   }
   viewDoneModal.classList.remove('hidden');
   viewDoneModal.classList.add('flex');
@@ -3253,6 +3275,7 @@ window.AppBridge = {
   deleteProblemSet,
   resetProblemSet,
   getMatchingProblemsCount: () => getMatchingProblems('selected').length,
+  getSubjectProblemsCount: () => getMatchingProblems('all').length,
   recordDrillResult(slideId, isCorrect) {
     if (isCorrect) {
       masteredIds.add(slideId);

@@ -177,6 +177,7 @@ window.FormulaRegistry = (() => {
     return [...set];
   }
 
+  const problemById = new Map();
   const problemByStem = new Map();
   const subjectProblemSeq = new Map();
 
@@ -190,7 +191,7 @@ window.FormulaRegistry = (() => {
       const stemKey = stem ? `${sub}:${stem}` : '';
 
       // Deduplicate by ID or normalized statement within the same subject, merging sources/tags/topics
-      let existing = problems.find(ex => ex.id === p.id) || (stemKey ? problemByStem.get(stemKey) : null);
+      let existing = problemById.get(p.id) || (stemKey ? problemByStem.get(stemKey) : null);
       if (existing) {
         const mergedSources = new Set(Array.isArray(existing.sources) ? existing.sources : []);
         sources.forEach(s => mergedSources.add(s));
@@ -227,6 +228,7 @@ window.FormulaRegistry = (() => {
       if (sources.length) clean.set = sources[0];
 
       problems.push(clean);
+      problemById.set(clean.id, clean);
       if (stemKey) problemByStem.set(stemKey, clean);
     });
   }

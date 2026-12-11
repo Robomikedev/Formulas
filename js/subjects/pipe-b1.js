@@ -5,6 +5,120 @@
 
   window.FormulaRegistry.registerPack({
     subject: 'power-plant',
+    topicVisuals: {
+    "pp-thermo": {
+        "tint": "tint-indigo",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4c3 4 6 6.8 6 11a6 6 0 1 1-12 0c0-2.4 1.1-4.6 2.5-6.4.4 1.6 1.5 2.4 2.5 2.4C13.6 8.4 13.4 6.2 14 4z\"/></svg>"
+    },
+    "pp-fluids": {
+        "tint": "tint-sky",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 10c3-2.5 5-2.5 8 0s5 2.5 8 0 2-1.5 4 0\"/><path d=\"M4 16c3-2.5 5-2.5 8 0s5 2.5 8 0 2-1.5 4 0\"/><path d=\"M4 22c3-2.5 5-2.5 8 0s5 2.5 8 0 2-1.5 4 0\"/></svg>"
+    },
+    "pp-gas-cycles": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5v18h18\"/><path d=\"M9 17V9q5 2 11 7v4q-6-2-11-3z\"/></svg>"
+    },
+    "pp-fuels": {
+        "tint": "tint-rose",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4s7 7.8 7 12.5a7 7 0 0 1-14 0C7 11.8 14 4 14 4z\"/><path d=\"M11.5 18.5a2.8 2.8 0 0 0 3.2 2\"/></svg>"
+    },
+    "pp-diesel": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"5\" width=\"14\" height=\"9\" rx=\"1.5\"/><line x1=\"7\" y1=\"8.5\" x2=\"21\" y2=\"8.5\"/><line x1=\"14\" y1=\"14\" x2=\"14\" y2=\"21\"/><circle cx=\"14\" cy=\"22.5\" r=\"2.2\"/></svg>"
+    },
+    "pp-gas-turbine": {
+        "tint": "tint-indigo",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"4,9 12,11 12,17 4,19\"/><polygon points=\"24,8 16,11 16,17 24,20\"/><line x1=\"12\" y1=\"14\" x2=\"16\" y2=\"14\"/></svg>"
+    },
+    "pp-combined": {
+        "tint": "tint-mint",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"5\" width=\"12\" height=\"7\" rx=\"1.5\"/><rect x=\"11\" y=\"16\" width=\"12\" height=\"7\" rx=\"1.5\"/><path d=\"M17 8.5h3v4.5h-9v3\"/></svg>"
+    },
+    "pp-steam": {
+        "tint": "tint-rose",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"13\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M9 10c0-2 1.8-2 1.8-4\"/><path d=\"M14 10c0-2 1.8-2 1.8-4\"/><path d=\"M19 10c0-2 1.8-2 1.8-4\"/></svg>"
+    },
+    "pp-geothermal": {
+        "tint": "tint-emerald",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 21h20\"/><path d=\"M8 21a6 6 0 0 1 12 0\"/><path d=\"M11 12c0-2 1.5-2 1.5-4\"/><path d=\"M16 12c0-2 1.5-2 1.5-4\"/></svg>"
+    },
+    "pp-nuclear": {
+        "tint": "tint-violet",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><circle cx=\"14\" cy=\"14\" r=\"2\" fill=\"currentColor\"/><ellipse cx=\"14\" cy=\"14\" rx=\"10\" ry=\"4.2\"/><ellipse cx=\"14\" cy=\"14\" rx=\"10\" ry=\"4.2\" transform=\"rotate(60 14 14)\"/><ellipse cx=\"14\" cy=\"14\" rx=\"10\" ry=\"4.2\" transform=\"rotate(120 14 14)\"/></svg>"
+    },
+    "pp-hydro": {
+        "tint": "tint-sky",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 7h8l4 15H5z\"/><path d=\"M15.5 14c3 0 5.5 1.8 7.5 6\"/><path d=\"M15 22h9\"/></svg>"
+    },
+    "pp-solar": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"14\" cy=\"14\" r=\"4.5\"/><line x1=\"14\" y1=\"4\" x2=\"14\" y2=\"7\"/><line x1=\"14\" y1=\"21\" x2=\"14\" y2=\"24\"/><line x1=\"4\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"21\" y1=\"14\" x2=\"24\" y2=\"14\"/><line x1=\"6.9\" y1=\"6.9\" x2=\"9\" y2=\"9\"/><line x1=\"19\" y1=\"19\" x2=\"21.1\" y2=\"21.1\"/><line x1=\"21.1\" y1=\"6.9\" x2=\"19\" y2=\"9\"/><line x1=\"9\" y1=\"19\" x2=\"6.9\" y2=\"21.1\"/></svg>"
+    },
+    "pp-wind": {
+        "tint": "tint-mint",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"14\" cy=\"12\" r=\"2\"/><line x1=\"14\" y1=\"10\" x2=\"14\" y2=\"4\"/><line x1=\"15.8\" y1=\"13\" x2=\"21.5\" y2=\"16.5\"/><line x1=\"12.2\" y1=\"13\" x2=\"6.5\" y2=\"16.5\"/><line x1=\"14\" y1=\"14\" x2=\"14\" y2=\"24\"/><line x1=\"10\" y1=\"24\" x2=\"18\" y2=\"24\"/></svg>"
+    },
+    "pp-foundation": {
+        "tint": "tint-indigo",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"6\" width=\"10\" height=\"5\" rx=\"1\"/><polygon points=\"7,11 21,11 24,22 4,22\"/></svg>"
+    },
+    "pp-chimney": {
+        "tint": "tint-rose",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11,9 17,9 20,24 8,24\"/><path d=\"M13 6c1.5-2 4.5-2 6 0\"/></svg>"
+    },
+    "pp-var-load": {
+        "tint": "tint-violet",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 22h20\"/><polyline points=\"5,22 5,15 10,15 10,8 16,8 16,12 22,12 22,22\"/></svg>"
+    },
+    "pp-heat-transfer": {
+        "tint": "tint-indigo",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"11\" y=\"5\" width=\"6\" height=\"18\" rx=\"1\"/><path d=\"M4 11h5m-2-2 2 2-2 2\"/><path d=\"M19 17h5m-2-2 2 2-2 2\"/></svg>"
+    },
+    "pp-pumps": {
+        "tint": "tint-sky",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"13\" cy=\"16\" r=\"7\"/><circle cx=\"13\" cy=\"16\" r=\"2.2\"/><path d=\"M13 9h10v4h-4.5\"/></svg>"
+    },
+    "pp-compressors": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"6,6 22,10 22,18 6,22\"/><line x1=\"11\" y1=\"14\" x2=\"17\" y2=\"14\"/><polyline points=\"15,11.5 17.5,14 15,16.5\"/></svg>"
+    },
+    "pp-fans": {
+        "tint": "tint-mint",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"14\" cy=\"14\" r=\"9.5\"/><circle cx=\"14\" cy=\"14\" r=\"2\"/><path d=\"M14 12c0-4 3.5-5.5 4.5-3.5M16 14c4 0 5.5 3.5 3.5 4.5M14 16c0 4-3.5 5.5-4.5 3.5M12 14c-4 0-5.5-3.5-3.5-4.5\" stroke-linecap=\"round\"/></svg>"
+    },
+    "pp-refrigeration": {
+        "tint": "tint-sky",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><line x1=\"14\" y1=\"4\" x2=\"14\" y2=\"24\"/><line x1=\"5.3\" y1=\"9\" x2=\"22.7\" y2=\"19\"/><line x1=\"22.7\" y1=\"9\" x2=\"5.3\" y2=\"19\"/></svg>"
+    },
+    "pp-aircon": {
+        "tint": "tint-emerald",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 22h18V6\"/><path d=\"M6 21Q17 19 22 7\"/></svg>"
+    },
+    "pp-cooling-tower": {
+        "tint": "tint-mint",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h10c-2 6-2 10 2 17H7c4-7 4-11 2-17z\"/></svg>"
+    },
+    "pp-evaporators": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"10\" width=\"14\" height=\"13\" rx=\"2\"/><line x1=\"7\" y1=\"16\" x2=\"21\" y2=\"16\"/><path d=\"M14 10V5m-2.5 2L14 4.5 16.5 7\"/></svg>"
+    },
+    "pp-dryers": {
+        "tint": "tint-rose",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 9c2.5-2 4.5-2 7 0s4.5 2 7 0\"/><path d=\"M5 14c2.5-2 4.5-2 7 0s4.5 2 7 0\"/><path d=\"M21 15s3 3.5 3 5.5a3 3 0 0 1-6 0c0-2 3-5.5 3-5.5z\"/></svg>"
+    },
+    "pp-piping": {
+        "tint": "tint-violet",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8h10a4 4 0 0 1 4 4v10\"/><path d=\"M6 14h8v8\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"16\"/><line x1=\"12\" y1=\"22\" x2=\"22\" y2=\"22\"/></svg>"
+    },
+    "pp-mat-handling": {
+        "tint": "tint-indigo",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"19\" r=\"3.2\"/><circle cx=\"20\" cy=\"11\" r=\"3.2\"/><line x1=\"6.4\" y1=\"16.2\" x2=\"18.4\" y2=\"8.2\"/><line x1=\"9.6\" y1=\"21.8\" x2=\"21.6\" y2=\"13.8\"/></svg>"
+    },
+    "pp-ac-dc": {
+        "tint": "tint-amber",
+        "svg": "<svg class=\"w-6 h-6\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"15,4 7,15 14,15 12,24 21,13 14,13\"/></svg>"
+    }
+},
     formulas: [
       // ==================== THERMODYNAMICS (Pages 1–2) ====================
       {

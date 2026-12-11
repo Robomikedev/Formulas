@@ -1034,8 +1034,15 @@ window.FormulaDrill = (() => {
     if (doneStreakEl) doneStreakEl.textContent = String(bestStreak);
 
     if (doneSolveBtnEl && window.AppBridge && window.AppBridge.getMatchingProblemsCount) {
-      const pCnt = window.AppBridge.getMatchingProblemsCount();
-      doneSolveBtnEl.textContent = pCnt > 0 ? `Solve Problems (${pCnt})` : 'Solve Problems';
+      const scopedCnt = window.AppBridge.getMatchingProblemsCount();
+      const allCnt = window.AppBridge.getSubjectProblemsCount
+        ? window.AppBridge.getSubjectProblemsCount()
+        : scopedCnt;
+      doneSolveBtnEl.classList.toggle('hidden', allCnt === 0);
+      if (allCnt > 0) {
+        const n = scopedCnt > 0 ? scopedCnt : allCnt;
+        doneSolveBtnEl.textContent = `Solve Problems (${n})`;
+      }
     }
   }
 
