@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v123';
+const CACHE_NAME = 'formulas-v124';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -46,6 +46,7 @@ const PRECACHE_ASSETS = [
   './js/lessons/lesson-engine.js',
   './js/lessons/lesson-stage.js',
   './js/lessons/lessons-m1.js',
+  './js/lessons/lessons-m2.js',
   './js/problems/problem-diagrams.js',
   './js/problems/problem-stage.js',
   './js/problems/problems-rs2.js',

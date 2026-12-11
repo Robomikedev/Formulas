@@ -109,8 +109,8 @@ window.LessonPlans = (() => {
   registerUnits([
     { id: 'u1-algebra',   subject: 'math', order: 1, title: 'Unit 1 · Algebra & Foundations',       desc: 'Equations, quadratics, word-problem blueprints, and progressions.' },
     { id: 'u2-geometry',  subject: 'math', order: 2, title: 'Unit 2 · Geometry & Mensuration',      desc: 'Triangles, circles, chords, polygons, and 3D solid volumes.' },
-    { id: 'u3-trig-ag',   subject: 'math', order: 3, title: 'Unit 3 · Trigonometry & Analytic Geom', desc: 'Trig waves, conics, lines, and polar coordinates.', status: 'upcoming' },
-    { id: 'u4-calculus',  subject: 'math', order: 4, title: 'Unit 4 · Calculus & Diff. Equations',  desc: 'Rates, optimization, curvature, areas, volumes, and ODEs.', status: 'upcoming' },
+    { id: 'u3-trig-ag',   subject: 'math', order: 3, title: 'Unit 3 · Trigonometry & Analytic Geom', desc: 'Trig waves, conics, lines, and polar coordinates.' },
+    { id: 'u4-calculus',  subject: 'math', order: 4, title: 'Unit 4 · Calculus & Diff. Equations',  desc: 'Rates, optimization, curvature, areas, volumes, and ODEs.' },
     { id: 'u5-prob-stat', subject: 'math', order: 5, title: 'Unit 5 · Probability & Statistics',    desc: 'Counting, permutations, combinations, and distributions.', status: 'upcoming' },
     { id: 'u6-econ-sci',  subject: 'math', order: 6, title: 'Unit 6 · Eng Econ & Sciences',         desc: 'Time value of money, annuities, mechanics, and thermo/fluids.', status: 'upcoming' }
   ]);
