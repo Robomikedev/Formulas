@@ -91,21 +91,14 @@
   <section id="homeView" class="home-view">
     <div class="home-scroll">
       <div class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-        <!-- Top-Level Bank Switcher: Lessons | Formulas | Problems | Elements -->
+        <!-- Top-Level Bank Switcher: Formulas | Problems | Elements -->
         <div class="flex items-center justify-between gap-2">
           <div class="nb-seg inline-flex items-center" role="tablist" aria-label="Study Bank">
-            <button id="homeTabLessons" type="button" data-home-tab="lessons" class="nb-seg-btn px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Lessons</button>
-            <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
-            <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
-            <button id="homeTabElements" type="button" data-home-tab="elements" class="nb-seg-btn px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Elements</button>
+            <button id="homeTabFormulas" type="button" data-home-tab="formulas" class="nb-seg-btn is-active px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="true">Formulas</button>
+            <button id="homeTabProblems" type="button" data-home-tab="problems" class="nb-seg-btn px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Problems</button>
+            <button id="homeTabElements" type="button" data-home-tab="elements" class="nb-seg-btn px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold" role="tab" aria-selected="false">Elements</button>
           </div>
           <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">—</span>
-        </div>
-
-        <!-- ==================== LESSONS SECTION (GUIDED ROADMAP) ==================== -->
-        <div id="homeLessonsPane" class="hidden space-y-4">
-          <div id="homeLessonSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
-          <div id="homeLessonRoadmap" class="space-y-4 pb-2"></div>
         </div>
 
         <!-- ==================== FORMULAS SECTION ==================== -->
@@ -210,13 +203,6 @@
           <button type="button" data-home-drill-kind="match" class="nb-seg-btn px-2.5 py-1 text-[11px] font-bold">Match</button>
           <button type="button" data-home-drill-kind="blank" class="nb-seg-btn px-2.5 py-1 text-[11px] font-bold">Blank</button>
         </div>
-      </div>
-
-      <!-- Lessons Dock Row -->
-      <div id="homeLessonDockRow" class="hidden w-full max-w-4xl mx-auto flex items-center gap-2">
-        <button id="homeLessonStartBtn" type="button" class="nb-btn-primary h-10 flex-1 px-4 text-xs sm:text-sm font-bold truncate">
-          Start Lesson 1
-        </button>
       </div>
 
       <!-- Formulas Dock Row (No Problem Counter) -->
@@ -557,81 +543,6 @@
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE LESSON STAGE ==================== -->
-  <main id="lessonStage" class="hidden flex-1 min-h-0 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-2.5 sm:py-4 lg:py-5 overflow-hidden">
-    <div id="lessonSlideContainer" class="w-full h-full flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-7">
-
-      <!-- Left / Top: Visual Diagram & Table Card -->
-      <section id="lessonVisualCard" class="nb-card prob-visual-card w-full lg:w-[50%] lg:h-full lg:max-h-[660px] shrink-0 relative flex flex-col overflow-hidden">
-        <div class="prob-visual-top">
-          <div class="measure-pill prob-inline-pill">
-            <span id="lessonTopicSwatch" class="measure-swatch"></span>
-            <span id="lessonTopicLabel">Lesson</span>
-          </div>
-          <span id="lessonStepBadge" class="prob-step-badge is-active">1 / 3</span>
-        </div>
-
-        <div class="prob-visual-viewport">
-          <div id="lessonSvgContainer" class="w-full h-full flex items-center justify-center"></div>
-          <div id="lessonTableContainer" class="hidden w-full overflow-x-auto"></div>
-        </div>
-      </section>
-
-      <!-- Right / Bottom: 1-Concept Beginner Guide + Key Formula + Short Example -->
-      <section id="lessonRightPane" class="prob-right-pane flex-1 min-h-0 w-full lg:w-[50%] lg:h-full lg:max-h-[660px] flex flex-col overflow-hidden">
-        <div class="flex items-center justify-between gap-2 pb-2 shrink-0">
-          <span id="lessonCardTag" class="prob-tag">Core Idea</span>
-          <span id="lessonHeaderTitle" class="text-xs font-bold nb-muted truncate"></span>
-        </div>
-
-        <div id="lessonPaneScroll" class="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-3 pb-3">
-          <h2 id="lessonCardTitle" class="text-lg sm:text-2xl font-bold tracking-tight leading-tight"></h2>
-
-          <div id="lessonCardBody" class="lesson-body"></div>
-
-          <div id="lessonFormulaBox" class="hidden lesson-formula-box">
-            <div id="lessonFormulaOut" class="lesson-formula-math"></div>
-          </div>
-
-          <div id="lessonExampleBox" class="hidden lesson-example-box"></div>
-
-          <div id="lessonTakeawayBox" class="hidden nb-trap px-3 py-2 text-xs sm:text-sm leading-snug"></div>
-
-          <div id="lessonFinishActions" class="hidden pt-1"></div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ==================== LESSON STAGE FOOTER ==================== -->
-  <footer id="lessonFooter" class="hidden nb-bar safe-bottom shrink-0 border-t-[1.5px] z-20">
-    <div id="lessonProgressTrack" class="w-full h-1.5 border-b cursor-pointer relative" style="background-color: var(--surface-alt); border-color: var(--border-muted);">
-      <div id="lessonProgressFill" class="h-full transition-all duration-200" style="width: 33%; background-color: var(--sage);"></div>
-    </div>
-
-    <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
-      <div class="flex items-center gap-3">
-        <span id="lessonCounter" class="text-xs sm:text-sm font-bold tabular-nums">—</span>
-        <div id="lessonStepDots" class="prob-step-dots"></div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="lessonPrevBtn" type="button" class="flex items-center justify-center gap-1 h-10 w-10 sm:w-auto sm:px-4 text-xs sm:text-sm font-semibold nb-btn" aria-label="Previous Part">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span class="hidden sm:inline">Prev</span>
-        </button>
-        <button id="lessonNextBtn" type="button" class="flex items-center gap-1 h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold nb-btn-primary">
-          <span id="lessonNextLabel">Next</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </footer>
-
   <!-- ==================== INDEX & QUICK SHEET MODAL ==================== -->
   <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
     <div class="nb-card w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden anim-fade">
@@ -894,11 +805,6 @@
   <script src="./js/problems/problem-stage.js"></script>
   <script src="./js/subjects/geometry-base.js"></script>
   <script src="./js/core/engine-3d.js"></script>
-  <script src="./js/lessons/lesson-engine.js"></script>
-  <script src="./js/lessons/lessons-m1.js"></script>
-  <script src="./js/lessons/lessons-m2.js"></script>
-  <script src="./js/lessons/lessons-m3.js"></script>
-  <script src="./js/lessons/lesson-stage.js"></script>
   <script src="./js/core/app.js"></script>
 </body>
 </html>

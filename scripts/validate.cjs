@@ -417,65 +417,6 @@ if (sandbox.window.ProblemWalkthroughs) {
   }
 }
 
-// 4d. Audit LessonPlans (Light/Dark SVGs, tables, display/inline KaTeX, unrendered "**")
-let lessonCount = 0;
-if (sandbox.window.LessonPlans && sandbox.window.ProblemWalkthroughs) {
-  const allLessons = sandbox.window.LessonPlans.getLessons('all');
-  lessonCount = allLessons.length;
-  for (const l of allLessons) {
-    if (!Array.isArray(l.cards) || l.cards.length === 0) fail(`Lesson "${l.id}" has no cards.`);
-    (l.cards || []).forEach((c, i) => {
-      const fLines = Array.isArray(c.formula) ? c.formula : (c.formula ? [c.formula] : []);
-      fLines.forEach((tex, fi) => checkLatex(tex, `lesson:${l.id}:card[${i}].formula[${fi}]`, true));
-      const wLines = c.example && c.example.work
-        ? (Array.isArray(c.example.work) ? c.example.work : [c.example.work])
-        : [];
-      wLines.forEach((tex, wi) => checkLatex(tex, `lesson:${l.id}:card[${i}].example.work[${wi}]`, true));
-      if (Array.isArray(c.points)) {
-        c.points.forEach((pt, pi) => {
-          for (const m of String(pt).matchAll(/\$([^$]+)\$/g)) {
-            checkLatex(m[1], `lesson:${l.id}:card[${i}].points[${pi}]`, false);
-          }
-          const out = sandbox.window.ProblemWalkthroughs.renderInlineMathText(pt);
-          if (out.includes('**')) fail(`Lesson "${l.id}" card[${i}].points[${pi}] has unrendered "**".`);
-          const words = String(pt).replace(/\$[^$]+\$/g, 'x').trim().split(/\s+/).length;
-          if (words > 24) fail(`Lesson "${l.id}" card[${i}].points[${pi}] too wordy (${words} words > 24).`);
-        });
-      }
-      for (const field of ['body', 'takeaway']) {
-        if (c[field]) {
-          for (const m of String(c[field]).matchAll(/\$([^$]+)\$/g)) {
-            checkLatex(m[1], `lesson:${l.id}:card[${i}].${field}`, false);
-          }
-          const out = sandbox.window.ProblemWalkthroughs.renderInlineMathText(c[field]);
-          if (out.includes('**')) fail(`Lesson "${l.id}" card[${i}].${field} has unrendered "**".`);
-        }
-      }
-      if (c.example && c.example.prompt) {
-        for (const m of String(c.example.prompt).matchAll(/\$([^$]+)\$/g)) {
-          checkLatex(m[1], `lesson:${l.id}:card[${i}].example.prompt`, false);
-        }
-      }
-      if (c.visual) {
-        for (const dark of [false, true]) {
-          const res = sandbox.window.ProblemWalkthroughs.renderVisual(c.visual, `${l.id}-c${i + 1}`, dark);
-          if (!res || !res.svg || !res.svg.includes('<svg') || res.svg.includes('NaN') || res.svg.includes('undefined')) {
-            fail(`Lesson "${l.id}" card[${i}] SVG invalid (${dark ? 'dark' : 'light'}).`);
-          }
-        }
-      }
-      if (c.table && Array.isArray(c.table.rows)) {
-        const cells = [...(c.table.headers || []), ...c.table.rows.flat()];
-        cells.forEach((cell) => {
-          for (const m of String(cell).matchAll(/\$([^$]+)\$/g)) {
-            checkLatex(m[1], `lesson:${l.id}:card[${i}].table`, false);
-          }
-        });
-      }
-    });
-  }
-}
-
 // ==================== 5. SUMMARY ====================
 if (warnings.length) {
   console.warn(`Warnings (${warnings.length}):`);
@@ -489,5 +430,5 @@ if (errors.length) {
 }
 
 console.log(
-  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs, ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs, ${lessonCount} lessons), ${latexChecked} LaTeX expressions verified in KaTeX.`
+  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs, ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs), ${latexChecked} LaTeX expressions verified in KaTeX.`
 );
