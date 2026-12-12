@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-fail-shear12 diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-fail-shear12" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-fail-shear12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-fail-shear12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-fail-shear12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-fail-shear12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <line x1="85" y1="215" x2="485" y2="215" stroke="#181818" stroke-width="2" marker-end="url(#mdArrK-md-fail-shear12)"/>
+  <line x1="280" y1="365" x2="280" y2="65" stroke="#181818" stroke-width="2" marker-end="url(#mdArrK-md-fail-shear12)"/>
+  <polygon points="370,215 370,125 280,125 190,215 190,305 280,305" fill="url(#mdHatch-md-fail-shear12)" stroke="#2B7A57" stroke-width="2.8"/>
+  <text x="474" y="202" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">σ₁</text>
+  <text x="298" y="78" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">σ₂</text>
+  <text x="384" y="238" fill="#D45432" font-size="16" text-anchor="start" class="svg-mono">S_y</text>
+  <text x="162" y="238" fill="#5E5C56" font-size="15" text-anchor="end" class="svg-mono">-S_y</text>
+  <rect x="168.5" y="371" width="223" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="391" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Tresca Max Shear Hexagon</text>
+</svg>

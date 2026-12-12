@@ -101,7 +101,11 @@
       {"id":"md-materials","name":"Engineering Materials","group":"Materials & Mechanics"},
       {"id":"md-strength","name":"Strength of Materials","group":"Materials & Mechanics"},
       {"id":"md-mechanics","name":"Engineering Mechanics","group":"Materials & Mechanics"},
-      {"id":"md-simple-machines","name":"Simple Machines","group":"Materials & Mechanics"}
+      {"id":"md-simple-machines","name":"Simple Machines","group":"Materials & Mechanics"},
+      {"id":"md-theory-machines","name":"Theory of Machines","group":"Kinematics & Design Core"},
+      {"id":"md-failure","name":"Theories of Failure","group":"Kinematics & Design Core"},
+      {"id":"md-shafting","name":"Shafting","group":"Kinematics & Design Core"},
+      {"id":"md-keys-splines","name":"Keys & Splines","group":"Kinematics & Design Core"}
     ]
   });
 

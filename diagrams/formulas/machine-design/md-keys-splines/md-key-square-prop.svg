@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-key-square-prop diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-key-square-prop" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-key-square-prop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-key-square-prop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-key-square-prop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-key-square-prop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="280" cy="235" r="105" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <rect x="252" y="106" width="56" height="48" fill="url(#mdHatch-md-key-square-prop)" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="228" y1="130" x2="332" y2="130" stroke="#2B7A57" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <line x1="165" y1="130" x2="245" y2="130" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-key-square-prop)"/>
+  <line x1="252" y1="88" x2="308" y2="88" stroke="#181818" stroke-width="1.8" marker-start="url(#mdArrK-md-key-square-prop)" marker-end="url(#mdArrK-md-key-square-prop)"/>
+  <line x1="330" y1="106" x2="330" y2="154" stroke="#B87B14" stroke-width="1.8" marker-start="url(#mdArrO-md-key-square-prop)" marker-end="url(#mdArrO-md-key-square-prop)"/>
+  <text x="280" y="74" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">b</text>
+  <text x="348" y="136" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">t</text>
+  <text x="196" y="114" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">F = 2T/D</text>
+  <text x="280" y="245" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">Shaft D</text>
+  <rect x="119" y="361" width="322" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Key &amp; Keyway Cross-Section (h = t/2)</text>
+</svg>
