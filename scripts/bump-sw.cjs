@@ -75,20 +75,8 @@ function scanLocalAssets() {
   const jsFiles = walkJs(path.join(ROOT, 'js')).sort();
   list.push(...jsFiles);
 
-  const walkDiagrams = (dir, acc = []) => {
-    if (!fs.existsSync(dir)) return acc;
-    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (ent.name.startsWith('_') || ent.name.startsWith('.')) continue;
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) walkDiagrams(full, acc);
-      else if (ent.name.toLowerCase().endsWith('.svg')) {
-        acc.push('./' + path.relative(ROOT, full).replace(/\\/g, '/'));
-      }
-    }
-    return acc;
-  };
-  list.push(...walkDiagrams(path.join(ROOT, 'diagrams')).sort());
-
+  // External diagrams/**/*.svg are cached on-demand via sw.js runtime cache-first
+  // (keeps SW install fast at ~75 core/JS/font files instead of 740+ install requests).
   return [...new Set(list)];
 }
 

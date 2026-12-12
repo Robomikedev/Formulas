@@ -30,7 +30,7 @@ window.FormulaEditor = (() => {
   ];
 
   const originals = new Map();
-  let overridesApplied = false;
+  const appliedOverrideIds = new Set();
   let serverOnline = false;
   let initialized = false;
   let activeSlide = null;
@@ -128,14 +128,15 @@ window.FormulaEditor = (() => {
   }
 
   function applySavedOverrides() {
-    if (overridesApplied) return;
-    overridesApplied = true;
     const map = (window.FormulaOverrides && typeof window.FormulaOverrides === 'object')
       ? window.FormulaOverrides
       : null;
-    if (!map) return;
+    if (!map || !window.FormulaRegistry) return;
     Object.entries(map).forEach(([id, ov]) => {
-      if (id && ov && typeof ov === 'object') applyOverrideToMemory(id, ov);
+      if (!id || !ov || typeof ov !== 'object' || appliedOverrideIds.has(id)) return;
+      if (!window.FormulaRegistry.getFormulaById(id)) return;
+      appliedOverrideIds.add(id);
+      applyOverrideToMemory(id, ov);
     });
   }
 

@@ -1053,10 +1053,22 @@ window.FormulaDrill = (() => {
       const allCnt = window.AppBridge.getSubjectProblemsCount
         ? window.AppBridge.getSubjectProblemsCount()
         : scopedCnt;
-      doneSolveBtnEl.classList.toggle('hidden', allCnt === 0);
+      const activeSub = window.AppBridge.getActiveSubject ? window.AppBridge.getActiveSubject() : 'math';
+      const canLazyLoad = activeSub === 'math' && window.PackLoader && !window.PackLoader.isLoaded('problems-math');
+      doneSolveBtnEl.classList.toggle('hidden', allCnt === 0 && !canLazyLoad);
       if (allCnt > 0) {
         const n = scopedCnt > 0 ? scopedCnt : allCnt;
         doneSolveBtnEl.textContent = `Solve Problems (${n})`;
+      } else if (canLazyLoad) {
+        doneSolveBtnEl.textContent = 'Solve Problems';
+        window.PackLoader.ensure('problems-math').then(() => {
+          if (doneCardEl && !doneCardEl.classList.contains('hidden')) {
+            const sCnt = window.AppBridge.getMatchingProblemsCount();
+            const aCnt = window.AppBridge.getSubjectProblemsCount ? window.AppBridge.getSubjectProblemsCount() : sCnt;
+            doneSolveBtnEl.classList.toggle('hidden', aCnt === 0);
+            if (aCnt > 0) doneSolveBtnEl.textContent = `Solve Problems (${sCnt > 0 ? sCnt : aCnt})`;
+          }
+        });
       }
     }
   }

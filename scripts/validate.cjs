@@ -232,10 +232,22 @@ const seenFormulaIds = new Map();
 let rawProblemCount = 0;
 let activeScriptName = '';
 
-for (const relScript of scripts) {
+const queue = scripts.slice();
+const executed = new Set();
+for (let si = 0; si < queue.length; si++) {
+  const relScript = queue[si];
+  if (executed.has(relScript)) continue;
+  executed.add(relScript);
   activeScriptName = relScript;
   const full = path.join(ROOT, relScript);
   vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: relScript });
+  if (relScript === 'js/core/pack-loader.js' && sandbox.window.PackLoader) {
+    const lazy = sandbox.window.PackLoader.getAllScripts();
+    const appIdx = queue.indexOf('js/core/app.js');
+    if (appIdx >= 0) queue.splice(appIdx, 0, ...lazy);
+    else queue.push(...lazy);
+    Object.keys(sandbox.window.PackLoader.GROUPS || {}).forEach(g => sandbox.window.PackLoader.markLoaded(g));
+  }
 
   if (relScript === 'js/core/registry.js') {
     const reg = sandbox.window.FormulaRegistry;

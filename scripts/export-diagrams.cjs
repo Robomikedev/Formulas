@@ -157,13 +157,24 @@ function bootLightSandbox() {
   const ctx = vm.createContext(sb);
 
   const idToFile = new Map();
-  for (const rel of scripts) {
+  const queue = scripts.slice();
+  const seen = new Set();
+  for (let i = 0; i < queue.length; i++) {
+    const rel = queue[i];
+    if (seen.has(rel)) continue;
+    seen.add(rel);
     const full = path.join(ROOT, rel);
     if (!fs.existsSync(full)) continue;
     const before = sb.window.FormulaRegistry
       ? new Set(sb.window.FormulaRegistry.getFormulas().map(f => f.id))
       : new Set();
     vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: rel });
+    if (rel === 'js/core/pack-loader.js' && sb.window.PackLoader) {
+      const appIdx = queue.indexOf('js/core/app.js');
+      const lazy = sb.window.PackLoader.getAllScripts();
+      if (appIdx >= 0) queue.splice(appIdx, 0, ...lazy);
+      else queue.push(...lazy);
+    }
     if (sb.window.FormulaRegistry) {
       for (const f of sb.window.FormulaRegistry.getFormulas()) {
         if (!before.has(f.id)) idToFile.set(f.id, rel);

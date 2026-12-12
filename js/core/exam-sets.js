@@ -71,6 +71,7 @@ window.ExamSets = (() => {
 
   function load() {
     const valid = new Set(getAllProblems('all').map(p => p.id));
+    const hasLoadedBank = valid.size > 0;
     try {
       const raw = localStorage.getItem('problem-sets');
       if (raw) {
@@ -79,7 +80,7 @@ window.ExamSets = (() => {
           problemSets = parsed
             .filter(s => s && typeof s.id === 'string' && Array.isArray(s.ids))
             .map(s => {
-              const cleanIds = s.ids.filter(id => valid.has(id));
+              const cleanIds = hasLoadedBank ? s.ids.filter(id => valid.has(id)) : s.ids.slice();
               const cleanAns = {};
               if (s.answers && typeof s.answers === 'object') {
                 cleanIds.forEach(id => {
@@ -104,6 +105,26 @@ window.ExamSets = (() => {
     } catch (e) {
       problemSets = [];
     }
+  }
+
+  function pruneAgainstLoaded() {
+    const valid = new Set(getAllProblems('all').map(p => p.id));
+    if (valid.size === 0) return;
+    let changed = false;
+    problemSets = problemSets
+      .map(s => {
+        const cleanIds = s.ids.filter(id => valid.has(id));
+        if (cleanIds.length !== s.ids.length) changed = true;
+        const cleanAns = {};
+        cleanIds.forEach(id => { if (s.answers && s.answers[id]) cleanAns[id] = s.answers[id]; });
+        return Object.assign({}, s, {
+          ids: cleanIds,
+          answers: cleanAns,
+          currentIndex: Math.max(0, Math.min(Math.max(0, cleanIds.length - 1), s.currentIndex || 0))
+        });
+      })
+      .filter(s => s.ids.length > 0);
+    if (changed) save();
   }
 
   function save() {
@@ -142,21 +163,28 @@ window.ExamSets = (() => {
   }
 
   function openSet(setId) {
-    const s = getById(setId);
-    if (!s) return;
-    const map = new Map(getAllProblems('all').map(p => [p.id, p]));
-    const list = s.ids.map(id => map.get(id)).filter(Boolean);
-    if (!list.length) return;
-    if (window.AppBridge && typeof window.AppBridge.showProblemView === 'function') {
-      window.AppBridge.showProblemView(list, {
-        mode: s.mode,
-        timerMin: s.timerMin || 0,
-        startIndex: s.currentIndex || 0,
-        label: s.name,
-        setId: s.id,
-        initialAnswers: s.answers || {}
-      });
+    const launch = () => {
+      const s = getById(setId);
+      if (!s) return;
+      const map = new Map(getAllProblems('all').map(p => [p.id, p]));
+      const list = s.ids.map(id => map.get(id)).filter(Boolean);
+      if (!list.length) return;
+      if (window.AppBridge && typeof window.AppBridge.showProblemView === 'function') {
+        window.AppBridge.showProblemView(list, {
+          mode: s.mode,
+          timerMin: s.timerMin || 0,
+          startIndex: s.currentIndex || 0,
+          label: s.name,
+          setId: s.id,
+          initialAnswers: s.answers || {}
+        });
+      }
+    };
+    if (window.PackLoader && !window.PackLoader.isLoaded('problems-math')) {
+      window.PackLoader.ensure('problems-math').then(launch);
+      return;
     }
+    launch();
   }
 
   function getBasePool() {
@@ -364,6 +392,10 @@ window.ExamSets = (() => {
 
   function openCreateModal() {
     if (!createSetModal) return;
+    if (window.PackLoader && !window.PackLoader.isLoaded('problems-math')) {
+      window.PackLoader.ensure('problems-math').then(() => openCreateModal());
+      return;
+    }
     const ctx = getContext();
     draftSubjects = ctx.subject ? [ctx.subject] : [];
     draftType = ctx.tab === 'elements' ? 'elements' : 'computational';
@@ -565,6 +597,7 @@ window.ExamSets = (() => {
 
   return {
     init,
+    pruneAgainstLoaded,
     renderSetsGrid,
     openCreateModal,
     closeCreateModal,

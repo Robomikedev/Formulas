@@ -11,7 +11,7 @@ const statusPath = path.join(ROOT, 'walkthrough-status.json');
 const html = fs.readFileSync(htmlPath, 'utf8').replace(/\r\n/g, '\n');
 const scripts = [...html.matchAll(/<script\s+(?:defer\s+)?src="\.\/([^"]+)"/g)]
   .map(m => m[1])
-  .filter(s => s === 'js/core/registry.js' || s.startsWith('js/subjects/math.js') || s.startsWith('js/problems/'));
+  .filter(s => s === 'js/core/registry.js' || s === 'js/core/pack-loader.js' || s.startsWith('js/subjects/math.js') || s.startsWith('js/problems/'));
 
 const sandbox = {
   console, Math, Date, JSON, Set, Map, Array, Object, Number, String, Boolean, RegExp, Error,
@@ -23,11 +23,21 @@ sandbox.self = sandbox;
 sandbox.globalThis = sandbox;
 
 const ctx = vm.createContext(sandbox);
-for (const rel of scripts) {
-  if (rel.endsWith('problem-stage.js')) continue;
+const queue = scripts.slice();
+const seen = new Set();
+for (let i = 0; i < queue.length; i++) {
+  const rel = queue[i];
+  if (seen.has(rel) || rel.endsWith('problem-stage.js')) continue;
+  seen.add(rel);
   const full = path.join(ROOT, rel);
   if (fs.existsSync(full)) {
     vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: rel });
+    if (rel === 'js/core/pack-loader.js' && sandbox.window.PackLoader) {
+      queue.push(
+        ...sandbox.window.PackLoader.getGroupScripts('problems-math'),
+        ...sandbox.window.PackLoader.getGroupScripts('walkthroughs-math')
+      );
+    }
   }
 }
 
