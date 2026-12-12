@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const http = require('http');
 const fs = require('fs');
+const vm = require('vm');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
 
@@ -130,6 +131,47 @@ const server = http.createServer(async (req, res) => {
       fs.writeFileSync(full, content + '\n', 'utf8');
       spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'sync-diagrams.cjs')], { cwd: ROOT, stdio: 'pipe' });
       return sendJson(res, 200, { ok: true, path: rel });
+    } catch (e) {
+      return sendJson(res, 400, { ok: false, error: e.message });
+    }
+  }
+
+  if (pathname === '/__local/save-formula' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const id = String(body.id || '').trim();
+      if (!/^[A-Za-z0-9_-]{2,80}$/.test(id)) {
+        return sendJson(res, 400, { ok: false, error: 'Invalid formula id' });
+      }
+      const ovFull = resolveSafe('js/formulas/formula-overrides.js');
+      let currentMap = {};
+      if (fs.existsSync(ovFull)) {
+        const box = { window: {} };
+        box.globalThis = box;
+        vm.runInNewContext(fs.readFileSync(ovFull, 'utf8'), box, { filename: 'formula-overrides.js' });
+        if (box.window.FormulaOverrides && typeof box.window.FormulaOverrides === 'object') {
+          currentMap = Object.assign({}, box.window.FormulaOverrides);
+        }
+      }
+
+      if (body.override === null) {
+        delete currentMap[id];
+      } else if (body.override && typeof body.override === 'object') {
+        currentMap[id] = body.override;
+      } else {
+        return sendJson(res, 400, { ok: false, error: 'Invalid override payload' });
+      }
+
+      const sorted = {};
+      Object.keys(currentMap).sort().forEach(k => { sorted[k] = currentMap[k]; });
+      const outJs =
+        '// Local Formula & Symbol Overrides (managed by Local Formula Studio via start-dev.bat)\n' +
+        '// Persisted edits here automatically override built-in formulas on both localhost and GitHub Pages.\n' +
+        'window.FormulaOverrides = ' + JSON.stringify(sorted, null, 2) + ';\n';
+
+      new vm.Script(outJs, { filename: 'formula-overrides.js' });
+      fs.writeFileSync(ovFull, outJs, 'utf8');
+      return sendJson(res, 200, { ok: true, id, count: Object.keys(sorted).length });
     } catch (e) {
       return sendJson(res, 400, { ok: false, error: e.message });
     }

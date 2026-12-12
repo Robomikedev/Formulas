@@ -1457,7 +1457,7 @@ function renderBreakdown(slide) {
   }
 
   const bd = window.FormulaBreakdowns.get(slide.id, null);
-  if (!bd) {
+  if (!bd || (!bd.latex && !bd.fallback)) {
     breakdownStrip.classList.add('hidden');
     breakdownOutput.innerHTML = '';
     return;
@@ -1858,6 +1858,7 @@ function renderSlide(direction = 'fade') {
   renderSlideNotes(slide);
 
   if (window.DiagramEditor) window.DiagramEditor.syncButtonForSlide(slide);
+  if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(slide);
   if (slide.category === '2d') {
     Engine3D.stop();
     canvas3dWrapper.classList.add('hidden');
@@ -2291,6 +2292,11 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { window.DiagramEditor.close(); }
     return;
   }
+  const formulaEditOpen = !!(window.FormulaEditor && window.FormulaEditor.isOpen());
+  if (formulaEditOpen) {
+    if (e.key === 'Escape') { window.FormulaEditor.close(); }
+    return;
+  }
   const createSetOpen = !!(window.ExamSets && window.ExamSets.isCreateModalOpen());
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
@@ -2460,6 +2466,9 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.FormulaRegistry && typeof window.FormulaRegistry.flushPacks === 'function') {
     window.FormulaRegistry.flushPacks();
   }
+  if (window.FormulaEditor && typeof window.FormulaEditor.applySavedOverrides === 'function') {
+    window.FormulaEditor.applySavedOverrides();
+  }
   let savedTheme = 'light';
   try {
     savedTheme = localStorage.getItem('formulas-theme') || 'light';
@@ -2471,6 +2480,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.ExamSets) window.ExamSets.init();
   if (window.OverviewModal) window.OverviewModal.init();
   if (window.DiagramEditor) window.DiagramEditor.init();
+  if (window.FormulaEditor) window.FormulaEditor.init();
   if (window.SlideSwipe) {
     window.SlideSwipe.init({
       stage: slideStageEl,
@@ -2561,6 +2571,16 @@ window.AppBridge = {
   refreshCurrentDiagram: (forceReload = false) => {
     const s = filteredSlides[currentIndex];
     if (s && s.category === '2d') renderSlide2D(s, forceReload);
+  },
+  refreshCurrentSlide: () => {
+    if (currentScreen !== 'slides') return;
+    const s = filteredSlides[currentIndex];
+    if (!s) return;
+    slideTitle.textContent = s.title;
+    renderMath(s);
+    renderLegend(s);
+    renderSlideNotes(s);
+    if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(s);
   },
   jumpToSlideById,
   refreshHomeProblems: () => { if (currentScreen === 'home') renderHomeProblemsPane(); },
