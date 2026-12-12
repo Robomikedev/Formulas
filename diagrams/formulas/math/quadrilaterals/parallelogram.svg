@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="parallelogram diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-parallelogram" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-parallelogram" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+        <polygon points="85,325 395,325 475,105 165,105" fill="url(#areaHatch-parallelogram)" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="85" y1="325" x2="395" y2="325" stroke="#D45432" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="165" y1="105" x2="165" y2="325" stroke="#2B7A57" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <polyline points="165,307 183,307 183,325" fill="none" stroke="#2B7A57" stroke-width="2"/>
+        <text x="185" y="224" fill="#2B7A57" font-size="28" text-anchor="start" class="svg-label">h</text>
+        <text x="240" y="362" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">b</text>
+
+    </svg>

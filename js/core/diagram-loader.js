@@ -237,7 +237,15 @@ window.DiagramLoader = (() => {
       return;
     }
 
-    // 3. Fallback to legacy inline JS renderer (unmigrated batches or file:// protocol)
+    // 3. On file:// protocol, external SVGs cannot be fetched via CORS — fall back to <img> for migrated SVGs
+    const relPath = getPath(id);
+    if (IS_FILE && relPath) {
+      containerEl.innerHTML = `<img src="./${relPath}" alt="${id} diagram" class="diagram-svg-img w-full h-full max-w-full max-h-full object-contain" />`;
+      if (onRendered) onRendered(containerEl, 'img');
+      return;
+    }
+
+    // 4. Fallback to legacy inline JS renderer (unmigrated batches)
     if (fallbackFn) {
       containerEl.innerHTML = fallbackFn(id) || '';
       if (onRendered) onRendered(containerEl, 'fallback');

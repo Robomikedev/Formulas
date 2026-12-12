@@ -260,131 +260,6 @@ window.ExtraSlides = (() => {
     });
   }
 
-  // ==================== 6 NEW 2D VECTOR SVG DIAGRAMS ====================
-  function get2DSVG(id, ctx) {
-    const { stroke, fill, aux, vc, wrap, txt } = ctx;
-
-    switch (id) {
-      case 'polygon-angles': {
-        const cn = vc('n'), ct = vc('θ');
-        const cx = 280, cy = 216, R = 142;
-        const pts = [];
-        for (let i = 0; i < 5; i++) {
-          const ang = -PI / 2 + (2 * PI * i) / 5;
-          pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]);
-        }
-        const pStr = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-        const v = pts[2];
-        return wrap(`
-          <polygon points="${pStr}" fill="${fill}" stroke="${cn}" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M ${(v[0] - 44).toFixed(1)},${v[1].toFixed(1)} A 44,44 0 0 1 ${(v[0] + 13.6).toFixed(1)},${(v[1] - 41.8).toFixed(1)}" fill="none" stroke="${ct}" stroke-width="2.8"/>
-          <path d="M ${v[0].toFixed(1)},${v[1].toFixed(1)} L ${(v[0] - 44).toFixed(1)},${v[1].toFixed(1)} A 44,44 0 0 1 ${(v[0] + 13.6).toFixed(1)},${(v[1] - 41.8).toFixed(1)} Z" fill="${ct}" opacity="0.16"/>
-          ${txt(v[0] - 28, v[1] - 32, '&theta;', ct, 26)}
-          ${txt(cx, cy + 8, 'n sides', cn, 22)}
-        `);
-      }
-
-      case 'parabolic-segment': {
-        const cb = vc('b'), ch = vc('h');
-        return wrap(`
-          <!-- Faint bounding rectangle for 2/3 visual intuition -->
-          <rect x="95" y="100" width="370" height="230" fill="none" stroke="${aux}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55"/>
-          <!-- Parabolic curve (Q control y = 2*100 - 330 = -130 puts vertex exactly at y=100) -->
-          <path d="M 95,330 Q 280,-130 465,330 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-          <line x1="95" y1="330" x2="465" y2="330" stroke="${cb}" stroke-width="3.4" stroke-linecap="round"/>
-          <line x1="280" y1="100" x2="280" y2="330" stroke="${ch}" stroke-width="2.6" stroke-dasharray="7 6"/>
-          <polyline points="280,312 298,312 298,330" fill="none" stroke="${ch}" stroke-width="2"/>
-          <circle cx="280" cy="100" r="4" fill="${ch}"/>
-          ${txt(302, 224, 'h', ch, 28, 'start')}
-          ${txt(280, 368, 'b', cb, 28)}
-        `);
-      }
-
-      case 'triangle-inradius': {
-        const cr = vc('r'), cA = vc('A');
-        const p1 = [95, 345], p2 = [465, 345], p3 = [255, 72];
-        const a = Math.hypot(p2[0] - p3[0], p2[1] - p3[1]);
-        const b = Math.hypot(p3[0] - p1[0], p3[1] - p1[1]);
-        const c = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
-        const per = a + b + c;
-        const ix = (a * p1[0] + b * p2[0] + c * p3[0]) / per;
-        const iy = (a * p1[1] + b * p2[1] + c * p3[1]) / per;
-        const s = per / 2;
-        const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-        const r = area / s;
-        return wrap(`
-          <polygon points="${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}" fill="${fill}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="${r.toFixed(1)}" fill="${cr}" fill-opacity="0.10" stroke="${cr}" stroke-width="2.6"/>
-          <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="4" fill="${cr}"/>
-          <line x1="${ix.toFixed(1)}" y1="${iy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="345" stroke="${cr}" stroke-width="2.8" stroke-linecap="round"/>
-          <polyline points="${ix.toFixed(1)},329 ${(ix + 16).toFixed(1)},329 ${(ix + 16).toFixed(1)},345" fill="none" stroke="${cr}" stroke-width="1.9"/>
-          ${txt(ix + 16, (iy + 345) / 2 + 4, 'r', cr, 28, 'start')}
-          ${txt(ix - 36, iy - 12, 'A', cA, 24)}
-        `);
-      }
-
-      case 'triangle-circumradius': {
-        const cR = vc('R'), ca = vc('a'), cb = vc('b'), cc = vc('c');
-        const cx = 280, cy = 212, R = 152;
-        const pt = (deg) => [cx + R * Math.cos((deg * PI) / 180), cy + R * Math.sin((deg * PI) / 180)];
-        const p1 = pt(-104), p2 = pt(26), p3 = pt(158);
-        return wrap(`
-          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${cR}" stroke-width="2.3" stroke-dasharray="7 5"/>
-          <polygon points="${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}" fill="${fill}" stroke="none"/>
-          <line x1="${p2[0].toFixed(1)}" y1="${p2[1].toFixed(1)}" x2="${p3[0].toFixed(1)}" y2="${p3[1].toFixed(1)}" stroke="${ca}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${p3[0].toFixed(1)}" y1="${p3[1].toFixed(1)}" x2="${p1[0].toFixed(1)}" y2="${p1[1].toFixed(1)}" stroke="${cb}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${cc}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${cx}" y1="${cy}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${cR}" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="${cx}" cy="${cy}" r="4.2" fill="${cR}"/>
-          ${txt((cx + p2[0]) / 2 - 12, (cy + p2[1]) / 2 - 22, 'R', cR, 26)}
-          ${txt((p2[0] + p3[0]) / 2, (p2[1] + p3[1]) / 2 + 30, 'a', ca, 26)}
-          ${txt((p3[0] + p1[0]) / 2 - 24, (p3[1] + p1[1]) / 2 - 8, 'b', cb, 26)}
-          ${txt((p1[0] + p2[0]) / 2 + 24, (p1[1] + p2[1]) / 2 - 8, 'c', cc, 26)}
-        `);
-      }
-
-      case 'law-of-sines': {
-        const ca = vc('a'), cb = vc('b'), cc = vc('c');
-        const A = [95, 340], B = [465, 340], C = [225, 82];
-        return wrap(`
-          <polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="${fill}" stroke="none"/>
-          <line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="${ca}" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="${C[0]}" y1="${C[1]}" x2="${A[0]}" y2="${A[1]}" stroke="${cb}" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${cc}" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Opposite angle arcs color-matched to opposite sides -->
-          <path d="M 145,340 A 50,50 0 0 0 118,295" fill="none" stroke="${ca}" stroke-width="2.6"/>
-          <path d="M 432,304 A 48,48 0 0 0 417,340" fill="none" stroke="${cb}" stroke-width="2.6"/>
-          <path d="M 203,125 A 48,48 0 0 0 258,117" fill="none" stroke="${cc}" stroke-width="2.6"/>
-          ${txt(154, 322, 'A', ca, 24)}
-          ${txt(364, 198, 'a', ca, 28)}
-          ${txt(406, 322, 'B', cb, 24)}
-          ${txt(138, 200, 'b', cb, 28)}
-          ${txt(232, 152, 'C', cc, 24)}
-          ${txt(280, 376, 'c', cc, 28)}
-        `);
-      }
-
-      case 'law-of-cosines': {
-        const ca = vc('a'), cb = vc('b'), cc = vc('c'), cC = vc('C');
-        const P = [95, 340], Q = [465, 340], R = [235, 84];
-        return wrap(`
-          <polygon points="${P[0]},${P[1]} ${Q[0]},${Q[1]} ${R[0]},${R[1]}" fill="${fill}" stroke="none"/>
-          <path d="M 95,340 L 152,340 A 57,57 0 0 0 123,290 Z" fill="${cC}" opacity="0.18"/>
-          <path d="M 152,340 A 57,57 0 0 0 123,290" fill="none" stroke="${cC}" stroke-width="2.8"/>
-          <line x1="${P[0]}" y1="${P[1]}" x2="${R[0]}" y2="${R[1]}" stroke="${ca}" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="${cb}" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="${R[0]}" y1="${R[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="${cc}" stroke-width="3.2" stroke-linecap="round"/>
-          ${txt(144, 202, 'a', ca, 28)}
-          ${txt(280, 376, 'b', cb, 28)}
-          ${txt(372, 198, 'c', cc, 28)}
-          ${txt(164, 322, 'C', cC, 26)}
-        `);
-      }
-
-      default:
-        return null;
-    }
-  }
 
   // ==================== 6 NEW 3D SOLID MENSURATION DIAGRAMS ====================
   function render3D(id, h3) {
@@ -681,7 +556,6 @@ window.ExtraSlides = (() => {
   return {
     slides2D,
     slides3D,
-    get2DSVG,
     render3D
   };
 })();

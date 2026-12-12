@@ -1919,3 +1919,5 @@ body.hide-diagrams #probRightPane {
 
 #diagramEditStatus[data-tone="ok"] { color: var(--sage); }
 #diagramEditStatus[data-tone="err"] { color: var(--danger-text); }
+
+html.dark .diagram-svg-img { filter: invert(0.88) hue-rotate(180deg); }

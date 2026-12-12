@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="circular-segment diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-circular-segment" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-circular-segment" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+        <circle cx="280" cy="215" r="142" fill="none" stroke="#7D7A72" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
+        <path d="M 392,129 A 142,142 0 0 0 168,129 Z" fill="url(#areaHatchStrong-circular-segment)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="280" y1="215" x2="168" y2="129" stroke="#D45432" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="280" y1="215" x2="392" y2="129" stroke="#D45432" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 244,187 A 45,45 0 0 1 316,187" fill="none" stroke="#2B7A57" stroke-width="2.6"/>
+        <circle cx="280" cy="215" r="4" fill="#181818"/>
+        <text x="214" y="192" fill="#D45432" font-size="26" text-anchor="middle" class="svg-label">r</text>
+        <text x="348" y="192" fill="#D45432" font-size="26" text-anchor="middle" class="svg-label">r</text>
+        <text x="280" y="168" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">θ</text>
+
+    </svg>

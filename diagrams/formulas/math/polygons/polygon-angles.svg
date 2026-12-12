@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="polygon-angles diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-polygon-angles" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-polygon-angles" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+          <polygon points="280.0,74.0 415.1,172.1 363.5,330.9 196.5,330.9 144.9,172.1" fill="rgba(28, 28, 28, 0.025)" stroke="#D45432" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M 319.5,330.9 A 44,44 0 0 1 377.1,289.1" fill="none" stroke="#2B7A57" stroke-width="2.8"/>
+          <path d="M 363.5,330.9 L 319.5,330.9 A 44,44 0 0 1 377.1,289.1 Z" fill="#2B7A57" opacity="0.16"/>
+          <text x="335.4655058255312" y="298.8804132012425" fill="#2B7A57" font-size="26" text-anchor="middle" class="svg-label">θ</text>
+          <text x="280" y="224" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">n sides</text>
+
+    </svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="law-of-sines diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-law-of-sines" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-law-of-sines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+          <polygon points="95,340 465,340 225,82" fill="rgba(28, 28, 28, 0.025)" stroke="none"/>
+          <line x1="465" y1="340" x2="225" y2="82" stroke="#D45432" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="225" y1="82" x2="95" y2="340" stroke="#2B7A57" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="95" y1="340" x2="465" y2="340" stroke="#5E5C56" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Opposite angle arcs color-matched to opposite sides -->
+          <path d="M 145,340 A 50,50 0 0 0 118,295" fill="none" stroke="#D45432" stroke-width="2.6"/>
+          <path d="M 432,304 A 48,48 0 0 0 417,340" fill="none" stroke="#2B7A57" stroke-width="2.6"/>
+          <path d="M 203,125 A 48,48 0 0 0 258,117" fill="none" stroke="#5E5C56" stroke-width="2.6"/>
+          <text x="154" y="322" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">A</text>
+          <text x="364" y="198" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
+          <text x="406" y="322" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">B</text>
+          <text x="138" y="200" fill="#2B7A57" font-size="28" text-anchor="middle" class="svg-label">b</text>
+          <text x="232" y="152" fill="#5E5C56" font-size="24" text-anchor="middle" class="svg-label">C</text>
+          <text x="280" y="376" fill="#5E5C56" font-size="28" text-anchor="middle" class="svg-label">c</text>
+
+    </svg>

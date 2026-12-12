@@ -324,6 +324,9 @@ for (const f of allFormulas) {
         if (!themed || !themed.includes('<svg') || !themed.includes('viewBox') || themed.includes('NaN') || themed.includes('undefined') || /<script/i.test(themed)) {
           fail(`Invalid external SVG file for "${f.id}": ${extRel}`);
         }
+        if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(raw)) {
+          fail(`Unescaped/invalid XML entity in external SVG for "${f.id}": ${extRel}`);
+        }
       }
     } else {
       const svg = vm.runInContext(`get2DSVG(${JSON.stringify(f.id)})`, ctx);

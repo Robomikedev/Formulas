@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="law-of-cosines diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-law-of-cosines" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-law-of-cosines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+          <polygon points="95,340 465,340 235,84" fill="rgba(28, 28, 28, 0.025)" stroke="none"/>
+          <path d="M 95,340 L 152,340 A 57,57 0 0 0 123,290 Z" fill="#B87B14" opacity="0.18"/>
+          <path d="M 152,340 A 57,57 0 0 0 123,290" fill="none" stroke="#B87B14" stroke-width="2.8"/>
+          <line x1="95" y1="340" x2="235" y2="84" stroke="#D45432" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="95" y1="340" x2="465" y2="340" stroke="#2B7A57" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="235" y1="84" x2="465" y2="340" stroke="#5E5C56" stroke-width="3.2" stroke-linecap="round"/>
+          <text x="144" y="202" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
+          <text x="280" y="376" fill="#2B7A57" font-size="28" text-anchor="middle" class="svg-label">b</text>
+          <text x="372" y="198" fill="#5E5C56" font-size="28" text-anchor="middle" class="svg-label">c</text>
+          <text x="164" y="322" fill="#B87B14" font-size="26" text-anchor="middle" class="svg-label">C</text>
+
+    </svg>

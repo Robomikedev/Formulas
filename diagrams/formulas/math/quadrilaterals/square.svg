@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="square diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-square" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-square" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+        <rect x="155" y="85" width="250" height="250" fill="url(#areaHatch-square)" stroke="#D45432" stroke-width="2.8" stroke-linejoin="round"/>
+        <polyline points="155,315 175,315 175,335" fill="none" stroke="#7D7A72" stroke-width="1.8"/>
+        <line x1="280" y1="77" x2="280" y2="93" stroke="#D45432" stroke-width="2.2"/>
+        <line x1="280" y1="327" x2="280" y2="343" stroke="#D45432" stroke-width="2.2"/>
+        <line x1="147" y1="210" x2="163" y2="210" stroke="#D45432" stroke-width="2.2"/>
+        <line x1="397" y1="210" x2="413" y2="210" stroke="#D45432" stroke-width="2.2"/>
+        <text x="280" y="374" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">s</text>
+        <text x="432" y="218" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">s</text>
+
+    </svg>

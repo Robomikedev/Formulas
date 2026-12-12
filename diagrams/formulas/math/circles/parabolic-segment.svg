@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="parabolic-segment diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-parabolic-segment" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-parabolic-segment" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+          <!-- Faint bounding rectangle for 2/3 visual intuition -->
+          <rect x="95" y="100" width="370" height="230" fill="none" stroke="#7D7A72" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55"/>
+          <!-- Parabolic curve (Q control y = 2*100 - 330 = -130 puts vertex exactly at y=100) -->
+          <path d="M 95,330 Q 280,-130 465,330 Z" fill="url(#areaHatch-parabolic-segment)" stroke="#181818" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="95" y1="330" x2="465" y2="330" stroke="#D45432" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="280" y1="100" x2="280" y2="330" stroke="#2B7A57" stroke-width="2.6" stroke-dasharray="7 6"/>
+          <polyline points="280,312 298,312 298,330" fill="none" stroke="#2B7A57" stroke-width="2"/>
+          <circle cx="280" cy="100" r="4" fill="#2B7A57"/>
+          <text x="302" y="224" fill="#2B7A57" font-size="28" text-anchor="start" class="svg-label">h</text>
+          <text x="280" y="368" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">b</text>
+
+    </svg>

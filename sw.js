@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v152';
+const CACHE_NAME = 'formulas-v153';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -79,7 +79,32 @@ const PRECACHE_ASSETS = [
   './js/subjects/pipe-b4.js',
   './js/subjects/pipe-b5.js',
   './js/subjects/pipe-b6.js',
-  './js/subjects/pipe-thermo.js'
+  './js/subjects/pipe-thermo.js',
+  './diagrams/formulas/math/circles/annulus.svg',
+  './diagrams/formulas/math/circles/arc-length.svg',
+  './diagrams/formulas/math/circles/circle-area.svg',
+  './diagrams/formulas/math/circles/circle-circumference.svg',
+  './diagrams/formulas/math/circles/circular-sector.svg',
+  './diagrams/formulas/math/circles/circular-segment.svg',
+  './diagrams/formulas/math/circles/ellipse.svg',
+  './diagrams/formulas/math/circles/parabolic-segment.svg',
+  './diagrams/formulas/math/polygons/polygon-angles.svg',
+  './diagrams/formulas/math/polygons/regular-polygon.svg',
+  './diagrams/formulas/math/quadrilaterals/parallelogram.svg',
+  './diagrams/formulas/math/quadrilaterals/rectangle.svg',
+  './diagrams/formulas/math/quadrilaterals/rhombus.svg',
+  './diagrams/formulas/math/quadrilaterals/square.svg',
+  './diagrams/formulas/math/quadrilaterals/trapezoid.svg',
+  './diagrams/formulas/math/triangles/equilateral-triangle.svg',
+  './diagrams/formulas/math/triangles/heron.svg',
+  './diagrams/formulas/math/triangles/law-of-cosines.svg',
+  './diagrams/formulas/math/triangles/law-of-sines.svg',
+  './diagrams/formulas/math/triangles/pythagorean.svg',
+  './diagrams/formulas/math/triangles/triangle-area.svg',
+  './diagrams/formulas/math/triangles/triangle-circumradius.svg',
+  './diagrams/formulas/math/triangles/triangle-inradius.svg',
+  './diagrams/formulas/math/triangles/triangle-sas.svg',
+  './diagrams/formulas/math/triangles/triangle-semiperimeter.svg'
 ];
 
 function isHttpUrl(url) {

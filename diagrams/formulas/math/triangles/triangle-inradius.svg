@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="triangle-inradius diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-triangle-inradius" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-triangle-inradius" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+          <polygon points="95,345 465,345 255,72" fill="rgba(28, 28, 28, 0.025)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="266.0" cy="247.0" r="98.0" fill="#D45432" fill-opacity="0.10" stroke="#D45432" stroke-width="2.6"/>
+          <circle cx="266.0" cy="247.0" r="4" fill="#D45432"/>
+          <line x1="266.0" y1="247.0" x2="266.0" y2="345" stroke="#D45432" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="266.0,329 282.0,329 282.0,345" fill="none" stroke="#D45432" stroke-width="1.9"/>
+          <text x="282.00302919249646" y="300.0067967931342" fill="#D45432" font-size="28" text-anchor="start" class="svg-label">r</text>
+          <text x="230.00302919249646" y="235.0135935862684" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">A</text>
+
+    </svg>

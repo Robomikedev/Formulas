@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="ellipse diagram">
+      <defs>
+  <style>
+    .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+    .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+  </style>
+        <pattern id="areaHatch-ellipse" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="areaHatchStrong-ellipse" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+        <ellipse cx="280" cy="210" rx="185" ry="112" fill="url(#areaHatch-ellipse)" stroke="#181818" stroke-width="2.2"/>
+        <line x1="95" y1="210" x2="465" y2="210" stroke="#7D7A72" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <line x1="280" y1="98" x2="280" y2="322" stroke="#7D7A72" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <line x1="280" y1="210" x2="465" y2="210" stroke="#D45432" stroke-width="3" stroke-linecap="round"/>
+        <line x1="280" y1="210" x2="280" y2="98" stroke="#2B7A57" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="280" cy="210" r="4" fill="#181818"/>
+        <text x="372" y="196" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
+        <text x="262" y="156" fill="#2B7A57" font-size="28" text-anchor="middle" class="svg-label">b</text>
+
+    </svg>
