@@ -4,7 +4,8 @@ window.PackLoader = (() => {
       'js/subjects/mdsp-b1.js',
       'js/subjects/mdsp-b2.js',
       'js/subjects/mdsp-b3.js',
-      'js/subjects/mdsp-b4.js'
+      'js/subjects/mdsp-b4.js',
+      'js/subjects/mdsp-b5.js'
     ],
     'power-plant': [
       'js/subjects/pipe-thermo.js',

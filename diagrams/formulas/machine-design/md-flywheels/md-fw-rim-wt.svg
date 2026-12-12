@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-fw-rim-wt diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-fw-rim-wt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-fw-rim-wt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-fw-rim-wt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-fw-rim-wt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-fw-rim-wt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="215" y="105" width="130" height="75" fill="url(#mdHatch-md-fw-rim-wt)" stroke="#181818" stroke-width="2.4"/>
+  <rect x="262" y="180" width="36" height="100" fill="#EDEAE2" stroke="#181818" stroke-width="2"/>
+  <rect x="235" y="280" width="90" height="42" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <line x1="215" y1="86" x2="345" y2="86" stroke="#D45432" stroke-width="2" marker-start="url(#mdArrA-md-fw-rim-wt)" marker-end="url(#mdArrA-md-fw-rim-wt)"/>
+  <line x1="366" y1="105" x2="366" y2="180" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-fw-rim-wt)" marker-end="url(#mdArrS-md-fw-rim-wt)"/>
+  <text x="280" y="74" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">Rim Width b</text>
+  <text x="394" y="148" fill="#2B7A57" font-size="16" text-anchor="start" class="svg-mono">t_rim</text>
+  <text x="280" y="306" fill="#5E5C56" font-size="13" text-anchor="middle" class="svg-mono">Hub</text>
+  <rect x="99" y="351" width="362" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Flywheel Rim Cross-Section (A = b · t_rim)</text>
+</svg>

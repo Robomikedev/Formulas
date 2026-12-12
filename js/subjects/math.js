@@ -114,7 +114,12 @@
       {"id":"md-helical-gears","name":"Helical Gears","group":"Gears & Gear Trains"},
       {"id":"md-bevel-gears","name":"Bevel Gears","group":"Gears & Gear Trains"},
       {"id":"md-worm-gears","name":"Worm Gears","group":"Gears & Gear Trains"},
-      {"id":"md-gear-trains","name":"Gear Trains","group":"Gears & Gear Trains"}
+      {"id":"md-gear-trains","name":"Gear Trains","group":"Gears & Gear Trains"},
+      {"id":"md-flywheels","name":"Flywheels","group":"Energy, Belts & Vessels"},
+      {"id":"md-springs","name":"Springs","group":"Energy, Belts & Vessels"},
+      {"id":"md-belts","name":"Belts","group":"Energy, Belts & Vessels"},
+      {"id":"md-roller-chains","name":"Roller Chains","group":"Energy, Belts & Vessels"},
+      {"id":"md-pressure-vessels","name":"Pressure Vessels","group":"Energy, Belts & Vessels"}
     ]
   });
 
