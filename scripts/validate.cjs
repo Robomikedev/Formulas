@@ -329,10 +329,7 @@ for (const f of allFormulas) {
         }
       }
     } else {
-      const svg = vm.runInContext(`get2DSVG(${JSON.stringify(f.id)})`, ctx);
-      if (!svg || !svg.includes('<svg') || svg.includes('NaN') || svg.includes('undefined')) {
-        fail(`2D SVG invalid for formula "${f.id}".`);
-      }
+      fail(`Missing external SVG for 2D formula "${f.id}" (add SVG under diagrams/formulas/ and run: node scripts/sync-diagrams.cjs).`);
     }
   }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-ac-shr diagram">
+        <defs>
+          <pattern id="mHatch-pp-ac-shr" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-ac-shr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-ac-shr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-ac-shr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Room Sensible &amp; Latent Load Triangle (SHR)</text><polygon points="150,285 435,285 435,115" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/><polyline points="435,269 419,269 419,285" fill="none" stroke="#181818" stroke-width="1.8"/><text x="292" y="312" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Sensible Q<tspan baseline-shift="sub" font-size="72%">s</tspan> = m<tspan baseline-shift="sub" font-size="72%">s</tspan> C<tspan baseline-shift="sub" font-size="72%">pa</tspan> Δt</text><text x="448" y="204" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Latent Q<tspan baseline-shift="sub" font-size="72%">L</tspan></text><text x="270" y="184" fill="#181818" font-size="13.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Total Q<tspan baseline-shift="sub" font-size="72%">total</tspan></text><rect x="122.0" y="337.0" width="356" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="300" y="356.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">SHR = Q<tspan baseline-shift="sub" font-size="72%">s</tspan> / (Q<tspan baseline-shift="sub" font-size="72%">s</tspan> + Q<tspan baseline-shift="sub" font-size="72%">L</tspan>)   ·   h<tspan baseline-shift="sub" font-size="72%">v</tspan> = 2,442 kJ/kg</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-ac-h diagram">
+        <defs>
+          <pattern id="mHatch-pp-ac-h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-ac-h-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-ac-h-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-ac-h-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="321" y="84" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Psychrometric Chart &amp; 8 Basic Air Processes</text><line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="105" y1="52" x2="105" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Dry-Bulb t<tspan baseline-shift="sub" font-size="72%">db</tspan></text><text x="117" y="66" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Humidity W</text><path d="M105.0,312.4 L111.7,312.3 L118.4,312.1 L125.1,311.7 L131.8,311.2 L138.5,310.6 L145.1,309.7 L151.8,308.8 L158.5,307.7 L165.2,306.4 L171.9,305.0 L178.6,303.5 L185.3,301.8 L192.0,299.9 L198.7,297.9 L205.4,295.8 L212.1,293.5 L218.7,291.1 L225.4,288.5 L232.1,285.7 L238.8,282.9 L245.5,279.8 L252.2,276.6 L258.9,273.3 L265.6,269.9 L272.3,266.2 L279.0,262.5 L285.7,258.6 L292.3,254.5 L299.0,250.3 L305.7,245.9 L312.4,241.4 L319.1,236.8 L325.8,232.0 L332.5,227.0 L339.2,221.9 L345.9,216.7 L352.6,211.3 L359.3,205.7 L365.9,200.0 L372.6,194.2 L379.3,188.2 L386.0,182.1 L392.7,175.8 L399.4,169.4 L406.1,162.8 L412.8,156.1 L419.5,149.2 L426.2,142.2 L432.9,135.0 L439.5,127.7 L446.2,120.3 L452.9,112.7 L459.6,104.9 L466.3,97.0 L473.0,89.0 " fill="none" stroke="#2B7A57" stroke-width="2.8" /><line x1="320" y1="220" x2="405" y2="220" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-pp-ac-h-a)"/><line x1="320" y1="220" x2="235" y2="220" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-pp-ac-h-s)"/><line x1="320" y1="220" x2="320" y2="145" stroke="#181818" stroke-width="2.2"  marker-end="url(#mArr-pp-ac-h-k)"/><line x1="320" y1="220" x2="320" y2="295" stroke="#181818" stroke-width="2.2"  marker-end="url(#mArr-pp-ac-h-k)"/><text x="418" y="224" fill="#D45432" font-size="12" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Heat</text><text x="222" y="224" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Cool</text><text x="320" y="134" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Humidify</text><text x="320" y="312" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Dehumidify</text><text x="225" y="115" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">100% RH Sat. Line</text>
+      </svg>

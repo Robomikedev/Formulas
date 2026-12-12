@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-mh-ca diagram">
+        <defs>
+          <pattern id="mHatch-pp-mh-ca" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-mh-ca-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-mh-ca-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-mh-ca-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="60" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Vertical Bucket Elevator Geometry</text><circle cx="235" cy="108" r="26" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/><circle cx="235" cy="292" r="26" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/><line x1="209" y1="108" x2="209" y2="292" stroke="#181818" stroke-width="2.4"/><line x1="261" y1="108" x2="261" y2="292" stroke="#D45432" stroke-width="2.8"/><rect x="261" y="142" width="22" height="18" rx="3" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2"/><rect x="261" y="196" width="22" height="18" rx="3" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2"/><rect x="261" y="250" width="22" height="18" rx="3" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2"/><text x="300" y="178" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Spacing b</text><text x="300" y="210" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Bucket Vol V<tspan baseline-shift="sub" font-size="72%">B</tspan></text><rect x="351.0" y="103.0" width="148" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="425" y="122.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">CA = V<tspan baseline-shift="sub" font-size="72%">B</tspan> · v / b</text><rect x="335.0" y="267.0" width="180" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="425" y="286.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Lift P = W v<tspan baseline-shift="sub" font-size="72%">e</tspan> = ṁ h</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-dr-eff diagram">
+        <defs>
+          <pattern id="mHatch-pp-dr-eff" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-dr-eff-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-dr-eff-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-dr-eff-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="310" y="58" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Dryer Psychrometric Process Lines (1 → 2 → 3)</text><line x1="80" y1="325" x2="520" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="105" y1="52" x2="105" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t<tspan baseline-shift="sub" font-size="72%">db</tspan></text><text x="117" y="66" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">W</text><path d="M105.0,307.4 L111.7,307.3 L118.4,307.1 L125.1,306.7 L131.8,306.2 L138.5,305.5 L145.1,304.6 L151.8,303.6 L158.5,302.5 L165.2,301.2 L171.9,299.7 L178.6,298.1 L185.3,296.3 L192.0,294.4 L198.7,292.3 L205.4,290.1 L212.1,287.7 L218.7,285.2 L225.4,282.5 L232.1,279.6 L238.8,276.6 L245.5,273.5 L252.2,270.2 L258.9,266.7 L265.6,263.1 L272.3,259.3 L279.0,255.4 L285.7,251.3 L292.3,247.1 L299.0,242.7 L305.7,238.1 L312.4,233.5 L319.1,228.6 L325.8,223.6 L332.5,218.5 L339.2,213.1 L345.9,207.7 L352.6,202.1 L359.3,196.3 L365.9,190.4 L372.6,184.3 L379.3,178.1 L386.0,171.7 L392.7,165.1 L399.4,158.4 L406.1,151.6 L412.8,144.6 L419.5,137.4 L426.2,130.1 L432.9,122.7 L439.5,115.0 L446.2,107.3 L452.9,99.3 L459.6,91.3 L466.3,83.0 L473.0,74.6 " fill="none" stroke="#D4CFC5" stroke-width="1.8" /><line x1="170" y1="275" x2="385" y2="275" stroke="#D45432" stroke-width="2.8"  marker-end="url(#mArr-pp-dr-eff-a)"/><line x1="385" y1="275" x2="285" y2="185" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-pp-dr-eff-s)"/><line x1="385" y1="275" x2="385" y2="150" stroke="#181818" stroke-width="2.6"  marker-end="url(#mArr-pp-dr-eff-o)"/><text x="278" y="306" fill="#D45432" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Heater (W<tspan baseline-shift="sub" font-size="72%">1</tspan> = W<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text><text x="258" y="172" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">3<tspan baseline-shift="sub" font-size="72%">adiab</tspan> (h<tspan baseline-shift="sub" font-size="72%">2</tspan>=h<tspan baseline-shift="sub" font-size="72%">3</tspan>)</text><text x="414" y="164" fill="#B87B14" font-size="12" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">3<tspan baseline-shift="sub" font-size="72%">iso</tspan> (t<tspan baseline-shift="sub" font-size="72%">db</tspan>=c)</text>
+      </svg>

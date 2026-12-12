@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-geo-binary diagram">
+        <defs>
+          <pattern id="mHatch-pp-geo-binary" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-geo-binary-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-geo-binary-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-geo-binary-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="62" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Binary Geothermal Cycle (Closed Secondary Loop)</text><rect x="55.0" y="118.0" width="135.0" height="112.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="122.5" y="170" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Brine Loop</text><text x="122.5" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">g</tspan>: h<tspan baseline-shift="sub" font-size="72%">in</tspan> → h<tspan baseline-shift="sub" font-size="72%">out</tspan></text><line x1="195" y1="174" x2="232" y2="174" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-pp-geo-binary-a)"/><rect x="236.0" y="118.0" width="136.0" height="112.0" rx="9" fill="#EDEAE2" stroke="#B87B14" stroke-width="1.8"/><text x="304" y="170" fill="#B87B14" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Heat Exch.</text><text x="304" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">g</tspan> Δh = m<tspan baseline-shift="sub" font-size="72%">wf</tspan> Δh</text><line x1="376" y1="174" x2="412" y2="174" stroke="#2B7A57" stroke-width="2.6"  marker-end="url(#mArr-pp-geo-binary-s)"/><rect x="409.5" y="118.0" width="145.0" height="112.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="482" y="170" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Organic Cycle</text><text x="482" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Turbine + Cond.</text><rect x="90.0" y="289.0" width="420" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="300" y="308.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Closed binary loop releases zero geothermal gases</text>
+      </svg>

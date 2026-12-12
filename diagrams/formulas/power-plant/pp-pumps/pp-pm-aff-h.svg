@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-pm-aff-h diagram">
+        <defs>
+          <pattern id="mHatch-pp-pm-aff-h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-pm-aff-h-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-pm-aff-h-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-pm-aff-h-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Centrifugal Impeller Selection by Specific Speed N<tspan baseline-shift="sub" font-size="72%">s</tspan> (rpm)</text><rect x="44.0" y="108.0" width="120.0" height="84.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="104" y="146" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Radial</text><text x="104" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">&lt; 3,000</text><rect x="174.0" y="108.0" width="120.0" height="84.0" rx="9" fill="#EDEAE2" stroke="#B87B14" stroke-width="1.8"/><text x="234" y="146" fill="#B87B14" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Francis</text><text x="234" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">3,000–4,500</text><rect x="304.0" y="108.0" width="122.0" height="84.0" rx="9" fill="#EDEAE2" stroke="#2B7A57" stroke-width="1.8"/><text x="365" y="146" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Mixed Flow</text><text x="365" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">4,500–10,000</text><rect x="436.0" y="108.0" width="120.0" height="84.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="496" y="146" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Propeller</text><text x="496" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">&gt; 10,000</text><rect x="114.0" y="251.0" width="372" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="300" y="270.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Speed Affinity: Q ∝ N  ·  H ∝ N<tspan baseline-shift="super" font-size="72%">2</tspan>  ·  P ∝ N<tspan baseline-shift="super" font-size="72%">3</tspan></text><text x="300" y="314" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Diameter Affinity: Q ∝ D<tspan baseline-shift="super" font-size="72%">3</tspan>  ·  H ∝ D<tspan baseline-shift="super" font-size="72%">2</tspan>  ·  P ∝ D<tspan baseline-shift="super" font-size="72%">5</tspan></text>
+      </svg>

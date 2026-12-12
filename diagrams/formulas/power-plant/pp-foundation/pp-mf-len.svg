@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-mf-len diagram">
+        <defs>
+          <pattern id="mHatch-pp-mf-len" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-mf-len-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-mf-len-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-mf-len-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Machine Foundation Cross-Section (Trapezoidal Block)</text><rect x="215" y="90" width="170" height="58" rx="4" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/><text x="300" y="124" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Machine (w<tspan baseline-shift="sub" font-size="72%">b</tspan> × L<tspan baseline-shift="sub" font-size="72%">b</tspan>)</text><polygon points="185,148 415,148 470,295 130,295" fill="rgba(184,123,20,0.13)" stroke="#D45432" stroke-width="2.6"/><line x1="238" y1="148" x2="238" y2="255" stroke="#181818" stroke-width="2.4" stroke-dasharray="5 3"/><line x1="362" y1="148" x2="362" y2="255" stroke="#181818" stroke-width="2.4" stroke-dasharray="5 3"/><text x="300" y="138" fill="#D45432" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Upper width a = w<tspan baseline-shift="sub" font-size="72%">b</tspan> + 2c</text><text x="300" y="278" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">h<tspan baseline-shift="sub" font-size="72%">d</tspan> ≥ 30d (anchor bolts)</text><text x="300" y="320" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Lower width b  ·  Depth h = 2V<tspan baseline-shift="sub" font-size="72%">f</tspan> / [(a+b)L]</text>
+      </svg>

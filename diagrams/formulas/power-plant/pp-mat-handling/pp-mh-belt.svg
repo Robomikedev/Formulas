@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-mh-belt diagram">
+        <defs>
+          <pattern id="mHatch-pp-mh-belt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-mh-belt-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-mh-belt-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-mh-belt-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="62" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Inclined Belt Conveyor &amp; Pneumatic Venturi Feeder</text><circle cx="115" cy="255" r="24" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/><circle cx="475" cy="145" r="24" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/><line x1="108" y1="232" x2="468" y2="122" stroke="#D45432" stroke-width="3.2"/><line x1="122" y1="278" x2="482" y2="168" stroke="#181818" stroke-width="2.4"/><line x1="475" y1="145" x2="475" y2="255" stroke="#2B7A57" stroke-width="2" stroke-dasharray="5 4"/><text x="285" y="146" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Center Distance C (ft)</text><text x="488" y="205" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Rise h</text><rect x="138.5" y="311.0" width="323" height="30" rx="8" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/><text x="300" y="330.5" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">HP = 0.4 + (ṁ/2000)(0.00325C/100 + 0.01h/10)</text>
+      </svg>

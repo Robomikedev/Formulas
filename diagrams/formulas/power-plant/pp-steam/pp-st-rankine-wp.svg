@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-st-rankine-wp diagram">
+        <defs>
+          <pattern id="mHatch-pp-st-rankine-wp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-st-rankine-wp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-st-rankine-wp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-st-rankine-wp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="48" x2="110" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">s</text><text x="122" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">T</text><path d="M133.4,261.9 L138.9,252.6 L144.3,243.5 L149.8,234.8 L155.2,226.4 L160.7,218.3 L166.2,210.6 L171.6,203.1 L177.1,196.0 L182.5,189.2 L188.0,182.7 L193.5,176.5 L198.9,170.6 L204.4,165.1 L209.8,159.9 L215.3,155.0 L220.8,150.4 L226.2,146.1 L231.7,142.1 L237.1,138.5 L242.6,135.1 L248.1,132.1 L253.5,129.4 L259.0,127.1 L264.4,125.0 L269.9,123.3 L275.4,121.8 L280.8,120.7 L286.3,119.9 L291.7,119.5 L297.2,119.3 L302.7,119.5 L308.1,119.9 L313.6,120.7 L319.0,121.8 L324.5,123.3 L330.0,125.0 L335.4,127.1 L340.9,129.4 L346.3,132.1 L351.8,135.1 L357.3,138.5 L362.7,142.1 L368.2,146.1 L373.6,150.4 L379.1,155.0 L384.6,159.9 L390.0,165.1 L395.5,170.6 L400.9,176.5 L406.4,182.7 L411.9,189.2 L417.3,196.0 L422.8,203.1 L428.2,210.6 L433.7,218.3 L439.2,226.4 L444.6,234.8 L450.1,243.5 L455.5,252.6 L461.0,261.9 " fill="none" stroke="#D4CFC5" stroke-width="1.8" /><polyline points="164.60000000000002,271.2 164.60000000000002,256.5 211.4,163.39999999999998 383,163.39999999999998 437.59999999999997,104.6 437.59999999999997,271.2 164.60000000000002,271.2" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.8" stroke-linejoin="round"/><text x="447.59999999999997" y="104.6" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">1</text><text x="447.59999999999997" y="275.2" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">2</text><text x="154.60000000000002" y="277.2" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">3</text><text x="155" y="260" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">4</text><text x="297.2" y="192.79999999999998" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Q<tspan baseline-shift="sub" font-size="72%">A</tspan> (boiler)</text><text x="297.2" y="290.8" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Q<tspan baseline-shift="sub" font-size="72%">R</tspan> (condenser)</text><rect x="175.0" y="61.0" width="220" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="285" y="80.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Simple Rankine Cycle (T-s)</text>
+      </svg>

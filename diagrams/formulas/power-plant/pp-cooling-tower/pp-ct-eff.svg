@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-ct-eff diagram">
+        <defs>
+          <pattern id="mHatch-pp-ct-eff" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-ct-eff-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-ct-eff-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-ct-eff-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="60" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Cooling Tower Range &amp; Approach Temperature Ladder</text><line x1="165" y1="95" x2="365" y2="95" stroke="#D45432" stroke-width="3"/><line x1="165" y1="215" x2="365" y2="215" stroke="#2B7A57" stroke-width="3"/><line x1="165" y1="295" x2="365" y2="295" stroke="#181818" stroke-width="2.4" stroke-dasharray="6 4"/><text x="380" y="100" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Hot Water In (t<tspan baseline-shift="sub" font-size="72%">A</tspan>)</text><text x="380" y="220" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Cold Water Out (t<tspan baseline-shift="sub" font-size="72%">B</tspan>)</text><text x="380" y="300" fill="#181818" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Air Wet-Bulb (t<tspan baseline-shift="sub" font-size="72%">wb1</tspan>)</text><line x1="135" y1="100" x2="135" y2="210" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-pp-ct-eff-a)"/><text x="122" y="160" fill="#D45432" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Range</text><line x1="135" y1="220" x2="135" y2="290" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-pp-ct-eff-s)"/><text x="122" y="260" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Approach</text><rect x="118.0" y="333.0" width="364" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="300" y="352.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Effectiveness e = Range / (Range + Approach)</text>
+      </svg>

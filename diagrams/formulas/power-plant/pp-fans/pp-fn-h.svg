@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fn-h diagram">
+        <defs>
+          <pattern id="mHatch-pp-fn-h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fn-h-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fn-h-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fn-h-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="321" y="84" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Fan Characteristic Curves (Head, Power &amp; Efficiency)</text><line x1="80" y1="325" x2="520" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="54" x2="110" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Volume Flow Q</text><text x="122" y="68" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">H / P / e</text><path d="M110.0,123.4 L118.4,123.5 L126.8,123.7 L135.1,124.1 L143.5,124.7 L151.9,125.4 L160.3,126.3 L168.7,127.4 L177.1,128.6 L185.4,130.0 L193.8,131.6 L202.2,133.3 L210.6,135.2 L219.0,137.2 L227.4,139.5 L235.7,141.8 L244.1,144.4 L252.5,147.1 L260.9,149.9 L269.3,153.0 L277.6,156.2 L286.0,159.5 L294.4,163.1 L302.8,166.7 L311.2,170.6 L319.6,174.6 L327.9,178.8 L336.3,183.1 L344.7,187.6 L353.1,192.3 L361.5,197.1 L369.8,202.1 L378.2,207.3 L386.6,212.6 L395.0,218.1 L403.4,223.8 L411.8,229.6 L420.1,235.6 L428.5,241.7 L436.9,248.0 L445.3,254.5 L453.7,261.1 L462.1,267.9 L470.4,274.9 L478.8,282.0 L487.2,289.3 " fill="none" stroke="#D45432" stroke-width="2.8" /><path d="M110.0,280.2 L122.6,275.5 L135.1,270.8 L147.7,266.0 L160.3,261.3 L172.9,256.6 L185.4,251.9 L198.0,247.1 L210.6,242.4 L223.2,237.7 L235.7,233.0 L248.3,228.3 L260.9,223.5 L273.5,218.8 L286.0,214.1 L298.6,209.4 L311.2,204.6 L323.7,199.9 L336.3,195.2 L348.9,190.5 L361.5,185.7 L374.0,181.0 L386.6,176.3 L399.2,171.6 L411.8,166.9 L424.3,162.1 L436.9,157.4 L449.5,152.7 L462.1,148.0 L474.6,143.2 L487.2,138.5 " fill="none" stroke="#181818" stroke-width="2.2" /><path d="M118.2,306.4 L125.6,290.9 L133.0,276.4 L140.3,263.0 L147.7,250.5 L155.1,239.0 L162.5,228.3 L169.9,218.5 L177.2,209.4 L184.6,201.1 L192.0,193.5 L199.4,186.5 L206.8,180.2 L214.1,174.4 L221.5,169.3 L228.9,164.6 L236.3,160.4 L243.7,156.8 L251.0,153.5 L258.4,150.7 L265.8,148.2 L273.2,146.2 L280.6,144.4 L287.9,143.0 L295.3,141.9 L302.7,141.1 L310.1,140.6 L317.5,140.3 L324.8,140.2 L332.2,140.4 L339.6,140.7 L347.0,141.3 L354.4,142.0 L361.7,142.9 L369.1,143.9 L376.5,145.1 L383.9,146.4 L391.3,147.8 L398.6,149.4 L406.0,151.0 L413.4,152.7 L420.8,154.6 L428.2,156.4 L435.5,158.4 L442.9,160.4 L450.3,162.5 L457.7,164.6 L465.1,166.8 L472.4,169.0 L479.8,171.2 L487.2,173.5 " fill="none" stroke="#2B7A57" stroke-width="2.6" /><text x="190" y="110" fill="#D45432" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Head H</text><text x="325" y="118" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Efficiency e</text><text x="465" y="134" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Power</text>
+      </svg>

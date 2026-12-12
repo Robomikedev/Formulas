@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-pm-recip-vd diagram">
+        <defs>
+          <pattern id="mHatch-pp-pm-recip-vd" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-pm-recip-vd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-pm-recip-vd-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-pm-recip-vd-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Reciprocating Positive-Displacement Pump</text><rect x="115" y="118" width="230" height="122" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4"/><rect x="195" y="118" width="32" height="122" fill="rgba(184,123,20,0.13)" stroke="#D45432" stroke-width="2.4"/><line x1="227" y1="179" x2="435" y2="179" stroke="#181818" stroke-width="5"/><text x="211" y="104" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Piston D</text><text x="435" y="162" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Rod d</text><text x="211" y="264" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Stroke L  ·  Speed N</text><rect x="174.0" y="311.0" width="252" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="300" y="330.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Actual Q = V<tspan baseline-shift="sub" font-size="72%">d</tspan> − slip = e<tspan baseline-shift="sub" font-size="72%">v</tspan> V<tspan baseline-shift="sub" font-size="72%">d</tspan></text>
+      </svg>

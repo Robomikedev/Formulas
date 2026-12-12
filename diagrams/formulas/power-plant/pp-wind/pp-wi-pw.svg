@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-wi-pw diagram">
+        <defs>
+          <pattern id="mHatch-pp-wi-pw" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-wi-pw-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-wi-pw-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-wi-pw-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="106.8" y="19.1" width="386.3" height="19.2" rx="5" fill="#FFFFFF" stroke="#D4CFC5" stroke-width="1.2"/><text x="300" y="34" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Cubic Wind Power Growth (P<tspan baseline-shift="sub" font-size="72%">w</tspan> ∝ v<tspan baseline-shift="super" font-size="72%">3</tspan>) &amp; Betz Ceiling</text><line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="105" y1="54" x2="105" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Wind Speed v<tspan baseline-shift="sub" font-size="72%">a</tspan></text><text x="117" y="68" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Power</text><path d="M105.0,330.0 L112.2,330.0 L119.4,330.0 L126.6,330.0 L133.8,329.9 L141.0,329.8 L148.2,329.7 L155.4,329.5 L162.6,329.2 L169.8,328.9 L177.0,328.5 L184.2,328.0 L191.4,327.5 L198.6,326.8 L205.8,326.0 L213.0,325.0 L220.2,324.0 L227.4,322.8 L234.6,321.4 L241.8,319.9 L249.0,318.2 L256.2,316.3 L263.4,314.3 L270.6,312.1 L277.8,309.6 L285.0,307.0 L292.2,304.1 L299.4,301.0 L306.6,297.6 L313.8,294.0 L321.0,290.2 L328.2,286.1 L335.4,281.7 L342.6,277.0 L349.8,272.0 L357.0,266.8 L364.2,261.2 L371.4,255.3 L378.6,249.1 L385.8,242.5 L393.0,235.6 L400.2,228.4 L407.4,220.8 L414.6,212.8 L421.8,204.4 L429.0,195.6 L436.2,186.5 L443.4,176.9 L450.6,166.9 L457.8,156.5 L465.0,145.7 L472.2,134.4 L479.4,122.7 L486.6,110.5 L493.8,97.8 L501.0,84.7 " fill="none" stroke="#181818" stroke-width="2.4" /><path d="M105.0,330.0 L112.2,330.0 L119.4,330.0 L126.6,330.0 L133.8,329.9 L141.0,329.9 L148.2,329.8 L155.4,329.7 L162.6,329.6 L169.8,329.4 L177.0,329.1 L184.2,328.8 L191.4,328.5 L198.6,328.1 L205.8,327.6 L213.0,327.0 L220.2,326.4 L227.4,325.7 L234.6,324.9 L241.8,324.0 L249.0,323.0 L256.2,321.9 L263.4,320.7 L270.6,319.4 L277.8,317.9 L285.0,316.3 L292.2,314.6 L299.4,312.8 L306.6,310.8 L313.8,308.7 L321.0,306.4 L328.2,304.0 L335.4,301.3 L342.6,298.6 L349.8,295.6 L357.0,292.5 L364.2,289.2 L371.4,285.7 L378.6,282.0 L385.8,278.1 L393.0,274.0 L400.2,269.7 L407.4,265.2 L414.6,260.5 L421.8,255.5 L429.0,250.3 L436.2,244.9 L443.4,239.2 L450.6,233.3 L457.8,227.1 L465.0,220.7 L472.2,214.0 L479.4,207.1 L486.6,199.8 L493.8,192.3 L501.0,184.5 " fill="none" stroke="#D45432" stroke-width="2.8" /><text x="385" y="84" fill="#181818" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Theoretical P<tspan baseline-shift="sub" font-size="72%">w</tspan></text><text x="425" y="188" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Betz Limit (59.3%)</text>
+      </svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-vl-uf diagram">
+        <defs>
+          <pattern id="mHatch-pp-vl-uf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-vl-uf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-vl-uf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-vl-uf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Chronological Load Curve vs. Load-Duration Curve</text><line x1="50" y1="285" x2="275" y2="285" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="60" y1="85" x2="60" y2="300" stroke="#5E5C56" stroke-width="1.6"/><text x="269" y="275" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t (h)</text><text x="72" y="99" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">kW</text><polygon points="60,285 60,210 115,210 115,135 180,135 180,175 245,175 245,285" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.2"/><text x="165" y="326" fill="#D45432" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Load Curve (Energy = Area)</text><line x1="320" y1="285" x2="545" y2="285" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="330" y1="85" x2="330" y2="300" stroke="#5E5C56" stroke-width="1.6"/><text x="539" y="275" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">hrs</text><text x="342" y="99" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">kW</text><polygon points="330,285 330,135 395,135 395,175 460,175 460,210 515,210 515,285" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.2"/><line x1="330" y1="115" x2="525" y2="115" stroke="#181818" stroke-width="1.8" stroke-dasharray="6 4"/><text x="430" y="106" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">PC (ROP = PC − PL)</text><text x="435" y="326" fill="#2B7A57" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Load-Duration (Sorted ↓)</text>
+      </svg>

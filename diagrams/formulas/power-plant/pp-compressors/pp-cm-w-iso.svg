@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-cm-w-iso diagram">
+        <defs>
+          <pattern id="mHatch-pp-cm-w-iso" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-cm-w-iso-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-cm-w-iso-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-cm-w-iso-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="325" x2="520" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="115" y1="48" x2="115" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="127" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><path d="M210.0,112.2 L215.9,124.7 L221.8,135.8 L227.7,145.7 L233.6,154.6 L239.6,162.7 L245.5,170.0 L251.4,176.8 L257.3,182.9 L263.2,188.6 L269.1,193.8 L275.0,198.7 L280.9,203.2 L286.8,207.4 L292.8,211.3 L298.7,214.9 L304.6,218.4 L310.5,221.6 L316.4,224.6 L322.3,227.5 L328.2,230.2 L334.1,232.7 L340.0,235.2 L346.0,237.5 L351.9,239.7 L357.8,241.7 L363.7,243.7 L369.6,245.6 L375.5,247.4 L381.4,249.1 L387.3,250.8 L393.2,252.3 L399.2,253.9 L405.1,255.3 L411.0,256.7 L416.9,258.0 L422.8,259.3 L428.7,260.6 L434.6,261.8 L440.5,262.9 L446.4,264.0 L452.4,265.1 L458.3,266.1 L464.2,267.1 L470.1,268.1 L476.0,269.0 " fill="none" stroke="#2B7A57" stroke-width="2.8" /><path d="M240.4,115.0 L245.6,125.5 L250.9,135.0 L256.1,143.8 L261.3,151.9 L266.6,159.3 L271.8,166.2 L277.0,172.6 L282.3,178.5 L287.5,184.1 L292.8,189.2 L298.0,194.1 L303.2,198.6 L308.5,202.9 L313.7,206.9 L318.9,210.7 L324.2,214.2 L329.4,217.6 L334.6,220.8 L339.9,223.8 L345.1,226.7 L350.3,229.4 L355.6,232.0 L360.8,234.5 L366.1,236.8 L371.3,239.1 L376.5,241.2 L381.8,243.3 L387.0,245.2 L392.2,247.1 L397.5,248.9 L402.7,250.6 L407.9,252.3 L413.2,253.9 L418.4,255.4 L423.6,256.9 L428.9,258.3 L434.1,259.7 L439.4,261.0 L444.6,262.3 L449.8,263.5 L455.1,264.7 L460.3,265.8 L465.5,266.9 L470.8,268.0 L476.0,269.0 " fill="none" stroke="#B87B14" stroke-width="2.6" /><path d="M255.6,115.3 L260.5,125.2 L265.4,134.2 L270.3,142.6 L275.2,150.3 L280.1,157.5 L285.0,164.3 L289.9,170.5 L294.8,176.4 L299.7,181.9 L304.6,187.0 L309.5,191.9 L314.4,196.4 L319.3,200.7 L324.2,204.8 L329.1,208.6 L334.0,212.2 L338.9,215.7 L343.8,218.9 L348.7,222.0 L353.6,225.0 L358.5,227.8 L363.4,230.5 L368.2,233.0 L373.1,235.4 L378.0,237.8 L382.9,240.0 L387.8,242.1 L392.7,244.2 L397.6,246.1 L402.5,248.0 L407.4,249.8 L412.3,251.5 L417.2,253.2 L422.1,254.8 L427.0,256.3 L431.9,257.8 L436.8,259.2 L441.7,260.6 L446.6,261.9 L451.5,263.2 L456.4,264.5 L461.3,265.6 L466.2,266.8 L471.1,267.9 L476.0,269.0 " fill="none" stroke="#D45432" stroke-width="2.8" /><line x1="210" y1="112.20000000000002" x2="255.6" y2="112.20000000000002" stroke="#D4CFC5" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="184.0" y="93.0" width="352" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="360" y="105" fill="#2B7A57" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Min Work: Isothermal (n=1) &lt; Poly &lt; Isentropic (k)</text>
+      </svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-so-ea diagram">
+        <defs>
+          <pattern id="mHatch-pp-so-ea" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-so-ea-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-so-ea-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-so-ea-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Concentrated Solar Power (CSP) Energy Chain</text><rect x="42.0" y="126.0" width="110.0" height="80.0" rx="9" fill="rgba(184,123,20,0.13)" stroke="#B87B14" stroke-width="1.8"/><text x="97" y="162" fill="#B87B14" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Sun +</text><text x="97" y="182" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Heliostats</text><line x1="156" y1="166" x2="184" y2="166" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-pp-so-ea-a)"/><rect x="188.0" y="126.0" width="132.0" height="80.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="254" y="162" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Receiver</text><text x="254" y="182" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">e<tspan baseline-shift="sub" font-size="72%">a</tspan> = 1−(Th/Ts)<tspan baseline-shift="super" font-size="72%">4</tspan></text><line x1="324" y1="166" x2="352" y2="166" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-pp-so-ea-s)"/><rect x="355.5" y="126.0" width="129.0" height="80.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="420" y="162" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Heat Engine</text><text x="420" y="182" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">e<tspan baseline-shift="sub" font-size="72%">e</tspan> = 1 − Tc/Th</text><line x1="488" y1="166" x2="514" y2="166" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-pp-so-ea-s)"/><rect x="510.5" y="126.0" width="67.0" height="80.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="544" y="171" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Grid</text><rect x="118.0" y="265.0" width="364" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="300" y="284.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Overall Ideal CSP Efficiency: e<tspan baseline-shift="sub" font-size="72%">o</tspan> = e<tspan baseline-shift="sub" font-size="72%">a</tspan> × e<tspan baseline-shift="sub" font-size="72%">e</tspan></text>
+      </svg>

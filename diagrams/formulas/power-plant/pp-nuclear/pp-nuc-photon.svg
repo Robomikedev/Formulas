@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-nuc-photon diagram">
+        <defs>
+          <pattern id="mHatch-pp-nuc-photon" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-nuc-photon-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-nuc-photon-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-nuc-photon-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="60" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Lorentz Factor γ = 1 / √(1 − (v/c)<tspan baseline-shift="super" font-size="72%">2</tspan>)</text><line x1="80" y1="325" x2="520" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="105" y1="52" x2="105" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">v / c</text><text x="117" y="66" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">γ</text><path d="M105.0,325.0 L111.8,325.0 L118.6,325.0 L125.4,324.9 L132.2,324.9 L139.0,324.8 L145.8,324.7 L152.7,324.6 L159.5,324.5 L166.3,324.3 L173.1,324.2 L179.9,324.0 L186.7,323.8 L193.5,323.6 L200.3,323.3 L207.1,323.0 L213.9,322.8 L220.7,322.5 L227.5,322.1 L234.3,321.8 L241.1,321.4 L248.0,321.0 L254.8,320.5 L261.6,320.0 L268.4,319.5 L275.2,319.0 L282.0,318.4 L288.8,317.8 L295.6,317.1 L302.4,316.4 L309.2,315.6 L316.0,314.8 L322.8,313.9 L329.6,312.9 L336.4,311.9 L343.3,310.8 L350.1,309.6 L356.9,308.3 L363.7,306.8 L370.5,305.3 L377.3,303.6 L384.1,301.7 L390.9,299.6 L397.7,297.3 L404.5,294.7 L411.3,291.8 L418.1,288.4 L424.9,284.6 L431.7,280.1 L438.6,274.8 L445.4,268.4 L452.2,260.5 L459.0,250.4 L465.8,236.8 L472.6,217.4 L479.4,186.1 " fill="none" stroke="#D45432" stroke-width="2.8" /><rect x="112.5" y="100.0" width="345" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="285" y="119.5" fill="#2B7A57" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v ≪ c: E<tspan baseline-shift="sub" font-size="72%">n</tspan> = ½m<tspan baseline-shift="sub" font-size="72%">n</tspan> v<tspan baseline-shift="super" font-size="72%">2</tspan>  ·  v → c: KE = mc<tspan baseline-shift="super" font-size="72%">2</tspan>(γ − 1)</text>
+      </svg>

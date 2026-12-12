@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-cm-fad diagram">
+        <defs>
+          <pattern id="mHatch-pp-cm-fad" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-cm-fad-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-cm-fad-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-cm-fad-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="325" x2="520" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="48" x2="110" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="122" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><line x1="167" y1="101" x2="262" y2="101" stroke="#D45432" stroke-width="2.8"/><line x1="214.5" y1="269" x2="471" y2="269" stroke="#2B7A57" stroke-width="2.8"/><path d="M262.0,101.0 L267.2,110.6 L272.4,119.5 L277.7,127.8 L282.9,135.5 L288.1,142.7 L293.4,149.5 L298.6,155.8 L303.8,161.7 L309.0,167.2 L314.3,172.4 L319.5,177.4 L324.7,182.0 L329.9,186.4 L335.1,190.6 L340.4,194.5 L345.6,198.3 L350.8,201.9 L356.0,205.2 L361.3,208.5 L366.5,211.5 L371.7,214.5 L376.9,217.3 L382.2,220.0 L387.4,222.5 L392.6,225.0 L397.9,227.3 L403.1,229.6 L408.3,231.8 L413.5,233.8 L418.8,235.8 L424.0,237.8 L429.2,239.6 L434.4,241.4 L439.6,243.1 L444.9,244.8 L450.1,246.4 L455.3,247.9 L460.6,249.4 L465.8,250.8 L471.0,252.2 " fill="none" stroke="#181818" stroke-width="2.6" /><path d="M167.0,101.0 L168.9,110.3 L170.8,119.0 L172.7,127.1 L174.6,134.6 L176.5,141.7 L178.4,148.3 L180.3,154.5 L182.2,160.3 L184.1,165.7 L186.0,170.9 L187.9,175.8 L189.8,180.4 L191.7,184.7 L193.6,188.9 L195.5,192.8 L197.4,196.5 L199.3,200.0 L201.2,203.4 L203.1,206.6 L205.0,209.7 L206.9,212.6 L208.8,215.4 L210.7,218.1 L212.6,220.7 L214.5,223.1 " fill="none" stroke="#B87B14" stroke-width="2.4" /><text x="143.25" y="344" fill="#B87B14" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vc</text><text x="342.75" y="344" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Intake V<tspan baseline-shift="sub" font-size="72%">1</tspan>' (&lt; V<tspan baseline-shift="sub" font-size="72%">D</tspan>)</text><rect x="228.5" y="91.0" width="293" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="375" y="110.5" fill="#D45432" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Single-Stage Reciprocating P-V Cycle</text>
+      </svg>

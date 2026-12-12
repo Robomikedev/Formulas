@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-rf-prod diagram">
+        <defs>
+          <pattern id="mHatch-pp-rf-prod" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-rf-prod-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-rf-prod-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-rf-prod-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="321" y="88" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Product Cooling, Freezing &amp; Sub-Cooling Curve</text><line x1="80" y1="325" x2="525" y2="325" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="105" y1="56" x2="105" y2="350" stroke="#5E5C56" stroke-width="1.6"/><text x="519" y="315" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Heat Removed Q</text><text x="117" y="70" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Temp t</text><polyline points="120,96 225,195 395,195 495,295" fill="none" stroke="#D45432" stroke-width="3"/><text x="186" y="116" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Q<tspan baseline-shift="sub" font-size="72%">1</tspan> = mC<tspan baseline-shift="sub" font-size="72%">1</tspan>Δt</text><text x="310" y="182" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Q<tspan baseline-shift="sub" font-size="72%">2</tspan> = mL<tspan baseline-shift="sub" font-size="72%">p</tspan> (t = t<tspan baseline-shift="sub" font-size="72%">f</tspan>)</text><text x="473" y="226" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Q<tspan baseline-shift="sub" font-size="72%">3</tspan> = mC<tspan baseline-shift="sub" font-size="72%">2</tspan>Δt</text><text x="94" y="199" fill="#D45432" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+      </svg>

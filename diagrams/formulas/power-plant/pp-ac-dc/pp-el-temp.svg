@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-el-temp diagram">
+        <defs>
+          <pattern id="mHatch-pp-el-temp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-el-temp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-el-temp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-el-temp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Series vs. Parallel Resistors &amp; Cable Insulation</text><rect x="55.0" y="102.0" width="225.0" height="96.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="167.5" y="146" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Series Circuit</text><text x="167.5" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">R<tspan baseline-shift="sub" font-size="72%">t</tspan> = ΣR<tspan baseline-shift="sub" font-size="72%">i</tspan> · I same · E adds</text><rect x="311.0" y="102.0" width="243.0" height="96.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="432.5" y="146" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Parallel Circuit</text><text x="432.5" y="166" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1/R<tspan baseline-shift="sub" font-size="72%">t</tspan> = Σ(1/R<tspan baseline-shift="sub" font-size="72%">i</tspan>) · E same · I adds</text><rect x="90.0" y="245.0" width="420" height="30" rx="8" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/><text x="300" y="264.5" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Total Power ALWAYS Adds:  P<tspan baseline-shift="sub" font-size="72%">t</tspan> = P<tspan baseline-shift="sub" font-size="72%">1</tspan> + P<tspan baseline-shift="sub" font-size="72%">2</tspan> + ... + P<tspan baseline-shift="sub" font-size="72%">n</tspan></text><text x="300" y="310" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Wire area in Circular Mils: CM = d<tspan baseline-shift="super" font-size="72%">2</tspan> (1 in = 1,000 mil)</text>
+      </svg>
