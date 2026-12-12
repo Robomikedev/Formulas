@@ -2400,6 +2400,11 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { window.FormulaEditor.close(); }
     return;
   }
+  const studio3dOpen = !!(window.Studio3D && window.Studio3D.isOpen());
+  if (studio3dOpen) {
+    if (e.key === 'Escape') { window.Studio3D.close(); }
+    return;
+  }
   const createSetOpen = !!(window.ExamSets && window.ExamSets.isCreateModalOpen());
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
@@ -2584,6 +2589,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.OverviewModal) window.OverviewModal.init();
   if (window.DiagramEditor) window.DiagramEditor.init();
   if (window.FormulaEditor) window.FormulaEditor.init();
+  if (window.Studio3D) window.Studio3D.init();
   if (window.SlideSwipe) {
     window.SlideSwipe.init({
       stage: slideStageEl,
@@ -2673,7 +2679,9 @@ window.AppBridge = {
   getCurrentSlide: () => filteredSlides[currentIndex] || null,
   refreshCurrentDiagram: (forceReload = false) => {
     const s = filteredSlides[currentIndex];
-    if (s && s.category === '2d') renderSlide2D(s, forceReload);
+    if (!s) return;
+    if (s.category === '2d') renderSlide2D(s, forceReload);
+    else if (s.category === '3d' && showDiagrams) Engine3D.start(s.id);
   },
   refreshCurrentSlide: () => {
     if (currentScreen !== 'slides') return;

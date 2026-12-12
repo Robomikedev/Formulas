@@ -177,6 +177,47 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (pathname === '/__local/save-scene-3d' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const id = String(body.id || '').trim();
+      if (!/^[A-Za-z0-9_-]{2,80}$/.test(id)) {
+        return sendJson(res, 400, { ok: false, error: 'Invalid formula id' });
+      }
+      const ovFull = resolveSafe('js/formulas/scene-3d-overrides.js');
+      let currentMap = {};
+      if (fs.existsSync(ovFull)) {
+        const box = { window: {} };
+        box.globalThis = box;
+        vm.runInNewContext(fs.readFileSync(ovFull, 'utf8'), box, { filename: 'scene-3d-overrides.js' });
+        if (box.window.Scene3DOverrides && typeof box.window.Scene3DOverrides === 'object') {
+          currentMap = Object.assign({}, box.window.Scene3DOverrides);
+        }
+      }
+
+      if (body.scene === null) {
+        delete currentMap[id];
+      } else if (body.scene && typeof body.scene === 'object' && Array.isArray(body.scene.objects)) {
+        currentMap[id] = body.scene;
+      } else {
+        return sendJson(res, 400, { ok: false, error: 'Invalid 3D scene payload' });
+      }
+
+      const sorted = {};
+      Object.keys(currentMap).sort().forEach(k => { sorted[k] = currentMap[k]; });
+      const outJs =
+        '// Local 3D Scene Overrides (managed by In-App 3D Scene Studio via start-dev.bat)\n' +
+        '// Persisted scenes here render automatically on both localhost and GitHub Pages.\n' +
+        'window.Scene3DOverrides = ' + JSON.stringify(sorted, null, 2) + ';\n';
+
+      new vm.Script(outJs, { filename: 'scene-3d-overrides.js' });
+      fs.writeFileSync(ovFull, outJs, 'utf8');
+      return sendJson(res, 200, { ok: true, id, count: Object.keys(sorted).length });
+    } catch (e) {
+      return sendJson(res, 400, { ok: false, error: e.message });
+    }
+  }
+
   // Static File Serving (no-store for instant live edits)
   const relFile = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const fullFile = resolveSafe(relFile);

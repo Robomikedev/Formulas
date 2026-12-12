@@ -2009,3 +2009,66 @@ body.hide-diagrams .hidden-diagram-pill {
 .formula-edit-pill.is-offline {
   opacity: 0.55;
 }
+
+/* ==================== IN-APP 2D & 3D STUDIOS ==================== */
+.diagram-edit-pill.is-3d-offset {
+  right: 78px;
+}
+
+.studio2d-board {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  max-height: 370px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 !important;
+}
+
+.studio-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.studio-swatch.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transform: scale(1.06);
+}
+
+.studio-swatch.swatch-stroke { background-color: var(--text); }
+.studio-swatch.swatch-accent { background-color: var(--accent); }
+.studio-swatch.swatch-sage   { background-color: var(--sage); }
+.studio-swatch.swatch-ochre  { background-color: var(--ochre); }
+.studio-swatch.swatch-muted  { background-color: var(--text-muted); }
+
+.studio-obj-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.studio-obj-row.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+#studio3dModal.is-readonly .studio-edit-surface {
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+  filter: grayscale(0.25);
+}
+
+#studio3dStatus[data-tone="ok"] { color: var(--sage); }
+#studio3dStatus[data-tone="err"] { color: var(--danger-text); }

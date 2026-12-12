@@ -819,12 +819,12 @@
     </div>
   </div>
 
-  <!-- ==================== LOCAL DIAGRAM EDITOR MODAL ==================== -->
+  <!-- ==================== LOCAL DIAGRAM EDITOR MODAL (2D VISUAL + CODE) ==================== -->
   <div id="diagramEditModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
     <div class="nb-card w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden anim-fade">
       <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
         <div class="min-w-0">
-          <h3 id="diagramEditTitle" class="text-sm sm:text-base font-bold truncate">Edit SVG</h3>
+          <h3 id="diagramEditTitle" class="text-sm sm:text-base font-bold truncate">Edit 2D SVG</h3>
           <p id="diagramEditPath" class="text-[11px] font-mono nb-muted truncate"></p>
         </div>
         <button id="closeDiagramEditBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
@@ -844,31 +844,69 @@
         <span>Editing disabled — run <code class="studio-cmd-pill">start-dev.bat</code> to edit and save changes.</span>
       </div>
 
-      <div class="studio-edit-surface px-4 sm:px-5 py-2.5 border-b flex flex-wrap items-center gap-1.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
-        <button id="diagramRevealBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Explorer</button>
-        <button id="diagramOpenFileBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Open App</button>
-        <button id="diagramReloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Reload</button>
-        <button id="diagramCopyPathBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Copy Path</button>
-        <label class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-          <span>Replace .svg</span>
-          <input id="diagramImportInput" type="file" accept=".svg,image/svg+xml" class="hidden" />
-        </label>
-        <button id="diagramDownloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Download</button>
-      </div>
-
-      <div class="studio-edit-surface p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-0">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Light Preview</span>
-            <div id="diagramPreviewLight" class="diagram-preview-box is-light"></div>
-          </div>
-          <div class="space-y-1">
-            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Dark Preview</span>
-            <div id="diagramPreviewDark" class="diagram-preview-box is-dark"></div>
-          </div>
+      <div class="studio-edit-surface px-4 sm:px-5 py-2 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+        <div class="nb-seg inline-flex items-center" role="tablist">
+          <button id="diagramTabVisual" type="button" class="nb-seg-btn is-active px-2.5 py-1 text-xs font-bold" role="tab" aria-selected="true">Visual</button>
+          <button id="diagramTabCode" type="button" class="nb-seg-btn px-2.5 py-1 text-xs font-bold" role="tab" aria-selected="false">Code</button>
         </div>
 
-        <textarea id="diagramCodeInput" rows="9" spellcheck="false" class="nb-input w-full p-3 font-mono text-xs leading-relaxed resize-y" aria-label="SVG Source Code"></textarea>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="diagramRevealBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">Explorer</button>
+          <button id="diagramOpenFileBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">Open App</button>
+          <button id="diagramReloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">Reload</button>
+          <button id="diagramCopyPathBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">Copy Path</button>
+          <label class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+            <span>Replace .svg</span>
+            <input id="diagramImportInput" type="file" accept=".svg,image/svg+xml" class="hidden" />
+          </label>
+          <button id="diagramDownloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1">Download .svg</button>
+        </div>
+      </div>
+
+      <div class="studio-edit-surface p-3.5 sm:p-4 overflow-y-auto space-y-3 flex-1 min-h-0">
+        <!-- TAB 1: STYLE-LOCKED 2D VISUAL VECTOR STUDIO -->
+        <div id="diagramPanelVisual" class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-2d-tool="select" class="alt-tab h-7 px-2 text-[11px] is-active">Select</button>
+              <button type="button" data-2d-tool="line" class="alt-tab h-7 px-2 text-[11px]">Line</button>
+              <button type="button" data-2d-tool="arrow" class="alt-tab h-7 px-2 text-[11px]">Arrow</button>
+              <button type="button" data-2d-tool="dim" class="alt-tab h-7 px-2 text-[11px]">Dim</button>
+              <button type="button" data-2d-tool="rect" class="alt-tab h-7 px-2 text-[11px]">Rect</button>
+              <button type="button" data-2d-tool="tri" class="alt-tab h-7 px-2 text-[11px]">Tri</button>
+              <button type="button" data-2d-tool="circle" class="alt-tab h-7 px-2 text-[11px]">Circle</button>
+              <button type="button" data-2d-tool="rangle" class="alt-tab h-7 px-2 text-[11px]">Right ∠</button>
+              <button type="button" data-2d-tool="label" class="alt-tab h-7 px-2 text-[11px]">Label</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <button id="studio2dGridBtn" type="button" class="alt-tab h-7 px-2 text-[11px] is-active">Grid</button>
+              <button id="studio2dAxesBtn" type="button" class="alt-tab h-7 px-2 text-[11px] is-active">XY</button>
+              <button id="studio2dTraceBtn" type="button" class="alt-tab h-7 px-2 text-[11px] is-active">Trace</button>
+              <button id="studio2dThemeBtn" type="button" class="alt-tab h-7 px-2 text-[11px]">Light</button>
+              <button id="studio2dUndoBtn" type="button" class="nb-btn h-7 px-2 text-[11px] font-bold">Undo</button>
+              <button id="studio2dRedoBtn" type="button" class="nb-btn h-7 px-2 text-[11px] font-bold">Redo</button>
+              <button id="studio2dClearBtn" type="button" class="nb-btn h-7 px-2 text-[11px] font-bold">Clear</button>
+            </div>
+          </div>
+
+          <div id="studio2dCanvasWrap" class="diagram-preview-box studio2d-board is-light"></div>
+          <div id="studio2dInspector" class="nb-well p-2.5"></div>
+        </div>
+
+        <!-- TAB 2: SVG SOURCE CODE + SIDE-BY-SIDE LIGHT/DARK PREVIEW -->
+        <div id="diagramPanelCode" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Light Preview</span>
+              <div id="diagramPreviewLight" class="diagram-preview-box is-light"></div>
+            </div>
+            <div class="space-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Dark Preview</span>
+              <div id="diagramPreviewDark" class="diagram-preview-box is-dark"></div>
+            </div>
+          </div>
+          <textarea id="diagramCodeInput" rows="9" spellcheck="false" class="nb-input w-full p-3 font-mono text-xs leading-relaxed resize-y" aria-label="SVG Source Code"></textarea>
+        </div>
       </div>
 
       <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
@@ -975,6 +1013,104 @@
     </div>
   </div>
 
+  <!-- ==================== LOCAL 3D SCENE STUDIO MODAL (XYZ AXES) ==================== -->
+  <div id="studio3dModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
+    <div class="nb-card w-full max-w-5xl max-h-[92dvh] flex flex-col overflow-hidden anim-fade">
+      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
+        <div class="min-w-0">
+          <h3 id="studio3dTitle" class="text-sm sm:text-base font-bold truncate">Edit 3D Scene</h3>
+          <p id="studio3dSub" class="text-[11px] font-mono nb-muted truncate"></p>
+        </div>
+        <button id="closeStudio3dBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="studio3dReadonlyBanner" class="hidden studio-readonly-banner px-4 sm:px-5 py-2.5 border-b flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Editing disabled — run <code class="studio-cmd-pill">start-dev.bat</code> to edit and save changes.</span>
+      </div>
+
+      <div class="studio-edit-surface px-4 sm:px-5 py-2 border-b flex flex-wrap items-center justify-between gap-1.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" data-add-3d="sphere" class="alt-tab h-7 px-2 text-[11px]">+ Sphere</button>
+          <button type="button" data-add-3d="cylinder" class="alt-tab h-7 px-2 text-[11px]">+ Cyl</button>
+          <button type="button" data-add-3d="cone" class="alt-tab h-7 px-2 text-[11px]">+ Cone</button>
+          <button type="button" data-add-3d="frustum" class="alt-tab h-7 px-2 text-[11px]">+ Frustum</button>
+          <button type="button" data-add-3d="box" class="alt-tab h-7 px-2 text-[11px]">+ Box</button>
+          <button type="button" data-add-3d="pyramid" class="alt-tab h-7 px-2 text-[11px]">+ Pyr</button>
+          <button type="button" data-add-3d="torus" class="alt-tab h-7 px-2 text-[11px]">+ Torus</button>
+          <button type="button" data-add-3d="ring" class="alt-tab h-7 px-2 text-[11px]">+ Ring</button>
+          <button type="button" data-add-3d="line" class="alt-tab h-7 px-2 text-[11px]">+ Line</button>
+          <button type="button" data-add-3d="label" class="alt-tab h-7 px-2 text-[11px]">+ Label</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1">
+          <button id="studio3dAxesBtn" type="button" class="alt-tab h-7 px-2 text-[11px] is-active">XYZ</button>
+          <button id="studio3dGridBtn" type="button" class="alt-tab h-7 px-2 text-[11px] is-active">Grid</button>
+          <button id="studio3dThemeBtn" type="button" class="alt-tab h-7 px-2 text-[11px]">Light</button>
+          <button id="studio3dCopyJsonBtn" type="button" class="nb-btn h-7 px-2 text-[11px] font-bold">Copy JSON</button>
+          <button id="studio3dRevertBtn" type="button" class="hidden nb-btn prob-btn-danger h-7 px-2 text-[11px] font-bold">Revert</button>
+        </div>
+      </div>
+
+      <div class="studio-edit-surface p-3.5 sm:p-4 overflow-y-auto flex-1 min-h-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+          <!-- Left: Interactive 3D Viewport + Camera Controls -->
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="nb-well overflow-hidden relative" style="height: 330px;">
+              <canvas id="studio3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button" data-cam-preset="iso" class="alt-tab h-7 px-2 text-[11px]">Iso</button>
+                <button type="button" data-cam-preset="front" class="alt-tab h-7 px-2 text-[11px]">Front</button>
+                <button type="button" data-cam-preset="side" class="alt-tab h-7 px-2 text-[11px]">Side</button>
+                <button type="button" data-cam-preset="top" class="alt-tab h-7 px-2 text-[11px]">Top</button>
+              </div>
+              <button id="studio3dSetCamBtn" type="button" class="nb-btn h-7 px-2.5 text-[11px] font-bold">Set Default View</button>
+            </div>
+            <div class="nb-well p-2.5 grid grid-cols-3 gap-2 items-center">
+              <label class="space-y-0.5">
+                <span class="block text-[10px] font-mono nb-muted uppercase">Zoom</span>
+                <input id="studio3dZoom" type="number" step="0.05" min="0.4" max="2.4" value="1" class="nb-input h-7 w-full px-1.5 font-mono text-xs tabular-nums" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="block text-[10px] font-mono nb-muted uppercase">Spin Speed</span>
+                <input id="studio3dSpeed" type="number" step="0.05" min="0" max="2" value="0.35" class="nb-input h-7 w-full px-1.5 font-mono text-xs tabular-nums" />
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer pt-3">
+                <input id="studio3dSlideAxes" type="checkbox" />
+                <span>Axes on Slide</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Object List + Selected Object Inspector -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="nb-well p-2 space-y-1 max-h-36 overflow-y-auto">
+              <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted px-1">Scene Objects</span>
+              <div id="studio3dObjList" class="space-y-1"></div>
+            </div>
+            <div id="studio3dPropBody" class="nb-well p-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
+        <span id="studio3dStatus" class="text-xs font-semibold nb-muted truncate"></span>
+        <button id="studio3dSaveBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold shrink-0">Save to File</button>
+      </div>
+    </div>
+  </div>
+
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
 
   <script defer src="./js/core/registry.js"></script>
@@ -999,8 +1135,12 @@
   <script defer src="./js/formulas/mesl-drills-calc.js"></script>
   <script defer src="./js/subjects/geometry-base.js"></script>
   <script defer src="./js/core/engine-3d.js"></script>
+  <script defer src="./js/formulas/scene-3d-overrides.js"></script>
+  <script defer src="./js/core/scene-3d.js"></script>
   <script defer src="./js/core/diagram-manifest.js"></script>
   <script defer src="./js/core/diagram-loader.js"></script>
+  <script defer src="./js/core/studio-2d.js"></script>
+  <script defer src="./js/core/studio-3d.js"></script>
   <script defer src="./js/core/diagram-editor.js"></script>
   <script defer src="./js/formulas/formula-overrides.js"></script>
   <script defer src="./js/core/formula-editor.js"></script>
