@@ -110,7 +110,7 @@ window.DiagramEditor = (() => {
     try {
       const res = await fetch('/__local/ping', { cache: 'no-store' });
       const data = res && res.ok ? await res.json().catch(() => null) : null;
-      serverOnline = !!(data && data.ok === true && data.dev === true);
+      serverOnline = !!(data && data.ok === true);
     } catch (e) {
       serverOnline = false;
     }

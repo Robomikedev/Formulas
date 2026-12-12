@@ -85,7 +85,7 @@ const server = http.createServer(async (req, res) => {
 
   // Local Studio API (strictly bound to 127.0.0.1)
   if (pathname === '/__local/ping' && req.method === 'GET') {
-    return sendJson(res, 200, { ok: true, root: ROOT });
+    return sendJson(res, 200, { ok: true, dev: true });
   }
 
   if (pathname === '/__local/reveal' && req.method === 'POST') {

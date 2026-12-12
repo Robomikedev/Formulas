@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v170';
+const CACHE_NAME = 'formulas-v171';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -118,6 +118,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.url.includes('/__local/')) return;
   const req = event.request;
   if (req.method !== 'GET') return;
 
