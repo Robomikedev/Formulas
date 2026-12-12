@@ -281,6 +281,7 @@ const allFormulas = vm.runInContext('window.FormulaRegistry.getFormulas()', ctx)
 let blankDrillCount = 0;
 let exampleCount = 0;
 let svg2dCount = 0;
+let externalSvgCount = 0;
 
 for (const f of allFormulas) {
   if (!f.title || !String(f.title).trim()) fail(`Formula "${f.id}" missing title.`);
@@ -309,9 +310,26 @@ for (const f of allFormulas) {
 
   if (f.category === '2d') {
     svg2dCount++;
-    const svg = vm.runInContext(`get2DSVG(${JSON.stringify(f.id)})`, ctx);
-    if (!svg || !svg.includes('<svg') || svg.includes('NaN') || svg.includes('undefined')) {
-      fail(`2D SVG invalid for formula "${f.id}".`);
+    const extRel = sandbox.window.DiagramManifest && sandbox.window.DiagramManifest.files
+      ? sandbox.window.DiagramManifest.files[f.id]
+      : null;
+    if (extRel) {
+      externalSvgCount++;
+      const extFull = path.join(ROOT, extRel);
+      if (!fs.existsSync(extFull)) {
+        fail(`Missing external SVG for "${f.id}": ${extRel}`);
+      } else {
+        const raw = fs.readFileSync(extFull, 'utf8');
+        const themed = sandbox.window.DiagramLoader ? sandbox.window.DiagramLoader.themeifySvg(raw, 'v') : raw;
+        if (!themed || !themed.includes('<svg') || !themed.includes('viewBox') || themed.includes('NaN') || themed.includes('undefined') || /<script/i.test(themed)) {
+          fail(`Invalid external SVG file for "${f.id}": ${extRel}`);
+        }
+      }
+    } else {
+      const svg = vm.runInContext(`get2DSVG(${JSON.stringify(f.id)})`, ctx);
+      if (!svg || !svg.includes('<svg') || svg.includes('NaN') || svg.includes('undefined')) {
+        fail(`2D SVG invalid for formula "${f.id}".`);
+      }
     }
   }
 }
@@ -432,5 +450,5 @@ if (errors.length) {
 }
 
 console.log(
-  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs, ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs), ${latexChecked} LaTeX expressions verified in KaTeX.`
+  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs [${externalSvgCount} external], ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs), ${latexChecked} LaTeX expressions verified in KaTeX.`
 );

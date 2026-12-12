@@ -349,6 +349,13 @@
           Rotate
         </button>
 
+        <button id="diagramEditBtn" type="button" title="Edit Local SVG Diagram" class="hidden diagram-edit-pill" aria-label="Edit SVG Diagram">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+
         <div id="svgContainer" class="w-full h-full flex items-center justify-center"></div>
 
         <div id="canvas3dWrapper" class="hidden w-full h-full relative">
@@ -797,6 +804,56 @@
     </div>
   </div>
 
+  <!-- ==================== LOCAL DIAGRAM EDITOR MODAL ==================== -->
+  <div id="diagramEditModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
+    <div class="nb-card w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden anim-fade">
+      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
+        <div class="min-w-0">
+          <h3 id="diagramEditTitle" class="text-sm sm:text-base font-bold truncate">Edit SVG</h3>
+          <p id="diagramEditPath" class="text-[11px] font-mono nb-muted truncate"></p>
+        </div>
+        <button id="closeDiagramEditBtn" type="button" class="w-8 h-8 flex items-center justify-center nb-btn shrink-0" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-5 py-2.5 border-b flex flex-wrap items-center gap-1.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+        <button id="diagramRevealBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Explorer</button>
+        <button id="diagramOpenFileBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Open App</button>
+        <button id="diagramReloadBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Reload</button>
+        <button id="diagramCopyPathBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Copy Path</button>
+        <label class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Replace .svg</span>
+          <input id="diagramImportInput" type="file" accept=".svg,image/svg+xml" class="hidden" />
+        </label>
+        <button id="diagramDownloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Download</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-0">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Light Preview</span>
+            <div id="diagramPreviewLight" class="diagram-preview-box is-light"></div>
+          </div>
+          <div class="space-y-1">
+            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Dark Preview</span>
+            <div id="diagramPreviewDark" class="diagram-preview-box is-dark"></div>
+          </div>
+        </div>
+
+        <textarea id="diagramCodeInput" rows="9" spellcheck="false" class="nb-input w-full p-3 font-mono text-xs leading-relaxed resize-y" aria-label="SVG Source Code"></textarea>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
+        <span id="diagramEditStatus" class="text-xs font-semibold nb-muted truncate"></span>
+        <button id="diagramSaveBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold shrink-0">Save to File</button>
+      </div>
+    </div>
+  </div>
+
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
 
   <script defer src="./js/core/registry.js"></script>
@@ -840,6 +897,9 @@
   <script defer src="./js/problems/problem-stage.js"></script>
   <script defer src="./js/subjects/geometry-base.js"></script>
   <script defer src="./js/core/engine-3d.js"></script>
+  <script defer src="./js/core/diagram-manifest.js"></script>
+  <script defer src="./js/core/diagram-loader.js"></script>
+  <script defer src="./js/core/diagram-editor.js"></script>
   <script defer src="./js/core/overview-modal.js"></script>
   <script defer src="./js/core/exam-sets.js"></script>
   <script defer src="./js/core/slide-swipe.js"></script>

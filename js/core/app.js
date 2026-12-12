@@ -1557,6 +1557,26 @@ function clearSpotlight(silent = false) {
   if (!silent) refreshSpotlightUI();
 }
 
+function renderSlide2D(slide, forceReload = false) {
+  if (!slide || slide.category !== '2d') return;
+  if (!showDiagrams) return;
+  if (window.DiagramLoader) {
+    window.DiagramLoader.renderInto(svgContainer, slide.id, {
+      scope: 'slide',
+      forceReload,
+      fallbackFn: get2DSVG,
+      onRendered: () => applySvgSpotlight(svgContainer, slide.id)
+    });
+    const nextSlide = filteredSlides[currentIndex + 1];
+    if (nextSlide && nextSlide.category === '2d') {
+      window.DiagramLoader.prefetch(nextSlide.id);
+    }
+  } else {
+    svgContainer.innerHTML = get2DSVG(slide.id);
+    applySvgSpotlight(svgContainer, slide.id);
+  }
+}
+
 function refreshSpotlightUI() {
   if (currentScreen !== 'slides') return;
   const slide = filteredSlides[currentIndex];
@@ -1564,8 +1584,7 @@ function refreshSpotlightUI() {
   renderLegend(slide);
   applyFormulaSpotlight(formulaOutput, slide);
   if (slide.category === '2d') {
-    svgContainer.innerHTML = get2DSVG(slide.id);
-    applySvgSpotlight(svgContainer, slide.id);
+    renderSlide2D(slide);
   } else {
     Engine3D.requestRender();
   }
@@ -1670,8 +1689,7 @@ function refreshCurrentSlideColors() {
   renderBreakdown(slide);
   renderLegend(slide);
   if (slide.category === '2d') {
-    svgContainer.innerHTML = get2DSVG(slide.id);
-    applySvgSpotlight(svgContainer, slide.id);
+    renderSlide2D(slide);
   } else {
     Engine3D.requestRender();
   }
@@ -1834,13 +1852,13 @@ function renderSlide(direction = 'fade') {
   renderLegend(slide);
   renderSlideNotes(slide);
 
+  if (window.DiagramEditor) window.DiagramEditor.syncButtonForSlide(slide);
   if (slide.category === '2d') {
     Engine3D.stop();
     canvas3dWrapper.classList.add('hidden');
     if (autoRotateBtn) autoRotateBtn.classList.add('hidden');
     svgContainer.classList.remove('hidden');
-    svgContainer.innerHTML = get2DSVG(slide.id);
-    applySvgSpotlight(svgContainer, slide.id);
+    renderSlide2D(slide);
   } else {
     svgContainer.classList.add('hidden');
     canvas3dWrapper.classList.remove('hidden');
@@ -1933,7 +1951,9 @@ function applyDiagramVisibility(visible, save = true) {
   }
   if (currentScreen === 'slides') {
     const slide = filteredSlides[currentIndex];
-    if (slide && slide.category === '3d') {
+    if (slide && slide.category === '2d' && showDiagrams) {
+      renderSlide2D(slide);
+    } else if (slide && slide.category === '3d') {
       if (showDiagrams) Engine3D.start(slide.id);
       else Engine3D.stop();
     }
@@ -2258,6 +2278,11 @@ window.addEventListener('keydown', (e) => {
   const overviewOpen = !!(window.OverviewModal && window.OverviewModal.isOpen());
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
+  const diagEditOpen = !!(window.DiagramEditor && window.DiagramEditor.isOpen());
+  if (diagEditOpen) {
+    if (e.key === 'Escape') { window.DiagramEditor.close(); }
+    return;
+  }
   const createSetOpen = !!(window.ExamSets && window.ExamSets.isCreateModalOpen());
   const viewDoneOpen = viewDoneModal && !viewDoneModal.classList.contains('hidden');
   const recallDoneOpen = recallSummaryModal && !recallSummaryModal.classList.contains('hidden');
@@ -2399,8 +2424,13 @@ window.addEventListener('appinstalled', () => {
 });
 
 if ('serviceWorker' in navigator) {
+  const isLocalDev = typeof location !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]');
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (isLocalDev) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+    } else {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   });
 }
 
@@ -2432,6 +2462,7 @@ window.addEventListener('DOMContentLoaded', () => {
   loadMasteredIds();
   if (window.ExamSets) window.ExamSets.init();
   if (window.OverviewModal) window.OverviewModal.init();
+  if (window.DiagramEditor) window.DiagramEditor.init();
   if (window.SlideSwipe) {
     window.SlideSwipe.init({
       stage: slideStageEl,
@@ -2518,6 +2549,11 @@ window.AppBridge = {
   deleteProblemSet: (...args) => window.ExamSets && window.ExamSets.deleteSet(...args),
   resetProblemSet: (...args) => window.ExamSets && window.ExamSets.resetSet(...args),
   getCurrentSlideId: () => filteredSlides[currentIndex]?.id || null,
+  getCurrentSlide: () => filteredSlides[currentIndex] || null,
+  refreshCurrentDiagram: (forceReload = false) => {
+    const s = filteredSlides[currentIndex];
+    if (s && s.category === '2d') renderSlide2D(s, forceReload);
+  },
   jumpToSlideById,
   refreshHomeProblems: () => { if (currentScreen === 'home') renderHomeProblemsPane(); },
   getHomeBankContext: () => ({ tab: homeTab, subject: homeProbSubject, folder: homeProbFolder }),

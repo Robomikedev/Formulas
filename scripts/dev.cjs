@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { spawn, spawnSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const HOST = '127.0.0.1';
+const PORT = Number(process.env.PORT) || 4173;
+const AUTO_OPEN = process.argv.includes('--open');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.cjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml; charset=utf-8',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf'
+};
+
+function resolveSafe(relPath) {
+  const clean = String(relPath || '').replace(/^\/+/, '').replace(/\\/g, '/');
+  const full = path.resolve(ROOT, clean);
+  if (!full.startsWith(ROOT + path.sep) && full !== ROOT) return null;
+  return full;
+}
+
+function sendJson(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  });
+  res.end(body);
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 5 * 1024 * 1024) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try { resolve(raw ? JSON.parse(raw) : {}); }
+      catch (e) { reject(new Error('Invalid JSON')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+function revealInExplorer(fullPath) {
+  if (process.platform === 'win32') {
+    spawn('explorer.exe', [`/select,${fullPath}`], { detached: true, stdio: 'ignore' }).unref();
+  } else if (process.platform === 'darwin') {
+    spawn('open', ['-R', fullPath], { detached: true, stdio: 'ignore' }).unref();
+  } else {
+    spawn('xdg-open', [path.dirname(fullPath)], { detached: true, stdio: 'ignore' }).unref();
+  }
+}
+
+function openWithDefaultApp(fullPath) {
+  if (process.platform === 'win32') {
+    spawn('cmd.exe', ['/c', 'start', '', fullPath], { detached: true, stdio: 'ignore' }).unref();
+  } else if (process.platform === 'darwin') {
+    spawn('open', [fullPath], { detached: true, stdio: 'ignore' }).unref();
+  } else {
+    spawn('xdg-open', [fullPath], { detached: true, stdio: 'ignore' }).unref();
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${HOST}:${PORT}`);
+  const pathname = decodeURIComponent(url.pathname);
+
+  // Local Studio API (strictly bound to 127.0.0.1)
+  if (pathname === '/__local/ping' && req.method === 'GET') {
+    return sendJson(res, 200, { ok: true, root: ROOT });
+  }
+
+  if (pathname === '/__local/reveal' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const full = resolveSafe(body.path);
+      if (!full) return sendJson(res, 400, { ok: false, error: 'Invalid path' });
+      const target = fs.existsSync(full) ? full : path.dirname(full);
+      if (!fs.existsSync(target)) fs.mkdirSync(target, { recursive: true });
+      revealInExplorer(full);
+      return sendJson(res, 200, { ok: true, path: full });
+    } catch (e) {
+      return sendJson(res, 400, { ok: false, error: e.message });
+    }
+  }
+
+  if (pathname === '/__local/open' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const full = resolveSafe(body.path);
+      if (!full || !fs.existsSync(full)) return sendJson(res, 404, { ok: false, error: 'SVG file not found on disk' });
+      openWithDefaultApp(full);
+      return sendJson(res, 200, { ok: true, path: full });
+    } catch (e) {
+      return sendJson(res, 400, { ok: false, error: e.message });
+    }
+  }
+
+  if (pathname === '/__local/save' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const rel = String(body.path || '').replace(/^\/+/, '').replace(/\\/g, '/');
+      if (!rel.startsWith('diagrams/formulas/') || !rel.toLowerCase().endsWith('.svg')) {
+        return sendJson(res, 400, { ok: false, error: 'Writes allowed only under diagrams/formulas/*.svg' });
+      }
+      const full = resolveSafe(rel);
+      if (!full) return sendJson(res, 400, { ok: false, error: 'Invalid path' });
+      const content = String(body.content || '').trim();
+      if (!content.includes('<svg')) {
+        return sendJson(res, 400, { ok: false, error: 'Invalid SVG markup' });
+      }
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, content + '\n', 'utf8');
+      spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'sync-diagrams.cjs')], { cwd: ROOT, stdio: 'pipe' });
+      return sendJson(res, 200, { ok: true, path: rel });
+    } catch (e) {
+      return sendJson(res, 400, { ok: false, error: e.message });
+    }
+  }
+
+  // Static File Serving (no-store for instant live edits)
+  const relFile = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const fullFile = resolveSafe(relFile);
+  if (!fullFile || !fs.existsSync(fullFile) || fs.statSync(fullFile).isDirectory()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Not found');
+  }
+
+  const ext = path.extname(fullFile).toLowerCase();
+  res.writeHead(200, {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
+    'Cache-Control': 'no-store'
+  });
+  fs.createReadStream(fullFile).pipe(res);
+});
+
+server.listen(PORT, HOST, () => {
+  const url = `http://${HOST}:${PORT}/`;
+  console.log(`\nFormulas Local Studio running at ${url}`);
+  console.log('Pen icon enabled on 2D formula slides (Explorer reveal, Open File & direct Save).');
+  console.log('Press Ctrl+C to stop.\n');
+  if (AUTO_OPEN) openWithDefaultApp(url);
+});

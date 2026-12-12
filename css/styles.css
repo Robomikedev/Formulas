@@ -39,6 +39,26 @@
   --success-text: #1F5E42;
   --danger-bg: #FBE4E4;
   --danger-text: #9E2626;
+
+  /* Theme-Adaptive External SVG Palette */
+  --svg-stroke: #181818;
+  --svg-label: #141414;
+  --svg-accent: #D45432;
+  --svg-accent-soft: rgba(212, 84, 50, 0.12);
+  --svg-sage: #2B7A57;
+  --svg-sage-soft: rgba(43, 122, 87, 0.12);
+  --svg-ochre: #B87B14;
+  --svg-ochre-soft: rgba(184, 123, 20, 0.13);
+  --svg-muted: #5E5C56;
+  --svg-aux: #7D7A72;
+  --svg-grid: #D4CFC5;
+  --svg-surface: #FFFFFF;
+  --svg-well: #EDEAE2;
+  --svg-neutral-soft: rgba(28, 28, 28, 0.025);
+  --svg-hatch-bg: rgba(212, 84, 50, 0.08);
+  --svg-hatch-line: rgba(212, 84, 50, 0.22);
+  --svg-hatch-strong-bg: rgba(212, 84, 50, 0.14);
+  --svg-hatch-strong-line: rgba(212, 84, 50, 0.32);
 }
 
 /* Pure Neutral Charcoal Dark Mode (Strictly R=G=B, Zero Blue Tint) */
@@ -82,6 +102,26 @@ html.dark {
   --success-text: #6AD19E;
   --danger-bg: rgba(232, 92, 92, 0.16);
   --danger-text: #F28A8A;
+
+  /* Theme-Adaptive External SVG Palette (Pure Neutral Dark) */
+  --svg-stroke: #EDEDED;
+  --svg-label: #F0F0F0;
+  --svg-accent: #E87452;
+  --svg-accent-soft: rgba(232, 116, 82, 0.16);
+  --svg-sage: #5AC18E;
+  --svg-sage-soft: rgba(90, 193, 142, 0.16);
+  --svg-ochre: #E6B14A;
+  --svg-ochre-soft: rgba(230, 177, 74, 0.18);
+  --svg-muted: #9A9A9A;
+  --svg-aux: #757575;
+  --svg-grid: #343434;
+  --svg-surface: #1F1F1F;
+  --svg-well: #272727;
+  --svg-neutral-soft: rgba(255, 255, 255, 0.03);
+  --svg-hatch-bg: rgba(232, 116, 82, 0.10);
+  --svg-hatch-line: rgba(232, 116, 82, 0.24);
+  --svg-hatch-strong-bg: rgba(232, 116, 82, 0.17);
+  --svg-hatch-strong-line: rgba(232, 116, 82, 0.34);
 }
 
 * {
@@ -1792,3 +1832,90 @@ body.hide-diagrams #probRightPane {
   color: var(--danger-text);
   border-color: var(--danger-text);
 }
+
+/* ==================== LOCAL DIAGRAM EDITOR STUDIO ==================== */
+.diagram-edit-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  border: 1.25px solid var(--border-muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.diagram-edit-pill:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.diagram-edit-pill.hidden {
+  display: none !important;
+}
+
+.diagram-preview-box {
+  height: 185px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.diagram-preview-box.is-light {
+  background-color: #FFFFFF;
+  --svg-stroke: #181818;
+  --svg-label: #141414;
+  --svg-accent: #D45432;
+  --svg-accent-soft: rgba(212, 84, 50, 0.12);
+  --svg-sage: #2B7A57;
+  --svg-sage-soft: rgba(43, 122, 87, 0.12);
+  --svg-ochre: #B87B14;
+  --svg-ochre-soft: rgba(184, 123, 20, 0.13);
+  --svg-muted: #5E5C56;
+  --svg-aux: #7D7A72;
+  --svg-grid: #D4CFC5;
+  --svg-surface: #FFFFFF;
+  --svg-well: #EDEAE2;
+  --svg-neutral-soft: rgba(28, 28, 28, 0.025);
+  --svg-hatch-bg: rgba(212, 84, 50, 0.08);
+  --svg-hatch-line: rgba(212, 84, 50, 0.22);
+  --svg-hatch-strong-bg: rgba(212, 84, 50, 0.14);
+  --svg-hatch-strong-line: rgba(212, 84, 50, 0.32);
+}
+
+.diagram-preview-box.is-dark {
+  background-color: #1F1F1F;
+  --svg-stroke: #EDEDED;
+  --svg-label: #F0F0F0;
+  --svg-accent: #E87452;
+  --svg-accent-soft: rgba(232, 116, 82, 0.16);
+  --svg-sage: #5AC18E;
+  --svg-sage-soft: rgba(90, 193, 142, 0.16);
+  --svg-ochre: #E6B14A;
+  --svg-ochre-soft: rgba(230, 177, 74, 0.18);
+  --svg-muted: #9A9A9A;
+  --svg-aux: #757575;
+  --svg-grid: #343434;
+  --svg-surface: #1F1F1F;
+  --svg-well: #272727;
+  --svg-neutral-soft: rgba(255, 255, 255, 0.03);
+  --svg-hatch-bg: rgba(232, 116, 82, 0.10);
+  --svg-hatch-line: rgba(232, 116, 82, 0.24);
+  --svg-hatch-strong-bg: rgba(232, 116, 82, 0.17);
+  --svg-hatch-strong-line: rgba(232, 116, 82, 0.34);
+}
+
+#diagramEditStatus[data-tone="ok"] { color: var(--sage); }
+#diagramEditStatus[data-tone="err"] { color: var(--danger-text); }

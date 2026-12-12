@@ -150,7 +150,11 @@ window.OverviewModal = (() => {
     if (thumbBox) {
       if (item.category === '2d') {
         const svgFn = window.AppBridge ? window.AppBridge.get2DSVG : null;
-        thumbBox.innerHTML = svgFn ? svgFn(item.id) : '';
+        if (window.DiagramLoader) {
+          window.DiagramLoader.renderInto(thumbBox, item.id, { scope: 'qs', fallbackFn: svgFn });
+        } else {
+          thumbBox.innerHTML = svgFn ? svgFn(item.id) : '';
+        }
       } else if (window.Engine3D) {
         const cv = document.createElement('canvas');
         cv.className = 'w-full h-full block';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v151';
+const CACHE_NAME = 'formulas-v152';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -33,6 +33,9 @@ const PRECACHE_ASSETS = [
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './js/core/app.js',
+  './js/core/diagram-editor.js',
+  './js/core/diagram-loader.js',
+  './js/core/diagram-manifest.js',
   './js/core/engine-3d.js',
   './js/core/exam-sets.js',
   './js/core/overview-modal.js',

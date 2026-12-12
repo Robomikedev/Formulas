@@ -913,7 +913,15 @@ window.FormulaDrill = (() => {
       if (canvasWrapEl) canvasWrapEl.classList.add('hidden');
       if (svgEl) {
         svgEl.classList.remove('hidden');
-        svgEl.innerHTML = bridge.get2DSVG(slide.id);
+        if (!diagramsHidden) {
+          if (window.DiagramLoader) {
+            window.DiagramLoader.renderInto(svgEl, slide.id, { scope: 'drill', fallbackFn: bridge.get2DSVG });
+            const nxt = deck[idx + 1];
+            if (nxt && nxt.category === '2d') window.DiagramLoader.prefetch(nxt.id);
+          } else {
+            svgEl.innerHTML = bridge.get2DSVG(slide.id);
+          }
+        }
       }
     } else {
       if (svgEl) svgEl.classList.add('hidden');
