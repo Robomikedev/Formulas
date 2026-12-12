@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="de-2nd-complex diagram">
+        <defs>
+          <pattern id="mHatch-de-2nd-complex" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-de-2nd-complex-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-de-2nd-complex-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-de-2nd-complex-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="68" y1="210" x2="526" y2="210" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="92" y1="76" x2="92" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="520" y="200" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="104" y="90" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M92.0,118.0 L96.5,121.8 L101.0,128.8 L105.4,138.7 L109.9,151.0 L114.4,165.1 L118.9,180.3 L123.4,196.1 L127.8,211.7 L132.3,226.6 L136.8,240.2 L141.3,252.0 L145.8,261.7 L150.2,269.0 L154.7,273.6 L159.2,275.6 L163.7,274.9 L168.2,271.7 L172.6,266.2 L177.1,258.7 L181.6,249.7 L186.1,239.5 L190.6,228.6 L195.0,217.4 L199.5,206.4 L204.0,196.0 L208.5,186.6 L213.0,178.5 L217.4,172.0 L221.9,167.3 L226.4,164.4 L230.9,163.4 L235.4,164.4 L239.8,167.0 L244.3,171.2 L248.8,176.8 L253.3,183.4 L257.8,190.8 L262.2,198.6 L266.7,206.5 L271.2,214.2 L275.7,221.5 L280.2,228.0 L284.6,233.4 L289.1,237.8 L293.6,240.9 L298.1,242.6 L302.6,243.0 L307.0,242.1 L311.5,239.9 L316.0,236.7 L320.5,232.6 L325.0,227.7 L329.4,222.4 L333.9,216.8 L338.4,211.2 L342.9,205.8 L347.4,200.8 L351.8,196.3 L356.3,192.6 L360.8,189.7 L365.3,187.8 L369.8,186.7 L374.2,186.7 L378.7,187.5 L383.2,189.2 L387.7,191.7 L392.2,194.7 L396.6,198.2 L401.1,202.1 L405.6,206.0 L410.1,210.0 L414.6,213.8 L419.0,217.3 L423.5,220.3 L428.0,222.8 L432.5,224.7 L437.0,226.0 L441.4,226.6 L445.9,226.5 L450.4,225.7 L454.9,224.4 L459.4,222.6 L463.8,220.3 L468.3,217.8 L472.8,215.0 L477.3,212.2 L481.8,209.4 L486.2,206.7 L490.7,204.3 L495.2,202.2 " fill="none" stroke="#D45432" stroke-width="3" /><text x="482" y="114" fill="#D45432" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Complex roots a ± bi (damped wave)</text>
+      </svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-demoivre diagram">
+        <defs>
+          <pattern id="mHatch-alg-demoivre" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-demoivre-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-demoivre-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-demoivre-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="96" y1="304" x2="504" y2="304" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="196" y1="72" x2="196" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="498" y="294" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Re</text><text x="208" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Im</text><line x1="196" y1="304" x2="318" y2="256" stroke="#2B7A57" stroke-width="2.6"  marker-end="url(#mArr-alg-demoivre-s)"/><line x1="196" y1="304" x2="286" y2="102" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-alg-demoivre-a)"/><path d="M 262,304 A 66,66 0 0 0 257,280" fill="none" stroke="#2B7A57" stroke-width="2.2"/>
+       <path d="M 294,304 A 98,98 0 0 0 238,216" fill="none" stroke="#D45432" stroke-width="2.4" stroke-dasharray="5 4"/><text x="280" y="292" fill="#2B7A57" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="306" y="204" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">nθ</text><text x="330" y="254" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Z (r)</text><text x="298" y="102" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Z<tspan baseline-shift="super" font-size="72%">n</tspan> (r<tspan baseline-shift="super" font-size="72%">n</tspan>)</text>
+      </svg>

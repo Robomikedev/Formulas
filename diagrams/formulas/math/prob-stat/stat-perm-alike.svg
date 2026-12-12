@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="stat-perm-alike diagram">
+        <defs>
+          <pattern id="mHatch-stat-perm-alike" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-stat-perm-alike-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-stat-perm-alike-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-stat-perm-alike-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="76" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><text x="105" y="192" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><rect x="152" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#D45432" stroke-width="2"/><text x="181" y="192" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><rect x="228" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#2B7A57" stroke-width="2"/><text x="257" y="192" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">N</text><rect x="304" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#D45432" stroke-width="2"/><text x="333" y="192" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><rect x="380" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#2B7A57" stroke-width="2"/><text x="409" y="192" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">N</text><rect x="456" y="156" width="58" height="58" rx="8" fill="#EDEAE2" stroke="#D45432" stroke-width="2"/><text x="485" y="192" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="300" y="286" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Divide n! by each repeating group factorial</text>
+      </svg>

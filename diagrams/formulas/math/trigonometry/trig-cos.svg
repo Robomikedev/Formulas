@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="trig-cos diagram">
+        <defs>
+          <pattern id="mHatch-trig-cos" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-trig-cos-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-trig-cos-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-trig-cos-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="116,326 466,326 466,102" fill="url(#mHatch-trig-cos)" stroke="#5E5C56" stroke-width="1.8" stroke-linejoin="round"/>
+       <line x1="116" y1="326" x2="466" y2="326" stroke="#D45432" stroke-width="3.6"/>
+       <line x1="116" y1="326" x2="466" y2="102" stroke="#2B7A57" stroke-width="3.6"/>
+       <polyline points="442,326 442,302 466,302" fill="none" stroke="#181818" stroke-width="2"/>
+       <path d="M 188,326 A 72,72 0 0 0 176,287" fill="none" stroke="#B87B14" stroke-width="2.6"/><text x="206" y="314" fill="#B87B14" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="292" y="358" fill="#D45432" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="268" y="198" fill="#2B7A57" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">c</text>
+      </svg>

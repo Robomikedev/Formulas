@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="truncated-cylinder diagram">
+        <defs>
+          <pattern id="mHatch-truncated-cylinder" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-truncated-cylinder-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-truncated-cylinder-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-truncated-cylinder-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <path d="M 184,186 L 184,306 A 116,32 0 0 0 416,306 L 416,118 Z" fill="rgba(43,122,87,0.12)" stroke="none"/>
+       <ellipse cx="300" cy="306" rx="116" ry="32" fill="none" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 4"/>
+       <path d="M 184,306 A 116,32 0 0 0 416,306" fill="none" stroke="#181818" stroke-width="2.4"/>
+       <line x1="184" y1="186" x2="184" y2="306" stroke="#181818" stroke-width="2.4"/>
+       <line x1="416" y1="118" x2="416" y2="306" stroke="#181818" stroke-width="2.4"/>
+       <ellipse cx="300" cy="152" rx="121" ry="34" transform="rotate(-16 300 152)" fill="url(#mHatch-truncated-cylinder)" stroke="#D45432" stroke-width="2.4"/>
+       <line x1="300" y1="306" x2="416" y2="306" stroke="#2B7A57" stroke-width="2.2"/><text x="166" y="250" fill="#D45432" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">h<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="434" y="214" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">h<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="358" y="296" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r</text>
+      </svg>

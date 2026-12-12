@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-work-rate diagram">
+        <defs>
+          <pattern id="mHatch-alg-work-rate" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-work-rate-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-work-rate-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-work-rate-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="62.0" y="108.0" width="144.0" height="62.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="134" y="135" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Worker A</text><text x="134" y="155" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">rate 1 / A</text><rect x="62.0" y="232.0" width="144.0" height="62.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="134" y="259" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Worker B</text><text x="134" y="279" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">rate 1 / B</text><line x1="212" y1="139" x2="318" y2="184" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-alg-work-rate-s)"/><line x1="212" y1="263" x2="318" y2="218" stroke="#2B7A57" stroke-width="2.4"  marker-end="url(#mArr-alg-work-rate-s)"/><rect x="326.0" y="154.0" width="186.0" height="92.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="419" y="196" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">1 Full Job</text><text x="419" y="216" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Combined Time T</text>
+      </svg>

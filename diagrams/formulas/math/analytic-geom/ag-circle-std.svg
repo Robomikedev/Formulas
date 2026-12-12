@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-circle-std diagram">
+        <defs>
+          <pattern id="mHatch-ag-circle-std" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-circle-std-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-circle-std-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-circle-std-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="76" y1="294" x2="524" y2="294" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="168" y1="68" x2="168" y2="356" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="284" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="180" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><circle cx="324" cy="198" r="102" fill="url(#mHatch-ag-circle-std)" stroke="#181818" stroke-width="2.5"/>
+       <line x1="324" y1="198" x2="412" y2="146" stroke="#D45432" stroke-width="3"/>
+       <circle cx="324" cy="198" r="5" fill="#D45432"/><circle cx="412" cy="146" r="5" fill="#181818"/><text x="324" y="224" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">C(h, k)</text><text x="360" y="162" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r</text><text x="426" y="138" fill="#181818" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P(x, y)</text>
+      </svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="trig-sum-cos diagram">
+        <defs>
+          <pattern id="mHatch-trig-sum-cos" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-trig-sum-cos-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-trig-sum-cos-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-trig-sum-cos-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="100" y1="308" x2="500" y2="308" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="190" y1="74" x2="190" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="494" y="298" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="202" y="88" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><line x1="190" y1="308" x2="386.5" y2="234.0" stroke="#2B7A57" stroke-width="2.6"/>
+         <line x1="190" y1="308" x2="323.8" y2="146.1" stroke="#D45432" stroke-width="2.8"/>
+         <path d="M 278,308 A 88,88 0 0 0 272.4,277.0" fill="none" stroke="#2B7A57" stroke-width="2.4"/>
+         <path d="M 306.1,264.3 A 124,124 0 0 0 269.0,212.4" fill="none" stroke="#D45432" stroke-width="2.4"/><text x="294" y="292" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">x</text><text x="304" y="230" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">y</text><text x="365" y="109.5" data-lines="2" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="365" dy="0">cos(x ± y)</tspan><tspan x="365" dy="17">opposite sign</tspan></text><text x="300" y="376.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → cos(x + y) uses −</tspan><tspan x="300" dy="16">− → cos(x − y) uses +</tspan></text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-dist-3d diagram">
+        <defs>
+          <pattern id="mHatch-ag-dist-3d" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-dist-3d-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-dist-3d-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-dist-3d-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="240" y1="248" x2="492" y2="248" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-ag-dist-3d-k)"/><line x1="240" y1="248" x2="240" y2="74" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-ag-dist-3d-k)"/><line x1="240" y1="248" x2="108" y2="350" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-ag-dist-3d-k)"/><line x1="240" y1="248" x2="410" y2="128" stroke="#D45432" stroke-width="3.2"/>
+       <circle cx="410" cy="128" r="6" fill="#D45432"/><text x="504" y="252" fill="#5E5C56" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><text x="240" y="62" fill="#5E5C56" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">z</text><text x="96" y="364" fill="#5E5C56" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="318" y="174" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">d</text>
+      </svg>

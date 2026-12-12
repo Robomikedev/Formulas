@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="dc-exp-e diagram">
+        <defs>
+          <pattern id="mHatch-dc-exp-e" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-dc-exp-e-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-dc-exp-e-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-dc-exp-e-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="82" y1="316" x2="518" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="260" y1="68" x2="260" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="512" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="272" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M110.4,305.7 L116.5,305.0 L122.6,304.3 L128.8,303.6 L134.9,302.8 L141.0,301.9 L147.1,301.0 L153.2,300.0 L159.4,299.0 L165.5,297.9 L171.6,296.7 L177.7,295.4 L183.8,294.1 L190.0,292.7 L196.1,291.1 L202.2,289.5 L208.3,287.8 L214.4,286.0 L220.6,284.0 L226.7,281.9 L232.8,279.7 L238.9,277.4 L245.0,274.9 L251.2,272.2 L257.3,269.3 L263.4,266.3 L269.5,263.1 L275.6,259.6 L281.8,255.9 L287.9,252.0 L294.0,247.9 L300.1,243.5 L306.2,238.7 L312.4,233.7 L318.5,228.4 L324.6,222.7 L330.7,216.6 L336.8,210.1 L343.0,203.2 L349.1,195.9 L355.2,188.1 L361.3,179.8 L367.4,170.9 L373.6,161.5 L379.7,151.5 L385.8,140.8 L391.9,129.4 L398.0,117.2 L404.2,104.3 L410.3,90.5 L416.4,75.9 " fill="none" stroke="#D45432" stroke-width="3" /><circle cx="260" cy="268" r="5.5" fill="#2B7A57"/><text x="170" y="124" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">y = e<tspan baseline-shift="super" font-size="72%">u</tspan> (slope = height)</text>
+      </svg>

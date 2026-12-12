@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-parabola-horiz diagram">
+        <defs>
+          <pattern id="mHatch-ag-parabola-horiz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-parabola-horiz-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-parabola-horiz-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-parabola-horiz-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="86" y1="204" x2="524" y2="204" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="210" y1="66" x2="210" y2="352" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="194" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="222" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><line x1="138" y1="74" x2="138" y2="340" stroke="#2B7A57" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M351.1,330.0 L341.9,325.8 L332.9,321.6 L324.3,317.4 L316.0,313.2 L308.0,309.0 L300.3,304.8 L292.9,300.6 L285.9,296.4 L279.1,292.2 L272.7,288.0 L266.6,283.8 L260.8,279.6 L255.3,275.4 L250.1,271.2 L245.3,267.0 L240.7,262.8 L236.5,258.6 L232.6,254.4 L229.0,250.2 L225.7,246.0 L222.7,241.8 L220.0,237.6 L217.7,233.4 L215.6,229.2 L213.9,225.0 L212.5,220.8 L211.4,216.6 L210.6,212.4 L210.2,208.2 L210.0,204.0 L210.2,199.8 L210.6,195.6 L211.4,191.4 L212.5,187.2 L213.9,183.0 L215.6,178.8 L217.7,174.6 L220.0,170.4 L222.7,166.2 L225.7,162.0 L229.0,157.8 L232.6,153.6 L236.5,149.4 L240.7,145.2 L245.3,141.0 L250.1,136.8 L255.3,132.6 L260.8,128.4 L266.6,124.2 L272.7,120.0 L279.1,115.8 L285.9,111.6 L292.9,107.4 L300.3,103.2 L308.0,99.0 L316.0,94.8 L324.3,90.6 L332.9,86.4 L341.9,82.2 L351.1,78.0 " fill="none" stroke="#D45432" stroke-width="2.8" /><circle cx="210" cy="204" r="5" fill="#181818"/><circle cx="282" cy="204" r="5.5" fill="#D45432"/><text x="138" y="362" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Directrix</text><text x="294" y="192" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Focus (a)</text><text x="300" y="384.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → opens right</tspan><tspan x="300" dy="16">− → opens left</tspan></text>
+      </svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-pt-to-plane diagram">
+        <defs>
+          <pattern id="mHatch-ag-pt-to-plane" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-pt-to-plane-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-pt-to-plane-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-pt-to-plane-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="104,284 424,284 496,198 176,198" fill="url(#mHatch-ag-pt-to-plane)" stroke="#181818" stroke-width="2.4"/><line x1="300" y1="106" x2="300" y2="236" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-ag-pt-to-plane-a)"/><circle cx="300" cy="106" r="6" fill="#D45432"/><text x="316" y="110" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P(x, y, z)</text><text x="318" y="178" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">D</text><text x="300" y="326" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Plane Ax + By + Cz + D<tspan baseline-shift="sub" font-size="72%">0</tspan> = 0</text>
+      </svg>

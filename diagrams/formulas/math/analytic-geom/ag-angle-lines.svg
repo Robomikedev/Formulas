@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-angle-lines diagram">
+        <defs>
+          <pattern id="mHatch-ag-angle-lines" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-angle-lines-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-angle-lines-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-angle-lines-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="116" y1="316" x2="484" y2="112" stroke="#181818" stroke-width="2.8"/>
+       <line x1="136" y1="132" x2="464" y2="306" stroke="#2B7A57" stroke-width="2.8"/>
+       <path d="M 382,168 A 88,88 0 0 1 384,262" fill="none" stroke="#D45432" stroke-width="2.8"/><text x="478" y="100" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="464" y="326" fill="#2B7A57" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="412" y="222" fill="#D45432" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text>
+      </svg>

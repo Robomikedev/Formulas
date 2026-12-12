@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="stat-binomial-dist diagram">
+        <defs>
+          <pattern id="mHatch-stat-binomial-dist" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-stat-binomial-dist-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-stat-binomial-dist-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-stat-binomial-dist-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="322" x2="526" y2="322" stroke="#181818" stroke-width="2.2"/><rect x="104" y="290.8" width="48" height="31.2" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="128" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=0</text><rect x="172" y="212.8" width="48" height="109.2" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="196" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=1</text><rect x="240" y="140.0" width="48" height="182.0" rx="6" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="264" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=2</text><rect x="308" y="186.8" width="48" height="135.2" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="332" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=3</text><rect x="376" y="270.0" width="48" height="52.0" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="400" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=4</text><rect x="444" y="311.6" width="48" height="10.4" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="468" y="344" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r=5</text><text x="300" y="86" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">n independent Success (p) / Failure (q) trials</text>
+      </svg>

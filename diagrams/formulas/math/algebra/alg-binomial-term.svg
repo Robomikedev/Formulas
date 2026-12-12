@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-binomial-term diagram">
+        <defs>
+          <pattern id="mHatch-alg-binomial-term" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-binomial-term-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-binomial-term-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-binomial-term-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="56.0" y="158.0" width="96.0" height="72.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="104" y="190" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">T<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="104" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r = 0</text><rect x="168.0" y="158.0" width="96.0" height="72.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="216" y="190" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">T<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="216" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r = 1</text><text x="292" y="198" fill="#5E5C56" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">···</text><rect x="322.0" y="158.0" width="126.0" height="72.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="385" y="190" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">T<tspan baseline-shift="sub" font-size="72%">r+1</tspan></text><text x="385" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">index r</text><rect x="464.0" y="158.0" width="86.0" height="72.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="507" y="190" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">T<tspan baseline-shift="sub" font-size="72%">n+1</tspan></text><text x="507" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r = n</text><text x="300" y="312" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">General (r + 1)th term uses index r = term − 1</text>
+      </svg>

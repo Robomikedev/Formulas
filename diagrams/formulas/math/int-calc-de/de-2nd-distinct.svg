@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="de-2nd-distinct diagram">
+        <defs>
+          <pattern id="mHatch-de-2nd-distinct" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-de-2nd-distinct-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-de-2nd-distinct-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-de-2nd-distinct-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="68" y1="316" x2="526" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="92" y1="76" x2="92" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="520" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="104" y="90" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M92.0,126.0 L100.1,137.4 L108.1,148.0 L116.2,158.1 L124.3,167.5 L132.3,176.4 L140.4,184.7 L148.4,192.6 L156.5,199.9 L164.6,206.9 L172.6,213.4 L180.7,219.5 L188.8,225.3 L196.8,230.7 L204.9,235.8 L213.0,240.6 L221.0,245.1 L229.1,249.3 L237.2,253.3 L245.2,257.1 L253.3,260.6 L261.3,263.9 L269.4,267.0 L277.5,269.9 L285.5,272.7 L293.6,275.3 L301.7,277.7 L309.7,280.0 L317.8,282.1 L325.9,284.2 L333.9,286.1 L342.0,287.9 L350.0,289.5 L358.1,291.1 L366.2,292.6 L374.2,294.0 L382.3,295.3 L390.4,296.6 L398.4,297.7 L406.5,298.8 L414.6,299.8 L422.6,300.8 L430.7,301.7 L438.8,302.6 L446.8,303.4 L454.9,304.1 L462.9,304.8 L471.0,305.5 L479.1,306.1 L487.1,306.7 L495.2,307.3 " fill="none" stroke="#2B7A57" stroke-width="3" /><text x="482" y="148" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Distinct real roots m<tspan baseline-shift="sub" font-size="72%">1</tspan> ≠ m<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+      </svg>

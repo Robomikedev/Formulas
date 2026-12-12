@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="polygon-diagonals diagram">
+        <defs>
+          <pattern id="mHatch-polygon-diagonals" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-polygon-diagonals-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-polygon-diagonals-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-polygon-diagonals-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="300.0,76.0 405.7,137.0 405.7,259.0 300.0,320.0 194.3,259.0 194.3,137.0" fill="#EDEAE2" stroke="#181818" stroke-width="2.5"/><line x1="300.0" y1="76.0" x2="405.7" y2="259.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="300.0" y1="76.0" x2="300.0" y2="320.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="300.0" y1="76.0" x2="194.3" y2="259.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="405.7" y1="137.0" x2="300.0" y2="320.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="405.7" y1="137.0" x2="194.3" y2="259.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="405.7" y1="137.0" x2="194.3" y2="137.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="405.7" y1="259.0" x2="194.3" y2="259.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="405.7" y1="259.0" x2="194.3" y2="137.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><line x1="300.0" y1="320.0" x2="194.3" y2="137.0" stroke="#D45432" stroke-opacity="0.55" stroke-width="1.8"/><text x="300" y="366" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Chords joining non-adjacent vertices of an n-gon</text>
+      </svg>

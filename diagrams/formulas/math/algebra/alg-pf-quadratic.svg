@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-pf-quadratic diagram">
+        <defs>
+          <pattern id="mHatch-alg-pf-quadratic" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-pf-quadratic-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-pf-quadratic-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-pf-quadratic-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="56.0" y="152.0" width="184.0" height="84.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="148" y="190" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">P(x) / (ax<tspan baseline-shift="super" font-size="72%">2</tspan>+bx+c)</text><text x="148" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Irreducible Quad</text><line x1="248" y1="194" x2="344" y2="194" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-alg-pf-quadratic-a)"/><text x="296" y="178" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">split</text><rect x="352.0" y="152.0" width="192.0" height="84.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="448" y="190" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">(Bx + C) / quad</text><text x="448" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Linear Numerator</text><text x="300" y="316" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Irreducible quadratic requires linear numerator Bx + C</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-vol-disk diagram">
+        <defs>
+          <pattern id="mHatch-ic-vol-disk" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ic-vol-disk-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ic-vol-disk-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ic-vol-disk-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="210" x2="524" y2="210" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="116" y1="66" x2="116" y2="356" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="200" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="128" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M116.0,170.4 L130.1,167.8 L144.2,165.2 L158.3,162.5 L172.3,159.9 L186.4,157.3 L200.5,154.7 L214.6,152.0 L228.7,149.4 L242.8,146.8 L256.8,144.2 L270.9,141.6 L285.0,138.9 L299.1,136.3 L313.2,133.7 L327.3,131.1 L341.3,128.5 L355.4,125.8 L369.5,123.2 L383.6,120.6 L397.7,118.0 L411.8,115.3 L425.8,112.7 L439.9,110.1 L454.0,107.5 " fill="none" stroke="#D45432" stroke-width="2.8" /><ellipse cx="311" cy="210" rx="16" ry="75.9" fill="url(#mHatch-ic-vol-disk)" stroke="#D45432" stroke-width="2.4"/><text x="339" y="152" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Solid Disk (r)</text><text x="300" y="374.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">No hollow gap</tspan><tspan x="300" dy="16">thickness dh perpendicular to axis</tspan></text>
+      </svg>

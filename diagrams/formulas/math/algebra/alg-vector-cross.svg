@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-vector-cross diagram">
+        <defs>
+          <pattern id="mHatch-alg-vector-cross" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-vector-cross-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-vector-cross-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-vector-cross-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="154,296 364,296 448,214 238,214" fill="url(#mHatch-alg-vector-cross)" stroke="#5E5C56" stroke-width="1.6"/><line x1="154" y1="296" x2="360" y2="296" stroke="#181818" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-k)"/><line x1="154" y1="296" x2="236" y2="216" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-s)"/><line x1="154" y1="296" x2="154" y2="98" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-alg-vector-cross-a)"/><polyline points="154,278 172,278 172,296" fill="none" stroke="#181818" stroke-width="1.8"/><text x="264" y="322" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="182" y="244" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><text x="170" y="114" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Normal (A × B)</text>
+      </svg>

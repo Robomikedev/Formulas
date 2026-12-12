@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-coord-area diagram">
+        <defs>
+          <pattern id="mHatch-ag-coord-area" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-coord-area-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-coord-area-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-coord-area-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="332" x2="524" y2="332" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="68" x2="104" y2="358" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="322" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="116" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><polygon points="178,284 442,256 296,104" fill="url(#mHatch-ag-coord-area)" stroke="#D45432" stroke-width="2.6" stroke-linejoin="round"/>
+       <circle cx="178" cy="284" r="5.5" fill="#181818"/><circle cx="442" cy="256" r="5.5" fill="#181818"/><circle cx="296" cy="104" r="5.5" fill="#181818"/><text x="178" y="310" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">P<tspan baseline-shift="sub" font-size="72%">1</tspan>(x<tspan baseline-shift="sub" font-size="72%">1</tspan>, y<tspan baseline-shift="sub" font-size="72%">1</tspan>)</text><text x="452" y="278" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">P<tspan baseline-shift="sub" font-size="72%">2</tspan>(x<tspan baseline-shift="sub" font-size="72%">2</tspan>, y<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text><text x="296" y="86" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">P<tspan baseline-shift="sub" font-size="72%">3</tspan>(x<tspan baseline-shift="sub" font-size="72%">3</tspan>, y<tspan baseline-shift="sub" font-size="72%">3</tspan>)</text><text x="306" y="224" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Area A</text>
+      </svg>

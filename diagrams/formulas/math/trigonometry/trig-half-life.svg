@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="trig-half-life diagram">
+        <defs>
+          <pattern id="mHatch-trig-half-life" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-trig-half-life-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-trig-half-life-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-trig-half-life-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="324" x2="524" y2="324" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="72" x2="104" y2="350" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="314" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t</text><text x="116" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">x</text><path d="M104.0,114.0 L110.3,123.7 L116.6,133.0 L122.9,141.8 L129.1,150.2 L135.4,158.3 L141.7,165.9 L148.0,173.3 L154.3,180.2 L160.6,186.9 L166.9,193.2 L173.2,199.3 L179.4,205.0 L185.7,210.6 L192.0,215.8 L198.3,220.8 L204.6,225.6 L210.9,230.1 L217.2,234.5 L223.4,238.6 L229.7,242.6 L236.0,246.3 L242.3,249.9 L248.6,253.4 L254.9,256.6 L261.2,259.7 L267.5,262.7 L273.7,265.5 L280.0,268.2 L286.3,270.8 L292.6,273.3 L298.9,275.6 L305.2,277.9 L311.5,280.0 L317.7,282.0 L324.0,284.0 L330.3,285.8 L336.6,287.6 L342.9,289.3 L349.2,290.9 L355.5,292.4 L361.8,293.9 L368.0,295.3 L374.3,296.6 L380.6,297.9 L386.9,299.1 L393.2,300.2 L399.5,301.3 L405.8,302.4 L412.0,303.4 L418.3,304.3 L424.6,305.2 L430.9,306.1 L437.2,306.9 L443.5,307.7 L449.8,308.5 L456.1,309.2 L462.3,309.9 L468.6,310.5 L474.9,311.2 L481.2,311.8 " fill="none" stroke="#D45432" stroke-width="2.8" /><line x1="104" y1="219" x2="196" y2="219" stroke="#2B7A57" stroke-width="2" stroke-dasharray="5 4"/>
+         <line x1="196" y1="219" x2="196" y2="324" stroke="#2B7A57" stroke-width="2" stroke-dasharray="5 4"/>
+         <circle cx="196" cy="219" r="6" fill="#2B7A57"/><text x="94" y="118" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x<tspan baseline-shift="sub" font-size="72%">0</tspan></text><text x="94" y="223" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x<tspan baseline-shift="sub" font-size="72%">0</tspan>/2</text><text x="196" y="348" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">t<tspan baseline-shift="sub" font-size="72%">1</tspan>/<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+      </svg>

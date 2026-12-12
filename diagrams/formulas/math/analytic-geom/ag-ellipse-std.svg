@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-ellipse-std diagram">
+        <defs>
+          <pattern id="mHatch-ag-ellipse-std" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-ellipse-std-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-ellipse-std-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-ellipse-std-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="72" y1="204" x2="528" y2="204" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="300" y1="66" x2="300" y2="350" stroke="#5E5C56" stroke-width="1.6"/><text x="522" y="194" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="312" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><ellipse cx="300" cy="204" rx="164" ry="102" fill="url(#mHatch-ag-ellipse-std)" stroke="#181818" stroke-width="2.5"/>
+       <line x1="300" y1="204" x2="464" y2="204" stroke="#D45432" stroke-width="3"/>
+       <line x1="300" y1="204" x2="300" y2="102" stroke="#2B7A57" stroke-width="3"/><text x="382" y="228" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><text x="284" y="154" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="300" y="376" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Center (h, k) · Semi-axes a &gt; b</text>
+      </svg>

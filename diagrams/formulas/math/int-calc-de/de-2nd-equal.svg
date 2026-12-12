@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="de-2nd-equal diagram">
+        <defs>
+          <pattern id="mHatch-de-2nd-equal" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-de-2nd-equal-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-de-2nd-equal-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-de-2nd-equal-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="68" y1="316" x2="526" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="92" y1="76" x2="92" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="520" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="104" y="90" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M92.0,240.0 L98.7,227.8 L105.4,217.9 L112.2,210.0 L118.9,203.9 L125.6,199.3 L132.3,196.1 L139.0,194.0 L145.8,193.0 L152.5,192.8 L159.2,193.4 L165.9,194.6 L172.6,196.3 L179.4,198.5 L186.1,201.0 L192.8,203.9 L199.5,206.9 L206.2,210.2 L213.0,213.6 L219.7,217.1 L226.4,220.6 L233.1,224.2 L239.8,227.8 L246.6,231.4 L253.3,234.9 L260.0,238.4 L266.7,241.9 L273.4,245.2 L280.2,248.5 L286.9,251.7 L293.6,254.8 L300.3,257.8 L307.0,260.7 L313.8,263.5 L320.5,266.2 L327.2,268.8 L333.9,271.3 L340.6,273.6 L347.4,275.9 L354.1,278.1 L360.8,280.2 L367.5,282.1 L374.2,284.0 L381.0,285.8 L387.7,287.5 L394.4,289.1 L401.1,290.7 L407.8,292.1 L414.6,293.5 L421.3,294.8 L428.0,296.1 L434.7,297.3 L441.4,298.4 L448.2,299.4 L454.9,300.4 L461.6,301.4 L468.3,302.3 L475.0,303.1 L481.8,303.9 L488.5,304.6 L495.2,305.3 " fill="none" stroke="#B87B14" stroke-width="3" /><text x="482" y="148" fill="#B87B14" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Repeated root m (critical damping)</text>
+      </svg>

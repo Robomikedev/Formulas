@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-vector-dot diagram">
+        <defs>
+          <pattern id="mHatch-alg-vector-dot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-vector-dot-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-vector-dot-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-vector-dot-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="120" y1="286" x2="466" y2="286" stroke="#181818" stroke-width="3"  marker-end="url(#mArr-alg-vector-dot-k)"/><line x1="120" y1="286" x2="362" y2="118" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-alg-vector-dot-a)"/><line x1="362" y1="118" x2="362" y2="286" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 5"/>
+       <line x1="120" y1="286" x2="362" y2="286" stroke="#2B7A57" stroke-width="4"/>
+       <path d="M 196,286 A 76,76 0 0 0 182,243" fill="none" stroke="#B87B14" stroke-width="2.4"/><text x="224" y="186" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="450" y="314" fill="#181818" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><text x="212" y="266" fill="#B87B14" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="241" y="314" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">projection along B</text>
+      </svg>

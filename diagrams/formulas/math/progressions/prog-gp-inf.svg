@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="prog-gp-inf diagram">
+        <defs>
+          <pattern id="mHatch-prog-gp-inf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-prog-gp-inf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-prog-gp-inf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-prog-gp-inf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="96" y="148" width="210" height="106" fill="rgba(212,84,50,0.12)" stroke="#181818" stroke-width="1.8"/><text x="201" y="206" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><rect x="306" y="148" width="105" height="106" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="1.8"/><text x="358.5" y="206" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">ar<tspan baseline-shift="super" font-size="72%">1</tspan></text><rect x="411" y="148" width="52" height="106" fill="rgba(212,84,50,0.12)" stroke="#181818" stroke-width="1.8"/><text x="437" y="206" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">ar<tspan baseline-shift="super" font-size="72%">2</tspan></text><rect x="463" y="148" width="26" height="106" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="1.8"/><rect x="489" y="148" width="13" height="106" fill="rgba(212,84,50,0.12)" stroke="#181818" stroke-width="1.8"/><text x="300" y="114" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Shrinking geometric segments (|r| &lt; 1)</text><text x="300" y="304" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Converges to finite sum S∞</text>
+      </svg>

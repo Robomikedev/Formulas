@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-slope diagram">
+        <defs>
+          <pattern id="mHatch-ag-slope" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-slope-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-slope-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-slope-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="70" y1="336" x2="526" y2="336" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="96" y1="68" x2="96" y2="360" stroke="#5E5C56" stroke-width="1.6"/><text x="520" y="326" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="108" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><line x1="156" y1="288" x2="452" y2="112" stroke="#181818" stroke-width="2.8"/>
+       <polyline points="204,260 396,260 396,146" fill="none" stroke="#D45432" stroke-width="2.6"/><text x="300" y="282" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">run = x<tspan baseline-shift="sub" font-size="72%">2</tspan> − x<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="410" y="206" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">rise = y<tspan baseline-shift="sub" font-size="72%">2</tspan> − y<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+      </svg>

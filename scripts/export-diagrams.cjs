@@ -38,6 +38,19 @@ function finalizeStandaloneSvg(rawSvg, id) {
   // Decode HTML entities so standalone XML SVG opens cleanly in Inkscape/Figma/Krita
   out = decodeHtmlEntitiesToXml(out);
 
+  // Escape any bare '&' not part of a valid XML/numeric entity
+  out = out.replace(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/g, '&amp;');
+
+  // Escape bare '<' and '>' inside <text>...</text> text nodes while keeping <tspan>/<title> tags intact
+  const sanitizeXmlTextNodes = (svgStr) => svgStr.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/gi, (m, attrs, body) => {
+    const cleanBody = body
+      .split(/(<\/?(?:tspan|title)\b[^>]*>)/gi)
+      .map((part, idx) => (idx % 2 === 1 ? part : part.replace(/</g, '&lt;').replace(/>/g, '&gt;')))
+      .join('');
+    return `<text${attrs}>${cleanBody}</text>`;
+  });
+  out = sanitizeXmlTextNodes(out);
+
   // Strip Tailwind utility classes and ensure xmlns="http://www.w3.org/2000/svg"
   out = out.replace(/<svg\b([^>]*)>/i, (full, attrs) => {
     let a = attrs.replace(/\s+class="[^"]*"/gi, '');

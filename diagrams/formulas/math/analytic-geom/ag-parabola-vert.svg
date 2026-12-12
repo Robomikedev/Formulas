@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-parabola-vert diagram">
+        <defs>
+          <pattern id="mHatch-ag-parabola-vert" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-parabola-vert-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-parabola-vert-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-parabola-vert-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="86" y1="282" x2="514" y2="282" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="300" y1="68" x2="300" y2="352" stroke="#5E5C56" stroke-width="1.6"/><text x="508" y="272" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="312" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><line x1="106" y1="325.2" x2="494" y2="325.2" stroke="#2B7A57" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M106.8,149.7 L113.7,159.0 L120.6,167.9 L127.5,176.5 L134.4,184.8 L141.3,192.7 L148.2,200.3 L155.1,207.6 L162.0,214.5 L168.9,221.1 L175.8,227.3 L182.7,233.2 L189.6,238.8 L196.5,244.0 L203.4,248.9 L210.3,253.5 L217.2,257.7 L224.1,261.6 L231.0,265.1 L237.9,268.3 L244.8,271.2 L251.7,273.7 L258.6,275.9 L265.5,277.8 L272.4,279.3 L279.3,280.5 L286.2,281.3 L293.1,281.8 L300.0,282.0 L306.9,281.8 L313.8,281.3 L320.7,280.5 L327.6,279.3 L334.5,277.8 L341.4,275.9 L348.3,273.7 L355.2,271.2 L362.1,268.3 L369.0,265.1 L375.9,261.6 L382.8,257.7 L389.7,253.5 L396.6,248.9 L403.5,244.0 L410.4,238.8 L417.3,233.2 L424.2,227.3 L431.1,221.1 L438.0,214.5 L444.9,207.6 L451.8,200.3 L458.7,192.7 L465.6,184.8 L472.5,176.5 L479.4,167.9 L486.3,159.0 L493.2,149.7 " fill="none" stroke="#D45432" stroke-width="2.8" /><circle cx="300" cy="238.8" r="5.5" fill="#D45432"/><circle cx="300" cy="282" r="5" fill="#181818"/><text x="314" y="242.8" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Focus (a)</text><text x="490" y="343.2" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Directrix</text><text x="300" y="378.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → opens upward</tspan><tspan x="300" dy="16">− → opens downward</tspan></text>
+      </svg>

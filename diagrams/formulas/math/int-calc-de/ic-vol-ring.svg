@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-vol-ring diagram">
+        <defs>
+          <pattern id="mHatch-ic-vol-ring" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ic-vol-ring-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ic-vol-ring-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ic-vol-ring-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="210" x2="524" y2="210" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="116" y1="66" x2="116" y2="356" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="200" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="128" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M116.0,166.0 L130.1,163.4 L144.2,160.8 L158.3,158.1 L172.3,155.5 L186.4,152.9 L200.5,150.3 L214.6,147.6 L228.7,145.0 L242.8,142.4 L256.8,139.8 L270.9,137.2 L285.0,134.5 L299.1,131.9 L313.2,129.3 L327.3,126.7 L341.3,124.1 L355.4,121.4 L369.5,118.8 L383.6,116.2 L397.7,113.6 L411.8,110.9 L425.8,108.3 L439.9,105.7 L454.0,103.1 " fill="none" stroke="#2B7A57" stroke-width="2.6" /><path d="M116.0,210.0 L125.4,209.9 L134.8,209.7 L144.2,209.3 L153.6,208.7 L162.9,208.0 L172.3,207.1 L181.7,206.1 L191.1,204.9 L200.5,203.5 L209.9,202.0 L219.3,200.3 L228.7,198.4 L238.1,196.4 L247.4,194.3 L256.8,191.9 L266.2,189.4 L275.6,186.8 L285.0,184.0 L294.4,181.0 L303.8,177.9 L313.2,174.6 L322.6,171.1 L331.9,167.5 L341.3,163.7 L350.7,159.8 L360.1,155.7 L369.5,151.4 L378.9,147.0 L388.3,142.4 L397.7,137.7 L407.1,132.8 L416.4,127.7 L425.8,122.5 L435.2,117.1 L444.6,111.6 L454.0,105.9 " fill="none" stroke="#D45432" stroke-width="2.6" /><ellipse cx="311" cy="210" rx="16" ry="80.3" fill="url(#mHatch-ic-vol-ring)" stroke="#181818" stroke-width="2"/>
+         <ellipse cx="311" cy="210" rx="9" ry="34.6" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/><text x="339" y="108" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Outer r<tspan baseline-shift="sub" font-size="72%">o</tspan></text><text x="333" y="186" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Inner r<tspan baseline-shift="sub" font-size="72%">i</tspan></text>
+      </svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="trig-angles diagram">
+        <defs>
+          <pattern id="mHatch-trig-angles" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-trig-angles-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-trig-angles-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-trig-angles-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="204" r="114" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+         <line x1="186" y1="204" x2="414" y2="204" stroke="#5E5C56" stroke-dasharray="5 4"/>
+         <line x1="300" y1="90" x2="300" y2="318" stroke="#5E5C56" stroke-dasharray="5 4"/>
+         <path d="M 414,204 A 114,114 0 0 0 300,90" fill="none" stroke="#D45432" stroke-width="4.5"/><text x="430" y="209" fill="#181818" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">0°</text><text x="300" y="67.5" data-lines="2" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">90°</tspan><tspan x="300" dy="17">100 grad</tspan></text><text x="170" y="209" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">180°</text><text x="300" y="342" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">270°</text>
+      </svg>

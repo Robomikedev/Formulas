@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="dc-tangent-line diagram">
+        <defs>
+          <pattern id="mHatch-dc-tangent-line" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-dc-tangent-line-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-dc-tangent-line-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-dc-tangent-line-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="76" y1="318" x2="524" y2="318" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="112" y1="68" x2="112" y2="352" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="308" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="124" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M130.4,293.5 L137.9,293.0 L145.5,292.3 L153.0,291.4 L160.5,290.3 L168.0,289.1 L175.6,287.7 L183.1,286.1 L190.6,284.4 L198.1,282.4 L205.7,280.3 L213.2,278.0 L220.7,275.6 L228.3,272.9 L235.8,270.1 L243.3,267.1 L250.8,263.9 L258.4,260.6 L265.9,257.1 L273.4,253.4 L280.9,249.5 L288.5,245.4 L296.0,241.2 L303.5,236.8 L311.1,232.2 L318.6,227.4 L326.1,222.5 L333.6,217.4 L341.2,212.1 L348.7,206.6 L356.2,201.0 L363.7,195.2 L371.3,189.2 L378.8,183.0 L386.3,176.6 L393.9,170.1 L401.4,163.4 L408.9,156.5 L416.4,149.5 L424.0,142.2 L431.5,134.8 L439.0,127.2 L446.5,119.5 L454.1,111.5 L461.6,103.4 " fill="none" stroke="#181818" stroke-width="2.8" /><line x1="176" y1="312" x2="438" y2="122" stroke="#D45432" stroke-width="3"/>
+         <circle cx="314.4" cy="230.1" r="6" fill="#D45432"/><text x="442" y="174" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Tangent (m)</text><text x="276" y="224" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">(h, k)</text>
+      </svg>

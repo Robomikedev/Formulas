@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-matrix-cofactor diagram">
+        <defs>
+          <pattern id="mHatch-alg-matrix-cofactor" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-matrix-cofactor-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-matrix-cofactor-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-matrix-cofactor-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="196" y="96" width="208" height="208" rx="12" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/><text x="238" y="148" fill="#2B7A57" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><text x="300" y="148" fill="#D45432" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">−</text><text x="362" y="148" fill="#2B7A57" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><text x="238" y="210" fill="#D45432" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">−</text><text x="300" y="210" fill="#2B7A57" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><text x="362" y="210" fill="#D45432" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">−</text><text x="238" y="272" fill="#2B7A57" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><text x="300" y="272" fill="#D45432" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">−</text><text x="362" y="272" fill="#2B7A57" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><text x="300" y="348" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Checkerboard sign (−1)<tspan baseline-shift="super" font-size="72%">i+j</tspan> applied to minor M<tspan baseline-shift="sub" font-size="72%">ij</tspan></text>
+      </svg>

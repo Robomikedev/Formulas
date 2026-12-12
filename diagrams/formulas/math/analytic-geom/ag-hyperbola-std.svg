@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-hyperbola-std diagram">
+        <defs>
+          <pattern id="mHatch-ag-hyperbola-std" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-hyperbola-std-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-hyperbola-std-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-hyperbola-std-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="76" y1="204" x2="524" y2="204" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="300" y1="66" x2="300" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="194" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="312" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M448.4,308.7 L440.0,301.3 L432.1,294.2 L424.9,287.5 L418.2,281.2 L411.9,275.2 L406.2,269.6 L401.0,264.2 L396.1,259.1 L391.7,254.2 L387.7,249.6 L384.1,245.1 L380.9,240.8 L378.0,236.7 L375.4,232.7 L373.1,228.9 L371.2,225.1 L369.6,221.4 L368.3,217.9 L367.3,214.3 L366.6,210.9 L366.1,207.4 L366.0,204.0 L366.1,200.6 L366.6,197.1 L367.3,193.7 L368.3,190.1 L369.6,186.6 L371.2,182.9 L373.1,179.1 L375.4,175.3 L378.0,171.3 L380.9,167.2 L384.1,162.9 L387.7,158.4 L391.7,153.8 L396.1,148.9 L401.0,143.8 L406.2,138.4 L411.9,132.8 L418.2,126.8 L424.9,120.5 L432.1,113.8 L440.0,106.7 L448.4,99.3 " fill="none" stroke="#D45432" stroke-width="2.8" /><path d="M151.6,308.7 L160.0,301.3 L167.9,294.2 L175.1,287.5 L181.8,281.2 L188.1,275.2 L193.8,269.6 L199.0,264.2 L203.9,259.1 L208.3,254.2 L212.3,249.6 L215.9,245.1 L219.1,240.8 L222.0,236.7 L224.6,232.7 L226.9,228.9 L228.8,225.1 L230.4,221.4 L231.7,217.9 L232.7,214.3 L233.4,210.9 L233.9,207.4 L234.0,204.0 L233.9,200.6 L233.4,197.1 L232.7,193.7 L231.7,190.1 L230.4,186.6 L228.8,182.9 L226.9,179.1 L224.6,175.3 L222.0,171.3 L219.1,167.2 L215.9,162.9 L212.3,158.4 L208.3,153.8 L203.9,148.9 L199.0,143.8 L193.8,138.4 L188.1,132.8 L181.8,126.8 L175.1,120.5 L167.9,113.8 L160.0,106.7 L151.6,99.3 " fill="none" stroke="#D45432" stroke-width="2.8" /><line x1="234" y1="204" x2="366" y2="204" stroke="#2B7A57" stroke-width="3"/>
+         <circle cx="366" cy="204" r="5" fill="#2B7A57"/><text x="349" y="268" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vertex (a)</text>
+      </svg>

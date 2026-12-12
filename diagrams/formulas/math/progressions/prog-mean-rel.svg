@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="prog-mean-rel diagram">
+        <defs>
+          <pattern id="mHatch-prog-mean-rel" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-prog-mean-rel-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-prog-mean-rel-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-prog-mean-rel-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="88" y1="210" x2="512" y2="210" stroke="#181818" stroke-width="2.4"/>
+       <circle cx="116" cy="210" r="6" fill="#181818"/><circle cx="484" cy="210" r="6" fill="#181818"/>
+       <circle cx="222" cy="210" r="7" fill="#B87B14"/><circle cx="268" cy="210" r="7" fill="#2B7A57"/><circle cx="300" cy="210" r="7" fill="#D45432"/><text x="116" y="240" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><text x="484" y="240" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="210" y="180" fill="#B87B14" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">HM</text><text x="268" y="246" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">GM</text><text x="314" y="180" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">AM</text><text x="300" y="336" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">HM &lt; GM &lt; AM for positive a ≠ b</text>
+      </svg>

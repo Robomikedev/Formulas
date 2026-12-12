@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="prog-ap-term diagram">
+        <defs>
+          <pattern id="mHatch-prog-ap-term" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-prog-ap-term-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-prog-ap-term-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-prog-ap-term-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="76" y1="322" x2="524" y2="322" stroke="#181818" stroke-width="2.2"/><rect x="110" y="268" width="54" height="54" rx="6" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="137" y="344" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><text x="180" y="258" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+d</text><rect x="196" y="226" width="54" height="96" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="223" y="344" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a2</text><text x="266" y="216" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+d</text><rect x="282" y="184" width="54" height="138" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="309" y="344" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a3</text><text x="352" y="174" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+d</text><rect x="368" y="142" width="54" height="180" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="395" y="344" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a4</text><text x="438" y="132" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+d</text><rect x="454" y="100" width="54" height="222" rx="6" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="481" y="344" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">L</text><text x="300" y="82" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">nth term L reached after (n − 1) steps of +d</text>
+      </svg>

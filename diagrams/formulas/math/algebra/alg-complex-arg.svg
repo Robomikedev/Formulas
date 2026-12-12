@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-complex-arg diagram">
+        <defs>
+          <pattern id="mHatch-alg-complex-arg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-complex-arg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-complex-arg-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-complex-arg-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="86" y1="312" x2="514" y2="312" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="148" y1="72" x2="148" y2="354" stroke="#5E5C56" stroke-width="1.6"/><text x="508" y="302" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Re</text><text x="160" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Im</text><line x1="148" y1="312" x2="412" y2="128" stroke="#181818" stroke-width="2.4"/>
+       <line x1="412" y1="128" x2="412" y2="312" stroke="#2B7A57" stroke-width="2.2" stroke-dasharray="5 4"/>
+       <path d="M 232,312 A 84,84 0 0 0 216,264" fill="none" stroke="#D45432" stroke-width="3.2"/>
+       <circle cx="412" cy="128" r="5.5" fill="#D45432"/><text x="250" y="294" fill="#D45432" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="280" y="338" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><text x="432" y="226" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="300" y="380" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Argument angle θ measured from +Re axis</text>
+      </svg>

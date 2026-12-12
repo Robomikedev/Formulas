@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-dist-2d diagram">
+        <defs>
+          <pattern id="mHatch-ag-dist-2d" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-dist-2d-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-dist-2d-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-dist-2d-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="70" y1="336" x2="526" y2="336" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="96" y1="68" x2="96" y2="360" stroke="#5E5C56" stroke-width="1.6"/><text x="520" y="326" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="108" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><line x1="176" y1="276" x2="432" y2="124" stroke="#D45432" stroke-width="3.2"/>
+       <line x1="176" y1="276" x2="432" y2="276" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 5"/>
+       <line x1="432" y1="276" x2="432" y2="124" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 5"/>
+       <circle cx="176" cy="276" r="5.5" fill="#181818"/><circle cx="432" cy="124" r="5.5" fill="#181818"/><text x="276" y="178" fill="#D45432" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Distance D</text><text x="304" y="298" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">x<tspan baseline-shift="sub" font-size="72%">2</tspan> − x<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="446" y="204" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y<tspan baseline-shift="sub" font-size="72%">2</tspan> − y<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="stat-prob-comp diagram">
+        <defs>
+          <pattern id="mHatch-stat-prob-comp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-stat-prob-comp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-stat-prob-comp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-stat-prob-comp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="86" y="102" width="428" height="200" rx="12" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+       <circle cx="236" cy="202" r="76" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/><text x="236" y="208" fill="#D45432" font-size="16" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Event E</text><text x="416" y="208" fill="#181818" font-size="16" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">not E</text><text x="300" y="354" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Sample Space Total Probability = 1.0</text>
+      </svg>

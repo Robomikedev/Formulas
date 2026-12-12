@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="stat-perm-circle diagram">
+        <defs>
+          <pattern id="mHatch-stat-perm-circle" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-stat-perm-circle-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-stat-perm-circle-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-stat-perm-circle-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="196" r="88" fill="none" stroke="#181818" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="300.0" cy="108.0" r="14" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2"/><circle cx="383.7" cy="168.8" r="14" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><circle cx="351.7" cy="267.2" r="14" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><circle cx="248.3" cy="267.2" r="14" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><circle cx="216.3" cy="168.8" r="14" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><text x="300" y="113" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text><text x="300" y="348" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Fix 1 anchor seat, permute remaining (n − 1)</text>
+      </svg>

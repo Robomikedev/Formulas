@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-rate-dist diagram">
+        <defs>
+          <pattern id="mHatch-alg-rate-dist" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-rate-dist-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-rate-dist-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-rate-dist-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="92" y1="210" x2="508" y2="210" stroke="#181818" stroke-width="2.8"/>
+       <circle cx="92" cy="210" r="6" fill="#181818"/>
+       <circle cx="508" cy="210" r="6" fill="#D45432"/><line x1="92" y1="162" x2="502" y2="162" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-alg-rate-dist-a)"/><text x="300" y="144" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Constant Velocity v over Time t</text><text x="300" y="248" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Distance S</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-var-inverse diagram">
+        <defs>
+          <pattern id="mHatch-alg-var-inverse" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-alg-var-inverse-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-alg-var-inverse-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-alg-var-inverse-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="82" y1="316" x2="514" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="112" y1="72" x2="112" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="508" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">y</text><text x="124" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">x</text><path d="M160.4,100.0 L167.0,125.9 L173.6,146.3 L180.2,162.7 L186.8,176.2 L193.4,187.6 L200.0,197.2 L206.6,205.5 L213.2,212.7 L219.8,219.0 L226.4,224.6 L233.0,229.6 L239.6,234.1 L246.2,238.1 L252.8,241.8 L259.4,245.1 L266.0,248.1 L272.6,250.9 L279.2,253.5 L285.8,255.8 L292.4,258.0 L299.0,260.1 L305.6,262.0 L312.2,263.8 L318.8,265.4 L325.4,267.0 L332.0,268.5 L338.6,269.9 L345.2,271.2 L351.8,272.4 L358.4,273.6 L365.0,274.7 L371.6,275.7 L378.2,276.7 L384.8,277.7 L391.4,278.6 L398.0,279.4 L404.6,280.3 L411.2,281.1 L417.8,281.8 L424.4,282.5 L431.0,283.2 L437.6,283.9 L444.2,284.5 L450.8,285.1 L457.4,285.7 L464.0,286.3 L470.6,286.8 L477.2,287.4 L483.8,287.9 L490.4,288.4 " fill="none" stroke="#D45432" stroke-width="3" /><text x="444" y="248" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Hyperbola (xy = k)</text><text x="300" y="374" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Inverse Variation → larger y yields smaller x</text>
+      </svg>

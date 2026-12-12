@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-area-vert diagram">
+        <defs>
+          <pattern id="mHatch-ic-area-vert" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ic-area-vert-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ic-area-vert-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ic-area-vert-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="316" x2="524" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="68" x2="104" y2="350" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="116" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M160.0,169.7 L167.6,165.8 L175.3,162.0 L182.9,158.5 L190.5,155.1 L198.2,151.9 L205.8,148.9 L213.5,146.1 L221.1,143.5 L228.7,141.0 L236.4,138.7 L244.0,136.6 L251.6,134.7 L259.3,133.0 L266.9,131.4 L274.5,130.1 L282.2,128.9 L289.8,127.9 L297.5,127.1 L305.1,126.4 L312.7,126.0 L320.4,125.7 L328.0,125.6 L335.6,125.7 L343.3,126.0 L350.9,126.4 L358.5,127.1 L366.2,127.9 L373.8,128.9 L381.5,130.1 L389.1,131.4 L396.7,133.0 L404.4,134.7 L412.0,136.6 L419.6,138.7 L427.3,141.0 L434.9,143.5 L442.5,146.1 L450.2,148.9 L457.8,151.9 L465.5,155.1 L473.1,158.5 L480.7,162.0 L488.4,165.8 L496.0,169.7 " fill="none" stroke="#2B7A57" stroke-width="2.7" /><path d="M160.0,247.1 L167.6,250.3 L175.3,253.2 L182.9,256.1 L190.5,258.8 L198.2,261.3 L205.8,263.7 L213.5,266.0 L221.1,268.1 L228.7,270.1 L236.4,271.9 L244.0,273.6 L251.6,275.1 L259.3,276.5 L266.9,277.7 L274.5,278.8 L282.2,279.8 L289.8,280.6 L297.5,281.2 L305.1,281.7 L312.7,282.1 L320.4,282.3 L328.0,282.4 L335.6,282.3 L343.3,282.1 L350.9,281.7 L358.5,281.2 L366.2,280.6 L373.8,279.8 L381.5,278.8 L389.1,277.7 L396.7,276.5 L404.4,275.1 L412.0,273.6 L419.6,271.9 L427.3,270.1 L434.9,268.1 L442.5,266.0 L450.2,263.7 L457.8,261.3 L465.5,258.8 L473.1,256.1 L480.7,253.2 L488.4,250.3 L496.0,247.1 " fill="none" stroke="#D45432" stroke-width="2.7" /><rect x="344.8" y="126.0" width="22" height="156.0" fill="url(#mHatch-ic-area-vert)" stroke="#181818" stroke-width="2"/><text x="451.2" y="135.31600000000003" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">y<tspan baseline-shift="sub" font-size="72%">top</tspan></text><text x="451.2" y="285.42719999999997" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">y<tspan baseline-shift="sub" font-size="72%">bot</tspan></text><text x="355.79999999999995" y="340" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">dx</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-dir-cosine diagram">
+        <defs>
+          <pattern id="mHatch-ag-dir-cosine" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-dir-cosine-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-dir-cosine-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-dir-cosine-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="240" y1="248" x2="492" y2="248" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-ag-dir-cosine-k)"/><line x1="240" y1="248" x2="240" y2="74" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-ag-dir-cosine-k)"/><line x1="240" y1="248" x2="108" y2="350" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-ag-dir-cosine-a)"/><line x1="240" y1="248" x2="410" y2="128" stroke="#2B7A57" stroke-width="3"/>
+       <path d="M 192,285 A 62,62 0 0 0 288,214" fill="none" stroke="#D45432" stroke-width="2.4"/><text x="96" y="364" fill="#D45432" font-size="15" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="262" y="274" fill="#D45432" font-size="17" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ_x</text><text x="334" y="168" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">V</text>
+      </svg>
