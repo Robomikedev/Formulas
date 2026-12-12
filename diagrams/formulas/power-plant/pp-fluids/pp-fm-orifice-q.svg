@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fm-orifice-q diagram">
+        <defs>
+          <pattern id="mHatch-pp-fm-orifice-q" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fm-orifice-q-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fm-orifice-q-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fm-orifice-q-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="95" y="105" width="110" height="225" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4"/><path d="M205.0,225.0 L210.2,225.1 L215.4,225.2 L220.6,225.5 L225.8,225.9 L231.0,226.3 L236.2,226.9 L241.4,227.6 L246.6,228.4 L251.8,229.4 L257.0,230.4 L262.2,231.5 L267.4,232.7 L272.6,234.1 L277.8,235.5 L283.0,237.1 L288.2,238.8 L293.4,240.5 L298.6,242.4 L303.8,244.4 L309.0,246.5 L314.2,248.7 L319.4,251.0 L324.6,253.4 L329.8,256.0 L335.0,258.6 L340.2,261.3 L345.4,264.2 L350.6,267.1 L355.8,270.2 L361.0,273.4 L366.2,276.7 L371.4,280.1 L376.6,283.5 L381.8,287.1 L387.0,290.9 L392.2,294.7 L397.4,298.6 L402.6,302.6 L407.8,306.8 L413.0,311.0 L418.2,315.4 L423.4,319.8 L428.6,324.4 L433.8,329.1 L439.0,333.9 " fill="none" stroke="#D45432" stroke-width="3" /><text x="150" y="170" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Head h</text><rect x="307.0" y="120.0" width="156" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="385" y="139.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Jet: v = C<tspan baseline-shift="sub" font-size="72%">v</tspan> √(2gh)</text><rect x="279.0" y="170.0" width="212" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="385" y="189.5" fill="#2B7A57" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Weirs: h<tspan baseline-shift="super" font-size="72%">3/2</tspan> rect · h<tspan baseline-shift="super" font-size="72%">5/2</tspan> V</text>
+      </svg>

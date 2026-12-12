@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-th-isentropic-w diagram">
+        <defs>
+          <pattern id="mHatch-pp-th-isentropic-w" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-th-isentropic-w-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-th-isentropic-w-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-th-isentropic-w-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="115" y1="48" x2="115" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="127" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><path d="M196.0,93.6 L201.1,107.5 L206.1,119.9 L211.2,131.0 L216.3,140.9 L221.4,149.9 L226.4,158.1 L231.5,165.6 L236.6,172.5 L241.7,178.8 L246.7,184.6 L251.8,190.0 L256.9,195.0 L261.9,199.7 L267.0,204.0 L272.1,208.1 L277.2,211.9 L282.2,215.5 L287.3,218.9 L292.4,222.0 L297.5,225.0 L302.5,227.9 L307.6,230.6 L312.7,233.1 L317.7,235.5 L322.8,237.8 L327.9,240.0 L333.0,242.1 L338.0,244.1 L343.1,246.0 L348.2,247.9 L353.3,249.6 L358.3,251.3 L363.4,252.9 L368.5,254.4 L373.5,255.9 L378.6,257.3 L383.7,258.7 L388.8,260.0 L393.8,261.3 L398.9,262.5 L404.0,263.7 L409.1,264.9 L414.1,266.0 L419.2,267.0 L424.3,268.1 L429.3,269.1 L434.4,270.0 L439.5,271.0 L444.6,271.9 L449.6,272.8 L454.7,273.6 L459.8,274.5 L464.9,275.3 L469.9,276.0 L475.0,276.8 " fill="none" stroke="#D4CFC5" stroke-width="2" /><path d="M196.0,83.4 L201.1,103.5 L206.1,120.9 L211.2,136.2 L216.3,149.7 L221.4,161.6 L226.4,172.2 L231.5,181.7 L236.6,190.3 L241.7,198.1 L246.7,205.2 L251.8,211.6 L256.9,217.5 L261.9,222.9 L267.0,227.8 L272.1,232.4 L277.2,236.7 L282.2,240.6 L287.3,244.3 L292.4,247.7 L297.5,250.9 L302.5,253.9 L307.6,256.7 L312.7,259.3 L317.7,261.7 L322.8,264.1 L327.9,266.2 L333.0,268.3 L338.0,270.3 L343.1,272.1 L348.2,273.9 L353.3,275.5 L358.3,277.1 L363.4,278.6 L368.5,280.1 L373.5,281.4 L378.6,282.7 L383.7,284.0 L388.8,285.2 L393.8,286.3 L398.9,287.4 L404.0,288.4 L409.1,289.4 L414.1,290.4 L419.2,291.3 L424.3,292.2 L429.3,293.1 L434.4,293.9 L439.5,294.7 L444.6,295.4 L449.6,296.2 L454.7,296.9 L459.8,297.5 L464.9,298.2 L469.9,298.8 L475.0,299.4 " fill="none" stroke="#D45432" stroke-width="3" /><text x="435" y="255" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">T = c (n=1)</text><text x="435" y="315.4446237570789" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">s = c (PV<tspan baseline-shift="super" font-size="72%">k</tspan>=c)</text><rect x="184.5" y="71.0" width="301" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="335" y="90.5" fill="#D45432" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Isentropic is steeper than Isothermal</text>
+      </svg>

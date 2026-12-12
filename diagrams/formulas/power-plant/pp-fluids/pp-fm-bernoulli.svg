@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fm-bernoulli diagram">
+        <defs>
+          <pattern id="mHatch-pp-fm-bernoulli" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fm-bernoulli-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fm-bernoulli-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fm-bernoulli-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="70" y1="335" x2="530" y2="335" stroke="#181818" stroke-width="2"/><polygon points="105,270 250,270 365,215 495,215 495,255 365,255 250,305 105,305" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2"/><line x1="105" y1="105" x2="495" y2="145" stroke="#D45432" stroke-width="2.2" stroke-dasharray="6 4"/><line x1="105" y1="150" x2="495" y2="180" stroke="#2B7A57" stroke-width="2.6" stroke-dasharray="8 5"/><text x="504" y="148" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">EGL</text><text x="504" y="184" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">HGL</text><text x="175" y="292" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text><text x="430" y="240" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">2</text><text x="520" y="352" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Datum</text>
+      </svg>

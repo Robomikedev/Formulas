@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fc-afa-excess diagram">
+        <defs>
+          <pattern id="mHatch-pp-fc-afa-excess" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fc-afa-excess-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fc-afa-excess-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fc-afa-excess-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="60" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Equivalence Ratio Φ = (A/F)<tspan baseline-shift="sub" font-size="72%">t</tspan> / (A/F)<tspan baseline-shift="sub" font-size="72%">a</tspan></text><rect x="55.0" y="128.0" width="152.0" height="92.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="131" y="170" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Lean (Φ &lt; 1)</text><text x="131" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Excess air e &gt; 0</text><rect x="224.0" y="128.0" width="152.0" height="92.0" rx="9" fill="#EDEAE2" stroke="#181818" stroke-width="1.8"/><text x="300" y="170" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Stoich. (Φ = 1)</text><text x="300" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Exact air (e = 0)</text><rect x="393.0" y="128.0" width="152.0" height="92.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="469" y="170" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Rich (Φ &gt; 1)</text><text x="469" y="190" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Air deficient</text><rect x="113.0" y="271.0" width="374" height="30" rx="8" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/><text x="300" y="290.5" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">(A/F)<tspan baseline-shift="sub" font-size="72%">a</tspan> = (A/F)<tspan baseline-shift="sub" font-size="72%">t</tspan> (1 + e)   ·   Approx (A/F)<tspan baseline-shift="sub" font-size="72%">t</tspan> = Q<tspan baseline-shift="sub" font-size="72%">h</tspan> / 3117</text>
+      </svg>

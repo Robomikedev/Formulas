@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-th-wnf diagram">
+        <defs>
+          <pattern id="mHatch-pp-th-wnf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-th-wnf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-th-wnf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-th-wnf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="95.1" y="19.1" width="409.8" height="19.2" rx="5" fill="#FFFFFF" stroke="#D4CFC5" stroke-width="1.2"/><text x="300" y="34" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Boundary Work (∫P dV) vs. Steady-Flow Work (−∫V dP)</text><line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="120" y1="52" x2="120" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="132" y="66" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><path d="M210.0,117.2 L214.3,126.8 L218.5,135.6 L222.8,143.6 L227.0,151.0 L231.3,157.9 L235.5,164.2 L239.8,170.1 L244.0,175.6 L248.3,180.7 L252.5,185.5 L256.8,190.0 L261.1,194.2 L265.3,198.2 L269.6,201.9 L273.8,205.5 L278.1,208.8 L282.3,212.0 L286.6,215.0 L290.8,217.9 L295.1,220.6 L299.3,223.2 L303.6,225.7 L307.9,228.0 L312.1,230.3 L316.4,232.5 L320.6,234.5 L324.9,236.5 L329.1,238.4 L333.4,240.2 L337.6,242.0 L341.9,243.7 L346.1,245.3 L350.4,246.9 L354.7,248.4 L358.9,249.8 L363.2,251.2 L367.4,252.6 L371.7,253.9 L375.9,255.2 L380.2,256.4 L384.4,257.6 L388.7,258.7 L392.9,259.8 L397.2,260.9 L401.5,262.0 L405.7,263.0 L410.0,264.0 L414.2,264.9 L418.5,265.8 L422.7,266.7 L427.0,267.6 L431.2,268.5 L435.5,269.3 L439.7,270.1 L444.0,270.9 " fill="none" stroke="#D45432" stroke-width="2.8" /><line x1="210" y1="117.20000000000002" x2="210" y2="330" stroke="#2B7A57" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="444" y1="270.8888888888889" x2="444" y2="330" stroke="#2B7A57" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="120" y1="117.20000000000002" x2="210" y2="117.20000000000002" stroke="#D45432" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="120" y1="270.8888888888889" x2="444" y2="270.8888888888889" stroke="#D45432" stroke-width="1.8" stroke-dasharray="5 4"/><text x="168" y="200" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">W<tspan baseline-shift="sub" font-size="72%">sf</tspan></text><text x="310" y="288" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">W<tspan baseline-shift="sub" font-size="72%">nf</tspan> = ∫P dV</text>
+      </svg>

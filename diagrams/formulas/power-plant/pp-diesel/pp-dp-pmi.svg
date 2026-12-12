@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-dp-pmi diagram">
+        <defs>
+          <pattern id="mHatch-pp-dp-pmi" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-dp-pmi-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-dp-pmi-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-dp-pmi-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="62" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Indicator Card (P<tspan baseline-shift="sub" font-size="72%">mi</tspan>) &amp; Power Flow</text><rect x="65" y="105" width="205" height="145" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="2"/><path d="M 95,215 Q 110,125 165,130 Q 225,145 245,215 Q 170,225 95,215 Z" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/><text x="168" y="182" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Area A<tspan baseline-shift="sub" font-size="72%">c</tspan></text><text x="168" y="270" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Length L<tspan baseline-shift="sub" font-size="72%">c</tspan> → P<tspan baseline-shift="sub" font-size="72%">mi</tspan> = A<tspan baseline-shift="sub" font-size="72%">c</tspan> S<tspan baseline-shift="sub" font-size="72%">c</tspan> / L<tspan baseline-shift="sub" font-size="72%">c</tspan></text><rect x="307.0" y="105.0" width="241.0" height="58.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="427.5" y="139" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Indicated: P<tspan baseline-shift="sub" font-size="72%">ind</tspan> = P<tspan baseline-shift="sub" font-size="72%">mi</tspan> V<tspan baseline-shift="sub" font-size="72%">D</tspan></text><line x1="427" y1="168" x2="427" y2="198" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-pp-dp-pmi-k)"/><text x="495" y="186" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">− FP</text><rect x="315.0" y="202.0" width="225.0" height="58.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="427.5" y="236" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Brake: P<tspan baseline-shift="sub" font-size="72%">b</tspan> = 2πTN</text>
+      </svg>

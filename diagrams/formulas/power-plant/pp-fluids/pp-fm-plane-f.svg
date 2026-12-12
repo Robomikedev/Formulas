@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fm-plane-f diagram">
+        <defs>
+          <pattern id="mHatch-pp-fm-plane-f" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fm-plane-f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fm-plane-f-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fm-plane-f-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="75" y="95" width="450" height="245" fill="rgba(43,122,87,0.12)" stroke="none"/><line x1="75" y1="95" x2="525" y2="95" stroke="#2B7A57" stroke-width="2.4"/><line x1="175" y1="95" x2="415" y2="320" stroke="#D45432" stroke-width="4"/><circle cx="295" cy="207.5" r="5" fill="#181818"/><circle cx="325" cy="235.6" r="6" fill="#D45432"/><line x1="225" y1="298" x2="315" y2="242" stroke="#D45432" stroke-width="2.8"  marker-end="url(#mArr-pp-fm-plane-f-a)"/><text x="310" y="198" fill="#181818" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">CG (h̄, ȳ)</text><text x="340" y="238" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">CP (y<tspan baseline-shift="sub" font-size="72%">p</tspan> = ȳ + e)</text><text x="210" y="316" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">F = γh̄A<tspan baseline-shift="sub" font-size="72%">p</tspan></text><text x="235" y="118" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-gt-ecomp diagram">
+        <defs>
+          <pattern id="mHatch-pp-gt-ecomp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-gt-ecomp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-gt-ecomp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-gt-ecomp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="115" y1="48" x2="115" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">s</text><text x="127" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">T</text><line x1="170" y1="287.7" x2="170" y2="231.3" stroke="#D4CFC5" stroke-width="2"/><line x1="170" y1="287.7" x2="207.39999999999998" y2="217.2" stroke="#D45432" stroke-width="2.8" stroke-dasharray="6 4"/><line x1="390" y1="106.75" x2="390" y2="217.2" stroke="#D4CFC5" stroke-width="2"/><line x1="390" y1="106.75" x2="434" y2="198.39999999999998" stroke="#D45432" stroke-width="2.8" stroke-dasharray="6 4"/><path d="M170.0,231.3 L176.3,229.0 L182.6,226.6 L188.9,224.1 L195.1,221.6 L201.4,219.0 L207.7,216.4 L214.0,213.7 L220.3,211.0 L226.6,208.1 L232.9,205.2 L239.1,202.3 L245.4,199.3 L251.7,196.2 L258.0,193.0 L264.3,189.7 L270.6,186.4 L276.9,183.0 L283.1,179.5 L289.4,176.0 L295.7,172.3 L302.0,168.6 L308.3,164.7 L314.6,160.8 L320.9,156.8 L327.1,152.7 L333.4,148.5 L339.7,144.2 L346.0,139.8 L352.3,135.3 L358.6,130.7 L364.9,125.9 L371.1,121.1 L377.4,116.2 L383.7,111.1 L390.0,105.9 " fill="none" stroke="#181818" stroke-width="2.2" /><path d="M170.0,287.7 L177.5,286.3 L185.1,284.8 L192.6,283.2 L200.2,281.6 L207.7,280.0 L215.3,278.3 L222.8,276.5 L230.3,274.7 L237.9,272.8 L245.4,270.8 L253.0,268.8 L260.5,266.7 L268.1,264.5 L275.6,262.3 L283.1,260.0 L290.7,257.6 L298.2,255.1 L305.8,252.6 L313.3,249.9 L320.9,247.2 L328.4,244.3 L335.9,241.4 L343.5,238.4 L351.0,235.3 L358.6,232.0 L366.1,228.7 L373.7,225.2 L381.2,221.6 L388.7,217.9 L396.3,214.1 L403.8,210.1 L411.4,206.0 L418.9,201.8 L426.5,197.4 L434.0,192.9 " fill="none" stroke="#181818" stroke-width="2.2" /><text x="216" y="231" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">2a</text><text x="159" y="231.3" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">2s</text><text x="440.6" y="198.39999999999998" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">4a</text><text x="379" y="209" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">4s</text><rect x="123.5" y="69.0" width="323" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="285" y="88.5" fill="#D45432" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Dashed = Actual Irreversible (s increases)</text>
+      </svg>

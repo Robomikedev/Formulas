@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-th-tsat-approx diagram">
+        <defs>
+          <pattern id="mHatch-pp-th-tsat-approx" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-th-tsat-approx-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-th-tsat-approx-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-th-tsat-approx-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="116.4" y="20.7" width="367.3" height="19.6" rx="5" fill="#FFFFFF" stroke="#D4CFC5" stroke-width="1.2"/><text x="300" y="36" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Water Density Curve: ρ = 1000 − (t − 4)<tspan baseline-shift="super" font-size="72%">2</tspan>/180</text><line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="115" y1="55" x2="115" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t (°C)</text><text x="127" y="69" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">ρ (kg/m<tspan baseline-shift="super" font-size="72%">3</tspan>)</text><path d="M115.0,100.4 L122.0,100.2 L129.0,100.1 L135.9,100.0 L142.9,100.0 L149.9,100.0 L156.9,100.0 L163.9,100.1 L170.9,100.2 L177.8,100.4 L184.8,100.6 L191.8,100.8 L198.8,101.1 L205.8,101.4 L212.7,101.7 L219.7,102.1 L226.7,102.5 L233.7,103.0 L240.7,103.5 L247.7,104.0 L254.6,104.6 L261.6,105.2 L268.6,105.9 L275.6,106.6 L282.6,107.3 L289.5,108.1 L296.5,108.9 L303.5,109.8 L310.5,110.7 L317.5,111.6 L324.5,112.6 L331.4,113.6 L338.4,114.6 L345.4,115.7 L352.4,116.8 L359.4,118.0 L366.3,119.2 L373.3,120.5 L380.3,121.7 L387.3,123.1 L394.3,124.4 L401.3,125.8 L408.2,127.3 L415.2,128.7 L422.2,130.2 L429.2,131.8 L436.2,133.4 L443.1,135.0 L450.1,136.7 L457.1,138.4 L464.1,140.1 L471.1,141.9 L478.1,143.8 L485.0,145.6 L492.0,147.5 L499.0,149.5 " fill="none" stroke="#2B7A57" stroke-width="2.8" /><circle cx="147" cy="100.00000000000003" r="5" fill="#D45432"/><rect x="223.0" y="77.0" width="244" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="345" y="96.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Peak ρ = 1000 kg/m<tspan baseline-shift="super" font-size="72%">3</tspan> at 4 °C</text>
+      </svg>

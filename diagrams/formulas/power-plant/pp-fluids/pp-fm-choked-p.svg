@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-fm-choked-p diagram">
+        <defs>
+          <pattern id="mHatch-pp-fm-choked-p" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-fm-choked-p-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-fm-choked-p-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-fm-choked-p-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="62" fill="#181818" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Converging-Diverging Nozzle (Choked at Throat)</text><path d="M 95,115 Q 245,165 295,165 Q 345,165 495,115 M 95,275 Q 245,225 295,225 Q 345,225 495,275" fill="none" stroke="#181818" stroke-width="3"/><line x1="295" y1="150" x2="295" y2="240" stroke="#D45432" stroke-width="2.2" stroke-dasharray="6 4"/><text x="155" y="198" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">M &lt; 1 (P<tspan baseline-shift="sub" font-size="72%">0</tspan>, T<tspan baseline-shift="sub" font-size="72%">0</tspan>)</text><text x="295" y="298" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Throat: M = 1 (P<tspan baseline-shift="sub" font-size="72%">c</tspan>, T<tspan baseline-shift="sub" font-size="72%">c</tspan>)</text><text x="435" y="198" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">M &gt; 1 (Exit)</text>
+      </svg>

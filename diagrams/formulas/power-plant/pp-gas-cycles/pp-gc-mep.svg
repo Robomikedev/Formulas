@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-gc-mep diagram">
+        <defs>
+          <pattern id="mHatch-pp-gc-mep" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-gc-mep-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-gc-mep-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-gc-mep-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Piston-Cylinder Nomenclature (TDC &amp; BDC)</text><rect x="215" y="75" width="170" height="230" fill="#EDEAE2" stroke="#181818" stroke-width="2.6"/><rect x="215" y="75" width="170" height="58" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2"/><rect x="215" y="268" width="170" height="37" fill="rgba(184,123,20,0.13)" stroke="#181818" stroke-width="2.4"/><text x="300" y="108" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vc = c·Vd</text><text x="300" y="204" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vd = (π/4)D<tspan baseline-shift="super" font-size="72%">2</tspan>L</text><text x="402" y="136" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">TDC</text><text x="402" y="272" fill="#181818" font-size="12.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">BDC</text><text x="300" y="336" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Bore D  ·  Stroke L (TDC ↔ BDC)</text>
+      </svg>

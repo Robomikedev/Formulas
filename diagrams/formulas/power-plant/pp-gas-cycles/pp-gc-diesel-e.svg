@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-gc-diesel-e diagram">
+        <defs>
+          <pattern id="mHatch-pp-gc-diesel-e" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-gc-diesel-e-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-gc-diesel-e-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-gc-diesel-e-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="48" x2="110" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="122" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><line x1="220" y1="94.79999999999998" x2="302.5" y2="94.79999999999998" stroke="#D45432" stroke-width="3.2"/><path d="M302.5,94.8 L307.1,102.4 L311.6,109.5 L316.2,116.3 L320.7,122.8 L325.3,128.9 L329.8,134.7 L334.4,140.2 L339.0,145.5 L343.5,150.5 L348.1,155.3 L352.6,159.9 L357.2,164.3 L361.7,168.5 L366.3,172.5 L370.9,176.3 L375.4,180.0 L380.0,183.5 L384.5,186.9 L389.1,190.2 L393.6,193.3 L398.2,196.3 L402.8,199.2 L407.3,202.0 L411.9,204.7 L416.4,207.3 L421.0,209.8 L425.5,212.3 L430.1,214.6 L434.7,216.9 L439.2,219.0 L443.8,221.2 L448.3,223.2 L452.9,225.2 L457.4,227.1 L462.0,229.0 " fill="none" stroke="#2B7A57" stroke-width="2.6" /><path d="M220.0,94.8 L226.1,111.8 L232.1,126.8 L238.2,140.1 L244.2,152.0 L250.3,162.6 L256.3,172.2 L262.4,180.9 L268.4,188.8 L274.5,196.1 L280.5,202.7 L286.6,208.7 L292.6,214.3 L298.6,219.5 L304.7,224.3 L310.8,228.7 L316.8,232.8 L322.9,236.7 L328.9,240.2 L334.9,243.6 L341.0,246.8 L347.1,249.7 L353.1,252.5 L359.1,255.1 L365.2,257.6 L371.3,259.9 L377.3,262.1 L383.4,264.2 L389.4,266.2 L395.4,268.1 L401.5,269.9 L407.6,271.6 L413.6,273.2 L419.6,274.8 L425.7,276.2 L431.8,277.7 L437.8,279.0 L443.9,280.3 L449.9,281.5 L455.9,282.7 L462.0,283.8 " fill="none" stroke="#181818" stroke-width="2.6" /><line x1="462" y1="283.84408682101144" x2="462" y2="228.96295968460538" stroke="#181818" stroke-width="2.6"/><text x="261.79999999999995" y="82.79999999999998" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">P = c (r<tspan baseline-shift="sub" font-size="72%">c</tspan> = V<tspan baseline-shift="sub" font-size="72%">3</tspan>/V<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text><rect x="307.0" y="107.0" width="156" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="385" y="126.5" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Diesel Cycle (P-v)</text>
+      </svg>

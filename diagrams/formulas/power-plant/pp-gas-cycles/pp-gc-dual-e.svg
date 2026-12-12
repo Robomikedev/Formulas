@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="pp-gc-dual-e diagram">
+        <defs>
+          <pattern id="mHatch-pp-gc-dual-e" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-pp-gc-dual-e-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-pp-gc-dual-e-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-pp-gc-dual-e-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="330" x2="520" y2="330" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="48" x2="110" y2="355" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="320" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">V</text><text x="122" y="62" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P</text><line x1="220" y1="168.79999999999998" x2="220" y2="101.19999999999999" stroke="#D45432" stroke-width="3"/><line x1="220" y1="101.19999999999999" x2="291.5" y2="101.19999999999999" stroke="#B87B14" stroke-width="3"/><path d="M291.5,101.2 L296.4,109.5 L301.2,117.4 L306.1,124.7 L311.0,131.6 L315.9,138.2 L320.7,144.4 L325.6,150.2 L330.5,155.7 L335.3,161.0 L340.2,166.0 L345.1,170.7 L350.0,175.2 L354.8,179.5 L359.7,183.6 L364.6,187.5 L369.4,191.3 L374.3,194.8 L379.2,198.2 L384.1,201.5 L388.9,204.6 L393.8,207.6 L398.7,210.5 L403.5,213.3 L408.4,215.9 L413.3,218.5 L418.2,221.0 L423.0,223.3 L427.9,225.6 L432.8,227.8 L437.6,229.9 L442.5,232.0 L447.4,233.9 L452.3,235.9 L457.1,237.7 L462.0,239.5 " fill="none" stroke="#2B7A57" stroke-width="2.6" /><path d="M220.0,168.8 L226.1,180.4 L232.1,190.7 L238.2,199.8 L244.2,208.0 L250.3,215.3 L256.3,221.9 L262.4,227.8 L268.4,233.2 L274.5,238.2 L280.5,242.7 L286.6,246.9 L292.6,250.7 L298.6,254.2 L304.7,257.5 L310.8,260.6 L316.8,263.4 L322.9,266.0 L328.9,268.5 L334.9,270.8 L341.0,272.9 L347.1,275.0 L353.1,276.9 L359.1,278.7 L365.2,280.4 L371.3,282.0 L377.3,283.5 L383.4,284.9 L389.4,286.3 L395.4,287.6 L401.5,288.8 L407.6,290.0 L413.6,291.1 L419.6,292.1 L425.7,293.2 L431.8,294.1 L437.8,295.0 L443.9,295.9 L449.9,296.8 L455.9,297.6 L462.0,298.4 " fill="none" stroke="#181818" stroke-width="2.6" /><line x1="462" y1="298.3659302531762" x2="462" y2="239.48437127815833" stroke="#181818" stroke-width="2.6"/><rect x="276.0" y="93.0" width="198" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="375" y="112.5" fill="#D45432" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Dual: Q<tspan baseline-shift="sub" font-size="72%">AV</tspan> (V=c) + Q<tspan baseline-shift="sub" font-size="72%">AP</tspan> (P=c)</text>
+      </svg>
