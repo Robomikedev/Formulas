@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="econ-capitalized-cost diagram">
+        <defs>
+          <pattern id="mHatch-econ-capitalized-cost" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-econ-capitalized-cost-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-econ-capitalized-cost-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-econ-capitalized-cost-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="78" y1="212" x2="522" y2="212" stroke="#181818" stroke-width="2.4"/><line x1="78.0" y1="207" x2="78.0" y2="217" stroke="#181818" stroke-width="1.6"/><text x="78" y="198" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text><line x1="202.3" y1="207" x2="202.3" y2="217" stroke="#181818" stroke-width="1.6"/><text x="202.32" y="198" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text><line x1="326.6" y1="207" x2="326.6" y2="217" stroke="#181818" stroke-width="1.6"/><text x="326.64" y="198" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">2</text><line x1="468.7" y1="207" x2="468.7" y2="217" stroke="#181818" stroke-width="1.6"/><text x="468.72" y="198" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">∞</text><line x1="78" y1="212" x2="78" y2="314" stroke="#D45432" stroke-width="2.5"  marker-end="url(#mArr-econ-capitalized-cost-a)"/><text x="70" y="334" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="start" font-family="Space Grotesk, sans-serif">FC</text><line x1="202.32" y1="212" x2="202.32" y2="268" stroke="#181818" stroke-width="2.5"  marker-end="url(#mArr-econ-capitalized-cost-k)"/><text x="202.32" y="288" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">OM</text><line x1="326.64" y1="212" x2="326.64" y2="268" stroke="#181818" stroke-width="2.5"  marker-end="url(#mArr-econ-capitalized-cost-k)"/><text x="326.64" y="288" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">OM</text><line x1="468.72" y1="212" x2="468.72" y2="268" stroke="#181818" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#mArr-econ-capitalized-cost-k)"/><text x="468.72" y="288" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">OM ···</text><rect x="120.0" y="367.0" width="360" height="30" rx="8" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/><text x="300" y="386.5" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Capitalized Cost CC∞ = FC + perpetuity OM / i</text>
+      </svg>

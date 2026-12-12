@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-work diagram">
+        <defs>
+          <pattern id="mHatch-sci-work" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-work-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-work-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-work-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="68" y1="276" x2="532" y2="276" stroke="#181818" stroke-width="2.6"/>
+       <rect x="92" y="206" width="82" height="70" rx="7" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+       <rect x="424" y="206" width="82" height="70" rx="7" fill="#FFFFFF" stroke="#5E5C56" stroke-width="2" stroke-dasharray="6 4"/><line x1="174" y1="240" x2="320" y2="132" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-sci-work-a)"/><line x1="174" y1="240" x2="320" y2="240" stroke="#2B7A57" stroke-width="2.6"  marker-end="url(#mArr-sci-work-s)"/><path d="M 228,240 A 54,54 0 0 0 218,208" fill="none" stroke="#B87B14" stroke-width="2.2"/><line x1="133" y1="314" x2="462" y2="314" stroke="#181818" stroke-width="2.2"  marker-end="url(#mArr-sci-work-k)"/><text x="244" y="160" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Force F</text><text x="278" y="260" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">F cos θ</text><text x="238" y="224" fill="#B87B14" font-size="17" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="298" y="342" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Displacement S</text>
+      </svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-beam-ss-udl diagram">
+        <defs>
+          <pattern id="mHatch-sci-beam-ss-udl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-beam-ss-udl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-beam-ss-udl-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-beam-ss-udl-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="108" y="194" width="384" height="20" rx="3" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+       <polygon points="108,214 94,242 122,242" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.2"/>
+       <polygon points="492,214 478,242 506,242" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.2"/><line x1="148" y1="126" x2="148" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-ss-udl-a)"/><line x1="224" y1="126" x2="224" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-ss-udl-a)"/><line x1="300" y1="126" x2="300" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-ss-udl-a)"/><line x1="376" y1="126" x2="376" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-ss-udl-a)"/><line x1="452" y1="126" x2="452" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-ss-udl-a)"/><text x="300" y="108" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Uniform Load w (over Span L)</text><text x="300" y="286" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Max Moment at Mid-Span (L / 2)</text>
+      </svg>

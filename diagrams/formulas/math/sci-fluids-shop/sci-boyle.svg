@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-boyle diagram">
+        <defs>
+          <pattern id="mHatch-sci-boyle" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-boyle-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-boyle-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-boyle-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="176" y="122" width="248" height="204" fill="rgba(43,122,87,0.12)" stroke="none"/>
+       <polyline points="176,92 176,326 424,326 424,92" fill="none" stroke="#181818" stroke-width="2.8"/>
+       <line x1="176" y1="122" x2="424" y2="122" stroke="#2B7A57" stroke-width="2.2"/>
+       <circle cx="300" cy="294" r="11" fill="#FFFFFF" stroke="#D45432" stroke-width="2.2"/>
+       <circle cx="300" cy="156" r="28" fill="#FFFFFF" stroke="#D45432" stroke-width="2.4"/><line x1="140" y1="126" x2="140" y2="322" stroke="#181818" stroke-width="2.2"  marker-end="url(#mArr-sci-boyle-k)"/><text x="122" y="230" fill="#181818" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">h</text><text x="344" y="160" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">2 → P<tspan baseline-shift="sub" font-size="72%">2</tspan>, V<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="344" y="298" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">1 → P<tspan baseline-shift="sub" font-size="72%">1</tspan>, V<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="300" y="370.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">Isothermal (T = const)</tspan><tspan x="300" dy="16">Use absolute pressure</tspan></text>
+      </svg>

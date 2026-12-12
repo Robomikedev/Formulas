@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="econ-breakeven diagram">
+        <defs>
+          <pattern id="mHatch-econ-breakeven" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-econ-breakeven-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-econ-breakeven-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-econ-breakeven-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="322" x2="524" y2="322" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="68" x2="104" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="312" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Units Q</text><text x="116" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">₱</text><line x1="104" y1="322" x2="496" y2="96" stroke="#2B7A57" stroke-width="2.8"/>
+       <line x1="104" y1="246" x2="496" y2="154" stroke="#D45432" stroke-width="2.8"/>
+       <circle cx="298" cy="204" r="7" fill="#181818"/><text x="496" y="84" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Income I</text><text x="496" y="184" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">VC + FC</text><text x="298" y="174" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Break-Even</text>
+      </svg>

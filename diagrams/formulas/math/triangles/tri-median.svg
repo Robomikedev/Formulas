@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="tri-median diagram">
+        <defs>
+          <pattern id="mHatch-tri-median" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-tri-median-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-tri-median-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-tri-median-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="116,316 484,316 216,84" fill="url(#mHatch-tri-median)" stroke="#181818" stroke-width="2.5" stroke-linejoin="round"/>
+       <line x1="216" y1="84" x2="300" y2="316" stroke="#D45432" stroke-width="3"/>
+       <circle cx="300" cy="316" r="5" fill="#D45432"/>
+       <line x1="208" y1="308" x2="208" y2="324" stroke="#2B7A57" stroke-width="2.8"/>
+       <line x1="392" y1="308" x2="392" y2="324" stroke="#2B7A57" stroke-width="2.8"/><text x="216" y="68" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="98" y="326" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><text x="502" y="326" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">C</text><text x="148" y="198" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">c</text><text x="372" y="186" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="244" y="224" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">a</tspan></text><text x="208" y="344" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a/2</text><text x="392" y="344" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a/2</text><text x="300" y="384" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Median m<tspan baseline-shift="sub" font-size="72%">a</tspan> joins vertex A to midpoint of side a</text>
+      </svg>

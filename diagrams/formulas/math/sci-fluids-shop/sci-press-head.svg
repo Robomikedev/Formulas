@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-press-head diagram">
+        <defs>
+          <pattern id="mHatch-sci-press-head" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-press-head-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-press-head-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-press-head-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="176" y="128" width="248" height="196" fill="rgba(43,122,87,0.12)" stroke="none"/>
+       <polyline points="176,98 176,324 424,324 424,98" fill="none" stroke="#181818" stroke-width="2.8"/>
+       <line x1="176" y1="128" x2="424" y2="128" stroke="#2B7A57" stroke-width="2.4"/><line x1="140" y1="130" x2="140" y2="322" stroke="#181818" stroke-width="2.4"  marker-end="url(#mArr-sci-press-head-k)"/><text x="122" y="232" fill="#181818" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">h</text><text x="300" y="300" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Pressure P at depth h</text>
+      </svg>

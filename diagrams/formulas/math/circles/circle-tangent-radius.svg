@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="circle-tangent-radius diagram">
+        <defs>
+          <pattern id="mHatch-circle-tangent-radius" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-circle-tangent-radius-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-circle-tangent-radius-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-circle-tangent-radius-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="192" cy="212" r="104" fill="#EDEAE2" stroke="#181818" stroke-width="2.5"/>
+       <line x1="192" y1="212" x2="229" y2="115" stroke="#2B7A57" stroke-width="2.8"/>
+       <line x1="229" y1="115" x2="484" y2="212" stroke="#D45432" stroke-width="3"/>
+       <line x1="192" y1="212" x2="484" y2="212" stroke="#181818" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <polyline points="223,130 238,136 244,121" fill="none" stroke="#181818" stroke-width="2"/>
+       <circle cx="192" cy="212" r="4.5" fill="#181818"/>
+       <circle cx="229" cy="115" r="5" fill="#D45432"/>
+       <circle cx="484" cy="212" r="5" fill="#181818"/><text x="194" y="162" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r</text><text x="374" y="146" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Tangent t</text><text x="346" y="238" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Distance d</text><text x="258" y="102" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">90°</text>
+      </svg>

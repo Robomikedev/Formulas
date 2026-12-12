@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-thermal-vol diagram">
+        <defs>
+          <pattern id="mHatch-sci-thermal-vol" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-thermal-vol-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-thermal-vol-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-thermal-vol-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="210" y="128" width="180" height="164" rx="10" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <rect x="236" y="152" width="128" height="116" rx="8" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/><text x="300" y="214" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Initial V<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="300" y="326" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Volumetric Expansion +ΔV (k<tspan baseline-shift="sub" font-size="72%">V</tspan> ≈ 3k<tspan baseline-shift="sub" font-size="72%">L</tspan>)</text>
+      </svg>

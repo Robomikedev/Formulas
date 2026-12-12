@@ -154,28 +154,6 @@
             "2k"
         ]
     }
-},
-    diagrams: {
-      'de-aux-method': (p, h) => h.wrap(
-      h.txt(300, 44, 'Characteristic (Auxiliary) Equation Workflow', p.stroke, 15) +
-      h.box(46, 118, 154, 78, '1. Replace y⁽ⁿ⁾', { sub: 'Swap y⁽ⁿ⁾ → mⁿ', border: p.accent, color: p.accent }) +
-      h.arrow(206, 157, 232, 157, 'k', 2.2) +
-      h.box(238, 118, 126, 78, '2. Solve m', { sub: 'Find all roots', border: p.ochre, color: p.ochre }) +
-      h.arrow(370, 157, 396, 157, 's', 2.2) +
-      h.box(402, 118, 154, 78, '3. Build y(x)', { sub: 'Add C₁, C₂, ...', border: p.sage, color: p.sage, fill: p.sageSoft }) +
-      h.pill(300, 268, 'Example: y‴ − 3y″ + 3y′ − y = 0  →  m³ − 3m² + 3m − 1 = 0', { fill: p.surface, border: p.stroke, size: 11.5 })
-    ),
-      'de-homog-repeated-k': (p, h) => h.wrap(
-      h.txt(300, 48, 'Multiplicity k Builds Powers x⁰ Through xᵏ⁻¹', p.stroke, 15) +
-      h.box(48, 128, 108, 72, 'k = 1', { sub: 'C₁ eᵐˣ', border: p.stroke }) +
-      h.mono(170, 168, '+', p.stroke, 20) +
-      h.box(186, 128, 114, 72, 'k = 2', { sub: 'C₂ x eᵐˣ', border: p.accent, color: p.accent }) +
-      h.mono(314, 168, '+', p.stroke, 20) +
-      h.box(330, 128, 120, 72, 'k = 3', { sub: 'C₃ x² eᵐˣ', border: p.ochre, color: p.ochre }) +
-      h.mono(464, 168, '+', p.stroke, 20) +
-      h.box(478, 128, 80, 72, '···', { sub: 'xᵏ⁻¹', border: p.sage, color: p.sage, fill: p.sageSoft }) +
-      h.pill(300, 276, 'Count of terms = k  ·  Highest power = x^(k − 1)', { fill: p.surface, border: p.sage, color: p.sage })
-    )
-    }
+}
   });
 })();

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="econ-capital-recovery diagram">
+        <defs>
+          <pattern id="mHatch-econ-capital-recovery" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-econ-capital-recovery-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-econ-capital-recovery-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-econ-capital-recovery-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="56.0" y="152.0" width="206.0" height="84.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="159" y="190" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Sinking Fund Dep.</text><text x="159" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">(FC−SV)i / [(1+i)<tspan baseline-shift="super" font-size="72%">n</tspan>−1]</text><text x="300" y="198" fill="#181818" font-size="24" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text><rect x="338.0" y="152.0" width="206.0" height="84.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="441" y="190" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Interest on FC</text><text x="441" y="210" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">FC · i</text><text x="300" y="316" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Annual Capital Recovery CR</text>
+      </svg>

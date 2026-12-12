@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-capacitance diagram">
+        <defs>
+          <pattern id="mHatch-sci-capacitance" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-capacitance-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-capacitance-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-capacitance-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="92" y1="204" x2="262" y2="204" stroke="#181818" stroke-width="2.8"/>
+       <line x1="262" y1="116" x2="262" y2="292" stroke="#D45432" stroke-width="4.5"/>
+       <line x1="338" y1="116" x2="338" y2="292" stroke="#2B7A57" stroke-width="4.5"/>
+       <line x1="338" y1="204" x2="508" y2="204" stroke="#181818" stroke-width="2.8"/><text x="240" y="152" fill="#D45432" font-size="15" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">+Q</text><text x="360" y="152" fill="#2B7A57" font-size="15" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">−Q</text><text x="300" y="332" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Voltage V across plates</text><text x="300" y="88" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Capacitance C (Farads)</text>
+      </svg>

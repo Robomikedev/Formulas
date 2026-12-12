@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-hydro-curved-v diagram">
+        <defs>
+          <pattern id="mHatch-sci-hydro-curved-v" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-hydro-curved-v-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-hydro-curved-v-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-hydro-curved-v-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="126" y1="102" x2="474" y2="102" stroke="#2B7A57" stroke-width="2.6"/>
+       <path d="M 214,102 L 352,102 L 352,196 A 138,138 0 0 1 214,334 Z" fill="rgba(184,123,20,0.13)" stroke="#B87B14" stroke-width="2" stroke-dasharray="6 4"/>
+       <path d="M 352,196 A 138,138 0 0 1 214,334 L 392,334 L 392,196 Z" fill="url(#mHatch-sci-hydro-curved-v)" stroke="#181818" stroke-width="2.6"/><line x1="284" y1="142" x2="284" y2="246" stroke="#2B7A57" stroke-width="3.2"  marker-end="url(#mArr-sci-hydro-curved-v-s)"/><text x="284" y="128" fill="#B87B14" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Fluid Volume V</text><text x="304" y="200" fill="#2B7A57" font-size="15" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">F<tspan baseline-shift="sub" font-size="72%">cy</tspan></text><text x="300" y="376" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vertical hydrostatic force equals weight of fluid column V</text>
+      </svg>

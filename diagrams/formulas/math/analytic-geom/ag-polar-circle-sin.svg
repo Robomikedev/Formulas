@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ag-polar-circle-sin diagram">
+        <defs>
+          <pattern id="mHatch-ag-polar-circle-sin" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ag-polar-circle-sin-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ag-polar-circle-sin-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ag-polar-circle-sin-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="205" x2="520" y2="205" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="300" y1="35" x2="300" y2="375" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="195" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">0°</text><text x="312" y="49" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">90°</text><circle cx="300" cy="130" r="75" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.4"/><circle cx="300" cy="280" r="75" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/><circle cx="300" cy="205" r="5" fill="#181818"/><rect x="360.5" y="103.0" width="159" height="30" rx="8" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/><text x="440" y="122.5" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Up: r = +2a sin θ</text><rect x="353.0" y="277.0" width="174" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="440" y="296.5" fill="#D45432" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Down: r = −2a sin θ</text>
+      </svg>

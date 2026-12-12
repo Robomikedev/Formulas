@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-continuity diagram">
+        <defs>
+          <pattern id="mHatch-sci-continuity" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-continuity-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-continuity-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-continuity-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="88,144 260,144 340,180 512,180 512,236 340,236 260,272 88,272" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/><line x1="114" y1="208" x2="224" y2="208" stroke="#181818" stroke-width="2.6"  marker-end="url(#mArr-sci-continuity-k)"/><line x1="366" y1="208" x2="492" y2="208" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-sci-continuity-a)"/><text x="174" y="128" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1 → A<tspan baseline-shift="sub" font-size="72%">1</tspan>, v<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="426" y="164" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">2 → A<tspan baseline-shift="sub" font-size="72%">2</tspan>, v<tspan baseline-shift="sub" font-size="72%">2</tspan> (faster)</text>
+      </svg>

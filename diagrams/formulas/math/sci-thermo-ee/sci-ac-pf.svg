@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ac-pf diagram">
+        <defs>
+          <pattern id="mHatch-sci-ac-pf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ac-pf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ac-pf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ac-pf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="124,316 456,316 456,102" fill="url(#mHatch-sci-ac-pf)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
+       <polyline points="432,316 432,292 456,292" fill="none" stroke="#181818" stroke-width="2"/>
+       <path d="M 196,316 A 72,72 0 0 0 184,277" fill="none" stroke="#B87B14" stroke-width="3"/>
+       <line x1="124" y1="316" x2="456" y2="316" stroke="#2B7A57" stroke-width="3.4"/>
+       <line x1="124" y1="316" x2="456" y2="102" stroke="#D45432" stroke-width="3.4"/><text x="216" y="304" fill="#B87B14" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="264" y="192" fill="#D45432" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">S (kVA)</text><text x="290" y="346" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">P (kW)</text><text x="300" y="382" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Phase angle θ links Real Power P to Apparent Power S</text>
+      </svg>

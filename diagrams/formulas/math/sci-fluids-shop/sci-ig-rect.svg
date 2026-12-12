@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ig-rect diagram">
+        <defs>
+          <pattern id="mHatch-sci-ig-rect" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ig-rect-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ig-rect-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ig-rect-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="190" y="102" width="220" height="196" fill="url(#mHatch-sci-ig-rect)" stroke="#181818" stroke-width="2.6"/>
+       <line x1="142" y1="200" x2="458" y2="200" stroke="#D45432" stroke-width="2.4" stroke-dasharray="7 5"/>
+       <circle cx="300" cy="200" r="4.5" fill="#D45432"/><text x="300" y="328" fill="#181818" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">b</text><text x="432" y="162" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">h</text><text x="300" y="374" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Centroidal Moment of Inertia I<tspan baseline-shift="sub" font-size="72%">g</tspan> about neutral axis</text>
+      </svg>

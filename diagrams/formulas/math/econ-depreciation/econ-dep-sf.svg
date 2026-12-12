@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="econ-dep-sf diagram">
+        <defs>
+          <pattern id="mHatch-econ-dep-sf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-econ-dep-sf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-econ-dep-sf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-econ-dep-sf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="324" x2="524" y2="324" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="72" x2="104" y2="350" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="314" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Year</text><text x="116" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">BV</text><path d="M104.0,114.0 L111.6,116.2 L119.2,118.5 L126.8,120.8 L134.4,123.2 L142.0,125.5 L149.6,128.0 L157.2,130.4 L164.8,132.9 L172.4,135.5 L180.0,138.1 L187.6,140.7 L195.2,143.4 L202.8,146.1 L210.4,148.9 L218.0,151.7 L225.6,154.5 L233.2,157.5 L240.8,160.4 L248.4,163.4 L256.0,166.5 L263.6,169.6 L271.2,172.7 L278.8,176.0 L286.4,179.2 L294.0,182.5 L301.6,185.9 L309.2,189.3 L316.8,192.8 L324.4,196.4 L332.0,200.0 L339.6,203.7 L347.2,207.4 L354.8,211.2 L362.4,215.0 L370.0,218.9 L377.6,222.9 L385.2,227.0 L392.8,231.1 L400.4,235.3 L408.0,239.5 L415.6,243.9 L423.2,248.3 L430.8,252.7 L438.4,257.3 L446.0,261.9 L453.6,266.6 L461.2,271.4 L468.8,276.2 L476.4,281.2 L484.0,286.2 " fill="none" stroke="#2B7A57" stroke-width="3" /><text x="94" y="118" fill="#181818" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">FC</text><text x="484" y="268.2" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">SV</text><text x="384" y="122" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Sinking Fund Curve (interest i)</text>
+      </svg>

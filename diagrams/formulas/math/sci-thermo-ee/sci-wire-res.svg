@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-wire-res diagram">
+        <defs>
+          <pattern id="mHatch-sci-wire-res" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-wire-res-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-wire-res-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-wire-res-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="116" y="164" width="340" height="80" rx="40" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+       <ellipse cx="456" cy="204" rx="18" ry="40" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.4"/><text x="280" y="200.0" data-lines="2" fill="#181818" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="280" dy="0">Length L</tspan><tspan x="280" dy="18">Resistivity ρ</tspan></text><text x="486" y="209" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Area A</text>
+      </svg>

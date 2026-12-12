@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-pitot diagram">
+        <defs>
+          <pattern id="mHatch-sci-pitot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-pitot-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-pitot-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-pitot-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="88" y1="274" x2="512" y2="274" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 4"/>
+       <polyline points="204,274 336,274 336,112" fill="none" stroke="#181818" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+       <polyline points="204,274 336,274 336,112" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+       <line x1="336" y1="146" x2="336" y2="274" stroke="#D45432" stroke-width="6"/><line x1="98" y1="274" x2="184" y2="274" stroke="#2B7A57" stroke-width="3"  marker-end="url(#mArr-sci-pitot-s)"/><line x1="378" y1="272" x2="378" y2="148" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-pitot-a)"/><text x="142" y="254" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Stream v</text><text x="398" y="214" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">h</text><text x="300" y="356" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Stagnation rise h measures local stream velocity v</text>
+      </svg>

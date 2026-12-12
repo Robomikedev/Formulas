@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ke diagram">
+        <defs>
+          <pattern id="mHatch-sci-ke" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ke-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ke-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ke-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="88" y1="268" x2="512" y2="268" stroke="#181818" stroke-width="2.6"/>
+       <rect x="176" y="182" width="124" height="86" rx="8" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/><line x1="308" y1="225" x2="456" y2="225" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-sci-ke-a)"/><text x="238" y="230" fill="#D45432" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Mass m</text><text x="384" y="206" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Velocity v</text>
+      </svg>

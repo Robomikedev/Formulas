@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-rect-v2 diagram">
+        <defs>
+          <pattern id="mHatch-sci-rect-v2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-rect-v2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-rect-v2-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-rect-v2-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="88" y1="236" x2="512" y2="236" stroke="#181818" stroke-width="2.6"/>
+       <rect x="96" y="182" width="68" height="54" rx="6" fill="#EDEAE2" stroke="#181818" stroke-width="2"/>
+       <rect x="436" y="182" width="68" height="54" rx="6" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.2"/><line x1="176" y1="209" x2="424" y2="209" stroke="#D45432" stroke-width="2.8"  marker-end="url(#mArr-sci-rect-v2-a)"/><text x="130" y="166" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">0</tspan></text><text x="470" y="166" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">f</tspan></text><text x="300" y="194" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Accel a over S</text><text x="300" y="328.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → accelerating (aids v<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan><tspan x="300" dy="16">− → decelerating (opposes v<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan></text>
+      </svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-shell-method diagram">
+        <defs>
+          <pattern id="mHatch-ic-shell-method" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ic-shell-method-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ic-shell-method-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ic-shell-method-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="312" x2="294" y2="312" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="110" y1="78" x2="110" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="288" y="302" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="122" y="92" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M 92,98 A 18,9 0 1 0 128,98" fill="none" stroke="#D45432" stroke-width="2" marker-end="url(#mArr-ic-shell-method-a)"/>
+       <rect x="196" y="146" width="28" height="166" fill="url(#mHatch-ic-shell-method)" stroke="#D45432" stroke-width="2.4"/>
+       <circle cx="210" cy="229" r="4" fill="#D45432"/><line x1="112" y1="229" x2="204" y2="229" stroke="#2B7A57" stroke-width="2.2"  marker-end="url(#mArr-ic-shell-method-s)"/><text x="158" y="216" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">x̄</text><text x="210" y="132" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">dx</text><text x="240" y="234" fill="#181818" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><ellipse cx="446" cy="146" rx="92" ry="26" fill="none" stroke="#181818" stroke-width="2.2"/>
+       <ellipse cx="446" cy="146" rx="76" ry="20" fill="none" stroke="#D45432" stroke-width="1.8"/>
+       <line x1="354" y1="146" x2="354" y2="296" stroke="#181818" stroke-width="2.2"/>
+       <line x1="538" y1="146" x2="538" y2="296" stroke="#181818" stroke-width="2.2"/>
+       <rect x="522" y="146" width="16" height="150" fill="url(#mHatch-ic-shell-method)" stroke="#D45432" stroke-width="1.6"/>
+       <path d="M 354,296 A 92,26 0 0 0 538,296" fill="none" stroke="#181818" stroke-width="2.2"/>
+       <path d="M 354,296 A 92,26 0 0 1 538,296" fill="none" stroke="#5E5C56" stroke-width="1.5" stroke-dasharray="5 4"/><text x="446" y="226" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Hollow Shell</text><text x="300" y="380" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vertical strip PARALLEL (∥) to rotation axis sweeps a cylindrical shell</text>
+      </svg>

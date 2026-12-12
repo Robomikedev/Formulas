@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-hydro-curved-r diagram">
+        <defs>
+          <pattern id="mHatch-sci-hydro-curved-r" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-hydro-curved-r-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-hydro-curved-r-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-hydro-curved-r-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <path d="M 366,136 A 144,144 0 0 1 222,280 L 408,280 L 408,136 Z" fill="url(#mHatch-sci-hydro-curved-r)" stroke="#181818" stroke-width="2.6"/><line x1="156" y1="224" x2="268" y2="224" stroke="#181818" stroke-width="2.8"  marker-end="url(#mArr-sci-hydro-curved-r-k)"/><line x1="268" y1="112" x2="268" y2="218" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-sci-hydro-curved-r-s)"/><line x1="176" y1="132" x2="264" y2="220" stroke="#D45432" stroke-width="3.4"  marker-end="url(#mArr-sci-hydro-curved-r-a)"/><text x="194" y="246" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">F<tspan baseline-shift="sub" font-size="72%">cx</tspan></text><text x="284" y="152" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">F<tspan baseline-shift="sub" font-size="72%">cy</tspan></text><text x="188" y="174" fill="#D45432" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Resultant F<tspan baseline-shift="sub" font-size="72%">c</tspan></text><text x="300" y="356" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Orthogonal combination of horizontal F<tspan baseline-shift="sub" font-size="72%">cx</tspan> &amp; vertical F<tspan baseline-shift="sub" font-size="72%">cy</tspan></text>
+      </svg>

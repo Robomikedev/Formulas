@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-circ-mils diagram">
+        <defs>
+          <pattern id="mHatch-sci-circ-mils" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-circ-mils-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-circ-mils-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-circ-mils-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="200" r="108" fill="url(#mHatch-sci-circ-mils)" stroke="#D45432" stroke-width="2.6"/>
+       <line x1="192" y1="200" x2="408" y2="200" stroke="#181818" stroke-width="2.4"/><text x="300" y="186" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">d (in mils = 1000 d<tspan baseline-shift="sub" font-size="72%">in</tspan>)</text><text x="300" y="352" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Area A<tspan baseline-shift="sub" font-size="72%">CM</tspan> = d<tspan baseline-shift="sub" font-size="72%">mils</tspan><tspan baseline-shift="super" font-size="72%">2</tspan> (no π/4)</text>
+      </svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-parabola-chord diagram">
+        <defs>
+          <pattern id="mHatch-ic-parabola-chord" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-ic-parabola-chord-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-ic-parabola-chord-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-ic-parabola-chord-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="80" y1="255" x2="520" y2="255" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="260" y1="45" x2="260" y2="360" stroke="#5E5C56" stroke-width="1.6"/><text x="514" y="245" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="272" y="59" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><path d="M128.0,373.7 L133.9,356.4 L139.8,339.6 L145.7,323.4 L151.6,307.7 L157.5,292.5 L163.3,277.9 L169.2,263.8 L175.1,250.2 L181.0,237.2 L186.9,224.8 L192.8,212.8 L198.7,201.5 L204.6,190.6 L210.5,180.3 L216.4,170.5 L222.3,161.3 L228.1,152.6 L234.0,144.5 L239.9,136.9 L245.8,129.8 L251.7,123.3 L257.6,117.3 L263.5,111.8 L269.4,106.9 L275.3,102.6 L281.2,98.7 L287.1,95.4 L292.9,92.7 L298.8,90.5 L304.7,88.8 L310.6,87.7 L316.5,87.1 L322.4,87.0 L328.3,87.5 L334.2,88.6 L340.1,90.1 L346.0,92.2 L351.9,94.9 L357.7,98.1 L363.6,101.8 L369.5,106.1 L375.4,110.9 L381.3,116.2 L387.2,122.1 L393.1,128.6 L399.0,135.5 L404.9,143.0 L410.8,151.1 L416.7,159.7 L422.5,168.8 L428.4,178.5 L434.3,188.7 L440.2,199.4 L446.1,210.7 L452.0,222.5 " fill="none" stroke="#D45432" stroke-width="2.6" /><line x1="140" y1="339" x2="440" y2="199" stroke="#2B7A57" stroke-width="2.6"/><circle cx="140" cy="339" r="5" fill="#181818"/><circle cx="440" cy="199" r="5" fill="#181818"/><text x="154" y="359" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">x<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="452" y="199" fill="#181818" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">x<tspan baseline-shift="sub" font-size="72%">2</tspan></text><rect x="195.0" y="47.0" width="180" height="30" rx="8" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/><text x="285" y="66.5" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A = |a|(x<tspan baseline-shift="sub" font-size="72%">2</tspan> − x<tspan baseline-shift="sub" font-size="72%">1</tspan>)<tspan baseline-shift="super" font-size="72%">3</tspan> / 6</text>
+      </svg>

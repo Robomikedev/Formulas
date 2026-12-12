@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ac-power diagram">
+        <defs>
+          <pattern id="mHatch-sci-ac-power" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ac-power-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ac-power-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ac-power-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="124,316 456,316 456,102" fill="url(#mHatch-sci-ac-power)" stroke="#181818" stroke-width="2.6" stroke-linejoin="round"/>
+       <polyline points="432,316 432,292 456,292" fill="none" stroke="#181818" stroke-width="2"/>
+       <line x1="124" y1="316" x2="456" y2="102" stroke="#D45432" stroke-width="3.4"/><text x="264" y="192" fill="#D45432" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Apparent S (kVA)</text><text x="472" y="214" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Q (kVAR)</text><text x="290" y="346" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Real Power P (kW)</text>
+      </svg>

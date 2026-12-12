@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-circ-v diagram">
+        <defs>
+          <pattern id="mHatch-sci-circ-v" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-circ-v-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-circ-v-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-circ-v-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="280" cy="214" r="96" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+       <line x1="184" y1="214" x2="376" y2="214" stroke="#2B7A57" stroke-width="2.4" stroke-dasharray="6 4"/>
+       <circle cx="280" cy="118" r="7" fill="#D45432"/><line x1="288" y1="118" x2="434" y2="118" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-sci-circ-v-a)"/><text x="444" y="122" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Tangential v</text><text x="280" y="229.5" data-lines="2" fill="#2B7A57" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="280" dy="0">Diameter D</tspan><tspan x="280" dy="17">Speed N</tspan></text>
+      </svg>

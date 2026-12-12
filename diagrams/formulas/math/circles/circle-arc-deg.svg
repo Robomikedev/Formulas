@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="circle-arc-deg diagram">
+        <defs>
+          <pattern id="mHatch-circle-arc-deg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-circle-arc-deg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-circle-arc-deg-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-circle-arc-deg-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="212" r="126" fill="none" stroke="#5E5C56" stroke-width="1.8" stroke-dasharray="6 5"/>
+       <line x1="174" y1="212" x2="426" y2="212" stroke="#181818" stroke-width="2" stroke-dasharray="5 4"/>
+       <line x1="300" y1="212" x2="237" y2="103" stroke="#181818" stroke-width="2.2"/>
+       <line x1="300" y1="212" x2="363" y2="103" stroke="#181818" stroke-width="2.2"/>
+       <path d="M 237,103 A 126,126 0 0 1 363,103" fill="none" stroke="#D45432" stroke-width="5" stroke-linecap="round"/>
+       <path d="M 276,170 A 48,48 0 0 1 324,170" fill="none" stroke="#2B7A57" stroke-width="2.4"/>
+       <circle cx="300" cy="212" r="4.5" fill="#181818"/><text x="300" y="76" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Arc Length S</text><text x="300" y="158" fill="#2B7A57" font-size="17" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ°</text><text x="300" y="236" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Diameter D</text>
+      </svg>

@@ -534,56 +534,6 @@
             "Cx"
         ]
     }
-},
-    diagrams: {
-      'dc-slope-rule': (p, h) => {
-    const sx = x => 115 + x * 130;
-    const sy = y => 335 - y * 28;
-    return h.wrap(
-      h.axes(115, 335, 80, 525, 45, 360, 'x', 'y') +
-      h.curve(x => [x, x * x], 0, 2.95, 55, sx, sy, p.accent, 2.8) +
-      `<line x1="${sx(0.55)}" y1="${sy(0.1)}" x2="${sx(2.55)}" y2="${sy(8.1)}" stroke="${p.sage}" stroke-width="2.4"/>` +
-      `<polyline points="${sx(1.5)},${sy(2.25)} ${sx(2.2)},${sy(2.25)} ${sx(2.2)},${sy(4.35)}" fill="none" stroke="${p.ochre}" stroke-width="2" stroke-dasharray="5 4"/>` +
-      `<circle cx="${sx(1.5)}" cy="${sy(2.25)}" r="6" fill="${p.sage}" stroke="${p.surface}" stroke-width="1.5"/>` +
-      h.mono(sx(1.85), sy(2.25) + 18, 'dx', p.ochre, 13) +
-      h.mono(sx(2.2) + 10, sy(3.3), 'dy', p.ochre, 13, 'start') +
-      h.pill(230, 88, 'dy/dx = m (slope rule)', { fill: p.surface, border: p.sage, color: p.sage })
-    );
-  },
-      'ag-perp-slopes': (p, h) => {
-    const cx = 300, cy = 215;
-    return h.wrap(
-      h.axes(cx, cy, 80, 520, 45, 360, 'x', 'y') +
-      `<line x1="145" y1="318" x2="455" y2="112" stroke="${p.accent}" stroke-width="2.8"/>` +
-      `<line x1="205" y1="72" x2="395" y2="358" stroke="${p.sage}" stroke-width="2.8"/>` +
-      `<polyline points="315,205 325,220 310,230" fill="none" stroke="${p.stroke}" stroke-width="1.8"/>` +
-      h.pill(442, 92, 'm₁', { fill: p.surface, border: p.accent, color: p.accent }) +
-      h.pill(435, 326, 'm_orthogonal = -1/m₁', { fill: p.surface, border: p.sage, color: p.sage })
-    );
-  },
-      'de-orthogonal-traj': (p, h) => {
-    const sx = x => 300 + x * 65;
-    const sy = y => 205 - y * 48;
-    return h.wrap(
-      h.axes(300, 205, 85, 515, 40, 365, 'x', 'y') +
-      h.curve(x => [x, 0.5 * x ** 3], -1.8, 1.8, 50, sx, sy, p.accent, 2.2) +
-      h.curve(x => [x, -0.5 * x ** 3], -1.8, 1.8, 50, sx, sy, p.accent, 2.2) +
-      `<ellipse cx="300" cy="205" rx="145" ry="62" fill="none" stroke="${p.sage}" stroke-width="2.6"/>` +
-      `<ellipse cx="300" cy="205" rx="95" ry="40" fill="none" stroke="${p.sage}" stroke-width="2.2"/>` +
-      h.pill(165, 68, 'Given: m_given', { fill: p.surface, border: p.accent, color: p.accent, size: 12 }) +
-      h.pill(435, 68, 'm_orthogonal = -1/m_given', { fill: p.surface, border: p.sage, color: p.sage, size: 11.5 })
-    );
-  },
-      'dc-constant': (p, h) => {
-    const sx = x => 120 + x * 80;
-    const sy = y => 315 - y * 45;
-    return h.wrap(
-      h.axes(120, 315, 80, 520, 55, 355, 'x', 'y') +
-      `<line x1="${sx(0)}" y1="${sy(3)}" x2="${sx(4.6)}" y2="${sy(3)}" stroke="${p.accent}" stroke-width="3"/>` +
-      h.mono(106, sy(3) + 4, 'C', p.accent, 14, 'end') +
-      h.pill(330, sy(3) - 36, 'y = C  →  dy/dx = 0 (zero tilt)', { fill: p.surface, border: p.sage, color: p.sage })
-    );
-  }
-    }
+}
   });
 })();

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-rect-vf diagram">
+        <defs>
+          <pattern id="mHatch-sci-rect-vf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-rect-vf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-rect-vf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-rect-vf-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="74" y1="320" x2="524" y2="320" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="104" y1="68" x2="104" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="518" y="310" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t</text><text x="116" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">v</text><line x1="104" y1="236" x2="466" y2="112" stroke="#D45432" stroke-width="3.2"/>
+       <circle cx="104" cy="236" r="5" fill="#181818"/><circle cx="466" cy="112" r="5.5" fill="#D45432"/><text x="94" y="240" fill="#181818" font-size="13.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">0</tspan></text><text x="476" y="116" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">f</tspan></text><text x="284" y="152" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">slope = a</text><text x="300" y="378.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → accelerating</tspan><tspan x="300" dy="16">− → decelerating</tspan></text>
+      </svg>

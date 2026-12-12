@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="dc-calc-y2 diagram">
+        <defs>
+          <pattern id="mHatch-dc-calc-y2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-dc-calc-y2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-dc-calc-y2-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-dc-calc-y2-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">4-Step Calculator Routine for y'' and R</text><rect x="65.0" y="95.0" width="200.0" height="62.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="165" y="131" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">1. Store A = y'(x)</text><line x1="275" y1="126" x2="325" y2="126" stroke="#181818" stroke-width="2"  marker-end="url(#mArr-dc-calc-y2-k)"/><rect x="330.0" y="95.0" width="215.0" height="62.0" rx="9" fill="#EDEAE2" stroke="#2B7A57" stroke-width="1.8"/><text x="437.5" y="131" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">2. Store B = y'(x+1e-5)</text><rect x="65.0" y="205.0" width="200.0" height="62.0" rx="9" fill="#EDEAE2" stroke="#B87B14" stroke-width="1.8"/><text x="165" y="232" fill="#B87B14" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">3. C = (B − A) / 1e-5</text><text x="165" y="252" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">SUBTRACT!</text><line x1="275" y1="236" x2="325" y2="236" stroke="#2B7A57" stroke-width="2.2"  marker-end="url(#mArr-dc-calc-y2-s)"/><rect x="335.0" y="205.0" width="205.0" height="62.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="437.5" y="241" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">4. R = (1+A<tspan baseline-shift="super" font-size="72%">2</tspan>)<tspan baseline-shift="super" font-size="72%">3/2</tspan>/|C|</text>
+      </svg>

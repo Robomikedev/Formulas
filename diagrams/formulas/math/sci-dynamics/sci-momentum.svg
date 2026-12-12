@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-momentum diagram">
+        <defs>
+          <pattern id="mHatch-sci-momentum" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-momentum-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-momentum-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-momentum-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="80" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Before Impact</text><circle cx="176" cy="134" r="24" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/>
+       <circle cx="424" cy="134" r="24" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.4"/><text x="176" y="139" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="424" y="139" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">2</tspan></text><line x1="206" y1="134" x2="276" y2="134" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-sci-momentum-a)"/><line x1="394" y1="134" x2="324" y2="134" stroke="#2B7A57" stroke-width="2.6"  marker-end="url(#mArr-sci-momentum-s)"/><text x="242" y="118" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="358" y="118" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">2</tspan></text><line x1="88" y1="192" x2="512" y2="192" stroke="#D4CFC5" stroke-width="1.6" stroke-dasharray="6 5"/><text x="300" y="220" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">After Impact</text><circle cx="212" cy="272" r="24" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.4"/>
+       <circle cx="388" cy="272" r="24" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.4"/><text x="212" y="277" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="388" y="277" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">m<tspan baseline-shift="sub" font-size="72%">2</tspan></text><line x1="182" y1="272" x2="112" y2="272" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-sci-momentum-a)"/><line x1="418" y1="272" x2="488" y2="272" stroke="#2B7A57" stroke-width="2.6"  marker-end="url(#mArr-sci-momentum-s)"/><text x="146" y="256" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">1</tspan>'</text><text x="454" y="256" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">v<tspan baseline-shift="sub" font-size="72%">2</tspan>'</text>
+      </svg>

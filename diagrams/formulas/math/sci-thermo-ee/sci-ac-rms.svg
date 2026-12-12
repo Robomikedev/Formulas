@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ac-rms diagram">
+        <defs>
+          <pattern id="mHatch-sci-ac-rms" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ac-rms-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ac-rms-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ac-rms-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="66" y1="216" x2="528" y2="216" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="88" y1="72" x2="88" y2="344" stroke="#5E5C56" stroke-width="1.6"/><text x="522" y="206" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">ωt</text><text x="100" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">I(t)</text><path d="M88.0,216.0 L92.7,208.9 L97.5,201.8 L102.2,194.8 L107.0,187.9 L111.7,181.1 L116.5,174.5 L121.2,168.1 L126.0,161.9 L130.7,156.0 L135.5,150.4 L140.2,145.1 L145.0,140.2 L149.7,135.6 L154.5,131.4 L159.2,127.7 L164.0,124.3 L168.7,121.4 L173.5,119.0 L178.2,117.0 L182.9,115.5 L187.7,114.6 L192.4,114.1 L197.2,114.1 L201.9,114.6 L206.7,115.5 L211.4,117.0 L216.2,119.0 L220.9,121.4 L225.7,124.3 L230.4,127.7 L235.2,131.4 L239.9,135.6 L244.7,140.2 L249.4,145.1 L254.2,150.4 L258.9,156.0 L263.6,161.9 L268.4,168.1 L273.1,174.5 L277.9,181.1 L282.6,187.9 L287.4,194.8 L292.1,201.8 L296.9,208.9 L301.6,216.0 L306.4,223.1 L311.1,230.2 L315.9,237.2 L320.6,244.1 L325.4,250.9 L330.1,257.5 L334.9,263.9 L339.6,270.1 L344.4,276.0 L349.1,281.6 L353.8,286.9 L358.6,291.8 L363.3,296.4 L368.1,300.6 L372.8,304.3 L377.6,307.7 L382.3,310.6 L387.1,313.0 L391.8,315.0 L396.6,316.5 L401.3,317.4 L406.1,317.9 L410.8,317.9 L415.6,317.4 L420.3,316.5 L425.1,315.0 L429.8,313.0 L434.6,310.6 L439.3,307.7 L444.0,304.3 L448.8,300.6 L453.5,296.4 L458.3,291.8 L463.0,286.9 L467.8,281.6 L472.5,276.0 L477.3,270.1 L482.0,263.9 L486.8,257.5 L491.5,250.9 L496.3,244.1 L501.0,237.2 L505.8,230.2 L510.5,223.1 L515.3,216.0 " fill="none" stroke="#D45432" stroke-width="2.8" /><line x1="88" y1="114" x2="514" y2="114" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 5"/>
+         <line x1="88" y1="143.9" x2="514" y2="143.9" stroke="#2B7A57" stroke-width="2.4" stroke-dasharray="7 4"/><text x="196" y="104" fill="#D45432" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Peak I<tspan baseline-shift="sub" font-size="72%">max</tspan></text><text x="512" y="133.8758" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Effective DC Heating (I<tspan baseline-shift="sub" font-size="72%">rms</tspan>)</text><text x="300" y="378" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Sinusoidal AC waveform vs. equivalent RMS heating level</text>
+      </svg>

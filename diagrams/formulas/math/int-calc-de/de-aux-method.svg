@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="de-aux-method diagram">
+        <defs>
+          <pattern id="mHatch-de-aux-method" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-de-aux-method-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-de-aux-method-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-de-aux-method-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <text x="300" y="58" fill="#181818" font-size="15" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Characteristic (Auxiliary) Equation Workflow</text><rect x="41.5" y="118.0" width="163.0" height="78.0" rx="9" fill="#EDEAE2" stroke="#D45432" stroke-width="1.8"/><text x="123" y="153" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">1. Replace y<tspan baseline-shift="super" font-size="72%">(n)</tspan></text><text x="123" y="173" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Swap y<tspan baseline-shift="super" font-size="72%">(n)</tspan> → m<tspan baseline-shift="super" font-size="72%">n</tspan></text><line x1="206" y1="157" x2="232" y2="157" stroke="#181818" stroke-width="2.2"  marker-end="url(#mArr-de-aux-method-k)"/><rect x="236.5" y="118.0" width="129.0" height="78.0" rx="9" fill="#EDEAE2" stroke="#B87B14" stroke-width="1.8"/><text x="301" y="153" fill="#B87B14" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">2. Solve m</text><text x="301" y="173" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Find all roots</text><line x1="370" y1="157" x2="396" y2="157" stroke="#2B7A57" stroke-width="2.2"  marker-end="url(#mArr-de-aux-method-s)"/><rect x="402.0" y="118.0" width="154.0" height="78.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="479" y="153" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">3. Build y(x)</text><text x="479" y="173" fill="#5E5C56" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Add C<tspan baseline-shift="sub" font-size="72%">1</tspan>, C<tspan baseline-shift="sub" font-size="72%">2</tspan>, ...</text><rect x="76.0" y="253.0" width="448" height="30" rx="8" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/><text x="300" y="272.5" fill="#181818" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Example: y‴ − 3y″ + 3y′ − y = 0  →  m<tspan baseline-shift="super" font-size="72%">3</tspan> − 3m<tspan baseline-shift="super" font-size="72%">2</tspan> + 3m − 1 = 0</text>
+      </svg>

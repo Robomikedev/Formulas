@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-darcy diagram">
+        <defs>
+          <pattern id="mHatch-sci-darcy" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-darcy-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-darcy-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-darcy-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="88" y="232" width="424" height="58" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4"/>
+       <rect x="164" y="102" width="16" height="130" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="1.8"/>
+       <rect x="424" y="158" width="16" height="74" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="1.8"/>
+       <line x1="172" y1="102" x2="432" y2="158" stroke="#D45432" stroke-width="2.4" stroke-dasharray="6 4"/><line x1="456" y1="104" x2="456" y2="156" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-sci-darcy-a)"/><text x="472" y="134" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Darcy h<tspan baseline-shift="sub" font-size="72%">L</tspan></text><text x="300" y="249.0" data-lines="3" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">Length L</tspan><tspan x="300" dy="17">Diameter D</tspan><tspan x="300" dy="17">Speed v</tspan></text>
+      </svg>

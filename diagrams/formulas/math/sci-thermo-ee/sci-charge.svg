@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-charge diagram">
+        <defs>
+          <pattern id="mHatch-sci-charge" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-charge-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-charge-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-charge-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="114" y="148" width="372" height="106" rx="53" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+       <ellipse cx="300" cy="201" rx="18" ry="53" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="182" cy="201" r="11" fill="#D45432"/><text x="182" y="206" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">+</text><circle cx="240" cy="201" r="11" fill="#D45432"/><text x="240" y="206" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">+</text><circle cx="300" cy="201" r="11" fill="#D45432"/><text x="300" y="206" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">+</text><circle cx="360" cy="201" r="11" fill="#D45432"/><text x="360" y="206" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">+</text><circle cx="418" cy="201" r="11" fill="#D45432"/><text x="418" y="206" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">+</text><line x1="188" y1="108" x2="412" y2="108" stroke="#D45432" stroke-width="2.8"  marker-end="url(#mArr-sci-charge-a)"/><text x="300" y="92" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Current I over Time t</text><text x="300" y="316" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Total Charge Q (Coulombs) crossing section</text>
+      </svg>

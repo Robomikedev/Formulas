@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ke-rot diagram">
+        <defs>
+          <pattern id="mHatch-sci-ke-rot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-ke-rot-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-ke-rot-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-ke-rot-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="204" r="96" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.6"/>
+       <circle cx="300" cy="204" r="14" fill="#FFFFFF" stroke="#181818" stroke-width="2"/>
+       <path d="M 300,86 A 118,118 0 0 1 418,204" fill="none" stroke="#D45432" stroke-width="3.2" marker-end="url(#mArr-sci-ke-rot-a)"/><text x="300" y="260" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Inertia I</text><text x="424" y="126" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">ω (rad/s)</text>
+      </svg>

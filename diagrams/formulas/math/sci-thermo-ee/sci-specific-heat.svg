@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-specific-heat diagram">
+        <defs>
+          <pattern id="mHatch-sci-specific-heat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-specific-heat-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-specific-heat-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-specific-heat-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="82" y1="322" x2="514" y2="322" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="112" y1="72" x2="112" y2="348" stroke="#5E5C56" stroke-width="1.6"/><text x="508" y="312" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Heat Q</text><text x="124" y="86" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Temp T</text><line x1="156" y1="274" x2="456" y2="114" stroke="#D45432" stroke-width="3.2"/>
+       <circle cx="156" cy="274" r="5" fill="#181818"/><circle cx="456" cy="114" r="5.5" fill="#D45432"/><text x="144" y="278" fill="#181818" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">t<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="468" y="118" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">t<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="374" y="256" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Sensible Heat (m · c<tspan baseline-shift="sub" font-size="72%">p</tspan> · Δt)</text>
+      </svg>

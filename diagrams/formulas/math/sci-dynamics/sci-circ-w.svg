@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-circ-w diagram">
+        <defs>
+          <pattern id="mHatch-sci-circ-w" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-circ-w-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-circ-w-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-circ-w-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="204" r="98" fill="none" stroke="#181818" stroke-width="2.4" stroke-dasharray="6 5"/>
+       <path d="M 300,88 A 116,116 0 0 1 416,204" fill="none" stroke="#D45432" stroke-width="3.2" marker-end="url(#mArr-sci-circ-w-a)"/><text x="300" y="208" fill="#D45432" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">ω<tspan baseline-shift="sub" font-size="72%">0</tspan> → ω<tspan baseline-shift="sub" font-size="72%">f</tspan></text><text x="422" y="122" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">α (rad/s<tspan baseline-shift="super" font-size="72%">2</tspan>)</text><text x="300" y="360.0" data-lines="2" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace"><tspan x="300" dy="0">+ → speeding up (+α)</tspan><tspan x="300" dy="16">− → slowing down (−α)</tspan></text>
+      </svg>

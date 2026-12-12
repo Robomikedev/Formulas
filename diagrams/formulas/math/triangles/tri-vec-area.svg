@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="tri-vec-area diagram">
+        <defs>
+          <pattern id="mHatch-tri-vec-area" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-tri-vec-area-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-tri-vec-area-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-tri-vec-area-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="78" y1="316" x2="522" y2="316" stroke="#5E5C56" stroke-width="1.6"/>
+       <line x1="126" y1="68" x2="126" y2="356" stroke="#5E5C56" stroke-width="1.6"/><text x="516" y="306" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">x</text><text x="138" y="82" fill="#5E5C56" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">y</text><polygon points="126,316 266,112 454,224" fill="url(#mHatch-tri-vec-area)" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="126" y1="316" x2="263" y2="116" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-tri-vec-area-a)"/><line x1="126" y1="316" x2="449" y2="226" stroke="#2B7A57" stroke-width="3"  marker-end="url(#mArr-tri-vec-area-s)"/><circle cx="126" cy="316" r="5.5" fill="#181818"/>
+       <circle cx="266" cy="112" r="5.5" fill="#D45432"/>
+       <circle cx="454" cy="224" r="5.5" fill="#2B7A57"/><text x="116" y="340" fill="#181818" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">A(0, 0)</text><text x="266" y="94" fill="#D45432" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><text x="468" y="228" fill="#2B7A57" font-size="15" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">C</text><text x="176" y="198" fill="#D45432" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Vec B</text><text x="318" y="294" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vec C</text><text x="284" y="220" fill="#181818" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Area A</text>
+      </svg>

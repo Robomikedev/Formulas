@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-hydro-cp diagram">
+        <defs>
+          <pattern id="mHatch-sci-hydro-cp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-hydro-cp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-hydro-cp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-hydro-cp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <line x1="112" y1="96" x2="488" y2="96" stroke="#2B7A57" stroke-width="2.6"/>
+       <rect x="112" y="96" width="376" height="236" fill="rgba(43,122,87,0.12)" stroke="none"/>
+       <rect x="348" y="168" width="20" height="132" fill="url(#mHatch-sci-hydro-cp)" stroke="#181818" stroke-width="2.4"/>
+       <line x1="256" y1="96" x2="256" y2="234" stroke="#2B7A57" stroke-width="2.2" stroke-dasharray="5 4"/>
+       <line x1="184" y1="96" x2="184" y2="264" stroke="#D45432" stroke-width="2.4" stroke-dasharray="5 4"/>
+       <circle cx="358" cy="234" r="5" fill="#2B7A57"/>
+       <circle cx="358" cy="264" r="5.5" fill="#D45432"/><line x1="264" y1="264" x2="340" y2="264" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-sci-hydro-cp-a)"/><rect x="175.5" y="153.9" width="75.5" height="18.2" rx="5" fill="#FFFFFF" stroke="#D4CFC5" stroke-width="1.2"/><text x="246" y="168" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">h̄ (c.g.)</text><text x="174" y="196" fill="#D45432" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">h<tspan baseline-shift="sub" font-size="72%">p</tspan> (c.p.)</text><text x="384" y="238" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">c.g.</text><text x="384" y="268" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">c.p. (below c.g.)</text><text x="300" y="372" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Center of pressure depth h<tspan baseline-shift="sub" font-size="72%">p</tspan> always exceeds centroid depth h̄</text>
+      </svg>

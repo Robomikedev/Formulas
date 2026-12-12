@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-transformer-impedance diagram">
+        <defs>
+          <pattern id="mHatch-sci-transformer-impedance" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-transformer-impedance-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-transformer-impedance-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-transformer-impedance-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <rect x="54.0" y="174.0" width="108.0" height="64.0" rx="9" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="1.8"/><text x="108" y="211" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Input Z<tspan baseline-shift="sub" font-size="72%">in</tspan></text><polyline points="166,184 244,184 244,136" fill="none" stroke="#181818" stroke-width="2.2"/>
+       <polyline points="166,228 244,228 244,276" fill="none" stroke="#181818" stroke-width="2.2"/>
+       <path d="M 244,136 C 272,136 272,171 244,171 C 272,171 272,206 244,206 C 272,206 272,241 244,241 C 272,241 272,276 244,276" fill="none" stroke="#D45432" stroke-width="2.8"/><line x1="292" y1="126" x2="292" y2="286" stroke="#181818" stroke-width="2.8"/>
+       <line x1="308" y1="126" x2="308" y2="286" stroke="#181818" stroke-width="2.8"/><path d="M 356,136 C 328,136 328,171 356,171 C 328,171 328,206 356,206 C 328,206 328,241 356,241 C 328,241 328,276 356,276" fill="none" stroke="#2B7A57" stroke-width="2.8"/>
+       <polyline points="356,136 356,184 434,184" fill="none" stroke="#181818" stroke-width="2.2"/>
+       <polyline points="356,276 356,228 434,228" fill="none" stroke="#181818" stroke-width="2.2"/><rect x="438.0" y="174.0" width="108.0" height="64.0" rx="9" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="1.8"/><text x="492" y="211" fill="#2B7A57" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk, sans-serif">Load Z<tspan baseline-shift="sub" font-size="72%">L</tspan></text><text x="244" y="114" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">N<tspan baseline-shift="sub" font-size="72%">p</tspan> turns</text><text x="356" y="114" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">N<tspan baseline-shift="sub" font-size="72%">s</tspan> turns</text><text x="300" y="362" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Secondary load reflected across turns ratio N<tspan baseline-shift="sub" font-size="72%">p</tspan> : N<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+      </svg>

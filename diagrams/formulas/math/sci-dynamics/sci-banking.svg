@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-banking diagram">
+        <defs>
+          <pattern id="mHatch-sci-banking" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
+          </pattern>
+          <marker id="mArr-sci-banking-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
+          </marker>
+          <marker id="mArr-sci-banking-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
+          </marker>
+          <marker id="mArr-sci-banking-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
+          </marker>
+        </defs>
+        <polygon points="116,314 484,314 484,186" fill="url(#mHatch-sci-banking)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
+       <g transform="translate(308,224) rotate(-19.2)">
+         <rect x="-42" y="-22" width="84" height="42" rx="7" fill="#FFFFFF" stroke="#181818" stroke-width="2.2"/>
+       </g>
+       <path d="M 188,314 A 72,72 0 0 0 183,290" fill="none" stroke="#B87B14" stroke-width="2.4"/><line x1="308" y1="224" x2="308" y2="300" stroke="#181818" stroke-width="2.6"  marker-end="url(#mArr-sci-banking-k)"/><line x1="308" y1="224" x2="424" y2="224" stroke="#D45432" stroke-width="2.8"  marker-end="url(#mArr-sci-banking-a)"/><line x1="308" y1="224" x2="276" y2="134" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-sci-banking-s)"/><text x="206" y="302" fill="#B87B14" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="292" y="294" fill="#181818" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">W</text><text x="436" y="228" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">F<tspan baseline-shift="sub" font-size="72%">c</tspan></text><text x="260" y="134" fill="#2B7A57" font-size="13" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Normal N</text>
+      </svg>
