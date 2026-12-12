@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-res-cos diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-mech-res-cos" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-mech-res-cos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-mech-res-cos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-mech-res-cos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-mech-res-cos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <polygon points="120,305 355,305 455,130" fill="url(#mdHatch-md-mech-res-cos)" stroke="none"/>
+  <line x1="120" y1="305" x2="348" y2="305" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-mech-res-cos)"/>
+  <line x1="355" y1="305" x2="450" y2="136" stroke="#B87B14" stroke-width="2.8" marker-end="url(#mdArrO-md-mech-res-cos)"/>
+  <line x1="120" y1="305" x2="448" y2="134" stroke="#D45432" stroke-width="3.2" marker-end="url(#mdArrA-md-mech-res-cos)"/>
+  <text x="238" y="334" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">F₁</text>
+  <text x="426" y="232" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">F₂</text>
+  <text x="265" y="198" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">R</text>
+  <text x="338" y="286" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">θ</text>
+  <text x="176" y="292" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">α</text>
+  <text x="424" y="168" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">δ</text>
+</svg>

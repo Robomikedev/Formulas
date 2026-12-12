@@ -312,8 +312,8 @@ window.OverviewModal = (() => {
         overviewSearchInput.select();
       }, 20);
     }
-    if (window.PackLoader && !window.PackLoader.isLoaded('power-plant')) {
-      window.PackLoader.ensure('power-plant').then(() => {
+    if (window.PackLoader && !window.PackLoader.areAllFormulasLoaded()) {
+      window.PackLoader.ensureAll(['power-plant', 'machine-design']).then(() => {
         if (overviewModal && !overviewModal.classList.contains('hidden')) {
           buildOverviewFilters();
           renderContent();

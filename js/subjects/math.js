@@ -97,7 +97,12 @@
     name: 'Machine Design',
     shortName: 'Machine Design',
     status: 'active',
-    topics: []
+    topics: [
+      {"id":"md-materials","name":"Engineering Materials","group":"Materials & Mechanics"},
+      {"id":"md-strength","name":"Strength of Materials","group":"Materials & Mechanics"},
+      {"id":"md-mechanics","name":"Engineering Mechanics","group":"Materials & Mechanics"},
+      {"id":"md-simple-machines","name":"Simple Machines","group":"Materials & Mechanics"}
+    ]
   });
 
   window.FormulaRegistry.registerSubject({

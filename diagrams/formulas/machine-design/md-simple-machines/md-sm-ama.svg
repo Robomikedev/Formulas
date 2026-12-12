@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-sm-ama diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-sm-ama" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-sm-ama" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-sm-ama" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-sm-ama" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-sm-ama" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="65" y="165" width="125" height="90" rx="10" fill="#EDEAE2" stroke="#181818" stroke-width="2"/>
+  <rect x="220" y="145" width="120" height="130" rx="10" fill="url(#mdHatch-md-sm-ama)" stroke="#D45432" stroke-width="2.4"/>
+  <rect x="370" y="165" width="125" height="90" rx="10" fill="#EDEAE2" stroke="#2B7A57" stroke-width="2"/>
+  <line x1="190" y1="210" x2="215" y2="210" stroke="#181818" stroke-width="2.4" marker-end="url(#mdArrK-md-sm-ama)"/>
+  <line x1="340" y1="210" x2="365" y2="210" stroke="#2B7A57" stroke-width="2.4" marker-end="url(#mdArrS-md-sm-ama)"/>
+  <line x1="280" y1="275" x2="280" y2="335" stroke="#B87B14" stroke-width="2.4" marker-end="url(#mdArrO-md-sm-ama)"/>
+  <text x="127" y="216" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">F_o, D_i</text>
+  <text x="280" y="216" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Machine</text>
+  <text x="432" y="216" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F_e, D_L</text>
+  <text x="280" y="360" fill="#B87B14" font-size="14" text-anchor="middle" class="svg-mono">W_f (friction)</text>
+</svg>

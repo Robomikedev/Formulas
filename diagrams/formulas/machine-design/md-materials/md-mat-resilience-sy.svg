@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mat-resilience-sy diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-mat-resilience-sy" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-mat-resilience-sy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-mat-resilience-sy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-mat-resilience-sy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-mat-resilience-sy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <line x1="90" y1="340" x2="495" y2="340" stroke="#181818" stroke-width="2.2" marker-end="url(#mdArrK-md-mat-resilience-sy)"/>
+  <line x1="90" y1="340" x2="90" y2="65" stroke="#181818" stroke-width="2.2" marker-end="url(#mdArrK-md-mat-resilience-sy)"/>
+  <polygon points="90,340 215,155 215,340" fill="url(#mdHatch-md-mat-resilience-sy)" stroke="none"/>
+  <path d="M 90,340 L 215,155 Q 315,90 455,148" fill="none" stroke="#D45432" stroke-width="3"/>
+  <line x1="215" y1="155" x2="215" y2="340" stroke="#2B7A57" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <line x1="90" y1="155" x2="215" y2="155" stroke="#2B7A57" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <circle cx="215" cy="155" r="5" fill="#D45432"/>
+  <text x="72" y="76" fill="#181818" font-size="24" text-anchor="middle" class="svg-label">σ</text>
+  <text x="488" y="368" fill="#181818" font-size="24" text-anchor="middle" class="svg-label">ε</text>
+  <text x="68" y="162" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">S_y</text>
+  <text x="215" y="368" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">ε_y</text>
+  <text x="142" y="232" fill="#5E5C56" font-size="13" text-anchor="middle" class="svg-mono">Slope = E</text>
+  <rect x="264" y="233" width="152" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
+  <text x="340" y="253" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">U_R = ½ S_y ε_y</text>
+</svg>

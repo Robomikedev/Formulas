@@ -1,5 +1,8 @@
 window.PackLoader = (() => {
   const GROUPS = {
+    'machine-design': [
+      'js/subjects/mdsp-b1.js'
+    ],
     'power-plant': [
       'js/subjects/pipe-thermo.js',
       'js/subjects/pipe-b1.js',
@@ -104,7 +107,7 @@ window.PackLoader = (() => {
     ensure,
     ensureAll,
     isLoaded: (g) => loaded.has(g),
-    areAllFormulasLoaded: () => loaded.has('power-plant'),
+    areAllFormulasLoaded: () => loaded.has('power-plant') && loaded.has('machine-design'),
     markLoaded,
     getGroupScripts: (g) => (GROUPS[g] ? GROUPS[g].slice() : []),
     getAllScripts: () => Object.values(GROUPS).flat()

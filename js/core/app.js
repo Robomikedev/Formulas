@@ -1264,17 +1264,19 @@ function renderHomeView() {
     return;
   }
 
-  if (activeSubject === 'power-plant' && window.PackLoader && !window.PackLoader.isLoaded('power-plant')) {
+  if ((activeSubject === 'power-plant' || activeSubject === 'machine-design') && window.PackLoader && !window.PackLoader.isLoaded(activeSubject)) {
+    const loadGroup = activeSubject;
+    const subLabel = loadGroup === 'machine-design' ? 'Machine Design' : 'Power Plant';
     if (builtHomeSubject !== activeSubject) buildHomeGrid();
     if (homeTopicGroups) {
-      homeTopicGroups.innerHTML = '<div class="nb-well p-6 text-center"><p class="text-xs font-bold nb-muted">Loading Power Plant formulas...</p></div>';
+      homeTopicGroups.innerHTML = `<div class="nb-well p-6 text-center"><p class="text-xs font-bold nb-muted">Loading ${subLabel} formulas...</p></div>`;
     }
     if (homeMasteryPill) homeMasteryPill.textContent = '…';
     if (homeStartBtn) {
       homeStartBtn.textContent = 'Loading...';
       homeStartBtn.disabled = true;
     }
-    window.PackLoader.ensure('power-plant').then(() => {
+    window.PackLoader.ensure(loadGroup).then(() => {
       builtHomeSubject = null;
       if (currentScreen === 'home' && homeTab === 'formulas') renderHomeView();
     });
@@ -1293,7 +1295,7 @@ function renderHomeView() {
 
   const quickPills = [];
   const resumeSlide = (lastSavedSession && lastSavedSession.slideId)
-    ? (window.FormulaRegistry.getFormulaById(lastSavedSession.slideId) || (lastSavedSession.subject === 'power-plant' ? { id: lastSavedSession.slideId } : null))
+    ? (window.FormulaRegistry.getFormulaById(lastSavedSession.slideId) || ((lastSavedSession.subject === 'power-plant' || lastSavedSession.subject === 'machine-design') ? { id: lastSavedSession.slideId } : null))
     : null;
   if (resumeSlide) {
     quickPills.push(`<button type="button" id="homeQuickResumeBtn" class="quick-pill">&#9654; Resume</button>`);
@@ -1328,8 +1330,8 @@ function renderHomeView() {
               targetSlideId: lastSavedSession.slideId || null
             });
           };
-          if (savedSub === 'power-plant' && window.PackLoader && !window.PackLoader.isLoaded('power-plant')) {
-            window.PackLoader.ensure('power-plant').then(runResume);
+          if ((savedSub === 'power-plant' || savedSub === 'machine-design') && window.PackLoader && !window.PackLoader.isLoaded(savedSub)) {
+            window.PackLoader.ensure(savedSub).then(runResume);
             return;
           }
           runResume();
@@ -1996,8 +1998,8 @@ function jumpToSlideById(targetId) {
   const targetSlide = window.FormulaRegistry
     ? window.FormulaRegistry.getFormulaById(targetId)
     : (window.GeometryBase ? window.GeometryBase.slides.find(s => s.id === targetId) : null);
-  if (!targetSlide && window.PackLoader && !window.PackLoader.isLoaded('power-plant')) {
-    window.PackLoader.ensure('power-plant').then(() => {
+  if (!targetSlide && window.PackLoader && !window.PackLoader.areAllFormulasLoaded()) {
+    window.PackLoader.ensureAll(['power-plant', 'machine-design']).then(() => {
       if (window.FormulaRegistry && window.FormulaRegistry.getFormulaById(targetId)) {
         jumpToSlideById(targetId);
       }
@@ -2157,8 +2159,8 @@ if (homeFormulaSearch) {
   homeFormulaSearch.addEventListener('input', (e) => {
     homeFormulaQuery = e.target.value;
     clearTimeout(formulaSearchTimer);
-    if (homeFormulaQuery.trim() && window.PackLoader && !window.PackLoader.isLoaded('power-plant')) {
-      window.PackLoader.ensure('power-plant').then(() => {
+    if (homeFormulaQuery.trim() && window.PackLoader && !window.PackLoader.areAllFormulasLoaded()) {
+      window.PackLoader.ensureAll(['power-plant', 'machine-design']).then(() => {
         if (currentScreen === 'home' && homeTab === 'formulas' && homeFormulaQuery.trim()) renderHomeView();
       });
     }

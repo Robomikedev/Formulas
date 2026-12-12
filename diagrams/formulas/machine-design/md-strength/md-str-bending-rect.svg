@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-bending-rect diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-str-bending-rect" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-str-bending-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-str-bending-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-str-bending-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-str-bending-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="200" y="105" width="160" height="210" fill="url(#mdHatch-md-str-bending-rect)" stroke="#181818" stroke-width="2.4"/>
+  <line x1="155" y1="210" x2="405" y2="210" stroke="#D45432" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="200" y1="340" x2="360" y2="340" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-str-bending-rect)" marker-end="url(#mdArrS-md-str-bending-rect)"/>
+  <line x1="385" y1="105" x2="385" y2="315" stroke="#D45432" stroke-width="2" marker-start="url(#mdArrA-md-str-bending-rect)" marker-end="url(#mdArrA-md-str-bending-rect)"/>
+  <text x="280" y="366" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">b</text>
+  <text x="408" y="216" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">h</text>
+  <text x="426" y="214" fill="#5E5C56" font-size="13" text-anchor="start" class="svg-mono">NA</text>
+</svg>

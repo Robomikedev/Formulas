@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-rect-cv diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-mech-rect-cv" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-mech-rect-cv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-mech-rect-cv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-mech-rect-cv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-mech-rect-cv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <line x1="85" y1="335" x2="490" y2="335" stroke="#181818" stroke-width="2.2" marker-end="url(#mdArrK-md-mech-rect-cv)"/>
+  <line x1="85" y1="335" x2="85" y2="75" stroke="#181818" stroke-width="2.2" marker-end="url(#mdArrK-md-mech-rect-cv)"/>
+  <rect x="85" y="175" width="340" height="160" fill="url(#mdHatch-md-mech-rect-cv)" stroke="none"/>
+  <line x1="85" y1="175" x2="425" y2="175" stroke="#D45432" stroke-width="3"/>
+  <text x="66" y="86" fill="#181818" font-size="22" text-anchor="middle" class="svg-label">v</text>
+  <text x="484" y="362" fill="#181818" font-size="22" text-anchor="middle" class="svg-label">t</text>
+  <text x="64" y="240" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">v₁</text>
+  <text x="444" y="122" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">v₂</text>
+  <rect x="153.5" y="263" width="203" height="30" rx="7" fill="#FFFFFF" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="255" y="283" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Area = Displacement s</text>
+</svg>
