@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-brk-shoe-mn diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-brk-shoe-mn" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-brk-shoe-mn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-brk-shoe-mn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-brk-shoe-mn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-brk-shoe-mn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="280" cy="205" r="120" fill="#EDEAE2" stroke="#181818" stroke-width="2.6"/>
+  <path d="M 225,108 A 110,110 0 0 0 225,302 L 245,288 A 86,86 0 0 1 245,122 Z" fill="url(#mdHatch-md-brk-shoe-mn)" stroke="#2B7A57" stroke-width="2.4"/>
+  <path d="M 335,108 A 110,110 0 0 1 335,302 L 315,288 A 86,86 0 0 0 315,122 Z" fill="url(#mdHatch-md-brk-shoe-mn)" stroke="#D45432" stroke-width="2.4"/>
+  <circle cx="255" cy="296" r="7" fill="#FFFFFF" stroke="#181818" stroke-width="2"/>
+  <circle cx="305" cy="296" r="7" fill="#FFFFFF" stroke="#181818" stroke-width="2"/>
+  <line x1="280" y1="114" x2="326" y2="114" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-brk-shoe-mn)"/>
+  <line x1="280" y1="114" x2="234" y2="114" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-brk-shoe-mn)"/>
+  <text x="280" y="104" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">F</text>
+  <text x="354" y="210" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">P_R</text>
+  <text x="206" y="210" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">P_L</text>
+  <text x="280" y="212" fill="#5E5C56" font-size="15" text-anchor="middle" class="svg-mono">r · a</text>
+  <rect x="32" y="357" width="496" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Internal Expanding Shoe Brake (Leading P_R · Trailing P_L)</text>
+</svg>

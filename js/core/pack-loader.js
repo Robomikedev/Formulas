@@ -2,7 +2,8 @@ window.PackLoader = (() => {
   const GROUPS = {
     'machine-design': [
       'js/subjects/mdsp-b1.js',
-      'js/subjects/mdsp-b2.js'
+      'js/subjects/mdsp-b2.js',
+      'js/subjects/mdsp-b3.js'
     ],
     'power-plant': [
       'js/subjects/pipe-thermo.js',

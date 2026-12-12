@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-cpl-bpin-ssmax diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-cpl-bpin-ssmax" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-cpl-bpin-ssmax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-cpl-bpin-ssmax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-cpl-bpin-ssmax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-cpl-bpin-ssmax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="280" cy="210" r="122" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <circle cx="280" cy="210" r="82" fill="none" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <circle cx="280" cy="210" r="40" fill="#FFFFFF" stroke="#181818" stroke-width="2.4"/>
+  <circle cx="362.0" cy="210.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="362.0" cy="210.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <circle cx="321.0" cy="281.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="321.0" cy="281.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <circle cx="239.0" cy="281.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="239.0" cy="281.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <circle cx="198.0" cy="210.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="198.0" cy="210.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <circle cx="239.0" cy="139.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="239.0" cy="139.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <circle cx="321.0" cy="139.0" r="14" fill="url(#mdHatch-md-cpl-bpin-ssmax)" stroke="#2B7A57" stroke-width="2"/><circle cx="321.0" cy="139.0" r="7" fill="#FFFFFF" stroke="#D45432" stroke-width="2"/>
+  <line x1="280" y1="210" x2="362" y2="210" stroke="#2B7A57" stroke-width="2" marker-end="url(#mdArrS-md-cpl-bpin-ssmax)"/>
+  <text x="322" y="198" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">D₁/2</text>
+  <text x="280" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>
+  <rect x="76.5" y="359" width="407" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="379" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Bushed-Pin Coupling (Pin d₁ · Bush d₂ · n Pins)</text>
+</svg>

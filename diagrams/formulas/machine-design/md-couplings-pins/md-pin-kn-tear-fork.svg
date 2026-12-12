@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-pin-kn-tear-fork diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-pin-kn-tear-fork" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-pin-kn-tear-fork" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-pin-kn-tear-fork" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-pin-kn-tear-fork" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-pin-kn-tear-fork" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="70" y="182" width="125" height="56" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="195" y="122" width="135" height="44" rx="5" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="195" y="254" width="135" height="44" rx="5" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="215" y="166" width="155" height="88" rx="5" fill="url(#mdHatch-md-pin-kn-tear-fork)" stroke="#181818" stroke-width="2.4"/>
+  <rect x="370" y="182" width="120" height="56" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="255" y="102" width="44" height="216" rx="5" fill="#FFFFFF" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="40" y1="210" x2="66" y2="210" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-pin-kn-tear-fork)"/>
+  <line x1="494" y1="210" x2="528" y2="210" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-pin-kn-tear-fork)"/>
+  <text x="277" y="92" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Pin d</text>
+  <text x="348" y="216" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Eye b</text>
+  <text x="222" y="148" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">a</text>
+  <text x="222" y="282" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">a</text>
+  <text x="130" y="216" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D</text>
+  <rect x="64.5" y="351" width="431" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Knuckle Joint (Double Shear Pin · Eye b · Fork 2a)</text>
+</svg>

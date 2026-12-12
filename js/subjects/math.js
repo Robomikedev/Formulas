@@ -105,7 +105,11 @@
       {"id":"md-theory-machines","name":"Theory of Machines","group":"Kinematics & Design Core"},
       {"id":"md-failure","name":"Theories of Failure","group":"Kinematics & Design Core"},
       {"id":"md-shafting","name":"Shafting","group":"Kinematics & Design Core"},
-      {"id":"md-keys-splines","name":"Keys & Splines","group":"Kinematics & Design Core"}
+      {"id":"md-keys-splines","name":"Keys & Splines","group":"Kinematics & Design Core"},
+      {"id":"md-couplings-pins","name":"Couplings & Pins","group":"Couplings, Friction & Bearings"},
+      {"id":"md-clutches","name":"Clutches","group":"Couplings, Friction & Bearings"},
+      {"id":"md-brakes","name":"Brakes","group":"Couplings, Friction & Bearings"},
+      {"id":"md-bearings","name":"Bearings","group":"Couplings, Friction & Bearings"}
     ]
   });
 

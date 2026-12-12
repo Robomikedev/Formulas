@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-cpl-comp-ff diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-cpl-comp-ff" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-cpl-comp-ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-cpl-comp-ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-cpl-comp-ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-cpl-comp-ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="70" y="175" width="208" height="70" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="282" y="175" width="208" height="70" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="160" y="130" width="240" height="160" rx="6" fill="url(#mdHatch-md-cpl-comp-ff)" stroke="#181818" stroke-width="2.6"/>
+  <line x1="280" y1="130" x2="280" y2="290" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="215" y1="100" x2="215" y2="128" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-cpl-comp-ff)"/>
+  <line x1="345" y1="100" x2="345" y2="128" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-cpl-comp-ff)"/>
+  <text x="280" y="96" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">n Clamping Bolts (F_b)</text>
+  <line x1="160" y1="316" x2="400" y2="316" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-cpl-comp-ff)" marker-end="url(#mdArrS-md-cpl-comp-ff)"/>
+  <text x="280" y="342" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">L</text>
+  <text x="115" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>
+  <text x="426" y="216" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">D</text>
+  <rect x="92.5" y="367" width="375" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Split Compression Coupling (Friction Drive)</text>
+</svg>

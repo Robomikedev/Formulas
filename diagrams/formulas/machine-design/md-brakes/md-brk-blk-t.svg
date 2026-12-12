@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-brk-blk-t diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-brk-blk-t" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-brk-blk-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-brk-blk-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-brk-blk-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-brk-blk-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="255" cy="225" r="96" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <path d="M 205,142 A 96,96 0 0 1 305,142 L 305,112 L 205,112 Z" fill="url(#mdHatch-md-brk-blk-t)" stroke="#D45432" stroke-width="2.4"/>
+  <line x1="105" y1="112" x2="465" y2="112" stroke="#181818" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="105" cy="112" r="7" fill="#FFFFFF" stroke="#181818" stroke-width="2.2"/>
+  <line x1="465" y1="54" x2="465" y2="105" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-brk-blk-t)"/>
+  <line x1="255" y1="128" x2="335" y2="128" stroke="#2B7A57" stroke-width="2.6" marker-end="url(#mdArrS-md-brk-blk-t)"/>
+  <text x="486" y="82" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">R</text>
+  <text x="348" y="134" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F</text>
+  <text x="255" y="232" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">Drum D</text>
+  <text x="180" y="100" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">a</text>
+  <text x="365" y="100" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">b</text>
+  <rect x="109" y="357" width="342" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">External Block Brake (Contact Angle 2θ)</text>
+</svg>
