@@ -109,7 +109,12 @@
       {"id":"md-couplings-pins","name":"Couplings & Pins","group":"Couplings, Friction & Bearings"},
       {"id":"md-clutches","name":"Clutches","group":"Couplings, Friction & Bearings"},
       {"id":"md-brakes","name":"Brakes","group":"Couplings, Friction & Bearings"},
-      {"id":"md-bearings","name":"Bearings","group":"Couplings, Friction & Bearings"}
+      {"id":"md-bearings","name":"Bearings","group":"Couplings, Friction & Bearings"},
+      {"id":"md-spur-gears","name":"Spur Gears","group":"Gears & Gear Trains"},
+      {"id":"md-helical-gears","name":"Helical Gears","group":"Gears & Gear Trains"},
+      {"id":"md-bevel-gears","name":"Bevel Gears","group":"Gears & Gear Trains"},
+      {"id":"md-worm-gears","name":"Worm Gears","group":"Gears & Gear Trains"},
+      {"id":"md-gear-trains","name":"Gear Trains","group":"Gears & Gear Trains"}
     ]
   });
 

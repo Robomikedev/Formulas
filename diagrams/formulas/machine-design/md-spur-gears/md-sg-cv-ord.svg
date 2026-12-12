@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-sg-cv-ord diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-sg-cv-ord" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-sg-cv-ord" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-sg-cv-ord" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-sg-cv-ord" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-sg-cv-ord" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="235" cy="215" r="102" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <circle cx="235" cy="215" r="92" fill="none" stroke="#5E5C56" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="337" cy="215" r="5" fill="#181818"/>
+  <line x1="337" y1="215" x2="337" y2="105" stroke="#D45432" stroke-width="3.2" marker-end="url(#mdArrA-md-sg-cv-ord)"/>
+  <line x1="337" y1="215" x2="255" y2="215" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-sg-cv-ord)"/>
+  <line x1="337" y1="215" x2="255" y2="105" stroke="#B87B14" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#mdArrO-md-sg-cv-ord)"/>
+  <text x="362" y="155" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F_t</text>
+  <text x="294" y="238" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F_r</text>
+  <text x="274" y="145" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">F_n</text>
+  <text x="322" y="168" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">θ</text>
+  <rect x="79" y="351" width="402" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Dynamic Tooth Load (Barth C_v / Buckingham F_d)</text>
+</svg>

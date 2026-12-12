@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-bg-do diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-bg-do" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-bg-do" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-bg-do" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-bg-do" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-bg-do" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <line x1="110" y1="265" x2="455" y2="265" stroke="#5E5C56" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <line x1="365" y1="80" x2="365" y2="330" stroke="#5E5C56" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <polygon points="150,150 245,195 245,335 150,380" fill="none" stroke="none"/>
+  <polygon points="145,180 230,214 230,316 145,350" fill="url(#mdHatch-md-bg-do)" stroke="#181818" stroke-width="2.4"/>
+  <polygon points="242,105 325,188 405,188 488,105" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <line x1="145" y1="180" x2="365" y2="265" stroke="#D45432" stroke-width="2.4"/>
+  <line x1="242" y1="105" x2="365" y2="265" stroke="#2B7A57" stroke-width="2.2"/>
+  <circle cx="365" cy="265" r="5" fill="#181818"/>
+  <text x="285" y="252" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">γ_p</text>
+  <text x="346" y="206" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">γ_g</text>
+  <text x="220" y="194" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">L</text>
+  <text x="124" y="268" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D_p</text>
+  <rect x="55" y="361" width="450" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Intersecting-Axis Bevel Pitch Cones (θ_s = γ_p + γ_g)</text>
+</svg>

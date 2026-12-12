@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-gt-roll-cext diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-gt-roll-cext" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-gt-roll-cext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-gt-roll-cext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-gt-roll-cext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-gt-roll-cext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="195" cy="205" r="68" fill="url(#mdHatch-md-gt-roll-cext)" stroke="#D45432" stroke-width="2.6"/>
+  <circle cx="363" cy="205" r="100" fill="#EDEAE2" stroke="#181818" stroke-width="2.6"/>
+  <line x1="195" y1="205" x2="363" y2="205" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-gt-roll-cext)" marker-end="url(#mdArrS-md-gt-roll-cext)"/>
+  <text x="195" y="198" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Driver 1</text>
+  <text x="195" y="224" fill="#181818" font-size="15" text-anchor="middle" class="svg-mono">N₁, T₁</text>
+  <text x="363" y="198" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Driven 2</text>
+  <text x="363" y="224" fill="#181818" font-size="15" text-anchor="middle" class="svg-mono">N₂, T₂</text>
+  <text x="279" y="190" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">C</text>
+  <rect x="127" y="349" width="306" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="369" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Pure Rolling Contact: D₁ N₁ = D₂ N₂</text>
+</svg>

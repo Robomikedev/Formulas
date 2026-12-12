@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-hg-tn diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-hg-tn" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-hg-tn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-hg-tn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-hg-tn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-hg-tn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="135" y="125" width="290" height="160" rx="8" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <line x1="175" y1="125" x2="255" y2="285" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="255" y1="125" x2="335" y2="285" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="335" y1="125" x2="415" y2="285" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="175" y1="125" x2="175" y2="285" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="175" y1="102" x2="255" y2="102" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-hg-tn)" marker-end="url(#mdArrS-md-hg-tn)"/>
+  <line x1="135" y1="312" x2="425" y2="312" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-hg-tn)" marker-end="url(#mdArrO-md-hg-tn)"/>
+  <text x="215" y="90" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">P_c</text>
+  <text x="280" y="338" fill="#B87B14" font-size="14" text-anchor="middle" class="svg-mono">Face Width b</text>
+  <text x="206" y="224" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">ψ</text>
+  <text x="308" y="216" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">P_cn</text>
+  <rect x="63" y="365" width="434" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="385" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Normal P_cn = P_c cos ψ  ·  Axial P_a = P_c / tan ψ</text>
+</svg>
