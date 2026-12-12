@@ -1922,3 +1922,25 @@ body.hide-diagrams #probRightPane {
 
 html.dark .diagram-svg-img { filter: invert(0.88) hue-rotate(180deg); }
 .diagram-preview-box.is-dark .diagram-svg-img { filter: invert(0.88) hue-rotate(180deg); }
+
+/* Inline topic badge shown only when diagrams are hidden */
+.hidden-diagram-pill {
+  display: none;
+  align-items: center;
+  gap: 0.38rem;
+  align-self: flex-start;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.25px solid var(--border);
+}
+
+body.hide-diagrams .hidden-diagram-pill {
+  display: inline-flex;
+}

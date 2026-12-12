@@ -12,6 +12,7 @@ window.ProblemStage = (() => {
   let timerMin = 0;
   let remainingSec = 0;
   let timerInterval = null;
+  let timerExpired = false;
   let initialized = false;
 
   // DOM refs
@@ -224,6 +225,7 @@ window.ProblemStage = (() => {
 
   function startTimer(minutes) {
     clearTimer();
+    timerExpired = false;
     timerMin = Math.max(0, Number(minutes) || 0);
     remainingSec = timerMin * 60;
     updateTimerUI();
@@ -233,7 +235,9 @@ window.ProblemStage = (() => {
       remainingSec = Math.max(0, remainingSec - 1);
       updateTimerUI();
       if (remainingSec <= 0) {
+        timerExpired = true;
         clearTimer();
+        if (list[idx]) renderQuestionPane(list[idx]);
         openDoneModal();
       }
     }, 1000);
@@ -460,6 +464,7 @@ window.ProblemStage = (() => {
     const ans = answers[p.id] || null;
     const autoReveal = isElementPractice(p);
     const isAnswered = !!ans || autoReveal;
+    const choicesLocked = isAnswered || timerExpired;
 
     if (choicesEl) {
       const choices = Array.isArray(p.choices) ? p.choices : [];
@@ -473,14 +478,14 @@ window.ProblemStage = (() => {
           ? window.ProblemWalkthroughs.renderInlineMathText(text)
           : esc(text);
         return `
-          <button type="button" data-prob-choice="${ci}" class="${cls}" ${isAnswered ? 'disabled' : ''}>
+          <button type="button" data-prob-choice="${ci}" class="${cls}" ${choicesLocked ? 'disabled' : ''}>
             <span class="prob-choice-key">${LETTERS[ci] || (ci + 1)}</span>
             <span class="text-xs sm:text-sm text-left leading-snug">${renderedText}</span>
           </button>
         `;
       }).join('');
 
-      if (!isAnswered) {
+      if (!choicesLocked) {
         choicesEl.querySelectorAll('[data-prob-choice]').forEach(btn => {
           btn.addEventListener('click', () => handlePick(Number(btn.dataset.probChoice)));
         });
@@ -597,7 +602,7 @@ window.ProblemStage = (() => {
 
   function handlePick(choiceIdx) {
     const p = list[idx];
-    if (!p || answers[p.id] || isElementPractice(p)) return;
+    if (!p || timerExpired || answers[p.id] || isElementPractice(p)) return;
     const isCorrect = choiceIdx === p.correctIndex;
     answers[p.id] = { pickedIndex: choiceIdx, isCorrect };
     stepIdx = 0; // Stays on bare visual until user clicks Step 1 ->
@@ -665,8 +670,11 @@ window.ProblemStage = (() => {
     if (doneCorrectEl) doneCorrectEl.textContent = `${correct} / ${total}`;
     if (doneScoreEl) doneScoreEl.textContent = allAutoReveal ? 'Done' : `${pct}%`;
     if (doneSubEl) {
-      doneSubEl.textContent = sessionLabel || '';
-      doneSubEl.classList.toggle('hidden', !sessionLabel);
+      const subText = timerExpired
+        ? (sessionLabel ? `${sessionLabel} · Time Up` : 'Time Up')
+        : (sessionLabel || '');
+      doneSubEl.textContent = subText;
+      doneSubEl.classList.toggle('hidden', !subText);
     }
     if (doneDeleteBtnEl) doneDeleteBtnEl.classList.toggle('hidden', !setId);
 
@@ -732,6 +740,7 @@ window.ProblemStage = (() => {
 
   function stop() {
     active = false;
+    timerExpired = false;
     clearTimer();
     closeDoneModal();
   }
@@ -766,7 +775,7 @@ window.ProblemStage = (() => {
     const isAnswered = !!answers[p.id] || isElementPractice(p);
     const key = e.key;
 
-    if (!isAnswered) {
+    if (!isAnswered && !timerExpired) {
       if (key >= '1' && key <= '4') {
         handlePick(Number(key) - 1);
         return true;

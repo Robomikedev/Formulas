@@ -291,6 +291,11 @@
 
       <!-- Prompt & 4 Choices -->
       <div class="w-full lg:w-[52%] flex flex-col gap-2.5 sm:gap-3.5 shrink-0 pb-[env(safe-area-inset-bottom,0px)]">
+        <div id="drillHiddenTopicPill" class="hidden-diagram-pill">
+          <span id="drillHiddenTopicSwatch" class="measure-swatch"></span>
+          <span id="drillHiddenTopicLabel">Area</span>
+        </div>
+
         <div class="flex items-center justify-between gap-2">
           <h2 id="drillTitle" class="text-base sm:text-2xl font-bold tracking-tight leading-tight truncate"></h2>
           <button id="drillNextBtn" type="button" class="hidden nb-btn-primary h-8 px-3.5 text-xs font-bold shrink-0">
@@ -366,6 +371,10 @@
       <!-- RIGHT HALF: Pure 1-Formula Focus (Details tucked in tab/sheet) -->
       <section class="right-pane w-full lg:w-[48%] lg:h-full lg:max-h-[640px] lg:overflow-y-auto pb-2 lg:pb-0">
         <div class="right-pane-inner">
+          <div id="slideHiddenTopicPill" class="hidden-diagram-pill">
+            <span id="slideHiddenTopicSwatch" class="measure-swatch"></span>
+            <span id="slideHiddenTopicLabel">Area</span>
+          </div>
           <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight">
             Area of a Triangle
           </h2>

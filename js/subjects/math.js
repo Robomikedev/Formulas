@@ -108,29 +108,24 @@
     topics: [
       {"id":"pp-thermo","name":"Thermodynamics","group":"Power Plant"},
       {"id":"pp-fluids","name":"Fluid Mechanics","group":"Power Plant"},
-      {"id":"pp-gas-cycles","name":"Gas Power Cycles","group":"Power Plant"}
-    ,
+      {"id":"pp-gas-cycles","name":"Gas Power Cycles","group":"Power Plant"},
       {"id":"pp-fuels","name":"Fuels & Combustion","group":"Power Plant"},
       {"id":"pp-diesel","name":"Diesel Power Plant","group":"Power Plant"},
       {"id":"pp-gas-turbine","name":"Gas Turbine Plant","group":"Power Plant"},
-      {"id":"pp-combined","name":"Combined Gas-Steam Cycle","group":"Power Plant"}
-    ,
+      {"id":"pp-combined","name":"Combined Gas-Steam Cycle","group":"Power Plant"},
       {"id":"pp-steam","name":"Steam Power Plant","group":"Power Plant"},
       {"id":"pp-geothermal","name":"Geothermal Power Plant","group":"Power Plant"},
-      {"id":"pp-nuclear","name":"Nuclear Power Plant","group":"Power Plant"}
-    ,
+      {"id":"pp-nuclear","name":"Nuclear Power Plant","group":"Power Plant"},
       {"id":"pp-hydro","name":"Hydroelectric Plant","group":"Power Plant"},
       {"id":"pp-solar","name":"Solar Power Plant","group":"Power Plant"},
       {"id":"pp-wind","name":"Wind Power Plant","group":"Power Plant"},
       {"id":"pp-foundation","name":"Machine Foundation","group":"Power Plant"},
       {"id":"pp-chimney","name":"Chimney","group":"Power Plant"},
-      {"id":"pp-var-load","name":"Variable Load","group":"Power Plant"}
-    ,
+      {"id":"pp-var-load","name":"Variable Load","group":"Power Plant"},
       {"id":"pp-heat-transfer","name":"Heat Transfer","group":"Industrial Plant"},
       {"id":"pp-pumps","name":"Pumps","group":"Industrial Plant"},
       {"id":"pp-compressors","name":"Compressors","group":"Industrial Plant"},
-      {"id":"pp-fans","name":"Fans & Blowers","group":"Industrial Plant"}
-    ,
+      {"id":"pp-fans","name":"Fans & Blowers","group":"Industrial Plant"},
       {"id":"pp-refrigeration","name":"Refrigeration","group":"Industrial Plant"},
       {"id":"pp-aircon","name":"Airconditioning","group":"Industrial Plant"},
       {"id":"pp-cooling-tower","name":"Cooling Tower","group":"Industrial Plant"},

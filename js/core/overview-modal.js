@@ -38,8 +38,9 @@ window.OverviewModal = (() => {
 
   function buildOverviewFilters() {
     if (!overviewFilterChips) return;
+    const allList = getAllFormulas();
     const activeSubs = window.FormulaRegistry
-      ? window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned')
+      ? window.FormulaRegistry.getSubjects().filter(s => s.status !== 'planned' && allList.some(f => (f.subject || 'math') === s.id))
       : [];
     const items = [
       { id: 'all', label: 'All' },
@@ -370,10 +371,16 @@ window.OverviewModal = (() => {
     initialized = true;
   }
 
+  function refreshTheme() {
+    if (!overviewModal || overviewModal.classList.contains('hidden')) return;
+    if (overviewMode === 'sheet') renderContent();
+  }
+
   return {
     init,
     open,
     close,
+    refreshTheme,
     isOpen: () => !!(overviewModal && !overviewModal.classList.contains('hidden')),
     getMode: () => overviewMode,
     slideMatchesQuery

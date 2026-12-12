@@ -243,6 +243,8 @@ const autoRotateBtn = document.getElementById('autoRotateBtn');
 const measurePill = document.getElementById('measurePill');
 const measureSwatch = document.getElementById('measureSwatch');
 const measureLabel = document.getElementById('measureLabel');
+const slideHiddenTopicSwatch = document.getElementById('slideHiddenTopicSwatch');
+const slideHiddenTopicLabel = document.getElementById('slideHiddenTopicLabel');
 
 function updateMeasurePill(slide) {
   if (!measurePill || !measureLabel || !measureSwatch || !slide) return;
@@ -256,8 +258,11 @@ function updateMeasurePill(slide) {
     'machine-design': dark ? '#5AC18E' : '#2B7A57',
     'power-plant': dark ? '#E6B14A' : '#B87B14'
   };
+  const swatchColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
   measureLabel.textContent = topicLabel;
-  measureSwatch.style.backgroundColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
+  measureSwatch.style.backgroundColor = swatchColor;
+  if (slideHiddenTopicLabel) slideHiddenTopicLabel.textContent = topicLabel;
+  if (slideHiddenTopicSwatch) slideHiddenTopicSwatch.style.backgroundColor = swatchColor;
 }
 const slideTitle = document.getElementById('slideTitle');
 const formulaBox = document.getElementById('formulaBox');
@@ -1936,6 +1941,9 @@ function applyTheme(mode) {
   }
   if (currentScreen === 'problems' && window.ProblemStage) {
     window.ProblemStage.refreshTheme();
+  }
+  if (window.OverviewModal && typeof window.OverviewModal.refreshTheme === 'function') {
+    window.OverviewModal.refreshTheme();
   }
 }
 

@@ -1,20 +1,201 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="alg-sig-figs diagram">
-        <defs>
-          <pattern id="mHatch-alg-sig-figs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
-            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
-          </pattern>
-          <marker id="mArr-alg-sig-figs-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
-          </marker>
-          <marker id="mArr-alg-sig-figs-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
-          </marker>
-          <marker id="mArr-alg-sig-figs-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
-          </marker>
-        </defs>
-        <rect x="170.0" y="81.0" width="260" height="30" rx="8" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/><text x="300" y="100.5" fill="#181818" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Scientific Notation Precision</text><rect x="114" y="156" width="164" height="66" rx="8" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.2"/>
-       <rect x="318" y="156" width="168" height="66" rx="8" fill="rgba(212,84,50,0.12)" stroke="#D45432" stroke-width="2.2"/><text x="196" y="196" fill="#2B7A57" font-size="22" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">a</text><text x="298" y="196" fill="#181818" font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">×</text><text x="402" y="196" fill="#D45432" font-size="22" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">10<tspan baseline-shift="super" font-size="72%">k</tspan></text><text x="196" y="250" fill="#2B7A57" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Mantissa (1 ≤ |a| &lt; 10)</text><text x="402" y="250" fill="#D45432" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Order of Magnitude</text><rect x="132.0" y="321.0" width="336" height="30" rx="8" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/><text x="300" y="340.5" fill="#181818" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Every digit in mantissa a is significant</text>
-      </svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 600 420"
+   role="img"
+   aria-label="alg-sig-figs diagram"
+   version="1.1"
+   id="svg10"
+   sodipodi:docname="alg-sig-figs.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview10"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.8928571"
+     inkscape:cx="300.07547"
+     inkscape:cy="210"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg10" />
+  <defs
+     id="defs3">
+    <pattern
+       id="mHatch-alg-sig-figs"
+       width="10"
+       height="10"
+       patternUnits="userSpaceOnUse"
+       patternTransform="rotate(45)">
+      <rect
+         width="10"
+         height="10"
+         fill="rgba(212,84,50,0.12)"
+         id="rect1" />
+      <line
+         x1="0"
+         y1="0"
+         x2="0"
+         y2="10"
+         stroke="#D45432"
+         stroke-opacity="0.28"
+         stroke-width="1.5"
+         id="line1" />
+    </pattern>
+    <marker
+       id="mArr-alg-sig-figs-a"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 z"
+         fill="#D45432"
+         id="path1" />
+    </marker>
+    <marker
+       id="mArr-alg-sig-figs-s"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 z"
+         fill="#2B7A57"
+         id="path2" />
+    </marker>
+    <marker
+       id="mArr-alg-sig-figs-k"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 z"
+         fill="#181818"
+         id="path3" />
+    </marker>
+  </defs>
+  <rect
+     x="170.0"
+     y="81.0"
+     width="260"
+     height="30"
+     rx="8"
+     fill="#EDEAE2"
+     stroke="#D4CFC5"
+     stroke-width="1.5"
+     id="rect3" />
+  <text
+     x="300"
+     y="100.5"
+     fill="#181818"
+     font-size="12.5"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text3">Scientific Notation Precision</text>
+  <rect
+     x="114"
+     y="156"
+     width="164"
+     height="66"
+     rx="8"
+     fill="rgba(43,122,87,0.12)"
+     stroke="#2B7A57"
+     stroke-width="2.2"
+     id="rect4" />
+  <rect
+     x="318"
+     y="156"
+     width="168"
+     height="66"
+     rx="8"
+     fill="rgba(212,84,50,0.12)"
+     stroke="#D45432"
+     stroke-width="2.2"
+     id="rect5" />
+  <text
+     x="196"
+     y="196"
+     fill="#2B7A57"
+     font-size="22"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text5">a</text>
+  <text
+     x="298"
+     y="196"
+     fill="#181818"
+     font-size="20"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text6">×</text>
+  <text
+     x="402"
+     y="196"
+     fill="#D45432"
+     font-size="22"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text7">10<tspan
+   baseline-shift="super"
+   font-size="72%"
+   id="tspan6">k</tspan></text>
+  <text
+     x="196"
+     y="250"
+     fill="#2B7A57"
+     font-size="12"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text8">Mantissa (1 ≤ |a| &lt; 10)</text>
+  <text
+     x="402"
+     y="250"
+     fill="#D45432"
+     font-size="12"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text9">Order of Magnitude</text>
+  <rect
+     x="132.0"
+     y="321.0"
+     width="336"
+     height="30"
+     rx="8"
+     fill="#EDEAE2"
+     stroke="#D4CFC5"
+     stroke-width="1.5"
+     id="rect9" />
+  <text
+     x="300"
+     y="340.5"
+     fill="#181818"
+     font-size="12"
+     font-weight="700"
+     text-anchor="middle"
+     font-family="JetBrains Mono, monospace"
+     id="text10">Every digit in mantissa a is significant</text>
+</svg>

@@ -67,7 +67,7 @@ window.FormulaDrill = (() => {
   let initialized = false;
 
   // DOM refs
-  let hudEl, progressEl, streakEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl;
+  let hudEl, progressEl, streakEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl, hiddenTopicSwatchEl, hiddenTopicLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
   let doneAccEl, doneStreakEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
 
@@ -92,6 +92,8 @@ window.FormulaDrill = (() => {
     measurePillEl = document.getElementById('drillMeasurePill');
     measureSwatchEl = document.getElementById('drillMeasureSwatch');
     measureLabelEl = document.getElementById('drillMeasureLabel');
+    hiddenTopicSwatchEl = document.getElementById('drillHiddenTopicSwatch');
+    hiddenTopicLabelEl = document.getElementById('drillHiddenTopicLabel');
     titleEl = document.getElementById('drillTitle');
     promptBoxEl = document.getElementById('drillPromptBox');
     promptOutEl = document.getElementById('drillPromptOut');
@@ -899,8 +901,11 @@ window.FormulaDrill = (() => {
       'machine-design': dark ? '#5AC18E' : '#2B7A57',
       'power-plant': dark ? '#E6B14A' : '#B87B14'
     };
+    const swatchColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
     measureLabelEl.textContent = topicLabel;
-    measureSwatchEl.style.backgroundColor = subColors[slide.subject] || (dark ? '#E87452' : '#D45432');
+    measureSwatchEl.style.backgroundColor = swatchColor;
+    if (hiddenTopicLabelEl) hiddenTopicLabelEl.textContent = topicLabel;
+    if (hiddenTopicSwatchEl) hiddenTopicSwatchEl.style.backgroundColor = swatchColor;
   }
 
   function renderDiagram(slide) {

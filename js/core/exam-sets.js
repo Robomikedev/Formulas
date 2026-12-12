@@ -89,7 +89,7 @@ window.ExamSets = (() => {
               return {
                 id: s.id,
                 name: String(s.name || 'Exam Set'),
-                subject: (s.subject === 'eng-econ' || s.subject === 'eng-sciences' || !s.subject) ? 'math' : s.subject,
+                subject: (s.subject === 'all') ? 'all' : ((s.subject === 'eng-econ' || s.subject === 'eng-sciences' || !s.subject) ? 'math' : s.subject),
                 mode: s.mode === 'practice' ? 'practice' : 'quiz',
                 timerMin: Math.max(0, Number(s.timerMin) || 0),
                 ids: cleanIds,
@@ -217,16 +217,17 @@ window.ExamSets = (() => {
   function renderCreateModal() {
     if (!createSetModal) return;
 
-    // 1. Subject chips (multi-select, only shown if >= 2 subjects have problems)
+    // 1. Always prune invalid/empty subjects before computing pool (prevents 0-avail lock from empty tabs)
     const allProbs = getAllProblems('all');
     const subsWithProbs = (window.FormulaRegistry ? window.FormulaRegistry.getSubjects() : [])
       .filter(s => allProbs.some(p => (p.subject || 'math') === s.id));
+    const validSubIds = new Set(subsWithProbs.map(s => s.id));
+    draftSubjects = draftSubjects.filter(id => validSubIds.has(id));
+
     if (setSubjectWrap && setSubjectChips) {
       const showSubs = subsWithProbs.length > 1;
       setSubjectWrap.classList.toggle('hidden', !showSubs);
       if (showSubs) {
-        const validSubIds = new Set(subsWithProbs.map(s => s.id));
-        draftSubjects = draftSubjects.filter(id => validSubIds.has(id));
         const allOn = draftSubjects.length === 0;
         setSubjectChips.innerHTML = [
           `<button type="button" data-set-sub="all" class="subject-chip ${allOn ? 'is-active' : ''}">All</button>`,
@@ -395,7 +396,8 @@ window.ExamSets = (() => {
 
     const customName = setNameInput ? setNameInput.value.trim() : '';
     const name = customName || buildAutoName(picked.length);
-    const subId = draftSubjects.length === 1 ? draftSubjects[0] : (getContext().subject || 'math');
+    const pickedSubs = [...new Set(picked.map(p => p.subject || 'math'))];
+    const subId = pickedSubs.length === 1 ? pickedSubs[0] : 'all';
 
     const newSet = {
       id: `set-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -417,7 +419,7 @@ window.ExamSets = (() => {
 
   function renderSetsGrid(containerEl, subjectId) {
     if (!containerEl) return;
-    const subSets = problemSets.filter(s => !subjectId || (s.subject || 'math') === subjectId);
+    const subSets = problemSets.filter(s => !subjectId || s.subject === 'all' || (s.subject || 'math') === subjectId);
     if (subSets.length === 0) {
       containerEl.classList.add('hidden');
       containerEl.innerHTML = '';
