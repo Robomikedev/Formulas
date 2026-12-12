@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-riv-len-csk diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-riv-len-csk" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-riv-len-csk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-riv-len-csk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-riv-len-csk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-riv-len-csk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="120" y="175" width="320" height="45" fill="#EDEAE2" stroke="#181818" stroke-width="2"/>
+  <rect x="120" y="220" width="320" height="45" fill="#EDEAE2" stroke="#181818" stroke-width="2"/>
+  <path d="M 235,175 A 45,36 0 0 1 325,175 Z" fill="url(#mdHatch-md-riv-len-csk)" stroke="#D45432" stroke-width="2.4"/>
+  <rect x="256" y="175" width="48" height="125" fill="url(#mdHatch-md-riv-len-csk)" stroke="#D45432" stroke-width="2.4"/>
+  <line x1="462" y1="175" x2="462" y2="265" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-riv-len-csk)" marker-end="url(#mdArrS-md-riv-len-csk)"/>
+  <line x1="335" y1="175" x2="335" y2="300" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-riv-len-csk)" marker-end="url(#mdArrO-md-riv-len-csk)"/>
+  <text x="482" y="226" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">t</text>
+  <text x="354" y="246" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">L</text>
+  <text x="280" y="224" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">d</text>
+  <rect x="26" y="351" width="508" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Unwin d = 6√t (mm)  ·  Snap L = t + 1.2d  ·  CSK L = t + 0.7d</text>
+</svg>

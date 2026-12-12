@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-wr-wtotal diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-wr-wtotal" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-wr-wtotal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-wr-wtotal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-wr-wtotal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-wr-wtotal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <circle cx="280" cy="108" r="46" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <line x1="234" y1="108" x2="234" y2="255" stroke="#D45432" stroke-width="4"/>
+  <rect x="184" y="255" width="100" height="72" rx="6" fill="url(#mdHatch-md-wr-wtotal)" stroke="#181818" stroke-width="2.4"/>
+  <line x1="316" y1="245" x2="316" y2="165" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-wr-wtotal)"/>
+  <line x1="154" y1="108" x2="154" y2="255" stroke="#5E5C56" stroke-width="1.8" marker-start="url(#mdArrK-md-wr-wtotal)" marker-end="url(#mdArrK-md-wr-wtotal)"/>
+  <text x="234" y="296" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">Load W_L</text>
+  <text x="336" y="208" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">a (+ up)</text>
+  <text x="136" y="188" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">L</text>
+  <text x="258" y="198" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">W_R</text>
+  <rect x="89" y="353" width="382" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Mine Hoist Rope: F_t = (W_L/n + W_R)(1 ± a/g)</text>
+</svg>

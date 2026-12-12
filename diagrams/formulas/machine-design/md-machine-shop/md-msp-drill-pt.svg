@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-msp-drill-pt diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-msp-drill-pt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-msp-drill-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-msp-drill-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-msp-drill-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-msp-drill-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="115" y="195" width="330" height="105" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <rect x="242" y="80" width="76" height="175" fill="url(#mdHatch-md-msp-drill-pt)" stroke="#181818" stroke-width="2.4"/>
+  <polygon points="242,255 318,255 280,295" fill="url(#mdHatch-md-msp-drill-pt)" stroke="#D45432" stroke-width="2.6"/>
+  <line x1="242" y1="62" x2="318" y2="62" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-msp-drill-pt)" marker-end="url(#mdArrS-md-msp-drill-pt)"/>
+  <line x1="464" y1="195" x2="464" y2="300" stroke="#5E5C56" stroke-width="2" marker-start="url(#mdArrK-md-msp-drill-pt)" marker-end="url(#mdArrK-md-msp-drill-pt)"/>
+  <line x1="336" y1="255" x2="336" y2="295" stroke="#D45432" stroke-width="2" marker-start="url(#mdArrA-md-msp-drill-pt)" marker-end="url(#mdArrA-md-msp-drill-pt)"/>
+  <text x="280" y="50" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Drill D_p</text>
+  <text x="482" y="254" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">t</text>
+  <text x="366" y="280" fill="#D45432" font-size="14" text-anchor="start" class="svg-mono">A ≈ 0.3 D</text>
+  <text x="280" y="276" fill="#181818" font-size="12" text-anchor="middle" class="svg-mono">118°</text>
+  <rect x="57.5" y="353" width="445" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Twist Drilling (Through-Hole T_m = (t + 0.3 D) / f N)</text>
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-msp-ortho-pq diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-msp-ortho-pq" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-msp-ortho-pq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-msp-ortho-pq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-msp-ortho-pq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-msp-ortho-pq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="75" y="255" width="380" height="72" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
+  <rect x="75" y="210" width="205" height="45" fill="url(#mdHatch-md-msp-ortho-pq)" stroke="#181818" stroke-width="2"/>
+  <polygon points="280,255 345,105 445,145 385,255" fill="#FFFFFF" stroke="#181818" stroke-width="2.4"/>
+  <line x1="280" y1="255" x2="232" y2="210" stroke="#D45432" stroke-width="3"/>
+  <polygon points="232,210 280,255 335,128 282,92" fill="url(#mdHatch-md-msp-ortho-pq)" stroke="#2B7A57" stroke-width="2.2"/>
+  <line x1="160" y1="232" x2="215" y2="232" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-msp-ortho-pq)"/>
+  <text x="180" y="220" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">v</text>
+  <text x="238" y="248" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">φ</text>
+  <text x="326" y="150" fill="#B87B14" font-size="18" text-anchor="middle" class="svg-label">α</text>
+  <text x="54" y="238" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">t₀</text>
+  <text x="305" y="118" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">t_c</text>
+  <rect x="45.5" y="353" width="469" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Orthogonal Chip Cutting (Merchant Circle · r = t₀ / t_c)</text>
+</svg>

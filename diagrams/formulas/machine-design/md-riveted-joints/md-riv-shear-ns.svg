@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-riv-shear-ns diagram">
+  <defs>
+    <style>
+      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
+      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+    </style>
+    <pattern id="mdHatch-md-riv-shear-ns" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mdArrA-md-riv-shear-ns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
+    <marker id="mdArrS-md-riv-shear-ns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
+    <marker id="mdArrO-md-riv-shear-ns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
+    <marker id="mdArrK-md-riv-shear-ns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
+  </defs>
+  <rect x="75" y="175" width="202" height="58" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="283" y="175" width="202" height="58" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
+  <rect x="145" y="135" width="270" height="40" fill="#FFFFFF" stroke="#181818" stroke-width="2.2"/>
+  <rect x="145" y="233" width="270" height="40" fill="#FFFFFF" stroke="#181818" stroke-width="2.2"/>
+  <rect x="200" y="122" width="32" height="164" rx="6" fill="url(#mdHatch-md-riv-shear-ns)" stroke="#D45432" stroke-width="2.4"/>
+  <rect x="328" y="122" width="32" height="164" rx="6" fill="url(#mdHatch-md-riv-shear-ns)" stroke="#D45432" stroke-width="2.4"/>
+  <line x1="188" y1="175" x2="244" y2="175" stroke="#2B7A57" stroke-width="3"/>
+  <line x1="188" y1="233" x2="244" y2="233" stroke="#2B7A57" stroke-width="3"/>
+  <rect x="45.5" y="341" width="469" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
+  <text x="280" y="361" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Double-Strap Butt Joint (n_s = 2 Shear Planes per Rivet)</text>
+</svg>

@@ -119,7 +119,12 @@
       {"id":"md-springs","name":"Springs","group":"Energy, Belts & Vessels"},
       {"id":"md-belts","name":"Belts","group":"Energy, Belts & Vessels"},
       {"id":"md-roller-chains","name":"Roller Chains","group":"Energy, Belts & Vessels"},
-      {"id":"md-pressure-vessels","name":"Pressure Vessels","group":"Energy, Belts & Vessels"}
+      {"id":"md-pressure-vessels","name":"Pressure Vessels","group":"Energy, Belts & Vessels"},
+      {"id":"md-wire-ropes","name":"Wire Ropes","group":"Ropes, Fasteners & Shop"},
+      {"id":"md-screw-fastenings","name":"Screw Fastenings","group":"Ropes, Fasteners & Shop"},
+      {"id":"md-riveted-joints","name":"Riveted Joints","group":"Ropes, Fasteners & Shop"},
+      {"id":"md-welded-joints","name":"Welded Joints","group":"Ropes, Fasteners & Shop"},
+      {"id":"md-machine-shop","name":"Machine Shop Practice","group":"Ropes, Fasteners & Shop"}
     ]
   });
 

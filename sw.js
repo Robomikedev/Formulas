@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v168';
+const CACHE_NAME = 'formulas-v169';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -76,6 +76,7 @@ const PRECACHE_ASSETS = [
   './js/subjects/mdsp-b3.js',
   './js/subjects/mdsp-b4.js',
   './js/subjects/mdsp-b5.js',
+  './js/subjects/mdsp-b6.js',
   './js/subjects/mesl-econ.js',
   './js/subjects/mesl-math-1.js',
   './js/subjects/mesl-math-2.js',
