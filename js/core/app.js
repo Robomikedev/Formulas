@@ -107,7 +107,7 @@ function get2DSVG(id) {
     });
     if (meslSvg) return meslSvg;
   }
-  return wrap('');
+  return '';
 }
 
 const Engine3D = window.Engine3D;

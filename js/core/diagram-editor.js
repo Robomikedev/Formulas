@@ -1,13 +1,15 @@
 window.DiagramEditor = (() => {
   const LOC = (typeof window !== 'undefined' && window.location) ? window.location : null;
+  const IS_FILE = !!(LOC && LOC.protocol === 'file:');
   const IS_LOCAL = !!(LOC && (
-    LOC.protocol === 'file:' ||
+    IS_FILE ||
     LOC.hostname === 'localhost' ||
     LOC.hostname === '127.0.0.1' ||
     LOC.hostname === '[::1]'
   ));
 
   let serverOnline = false;
+  let hasEditableSource = false;
   let initialized = false;
   let activeSlide = null;
   let activeRelPath = '';
@@ -22,8 +24,25 @@ window.DiagramEditor = (() => {
     statusEl.dataset.tone = tone;
   }
 
+  function syncActionButtons() {
+    if (revealBtn) revealBtn.classList.toggle('hidden', !serverOnline);
+    if (openFileBtn) openFileBtn.classList.toggle('hidden', !serverOnline);
+    if (reloadBtn) reloadBtn.classList.toggle('hidden', !serverOnline);
+    if (downloadBtn) downloadBtn.disabled = !hasEditableSource;
+    if (saveBtn) {
+      saveBtn.textContent = serverOnline ? 'Save to File' : 'Download .svg';
+      saveBtn.disabled = !hasEditableSource;
+    }
+    if (codeArea) {
+      codeArea.disabled = !hasEditableSource;
+      codeArea.placeholder = hasEditableSource
+        ? ''
+        : 'Browser blocks reading local SVG files over file://. Double-click start-dev.bat (http://127.0.0.1:4173) to edit source, reveal in Explorer, and save directly — or use "Replace .svg" above.';
+    }
+  }
+
   async function probeLocalServer() {
-    if (!IS_LOCAL || (LOC && LOC.protocol === 'file:') || typeof fetch !== 'function') {
+    if (!IS_LOCAL || IS_FILE || typeof fetch !== 'function') {
       serverOnline = false;
       syncActionButtons();
       return false;
@@ -38,15 +57,6 @@ window.DiagramEditor = (() => {
     return serverOnline;
   }
 
-  function syncActionButtons() {
-    if (revealBtn) revealBtn.classList.toggle('hidden', !serverOnline);
-    if (openFileBtn) openFileBtn.classList.toggle('hidden', !serverOnline);
-    if (reloadBtn) reloadBtn.classList.toggle('hidden', !serverOnline);
-    if (saveBtn) {
-      saveBtn.textContent = serverOnline ? 'Save to File' : 'Download .svg';
-    }
-  }
-
   function updatePreviews(rawSvg) {
     if (!window.DiagramLoader) return;
     const themedLight = window.DiagramLoader.themeifySvg(rawSvg, 'edL');
@@ -55,21 +65,10 @@ window.DiagramEditor = (() => {
     if (previewDarkEl) previewDarkEl.innerHTML = themedDark;
   }
 
-  function getCurrentLightRawSvg(slide) {
-    if (!slide) return '';
-    // Generate clean Light-mode SVG from legacy renderer if no external file exists yet
-    const htmlEl = document.documentElement;
-    const wasDark = htmlEl.classList.contains('dark');
-    if (wasDark) htmlEl.classList.remove('dark');
-    let svg = '';
-    try {
-      if (window.AppBridge && typeof window.AppBridge.get2DSVG === 'function') {
-        svg = window.AppBridge.get2DSVG(slide.id) || '';
-      }
-    } finally {
-      if (wasDark) htmlEl.classList.add('dark');
-    }
-    return svg.trim();
+  function renderImgPreviews(relPath) {
+    const imgHtml = `<img src="./${relPath}" alt="SVG preview" class="diagram-svg-img w-full h-full max-w-full max-h-full object-contain" />`;
+    if (previewLightEl) previewLightEl.innerHTML = imgHtml;
+    if (previewDarkEl) previewDarkEl.innerHTML = imgHtml;
   }
 
   async function loadCurrentSource(forceDisk = false) {
@@ -94,19 +93,33 @@ window.DiagramEditor = (() => {
     }
 
     if (raw) {
+      hasEditableSource = true;
       if (codeArea) codeArea.value = raw.trim();
       updatePreviews(raw);
-      setStatus(serverOnline ? 'Loaded from local SVG file' : 'Loaded SVG (run start-dev.bat for Explorer & direct Save)');
-    } else {
-      const fallbackSvg = getCurrentLightRawSvg(activeSlide);
-      if (codeArea) codeArea.value = fallbackSvg;
-      updatePreviews(fallbackSvg);
+      syncActionButtons();
       setStatus(
-        serverOnline
-          ? 'Not yet saved as .svg — click Save to File to create it'
-          : 'Run start-dev.bat for 1-click Explorer reveal & direct Save'
+        serverOnline ? 'Loaded from local SVG file' : 'Loaded SVG (run start-dev.bat for Explorer & direct Save)',
+        'muted'
       );
+      return;
     }
+
+    // file:// CORS or missing source: never fall back to an empty SVG shell
+    hasEditableSource = false;
+    if (codeArea) codeArea.value = '';
+    if (window.DiagramLoader && window.DiagramLoader.hasExternal(activeSlide.id)) {
+      renderImgPreviews(activeRelPath);
+    } else {
+      if (previewLightEl) previewLightEl.innerHTML = '';
+      if (previewDarkEl) previewDarkEl.innerHTML = '';
+    }
+    syncActionButtons();
+    setStatus(
+      IS_FILE
+        ? 'Opened via file:// — run start-dev.bat for live editing, Explorer reveal & Save'
+        : 'SVG file not found on disk — use Replace .svg to import one',
+      'err'
+    );
   }
 
   async function openForCurrentSlide() {
@@ -144,7 +157,7 @@ window.DiagramEditor = (() => {
   }
 
   async function saveCurrentSvg() {
-    if (!activeSlide || !codeArea) return;
+    if (!activeSlide || !codeArea || !hasEditableSource) return;
     const content = codeArea.value.trim();
     if (!content.includes('<svg')) {
       setStatus('Invalid SVG: missing <svg> root tag', 'err');
@@ -189,10 +202,6 @@ window.DiagramEditor = (() => {
 
   async function callLocalAction(endpoint, busyMsg, okMsg) {
     if (!serverOnline || !activeSlide) return;
-    // Ensure the file exists on disk before revealing/opening it!
-    if (window.DiagramLoader && !window.DiagramLoader.hasExternal(activeSlide.id) && codeArea && codeArea.value.includes('<svg')) {
-      await saveCurrentSvg();
-    }
     setStatus(busyMsg, 'muted');
     try {
       const res = await fetch(endpoint, {
@@ -295,9 +304,11 @@ window.DiagramEditor = (() => {
             setStatus('Selected file is not a valid SVG', 'err');
             return;
           }
+          hasEditableSource = true;
           if (codeArea) codeArea.value = txt;
           updatePreviews(txt);
-          setStatus(`Imported ${file.name} — click Save to apply`, 'ok');
+          syncActionButtons();
+          setStatus(`Imported ${file.name} — click ${serverOnline ? 'Save to File' : 'Download .svg'}`, 'ok');
         };
         reader.readAsText(file);
         importInput.value = '';
@@ -305,7 +316,7 @@ window.DiagramEditor = (() => {
     }
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
-        if (!activeSlide || !codeArea) return;
+        if (!activeSlide || !codeArea || !hasEditableSource) return;
         triggerDownload(`${activeSlide.id}.svg`, codeArea.value.trim());
         setStatus(`Downloaded ${activeSlide.id}.svg`, 'ok');
       });

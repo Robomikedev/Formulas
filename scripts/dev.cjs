@@ -60,7 +60,7 @@ function readJsonBody(req) {
 
 function revealInExplorer(fullPath) {
   if (process.platform === 'win32') {
-    spawn('explorer.exe', [`/select,${fullPath}`], { detached: true, stdio: 'ignore' }).unref();
+    spawn('explorer.exe', [`/select,"${fullPath.replace(/\//g, '\\')}"`], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref();
   } else if (process.platform === 'darwin') {
     spawn('open', ['-R', fullPath], { detached: true, stdio: 'ignore' }).unref();
   } else {
