@@ -370,23 +370,6 @@ const FORMULA_TO_PROB_TOPICS = {
   'sci-fluids-shop': ['Thermo & Fluids']
 };
 
-function getMatchingProblems(scope = 'selected') {
-  if (!window.FormulaRegistry) return [];
-  let topicFilter = null;
-  if (scope === 'selected' && selectedTopics.length > 0) {
-    const mapped = new Set();
-    selectedTopics.forEach(t => {
-      const alias = (window.FormulaRegistry && window.FormulaRegistry.getProblemTopicsForFormulaTopic(t)) || FORMULA_TO_PROB_TOPICS[t];
-      if (alias) alias.forEach(a => mapped.add(a));
-      else mapped.add(t);
-    });
-    topicFilter = [...mapped];
-  }
-  return window.FormulaRegistry.getProblems({
-    subjectId: activeSubject,
-    topics: topicFilter
-  });
-}
 
 function getAllSubjectProblems(subject = activeSubject) {
   return window.FormulaRegistry
@@ -450,56 +433,8 @@ function getFilteredHomeProblems() {
   });
 }
 
-function getFilteredHomeElements() {
-  const q = homeElemQuery.trim().toLowerCase();
-  const pool = getAllSubjectProblems(homeElemSubject).filter(isElementProblem);
-  return pool.filter(p => problemMatchesSearch(p, q));
-}
 
-function showProblemView(list, opts = {}) {
-  const launch = () => {
-    clearSpotlight(true);
-    closeDetailSheet();
-    closeRecallSummary();
-    closeViewDoneModal();
-    if (window.FormulaDrill) window.FormulaDrill.stop();
-    Engine3D.stop();
-    currentScreen = 'problems';
-    syncHeaderForScreen();
-    if (window.ProblemStage) {
-      window.ProblemStage.start(list, opts);
-    }
-  };
-  if (window.PackLoader && (!window.PackLoader.isLoaded('problems-math') || !window.PackLoader.isLoaded('walkthroughs-math'))) {
-    window.PackLoader.ensureAll(['problems-math', 'walkthroughs-math']).then(launch);
-    return;
-  }
-  launch();
-}
 
-function openProblemsModal(customList = null, customLabel = null, opts = {}) {
-  const launch = () => {
-    let list = Array.isArray(customList) ? customList : null;
-    if (!list) {
-      if (currentScreen === 'home' || currentScreen === 'drill') {
-        selectedTopics = [...homeSelectedTopics];
-      }
-      const scoped = getMatchingProblems('selected');
-      list = scoped.length > 0 ? scoped : getMatchingProblems('all');
-    }
-    if (!list.length) return;
-    showProblemView(list, {
-      mode: opts.mode || homeProbMode || 'practice',
-      startIndex: opts.startIndex || 0,
-      label: customLabel || ''
-    });
-  };
-  if (!Array.isArray(customList) && window.PackLoader && !window.PackLoader.isLoaded('problems-math')) {
-    window.PackLoader.ensure('problems-math').then(launch);
-    return;
-  }
-  launch();
-}
 
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
@@ -658,9 +593,6 @@ function loadHomeState() {
       return (def && def.status === 'active') ? def.id : null;
     };
 
-    if (st.homeTab === 'formulas' || st.homeTab === 'problems' || st.homeTab === 'elements') {
-      homeTab = st.homeTab;
-    }
     const sub = validSub(st.activeSubject);
     if (sub) activeSubject = sub;
 
@@ -746,7 +678,7 @@ function syncHeaderForScreen() {
   if (slideStageEl) slideStageEl.classList.toggle('hidden', !onSlides);
   if (slideFooter) slideFooter.classList.toggle('hidden', !onSlides);
   if (drillStageEl) drillStageEl.classList.toggle('hidden', !onDrill);
-  if (problemStageEl) problemStageEl.classList.toggle('hidden', !onProblems);
+  if (problemStageEl) problemStageEl?.classList.toggle('hidden', !onProblems);
   if (problemFooterEl) problemFooterEl.classList.toggle('hidden', !onProblems);
 
   if (homeBackBtn) {
@@ -929,7 +861,7 @@ function renderPaginatedProblemRows(containerEl, matches, pageState, setPageFn, 
     btn.addEventListener('click', () => {
       const id = btn.dataset.openProb;
       const startIdx = Math.max(0, matches.findIndex(p => p.id === id));
-      showProblemView(matches, { mode: homeProbMode, startIndex: startIdx, label: matches[startIdx]?.title || 'Problems' });
+      void 0;
     });
   });
 
@@ -965,206 +897,8 @@ function renderSubjectChipRow(containerEl, activeId, onPick) {
   });
 }
 
-function syncProblemDock(matchCount) {
-  if (homeProbModePracticeBtn) homeProbModePracticeBtn.classList.toggle('is-active', homeProbMode === 'practice');
-  if (homeProbModeQuizBtn) homeProbModeQuizBtn.classList.toggle('is-active', homeProbMode === 'quiz');
-  if (homeProbShuffleBtn) {
-    homeProbShuffleBtn.classList.toggle('is-active', homeProbShuffle);
-    homeProbShuffleBtn.setAttribute('aria-pressed', String(homeProbShuffle));
-  }
-  if (homeProbStartBtn) {
-    const verb = homeProbMode === 'quiz' ? 'Start Quiz' : 'Start Practice';
-    homeProbStartBtn.textContent = matchCount > 0 ? `${verb} (${matchCount})` : verb;
-    homeProbStartBtn.disabled = matchCount === 0;
-  }
-}
 
-function renderHomeProblemsPane() {
-  if (!homeProblemsPane) return;
-  saveHomeState();
 
-  renderSubjectChipRow(homeProbSubjectChips, homeProbSubject, (nextSub) => {
-    homeProbSubject = nextSub;
-    homeProbFolder = null;
-    homeProbPage = 0;
-    renderHomeProblemsPane();
-  });
-
-  if (homeProbSubject === 'math' && window.PackLoader && !window.PackLoader.isLoaded('problems-math')) {
-    if (homeProbSetsSection) homeProbSetsSection.classList.add('hidden');
-    if (homeProbListWrap) homeProbListWrap.classList.add('hidden');
-    if (homeProbFoldersWrap) homeProbFoldersWrap.classList.remove('hidden');
-    if (homeProbFolders) {
-      homeProbFolders.className = '';
-      homeProbFolders.innerHTML = '<div class="nb-well p-6 text-center"><p class="text-xs font-bold nb-muted">Loading problems...</p></div>';
-    }
-    syncProblemDock(0);
-    window.PackLoader.ensure('problems-math').then(() => {
-      if (currentScreen === 'home' && homeTab === 'problems') renderHomeProblemsPane();
-    });
-    return;
-  }
-  if (homeProbSubject === 'math' && window.PackLoader && !window.PackLoader.isLoaded('walkthroughs-math')) {
-    setTimeout(() => window.PackLoader.ensure('walkthroughs-math'), 250);
-  }
-
-  const q = homeProbQuery.trim();
-  const isSearching = q.length > 0;
-  const inFolder = !isSearching && homeProbFolder !== null;
-  const showList = isSearching || inFolder;
-
-  // Show Exam Sets on Problems root (folder overview)
-  if (homeProbSetsSection) {
-    homeProbSetsSection.classList.toggle('hidden', showList);
-  }
-  if (!showList && homeProbSetsList && window.ExamSets) {
-    window.ExamSets.renderSetsGrid(homeProbSetsList, homeProbSubject);
-  }
-
-  if (homeProbFoldersWrap) homeProbFoldersWrap.classList.toggle('hidden', showList);
-  if (homeProbListWrap) homeProbListWrap.classList.toggle('hidden', !showList);
-
-  const matches = getFilteredHomeProblems();
-
-  if (!showList) {
-    // Render Topic Folders (Bento grid matching Formulas)
-    if (homeProbFolders) {
-      const subObj = window.FormulaRegistry ? window.FormulaRegistry.getSubject(homeProbSubject) : null;
-      const subName = subObj ? subObj.name : homeProbSubject;
-      const subProbs = getAllSubjectProblems(homeProbSubject).filter(p => !isElementProblem(p));
-
-      if (subProbs.length === 0) {
-        homeProbFolders.className = '';
-        homeProbFolders.innerHTML = `
-          <div class="nb-well p-6 text-center space-y-1">
-            <p class="text-sm font-bold">No ${subName} problems yet</p>
-            <p class="text-xs nb-muted">Topic folders for ${subName} will appear here once added.</p>
-          </div>
-        `;
-      } else {
-        const counts = new Map();
-        subProbs.forEach(p => {
-          getProblemTopicGroup(p).forEach(g => counts.set(g, (counts.get(g) || 0) + 1));
-        });
-        const folderNames = [...counts.keys()].sort();
-        homeProbFolders.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2.5';
-        homeProbFolders.innerHTML = folderNames.map(name => {
-          const cnt = counts.get(name) || 0;
-          const vis = PROB_FOLDER_VISUALS[name] || (window.FormulaRegistry && window.FormulaRegistry.getProblemFolderVisual(name)) || { tint: 'tint-indigo', svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>' };
-          return `
-            <button type="button" data-prob-folder="${name}" class="bento-card">
-              <div class="flex items-start justify-between gap-2 w-full">
-                <div class="bento-art ${vis.tint}">${vis.svg}</div>
-                <span class="bento-count tabular-nums">${cnt}</span>
-              </div>
-              <div class="w-full flex items-center justify-between gap-1.5">
-                <p class="text-xs sm:text-sm font-bold leading-tight truncate">${name}</p>
-                <svg class="w-3.5 h-3.5 nb-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </div>
-            </button>
-          `;
-        }).join('');
-
-        homeProbFolders.querySelectorAll('[data-prob-folder]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            homeProbFolder = btn.dataset.probFolder;
-            homeProbPage = 0;
-            renderHomeProblemsPane();
-            const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
-            if (scroller) scroller.scrollTop = 0;
-          });
-        });
-      }
-    }
-  } else {
-    // Render Folder / Search Header + List View
-    if (homeProbListHeader) {
-      if (isSearching) {
-        homeProbListHeader.innerHTML = `
-          <span class="text-xs font-bold nb-muted">Search results (${matches.length})</span>
-          <button type="button" id="homeProbClearSearchBtn" class="text-xs font-bold nb-accent">Clear</button>
-        `;
-        const clr = document.getElementById('homeProbClearSearchBtn');
-        if (clr) {
-          clr.addEventListener('click', () => {
-            homeProbQuery = '';
-            homeProbPage = 0;
-            if (homeProblemSearch) homeProblemSearch.value = '';
-            renderHomeProblemsPane();
-          });
-        }
-      } else {
-        const subObj = window.FormulaRegistry ? window.FormulaRegistry.getSubject(homeProbSubject) : null;
-        const subName = subObj ? subObj.name : homeProbSubject;
-        homeProbListHeader.innerHTML = `
-          <button type="button" id="homeProbFolderBackBtn" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1 shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            <span>Folders</span>
-          </button>
-          <span class="text-xs sm:text-sm font-bold truncate flex-1">${subName} &rsaquo; ${homeProbFolder}</span>
-          <span class="text-[11px] font-bold font-mono nb-muted shrink-0 tabular-nums">${matches.length}</span>
-        `;
-        const backBtn = document.getElementById('homeProbFolderBackBtn');
-        if (backBtn) {
-          backBtn.addEventListener('click', () => {
-            homeProbFolder = null;
-            homeProbPage = 0;
-            renderHomeProblemsPane();
-          });
-        }
-      }
-    }
-
-    renderPaginatedProblemRows(
-      homeProbList,
-      matches,
-      homeProbPage,
-      (p, rerender) => { homeProbPage = p; if (rerender) renderHomeProblemsPane(); },
-      'No matching problems',
-      ''
-    );
-  }
-
-  syncProblemDock(matches.length);
-}
-
-function renderHomeElementsPane() {
-  if (!homeElementsPane) return;
-  saveHomeState();
-
-  renderSubjectChipRow(homeElemSubjectChips, homeElemSubject, (nextSub) => {
-    homeElemSubject = nextSub;
-    homeElemPage = 0;
-    renderHomeElementsPane();
-  });
-
-  if (homeElemSubject === 'math' && window.PackLoader && !window.PackLoader.isLoaded('problems-math')) {
-    if (homeElemList) {
-      homeElemList.innerHTML = '<div class="nb-well p-6 text-center"><p class="text-xs font-bold nb-muted">Loading elements...</p></div>';
-    }
-    syncProblemDock(0);
-    window.PackLoader.ensure('problems-math').then(() => {
-      if (currentScreen === 'home' && homeTab === 'elements') renderHomeElementsPane();
-    });
-    return;
-  }
-
-  const subObj = window.FormulaRegistry ? window.FormulaRegistry.getSubject(homeElemSubject) : null;
-  const subName = subObj ? subObj.name : homeElemSubject;
-  const matches = getFilteredHomeElements();
-  const isSearching = homeElemQuery.trim().length > 0;
-
-  renderPaginatedProblemRows(
-    homeElemList,
-    matches,
-    homeElemPage,
-    (p, rerender) => { homeElemPage = p; if (rerender) renderHomeElementsPane(); },
-    isSearching ? 'No matching elements' : `No ${subName} elements yet`,
-    isSearching ? '' : `Elements & theories added to ${subName} will appear here directly.`
-  );
-
-  syncProblemDock(matches.length);
-}
 
 function getFilteredHomeFormulas() {
   const q = homeFormulaQuery.trim().toLowerCase();
@@ -1227,6 +961,7 @@ function renderHomeFormulaSearch(matches) {
 }
 
 function renderHomeView() {
+  homeTab = 'formulas';
   if (!homeView || !window.FormulaRegistry) return;
   saveHomeState();
 
@@ -1235,32 +970,32 @@ function renderHomeView() {
   const onElements = homeTab === 'elements';
 
   if (homeTabFormulas) {
-    homeTabFormulas.classList.toggle('is-active', onFormulas);
-    homeTabFormulas.setAttribute('aria-selected', String(onFormulas));
+    homeTabFormulas?.classList.toggle('is-active', onFormulas);
+    homeTabFormulas?.setAttribute('aria-selected', String(onFormulas));
   }
   if (homeTabProblems) {
-    homeTabProblems.classList.toggle('is-active', onProblems);
-    homeTabProblems.setAttribute('aria-selected', String(onProblems));
+    homeTabProblems?.classList.toggle('is-active', onProblems);
+    homeTabProblems?.setAttribute('aria-selected', String(onProblems));
   }
   if (homeTabElements) {
-    homeTabElements.classList.toggle('is-active', onElements);
-    homeTabElements.setAttribute('aria-selected', String(onElements));
+    homeTabElements?.classList.toggle('is-active', onElements);
+    homeTabElements?.setAttribute('aria-selected', String(onElements));
   }
 
   if (homeFormulasPane) homeFormulasPane.classList.toggle('hidden', !onFormulas);
-  if (homeProblemsPane) homeProblemsPane.classList.toggle('hidden', !onProblems);
-  if (homeElementsPane) homeElementsPane.classList.toggle('hidden', !onElements);
+  if (homeProblemsPane) homeProblemsPane?.classList.toggle('hidden', !onProblems);
+  if (homeElementsPane) homeElementsPane?.classList.toggle('hidden', !onElements);
   if (homeFormulaDockRow) homeFormulaDockRow.classList.toggle('hidden', !onFormulas);
   if (homeProblemDockRow) homeProblemDockRow.classList.toggle('hidden', onFormulas);
   if (homeDrillKindBar) homeDrillKindBar.classList.toggle('hidden', !onFormulas || homeMode !== 'drill');
 
   if (homeMasteryPill) homeMasteryPill.classList.toggle('hidden', !onFormulas);
   if (onProblems) {
-    renderHomeProblemsPane();
+    void 0;
     return;
   }
   if (onElements) {
-    renderHomeElementsPane();
+    void 0;
     return;
   }
 
@@ -1401,7 +1136,7 @@ function showHomeView() {
   clearSpotlight(true);
   currentScreen = 'home';
   if (window.FormulaDrill) window.FormulaDrill.stop();
-  if (window.ProblemStage) window.ProblemStage.stop();
+  if (false) window.ProblemStage.stop();
   Engine3D.stop();
   closeDetailSheet();
   closeRecallSummary();
@@ -1807,26 +1542,6 @@ function openRecallSummary() {
   if (!recallSummaryModal) return;
   summaryGotItCount.textContent = String(sessionMastered.size);
 
-  if (summarySolveBtn) {
-    const scopedCnt = getMatchingProblems('selected').length;
-    const allCnt = getMatchingProblems('all').length;
-    const canLazyLoad = activeSubject === 'math' && window.PackLoader && !window.PackLoader.isLoaded('problems-math');
-    summarySolveBtn.classList.toggle('hidden', allCnt === 0 && !canLazyLoad);
-    if (allCnt > 0) {
-      const n = scopedCnt > 0 ? scopedCnt : allCnt;
-      summarySolveBtn.textContent = `Solve Problems (${n})`;
-    } else if (canLazyLoad) {
-      summarySolveBtn.textContent = 'Solve Problems';
-      window.PackLoader.ensure('problems-math').then(() => {
-        if (recallSummaryModal && !recallSummaryModal.classList.contains('hidden')) {
-          const sCnt = getMatchingProblems('selected').length;
-          const aCnt = getMatchingProblems('all').length;
-          summarySolveBtn.classList.toggle('hidden', aCnt === 0);
-          if (aCnt > 0) summarySolveBtn.textContent = `Solve Problems (${sCnt > 0 ? sCnt : aCnt})`;
-        }
-      });
-    }
-  }
 
   recallSummaryModal.classList.remove('hidden');
   recallSummaryModal.classList.add('flex');
@@ -1842,26 +1557,6 @@ function openViewDoneModal() {
   if (!viewDoneModal) return;
   const label = getActiveDeckLabel();
   if (viewDoneSub) viewDoneSub.textContent = label;
-  if (viewDoneSolveBtn) {
-    const scopedCnt = getMatchingProblems('selected').length;
-    const allCnt = getMatchingProblems('all').length;
-    const canLazyLoad = activeSubject === 'math' && window.PackLoader && !window.PackLoader.isLoaded('problems-math');
-    viewDoneSolveBtn.classList.toggle('hidden', allCnt === 0 && !canLazyLoad);
-    if (allCnt > 0) {
-      const n = scopedCnt > 0 ? scopedCnt : allCnt;
-      viewDoneSolveBtn.textContent = `Solve Problems (${n})`;
-    } else if (canLazyLoad) {
-      viewDoneSolveBtn.textContent = 'Solve Problems';
-      window.PackLoader.ensure('problems-math').then(() => {
-        if (viewDoneModal && !viewDoneModal.classList.contains('hidden')) {
-          const sCnt = getMatchingProblems('selected').length;
-          const aCnt = getMatchingProblems('all').length;
-          viewDoneSolveBtn.classList.toggle('hidden', aCnt === 0);
-          if (aCnt > 0) viewDoneSolveBtn.textContent = `Solve Problems (${sCnt > 0 ? sCnt : aCnt})`;
-        }
-      });
-    }
-  }
   viewDoneModal.classList.remove('hidden');
   viewDoneModal.classList.add('flex');
 }
@@ -2040,9 +1735,6 @@ function applyTheme(mode) {
   if (currentScreen === 'drill' && window.FormulaDrill) {
     window.FormulaDrill.refreshTheme();
   }
-  if (currentScreen === 'problems' && window.ProblemStage) {
-    window.ProblemStage.refreshTheme();
-  }
   if (window.OverviewModal && typeof window.OverviewModal.refreshTheme === 'function') {
     window.OverviewModal.refreshTheme();
   }
@@ -2069,7 +1761,7 @@ function applyDiagramVisibility(visible, save = true) {
     fitAllMath();
   } else if (currentScreen === 'drill' && window.FormulaDrill && typeof window.FormulaDrill.refreshDiagrams === 'function') {
     window.FormulaDrill.refreshDiagrams();
-  } else if (currentScreen === 'problems' && window.ProblemStage && typeof window.ProblemStage.refreshDiagrams === 'function') {
+  } else if (false) {
     window.ProblemStage.refreshDiagrams();
   }
 }
@@ -2177,45 +1869,33 @@ if (homeFormulaSearch) {
 
 if (homeProblemSearch) {
   let probSearchTimer = null;
-  homeProblemSearch.addEventListener('input', (e) => {
-    homeProbQuery = e.target.value;
-    homeProbPage = 0;
-    clearTimeout(probSearchTimer);
-    probSearchTimer = setTimeout(renderHomeProblemsPane, 80);
-  });
 }
 
 if (homeElemSearch) {
   let elemSearchTimer = null;
-  homeElemSearch.addEventListener('input', (e) => {
-    homeElemQuery = e.target.value;
-    homeElemPage = 0;
-    clearTimeout(elemSearchTimer);
-    elemSearchTimer = setTimeout(renderHomeElementsPane, 80);
-  });
 }
 
 [homeProbModePracticeBtn, homeProbModeQuizBtn].forEach(btn => {
   if (!btn) return;
   btn.addEventListener('click', () => {
     homeProbMode = btn.dataset.homeProbMode;
-    if (homeTab === 'elements') renderHomeElementsPane();
-    else renderHomeProblemsPane();
+    if (false) void 0;
+    else void 0;
   });
 });
 
 if (homeProbShuffleBtn) {
   homeProbShuffleBtn.addEventListener('click', () => {
     homeProbShuffle = !homeProbShuffle;
-    if (homeTab === 'elements') renderHomeElementsPane();
-    else renderHomeProblemsPane();
+    if (false) void 0;
+    else void 0;
   });
 }
 
 if (homeProbStartBtn) {
   homeProbStartBtn.addEventListener('click', () => {
     const isElem = homeTab === 'elements';
-    const matches = isElem ? getFilteredHomeElements() : getFilteredHomeProblems();
+    const matches = isElem ? [] : getFilteredHomeProblems();
     if (!matches.length) return;
     const list = homeProbShuffle ? shuffleArray(matches) : matches;
     const label = isElem
@@ -2223,7 +1903,7 @@ if (homeProbStartBtn) {
       : (homeProbQuery.trim()
         ? `Search: "${homeProbQuery.trim()}"`
         : (homeProbFolder || 'Problems'));
-    openProblemsModal(list, label);
+    void 0;
   });
 }
 
@@ -2299,12 +1979,6 @@ if (viewDoneDrillBtn) {
     showDrillView([...filteredSlides]);
   });
 }
-if (viewDoneSolveBtn) {
-  viewDoneSolveBtn.addEventListener('click', () => {
-    closeViewDoneModal();
-    openProblemsModal();
-  });
-}
 if (viewDoneRestartBtn) {
   viewDoneRestartBtn.addEventListener('click', () => {
     closeViewDoneModal();
@@ -2319,12 +1993,6 @@ if (viewDoneHomeBtn) {
   });
 }
 
-if (summarySolveBtn) {
-  summarySolveBtn.addEventListener('click', () => {
-    closeRecallSummary();
-    openProblemsModal();
-  });
-}
 
 
 if (mobileDetailsBtn) {
@@ -2416,14 +2084,8 @@ window.addEventListener('keydown', (e) => {
     applyDiagramVisibility(!showDiagrams, true);
     return;
   }
-  if (currentScreen === 'problems' && !isTyping) {
-    if (window.ProblemStage && window.ProblemStage.handleKey(e)) {
-      e.preventDefault();
-    }
-    return;
-  }
   if (e.key === 'Escape') {
-    if (createSetOpen) { if (window.ExamSets) window.ExamSets.closeCreateModal(); return; }
+    if (createSetOpen) { if (false) window.ExamSets.closeCreateModal(); return; }
     if (viewDoneOpen) { closeViewDoneModal(); return; }
     if (recallDoneOpen) { closeRecallSummary(); return; }
     if (overviewOpen) { if (window.OverviewModal) window.OverviewModal.close(); return; }
@@ -2431,12 +2093,6 @@ window.addEventListener('keydown', (e) => {
       homeFormulaQuery = '';
       if (homeFormulaSearch) homeFormulaSearch.value = '';
       renderHomeView();
-      return;
-    }
-    if (currentScreen === 'home' && homeTab === 'problems' && homeProbFolder) {
-      homeProbFolder = null;
-      homeProbPage = 0;
-      renderHomeProblemsPane();
       return;
     }
     if (currentScreen !== 'home') { showHomeView(); return; }
@@ -2566,7 +2222,7 @@ document.addEventListener('visibilitychange', () => {
     if (slide && slide.category === '3d' && showDiagrams) Engine3D.start(slide.id);
   } else if (currentScreen === 'drill' && window.FormulaDrill) {
     window.FormulaDrill.refreshTheme();
-  } else if (currentScreen === 'problems' && window.ProblemStage) {
+  } else if (false) {
     window.ProblemStage.refreshTheme();
   }
 });
@@ -2587,7 +2243,7 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadMasteredIds();
-  if (window.ExamSets) window.ExamSets.init();
+  if (false) window.ExamSets.init();
   if (window.OverviewModal) window.OverviewModal.init();
   if (window.DiagramEditor) window.DiagramEditor.init();
   if (window.FormulaEditor) window.FormulaEditor.init();
@@ -2672,8 +2328,6 @@ window.AppBridge = {
   setSpotlight,
   toggleSpotlight,
   clearSpotlight,
-  openProblemsModal,
-  showProblemView,
   updateProblemSetProgress: (...args) => window.ExamSets && window.ExamSets.updateProgress(...args),
   deleteProblemSet: (...args) => window.ExamSets && window.ExamSets.deleteSet(...args),
   resetProblemSet: (...args) => window.ExamSets && window.ExamSets.resetSet(...args),
@@ -2696,13 +2350,11 @@ window.AppBridge = {
     if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(s);
   },
   jumpToSlideById,
-  refreshHomeProblems: () => { if (currentScreen === 'home') renderHomeProblemsPane(); },
+  refreshHomeProblems: () => { if (currentScreen === 'home') void 0; },
   getHomeBankContext: () => ({ tab: homeTab, subject: homeProbSubject, folder: homeProbFolder }),
   getProblemTopicGroup,
   shuffleArray,
   getActiveSubject: () => activeSubject,
-  getMatchingProblemsCount: () => getMatchingProblems('selected').length,
-  getSubjectProblemsCount: () => getMatchingProblems('all').length,
   recordDrillResult(slideId, isCorrect) {
     if (isCorrect) {
       masteredIds.add(slideId);

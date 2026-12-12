@@ -1,7 +1,7 @@
 {
   "name": "Formulas",
   "short_name": "Formulas",
-  "description": "Mechanical Engineering Formulas, Problems & Walkthroughs (MESL, PIPE, MDSP)",
+  "description": "Mechanical Engineering Formulas (MESL, PIPE, MDSP)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

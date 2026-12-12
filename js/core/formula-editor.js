@@ -1,8 +1,6 @@
 window.FormulaEditor = (() => {
   const LOC = (typeof window !== 'undefined' && window.location) ? window.location : null;
-  const IS_FILE = !!(LOC && LOC.protocol === 'file:');
-  const IS_LOCAL = !!(LOC && (
-    IS_FILE ||
+  const IS_DEV_HOST = !!(LOC && (LOC.protocol === 'http:' || LOC.protocol === 'https:') && (
     LOC.hostname === 'localhost' ||
     LOC.hostname === '127.0.0.1' ||
     LOC.hostname === '[::1]'
@@ -182,17 +180,48 @@ window.FormulaEditor = (() => {
     }
   }
 
+  function removeEditButton() {
+    if (editBtn && editBtn.parentNode) editBtn.parentNode.removeChild(editBtn);
+    editBtn = null;
+  }
+
+  function ensureEditButton() {
+    if (!serverOnline || typeof document === 'undefined') return null;
+    if (editBtn && editBtn.isConnected) return editBtn;
+    const box = document.getElementById('formulaBox');
+    if (!box) return null;
+    editBtn = document.createElement('button');
+    editBtn.id = 'formulaEditBtn';
+    editBtn.type = 'button';
+    editBtn.title = 'Edit Local Formula & Symbols';
+    editBtn.className = 'hidden formula-edit-pill';
+    editBtn.setAttribute('aria-label', 'Edit Formula');
+    editBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
+    editBtn.addEventListener('click', (e) => { e.stopPropagation(); openForCurrentSlide(); });
+    box.insertBefore(editBtn, box.firstChild);
+    return editBtn;
+  }
+
   async function probeLocalServer() {
-    if (!IS_LOCAL || IS_FILE || typeof fetch !== 'function') {
+    if (!IS_DEV_HOST || typeof fetch !== 'function') {
       serverOnline = false;
+      removeEditButton();
       syncActionButtons();
       return false;
     }
     try {
       const res = await fetch('/__local/ping', { cache: 'no-store' });
-      serverOnline = !!(res && res.ok);
+      const data = res && res.ok ? await res.json().catch(() => null) : null;
+      serverOnline = !!(data && data.ok === true && data.dev === true);
     } catch (e) {
       serverOnline = false;
+    }
+    if (serverOnline) {
+      ensureEditButton();
+      const cur = window.AppBridge?.getCurrentSlide?.() || activeSlide;
+      if (cur) syncButtonForSlide(cur);
+    } else {
+      removeEditButton();
     }
     syncActionButtons();
     return serverOnline;
@@ -322,8 +351,8 @@ window.FormulaEditor = (() => {
   }
 
   async function openForCurrentSlide() {
-    if (!IS_LOCAL) return;
     init();
+    if (!serverOnline) return;
     const slide = (window.AppBridge && typeof window.AppBridge.getCurrentSlide === 'function')
       ? window.AppBridge.getCurrentSlide()
       : null;
@@ -437,12 +466,15 @@ window.FormulaEditor = (() => {
   }
 
   function syncButtonForSlide(slide) {
-    if (!editBtn) return;
-    const show = IS_LOCAL && !!slide;
-    editBtn.classList.toggle('hidden', !show);
-    editBtn.classList.toggle('inline-flex', show);
-    if (show && slide) {
-      editBtn.classList.toggle('is-customized', hasOverride(slide.id));
+    activeSlide = slide || null;
+    if (!serverOnline) { removeEditButton(); return; }
+    const btn = ensureEditButton();
+    if (!btn) return;
+    const show = !!slide;
+    btn.classList.toggle('hidden', !show);
+    btn.classList.toggle('inline-flex', show);
+    if (show) {
+      btn.classList.toggle('is-customized', hasOverride(slide.id));
       syncEditPillState();
     }
   }
@@ -480,7 +512,7 @@ window.FormulaEditor = (() => {
     copyBtn = document.getElementById('formulaCopyJsonBtn');
     saveBtn = document.getElementById('formulaSaveBtn');
 
-    if (!IS_LOCAL) {
+    if (!IS_DEV_HOST) {
       if (editBtn) editBtn.classList.add('hidden');
       initialized = true;
       return;
@@ -565,7 +597,7 @@ window.FormulaEditor = (() => {
   return {
     init,
     applySavedOverrides,
-    isLocal: () => IS_LOCAL,
+    isLocal: () => IS_DEV_HOST,
     isOpen: () => !!(modalEl && !modalEl.classList.contains('hidden')),
     syncButtonForSlide,
     openForCurrentSlide,

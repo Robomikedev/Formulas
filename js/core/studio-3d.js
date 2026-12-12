@@ -1,8 +1,6 @@
 window.Studio3D = (() => {
   const LOC = (typeof window !== 'undefined' && window.location) ? window.location : null;
-  const IS_FILE = !!(LOC && LOC.protocol === 'file:');
-  const IS_LOCAL = !!(LOC && (
-    IS_FILE ||
+  const IS_DEV_HOST = !!(LOC && (LOC.protocol === 'http:' || LOC.protocol === 'https:') && (
     LOC.hostname === 'localhost' ||
     LOC.hostname === '127.0.0.1' ||
     LOC.hostname === '[::1]'
@@ -90,14 +88,15 @@ window.Studio3D = (() => {
   }
 
   async function probeServer() {
-    if (!IS_LOCAL || IS_FILE || typeof fetch !== 'function') {
+    if (!IS_DEV_HOST || typeof fetch !== 'function') {
       serverOnline = false;
       syncToolbar();
       return false;
     }
     try {
       const res = await fetch('/__local/ping', { cache: 'no-store' });
-      serverOnline = !!(res && res.ok);
+      const data = res && res.ok ? await res.json().catch(() => null) : null;
+      serverOnline = !!(data && data.ok === true && data.dev === true);
     } catch (e) {
       serverOnline = false;
     }
@@ -342,8 +341,9 @@ window.Studio3D = (() => {
   }
 
   async function openForCurrentSlide() {
-    if (!IS_LOCAL) return;
+    if (!IS_DEV_HOST) return;
     init();
+    if (!(await probeServer())) return;
     const slide = (window.AppBridge && typeof window.AppBridge.getCurrentSlide === 'function')
       ? window.AppBridge.getCurrentSlide()
       : null;

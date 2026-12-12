@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v169';
+const CACHE_NAME = 'formulas-v170';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -37,7 +37,6 @@ const PRECACHE_ASSETS = [
   './js/core/diagram-loader.js',
   './js/core/diagram-manifest.js',
   './js/core/engine-3d.js',
-  './js/core/exam-sets.js',
   './js/core/formula-editor.js',
   './js/core/overview-modal.js',
   './js/core/pack-loader.js',
@@ -56,19 +55,6 @@ const PRECACHE_ASSETS = [
   './js/formulas/mesl-drills-calc.js',
   './js/formulas/scene-3d-overrides.js',
   './js/formulas/slide-notes.js',
-  './js/problems/problem-stage.js',
-  './js/problems/problems-rs2.js',
-  './js/problems/problems-rs3.js',
-  './js/problems/problems-rs4.js',
-  './js/problems/problems.js',
-  './js/problems/walkthrough-engine.js',
-  './js/problems/walkthroughs-b1.js',
-  './js/problems/walkthroughs-b2.js',
-  './js/problems/walkthroughs-b3.js',
-  './js/problems/walkthroughs-b4.js',
-  './js/problems/walkthroughs-b5.js',
-  './js/problems/walkthroughs-b6.js',
-  './js/problems/walkthroughs-b7.js',
   './js/subjects/geometry-base.js',
   './js/subjects/math.js',
   './js/subjects/mdsp-b1.js',

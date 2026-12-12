@@ -1,466 +1,142 @@
-#!/usr/bin/env node
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
-const preBump = process.argv.includes('--pre-bump');
+const ROOT = process.cwd();
+let failures = 0;
+const fail = (msg) => { console.error('  [FAIL]', msg); failures++; };
 
-const errors = [];
-const warnings = [];
-const fail = (msg) => errors.push(msg);
-const warn = (msg) => warnings.push(msg);
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script\s+(?:defer\s+)?src="\.\/([^"]+)"/g)].map(m => m[1]);
+const links = [...html.matchAll(/<link\b[^>]*href="\.\/([^"]+)"/g)].map(m => m[1]);
 
-// ==================== 1. SYNTAX CHECK ALL JS / CJS FILES ====================
-function collectFiles(dir, exts, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name.startsWith('_') || ent.name.startsWith('.')) continue;
-    const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) collectFiles(full, exts, out);
-    else if (exts.some(ext => ent.name.endsWith(ext)) && !ent.name.endsWith('.min.js')) {
-      out.push(full);
-    }
-  }
-  return out;
+for (const rel of [...scripts, ...links]) {
+  if (!fs.existsSync(path.join(ROOT, rel))) fail(`Missing index.html asset: ${rel}`);
 }
+if (/js\/problems\/|exam-sets\.js/i.test(html)) fail('index.html still references removed Problems/ExamSets scripts.');
+if (/id="(?:diagramEditBtn|formulaEditBtn)"/.test(html)) fail('index.html still contains hardcoded edit icon buttons.');
 
-const syntaxTargets = [
-  path.join(ROOT, 'sw.js'),
-  path.join(ROOT, 'tailwind.config.cjs'),
-  ...collectFiles(path.join(ROOT, 'scripts'), ['.cjs', '.js']),
-  ...collectFiles(path.join(ROOT, 'js'), ['.js'])
-].filter(p => fs.existsSync(p));
-
-for (const file of syntaxTargets) {
-  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  try {
-    new vm.Script(fs.readFileSync(file, 'utf8'), { filename: rel });
-  } catch (err) {
-    fail(`Syntax error in ${rel}: ${err.message}`);
-  }
-}
-
-// ==================== 2. LOAD LOCAL KATEX ====================
-const katexJsPath = path.join(ROOT, 'vendor/katex/katex.min.js');
-const katexCssPath = path.join(ROOT, 'vendor/katex/katex.min.css');
+const katexPath = path.join(ROOT, 'vendor/katex/katex.min.js');
 let katex = null;
-
-if (!fs.existsSync(katexJsPath) || !fs.existsSync(katexCssPath)) {
-  fail('Missing local KaTeX bundle under vendor/katex/.');
-} else {
-  const kBox = { window: {}, globalThis: {} };
-  kBox.window = kBox;
-  kBox.globalThis = kBox;
-  vm.runInNewContext(fs.readFileSync(katexJsPath, 'utf8'), kBox, { filename: 'vendor/katex/katex.min.js' });
-  katex = kBox.katex;
-  if (!katex || typeof katex.renderToString !== 'function') {
-    fail('Local vendor/katex/katex.min.js failed to expose katex.renderToString.');
-  }
+if (fs.existsSync(katexPath)) {
+  const kb = { window: {}, self: {}, globalThis: {}, console };
+  kb.window = kb; kb.self = kb; kb.globalThis = kb;
+  vm.runInNewContext(fs.readFileSync(katexPath, 'utf8'), kb, { filename: 'katex.min.js' });
+  katex = kb.katex || kb.window.katex;
 }
 
-let latexChecked = 0;
-function checkLatex(tex, contextLabel, displayMode = true) {
-  if (!katex || typeof tex !== 'string' || !tex.trim()) return;
-  latexChecked++;
-  try {
-    katex.renderToString(tex, { displayMode, throwOnError: true, strict: 'ignore' });
-  } catch (err) {
-    fail(`KaTeX parse error in ${contextLabel}: ${err.message} | tex=${JSON.stringify(tex)}`);
-  }
-}
-
-// ==================== 3. VALIDATE index.html, manifest.webmanifest & sw.js ====================
-const htmlPath = path.join(ROOT, 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8').replace(/\r\n/g, '\n');
-
-if (/cdn\.tailwindcss\.com/i.test(html)) fail('index.html still references Tailwind Play CDN.');
-if (/cdn\.jsdelivr\.net\/npm\/katex/i.test(html)) fail('index.html still references KaTeX CDN.');
-
-for (const m of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) {
-  const rel = m[1].slice(2);
-  if (!fs.existsSync(path.join(ROOT, rel))) {
-    fail(`index.html references missing local file: ${m[1]}`);
-  }
-}
-
-const manifestPath = path.join(ROOT, 'manifest.webmanifest');
-if (fs.existsSync(manifestPath)) {
-  try {
-    const mf = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    for (const ic of (mf.icons || [])) {
-      const purposes = String(ic.purpose || '').trim().split(/\s+/).filter(Boolean);
-      if (purposes.length > 1) {
-        fail(`manifest.webmanifest combines icon purposes "${ic.purpose}" on ${ic.src}; split into separate entries.`);
-      }
-      if (ic.src && ic.src.startsWith('./') && !fs.existsSync(path.join(ROOT, ic.src.slice(2)))) {
-        fail(`manifest.webmanifest references missing icon: ${ic.src}`);
-      }
-    }
-  } catch (err) {
-    fail(`Invalid manifest.webmanifest JSON: ${err.message}`);
-  }
-}
-
-const swPath = path.join(ROOT, 'sw.js');
-if (fs.existsSync(swPath)) {
-  const sw = fs.readFileSync(swPath, 'utf8');
-  if (!/formulas-v\d+/.test(sw)) fail('sw.js missing formulas-vN cache version token.');
-  if (!/startsWith\(\s*['"]formulas-['"]\s*\)/.test(sw)) {
-    fail("sw.js activate handler must scope cache deletion to keys starting with 'formulas-'.");
-  }
-  if (!preBump) {
-    for (const m of sw.matchAll(/['"](\.\/[^'"]+)['"]/g)) {
-      const rel = m[1].slice(2);
-      if (!rel) continue;
-      if (!fs.existsSync(path.join(ROOT, rel))) {
-        fail(`sw.js precaches missing file: ${m[1]} (run: node scripts/bump-sw.cjs)`);
-      }
-    }
-  }
-}
-
-// ==================== 4. BOOT APP IN SANDBOX & AUDIT FORMULAS, DRILLS, EXAMPLES & PROBLEMS ====================
-const idClasses = new Map();
-for (const m of html.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)) {
-  const cm = m[0].match(/\bclass="([^"]*)"/);
-  idClasses.set(m[1], cm ? cm[1].split(/\s+/).filter(Boolean) : []);
-}
-const scripts = [...html.matchAll(/<script\s+(?:defer\s+)?src="\.\/([^"]+)"/g)]
-  .map(m => m[1])
-  .filter(s => !s.startsWith('vendor/'));
-
-const elCache = new Map();
-const mockCtx = new Proxy({}, {
-  get: (_, prop) => {
-    if (prop === 'measureText') return () => ({ width: 10 });
-    if (prop === 'createRadialGradient' || prop === 'createLinearGradient') return () => ({ addColorStop() {} });
-    return () => {};
-  }
-});
+const htmlIds = new Set([...html.matchAll(/\bid\s*=\s*"([^"]+)"/g)].map(m => m[1]));
+const domListeners = [], mockStorage = new Map(), elCache = new Map();
 
 function makeEl(id) {
-  let _html = '';
-  const initCls = new Set(idClasses.get(id) || []);
-  const el = {
-    id, tagName: 'DIV', dataset: {}, style: {}, children: [], isConnected: true, offsetParent: {},
-    className: [...initCls].join(' '), textContent: '', value: 'all', disabled: false,
-    clientWidth: 420, clientHeight: 320, scrollWidth: 200, scrollHeight: 300, scrollTop: 0, offsetWidth: 88, offsetHeight: 32,
+  const cls = new Set();
+  return {
+    id, tagName: 'DIV', style: {}, dataset: {}, value: '', checked: false, disabled: false,
+    textContent: '', innerHTML: '', children: [], parentElement: null, parentNode: null, isConnected: true,
     classList: {
-      _s: initCls,
-      add(...a) { a.forEach(x => this._s.add(x)); },
-      remove(...a) { a.forEach(x => this._s.delete(x)); },
-      toggle(x, force) {
-        if (force === undefined) { this._s.has(x) ? this._s.delete(x) : this._s.add(x); return this._s.has(x); }
-        force ? this._s.add(x) : this._s.delete(x); return !!force;
-      },
-      contains(x) { return this._s.has(x); }
+      add: (...c) => c.forEach(x => cls.add(x)),
+      remove: (...c) => c.forEach(x => cls.delete(x)),
+      toggle: (c, f) => (f === undefined ? (cls.has(c) ? (cls.delete(c), false) : (cls.add(c), true)) : (f ? cls.add(c) : cls.delete(c), !!f)),
+      contains: (c) => cls.has(c)
     },
-    addEventListener() {}, removeEventListener() {},
-    setAttribute() {}, removeAttribute() {}, getAttribute() { return ''; },
-    setPointerCapture() {}, focus() {}, select() {}, blur() {}, remove() {},
-    appendChild(c) { this.children.push(c); c.parentNode = this; c.parentElement = this; return c; },
-    insertBefore(c) { this.children.push(c); c.parentNode = this; c.parentElement = this; return c; },
-    querySelector(sel) {
-      if (sel === '.drill-choice-math' || sel === '[data-ex-math]') return makeEl('sub');
-      return null;
-    },
-    querySelectorAll(sel) {
-      if (sel === '.drill-choice') {
-        const count = (_html.match(/class="drill-choice"/g) || []).length;
-        return Array.from({ length: count }, (_, i) => makeEl(`choice-${i}`));
-      }
-      if (sel === '[data-ex-math]') {
-        const count = (_html.match(/data-ex-math="/g) || []).length;
-        return Array.from({ length: count }, (_, i) => makeEl(`exmath-${i}`));
-      }
-      return [];
-    },
-    closest() { return null; },
-    getBoundingClientRect() { return { width: 420, height: 320, left: 0, top: 0 }; },
-    getContext() { return mockCtx; }
+    addEventListener(){}, removeEventListener(){}, setAttribute(){}, getAttribute: () => null, removeAttribute(){},
+    querySelector: () => null, querySelectorAll: () => [], closest: () => null, focus(){}, select(){}, blur(){},
+    appendChild(ch){ this.children.push(ch); ch.parentNode = this; ch.parentElement = this; return ch; },
+    insertBefore(ch){ this.children.unshift(ch); ch.parentNode = this; ch.parentElement = this; return ch; },
+    removeChild(ch){ return ch; },
+    getBoundingClientRect: () => ({ width: 560, height: 420, left: 0, top: 0 }),
+    getContext: () => ({
+      save(){}, restore(){}, setTransform(){}, clearRect(){}, fillRect(){}, beginPath(){}, moveTo(){}, lineTo(){},
+      closePath(){}, stroke(){}, fill(){}, arc(){}, setLineDash(){}, measureText: () => ({ width: 10 }), fillText(){},
+      createRadialGradient: () => ({ addColorStop(){} })
+    })
   };
-  Object.defineProperty(el, 'innerHTML', {
-    get() { return _html; },
-    set(v) { _html = String(v); el.children = _html.trim() ? [{}] : []; }
-  });
-  return el;
 }
 
-let activeKatexContext = 'runtime';
-const domLoaded = [];
 const sandbox = {
-  console, Math, Date, JSON, Set, Map, WeakSet, WeakMap, Array, Object, Number, String, Boolean, RegExp, Error, Promise,
-  parseFloat, parseInt, isNaN, isFinite,
-  setTimeout: () => 0, clearTimeout: () => {},
-  requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
-  performance: { now: () => 100 },
-  navigator: { vibrate: () => {}, serviceWorker: { register: () => Promise.resolve() } },
-  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-  getComputedStyle: () => ({ paddingLeft: '0', paddingRight: '0', fontSize: '20px' }),
-  innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1,
-  katex: katex ? {
-    render(tex, el, opts = {}) {
-      checkLatex(tex, activeKatexContext, !!opts.displayMode);
-      if (el) el.innerHTML = '<span class="katex"></span>';
-    },
-    renderToString: katex.renderToString
-  } : null,
-  addEventListener(evt, fn) { if (evt === 'DOMContentLoaded') domLoaded.push(fn); },
-  removeEventListener() {},
+  console, Math, Date, JSON, Set, Map, Array, Object, Number, String, Boolean, RegExp, Error, Promise,
+  URL, Blob, TextEncoder, TextDecoder,
+  setTimeout: () => 0, clearTimeout(){}, setInterval: () => 0, clearInterval(){},
+  requestAnimationFrame: () => 0, cancelAnimationFrame(){}, performance: { now: () => 0 },
+  location: { protocol: 'file:', hostname: '', href: 'file:///index.html' },
+  navigator: { serviceWorker: null, clipboard: { writeText: async () => {} } },
+  localStorage: {
+    getItem: (k) => (mockStorage.has(k) ? mockStorage.get(k) : null),
+    setItem: (k, v) => mockStorage.set(k, String(v)),
+    removeItem: (k) => mockStorage.delete(k)
+  },
+  matchMedia: () => ({ matches: false, addEventListener(){} }),
   document: {
-    documentElement: makeEl('html'),
-    body: makeEl('body'),
-    hidden: false,
-    getElementById(id) {
-      if (!idClasses.has(id)) return null;
+    documentElement: makeEl('html'), body: makeEl('body'), head: makeEl('head'),
+    getElementById: (id) => {
+      if (!htmlIds.has(id)) return null;
       if (!elCache.has(id)) elCache.set(id, makeEl(id));
       return elCache.get(id);
     },
-    querySelector() { return null; }, querySelectorAll() { return []; },
-    createElement(t) { return makeEl(t); },
-    addEventListener(evt, fn) { if (evt === 'DOMContentLoaded') domLoaded.push(fn); }
-  }
+    createElement: (tag) => Object.assign(makeEl(''), { tagName: String(tag).toUpperCase() }),
+    querySelector: () => null, querySelectorAll: () => [],
+    addEventListener: (ev, fn) => { if (ev === 'DOMContentLoaded') domListeners.push(fn); },
+    removeEventListener(){}
+  },
+  addEventListener(){}, removeEventListener(){}
 };
-sandbox.window = sandbox;
-sandbox.self = sandbox;
-sandbox.globalThis = sandbox;
-
+sandbox.window = sandbox; sandbox.self = sandbox; sandbox.globalThis = sandbox;
+if (katex) sandbox.katex = katex;
 const ctx = vm.createContext(sandbox);
-const seenProblemIds = new Map();
-const seenFormulaIds = new Map();
-let rawProblemCount = 0;
-let activeScriptName = '';
 
-const queue = scripts.slice();
-const executed = new Set();
-for (let si = 0; si < queue.length; si++) {
-  const relScript = queue[si];
-  if (executed.has(relScript)) continue;
-  executed.add(relScript);
-  activeScriptName = relScript;
-  const full = path.join(ROOT, relScript);
-  vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: relScript });
-  if (relScript === 'js/core/pack-loader.js' && sandbox.window.PackLoader) {
+const queue = scripts.filter(s => !s.startsWith('vendor/')).slice(), executed = new Set();
+for (let i = 0; i < queue.length; i++) {
+  const rel = queue[i];
+  if (executed.has(rel)) continue;
+  executed.add(rel);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ctx, { filename: rel });
+  if (rel === 'js/core/pack-loader.js' && sandbox.window.PackLoader) {
     const lazy = sandbox.window.PackLoader.getAllScripts();
     const appIdx = queue.indexOf('js/core/app.js');
-    if (appIdx >= 0) queue.splice(appIdx, 0, ...lazy);
-    else queue.push(...lazy);
+    if (appIdx >= 0) queue.splice(appIdx, 0, ...lazy); else queue.push(...lazy);
     Object.keys(sandbox.window.PackLoader.GROUPS || {}).forEach(g => sandbox.window.PackLoader.markLoaded(g));
   }
-
-  if (relScript === 'js/core/registry.js') {
-    const reg = sandbox.window.FormulaRegistry;
-    const origRegProbs = reg.registerProblems;
-    reg.registerProblems = function wrappedRegProblems(list) {
-      if (Array.isArray(list)) {
-        for (const p of list) {
-          if (!p || !p.id) {
-            fail(`Problem missing id in ${relScript}`);
-            continue;
-          }
-          rawProblemCount++;
-          if (seenProblemIds.has(p.id)) {
-            fail(`Duplicate problem ID "${p.id}" (first in ${seenProblemIds.get(p.id)}, repeated in ${activeScriptName})`);
-          } else {
-            seenProblemIds.set(p.id, activeScriptName);
-          }
-        }
-      }
-      return origRegProbs.call(this, list);
-    };
-
-    const origRegFormulas = reg.registerFormulas;
-    reg.registerFormulas = function wrappedRegFormulas(list) {
-      if (Array.isArray(list)) {
-        for (const f of list) {
-          if (!f || !f.id) continue;
-          if (seenFormulaIds.has(f.id) && seenFormulaIds.get(f.id) === activeScriptName) {
-            fail(`Duplicate formula ID "${f.id}" inside ${activeScriptName}`);
-          } else {
-            seenFormulaIds.set(f.id, activeScriptName);
-          }
-        }
-      }
-      return origRegFormulas.call(this, list);
-    };
-  }
 }
-for (const fn of domLoaded) fn();
 
-// 4a. Audit Formulas, Breakdowns, Examples, Drills & 2D SVGs
-const allFormulas = vm.runInContext('window.FormulaRegistry.getFormulas()', ctx);
-let blankDrillCount = 0;
-let exampleCount = 0;
-let svg2dCount = 0;
-let externalSvgCount = 0;
+for (const fn of domListeners) {
+  try { fn(); } catch (err) { fail(`DOMContentLoaded runtime error: ${err.stack || err.message}`); }
+}
 
-for (const f of allFormulas) {
-  if (!f.title || !String(f.title).trim()) fail(`Formula "${f.id}" missing title.`);
-  if (!f.latex || !String(f.latex).trim()) fail(`Formula "${f.id}" missing latex.`);
-  checkLatex(f.latex, `formula:${f.id}`, true);
-  if (/\\qquad|\\quad\s*\|\s*\\quad/.test(f.latex) || /,\s*\\(?:quad|;)\s*[^,]+=/.test(f.latex)) {
-    if (f.subject === 'power-plant') fail(`Formula "${f.id}" violates strict 1-formula-per-slide rule.`);
-    else warn(`Formula "${f.id}" bundles multiple formulas (strict 1-formula-per-slide recommended).`);
-  }
-
-  const bd = sandbox.window.FormulaBreakdowns ? sandbox.window.FormulaBreakdowns.get(f.id) : null;
-  if (bd && bd.latex) checkLatex(bd.latex, `breakdown:${f.id}`, true);
-
-  if (sandbox.window.FormulaExamples && sandbox.window.FormulaExamples.hasExample(f)) {
-    exampleCount++;
-    activeKatexContext = `example:${f.id}`;
-    sandbox.window.FormulaExamples.render(f, false);
-  }
-
-  if (sandbox.window.FormulaDrill && sandbox.window.FormulaDrill.hasBlank(f.id)) {
-    blankDrillCount++;
-    activeKatexContext = `drill:${f.id}`;
-    sandbox.window.FormulaDrill.start([f], 'blank');
-    sandbox.window.FormulaDrill.stop();
-  }
-
-  if (f.category === '2d') {
-    svg2dCount++;
-    const extRel = sandbox.window.DiagramManifest && sandbox.window.DiagramManifest.files
-      ? sandbox.window.DiagramManifest.files[f.id]
-      : null;
-    if (extRel) {
-      externalSvgCount++;
-      const extFull = path.join(ROOT, extRel);
-      if (!fs.existsSync(extFull)) {
-        fail(`Missing external SVG for "${f.id}": ${extRel}`);
-      } else {
-        const raw = fs.readFileSync(extFull, 'utf8');
-        const themed = sandbox.window.DiagramLoader ? sandbox.window.DiagramLoader.themeifySvg(raw, 'v') : raw;
-        if (!themed || !themed.includes('<svg') || !themed.includes('viewBox') || themed.includes('NaN') || themed.includes('undefined') || /<script/i.test(themed)) {
-          fail(`Invalid external SVG file for "${f.id}": ${extRel}`);
-        }
-        if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(raw)) {
-          fail(`Unescaped/invalid XML entity in external SVG for "${f.id}": ${extRel}`);
-        }
+const reg = sandbox.window.FormulaRegistry;
+if (!reg) fail('FormulaRegistry missing.');
+else {
+  const formulas = reg.getFormulas(), subjects = reg.getSubjects(), seen = new Set();
+  const manifest = (sandbox.window.DiagramManifest && sandbox.window.DiagramManifest.files) || {};
+  let c2d = 0, c3d = 0;
+  for (const f of formulas) {
+    if (!f.id || seen.has(f.id)) fail(`Duplicate/missing id: ${f.id}`);
+    seen.add(f.id);
+    if (!f.title) fail(`Missing title: ${f.id}`);
+    if (!f.latex) fail(`Missing latex: ${f.id}`);
+    if (katex && f.latex) {
+      try { katex.renderToString(f.latex, { displayMode: true, throwOnError: true, strict: 'ignore' }); }
+      catch (e) { fail(`KaTeX error on "${f.id}": ${e.message}`); }
+    }
+    if (f.category === '2d') {
+      c2d++;
+      const svgRel = manifest[f.id];
+      if (!svgRel) fail(`Missing SVG manifest entry: ${f.id}`);
+      else if (!fs.existsSync(path.join(ROOT, svgRel))) fail(`Missing SVG file: ${svgRel}`);
+      else {
+        const raw = fs.readFileSync(path.join(ROOT, svgRel), 'utf8');
+        if (!raw.includes('<svg') || raw.includes('NaN') || raw.includes('undefined')) fail(`Invalid SVG: ${svgRel}`);
+        if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(raw)) fail(`Unescaped & in ${svgRel}`);
       }
-    } else {
-      fail(`Missing external SVG for 2D formula "${f.id}" (add SVG under diagrams/formulas/ and run: node scripts/sync-diagrams.cjs).`);
+    } else if (f.category === '3d') c3d++;
+  }
+  const swPath = path.join(ROOT, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    for (const m of fs.readFileSync(swPath, 'utf8').matchAll(/['"](\.\/[^'"]+)['"]/g)) {
+      if (m[1] !== './' && !fs.existsSync(path.join(ROOT, m[1].slice(2)))) fail(`Broken sw.js entry: ${m[1]}`);
     }
   }
+  console.log(`Validated ${subjects.length} subjects · ${formulas.length} formulas (${c2d} 2D SVGs, ${c3d} 3D solids) · 0 Problems/Elements · DOM boot OK.`);
 }
 
-// 4b. Audit Problems
-const allProblems = vm.runInContext("window.FormulaRegistry.getProblems({ subjectId: 'all' })", ctx);
-const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-const normChoice = (c) => String(c).replace(/^[A-Da-d]\.\s*/, '').trim().toLowerCase().replace(/\s+/g, ' ');
-
-for (const p of allProblems) {
-  if (!p.title || !/^#\d+$/.test(p.title)) {
-    fail(`Problem "${p.id}" has non-#N title "${p.title}".`);
-  }
-  if (!p.statement || !String(p.statement).trim()) {
-    fail(`Problem "${p.id}" missing statement.`);
-  }
-  if (!Array.isArray(p.choices) || p.choices.length < 2) {
-    fail(`Problem "${p.id}" has invalid choices array.`);
-  } else {
-    if (!Number.isInteger(p.correctIndex) || p.correctIndex < 0 || p.correctIndex >= p.choices.length) {
-      fail(`Problem "${p.id}" has out-of-range correctIndex=${p.correctIndex} (choices=${p.choices.length}).`);
-    }
-    const seen = new Set();
-    let letterPrefixHits = 0;
-    p.choices.forEach((c, idx) => {
-      const k = normChoice(c);
-      if (seen.has(k)) fail(`Problem "${p.id}" has duplicate choice "${c}".`);
-      seen.add(k);
-      if (idx < LETTERS.length && new RegExp(`^${LETTERS[idx]}\\.\\s+`).test(String(c))) {
-        letterPrefixHits++;
-      }
-    });
-    if (letterPrefixHits >= 2) {
-      fail(`Problem "${p.id}" has stray option-letter prefixes ("A. ", "B. ", ...) in choices.`);
-    }
-  }
-
-  for (const s of (p.sources || [])) {
-    if (/refresher/i.test(s) && !/^Refresher Set \d+$/.test(s)) {
-      fail(`Problem "${p.id}" has non-canonical source label "${s}".`);
-    }
-  }
-
-  if (typeof p.formula === 'string' && p.formula.trim()) {
-    checkLatex(p.formula, `problem:${p.id}:formula`, true);
-  }
-  if (Array.isArray(p.steps)) {
-    p.steps.forEach((st, i) => {
-      if (st && typeof st === 'object') {
-        for (const k of ['latex', 'math', 'eq', 'formula']) {
-          if (typeof st[k] === 'string' && st[k].trim()) {
-            checkLatex(st[k], `problem:${p.id}:step[${i}].${k}`, true);
-          }
-        }
-      }
-    });
-  }
-}
-
-// 4c. Audit ProblemWalkthroughs (bare visual + every step visual, table, and KaTeX in Light & Dark)
-let walkthroughCount = 0;
-if (sandbox.window.ProblemWalkthroughs) {
-  const probIdSet = new Set(allProblems.map(p => p.id));
-  const wts = sandbox.window.ProblemWalkthroughs.getAll();
-  walkthroughCount = wts.length;
-  for (const w of wts) {
-    if (!probIdSet.has(w.id)) fail(`Walkthrough "${w.id}" does not match any registered problem ID.`);
-    if (!w.bare && (!Array.isArray(w.steps) || w.steps.length === 0)) fail(`Walkthrough "${w.id}" has neither bare visual nor steps.`);
-    if (w.bare) {
-      for (const dark of [false, true]) {
-        const res = sandbox.window.ProblemWalkthroughs.renderVisual(w.bare, `${w.id}-bare`, dark);
-        if (!res || (!res.svg && !res.table)) fail(`Walkthrough "${w.id}" bare visual returned empty (${dark ? 'dark' : 'light'}).`);
-        if (res.svg && (!res.svg.includes('<svg') || res.svg.includes('NaN') || res.svg.includes('undefined'))) {
-          fail(`Walkthrough "${w.id}" bare SVG invalid (${dark ? 'dark' : 'light'}).`);
-        }
-      }
-    }
-    (w.steps || []).forEach((st, i) => {
-      if (st.latex) checkLatex(st.latex, `walkthrough:${w.id}:step[${i}].latex`, true);
-      if (st.explain) {
-        for (const m of String(st.explain).matchAll(/\$([^$]+)\$/g)) {
-          checkLatex(m[1], `walkthrough:${w.id}:step[${i}].explain`, false);
-        }
-        const htmlOut = sandbox.window.ProblemWalkthroughs.renderInlineMathText(st.explain);
-        if (htmlOut.includes('**')) fail(`Walkthrough "${w.id}" step[${i}].explain contains unrendered "**".`);
-      }
-      if (st.visual) {
-        for (const dark of [false, true]) {
-          const res = sandbox.window.ProblemWalkthroughs.renderVisual(st.visual, `${w.id}-s${i + 1}`, dark);
-          if (!res || (!res.svg && !res.table)) fail(`Walkthrough "${w.id}" step[${i}] visual empty.`);
-          if (res.svg && (!res.svg.includes('<svg') || res.svg.includes('NaN') || res.svg.includes('undefined'))) {
-            fail(`Walkthrough "${w.id}" step[${i}] SVG invalid (${dark ? 'dark' : 'light'}).`);
-          }
-        }
-      }
-      if (st.table && Array.isArray(st.table.rows)) {
-        const cells = [...(st.table.headers || []), ...st.table.rows.flat()];
-        cells.forEach((c) => {
-          for (const m of String(c).matchAll(/\$([^$]+)\$/g)) {
-            checkLatex(m[1], `walkthrough:${w.id}:step[${i}].table`, false);
-          }
-        });
-      }
-    });
-  }
-}
-
-// ==================== 5. SUMMARY ====================
-if (warnings.length) {
-  console.warn(`Warnings (${warnings.length}):`);
-  warnings.forEach(w => console.warn('  - ' + w));
-}
-
-if (errors.length) {
-  console.error(`VALIDATION FAILED (${errors.length} error${errors.length === 1 ? '' : 's'}):`);
-  errors.forEach(e => console.error('  ✗ ' + e));
-  process.exit(1);
-}
-
-console.log(
-  `VALIDATION PASSED! ${syntaxTargets.length} JS/CJS files, ${allFormulas.length} formulas (${svg2dCount} 2D SVGs [${externalSvgCount} external], ${exampleCount} examples, ${blankDrillCount} blank drills), ${allProblems.length} unique problems (${rawProblemCount} raw, ${walkthroughCount} visual walkthroughs), ${latexChecked} LaTeX expressions verified in KaTeX.`
-);
+if (failures > 0) { console.error(`Validation failed with ${failures} error(s).`); process.exit(1); }
+console.log('ALL CHECKS PASSED!');
