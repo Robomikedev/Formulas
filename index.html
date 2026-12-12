@@ -835,10 +835,19 @@
         </button>
       </div>
 
-      <div class="px-4 sm:px-5 py-2.5 border-b flex flex-wrap items-center gap-1.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
-        <button id="diagramRevealBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Explorer</button>
-        <button id="diagramOpenFileBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Open App</button>
-        <button id="diagramReloadBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Reload</button>
+      <div id="diagramReadonlyBanner" class="hidden studio-readonly-banner px-4 sm:px-5 py-2.5 border-b flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Editing disabled — run <code class="studio-cmd-pill">start-dev.bat</code> to edit and save changes.</span>
+      </div>
+
+      <div class="studio-edit-surface px-4 sm:px-5 py-2.5 border-b flex flex-wrap items-center gap-1.5" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+        <button id="diagramRevealBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Explorer</button>
+        <button id="diagramOpenFileBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Open App</button>
+        <button id="diagramReloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Reload</button>
         <button id="diagramCopyPathBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Copy Path</button>
         <label class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
           <span>Replace .svg</span>
@@ -847,7 +856,7 @@
         <button id="diagramDownloadBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold inline-flex items-center gap-1.5">Download</button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-0">
+      <div class="studio-edit-surface p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-0">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
             <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Light Preview</span>
@@ -862,7 +871,7 @@
         <textarea id="diagramCodeInput" rows="9" spellcheck="false" class="nb-input w-full p-3 font-mono text-xs leading-relaxed resize-y" aria-label="SVG Source Code"></textarea>
       </div>
 
-      <div class="px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
+      <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
         <span id="diagramEditStatus" class="text-xs font-semibold nb-muted truncate"></span>
         <button id="diagramSaveBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold shrink-0">Save to File</button>
       </div>
@@ -885,20 +894,29 @@
         </button>
       </div>
 
-      <div class="px-4 sm:px-5 py-2 border-b flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
+      <div id="formulaReadonlyBanner" class="hidden studio-readonly-banner px-4 sm:px-5 py-2.5 border-b flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Editing disabled — run <code class="studio-cmd-pill">start-dev.bat</code> to edit and save changes.</span>
+      </div>
+
+      <div class="studio-edit-surface px-4 sm:px-5 py-2 border-b flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-muted); background-color: var(--surface-alt);">
         <div class="nb-seg inline-flex items-center" role="tablist">
           <button id="formulaEditTabMain" type="button" class="nb-seg-btn is-active px-2.5 py-1 text-xs font-bold" role="tab" aria-selected="true">Formula</button>
           <button id="formulaEditTabGuide" type="button" class="nb-seg-btn px-2.5 py-1 text-xs font-bold" role="tab" aria-selected="false">Guide</button>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button id="formulaRevealBtn" type="button" class="hidden nb-btn h-8 px-2.5 text-xs font-bold">Explorer</button>
+          <button id="formulaRevealBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold">Explorer</button>
           <button id="formulaCopyJsonBtn" type="button" class="nb-btn h-8 px-2.5 text-xs font-bold">Copy JSON</button>
           <button id="formulaRevertBtn" type="button" class="hidden nb-btn prob-btn-danger h-8 px-2.5 text-xs font-bold">Revert</button>
         </div>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1 min-h-0">
+      <div class="studio-edit-surface p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1 min-h-0">
         <!-- Quick Symbol Bar -->
         <div id="formulaSymbolBar" class="flex items-center gap-1 flex-wrap"></div>
 
@@ -950,7 +968,7 @@
         </div>
       </div>
 
-      <div class="px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
+      <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
         <span id="formulaEditStatus" class="text-xs font-semibold nb-muted truncate"></span>
         <button id="formulaSaveBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold shrink-0">Save</button>
       </div>

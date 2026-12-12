@@ -39,7 +39,7 @@ window.FormulaEditor = (() => {
   let latexValid = true;
   let breakdownValid = true;
 
-  let editBtn, modalEl, closeBtn, headerSubEl, statusEl;
+  let editBtn, modalEl, closeBtn, headerSubEl, statusEl, readonlyBanner;
   let tabFormulaBtn, tabGuideBtn, panelFormulaEl, panelGuideEl;
   let titleInput, latexInput, latexPreviewEl, latexErrEl, symbolBarEl;
   let legendListEl, addLegendBtn;
@@ -78,7 +78,6 @@ window.FormulaEditor = (() => {
     const orig = originals.get(id);
 
     if (!ov) {
-      // Restore built-in original
       if (!orig) return;
       slide.title = orig.title;
       slide.latex = orig.latex;
@@ -150,15 +149,36 @@ window.FormulaEditor = (() => {
     return !!(id && window.FormulaOverrides && Object.prototype.hasOwnProperty.call(window.FormulaOverrides, id));
   }
 
+  function syncEditPillState() {
+    if (!editBtn) return;
+    editBtn.classList.toggle('is-offline', !serverOnline);
+    editBtn.title = serverOnline
+      ? 'Edit Local Formula & Symbols'
+      : 'Formula Editor (Read-Only — run start-dev.bat to edit)';
+  }
+
   function syncActionButtons() {
-    if (revealBtn) revealBtn.classList.toggle('hidden', !serverOnline);
+    const readonly = !serverOnline;
+    syncEditPillState();
+
+    if (modalEl) {
+      modalEl.classList.toggle('is-readonly', readonly);
+      modalEl.querySelectorAll('.studio-edit-surface').forEach((el) => {
+        el.inert = readonly;
+      });
+    }
+    if (readonlyBanner) readonlyBanner.classList.toggle('hidden', !readonly);
+
+    if (revealBtn) revealBtn.disabled = readonly;
+    if (copyBtn) copyBtn.disabled = readonly;
     if (revertBtn) {
       const canRevert = !!(activeSlide && hasOverride(activeSlide.id));
       revertBtn.classList.toggle('hidden', !canRevert);
+      revertBtn.disabled = readonly || !canRevert;
     }
     if (saveBtn) {
-      saveBtn.textContent = serverOnline ? 'Save' : 'Apply (Session)';
-      saveBtn.disabled = !latexValid || !breakdownValid;
+      saveBtn.textContent = 'Save';
+      saveBtn.disabled = readonly || !latexValid || !breakdownValid;
     }
   }
 
@@ -228,7 +248,10 @@ window.FormulaEditor = (() => {
     `;
     row.querySelector('[data-leg-sym]').value = sym;
     row.querySelector('[data-leg-desc]').value = desc;
-    row.querySelector('[data-leg-del]').addEventListener('click', () => row.remove());
+    row.querySelector('[data-leg-del]').addEventListener('click', () => {
+      if (!serverOnline) return;
+      row.remove();
+    });
     return row;
   }
 
@@ -265,6 +288,7 @@ window.FormulaEditor = (() => {
   }
 
   function insertSymbol(snippet, cursorBack = 0) {
+    if (!serverOnline) return;
     const target = (lastFocusedMathInput && !lastFocusedMathInput.closest('.hidden'))
       ? lastFocusedMathInput
       : (activeTab === 'guide' ? breakdownInput : latexInput);
@@ -334,7 +358,7 @@ window.FormulaEditor = (() => {
     setStatus(
       serverOnline
         ? 'Edits save directly to js/formulas/formula-overrides.js'
-        : 'Run start-dev.bat to save directly to disk (Apply updates session only)',
+        : 'Read-only (start-dev.bat required)',
       'muted'
     );
   }
@@ -346,27 +370,11 @@ window.FormulaEditor = (() => {
   }
 
   async function saveCurrent() {
-    if (!activeSlide || !latexValid || !breakdownValid) return;
+    if (!serverOnline || !activeSlide || !latexValid || !breakdownValid) return;
     const id = activeSlide.id;
     const ov = collectDraftOverride();
     if (!ov.title) {
       setStatus('Title cannot be empty', 'err');
-      return;
-    }
-
-    if (!window.FormulaOverrides || typeof window.FormulaOverrides !== 'object') {
-      window.FormulaOverrides = {};
-    }
-    window.FormulaOverrides[id] = ov;
-    applyOverrideToMemory(id, ov);
-    if (window.AppBridge && typeof window.AppBridge.refreshCurrentSlide === 'function') {
-      window.AppBridge.refreshCurrentSlide();
-    }
-
-    if (!serverOnline) {
-      if (headerSubEl) headerSubEl.textContent = `${id} · customized (session)`;
-      syncActionButtons();
-      setStatus('Applied to session — run start-dev.bat to persist to file', 'ok');
       return;
     }
 
@@ -382,6 +390,15 @@ window.FormulaEditor = (() => {
         setStatus(data.error || 'Save failed', 'err');
         return;
       }
+      if (!window.FormulaOverrides || typeof window.FormulaOverrides !== 'object') {
+        window.FormulaOverrides = {};
+      }
+      window.FormulaOverrides[id] = ov;
+      appliedOverrideIds.add(id);
+      applyOverrideToMemory(id, ov);
+      if (window.AppBridge && typeof window.AppBridge.refreshCurrentSlide === 'function') {
+        window.AppBridge.refreshCurrentSlide();
+      }
       if (headerSubEl) headerSubEl.textContent = `${id} · customized`;
       syncActionButtons();
       setStatus(`Saved ${id} to js/formulas/formula-overrides.js`, 'ok');
@@ -391,36 +408,32 @@ window.FormulaEditor = (() => {
   }
 
   async function revertCurrent() {
-    if (!activeSlide || !hasOverride(activeSlide.id)) return;
+    if (!serverOnline || !activeSlide || !hasOverride(activeSlide.id)) return;
     const id = activeSlide.id;
-    delete window.FormulaOverrides[id];
-    applyOverrideToMemory(id, null);
 
-    if (window.AppBridge && typeof window.AppBridge.refreshCurrentSlide === 'function') {
-      window.AppBridge.refreshCurrentSlide();
-    }
-
-    if (serverOnline) {
-      setStatus('Reverting...', 'muted');
-      try {
-        const res = await fetch('/__local/save-formula', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id, override: null })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          setStatus(data.error || 'Revert failed', 'err');
-          return;
-        }
-      } catch (e) {
-        setStatus(`Revert error: ${e.message}`, 'err');
+    setStatus('Reverting...', 'muted');
+    try {
+      const res = await fetch('/__local/save-formula', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, override: null })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setStatus(data.error || 'Revert failed', 'err');
         return;
       }
+      delete window.FormulaOverrides[id];
+      appliedOverrideIds.delete(id);
+      applyOverrideToMemory(id, null);
+      if (window.AppBridge && typeof window.AppBridge.refreshCurrentSlide === 'function') {
+        window.AppBridge.refreshCurrentSlide();
+      }
+      await openForCurrentSlide();
+      setStatus(`Reverted ${id} to built-in default`, 'ok');
+    } catch (e) {
+      setStatus(`Revert error: ${e.message}`, 'err');
     }
-
-    await openForCurrentSlide();
-    setStatus(`Reverted ${id} to built-in default`, 'ok');
   }
 
   function syncButtonForSlide(slide) {
@@ -430,6 +443,7 @@ window.FormulaEditor = (() => {
     editBtn.classList.toggle('inline-flex', show);
     if (show && slide) {
       editBtn.classList.toggle('is-customized', hasOverride(slide.id));
+      syncEditPillState();
     }
   }
 
@@ -440,6 +454,7 @@ window.FormulaEditor = (() => {
     closeBtn = document.getElementById('closeFormulaEditBtn');
     headerSubEl = document.getElementById('formulaEditSub');
     statusEl = document.getElementById('formulaEditStatus');
+    readonlyBanner = document.getElementById('formulaReadonlyBanner');
 
     tabFormulaBtn = document.getElementById('formulaEditTabMain');
     tabGuideBtn = document.getElementById('formulaEditTabGuide');
@@ -493,11 +508,11 @@ window.FormulaEditor = (() => {
         if (e.target === modalEl) close();
       });
     }
-    if (tabFormulaBtn) tabFormulaBtn.addEventListener('click', () => setTab('formula'));
-    if (tabGuideBtn) tabGuideBtn.addEventListener('click', () => setTab('guide'));
+    if (tabFormulaBtn) tabFormulaBtn.addEventListener('click', () => { if (serverOnline) setTab('formula'); });
+    if (tabGuideBtn) tabGuideBtn.addEventListener('click', () => { if (serverOnline) setTab('guide'); });
     if (addLegendBtn) {
       addLegendBtn.addEventListener('click', () => {
-        if (!legendListEl) return;
+        if (!serverOnline || !legendListEl) return;
         const row = createLegendRow('', '');
         legendListEl.appendChild(row);
         row.querySelector('[data-leg-sym]')?.focus();
@@ -509,6 +524,7 @@ window.FormulaEditor = (() => {
       el.addEventListener('focus', () => { lastFocusedMathInput = el; });
       let timer = null;
       el.addEventListener('input', () => {
+        if (!serverOnline) return;
         clearTimeout(timer);
         timer = setTimeout(refreshPreviews, 90);
       });
@@ -530,7 +546,7 @@ window.FormulaEditor = (() => {
     if (revertBtn) revertBtn.addEventListener('click', revertCurrent);
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
-        if (!activeSlide) return;
+        if (!serverOnline || !activeSlide) return;
         const snippet = JSON.stringify({ [activeSlide.id]: collectDraftOverride() }, null, 2);
         try {
           await navigator.clipboard.writeText(snippet);
