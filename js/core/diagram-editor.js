@@ -7,18 +7,15 @@ window.DiagramEditor = (() => {
   ));
 
   let serverOnline = false;
-  let hasEditableSource = false;
+  let currentSvg = '';
   let initialized = false;
   let activeSlide = null;
   let activeRelPath = '';
-  let activeTab = 'visual';
 
   let editBtn = null;
   let modalEl, closeBtn, titleEl, pathEl, statusEl, readonlyBanner;
-  let tabVisualBtn, tabCodeBtn, panelVisualEl, panelCodeEl;
   let fileMenuBtn, fileMenuDrop, clearBtn;
-  let copyPathBtn, revealBtn, openFileBtn, reloadBtn, importInput, downloadBtn;
-  let previewLightEl, previewDarkEl, codeArea, saveBtn;
+  let copyPathBtn, revealBtn, openFileBtn, reloadBtn, importInput, downloadBtn, saveBtn;
 
   function setStatus(msg, tone = 'muted') {
     if (!statusEl) return;
@@ -61,37 +58,16 @@ window.DiagramEditor = (() => {
     return editBtn;
   }
 
-  function setTab(tab) {
-    const prev = activeTab;
-    activeTab = tab === 'code' ? 'code' : 'visual';
-    if (tabVisualBtn) {
-      tabVisualBtn.classList.toggle('is-active', activeTab === 'visual');
-      tabVisualBtn.setAttribute('aria-selected', String(activeTab === 'visual'));
-    }
-    if (tabCodeBtn) {
-      tabCodeBtn.classList.toggle('is-active', activeTab === 'code');
-      tabCodeBtn.setAttribute('aria-selected', String(activeTab === 'code'));
-    }
-    if (panelVisualEl) panelVisualEl.classList.toggle('hidden', activeTab !== 'visual');
-    if (panelCodeEl) panelCodeEl.classList.toggle('hidden', activeTab !== 'code');
-
-    if (activeTab === 'code' && codeArea && codeArea.value.includes('<svg')) {
-      updatePreviews(codeArea.value);
-    } else if (activeTab === 'visual' && prev === 'code' && codeArea && activeSlide && window.Studio2D) {
-      window.Studio2D.loadFromSvg(activeSlide.id, codeArea.value, handleStudio2dUpdate, saveCurrentSvg);
-    }
-  }
-
   function syncActionButtons() {
     const readonly = !serverOnline;
+    const hasSvg = currentSvg.includes('<svg');
     if (modalEl) {
       modalEl.classList.toggle('is-readonly', readonly);
       modalEl.querySelectorAll('.studio-edit-surface').forEach((el) => { el.inert = readonly; });
     }
     if (readonlyBanner) readonlyBanner.classList.toggle('hidden', !readonly);
-    if (saveBtn) saveBtn.disabled = readonly || !hasEditableSource;
-    if (downloadBtn) downloadBtn.disabled = readonly || !hasEditableSource;
-    if (codeArea) codeArea.disabled = readonly || !hasEditableSource;
+    if (saveBtn) saveBtn.disabled = readonly || !hasSvg;
+    if (downloadBtn) downloadBtn.disabled = readonly || !hasSvg;
   }
 
   async function probeLocalServer() {
@@ -119,16 +95,8 @@ window.DiagramEditor = (() => {
     return serverOnline;
   }
 
-  function updatePreviews(rawSvg) {
-    if (!window.DiagramLoader) return;
-    if (previewLightEl) previewLightEl.innerHTML = window.DiagramLoader.themeifySvg(rawSvg, 'edL');
-    if (previewDarkEl) previewDarkEl.innerHTML = window.DiagramLoader.themeifySvg(rawSvg, 'edD');
-  }
-
   function handleStudio2dUpdate(newSvg) {
-    hasEditableSource = true;
-    if (codeArea) codeArea.value = newSvg.trim();
-    if (activeTab === 'code') updatePreviews(newSvg);
+    currentSvg = String(newSvg || '').trim();
     syncActionButtons();
     setStatus('Unsaved changes (Ctrl+S to save)', 'muted');
   }
@@ -154,23 +122,15 @@ window.DiagramEditor = (() => {
       } catch (e) {}
     }
 
-    if (raw) {
-      hasEditableSource = true;
-      if (codeArea) codeArea.value = raw.trim();
-      updatePreviews(raw);
-      if (window.Studio2D) window.Studio2D.loadFromSvg(activeSlide.id, raw, handleStudio2dUpdate, saveCurrentSvg);
-      syncActionButtons();
-      setStatus('Ready — click any shape or double-click text to edit', 'muted');
-      return;
+    currentSvg = raw ? raw.trim() : '';
+    if (window.Studio2D) {
+      window.Studio2D.loadFromSvg(activeSlide.id, currentSvg, handleStudio2dUpdate, saveCurrentSvg);
     }
-
-    hasEditableSource = false;
-    if (codeArea) codeArea.value = '';
-    if (previewLightEl) previewLightEl.innerHTML = '';
-    if (previewDarkEl) previewDarkEl.innerHTML = '';
-    if (window.Studio2D) window.Studio2D.loadFromSvg(activeSlide.id, '', handleStudio2dUpdate, saveCurrentSvg);
     syncActionButtons();
-    setStatus('Blank canvas — pick a tool on the left to draw', 'muted');
+    setStatus(
+      raw ? 'Click any shape to edit · Double-click text to type directly on canvas' : 'Blank canvas — pick a tool on the left to draw',
+      'muted'
+    );
   }
 
   async function openForCurrentSlide() {
@@ -187,7 +147,6 @@ window.DiagramEditor = (() => {
 
     closeFileMenu();
     if (titleEl) titleEl.textContent = slide.title || slide.id;
-    setTab('visual');
     modalEl.classList.remove('hidden');
     modalEl.classList.add('flex');
     await probeLocalServer();
@@ -197,6 +156,7 @@ window.DiagramEditor = (() => {
 
   function close() {
     closeFileMenu();
+    window.Studio2D?.commitInlineEdit?.();
     if (!modalEl) return;
     modalEl.classList.add('hidden');
     modalEl.classList.remove('flex');
@@ -215,19 +175,19 @@ window.DiagramEditor = (() => {
   }
 
   async function saveCurrentSvg() {
-    if (!serverOnline || !activeSlide || !codeArea || !hasEditableSource) return;
-    const content = codeArea.value.trim();
-    if (!content.includes('<svg')) {
-      setStatus('Invalid SVG: missing <svg> root tag', 'err');
-      return;
+    window.Studio2D?.commitInlineEdit?.();
+    if (window.Studio2D) {
+      const fresh = window.Studio2D.serializeSvg();
+      if (fresh && fresh.includes('<svg')) currentSvg = fresh.trim();
     }
+    if (!serverOnline || !activeSlide || !currentSvg.includes('<svg')) return;
 
     setStatus('Saving...', 'muted');
     try {
       const res = await fetch('/__local/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: activeSlide.id, path: activeRelPath, content })
+        body: JSON.stringify({ id: activeSlide.id, path: activeRelPath, content: currentSvg })
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -235,11 +195,9 @@ window.DiagramEditor = (() => {
         return;
       }
       if (window.DiagramLoader) {
-        window.DiagramLoader.setCachedRaw(activeSlide.id, content, activeRelPath);
+        window.DiagramLoader.setCachedRaw(activeSlide.id, currentSvg, activeRelPath);
       }
-      if (window.AppBridge && typeof window.AppBridge.refreshCurrentDiagram === 'function') {
-        window.AppBridge.refreshCurrentDiagram();
-      }
+      window.AppBridge?.refreshCurrentDiagram?.();
       setStatus(`Saved ${activeRelPath}`, 'ok');
     } catch (e) {
       setStatus(`Save error: ${e.message}`, 'err');
@@ -288,10 +246,6 @@ window.DiagramEditor = (() => {
     pathEl = document.getElementById('diagramEditPath');
     statusEl = document.getElementById('diagramEditStatus');
     readonlyBanner = document.getElementById('diagramReadonlyBanner');
-    tabVisualBtn = document.getElementById('diagramTabVisual');
-    tabCodeBtn = document.getElementById('diagramTabCode');
-    panelVisualEl = document.getElementById('diagramPanelVisual');
-    panelCodeEl = document.getElementById('diagramPanelCode');
     fileMenuBtn = document.getElementById('diagramFileMenuBtn');
     fileMenuDrop = document.getElementById('diagramFileMenuDrop');
     clearBtn = document.getElementById('studio2dClearBtn');
@@ -301,9 +255,6 @@ window.DiagramEditor = (() => {
     reloadBtn = document.getElementById('diagramReloadBtn');
     importInput = document.getElementById('diagramImportInput');
     downloadBtn = document.getElementById('diagramDownloadBtn');
-    previewLightEl = document.getElementById('diagramPreviewLight');
-    previewDarkEl = document.getElementById('diagramPreviewDark');
-    codeArea = document.getElementById('diagramCodeInput');
     saveBtn = document.getElementById('diagramSaveBtn');
 
     if (!IS_DEV_HOST) {
@@ -324,13 +275,10 @@ window.DiagramEditor = (() => {
         fileMenuDrop.classList.toggle('hidden');
       });
     }
-    if (tabVisualBtn) tabVisualBtn.addEventListener('click', () => setTab('visual'));
-    if (tabCodeBtn) tabCodeBtn.addEventListener('click', () => setTab('code'));
-
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         closeFileMenu();
-        if (window.Studio2D) window.Studio2D.clearCanvas();
+        window.Studio2D?.clearCanvas?.();
       });
     }
     if (copyPathBtn) {
@@ -358,7 +306,7 @@ window.DiagramEditor = (() => {
       reloadBtn.addEventListener('click', async () => {
         closeFileMenu();
         if (!serverOnline || !activeSlide) return;
-        if (window.DiagramLoader) window.DiagramLoader.invalidate(activeSlide.id);
+        window.DiagramLoader?.invalidate?.(activeSlide.id);
         await loadCurrentSource(true);
         window.AppBridge?.refreshCurrentDiagram?.(true);
         setStatus('Reloaded from disk', 'ok');
@@ -373,10 +321,8 @@ window.DiagramEditor = (() => {
         reader.onload = () => {
           const txt = String(reader.result || '').trim();
           if (!txt.includes('<svg')) { setStatus('Selected file is not a valid SVG', 'err'); return; }
-          hasEditableSource = true;
-          if (codeArea) codeArea.value = txt;
-          updatePreviews(txt);
-          if (window.Studio2D) window.Studio2D.loadFromSvg(activeSlide.id, txt, handleStudio2dUpdate, saveCurrentSvg);
+          currentSvg = txt;
+          window.Studio2D?.loadFromSvg?.(activeSlide.id, txt, handleStudio2dUpdate, saveCurrentSvg);
           syncActionButtons();
           setStatus(`Imported ${file.name} — press Save`, 'ok');
         };
@@ -387,17 +333,11 @@ window.DiagramEditor = (() => {
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
         closeFileMenu();
-        if (!serverOnline || !activeSlide || !codeArea || !hasEditableSource) return;
-        triggerDownload(`${activeSlide.id}.svg`, codeArea.value.trim());
+        window.Studio2D?.commitInlineEdit?.();
+        const content = window.Studio2D ? window.Studio2D.serializeSvg() : currentSvg;
+        if (!serverOnline || !activeSlide || !content.includes('<svg')) return;
+        triggerDownload(`${activeSlide.id}.svg`, content.trim());
         setStatus(`Downloaded ${activeSlide.id}.svg`, 'ok');
-      });
-    }
-    if (codeArea) {
-      let timer = null;
-      codeArea.addEventListener('input', () => {
-        if (!serverOnline) return;
-        clearTimeout(timer);
-        timer = setTimeout(() => updatePreviews(codeArea.value), 160);
       });
     }
     if (saveBtn) saveBtn.addEventListener('click', saveCurrentSvg);

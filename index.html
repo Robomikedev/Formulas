@@ -541,19 +541,13 @@
     </div>
   </div>
 
-  <!-- ==================== LOCAL DIAGRAM EDITOR MODAL (2D VISUAL + CODE) ==================== -->
+  <!-- ==================== LOCAL DIAGRAM EDITOR MODAL (DESIGN ONLY) ==================== -->
   <div id="diagramEditModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2 sm:p-4">
     <div class="nb-card w-full max-w-6xl h-[90dvh] flex flex-col overflow-hidden anim-fade">
-      <!-- Single Clean Top Bar -->
       <div class="px-3.5 sm:px-4 py-2.5 border-b-[1.5px] flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border); background-color: var(--surface);">
         <div class="min-w-0 flex-1">
           <h3 id="diagramEditTitle" class="text-sm font-bold truncate leading-tight">Edit 2D Diagram</h3>
           <p id="diagramEditPath" class="text-[11px] font-mono nb-muted truncate"></p>
-        </div>
-
-        <div class="nb-seg inline-flex items-center shrink-0" role="tablist">
-          <button id="diagramTabVisual" type="button" class="nb-seg-btn is-active px-3 py-1 text-xs font-bold" role="tab" aria-selected="true">Design</button>
-          <button id="diagramTabCode" type="button" class="nb-seg-btn px-3 py-1 text-xs font-bold" role="tab" aria-selected="false">Code</button>
         </div>
 
         <div class="studio-edit-surface flex items-center gap-1.5 shrink-0">
@@ -596,9 +590,7 @@
         <span>Editing disabled — run <code class="studio-cmd-pill">start-dev.bat</code> to edit and save changes.</span>
       </div>
 
-      <!-- TAB 1: 3-ZONE DESIGN WORKSPACE -->
       <div id="diagramPanelVisual" class="studio-edit-surface flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
-        <!-- Left Vertical Tool Rail -->
         <aside class="studio-tool-rail">
           <div class="flex lg:flex-col items-center gap-1 flex-wrap">
             <button type="button" data-2d-tool="select" class="studio-tool-btn is-active" title="Select / Move (V)">
@@ -648,12 +640,10 @@
           </div>
         </aside>
 
-        <!-- Center Drafting Artboard -->
         <div class="flex-1 min-w-0 min-h-0 flex items-center justify-center p-3 sm:p-4 overflow-hidden" style="background-color: var(--surface-alt);">
           <div id="studio2dCanvasWrap" class="diagram-preview-box studio2d-artboard is-light relative"></div>
         </div>
 
-        <!-- Right Contextual Inspector + Layers -->
         <aside class="studio-right-panel">
           <div id="studio2dInspector" class="p-3 border-b overflow-y-auto" style="border-color: var(--border-muted);"></div>
           <div class="p-2.5 flex-1 min-h-0 flex flex-col overflow-hidden">
@@ -663,22 +653,6 @@
         </aside>
       </div>
 
-      <!-- TAB 2: SVG SOURCE CODE + SIDE-BY-SIDE LIGHT/DARK PREVIEW -->
-      <div id="diagramPanelCode" class="studio-edit-surface hidden flex-1 min-h-0 p-4 overflow-y-auto space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Light Preview</span>
-            <div id="diagramPreviewLight" class="diagram-preview-box is-light"></div>
-          </div>
-          <div class="space-y-1">
-            <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Dark Preview</span>
-            <div id="diagramPreviewDark" class="diagram-preview-box is-dark"></div>
-          </div>
-        </div>
-        <textarea id="diagramCodeInput" rows="12" spellcheck="false" class="nb-input w-full p-3 font-mono text-xs leading-relaxed resize-y" aria-label="SVG Source Code"></textarea>
-      </div>
-
-      <!-- Compact Footer Status Bar -->
       <div class="px-4 py-1.5 border-t flex items-center justify-between gap-2 text-[11px] shrink-0" style="border-color: var(--border-muted); background-color: var(--surface);">
         <span id="diagramEditStatus" class="font-semibold nb-muted truncate"></span>
         <span id="studio2dCoords" class="font-mono nb-muted tabular-nums shrink-0">0, 0</span>
