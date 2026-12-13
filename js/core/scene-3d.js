@@ -325,8 +325,8 @@ window.Scene3D = (() => {
   }
 
   function renderObject(ctx, cam, obj, pal, slideId, isSelected) {
-    const col = resolveTokenColor(obj.color || 'stroke', pal, slideId, obj.varKey);
-    const width = (Number(obj.strokeWidth) || 2) + (isSelected ? 0.9 : 0);
+    const col = isSelected ? pal.accent : resolveTokenColor(obj.color || 'stroke', pal, slideId, obj.varKey);
+    const width = (Number(obj.strokeWidth) || 2) + (isSelected ? 1.1 : 0);
     const dashed = !!obj.dashed;
     const fillOp = obj.fillOpacity !== undefined ? Number(obj.fillOpacity) : 0.08;
     const softFill = resolveSoftFill(obj.color || 'accent', pal, fillOp);
@@ -574,6 +574,22 @@ window.Scene3D = (() => {
 
     lines.forEach(o => renderObject(ctx, cam, o, pal, opts.slideId || scene.id, opts.selectedId && o.id === opts.selectedId));
     labels.forEach(o => renderObject(ctx, cam, o, pal, opts.slideId || scene.id, opts.selectedId && o.id === opts.selectedId));
+
+    // selectedOriginMarker (only in 3D Studio when opts.selectedId is passed)
+    if (opts.selectedId) {
+      const selObj = objs.find(o => o.id === opts.selectedId);
+      if (selObj) {
+        const sx = selObj.type === 'line' ? ((Number(selObj.x1) || 0) + (Number(selObj.x2) || 0)) / 2 : (Number(selObj.x) || 0);
+        const sy = selObj.type === 'line' ? ((Number(selObj.y1) || 0) + (Number(selObj.y2) || 0)) / 2 : (Number(selObj.y) || 0);
+        const sz = selObj.type === 'line' ? ((Number(selObj.z1) || 0) + (Number(selObj.z2) || 0)) / 2 : (Number(selObj.z) || 0);
+        const sp = cam.project(sx, sy, sz);
+        ctx.save();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+    }
 
     ctx.restore();
   }

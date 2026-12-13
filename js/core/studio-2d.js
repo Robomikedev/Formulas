@@ -51,6 +51,7 @@ window.Studio2D = (() => {
   let undoStack = [];
   let redoStack = [];
   let activeGuides = [];
+  let polyDraft = null;
   let onSvgChange = null;
   let onSaveRequest = null;
   let dragState = null;
@@ -488,6 +489,34 @@ window.Studio2D = (() => {
     if (typeof onSvgChange === 'function') onSvgChange(serializeSvg(false));
   }
 
+  function commitPolyDraft() {
+    if (!polyDraft || polyDraft.pts.length < 3) {
+      polyDraft = null;
+      drawOverlayBoxes();
+      return false;
+    }
+    pushUndo();
+    const it = {
+      id: nextId(),
+      type: 'polygon',
+      pts: polyDraft.pts.map(([px, py]) => [r2(px), r2(py)]),
+      color: 'stroke',
+      noStroke: false,
+      fill: 'hatch',
+      fillRaw: '',
+      strokeWidth: 2.2,
+      dashed: false,
+      opacity: 1
+    };
+    items.push(it);
+    selectedIds = new Set([it.id]);
+    polyDraft = null;
+    tool = 'select';
+    renderAll();
+    emitChange();
+    return true;
+  }
+
   // ==================== ZOOM & PAN ====================
   function applyViewTransform() {
     if (canvasWrapEl) {
@@ -705,6 +734,18 @@ window.Studio2D = (() => {
         if (sb) {
           markup += `<rect x="${r2(sb.x - 4)}" y="${r2(sb.y - 4)}" width="${r2(Math.max(12, sb.w + 8))}" height="${r2(Math.max(12, sb.h + 8))}" rx="3" fill="none" stroke="var(--svg-accent)" stroke-width="1.6" pointer-events="none"/>`;
         }
+        if ((sel.type === 'polygon' || sel.type === 'polyline') && sel.pts && sel.pts.length >= 2) {
+          const edgeCount = sel.type === 'polygon' ? sel.pts.length : sel.pts.length - 1;
+          for (let ei = 0; ei < edgeCount; ei++) {
+            const pA = sel.pts[ei];
+            const pB = sel.pts[(ei + 1) % sel.pts.length];
+            const mx = (pA[0] + pB[0]) / 2;
+            const my = (pA[1] + pB[1]) / 2;
+            markup +=
+              `<circle data-add-pt="${ei + 1}" cx="${r2(mx)}" cy="${r2(my)}" r="8" fill="transparent" style="cursor:copy"/>` +
+              `<circle data-add-pt="${ei + 1}" cx="${r2(mx)}" cy="${r2(my)}" r="3.5" fill="var(--svg-surface)" stroke="var(--svg-sage)" stroke-width="1.6" style="cursor:copy"/>`;
+          }
+        }
         for (const hd of getHandles(sel)) {
           if (hd.isRot) {
             markup +=
@@ -729,6 +770,27 @@ window.Studio2D = (() => {
       if (ub) {
         markup += `<rect x="${r2(ub.x - 5)}" y="${r2(ub.y - 5)}" width="${r2(ub.w + 10)}" height="${r2(ub.h + 10)}" rx="3" fill="none" stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="5 3" pointer-events="none"/>`;
       }
+    }
+
+    // Live multi-vertex polygon draft preview
+    if (polyDraft && polyDraft.pts.length) {
+      const pts = polyDraft.pts;
+      const cur = polyDraft.cursor || pts[pts.length - 1];
+      const closedHint = pts.length >= 3 && Math.hypot(cur[0] - pts[0][0], cur[1] - pts[0][1]) <= 12;
+      const previewPts = [...pts, closedHint ? pts[0] : cur].map(([px, py]) => `${r2(px)},${r2(py)}`).join(' ');
+      if (pts.length >= 2) {
+        const solidPts = pts.map(([px, py]) => `${r2(px)},${r2(py)}`).join(' ');
+        markup += `<polyline points="${solidPts}" fill="none" stroke="var(--svg-accent)" stroke-width="2" pointer-events="none"/>`;
+      }
+      const last = pts[pts.length - 1];
+      markup += `<line x1="${r2(last[0])}" y1="${r2(last[1])}" x2="${r2(closedHint ? pts[0][0] : cur[0])}" y2="${r2(closedHint ? pts[0][1] : cur[1])}" stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="5 4" pointer-events="none"/>`;
+      if (pts.length >= 3) {
+        markup += `<polygon points="${previewPts}" fill="rgba(212, 84, 50, 0.08)" stroke="none" pointer-events="none"/>`;
+      }
+      pts.forEach(([px, py], idx) => {
+        const isFirstClose = idx === 0 && closedHint;
+        markup += `<circle cx="${r2(px)}" cy="${r2(py)}" r="${isFirstClose ? 7 : 4}" fill="${isFirstClose ? 'var(--svg-sage)' : 'var(--svg-surface)'}" stroke="${isFirstClose ? 'var(--svg-sage)' : 'var(--svg-accent)'}" stroke-width="2" pointer-events="none"/>`;
+      });
     }
 
     // Marquee rubber-band box
@@ -1084,6 +1146,17 @@ window.Studio2D = (() => {
     if (!svg) return;
 
     svg.addEventListener('dblclick', (e) => {
+      if (tool === 'poly' && polyDraft) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (polyDraft.pts.length >= 4) {
+          const a = polyDraft.pts[polyDraft.pts.length - 1];
+          const b = polyDraft.pts[polyDraft.pts.length - 2];
+          if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 4) polyDraft.pts.pop();
+        }
+        commitPolyDraft();
+        return;
+      }
       if (tool !== 'select') return;
       const it = pickElementAt(e);
       if (it && it.type === 'text') {
@@ -1112,12 +1185,51 @@ window.Studio2D = (() => {
       const bypass = e.ctrlKey || e.metaKey;
       const [x, y] = svgCoords(e, bypass);
 
+      // 0. Midpoint "+" Handle: insert new vertex on polygon/polyline edge
+      const addPtEl = e.target.closest ? e.target.closest('[data-add-pt]') : null;
+      if (addPtEl && selectedIds.size === 1) {
+        const it = getSelectedItems()[0];
+        if (it && Array.isArray(it.pts)) {
+          e.preventDefault();
+          const insertIdx = Number(addPtEl.getAttribute('data-add-pt'));
+          pushUndo();
+          it.pts.splice(insertIdx, 0, [x, y]);
+          dragState = {
+            mode: 'handle',
+            item: it,
+            handle: `pt-${insertIdx}`,
+            startClientX: e.clientX,
+            startClientY: e.clientY,
+            moved: true,
+            pushedUndo: true,
+            orig: JSON.parse(JSON.stringify(it)),
+            origCenter: [x, y]
+          };
+          svg.setPointerCapture?.(e.pointerId);
+          renderContent();
+          emitChange();
+          return;
+        }
+      }
+
       // 1. Resize / Rotate / Vertex Handles (Single Selection)
       const handleEl = e.target.closest ? e.target.closest('[data-handle]') : null;
       if (handleEl && selectedIds.size === 1) {
         const it = getSelectedItems()[0];
         if (!it) return;
         e.preventDefault();
+        const hName = handleEl.getAttribute('data-handle');
+        // Alt+Click on polygon/polyline vertex deletes that vertex
+        if (e.altKey && hName && hName.startsWith('pt-') && Array.isArray(it.pts)) {
+          const minPts = it.type === 'polygon' ? 3 : 2;
+          if (it.pts.length > minPts) {
+            pushUndo();
+            it.pts.splice(Number(hName.slice(3)), 1);
+            renderAll();
+            emitChange();
+            return;
+          }
+        }
         const b = getElBox(it.id);
         dragState = {
           mode: 'handle',
@@ -1193,6 +1305,36 @@ window.Studio2D = (() => {
         return;
       }
 
+      // 2.5 Interactive Multi-Vertex Polygon Tool (click points; click start / dblclick / Enter to close)
+      if (tool === 'poly') {
+        e.preventDefault();
+        let px = x, py = y;
+        if (polyDraft && polyDraft.pts.length && e.shiftKey) {
+          const prev = polyDraft.pts[polyDraft.pts.length - 1];
+          const dx = px - prev[0], dy = py - prev[1];
+          const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * (Math.PI / 12);
+          const len = Math.hypot(dx, dy);
+          px = r2(prev[0] + Math.cos(ang) * len);
+          py = r2(prev[1] + Math.sin(ang) * len);
+        }
+        if (!polyDraft) {
+          polyDraft = { pts: [[px, py]], cursor: [px, py] };
+        } else {
+          const first = polyDraft.pts[0];
+          const last = polyDraft.pts[polyDraft.pts.length - 1];
+          if (polyDraft.pts.length >= 3 && Math.hypot(px - first[0], py - first[1]) <= 12) {
+            commitPolyDraft();
+            return;
+          }
+          if (Math.hypot(px - last[0], py - last[1]) >= 2) {
+            polyDraft.pts.push([px, py]);
+          }
+          polyDraft.cursor = [px, py];
+        }
+        drawOverlayBoxes();
+        return;
+      }
+
       // 3. Draw New Primitive
       e.preventDefault();
       pushUndo();
@@ -1260,6 +1402,20 @@ window.Studio2D = (() => {
       if (coordEl) coordEl.textContent = `${Math.round(rawX)}, ${Math.round(rawY)}`;
 
       if (!dragState) {
+        if (tool === 'poly' && polyDraft && polyDraft.pts.length) {
+          let tx = x, ty = y;
+          if (e.shiftKey) {
+            const prev = polyDraft.pts[polyDraft.pts.length - 1];
+            const dx = tx - prev[0], dy = ty - prev[1];
+            const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * (Math.PI / 12);
+            const len = Math.hypot(dx, dy);
+            tx = r2(prev[0] + Math.cos(ang) * len);
+            ty = r2(prev[1] + Math.sin(ang) * len);
+          }
+          polyDraft.cursor = [tx, ty];
+          drawOverlayBoxes();
+          return;
+        }
         if (tool === 'select' && !spaceHeld) {
           const hit = pickElementAt(e);
           const hid = hit ? hit.id : null;
@@ -1682,12 +1838,12 @@ window.Studio2D = (() => {
     inspectorEl.querySelector('#st2dDelBtn')?.addEventListener('click', deleteSelected);
 
     inspectorEl.querySelectorAll('[data-2d-align]').forEach(btn => {
-      btn.addEventListener('click', () => alignSelected(btn.dataset['2dAlign']));
+      btn.addEventListener('click', () => alignSelected(btn.getAttribute('data-2d-align')));
     });
     inspectorEl.querySelectorAll('[data-2d-col]').forEach(btn => {
       btn.addEventListener('click', () => {
         pushUndo();
-        const col = btn.dataset['2dCol'];
+        const col = btn.getAttribute('data-2d-col');
         for (const it of getSelectedItems()) {
           it.color = col;
           if (it.fill === 'soft' || it.fill === 'solid') it.fillRaw = col;
@@ -1699,7 +1855,7 @@ window.Studio2D = (() => {
     inspectorEl.querySelectorAll('[data-2d-fill]').forEach(btn => {
       btn.addEventListener('click', () => {
         pushUndo();
-        const f = btn.dataset['2dFill'];
+        const f = btn.getAttribute('data-2d-fill');
         for (const it of getSelectedItems()) {
           it.fill = f;
           if (f === 'soft' || f === 'solid') it.fillRaw = it.color || 'accent';
@@ -1710,7 +1866,7 @@ window.Studio2D = (() => {
     inspectorEl.querySelectorAll('[data-2d-sw]').forEach(btn => {
       btn.addEventListener('click', () => {
         pushUndo();
-        const sw = parseFloat(btn.dataset['2dSw']);
+        const sw = parseFloat(btn.getAttribute('data-2d-sw'));
         for (const it of getSelectedItems()) { it.strokeWidth = sw; it.noStroke = false; }
         renderAll(); emitChange();
       });
@@ -1724,7 +1880,7 @@ window.Studio2D = (() => {
     inspectorEl.querySelectorAll('[data-2d-arr]').forEach(btn => {
       btn.addEventListener('click', () => {
         pushUndo();
-        const a = btn.dataset['2dArr'];
+        const a = btn.getAttribute('data-2d-arr');
         for (const it of getSelectedItems()) { if (['line', 'polyline', 'path'].includes(it.type)) it.arrow = a; }
         renderAll(); emitChange();
       });
@@ -1739,12 +1895,12 @@ window.Studio2D = (() => {
       });
       inspectorEl.querySelectorAll('[data-2d-anc]').forEach(btn => {
         btn.addEventListener('click', () => {
-          pushUndo(); single.anchor = btn.dataset['2dAnc']; renderAll(); emitChange();
+          pushUndo(); single.anchor = btn.getAttribute('data-2d-anc'); renderAll(); emitChange();
         });
       });
       inspectorEl.querySelectorAll('[data-2d-num]').forEach(inp => {
         inp.addEventListener('input', () => {
-          const k = inp.dataset['2dNum'];
+          const k = inp.getAttribute('data-2d-num');
           const v = parseFloat(inp.value);
           if (!Number.isFinite(v)) return;
           single[k] = (k === 'w' || k === 'h' || k === 'r' || k === 'rx' || k === 'ry') ? Math.max(2, v) : v;
@@ -1756,6 +1912,7 @@ window.Studio2D = (() => {
 
   function setTool(nextTool) {
     closeInlineTextEdit(true);
+    polyDraft = null;
     tool = nextTool || 'select';
     if (tool !== 'select') selectedIds.clear();
     renderAll();
@@ -1763,7 +1920,7 @@ window.Studio2D = (() => {
 
   function syncToolbarState() {
     document.querySelectorAll('[data-2d-tool]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset['2dTool'] === tool);
+      btn.classList.toggle('is-active', btn.getAttribute('data-2d-tool') === tool);
     });
     if (gridBtn) gridBtn.classList.toggle('is-active', snapGrid);
     if (axesBtn) axesBtn.classList.toggle('is-active', showAxes);
@@ -1792,6 +1949,7 @@ window.Studio2D = (() => {
     hoveredId = null;
     dragState = null;
     activeGuides = [];
+    polyDraft = null;
     tool = 'select';
     zoom = 1; panX = 0; panY = 0;
     previewDark = document.documentElement.classList.contains('dark');
@@ -1833,6 +1991,12 @@ window.Studio2D = (() => {
         closeInlineTextEdit(false);
         return;
       }
+      if (polyDraft) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        polyDraft = null;
+        drawOverlayBoxes();
+        return;
+      }
       if (tool !== 'select') {
         e.preventDefault(); e.stopImmediatePropagation();
         setTool('select');
@@ -1854,6 +2018,18 @@ window.Studio2D = (() => {
       return;
     }
 
+    if (e.key === 'Enter' && polyDraft) {
+      e.preventDefault();
+      commitPolyDraft();
+      return;
+    }
+    if (e.key === 'Backspace' && polyDraft) {
+      e.preventDefault();
+      polyDraft.pts.pop();
+      if (!polyDraft.pts.length) polyDraft = null;
+      drawOverlayBoxes();
+      return;
+    }
     if (e.key === 'Enter' && selectedIds.size === 1) {
       const it = getSelectedItems()[0];
       if (it && it.type === 'text') {
@@ -1888,7 +2064,7 @@ window.Studio2D = (() => {
     if (e.key === 'ArrowUp' && selectedIds.size)    { e.preventDefault(); nudgeSelected(0, -step); return; }
     if (e.key === 'ArrowDown' && selectedIds.size)  { e.preventDefault(); nudgeSelected(0, step); return; }
 
-    const TOOL_MAP = { v: 'select', t: 'text', l: 'line', a: 'arrow', d: 'dim', r: 'rect', c: 'circle', p: 'tri', g: 'rangle' };
+    const TOOL_MAP = { v: 'select', t: 'text', l: 'line', a: 'arrow', d: 'dim', r: 'rect', c: 'circle', y: 'tri', p: 'poly', g: 'rangle' };
     if (!mod && !e.altKey && TOOL_MAP[k]) {
       e.preventDefault();
       setTool(TOOL_MAP[k]);
@@ -1918,7 +2094,7 @@ window.Studio2D = (() => {
     redoBtn = document.getElementById('studio2dRedoBtn');
 
     document.querySelectorAll('[data-2d-tool]').forEach(btn => {
-      btn.addEventListener('click', () => setTool(btn.dataset['2dTool']));
+      btn.addEventListener('click', () => setTool(btn.getAttribute('data-2d-tool')));
     });
     if (gridBtn) gridBtn.addEventListener('click', () => { snapGrid = !snapGrid; syncToolbarState(); renderHelpers(); });
     if (axesBtn) axesBtn.addEventListener('click', () => { showAxes = !showAxes; syncToolbarState(); renderHelpers(); });
@@ -1967,7 +2143,9 @@ window.Studio2D = (() => {
       redo,
       setZoom,
       resetView,
-      getZoom: () => zoom
+      getZoom: () => zoom,
+      addPolyVertex: (x, y) => { if (!polyDraft) polyDraft = { pts: [[x, y]], cursor: [x, y] }; else polyDraft.pts.push([x, y]); },
+      commitPolyDraft
     }
   };
 })();

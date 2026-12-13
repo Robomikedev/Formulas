@@ -260,9 +260,9 @@ window.Studio3D = (() => {
       btn.addEventListener('click', () => {
         const s = inp.selectionStart ?? inp.value.length;
         const en = inp.selectionEnd ?? inp.value.length;
-        inp.value = inp.value.slice(0, s) + btn.dataset.s3 + inp.value.slice(en);
+        inp.value = inp.value.slice(0, s) + btn.getAttribute('data-s3') + inp.value.slice(en);
         inp.focus();
-        inp.setSelectionRange(s + btn.dataset.s3.length, s + btn.dataset.s3.length);
+        inp.setSelectionRange(s + btn.getAttribute('data-s3').length, s + btn.getAttribute('data-s3').length);
       });
     });
 
@@ -287,10 +287,15 @@ window.Studio3D = (() => {
     if (!serverOnline || !scene || !ADD_TEMPLATES[type]) return;
     pushUndo();
     const item = Object.assign({ id: `o-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}` }, ADD_TEMPLATES[type]());
+    // Gently offset if an existing solid already sits at exact (0,0,0) so the new shape is immediately visible
+    if (item.type !== 'line' && item.type !== 'label') {
+      const overlap = scene.objects.some(o => o.type !== 'line' && o.type !== 'label' && Math.hypot((o.x || 0) - item.x, (o.y || 0) - item.y, (o.z || 0) - item.z) < 0.05);
+      if (overlap) item.x = r2((item.x || 0) + 0.6);
+    }
     scene.objects.push(item);
     selectedId = item.id;
     renderAll();
-    setStatus('Unsaved', 'muted');
+    setStatus(`Added ${type}`, 'muted');
     if (type === 'label') openInlineLabelEdit(item);
   }
 
@@ -359,11 +364,11 @@ window.Studio3D = (() => {
 
     objListEl.querySelectorAll('[data-obj-id]').forEach(row => {
       row.addEventListener('click', () => {
-        selectedId = row.dataset.objId;
+        selectedId = row.getAttribute('data-obj-id');
         renderAll();
       });
       row.addEventListener('dblclick', () => {
-        const obj = scene.objects.find(o => o.id === row.dataset.objId);
+        const obj = scene.objects.find(o => o.id === row.getAttribute('data-obj-id'));
         if (obj && obj.type === 'label') openInlineLabelEdit(obj);
       });
     });
@@ -460,19 +465,19 @@ window.Studio3D = (() => {
     propBodyEl.querySelectorAll('[data-3d-arr]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!serverOnline) return;
-        pushUndo(); obj.arrow = btn.dataset['3dArr']; renderAll(); setStatus('Unsaved', 'muted');
+        pushUndo(); obj.arrow = btn.getAttribute('data-3d-arr'); renderAll(); setStatus('Unsaved', 'muted');
       });
     });
     propBodyEl.querySelectorAll('[data-3d-axis]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!serverOnline) return;
-        pushUndo(); obj.axis = btn.dataset['3dAxis']; renderAll(); setStatus('Unsaved', 'muted');
+        pushUndo(); obj.axis = btn.getAttribute('data-3d-axis'); renderAll(); setStatus('Unsaved', 'muted');
       });
     });
     propBodyEl.querySelectorAll('[data-prop]').forEach(inp => {
       inp.addEventListener('input', () => {
         if (!serverOnline) return;
-        const k = inp.dataset.prop;
+        const k = inp.getAttribute('data-prop');
         obj[k] = inp.type === 'number' ? (parseFloat(inp.value) || 0) : inp.value;
         renderPreview();
         setStatus('Unsaved', 'muted');
@@ -481,7 +486,7 @@ window.Studio3D = (() => {
     propBodyEl.querySelectorAll('[data-swatch]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!serverOnline) return;
-        pushUndo(); obj.color = btn.dataset.swatch; renderAll(); setStatus('Unsaved', 'muted');
+        pushUndo(); obj.color = btn.getAttribute('data-swatch'); renderAll(); setStatus('Unsaved', 'muted');
       });
     });
   }
@@ -565,6 +570,7 @@ window.Studio3D = (() => {
     modalEl.classList.remove('hidden');
     modalEl.classList.add('flex');
     renderAll();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(renderPreview);
     setStatus('Ready', 'muted');
   }
 
@@ -649,10 +655,10 @@ window.Studio3D = (() => {
         else if (!e.target.closest('#studio3dFileMenuWrap')) closeFileMenu();
       });
       modalEl.querySelectorAll('[data-add-3d]').forEach(btn => {
-        btn.addEventListener('click', () => addObject(btn.dataset.add3d));
+        btn.addEventListener('click', () => addObject(btn.getAttribute('data-add-3d')));
       });
       modalEl.querySelectorAll('[data-cam-preset]').forEach(btn => {
-        btn.addEventListener('click', () => setCameraPreset(btn.dataset.camPreset));
+        btn.addEventListener('click', () => setCameraPreset(btn.getAttribute('data-cam-preset')));
       });
     }
     if (fileMenuBtn && fileMenuDrop) {
@@ -768,6 +774,12 @@ window.Studio3D = (() => {
     init,
     openForCurrentSlide,
     close,
-    isOpen: () => !!(modalEl && !modalEl.classList.contains('hidden'))
+    isOpen: () => !!(modalEl && !modalEl.classList.contains('hidden')),
+    _test: {
+      setOnline: (v) => { serverOnline = !!v; },
+      setScene: (s) => { scene = s; selectedId = s?.objects?.[0]?.id || null; },
+      getScene: () => scene,
+      addObject
+    }
   };
 })();
