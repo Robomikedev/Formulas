@@ -2301,3 +2301,117 @@ body.hide-diagrams .hidden-diagram-pill {
 #st2dContent [data-el], #st2dContent [data-hit] {
   cursor: move;
 }
+
+/* ==================== COMPACT FIGMA-STYLE STUDIO CONTROLS ==================== */
+@media (min-width: 1024px) {
+  .studio-tool-rail {
+    width: 50px !important;
+    padding: 0.4rem 0.25rem !important;
+  }
+  .studio-right-panel {
+    width: 244px !important;
+  }
+}
+
+.studio-icon-tool {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.studio-icon-tool:hover {
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+.studio-icon-tool.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.studio-icon-sm {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid var(--border-muted);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.studio-icon-sm:hover {
+  border-color: var(--border);
+  background-color: var(--surface);
+}
+
+.studio-icon-sm.is-danger:hover {
+  border-color: var(--danger-text);
+  color: var(--danger-text);
+}
+
+.studio-num-field {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border-muted);
+  background-color: var(--surface);
+  overflow: hidden;
+  padding: 0 5px;
+  gap: 4px;
+}
+
+.studio-num-field:focus-within {
+  border-color: var(--accent);
+}
+
+.studio-num-field > span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.studio-num-field > input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio3d-hud {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}

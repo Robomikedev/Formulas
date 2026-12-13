@@ -98,7 +98,7 @@ window.DiagramEditor = (() => {
   function handleStudio2dUpdate(newSvg) {
     currentSvg = String(newSvg || '').trim();
     syncActionButtons();
-    setStatus('Unsaved changes (Ctrl+S to save)', 'muted');
+    setStatus('Unsaved', 'muted');
   }
 
   async function loadCurrentSource(forceDisk = false) {
@@ -128,7 +128,7 @@ window.DiagramEditor = (() => {
     }
     syncActionButtons();
     setStatus(
-      raw ? 'Click any shape to edit · Double-click text to type directly on canvas' : 'Blank canvas — pick a tool on the left to draw',
+      raw ? 'Ready' : 'Blank',
       'muted'
     );
   }
@@ -198,7 +198,7 @@ window.DiagramEditor = (() => {
         window.DiagramLoader.setCachedRaw(activeSlide.id, currentSvg, activeRelPath);
       }
       window.AppBridge?.refreshCurrentDiagram?.();
-      setStatus(`Saved ${activeRelPath}`, 'ok');
+      setStatus('Saved', 'ok');
     } catch (e) {
       setStatus(`Save error: ${e.message}`, 'err');
     }
