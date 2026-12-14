@@ -20,8 +20,8 @@
   <rect x="268" y="152" width="24" height="24" fill="url(#mdHatch-md-key-pulley-force)" stroke="#D45432" stroke-width="2.2"/>
   <line x1="280" y1="90" x2="395" y2="90" stroke="#2B7A57" stroke-width="3" marker-end="url(#mdArrS-md-key-pulley-force)"/>
   <line x1="280" y1="164" x2="345" y2="164" stroke="#D45432" stroke-width="2.6" marker-end="url(#mdArrA-md-key-pulley-force)"/>
-  <text x="360" y="76" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F_p</text>
+  <text x="360" y="76" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">p</tspan></text>
   <text x="334" y="152" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F</text>
-  <text x="242" y="134" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">R_p</text>
-  <text x="258" y="228" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">R_s</text>
+  <text x="242" y="134" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">R<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">p</tspan></text>
+  <text x="258" y="228" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">R<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">s</tspan></text>
 </svg>

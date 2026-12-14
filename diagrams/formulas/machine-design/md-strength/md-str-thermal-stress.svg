@@ -23,5 +23,5 @@
   <text x="418" y="316" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">δ</text>
   <text x="252" y="216" fill="#D45432" font-size="18" text-anchor="middle" class="svg-mono">T₁ → T₂</text>
   <rect x="107" y="59" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="79" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Restrained Thermal Stress σ = α_T E ΔT</text>
+  <text x="280" y="79" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Restrained Thermal Stress σ = α<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">T</tspan> E ΔT</text>
 </svg>

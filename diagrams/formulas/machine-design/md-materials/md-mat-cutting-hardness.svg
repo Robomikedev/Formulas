@@ -25,5 +25,5 @@
   <text x="475" y="222" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="180" y="238" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">chip width b</text>
   <rect x="204" y="47" width="152" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="67" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">C_H = F / (b t)</text>
+  <text x="280" y="67" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">C<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">H</tspan> = F / (b t)</text>
 </svg>

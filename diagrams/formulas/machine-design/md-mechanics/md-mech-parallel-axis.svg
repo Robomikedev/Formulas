@@ -19,7 +19,7 @@
   <line x1="120" y1="140" x2="440" y2="140" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 5"/>
   <line x1="120" y1="295" x2="440" y2="295" stroke="#D45432" stroke-width="2.4"/>
   <line x1="395" y1="140" x2="395" y2="295" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-mech-parallel-axis)" marker-end="url(#mdArrO-md-mech-parallel-axis)"/>
-  <text x="450" y="144" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">CG (I_g)</text>
+  <text x="450" y="144" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">CG (I<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan>)</text>
   <text x="450" y="299" fill="#D45432" font-size="14" text-anchor="start" class="svg-mono">New Axis (I)</text>
   <text x="412" y="224" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">d</text>
   <text x="280" y="148" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">Area A</text>

@@ -22,7 +22,7 @@
   <path d="M 462,148 A 42,68 0 0 1 462,272" fill="none" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-shf-pme-main)"/>
 
   <text x="494" y="215" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">T</text>
-  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D_s</text>
+  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">s</tspan></text>
   <rect x="123.5" y="329" width="313" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">PME Code Empirical Shaft Power (HP)</text>
 </svg>

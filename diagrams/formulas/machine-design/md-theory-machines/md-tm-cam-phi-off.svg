@@ -23,8 +23,8 @@
   <line x1="286" y1="156" x2="344" y2="92" stroke="#2B7A57" stroke-width="2.4" marker-end="url(#mdArrS-md-tm-cam-phi-off)"/>
   <line x1="250" y1="255" x2="286" y2="255" stroke="#B87B14" stroke-width="2.2"/>
   <text x="268" y="276" fill="#B87B14" font-size="19" text-anchor="middle" class="svg-label">x</text>
-  <text x="214" y="248" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">r_b</text>
+  <text x="214" y="248" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">r<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">b</tspan></text>
   <text x="324" y="114" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">φ</text>
   <rect x="127.5" y="361" width="305" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Offset Follower (r_b² = y_b² + x²)</text>
+  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Offset Follower (r<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">b</tspan>² = y<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">b</tspan>² + x²)</text>
 </svg>

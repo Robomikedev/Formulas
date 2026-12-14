@@ -23,7 +23,7 @@
   <line x1="265" y1="88" x2="265" y2="148" stroke="#2B7A57" stroke-width="3" marker-end="url(#mdArrS-md-shf-shock-sig-s)"/>
   <text x="288" y="118" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">M</text>
   <text x="494" y="215" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">T</text>
-  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D_s</text>
+  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">s</tspan></text>
   <rect x="180.5" y="329" width="199" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rotating Shaft Design</text>
 </svg>

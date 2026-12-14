@@ -23,9 +23,9 @@
   <line x1="395" y1="92" x2="395" y2="314" stroke="#5E5C56" stroke-width="1.8" marker-start="url(#mdArrK-md-spr-kb)" marker-end="url(#mdArrK-md-spr-kb)"/>
   <line x1="168" y1="152" x2="168" y2="220" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-spr-kb)" marker-end="url(#mdArrO-md-spr-kb)"/>
   <text x="302" y="68" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
-  <text x="280" y="364" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Mean Diameter D_m</text>
+  <text x="280" y="364" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Mean Diameter D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">m</tspan></text>
   <text x="416" y="208" fill="#5E5C56" font-size="16" text-anchor="start" class="svg-mono">FL</text>
   <text x="150" y="192" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">p</text>
   <rect x="43" y="381" width="474" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="401" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Helical Coil Spring (Index C = D_m / d · n Active Coils)</text>
+  <text x="280" y="401" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Helical Coil Spring (Index C = D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan> / d · n Active Coils)</text>
 </svg>

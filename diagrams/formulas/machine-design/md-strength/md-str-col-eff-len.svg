@@ -21,9 +21,9 @@
 
   <line x1="280" y1="215" x2="312" y2="215" stroke="#2B7A57" stroke-width="2" marker-end="url(#mdArrS-md-str-col-eff-len)"/>
   <line x1="215" y1="100" x2="215" y2="330" stroke="#5E5C56" stroke-width="1.8" marker-start="url(#mdArrK-md-str-col-eff-len)" marker-end="url(#mdArrK-md-str-col-eff-len)"/>
-  <text x="192" y="222" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">L_e = KL</text>
+  <text x="192" y="222" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">L<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">e</tspan> = KL</text>
   <text x="332" y="220" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">δ</text>
   <text x="302" y="70" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <rect x="120" y="357" width="320" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Column Buckling (Critical Load F_c)</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Column Buckling (Critical Load F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan>)</text>
 </svg>

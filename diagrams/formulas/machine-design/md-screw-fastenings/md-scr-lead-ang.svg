@@ -21,9 +21,9 @@
   <line x1="196" y1="221" x2="252" y2="221" stroke="#2B7A57" stroke-width="3" marker-end="url(#mdArrS-md-scr-lead-ang)"/>
   <text x="302" y="152" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">W</text>
   <text x="186" y="212" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F</text>
-  <text x="280" y="342" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">π D_m</text>
+  <text x="280" y="342" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">π D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
   <text x="478" y="236" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <text x="168" y="302" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">α</text>
   <rect x="81" y="367" width="398" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Unwrapped Power Screw Helix (tan α = L / π D_m)</text>
+  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Unwrapped Power Screw Helix (tan α = L / π D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan>)</text>
 </svg>

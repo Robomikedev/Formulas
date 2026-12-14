@@ -24,5 +24,5 @@
   <line x1="188" y1="175" x2="244" y2="175" stroke="#2B7A57" stroke-width="3"/>
   <line x1="188" y1="233" x2="244" y2="233" stroke="#2B7A57" stroke-width="3"/>
   <rect x="45.5" y="341" width="469" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="361" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Double-Strap Butt Joint (n_s = 2 Shear Planes per Rivet)</text>
+  <text x="280" y="361" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Double-Strap Butt Joint (n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = 2 Shear Planes per Rivet)</text>
 </svg>

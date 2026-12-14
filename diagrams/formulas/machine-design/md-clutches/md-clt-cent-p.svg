@@ -21,8 +21,8 @@
   <path d="M 218,298 A 110,110 0 0 0 342,298 L 320,268 A 74,74 0 0 1 240,268 Z" fill="url(#mdHatch-md-clt-cent-p)" stroke="#D45432" stroke-width="2.2"/>
   <line x1="280" y1="145" x2="280" y2="96" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-clt-cent-p)"/>
   <line x1="280" y1="145" x2="280" y2="178" stroke="#2B7A57" stroke-width="2.4" marker-end="url(#mdArrS-md-clt-cent-p)"/>
-  <text x="302" y="114" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">F_c</text>
-  <text x="302" y="174" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F_s</text>
+  <text x="302" y="114" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">c</tspan></text>
+  <text x="302" y="174" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">s</tspan></text>
   <text x="418" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">R</text>
   <rect x="88.5" y="361" width="383" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Centrifugal Clutch (n Shoes · Drum Radius R)</text>

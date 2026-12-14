@@ -26,5 +26,5 @@
   <text x="343" y="308" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">m₂</text>
   <text x="298" y="250" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">δ</text>
   <rect x="111" y="59" width="338" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="79" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Critical Whirling Speed ω_c = √(g / δ)</text>
+  <text x="280" y="79" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Critical Whirling Speed ω<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan> = √(g / δ)</text>
 </svg>

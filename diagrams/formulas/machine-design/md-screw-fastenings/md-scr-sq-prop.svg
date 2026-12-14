@@ -21,8 +21,8 @@
   <line x1="472" y1="140" x2="472" y2="265" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-scr-sq-prop)" marker-end="url(#mdArrO-md-scr-sq-prop)"/>
   <text x="205" y="96" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Pitch p</text>
   <text x="492" y="208" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">h</text>
-  <text x="112" y="194" fill="#D45432" font-size="16" text-anchor="middle" class="svg-label">D_m</text>
+  <text x="112" y="194" fill="#D45432" font-size="16" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">m</tspan></text>
   <text x="265" y="294" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">Minor d  ·  Major D = d + 2h</text>
   <rect x="89" y="351" width="382" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thread Profile &amp; Stress Area A_s = (π/4) D_e²</text>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thread Profile &amp; Stress Area A<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = (π/4) D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">e</tspan>²</text>
 </svg>

@@ -25,5 +25,5 @@
   <text x="182" y="196" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">N</text>
   <text x="378" y="196" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">N</text>
   <rect x="111" y="351" width="338" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">V-Belt Wedge Groove (f_eff = f / sin β)</text>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">V-Belt Wedge Groove (f<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">eff</tspan> = f / sin β)</text>
 </svg>

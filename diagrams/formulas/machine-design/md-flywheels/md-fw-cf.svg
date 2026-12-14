@@ -23,7 +23,7 @@
   <circle cx="280" cy="202" r="22" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
   <path d="M 382,115 A 136,136 0 0 1 416,202" fill="none" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-fw-cf)"/>
   <text x="424" y="152" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">ω₁ ↔ ω₂</text>
-  <text x="348" y="250" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">D_m</text>
+  <text x="348" y="250" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
   <rect x="63" y="353" width="434" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rim Flywheel (Energy Storage ΔKE &amp; Speed Swing C_f)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rim Flywheel (Energy Storage ΔKE &amp; Speed Swing C<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">f</tspan>)</text>
 </svg>

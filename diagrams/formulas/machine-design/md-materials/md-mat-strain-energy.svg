@@ -24,8 +24,8 @@
   <circle cx="215" cy="155" r="5" fill="#D45432"/>
   <text x="72" y="76" fill="#181818" font-size="24" text-anchor="middle" class="svg-label">σ</text>
   <text x="488" y="368" fill="#181818" font-size="24" text-anchor="middle" class="svg-label">ε</text>
-  <text x="68" y="162" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">S_y</text>
-  <text x="215" y="368" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">ε_y</text>
+  <text x="68" y="162" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">y</tspan></text>
+  <text x="215" y="368" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">ε<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">y</tspan></text>
   <text x="142" y="232" fill="#5E5C56" font-size="13" text-anchor="middle" class="svg-mono">Slope = E</text>
   <rect x="280" y="233" width="120" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
   <text x="340" y="253" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">U = ∫ σ dε</text>

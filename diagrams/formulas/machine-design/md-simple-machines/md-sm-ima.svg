@@ -21,8 +21,8 @@
   <line x1="190" y1="210" x2="215" y2="210" stroke="#181818" stroke-width="2.4" marker-end="url(#mdArrK-md-sm-ima)"/>
   <line x1="340" y1="210" x2="365" y2="210" stroke="#2B7A57" stroke-width="2.4" marker-end="url(#mdArrS-md-sm-ima)"/>
   <line x1="280" y1="275" x2="280" y2="335" stroke="#B87B14" stroke-width="2.4" marker-end="url(#mdArrO-md-sm-ima)"/>
-  <text x="127" y="216" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">F_o, D_i</text>
+  <text x="127" y="216" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">o</tspan>, D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">i</tspan></text>
   <text x="280" y="216" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Machine</text>
-  <text x="432" y="216" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F_e, D_L</text>
-  <text x="280" y="360" fill="#B87B14" font-size="14" text-anchor="middle" class="svg-mono">W_f (friction)</text>
+  <text x="432" y="216" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">e</tspan>, D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">L</tspan></text>
+  <text x="280" y="360" fill="#B87B14" font-size="14" text-anchor="middle" class="svg-mono">W<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">f</tspan> (friction)</text>
 </svg>

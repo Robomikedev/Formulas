@@ -20,5 +20,5 @@
   <line x1="280" y1="205" x2="395" y2="205" stroke="#D45432" stroke-width="2.4" marker-end="url(#mdArrA-md-fw-disc)"/>
   <text x="340" y="192" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">R</text>
   <rect x="131" y="353" width="298" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Solid Disc Flywheel (I_m = ½ m R²)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Solid Disc Flywheel (I<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan> = ½ m R²)</text>
 </svg>

@@ -24,5 +24,5 @@
   <rect x="170" y="29" width="220" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="49" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Meyer-Vickers Projected</text>
   <rect x="199.5" y="367" width="161" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">A_proj = d₁² / 2</text>
+  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">A<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">proj</tspan> = d₁² / 2</text>
 </svg>

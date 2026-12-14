@@ -23,10 +23,10 @@
   <line x1="145" y1="180" x2="365" y2="265" stroke="#D45432" stroke-width="2.4"/>
   <line x1="242" y1="105" x2="365" y2="265" stroke="#2B7A57" stroke-width="2.2"/>
   <circle cx="365" cy="265" r="5" fill="#181818"/>
-  <text x="285" y="252" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">γ_p</text>
-  <text x="346" y="206" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">γ_g</text>
+  <text x="285" y="252" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">γ<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">p</tspan></text>
+  <text x="346" y="206" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">γ<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">g</tspan></text>
   <text x="220" y="194" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">L</text>
-  <text x="124" y="268" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D_p</text>
+  <text x="124" y="268" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">p</tspan></text>
   <rect x="55" y="361" width="450" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Intersecting-Axis Bevel Pitch Cones (θ_s = γ_p + γ_g)</text>
+  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Intersecting-Axis Bevel Pitch Cones (θ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = γ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">p</tspan> + γ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">g</tspan>)</text>
 </svg>

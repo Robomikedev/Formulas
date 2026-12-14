@@ -20,10 +20,10 @@
   <line x1="384" y1="235" x2="384" y2="305" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-fw-hoop-gen)"/>
   <line x1="280" y1="168" x2="280" y2="75" stroke="#2B7A57" stroke-width="3.2" marker-end="url(#mdArrS-md-fw-hoop-gen)"/>
   <circle cx="280" cy="168" r="5" fill="#2B7A57"/>
-  <text x="152" y="290" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_t</text>
-  <text x="408" y="290" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_t</text>
-  <text x="304" y="102" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">F_c</text>
-  <text x="280" y="224" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">R̄ = 2 R_m / π</text>
+  <text x="152" y="290" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">t</tspan></text>
+  <text x="408" y="290" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">t</tspan></text>
+  <text x="304" y="102" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">c</tspan></text>
+  <text x="280" y="224" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">R̄ = 2 R<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">m</tspan> / π</text>
   <rect x="51" y="351" width="458" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rotating Rim Hoop Stress: 2 F_t = F_c  ·  S = ρ v² / g</text>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rotating Rim Hoop Stress: 2 F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan>  ·  S = ρ v² / g</text>
 </svg>

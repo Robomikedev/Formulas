@@ -25,7 +25,7 @@
   <text x="238" y="248" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">φ</text>
   <text x="326" y="150" fill="#B87B14" font-size="18" text-anchor="middle" class="svg-label">α</text>
   <text x="54" y="238" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">t₀</text>
-  <text x="305" y="118" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">t_c</text>
+  <text x="305" y="118" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">t<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">c</tspan></text>
   <rect x="45.5" y="353" width="469" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Orthogonal Chip Cutting (Merchant Circle · r = t₀ / t_c)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Orthogonal Chip Cutting (Merchant Circle · r = t₀ / t<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan>)</text>
 </svg>

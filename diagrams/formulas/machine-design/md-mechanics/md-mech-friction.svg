@@ -22,7 +22,7 @@
   <line x1="280" y1="340" x2="280" y2="282" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-mech-friction)"/>
   <line x1="280" y1="100" x2="280" y2="168" stroke="#5E5C56" stroke-width="2.6" marker-end="url(#mdArrK-md-mech-friction)"/>
   <text x="415" y="212" fill="#181818" font-size="22" text-anchor="middle" class="svg-label">P</text>
-  <text x="150" y="256" fill="#D45432" font-size="18" text-anchor="middle" class="svg-mono">F_f = μN</text>
+  <text x="150" y="256" fill="#D45432" font-size="18" text-anchor="middle" class="svg-mono">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">f</tspan> = μN</text>
   <text x="302" y="325" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">N</text>
   <text x="302" y="134" fill="#5E5C56" font-size="22" text-anchor="middle" class="svg-label">W</text>
 </svg>

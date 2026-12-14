@@ -29,5 +29,5 @@
   <text x="424" y="152" fill="#181818" font-size="14" text-anchor="start" class="svg-mono">Ring</text>
   <text x="314" y="174" fill="#B87B14" font-size="12" text-anchor="start" class="svg-mono">Carrier</text>
   <rect x="43" y="357" width="474" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Epicyclic (Planetary) Train: T_ring = T_sun + 2 T_planet</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Epicyclic (Planetary) Train: T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">ring</tspan> = T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">sun</tspan> + 2 T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">planet</tspan></text>
 </svg>

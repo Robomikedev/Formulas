@@ -26,5 +26,5 @@
   <text x="54" y="165" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F</text>
   <text x="506" y="218" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F</text>
   <rect x="41.5" y="339" width="477" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="359" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Riveted Lap Joint: Tearing F_t · Shear F_s · Crushing F_c</text>
+  <text x="280" y="359" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Riveted Lap Joint: Tearing F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> · Shear F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> · Crushing F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan></text>
 </svg>

@@ -24,9 +24,9 @@
   <line x1="342" y1="284" x2="352" y2="296" stroke="#2B7A57" stroke-width="3"/>
   <text x="302" y="64" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="308" y="212" fill="#B87B14" font-size="19" text-anchor="middle" class="svg-label">e</text>
-  <text x="374" y="304" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">h_o</text>
+  <text x="374" y="304" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">h<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">o</tspan></text>
   <text x="258" y="232" fill="#181818" font-size="17" text-anchor="middle" class="svg-label">r (d)</text>
   <text x="154" y="150" fill="#5E5C56" font-size="17" text-anchor="middle" class="svg-label">R (D)</text>
   <rect x="19.5" y="357" width="521" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Hydrodynamic Journal Bearing (C_r = R - r · h_o = C_r(1 - ε))</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Hydrodynamic Journal Bearing (C<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">r</tspan> = R - r · h<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">o</tspan> = C<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">r</tspan>(1 - ε))</text>
 </svg>

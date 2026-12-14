@@ -21,9 +21,9 @@
   <line x1="280" y1="208" x2="280" y2="156" stroke="#D45432" stroke-width="2.6" marker-end="url(#mdArrA-md-pv-thin-long)"/>
   <line x1="280" y1="208" x2="280" y2="259" stroke="#D45432" stroke-width="2.6" marker-end="url(#mdArrA-md-pv-thin-long)"/>
   <line x1="355" y1="208" x2="420" y2="208" stroke="#B87B14" stroke-width="2.6" marker-end="url(#mdArrO-md-pv-thin-long)"/>
-  <text x="262" y="214" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">P_i</text>
+  <text x="262" y="214" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">P<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">i</tspan></text>
   <text x="392" y="196" fill="#B87B14" font-size="13" text-anchor="middle" class="svg-mono">Long.</text>
   <text x="308" y="172" fill="#2B7A57" font-size="13" text-anchor="start" class="svg-mono">Hoop (2×)</text>
   <rect x="11" y="329" width="538" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thin Cylinder (t / D_i ≤ 0.1): Hoop = P D_i/2t · Long = P D_i/4t</text>
+  <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thin Cylinder (t / D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">i</tspan> ≤ 0.1): Hoop = P D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">i</tspan>/2t · Long = P D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">i</tspan>/4t</text>
 </svg>

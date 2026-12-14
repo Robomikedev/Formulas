@@ -21,11 +21,11 @@
   <line x1="280" y1="202" x2="280" y2="144" stroke="#D45432" stroke-width="2.6" marker-end="url(#mdArrA-md-pv-barlow)"/>
   <line x1="344" y1="202" x2="398" y2="202" stroke="#2B7A57" stroke-width="2.4" marker-start="url(#mdArrS-md-pv-barlow)" marker-end="url(#mdArrS-md-pv-barlow)"/>
   <line x1="448" y1="202" x2="404" y2="202" stroke="#B87B14" stroke-width="2.6" marker-end="url(#mdArrO-md-pv-barlow)"/>
-  <text x="262" y="212" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">P_i</text>
+  <text x="262" y="212" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">P<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">i</tspan></text>
   <text x="372" y="190" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">t</text>
-  <text x="456" y="192" fill="#B87B14" font-size="18" text-anchor="middle" class="svg-label">P_o</text>
-  <text x="280" y="128" fill="#181818" font-size="17" text-anchor="middle" class="svg-label">r_i</text>
-  <text x="190" y="118" fill="#5E5C56" font-size="17" text-anchor="middle" class="svg-label">r_o</text>
+  <text x="456" y="192" fill="#B87B14" font-size="18" text-anchor="middle" class="svg-label">P<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">o</tspan></text>
+  <text x="280" y="128" fill="#181818" font-size="17" text-anchor="middle" class="svg-label">r<tspan baseline-shift="sub" font-size="12" class="svg-label-upright">i</tspan></text>
+  <text x="190" y="118" fill="#5E5C56" font-size="17" text-anchor="middle" class="svg-label">r<tspan baseline-shift="sub" font-size="12" class="svg-label-upright">o</tspan></text>
   <rect x="19" y="353" width="522" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thick-Walled Cylinder (t / D_i &gt; 0.1 · Lamé / Birnie / Barlow)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Thick-Walled Cylinder (t / D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">i</tspan> &gt; 0.1 · Lamé / Birnie / Barlow)</text>
 </svg>

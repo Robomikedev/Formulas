@@ -25,9 +25,9 @@
   <rect x="266" y="102" width="28" height="28" rx="2" fill="url(#mdHatch-md-spl-root)" stroke="#D45432" stroke-width="2" transform="rotate(300 280 210)"/>
   <circle cx="280" cy="210" r="80" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/>
   <line x1="280" y1="210" x2="374" y2="210" stroke="#2B7A57" stroke-width="2.2" marker-end="url(#mdArrS-md-spl-root)"/>
-  <text x="332" y="198" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">R_m</text>
+  <text x="332" y="198" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">R<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
   <text x="280" y="216" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">d (root)</text>
   <text x="280" y="86" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Major D · width w · depth h</text>
   <rect x="107" y="351" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Splined Shaft (n_t teeth · A = n_t h L)</text>
+  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Splined Shaft (n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> teeth · A = n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> h L)</text>
 </svg>

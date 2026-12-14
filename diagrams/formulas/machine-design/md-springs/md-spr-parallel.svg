@@ -31,5 +31,5 @@
   <text x="330" y="175" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">k₁</text>
   <text x="462" y="175" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">k₂</text>
   <rect x="63" y="357" width="434" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Series: δ_t = δ₁ + δ₂   ·   Parallel: F_t = F₁ + F₂</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Series: δ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = δ₁ + δ₂   ·   Parallel: F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = F₁ + F₂</text>
 </svg>

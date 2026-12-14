@@ -29,5 +29,5 @@
   <text x="452" y="152" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F</text>
   <text x="185" y="330" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">L (half-span)</text>
   <rect x="51" y="357" width="458" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Semi-Elliptical Leaf Spring (n_e Full + n_g Graduated)</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Semi-Elliptical Leaf Spring (n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">e</tspan> Full + n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">g</tspan> Graduated)</text>
 </svg>

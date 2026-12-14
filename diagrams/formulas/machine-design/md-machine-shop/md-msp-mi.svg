@@ -24,5 +24,5 @@
   <text x="465" y="354" fill="#181818" font-size="15" text-anchor="middle" class="svg-mono">log T</text>
   <text x="295" y="178" fill="#D45432" font-size="15" text-anchor="start" class="svg-mono">Slope = -n</text>
   <rect x="101" y="41" width="358" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="61" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Taylor's Tool Life Log-Log Plot: v T^n = C</text>
+  <text x="280" y="61" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Taylor's Tool Life Log-Log Plot: v T<tspan baseline-shift="super" font-size="9" class="svg-label-upright">n</tspan> = C</text>
 </svg>

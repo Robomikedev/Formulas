@@ -21,7 +21,7 @@
   <line x1="280" y1="130" x2="280" y2="290" stroke="#5E5C56" stroke-width="1.6" stroke-dasharray="5 4"/>
   <line x1="215" y1="100" x2="215" y2="128" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-cpl-comp-p)"/>
   <line x1="345" y1="100" x2="345" y2="128" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-cpl-comp-p)"/>
-  <text x="280" y="96" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">n Clamping Bolts (F_b)</text>
+  <text x="280" y="96" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">n Clamping Bolts (F<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">b</tspan>)</text>
   <line x1="160" y1="316" x2="400" y2="316" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-cpl-comp-p)" marker-end="url(#mdArrS-md-cpl-comp-p)"/>
   <text x="280" y="342" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <text x="115" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>

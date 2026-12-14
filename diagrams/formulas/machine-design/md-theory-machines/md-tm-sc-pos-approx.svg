@@ -28,7 +28,7 @@
   <text x="298" y="200" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">L</text>
   <text x="186" y="232" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">θ</text>
   <text x="348" y="234" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">φ</text>
-  <text x="478" y="225" fill="#B87B14" font-size="15" text-anchor="middle" class="svg-mono">x_p</text>
+  <text x="478" y="225" fill="#B87B14" font-size="15" text-anchor="middle" class="svg-mono">x<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">p</tspan></text>
   <rect x="127.5" y="47" width="305" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="67" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Slider-Crank Mechanism (n = L / r)</text>
 </svg>

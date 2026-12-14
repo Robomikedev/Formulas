@@ -21,7 +21,7 @@
   <line x1="35" y1="205" x2="88" y2="205" stroke="#D45432" stroke-width="3.4" marker-end="url(#mdArrA-md-msp-extrude)"/>
   <text x="58" y="190" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="202" y="212" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">Billet A₀</text>
-  <text x="408" y="212" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Exit A_f</text>
+  <text x="408" y="212" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Exit A<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">f</tspan></text>
   <rect x="112.5" y="337" width="335" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="357" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Direct Extrusion: F = A₀ k ln(A₀ / A_f)</text>
+  <text x="280" y="357" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Direct Extrusion: F = A₀ k ln(A₀ / A<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">f</tspan>)</text>
 </svg>

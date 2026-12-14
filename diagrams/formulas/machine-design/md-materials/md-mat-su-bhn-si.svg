@@ -25,5 +25,5 @@
   <rect x="174.5" y="29" width="211" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="49" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Steel Su Estimate (SI)</text>
   <rect x="183" y="367" width="194" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">S_u ≈ 3.45 (BHN) MPa</text>
+  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">u</tspan> ≈ 3.45 (BHN) MPa</text>
 </svg>

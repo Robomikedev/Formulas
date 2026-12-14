@@ -21,7 +21,7 @@
   <line x1="216" y1="130" x2="244" y2="295" stroke="#181818" stroke-width="2.2"/>
   <line x1="318" y1="130" x2="316" y2="295" stroke="#181818" stroke-width="2.2"/>
   <line x1="344" y1="130" x2="344" y2="245" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-sm-diff-pulley)"/>
-  <text x="364" y="215" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_o</text>
+  <text x="364" y="215" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">o</tspan></text>
   <text x="280" y="366" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">Load W</text>
   <text x="240" y="118" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">R</text>
   <text x="296" y="134" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">r</text>

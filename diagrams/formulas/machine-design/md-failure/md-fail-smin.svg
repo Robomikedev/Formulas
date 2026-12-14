@@ -23,8 +23,8 @@
   <line x1="435" y1="315" x2="435" y2="190" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-fail-smin)" marker-end="url(#mdArrS-md-fail-smin)"/>
   <text x="56" y="86" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">S</text>
   <text x="488" y="338" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">t</text>
-  <text x="152" y="162" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">S_a</text>
-  <text x="462" y="256" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">S_m</text>
-  <text x="225" y="118" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">S_max</text>
-  <text x="225" y="265" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">S_min</text>
+  <text x="152" y="162" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">a</tspan></text>
+  <text x="462" y="256" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
+  <text x="225" y="118" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">S<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">max</tspan></text>
+  <text x="225" y="265" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">S<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">min</tspan></text>
 </svg>

@@ -20,9 +20,9 @@
   <line x1="110" y1="115" x2="198" y2="115" stroke="#D45432" stroke-width="3.2" marker-end="url(#mdArrA-md-sg-tooth-stress)"/>
   <line x1="175" y1="300" x2="385" y2="300" stroke="#B87B14" stroke-width="2.2" marker-start="url(#mdArrO-md-sg-tooth-stress)" marker-end="url(#mdArrO-md-sg-tooth-stress)"/>
   <line x1="432" y1="115" x2="432" y2="300" stroke="#5E5C56" stroke-width="1.8" marker-start="url(#mdArrK-md-sg-tooth-stress)" marker-end="url(#mdArrK-md-sg-tooth-stress)"/>
-  <text x="148" y="102" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F_t</text>
+  <text x="148" y="102" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">t</tspan></text>
   <text x="280" y="290" fill="#B87B14" font-size="14" text-anchor="middle" class="svg-mono">t (critical root)</text>
   <text x="450" y="212" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <rect x="79" y="353" width="402" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Lewis Cantilever Parabola (F_t = S_a b Y / P_d)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Lewis Cantilever Parabola (F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan> b Y / P<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">d</tspan>)</text>
 </svg>

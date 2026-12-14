@@ -21,10 +21,10 @@
   <line x1="242" y1="62" x2="318" y2="62" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-msp-drill-t1)" marker-end="url(#mdArrS-md-msp-drill-t1)"/>
   <line x1="464" y1="195" x2="464" y2="300" stroke="#5E5C56" stroke-width="2" marker-start="url(#mdArrK-md-msp-drill-t1)" marker-end="url(#mdArrK-md-msp-drill-t1)"/>
   <line x1="336" y1="255" x2="336" y2="295" stroke="#D45432" stroke-width="2" marker-start="url(#mdArrA-md-msp-drill-t1)" marker-end="url(#mdArrA-md-msp-drill-t1)"/>
-  <text x="280" y="50" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Drill D_p</text>
+  <text x="280" y="50" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">Drill D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">p</tspan></text>
   <text x="482" y="254" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">t</text>
   <text x="366" y="280" fill="#D45432" font-size="14" text-anchor="start" class="svg-mono">A ≈ 0.3 D</text>
   <text x="280" y="276" fill="#181818" font-size="12" text-anchor="middle" class="svg-mono">118°</text>
   <rect x="57.5" y="353" width="445" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Twist Drilling (Through-Hole T_m = (t + 0.3 D) / f N)</text>
+  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Twist Drilling (Through-Hole T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan> = (t + 0.3 D) / f N)</text>
 </svg>

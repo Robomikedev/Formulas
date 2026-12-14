@@ -23,8 +23,8 @@
   <line x1="218" y1="145" x2="318" y2="275" stroke="#D45432" stroke-width="2.8"/>
   <text x="298" y="154" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Line of Action (θ)</text>
   <circle cx="268" cy="210" r="5" fill="#D45432"/>
-  <text x="190" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D_p, T_p</text>
-  <text x="378" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D_g, T_g</text>
+  <text x="190" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">p</tspan>, T<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">p</tspan></text>
+  <text x="378" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan>, T<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan></text>
   <text x="284" y="232" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">C</text>
   <rect x="107" y="353" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Involute Mesh &amp; Contact Ratio (CR &gt; 1.2)</text>

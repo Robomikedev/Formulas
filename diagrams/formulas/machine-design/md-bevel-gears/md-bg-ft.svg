@@ -21,9 +21,9 @@
   <line x1="235" y1="175" x2="235" y2="95" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-bg-ft)"/>
   <line x1="235" y1="175" x2="145" y2="175" stroke="#2B7A57" stroke-width="3" marker-end="url(#mdArrS-md-bg-ft)"/>
   <line x1="235" y1="175" x2="310" y2="128" stroke="#B87B14" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#mdArrO-md-bg-ft)"/>
-  <text x="254" y="108" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_a</text>
-  <text x="168" y="162" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F_r</text>
-  <text x="324" y="134" fill="#B87B14" font-size="13" text-anchor="start" class="svg-mono">F_t (mean D_m)</text>
+  <text x="254" y="108" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">a</tspan></text>
+  <text x="168" y="162" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">r</tspan></text>
+  <text x="324" y="134" fill="#B87B14" font-size="13" text-anchor="start" class="svg-mono">F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> (mean D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan>)</text>
   <rect x="79" y="349" width="402" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="369" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Bevel Forces at Mean Diameter D_m = D - b sin γ</text>
+  <text x="280" y="369" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Bevel Forces at Mean Diameter D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">m</tspan> = D - b sin γ</text>
 </svg>

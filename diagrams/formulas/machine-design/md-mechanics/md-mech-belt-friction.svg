@@ -23,5 +23,5 @@
   <text x="396" y="300" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">T₂</text>
   <text x="280" y="156" fill="#B87B14" font-size="18" text-anchor="middle" class="svg-mono">β (rad)</text>
   <rect x="107" y="41" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="61" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Impending Belt Slip: T₁ / T₂ = e^(μ β)</text>
+  <text x="280" y="61" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Impending Belt Slip: T₁ / T₂ = e<tspan baseline-shift="super" font-size="9" class="svg-label-upright">μ β</tspan></text>
 </svg>

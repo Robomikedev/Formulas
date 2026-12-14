@@ -28,7 +28,7 @@
   <circle cx="280.0" cy="123.0" r="18" fill="url(#mdHatch-md-brg-fm)" stroke="#D45432" stroke-width="2.2"/>
   <circle cx="338.0" cy="147.0" r="18" fill="url(#mdHatch-md-brg-fm)" stroke="#D45432" stroke-width="2.2"/>
   <line x1="280" y1="36" x2="280" y2="82" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-brg-fm)"/>
-  <text x="302" y="62" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_r</text>
+  <text x="302" y="62" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">r</tspan></text>
   <text x="280" y="212" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>
   <text x="416" y="212" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">D</text>
   <rect x="80.5" y="357" width="399" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>

@@ -25,8 +25,8 @@
   <circle cx="239.0" cy="139.0" r="10" fill="url(#mdHatch-md-cpl-flg-fb)" stroke="#D45432" stroke-width="2.2"/>
   <circle cx="321.0" cy="139.0" r="10" fill="url(#mdHatch-md-cpl-flg-fb)" stroke="#D45432" stroke-width="2.2"/>
   <line x1="280" y1="210" x2="362" y2="210" stroke="#2B7A57" stroke-width="2" marker-end="url(#mdArrS-md-cpl-flg-fb)"/>
-  <text x="322" y="198" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">D_bc/2</text>
+  <text x="322" y="198" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">bc</tspan>/2</text>
   <text x="280" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>
   <rect x="84.5" y="359" width="391" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="379" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Flange Coupling (n Bolts on Bolt Circle D_bc)</text>
+  <text x="280" y="379" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Flange Coupling (n Bolts on Bolt Circle D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">bc</tspan>)</text>
 </svg>

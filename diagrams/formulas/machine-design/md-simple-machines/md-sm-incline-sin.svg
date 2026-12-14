@@ -17,7 +17,7 @@
   </defs>
   <polygon points="95,325 465,325 465,145" fill="url(#mdHatch-md-sm-incline-sin)" stroke="#181818" stroke-width="2.4"/>
   <polyline points="445,325 445,305 465,305" fill="none" stroke="#181818" stroke-width="1.8"/>
-  <text x="268" y="212" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">L_d</text>
+  <text x="268" y="212" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">L<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">d</tspan></text>
   <text x="488" y="240" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">h</text>
   <text x="162" y="312" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">θ</text>
 </svg>

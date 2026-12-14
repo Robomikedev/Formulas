@@ -22,7 +22,7 @@
   <path d="M 462,148 A 42,68 0 0 1 462,272" fill="none" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-shf-halfwt-di)"/>
 
   <text x="494" y="215" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">T</text>
-  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D_o, D_i</text>
+  <text x="425" y="138" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">o</tspan>, D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">i</tspan></text>
   <rect x="115" y="329" width="330" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Hollow Circular Shaft (C = D_i / D_o)</text>
+  <text x="280" y="349" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Hollow Circular Shaft (C = D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">i</tspan> / D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">o</tspan>)</text>
 </svg>

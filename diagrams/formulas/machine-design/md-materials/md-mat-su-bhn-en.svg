@@ -25,5 +25,5 @@
   <rect x="153.5" y="29" width="253" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="49" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Steel Su Estimate (English)</text>
   <rect x="187" y="367" width="186" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">S_u ≈ 500 (BHN) psi</text>
+  <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">u</tspan> ≈ 500 (BHN) psi</text>
 </svg>

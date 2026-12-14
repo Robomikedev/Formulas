@@ -25,5 +25,5 @@
   <text x="498" y="190" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="278" y="92" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">d</text>
   <rect x="157.5" y="337" width="245" height="30" rx="7" fill="#FFFFFF" stroke="#2B7A57" stroke-width="1.5"/>
-  <text x="280" y="357" fill="#2B7A57" font-size="13" text-anchor="middle" class="svg-mono">2 Sheared Planes (n_s = 2)</text>
+  <text x="280" y="357" fill="#2B7A57" font-size="13" text-anchor="middle" class="svg-mono">2 Sheared Planes (n<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = 2)</text>
 </svg>

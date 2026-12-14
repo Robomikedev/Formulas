@@ -24,7 +24,7 @@
   <text x="60" y="198" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="500" y="198" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <rect x="136.5" y="53" width="287" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="73" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Peak Stress S_max at Notch Root</text>
+  <text x="280" y="73" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Peak Stress S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">max</tspan> at Notch Root</text>
   <rect x="73.5" y="340" width="413" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="360" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">K_t = S_max / S_ave   ·   K_f = 1 + q(K_t - 1)</text>
+  <text x="280" y="360" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">K<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">max</tspan> / S<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">ave</tspan>   ·   K<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">f</tspan> = 1 + q(K<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> - 1)</text>
 </svg>

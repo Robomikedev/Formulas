@@ -21,11 +21,11 @@
   <line x1="85" y1="140" x2="455" y2="330" stroke="#D45432" stroke-width="2.8"/>
   <path d="M 85,140 Q 290,145 455,330" fill="none" stroke="#B87B14" stroke-width="2.4"/>
   <path d="M 85,140 A 245,190 0 0 1 330,330" fill="none" stroke="#5E5C56" stroke-width="2" stroke-dasharray="4 4"/>
-  <text x="64" y="145" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">S_e</text>
-  <text x="64" y="86" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">S_a</text>
-  <text x="330" y="356" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">S_y</text>
-  <text x="455" y="356" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">S_u</text>
-  <text x="488" y="356" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">S_m</text>
+  <text x="64" y="145" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">e</tspan></text>
+  <text x="64" y="86" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">a</tspan></text>
+  <text x="330" y="356" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">y</tspan></text>
+  <text x="455" y="356" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">u</tspan></text>
+  <text x="488" y="356" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">S<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
   <text x="245" y="295" fill="#2B7A57" font-size="12" text-anchor="middle" class="svg-mono">Soderberg</text>
   <text x="320" y="240" fill="#D45432" font-size="12" text-anchor="middle" class="svg-mono">Goodman</text>
   <text x="348" y="178" fill="#B87B14" font-size="12" text-anchor="middle" class="svg-mono">Gerber</text>

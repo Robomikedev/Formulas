@@ -22,8 +22,8 @@
   <circle cx="250" cy="156" r="10" fill="#FFFFFF" stroke="#D45432" stroke-width="2.4"/>
   <line x1="250" y1="156" x2="306" y2="92" stroke="#2B7A57" stroke-width="2.4" marker-end="url(#mdArrS-md-tm-cam-phi-rad)"/>
 
-  <text x="214" y="248" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">r_b</text>
+  <text x="214" y="248" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">r<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">b</tspan></text>
   <text x="324" y="114" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">φ</text>
   <rect x="127.5" y="361" width="305" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Radial Follower (x = 0, r_b = y_b)</text>
+  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Radial Follower (x = 0, r<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">b</tspan> = y<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">b</tspan>)</text>
 </svg>

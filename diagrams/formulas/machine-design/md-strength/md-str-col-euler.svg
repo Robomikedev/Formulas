@@ -25,5 +25,5 @@
   <text x="332" y="220" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">δ</text>
   <text x="302" y="70" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <rect x="120" y="357" width="320" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Column Buckling (Critical Load F_c)</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Column Buckling (Critical Load F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan>)</text>
 </svg>

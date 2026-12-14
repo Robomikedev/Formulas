@@ -21,5 +21,5 @@
   <text x="280" y="212" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">Normal Section Ellipse</text>
   <text x="280" y="92" fill="#5E5C56" font-size="13" text-anchor="middle" class="svg-mono">Pitch Cylinder D</text>
   <rect x="99" y="351" width="362" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Virtual (Formative) Teeth: T_e = T / cos³ψ</text>
+  <text x="280" y="371" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Virtual (Formative) Teeth: T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">e</tspan> = T / cos³ψ</text>
 </svg>

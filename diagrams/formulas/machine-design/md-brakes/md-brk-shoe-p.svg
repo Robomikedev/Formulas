@@ -23,9 +23,9 @@
   <line x1="280" y1="114" x2="326" y2="114" stroke="#D45432" stroke-width="2.8" marker-end="url(#mdArrA-md-brk-shoe-p)"/>
   <line x1="280" y1="114" x2="234" y2="114" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-brk-shoe-p)"/>
   <text x="280" y="104" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">F</text>
-  <text x="354" y="210" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">P_R</text>
-  <text x="206" y="210" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">P_L</text>
+  <text x="354" y="210" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">P<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">R</tspan></text>
+  <text x="206" y="210" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">P<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">L</tspan></text>
   <text x="280" y="212" fill="#5E5C56" font-size="15" text-anchor="middle" class="svg-mono">r · a</text>
   <rect x="32" y="357" width="496" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Internal Expanding Shoe Brake (Leading P_R · Trailing P_L)</text>
+  <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Internal Expanding Shoe Brake (Leading P<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">R</tspan> · Trailing P<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">L</tspan>)</text>
 </svg>

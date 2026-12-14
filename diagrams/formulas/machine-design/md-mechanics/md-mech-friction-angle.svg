@@ -20,6 +20,6 @@
   <line x1="298" y1="214" x2="298" y2="305" stroke="#181818" stroke-width="2.4" marker-end="url(#mdArrK-md-mech-friction-angle)"/>
   <line x1="298" y1="214" x2="368" y2="182" stroke="#D45432" stroke-width="2.6" marker-end="url(#mdArrA-md-mech-friction-angle)"/>
   <text x="314" y="295" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">W</text>
-  <text x="364" y="168" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F_f</text>
+  <text x="364" y="168" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">f</tspan></text>
   <text x="168" y="322" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-mono">θ = φ</text>
 </svg>

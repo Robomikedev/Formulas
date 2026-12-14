@@ -23,9 +23,9 @@
   <line x1="280" y1="205" x2="280" y2="95" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-hg-fa-ft)"/>
   <line x1="280" y1="205" x2="410" y2="205" stroke="#2B7A57" stroke-width="3" marker-end="url(#mdArrS-md-hg-fa-ft)"/>
   <line x1="280" y1="205" x2="215" y2="255" stroke="#B87B14" stroke-width="3" marker-end="url(#mdArrO-md-hg-fa-ft)"/>
-  <text x="302" y="114" fill="#D45432" font-size="21" text-anchor="middle" class="svg-label">F_t</text>
-  <text x="426" y="212" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">F_a = F_t tan ψ</text>
-  <text x="196" y="266" fill="#B87B14" font-size="21" text-anchor="middle" class="svg-label">F_r</text>
+  <text x="302" y="114" fill="#D45432" font-size="21" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">t</tspan></text>
+  <text x="426" y="212" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">F<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">a</tspan> = F<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">t</tspan> tan ψ</text>
+  <text x="196" y="266" fill="#B87B14" font-size="21" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">r</tspan></text>
   <rect x="115" y="349" width="330" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="369" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">3D Helical Gear Forces (F_t, F_r, F_a)</text>
+  <text x="280" y="369" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">3D Helical Gear Forces (F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan>, F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">r</tspan>, F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan>)</text>
 </svg>
