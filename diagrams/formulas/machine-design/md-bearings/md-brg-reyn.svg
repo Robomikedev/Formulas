@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-brg-reyn diagram">
   <defs>
     <style>
-      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
-      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
+      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
       .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
     </style>
     <marker id="arrA-md-brg-reyn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>

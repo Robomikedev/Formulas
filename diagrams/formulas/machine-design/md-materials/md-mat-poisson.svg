@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mat-poisson diagram">
   <defs>
     <style>
-      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
-      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
+      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
       .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
     </style>
     <pattern id="mdHatch-md-mat-poisson" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -26,7 +25,7 @@
   <text x="488" y="198" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
   <text x="260" y="332" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">L₀</text>
   <text x="420" y="332" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">δ</text>
-  <text x="502" y="216" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">D₀</text>
+  <text x="502" y="216" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label" transform=" translate(0 8.696197509765625) translate(0 8.696197509765625) translate(0 8.696197509765625) translate(0 8.696197509765625) translate(0 8.696197509765625) translate(0 8.696197509765625)">D₀</text>
   <text x="280" y="132" fill="#2B7A57" font-size="14" text-anchor="middle" class="svg-mono">ΔD (lateral contraction)</text>
   <rect x="145" y="43" width="270" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="63" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Lateral Strain / Axial Strain</text>

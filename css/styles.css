@@ -1219,7 +1219,7 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
 .breakdown-fallback { font-size: 0.85rem; font-weight: 500; color: var(--text); text-align: center; }
 
 .math-fallback {
-  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: clamp(1.3rem, 4.2vw, 2.35rem);
   line-height: 1.4;
   display: inline-flex;
@@ -1239,8 +1239,8 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
 .math-sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
 .math-sub { font-size: 0.62em; vertical-align: sub; line-height: 0; }
 
-.svg-label { font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif; font-style: italic; font-weight: 600; user-select: none; }
-.svg-label-upright { font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif; font-style: normal; font-weight: 600; user-select: none; }
+.svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; user-select: none; }
+.svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; user-select: none; }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }

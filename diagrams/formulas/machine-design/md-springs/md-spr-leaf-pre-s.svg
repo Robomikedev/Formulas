@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-spr-leaf-pre-s diagram">
   <defs>
     <style>
-      .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
-      .svg-label-upright { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: normal; font-weight: 600; }
+      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
+      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
       .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
     </style>
     <pattern id="mdHatch-md-spr-leaf-pre-s" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

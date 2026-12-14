@@ -1,7 +1,8 @@
 import re
 K,R,G,O,M='#181818','#D45432','#2B7A57','#B87B14','#5E5C56'
 SER="'Space Grotesk',system-ui,sans-serif";MONO="'JetBrains Mono',ui-monospace,monospace"
-def sb(s): return re.sub(r'_(\{[^}]*\}|.)',lambda m:f'<tspan baseline-shift="sub" font-size="70%">{m[1].strip("{}")}</tspan>',s)
+def sup(s): return re.sub(r'\^(\{[^}]*\}|\([^)]*\)|.)',lambda m:f'<tspan baseline-shift="super" font-size="70%">{m[1][1:-1] if m[1][0] in "({" else m[1]}</tspan>',s)
+def sb(s): s=sup(s); return re.sub(r'_(\{[^}]*\}|.)',lambda m:f'<tspan baseline-shift="sub" font-size="70%">{m[1].strip("{}")}</tspan>',s)
 def t(x,y,s,c=K,z=20,f=SER,a='middle',i='normal'):
     return f'<text x="{x}" y="{y}" fill="{c}" font-size="{z}" font-weight="600" font-family="{f}" font-style="{i}" text-anchor="{a}">{sb(s)}</text>'
 def n(x,y,s,c=M,z=13,a='middle'): return t(x,y,s,c,z,MONO,a,'normal')
