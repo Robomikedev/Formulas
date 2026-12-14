@@ -175,7 +175,10 @@ function textHasSymbol(allPlainTexts, symObj) {
     }
     // Direct Greek char check (e.g. "2θ", "πd²/4")
     if (target.length === 1 && /[^\x00-\x7F]/.test(target) && normTxt.includes(target)) return true;
-    // Multi-char symbol appearing as exact case-insensitive substring when >= 3 chars (e.g. "BHN", "AMA", "IMA", "DOF", "MRR", "TPF")
+    // Exact normalized match for compound expressions like f(x), sin θ, dy/dx, ΣF, P1/P2
+    const compactTxt = normTxt.replace(/[\s'′’‘°%()[\]\/·]+/g, '');
+    if (target.length >= 2 && compactTxt.toLowerCase().includes(targetLower)) return true;
+    // Multi-char symbol appearing as exact case-insensitive substring when >= 3 chars
     if (target.length >= 3 && normTxt.toLowerCase().includes(targetLower)) return true;
   }
   return false;

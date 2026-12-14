@@ -36,4 +36,7 @@
   <text x="261.5" y="358.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">T<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">sun</tspan> · sun gear teeth</text>
   <rect x="345.5" y="342" width="166" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
   <text x="428.5" y="358.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">T<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">ring</tspan> · ring gear teeth</text>
+
+  <rect x="141.5" y="12" width="277" height="24" rx="6" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.2"/>
+  <text x="280" y="28.3" fill="#181818" font-size="11.5" text-anchor="middle" class="svg-mono">Planetary Overall Ratio (Ring Fixed)</text>
 </svg>

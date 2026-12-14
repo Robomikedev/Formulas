@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-tm-cam-par2-a diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 443" role="img" aria-label="md-tm-cam-par2-a diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -33,4 +33,7 @@
   <text x="208.5" y="389.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">ω · cam angular speed</text>
   <rect x="289.5" y="373" width="136" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
   <text x="357.5" y="389.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">θ<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">o</tspan> · full-rise cam</text>
+
+  <rect x="127.5" y="407" width="305" height="24" rx="6" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.2"/>
+  <text x="280" y="423.3" fill="#181818" font-size="11.5" text-anchor="middle" class="svg-mono">Parabolic Cam Acceleration (Second Half)</text>
 </svg>

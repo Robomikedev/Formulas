@@ -27,4 +27,7 @@
   <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
   <rect x="209" y="336" width="142" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
   <text x="280" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">A<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">s</tspan> · tensile stress</text>
+
+  <rect x="131" y="12" width="298" height="24" rx="6" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.2"/>
+  <text x="280" y="28.3" fill="#181818" font-size="11.5" text-anchor="middle" class="svg-mono">Bolt Tensile Stress Area (Unified / US)</text>
 </svg>
