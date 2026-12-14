@@ -23,4 +23,8 @@
   <text x="280" y="218" fill="#181818" font-size="22" text-anchor="middle" class="svg-label">d</text>
   <rect x="141" y="327" width="278" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
   <text x="280" y="347" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Projected Bearing Area = d × t</text>
+
+  <line x1="20" y1="366" x2="540" y2="366" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="209" y="373" width="142" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="389.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">σ<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">b</tspan> · bearing stress</text>
 </svg>

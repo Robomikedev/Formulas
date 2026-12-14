@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-gt-reverted diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 435" role="img" aria-label="md-gt-reverted diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -28,4 +28,8 @@
   <text x="250" y="88" fill="#B87B14" font-size="13" text-anchor="middle" class="svg-mono">Shared Shaft (N₂ = N₃)</text>
   <rect x="43" y="353" width="474" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Reverted Train: Coaxial Input/Output (T₁ + T₂ = T₃ + T₄)</text>
+
+  <line x1="20" y1="392" x2="540" y2="392" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="204" y="399" width="152" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="415.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">VR · overall velocity</text>
 </svg>

@@ -31,4 +31,8 @@
   <text x="478" y="225" fill="#B87B14" font-size="15" text-anchor="middle" class="svg-mono">x<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">p</tspan></text>
   <rect x="127.5" y="47" width="305" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="67" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Slider-Crank Mechanism (n = L / r)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="180" y="336" width="200" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Slider Position (Approximate)</text>
 </svg>

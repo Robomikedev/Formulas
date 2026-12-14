@@ -16,4 +16,8 @@
           </marker>
         </defs>
         <polygon points="104,284 424,284 496,198 176,198" fill="url(#mHatch-ag-pt-to-plane)" stroke="#181818" stroke-width="2.4"/><line x1="300" y1="106" x2="300" y2="236" stroke="#D45432" stroke-width="3"  marker-end="url(#mArr-ag-pt-to-plane-a)"/><circle cx="300" cy="106" r="6" fill="#D45432"/><text x="316" y="110" fill="#D45432" font-size="13" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">P(x, y, z)</text><text x="318" y="178" fill="#D45432" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">D</text><text x="300" y="326" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Plane Ax + By + Cz + D<tspan baseline-shift="sub" font-size="72%">0</tspan> = 0</text>
-      </svg>
+      
+  <line x1="20" y1="339" x2="580" y2="339" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="163.5" y="346" width="273" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="362.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Ax + By + Cz + D₀ = 0 · plane equation in</text>
+</svg>

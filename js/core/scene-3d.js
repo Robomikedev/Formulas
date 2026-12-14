@@ -872,10 +872,23 @@ window.Scene3D = (() => {
     }
   };
 
+  // __AUTO_3D_SYMBOL_LABELS_START__
+  const EXTRA_3D_LABELS = {"right-prism-vol":[{"id":"auto-lbl-1","type":"label","x":0,"y":0,"z":-1.08,"text":"B","color":"accent","size":19}],"frustum-pyramid-vol":[{"id":"auto-lbl-1","type":"label","x":0,"y":0,"z":1.15,"text":"B1","color":"accent","size":19},{"id":"auto-lbl-2","type":"label","x":0,"y":0,"z":-1.12,"text":"B2","color":"sage","size":19}],"spherical-cap-vol":[{"id":"auto-lbl-1","type":"label","x":1.05,"y":0,"z":0.25,"text":"R","color":"accent","size":19}],"spherical-zone-sa":[{"id":"auto-lbl-1","type":"label","x":1.05,"y":0,"z":0.25,"text":"R","color":"accent","size":19}],"spherical-sector-vol":[{"id":"auto-lbl-1","type":"label","x":1.05,"y":0,"z":0.25,"text":"R","color":"accent","size":19}],"spherical-segment-2b":[{"id":"auto-lbl-1","type":"label","x":1.3,"y":0,"z":0,"text":"a","color":"accent","size":19},{"id":"auto-lbl-2","type":"label","x":0,"y":1.25,"z":0,"text":"b","color":"sage","size":19}],"ellipsoid-vol":[{"id":"auto-lbl-1","type":"label","x":1.3,"y":0,"z":0,"text":"a","color":"accent","size":19},{"id":"auto-lbl-2","type":"label","x":0,"y":1.25,"z":0,"text":"b","color":"sage","size":19},{"id":"auto-lbl-3","type":"label","x":-1.32,"y":0,"z":0.45,"text":"c","color":"ochre","size":19}],"prismoidal":[{"id":"auto-lbl-1","type":"label","x":1.18,"y":0.35,"z":0.35,"text":"L","color":"accent","size":19},{"id":"auto-lbl-2","type":"label","x":0,"y":1.38,"z":0.35,"text":"A1","color":"sage","size":19},{"id":"auto-lbl-3","type":"label","x":0,"y":0,"z":-1.12,"text":"A2","color":"ochre","size":19},{"id":"auto-lbl-4","type":"label","x":-1.32,"y":0,"z":0.45,"text":"Am","color":"stroke","size":19}],"pappus-guldinus":[{"id":"auto-lbl-1","type":"label","x":1.38,"y":0,"z":0.35,"text":"A","color":"accent","size":19},{"id":"auto-lbl-2","type":"label","x":0,"y":1.38,"z":0.35,"text":"r","color":"sage","size":19}]};
+  function enrichStarterScene(id, sc) {
+    const extras = EXTRA_3D_LABELS[id];
+    if (!sc || !Array.isArray(sc.objects) || !extras) return sc;
+    const copy = JSON.parse(JSON.stringify(sc));
+    for (const ex of extras) {
+      if (!copy.objects.some(o => o.type === 'label' && o.text === ex.text)) copy.objects.push(ex);
+    }
+    return copy;
+  }
+  // __AUTO_3D_SYMBOL_LABELS_END__
+
   return {
     getOverride,
     hasOverride,
-    getStarterScene,
+    getStarterScene: (id) => enrichStarterScene(id, getStarterScene(id)),
     renderSceneToCanvas
   };
 })();

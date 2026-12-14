@@ -20,4 +20,8 @@
   <text x="280" y="342" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">b</text>
   <text x="422" y="210" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">h</text>
   <text x="446" y="246" fill="#D45432" font-size="13" text-anchor="start" class="svg-mono">x (CG)</text>
+
+  <line x1="20" y1="357" x2="540" y2="357" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="200" y="364" width="160" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="380.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">I<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">x</tspan> · centroidal moment</text>
 </svg>

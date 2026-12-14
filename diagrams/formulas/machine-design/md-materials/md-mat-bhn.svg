@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mat-bhn diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 449" role="img" aria-label="md-mat-bhn diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -26,4 +26,8 @@
   <text x="280" y="49" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Brinell Sphere Test</text>
   <rect x="178.5" y="367" width="203" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
   <text x="280" y="387" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">D, d in mm · P in kgf</text>
+
+  <line x1="20" y1="406" x2="540" y2="406" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="201" y="413" width="158" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="429.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">BHN · Brinell hardness</text>
 </svg>

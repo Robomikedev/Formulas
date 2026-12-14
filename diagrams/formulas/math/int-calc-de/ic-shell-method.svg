@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="ic-shell-method diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 590" role="img" aria-label="ic-shell-method diagram">
         <defs>
           <pattern id="mHatch-ic-shell-method" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
@@ -25,4 +25,10 @@
        <rect x="522" y="146" width="16" height="150" fill="url(#mHatch-ic-shell-method)" stroke="#D45432" stroke-width="1.6"/>
        <path d="M 354,296 A 92,26 0 0 0 538,296" fill="none" stroke="#181818" stroke-width="2.2"/>
        <path d="M 354,296 A 92,26 0 0 1 538,296" fill="none" stroke="#5E5C56" stroke-width="1.5" stroke-dasharray="5 4"/><text x="446" y="226" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Hollow Shell</text><text x="300" y="380" fill="#5E5C56" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Vertical strip PARALLEL (∥) to rotation axis sweeps a cylindrical shell</text>
-      </svg>
+      
+  <line x1="20" y1="547" x2="580" y2="547" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="141" y="554" width="145" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="213.5" y="570.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">2πx̄ · circumference</text>
+  <rect x="289.5" y="554" width="170" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="374.5" y="570.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">y dx · differential area</text>
+</svg>

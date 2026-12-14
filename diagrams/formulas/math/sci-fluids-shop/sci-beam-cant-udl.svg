@@ -17,4 +17,8 @@
         </defs>
         <line x1="108" y1="136" x2="108" y2="274" stroke="#181818" stroke-width="5"/>
        <rect x="108" y="194" width="368" height="20" rx="3" fill="#EDEAE2" stroke="#181818" stroke-width="2.4"/><line x1="156" y1="126" x2="156" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-cant-udl-a)"/><line x1="232" y1="126" x2="232" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-cant-udl-a)"/><line x1="308" y1="126" x2="308" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-cant-udl-a)"/><line x1="384" y1="126" x2="384" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-cant-udl-a)"/><line x1="460" y1="126" x2="460" y2="188" stroke="#D45432" stroke-width="2.4"  marker-end="url(#mArr-sci-beam-cant-udl-a)"/><text x="300" y="108" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Uniform Load w (over Span L)</text><text x="300" y="286" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Max Moment at Fixed Wall Support</text>
-      </svg>
+      
+  <line x1="20" y1="329" x2="580" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="217" y="336" width="166" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">End load · M<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">max</tspan> = PL at</text>
+</svg>

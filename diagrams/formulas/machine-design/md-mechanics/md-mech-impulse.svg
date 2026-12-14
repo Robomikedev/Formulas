@@ -26,4 +26,8 @@
   <text x="392" y="155" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">v₂</text>
   <rect x="183" y="327" width="194" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="347" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Impulse F Δt = Δ(mv)</text>
+
+  <line x1="20" y1="366" x2="540" y2="366" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="204" y="373" width="152" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="389.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">F Δt · linear impulse</text>
 </svg>

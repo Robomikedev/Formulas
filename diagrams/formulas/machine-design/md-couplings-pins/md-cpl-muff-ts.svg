@@ -25,6 +25,8 @@
   <text x="280" y="342" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <text x="115" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">d</text>
   <text x="426" y="216" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">D</text>
-  <rect x="109" y="367" width="342" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Muff / Sleeve Coupling (D = 2d + 13 mm)</text>
+
+  <line x1="20" y1="356" x2="540" y2="356" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="212" y="363" width="136" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="379.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">S<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">s</tspan> · allowable key</text>
 </svg>

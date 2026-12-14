@@ -26,6 +26,14 @@
   <text x="287" y="272" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">T₃</text>
   <text x="357" y="312" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">T₄</text>
   <text x="250" y="88" fill="#B87B14" font-size="13" text-anchor="middle" class="svg-mono">Shared Shaft (N₂ = N₃)</text>
-  <rect x="79" y="353" width="402" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Compound Gear Train: VR = (T₂/T₁)(T₄/T₃)(T₆/T₅)</text>
+
+  <line x1="20" y1="330" x2="540" y2="330" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="30.5" y="337" width="121" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="91" y="353.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">TV · train value</text>
+  <rect x="156.5" y="337" width="185" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="249" y="353.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">T<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">driving</tspan> · tooth counts of</text>
+  <rect x="348.5" y="337" width="179" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
+  <text x="438" y="353.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">T<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">driven</tspan> · tooth counts of</text>
+  <rect x="210.5" y="367" width="139" height="24" rx="6" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.2"/>
+  <text x="280" y="383.1" fill="#181818" font-size="11" text-anchor="middle" class="svg-label-upright">VR · velocity ratio</text>
 </svg>

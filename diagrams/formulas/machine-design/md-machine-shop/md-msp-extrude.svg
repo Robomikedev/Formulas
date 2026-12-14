@@ -24,4 +24,8 @@
   <text x="408" y="212" fill="#D45432" font-size="15" text-anchor="middle" class="svg-mono">Exit A<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">f</tspan></text>
   <rect x="112.5" y="337" width="335" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="357" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Direct Extrusion: F = A₀ k ln(A₀ / A<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">f</tspan>)</text>
+
+  <line x1="20" y1="376" x2="540" y2="376" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="209" y="383" width="142" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="399.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">A<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">o</tspan> · initial billet</text>
 </svg>

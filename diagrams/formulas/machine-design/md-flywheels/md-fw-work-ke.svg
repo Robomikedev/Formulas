@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-fw-work-ke diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 468" role="img" aria-label="md-fw-work-ke diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -24,6 +24,12 @@
   <path d="M 382,115 A 136,136 0 0 1 416,202" fill="none" stroke="#2B7A57" stroke-width="2.8" marker-end="url(#mdArrS-md-fw-work-ke)"/>
   <text x="424" y="152" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">ω₁ ↔ ω₂</text>
   <text x="348" y="250" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">m</tspan></text>
-  <rect x="63" y="353" width="434" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rim Flywheel (Energy Storage ΔKE &amp; Speed Swing C<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">f</tspan>)</text>
+
+  <line x1="20" y1="425" x2="540" y2="425" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="61.5" y="432" width="139" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="131" y="448.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">T · constant torque</text>
+  <rect x="204.5" y="432" width="145" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="277" y="448.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">θ · angular rotation</text>
+  <rect x="355" y="432" width="142" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
+  <text x="426" y="448.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">I<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">m</tspan> · mass moment of</text>
 </svg>

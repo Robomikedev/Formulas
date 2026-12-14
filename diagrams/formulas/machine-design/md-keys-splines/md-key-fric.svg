@@ -25,6 +25,8 @@
   <text x="348" y="136" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">t</text>
   <text x="196" y="114" fill="#D45432" font-size="14" text-anchor="middle" class="svg-mono">F = 2T/D</text>
   <text x="280" y="245" fill="#181818" font-size="16" text-anchor="middle" class="svg-mono">Shaft D</text>
-  <rect x="94.5" y="361" width="371" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Shear Area = bL  ·  Crushing Area = (t/2)L</text>
+
+  <line x1="20" y1="349" x2="540" y2="349" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="209" y="356" width="142" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="372.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">F<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">f</tspan> · axial friction</text>
 </svg>

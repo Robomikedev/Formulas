@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ig-circle diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 423" role="img" aria-label="sci-ig-circle diagram">
         <defs>
           <pattern id="mHatch-sci-ig-circle" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
@@ -18,4 +18,8 @@
         <circle cx="300" cy="204" r="118" fill="url(#mHatch-sci-ig-circle)" stroke="#181818" stroke-width="2.6"/>
        <line x1="148" y1="204" x2="452" y2="204" stroke="#D45432" stroke-width="2.6" stroke-dasharray="7 5"/>
        <circle cx="300" cy="204" r="4.5" fill="#D45432"/><text x="300" y="188" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">D</text><text x="300" y="368" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Centroidal Moment of Inertia I<tspan baseline-shift="sub" font-size="72%">g</tspan> of a Circle</text>
-      </svg>
+      
+  <line x1="20" y1="380" x2="580" y2="380" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="185" y="387" width="230" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="403.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Semi / Quarter · 0.11 r⁴ and 0.055</text>
+</svg>

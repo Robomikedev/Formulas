@@ -28,6 +28,12 @@
   <text x="222" y="148" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">a</text>
   <text x="222" y="282" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">a</text>
   <text x="130" y="216" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">D</text>
-  <rect x="64.5" y="351" width="431" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Knuckle Joint (Double Shear Pin · Eye b · Fork 2a)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="54" y="336" width="148" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="128" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">S<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">s2</tspan> · tear-out shear</text>
+  <rect x="207" y="336" width="109" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="261.5" y="352.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">F · axial load</text>
+  <rect x="321" y="336" width="185" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
+  <text x="413.5" y="352.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">d<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">o</tspan>, d · outer fork and pin</text>
 </svg>

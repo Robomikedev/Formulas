@@ -16,4 +16,10 @@
           </marker>
         </defs>
         <polygon points="154,296 364,296 448,214 238,214" fill="url(#mHatch-alg-vector-cross)" stroke="#5E5C56" stroke-width="1.6"/><line x1="154" y1="296" x2="360" y2="296" stroke="#181818" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-k)"/><line x1="154" y1="296" x2="236" y2="216" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-s)"/><line x1="154" y1="296" x2="154" y2="98" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-alg-vector-cross-a)"/><polyline points="154,278 172,278 172,296" fill="none" stroke="#181818" stroke-width="1.8"/><text x="264" y="322" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="182" y="244" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">B</text><text x="170" y="114" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">Normal (A × B)</text>
-      </svg>
+      
+  <line x1="20" y1="336" x2="580" y2="336" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="156" y="343" width="176" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="244" y="359.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">i, j, k · orthogonal unit</text>
+  <rect x="335.5" y="343" width="109" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="390" y="359.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">A × B · vector</text>
+</svg>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-bernoulli diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 431" role="img" aria-label="sci-bernoulli diagram">
         <defs>
           <pattern id="mHatch-sci-bernoulli" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
@@ -17,4 +17,8 @@
         </defs>
         <path d="M 88,214 L 220,214 L 380,126 L 512,126 L 512,174 L 380,174 L 220,276 L 88,276 Z" fill="rgba(43,122,87,0.12)" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
        <line x1="68" y1="322" x2="532" y2="322" stroke="#5E5C56" stroke-width="2" stroke-dasharray="6 5"/><line x1="108" y1="245" x2="198" y2="245" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-sci-bernoulli-a)"/><line x1="404" y1="150" x2="492" y2="150" stroke="#D45432" stroke-width="2.6"  marker-end="url(#mArr-sci-bernoulli-a)"/><text x="154" y="198" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1 → P<tspan baseline-shift="sub" font-size="72%">1</tspan>, v<tspan baseline-shift="sub" font-size="72%">1</tspan>, z<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="446" y="112" fill="#181818" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">2 → P<tspan baseline-shift="sub" font-size="72%">2</tspan>, v<tspan baseline-shift="sub" font-size="72%">2</tspan>, z<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="346" y="268" fill="#D45432" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+ Head Loss H<tspan baseline-shift="sub" font-size="72%">L</tspan></text><text x="520" y="308" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">Datum (z = 0)</text><text x="300" y="376" fill="#5E5C56" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Total Energy Head conserved from section 1 to section 2</text>
-      </svg>
+      
+  <line x1="20" y1="388" x2="580" y2="388" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="197" y="395" width="206" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="411.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">P/γ, v²/2g, z · pressure head,</text>
+</svg>

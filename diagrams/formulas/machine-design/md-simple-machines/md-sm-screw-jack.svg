@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-sm-screw-jack diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 439" role="img" aria-label="md-sm-screw-jack diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -25,4 +25,8 @@
   <text x="354" y="198" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">p</text>
   <rect x="149" y="357" width="262" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="377" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">1 Turn: Input 2πL  ·  Lift p</text>
+
+  <line x1="20" y1="396" x2="540" y2="396" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="201" y="403" width="158" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="419.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">IMA · ideal mechanical</text>
 </svg>

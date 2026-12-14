@@ -19,4 +19,8 @@
   <line x1="145" y1="210" x2="415" y2="210" stroke="#D45432" stroke-width="2" stroke-dasharray="6 5"/>
   <text x="280" y="344" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">b</text>
   <text x="390" y="216" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">h</text>
+
+  <line x1="20" y1="359" x2="540" y2="359" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="200" y="366" width="160" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="382.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">I<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">x</tspan> · centroidal moment</text>
 </svg>

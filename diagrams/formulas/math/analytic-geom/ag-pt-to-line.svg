@@ -18,4 +18,8 @@
         <line x1="116" y1="322" x2="476" y2="108" stroke="#181818" stroke-width="2.8"/>
        <line x1="256" y1="136" x2="310" y2="207" stroke="#D45432" stroke-width="3"/>
        <circle cx="256" cy="136" r="6" fill="#D45432"/><text x="242" y="122" fill="#D45432" font-size="13.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">P<tspan baseline-shift="sub" font-size="72%">1</tspan>(x<tspan baseline-shift="sub" font-size="72%">1</tspan>, y<tspan baseline-shift="sub" font-size="72%">1</tspan>)</text><text x="306" y="164" fill="#D45432" font-size="19" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">d</text><text x="438" y="224" fill="#5E5C56" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Ax + By + C = 0</text>
-      </svg>
+      
+  <line x1="20" y1="331" x2="580" y2="331" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="185" y="338" width="230" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="354.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Ax + By + C = 0 · line equation in</text>
+</svg>

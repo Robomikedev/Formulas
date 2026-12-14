@@ -31,4 +31,8 @@
   <text x="275" y="286" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">Frame (Link 1)</text>
   <rect x="123.5" y="43" width="313" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="63" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">L = 4 Links  ·  J = 4 Binary Joints</text>
+
+  <line x1="20" y1="337" x2="540" y2="337" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="162" y="344" width="236" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="360.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Gruebler's Equation (1-DOF Linkage)</text>
 </svg>

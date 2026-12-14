@@ -25,4 +25,8 @@
         <text x="334" y="196" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">θ</text>
         <text x="425" y="138" fill="#D45432" font-size="30" text-anchor="middle" class="svg-label">s</text>
 
-    </svg>
+    
+  <line x1="20" y1="374" x2="540" y2="374" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="189" y="381" width="182" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="397.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">&amp;theta; · central angle in</text>
+</svg>

@@ -25,6 +25,8 @@
   <text x="294" y="238" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">r</tspan></text>
   <text x="274" y="145" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">n</tspan></text>
   <text x="322" y="168" fill="#181818" font-size="19" text-anchor="middle" class="svg-label">θ</text>
-  <rect x="107" y="351" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Spur Gear Tooth Forces (F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">r</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> tan θ)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="183" y="336" width="194" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Spur Gear Normal Tooth Force</text>
 </svg>

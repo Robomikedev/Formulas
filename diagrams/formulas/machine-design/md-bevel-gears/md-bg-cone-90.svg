@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-bg-cone-90 diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 432" role="img" aria-label="md-bg-cone-90 diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -27,6 +27,8 @@
   <text x="346" y="206" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">γ<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">g</tspan></text>
   <text x="220" y="194" fill="#B87B14" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <text x="124" y="268" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">p</tspan></text>
-  <rect x="55" y="361" width="450" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Intersecting-Axis Bevel Pitch Cones (θ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = γ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">p</tspan> + γ<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">g</tspan>)</text>
+
+  <line x1="20" y1="389" x2="540" y2="389" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="190.5" y="396" width="179" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="412.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">D<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">p</tspan>, D<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">g</tspan> · pinion and gear</text>
 </svg>

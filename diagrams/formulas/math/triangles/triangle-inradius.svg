@@ -23,4 +23,8 @@
           <text x="282.00302919249646" y="300.0067967931342" fill="#D45432" font-size="28" text-anchor="start" class="svg-label">r</text>
           <text x="230.00302919249646" y="235.0135935862684" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">A</text>
 
-    </svg>
+    
+  <line x1="20" y1="354" x2="540" y2="354" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="213.5" y="361" width="133" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="377.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">s · semi-perimeter</text>
+</svg>

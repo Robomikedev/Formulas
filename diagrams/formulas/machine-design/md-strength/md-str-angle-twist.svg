@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-angle-twist diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 507" role="img" aria-label="md-str-angle-twist diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -26,4 +26,10 @@
   <text x="420" y="138" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">D</text>
   <rect x="157.5" y="47" width="245" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="67" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Angle of Twist θ (radians)</text>
+
+  <line x1="20" y1="464" x2="540" y2="464" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="154.5" y="471" width="139" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="224" y="487.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">J · polar moment of</text>
+  <rect x="297" y="471" width="109" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="351.5" y="487.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">G · modulus of</text>
 </svg>

@@ -27,6 +27,12 @@
   <text x="140" y="118" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">w</tspan></text>
   <text x="280" y="298" fill="#181818" font-size="15" text-anchor="middle" class="svg-mono">Gear D<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">g</tspan>, T<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">g</tspan></text>
   <text x="245" y="62" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Worm (L = n P<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan> · tan λ = L / π D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">w</tspan>)</text>
-  <rect x="51" y="367" width="458" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">90° Action-Reaction: W<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan> · W<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> · W<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">s</tspan></text>
+
+  <line x1="20" y1="356" x2="540" y2="356" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="42" y="363" width="154" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="119" y="379.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">W<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">s</tspan> · separating force</text>
+  <rect x="203" y="363" width="160" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="283" y="379.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">W<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">n</tspan> · normal tooth load</text>
+  <rect x="370" y="363" width="148" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
+  <text x="444" y="379.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">θ<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">n</tspan> · normal pressure</text>
 </svg>

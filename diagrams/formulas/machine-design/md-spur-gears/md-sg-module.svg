@@ -25,6 +25,8 @@
   <text x="190" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">p</tspan>, T<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">p</tspan></text>
   <text x="378" y="200" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">D<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan>, T<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan></text>
   <text x="284" y="232" fill="#2B7A57" font-size="20" text-anchor="middle" class="svg-label">C</text>
-  <rect x="107" y="353" width="346" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">External Spur Mesh (C = (D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">g</tspan> + D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">p</tspan>) / 2)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="216.5" y="336" width="127" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">m · metric module</text>
 </svg>

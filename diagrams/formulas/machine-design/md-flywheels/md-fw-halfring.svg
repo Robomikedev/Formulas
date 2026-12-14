@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-fw-halfring diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 452" role="img" aria-label="md-fw-halfring diagram">
   <defs>
     <style>
       .svg-label { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-weight: 600; }
@@ -24,6 +24,8 @@
   <text x="408" y="290" fill="#D45432" font-size="20" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="14" class="svg-label-upright">t</tspan></text>
   <text x="304" y="102" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="15" class="svg-label-upright">c</tspan></text>
   <text x="280" y="224" fill="#5E5C56" font-size="14" text-anchor="middle" class="svg-mono">R̄ = 2 R<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">m</tspan> / π</text>
-  <rect x="51" y="351" width="458" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Rotating Rim Hoop Stress: 2 F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">c</tspan>  ·  S = ρ v² / g</text>
+
+  <line x1="20" y1="409" x2="540" y2="409" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="216.5" y="416" width="127" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="432.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">ω · angular speed</text>
 </svg>

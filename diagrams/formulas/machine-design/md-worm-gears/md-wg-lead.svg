@@ -27,6 +27,8 @@
   <text x="140" y="118" fill="#181818" font-size="18" text-anchor="middle" class="svg-label">D<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">w</tspan></text>
   <text x="280" y="298" fill="#181818" font-size="15" text-anchor="middle" class="svg-mono">Gear D<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">g</tspan>, T<tspan baseline-shift="sub" font-size="11" class="svg-label-upright">g</tspan></text>
   <text x="245" y="62" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Worm (L = n P<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">a</tspan> · tan λ = L / π D<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">w</tspan>)</text>
-  <rect x="115" y="367" width="330" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="387" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Worm &amp; Worm Gear Mesh (VR = T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">g</tspan> / T<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">w</tspan>)</text>
+
+  <line x1="20" y1="356" x2="540" y2="356" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="197" y="363" width="166" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="379.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">L<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">n</tspan>, λ · normal lead and</text>
 </svg>

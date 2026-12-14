@@ -24,6 +24,8 @@
   <text x="336" y="208" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">a (+ up)</text>
   <text x="136" y="188" fill="#5E5C56" font-size="20" text-anchor="middle" class="svg-label">L</text>
   <text x="258" y="198" fill="#D45432" font-size="18" text-anchor="middle" class="svg-label">W<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">R</tspan></text>
-  <rect x="89" y="353" width="382" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="373" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Mine Hoist Rope: F<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">t</tspan> = (W<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">L</tspan>/n + W<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">R</tspan>)(1 ± a/g)</text>
+
+  <line x1="20" y1="336" x2="540" y2="336" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="215.5" y="343" width="129" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="359.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">D<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">r</tspan> · nominal rope</text>
 </svg>

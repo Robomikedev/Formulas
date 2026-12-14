@@ -17,4 +17,8 @@
         </defs>
         <circle cx="300" cy="206" r="98" fill="none" stroke="#181818" stroke-width="2.4" stroke-dasharray="6 5"/>
        <circle cx="300" cy="206" r="5" fill="#181818"/><circle cx="300" cy="108" r="8" fill="#D45432"/><line x1="300" y1="118" x2="300" y2="184" stroke="#D45432" stroke-width="3.2"  marker-end="url(#mArr-sci-circ-an-a)"/><text x="318" y="156" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">a<tspan baseline-shift="sub" font-size="72%">N</tspan> (inward)</text><text x="368" y="224" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">r</text>
-      </svg>
+      
+  <line x1="20" y1="329" x2="580" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="227.5" y="336" width="145" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">v · tangential speed</text>
+</svg>

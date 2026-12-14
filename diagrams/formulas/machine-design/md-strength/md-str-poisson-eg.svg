@@ -22,6 +22,8 @@
   <text x="345" y="218" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">G</text>
   <line x1="252" y1="210" x2="308" y2="210" stroke="#181818" stroke-width="2" marker-start="url(#mdArrK-md-str-poisson-eg)" marker-end="url(#mdArrK-md-str-poisson-eg)"/>
   <text x="280" y="194" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">ν</text>
-  <rect x="99" y="327" width="362" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="347" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Isotropic Elastic Constants (E, G, K, ν)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="183" y="336" width="194" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">Poisson's Ratio from E and G</text>
 </svg>

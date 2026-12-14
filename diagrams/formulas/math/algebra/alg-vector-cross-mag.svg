@@ -16,4 +16,8 @@
           </marker>
         </defs>
         <polygon points="124,308 386,308 476,154 214,154" fill="url(#mHatch-alg-vector-cross-mag)" stroke="#181818" stroke-width="2.2"/><line x1="124" y1="308" x2="382" y2="308" stroke="#181818" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-mag-k)"/><line x1="124" y1="308" x2="212" y2="158" stroke="#2B7A57" stroke-width="2.8"  marker-end="url(#mArr-alg-vector-cross-mag-s)"/><path d="M 192,308 A 68,68 0 0 0 158,249" fill="none" stroke="#B87B14" stroke-width="2.4"/><text x="256" y="336" fill="#181818" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">|A|</text><text x="148" y="222" fill="#2B7A57" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">|B|</text><text x="202" y="288" fill="#B87B14" font-size="18" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">θ</text><text x="304" y="236" fill="#D45432" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Area = |A × B|</text>
-      </svg>
+      
+  <line x1="20" y1="350" x2="580" y2="350" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="224" y="357" width="152" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="300" y="373.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">|A × B| · area of the</text>
+</svg>

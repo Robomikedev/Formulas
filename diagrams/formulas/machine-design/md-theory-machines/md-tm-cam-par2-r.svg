@@ -27,4 +27,8 @@
   <text x="455" y="352" fill="#5E5C56" font-size="18" text-anchor="middle" class="svg-label">θ₀</text>
   <rect x="139.5" y="41" width="281" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
   <text x="280" y="61" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Parabolic Cam (Constant Accel.)</text>
+
+  <line x1="20" y1="366" x2="540" y2="366" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="212" y="373" width="136" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="389.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">θ<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">o</tspan> · full-rise cam</text>
 </svg>

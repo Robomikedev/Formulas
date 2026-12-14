@@ -24,6 +24,8 @@
   <text x="302" y="114" fill="#D45432" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">c</tspan></text>
   <text x="302" y="174" fill="#2B7A57" font-size="19" text-anchor="middle" class="svg-label">F<tspan baseline-shift="sub" font-size="13" class="svg-label-upright">s</tspan></text>
   <text x="418" y="216" fill="#181818" font-size="20" text-anchor="middle" class="svg-label">R</text>
-  <rect x="88.5" y="361" width="383" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="381" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Centrifugal Clutch (n Shoes · Drum Radius R)</text>
+
+  <line x1="20" y1="351" x2="540" y2="351" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="190.5" y="358" width="179" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="280" y="374.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">F<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">net</tspan> · net outward normal</text>
 </svg>

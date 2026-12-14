@@ -24,6 +24,12 @@
   <text x="298" y="294" fill="#B87B14" font-size="19" text-anchor="middle" class="svg-label">2β</text>
   <text x="182" y="196" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">N</text>
   <text x="378" y="196" fill="#2B7A57" font-size="18" text-anchor="middle" class="svg-label">N</text>
-  <rect x="111" y="351" width="338" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="371" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">V-Belt Wedge Groove (f<tspan baseline-shift="sub" font-size="9" class="svg-label-upright">eff</tspan> = f / sin β)</text>
+
+  <line x1="20" y1="329" x2="540" y2="329" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="40.5" y="336" width="145" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
+  <text x="113" y="352.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">K_θ · arc-of-contact</text>
+  <rect x="191" y="336" width="123" height="24" rx="6" fill="rgba(43, 122, 87, 0.08)" stroke="#2B7A57" stroke-width="1.2"/>
+  <text x="252.5" y="352.1" fill="#2B7A57" font-size="11" text-anchor="middle" class="svg-label-upright">K<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">L</tspan> · belt-length</text>
+  <rect x="319.5" y="336" width="200" height="24" rx="6" fill="rgba(184, 123, 20, 0.09)" stroke="#B87B14" stroke-width="1.2"/>
+  <text x="419.5" y="352.1" fill="#B87B14" font-size="11" text-anchor="middle" class="svg-label-upright">Rated HP · base table/formula</text>
 </svg>
