@@ -1,26 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-moi-rect diagram">
-  <defs>
-    <style>
-      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-    </style>
-    <pattern id="mdHatch-md-mech-moi-rect" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-    </pattern>
-    <marker id="mdArrA-md-mech-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
-    <marker id="mdArrS-md-mech-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
-    <marker id="mdArrO-md-mech-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
-    <marker id="mdArrK-md-mech-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
-  </defs>
-  <rect x="195" y="105" width="170" height="210" fill="url(#mdHatch-md-mech-moi-rect)" stroke="#181818" stroke-width="2.4"/>
-  <line x1="145" y1="210" x2="415" y2="210" stroke="#D45432" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="280" y="344" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">b</text>
-  <text x="390" y="216" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">h</text>
-
-  <line x1="20" y1="359" x2="540" y2="359" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="200" y="366" width="160" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
-  <text x="280" y="382.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">I<tspan baseline-shift="sub" font-size="8" class="svg-label-upright">x</tspan> · centroidal moment</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-moi-rect diagram"><defs><pattern id="H-moi-rect" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-moi-rect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="219.1" y="12" width="121.8" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">I<tspan baseline-shift="sub" font-size="70%">x</tspan> = bh<tspan baseline-shift="super" font-size="70%">3</tspan>/12</text><rect x="200" y="130" width="160" height="180" rx="0" fill="url(#H-moi-rect)" stroke="#181818" stroke-width="1.5"/><path d="M200 341v18M360 341v18" stroke="#2B7A57" stroke-width="1" fill="none" /><path d="M200 350L360 350" stroke="#2B7A57" stroke-width="2" fill="none" marker-end="url(#g-moi-rect)" marker-start="url(#g-moi-rect)"/><text x="280.0" y="376" fill="#2B7A57" font-size="20" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">b</text><path d="M390 130L390 310" stroke="#181818" stroke-width="2" fill="none" marker-end="url(#k-moi-rect)" marker-start="url(#k-moi-rect)"/><text x="412" y="195" fill="#181818" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">h</text><path d="M70 220H500M280 70V350" stroke="#5E5C56" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><text x="505" y="212" fill="#2B7A57" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">x</text><text x="290" y="70" fill="#2B7A57" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="start">y</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">rectangle about its centroidal axis</text></svg>

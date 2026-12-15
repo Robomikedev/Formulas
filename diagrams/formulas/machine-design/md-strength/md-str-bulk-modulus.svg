@@ -1,27 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-bulk-modulus diagram">
-  <defs>
-    <style>
-      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-    </style>
-    <pattern id="mdHatch-md-str-bulk-modulus" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-    </pattern>
-    <marker id="mdArrA-md-str-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
-    <marker id="mdArrS-md-str-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
-    <marker id="mdArrO-md-str-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
-    <marker id="mdArrK-md-str-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
-  </defs>
-  <rect x="150" y="135" width="260" height="150" rx="12" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
-  <circle cx="215" cy="210" r="36" fill="#FFFFFF" stroke="#D45432" stroke-width="2.2"/>
-  <circle cx="345" cy="210" r="36" fill="#FFFFFF" stroke="#2B7A57" stroke-width="2.2"/>
-  <text x="215" y="218" fill="#D45432" font-size="24" text-anchor="middle" class="svg-label">E</text>
-  <text x="345" y="218" fill="#2B7A57" font-size="24" text-anchor="middle" class="svg-label">K</text>
-  <line x1="252" y1="210" x2="308" y2="210" stroke="#181818" stroke-width="2" marker-start="url(#mdArrK-md-str-bulk-modulus)" marker-end="url(#mdArrK-md-str-bulk-modulus)"/>
-  <text x="280" y="194" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">ν</text>
-  <rect x="99" y="327" width="362" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="347" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">Isotropic Elastic Constants (E, G, K, ν)</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-bulk-modulus diagram"><defs><pattern id="H-bulk-modulus" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-bulk-modulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="215.2" y="12" width="129.6" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">E = 3K(1-2ν)</text><rect x="200" y="140" width="160" height="150" rx="0" fill="url(#H-bulk-modulus)" stroke="#181818" stroke-width="1.5"/><path d="M280 60L280 136" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-bulk-modulus)" /><path d="M280 370L280 294" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-bulk-modulus)" /><path d="M110 215L196 215" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-bulk-modulus)" /><path d="M450 215L364 215" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-bulk-modulus)" /><text x="280" y="222" fill="#181818" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">K, E, ν</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">equal pressure on every face</text></svg>

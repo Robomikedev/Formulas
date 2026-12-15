@@ -1,26 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-res-collinear diagram">
-  <defs>
-    <style>
-      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-    </style>
-    <pattern id="mdHatch-md-mech-res-collinear" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-    </pattern>
-    <marker id="mdArrA-md-mech-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
-    <marker id="mdArrS-md-mech-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
-    <marker id="mdArrO-md-mech-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
-    <marker id="mdArrK-md-mech-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
-  </defs>
-  <line x1="95" y1="210" x2="465" y2="210" stroke="#5E5C56" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <circle cx="280" cy="210" r="7" fill="#181818"/>
-  <line x1="280" y1="210" x2="445" y2="210" stroke="#D45432" stroke-width="3.2" marker-end="url(#mdArrA-md-mech-res-collinear)"/>
-  <line x1="280" y1="210" x2="155" y2="210" stroke="#2B7A57" stroke-width="3.2" marker-end="url(#mdArrS-md-mech-res-collinear)"/>
-  <text x="370" y="192" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F₁</text>
-  <text x="205" y="192" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">F₂</text>
-  <rect x="220" y="305" width="120" height="30" rx="7" fill="#EDEAE2" stroke="#D4CFC5" stroke-width="1.5"/>
-  <text x="280" y="325" fill="#181818" font-size="13" text-anchor="middle" class="svg-mono">R = F₁ - F₂</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-res-collinear diagram"><defs><pattern id="H-res-collinear" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-res-collinear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="199.6" y="12" width="160.8" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">R = ΣF = F<tspan baseline-shift="sub" font-size="70%">1</tspan> - F<tspan baseline-shift="sub" font-size="70%">2</tspan></text><path d="M80 230L320 230" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-res-collinear)" /><path d="M480 260L300 260" stroke="#2B7A57" stroke-width="2" fill="none" marker-end="url(#g-res-collinear)" /><text x="200" y="215" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">F<tspan baseline-shift="sub" font-size="70%">1</tspan></text><text x="390" y="285" fill="#2B7A57" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">F<tspan baseline-shift="sub" font-size="70%">2</tspan></text><path d="M280 330L340 330" stroke="#B87B14" stroke-width="2" fill="none" marker-end="url(#o-res-collinear)" /><text x="310" y="355" fill="#B87B14" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">R</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">forces along one line subtract</text></svg>

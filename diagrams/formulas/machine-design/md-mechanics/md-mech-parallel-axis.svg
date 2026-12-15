@@ -1,26 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-parallel-axis diagram">
-  <defs>
-    <style>
-      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-    </style>
-    <pattern id="mdHatch-md-mech-parallel-axis" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-    </pattern>
-    <marker id="mdArrA-md-mech-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
-    <marker id="mdArrS-md-mech-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
-    <marker id="mdArrO-md-mech-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
-    <marker id="mdArrK-md-mech-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
-  </defs>
-  <rect x="200" y="95" width="160" height="90" fill="url(#mdHatch-md-mech-parallel-axis)" stroke="#181818" stroke-width="2.4"/>
-  <line x1="120" y1="140" x2="440" y2="140" stroke="#2B7A57" stroke-width="2" stroke-dasharray="6 5"/>
-  <line x1="120" y1="295" x2="440" y2="295" stroke="#D45432" stroke-width="2.4"/>
-  <line x1="395" y1="140" x2="395" y2="295" stroke="#B87B14" stroke-width="2" marker-start="url(#mdArrO-md-mech-parallel-axis)" marker-end="url(#mdArrO-md-mech-parallel-axis)"/>
-  <text x="450" y="144" fill="#2B7A57" font-size="14" text-anchor="start" class="svg-mono">CG (I<tspan baseline-shift="sub" font-size="10" class="svg-label-upright">g</tspan>)</text>
-  <text x="450" y="299" fill="#D45432" font-size="14" text-anchor="start" class="svg-mono">New Axis (I)</text>
-  <text x="412" y="224" fill="#B87B14" font-size="22" text-anchor="middle" class="svg-label">d</text>
-  <text x="280" y="148" fill="#181818" font-size="14" text-anchor="middle" class="svg-mono">Area A</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-mech-parallel-axis diagram"><defs><pattern id="H-parallel-axis" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-parallel-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="215.2" y="12" width="129.6" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">I = I<tspan baseline-shift="sub" font-size="70%">g</tspan> + Ad<tspan baseline-shift="super" font-size="70%">2</tspan></text><path d="M70 160H500" stroke="#5E5C56" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><path d="M70 260H500" stroke="#D45432" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><rect x="200" y="160" width="160" height="200" rx="0" fill="url(#H-parallel-axis)" stroke="#181818" stroke-width="1.5"/><text x="505" y="152" fill="#2B7A57" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="end">I<tspan baseline-shift="sub" font-size="70%">g</tspan></text><text x="505" y="252" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="end">I</text><path d="M430 162L430 258" stroke="#181818" stroke-width="2" fill="none" marker-end="url(#k-parallel-axis)" marker-start="url(#k-parallel-axis)"/><text x="455" y="215" fill="#181818" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">d</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">shift from the centroidal axis by d</text></svg>

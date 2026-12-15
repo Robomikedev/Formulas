@@ -1,28 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-punching-area diagram">
-  <defs>
-    <style>
-      .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-      .svg-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-    </style>
-    <pattern id="mdHatch-md-str-punching-area" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-    </pattern>
-    <marker id="mdArrA-md-str-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/></marker>
-    <marker id="mdArrS-md-str-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/></marker>
-    <marker id="mdArrO-md-str-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B87B14"/></marker>
-    <marker id="mdArrK-md-str-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/></marker>
-  </defs>
-  <rect x="85" y="230" width="390" height="65" fill="#EDEAE2" stroke="#181818" stroke-width="2.2"/>
-  <rect x="220" y="100" width="120" height="130" fill="#FFFFFF" stroke="#181818" stroke-width="2.2"/>
-  <rect x="220" y="230" width="120" height="65" fill="url(#mdHatch-md-str-punching-area)" stroke="#D45432" stroke-width="2.4" stroke-dasharray="6 4"/>
-  <line x1="280" y1="45" x2="280" y2="95" stroke="#D45432" stroke-width="3" marker-end="url(#mdArrA-md-str-punching-area)"/>
-  <line x1="492" y1="230" x2="492" y2="295" stroke="#2B7A57" stroke-width="2" marker-start="url(#mdArrS-md-str-punching-area)" marker-end="url(#mdArrS-md-str-punching-area)"/>
-  <text x="302" y="74" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">F</text>
-  <text x="280" y="172" fill="#181818" font-size="22" text-anchor="middle" class="svg-label">d</text>
-  <text x="510" y="268" fill="#2B7A57" font-size="22" text-anchor="middle" class="svg-label">t</text>
-  <rect x="115.5" y="337" width="329" height="30" rx="7" fill="#FFFFFF" stroke="#D45432" stroke-width="1.5"/>
-  <text x="280" y="357" fill="#D45432" font-size="13" text-anchor="middle" class="svg-mono">Sheared Cylinder Wall Area A = π d t</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="md-str-punching-area diagram"><defs><pattern id="H-punching-area" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-punching-area" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="234.7" y="12" width="90.6" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">A = πdt</text><rect x="90" y="220" width="150" height="60" rx="0" fill="url(#H-punching-area)" stroke="#181818" stroke-width="1.5"/><rect x="320" y="220" width="150" height="60" rx="0" fill="url(#H-punching-area)" stroke="#181818" stroke-width="1.5"/><rect x="240" y="120" width="80" height="130" rx="0" fill="#8a867c" stroke="#181818" stroke-width="1.5"/><path d="M280 55L280 118" stroke="#D45432" stroke-width="2" fill="none" marker-end="url(#r-punching-area)" /><text x="300" y="80" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">F</text><path d="M240 311v18M320 311v18" stroke="#2B7A57" stroke-width="1" fill="none" /><path d="M240 320L320 320" stroke="#2B7A57" stroke-width="2" fill="none" marker-end="url(#g-punching-area)" marker-start="url(#g-punching-area)"/><text x="280.0" y="346" fill="#2B7A57" font-size="20" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">d</text><path d="M495 222L495 278" stroke="#181818" stroke-width="2" fill="none" marker-end="url(#k-punching-area)" marker-start="url(#k-punching-area)"/><text x="520" y="255" fill="#181818" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">t</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">sheared area is the rim of the punched slug</text></svg>
