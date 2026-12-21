@@ -1,21 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="sci-ke-rot diagram">
-        <defs>
-          <pattern id="mHatch-sci-ke-rot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="10" height="10" fill="rgba(212,84,50,0.12)"/>
-            <line x1="0" y1="0" x2="0" y2="10" stroke="#D45432" stroke-opacity="0.28" stroke-width="1.5"/>
-          </pattern>
-          <marker id="mArr-sci-ke-rot-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#D45432"/>
-          </marker>
-          <marker id="mArr-sci-ke-rot-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B7A57"/>
-          </marker>
-          <marker id="mArr-sci-ke-rot-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#181818"/>
-          </marker>
-        </defs>
-        <circle cx="300" cy="204" r="96" fill="rgba(43,122,87,0.12)" stroke="#2B7A57" stroke-width="2.6"/>
-       <circle cx="300" cy="204" r="14" fill="#FFFFFF" stroke="#181818" stroke-width="2"/>
-       <path d="M 300,86 A 118,118 0 0 1 418,204" fill="none" stroke="#D45432" stroke-width="3.2" marker-end="url(#mArr-sci-ke-rot-a)"/><text x="300" y="260" fill="#2B7A57" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">Inertia I</text><text x="424" y="126" fill="#D45432" font-size="14" font-weight="700" text-anchor="start" font-family="JetBrains Mono, monospace">ω (rad/s)</text>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="sci-ke-rot diagram"><defs><pattern id="H-sci-ke-rot" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-sci-ke-rot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-sci-ke-rot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-sci-ke-rot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-sci-ke-rot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="203.5" y="12" width="153" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">KE<tspan baseline-shift="sub" font-size="70%">rot</tspan> = 1/2 Iω<tspan baseline-shift="super" font-size="70%">2</tspan></text><circle cx="260" cy="215" r="120" fill="url(#H-sci-ke-rot)" stroke="#181818" stroke-width="1.5"/><circle cx="260" cy="215" r="30" fill="#ECEAE2" stroke="#181818" stroke-width="1.5"/><path d="M138.8 145A140 140 0 0 1 381.2 145" stroke="#D45432" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#r-sci-ke-rot)"/><text x="260" y="60" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">ω</text><text x="260" y="222" fill="#181818" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">I</text><text x="440" y="330" fill="#5E5C56" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">I: mass spread from axis</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">rotating version: I replaces m, ω replaces v</text></svg>

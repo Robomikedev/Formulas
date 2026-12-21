@@ -1,28 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="polygon-angles diagram">
-      <defs>
-  <style>
-    .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-    .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-  </style>
-        <pattern id="areaHatch-polygon-angles" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-        </pattern>
-        <pattern id="areaHatchStrong-polygon-angles" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
-          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
-        </pattern>
-      </defs>
-
-          <polygon points="280.0,74.0 415.1,172.1 363.5,330.9 196.5,330.9 144.9,172.1" fill="rgba(28, 28, 28, 0.025)" stroke="#D45432" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M 319.5,330.9 A 44,44 0 0 1 377.1,289.1" fill="none" stroke="#2B7A57" stroke-width="2.8"/>
-          <path d="M 363.5,330.9 L 319.5,330.9 A 44,44 0 0 1 377.1,289.1 Z" fill="#2B7A57" opacity="0.16"/>
-          <text x="335.4655058255312" y="298.8804132012425" fill="#2B7A57" font-size="26" text-anchor="middle" class="svg-label">θ</text>
-          <text x="280" y="224" fill="#D45432" font-size="22" text-anchor="middle" class="svg-label">n sides</text>
-
-    
-  <line x1="20" y1="387" x2="540" y2="387" stroke="#D4CFC5" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="192" y="394" width="176" height="24" rx="6" fill="rgba(212, 84, 50, 0.08)" stroke="#D45432" stroke-width="1.2"/>
-  <text x="280" y="410.1" fill="#D45432" font-size="11" text-anchor="middle" class="svg-label-upright">&amp;theta; · measure of each</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="polygon-angles diagram"><defs><pattern id="H-polygon-angles" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-polygon-angles" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-polygon-angles" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-polygon-angles" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-polygon-angles" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="176.2" y="12" width="207.6" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">θ = ((n − 2) · 180°)/n</text><path d="M250 85L373.6 174.8L326.4 320.2L173.6 320.2L126.4 174.8Z" stroke="#181818" stroke-width="1.5" fill="url(#H-polygon-angles)" stroke-linejoin="round" stroke-linecap="round"/><path d="M336.9 287.8A34 34 0 0 1 360.4 320.2" stroke="#B87B14" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="370.1" y="294.4" fill="#B87B14" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">θ</text><text x="250" y="222" fill="#181818" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">n = 5 sides</text><text x="400" y="120" fill="#5E5C56" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="start">all angles equal</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">interior angle of a regular n-gon</text></svg>

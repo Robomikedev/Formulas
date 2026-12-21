@@ -1,26 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="equilateral-triangle diagram">
-      <defs>
-  <style>
-    .svg-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-    .svg-label-upright { font-family: 'Space Grotesk', system-ui, sans-serif; font-style: normal; font-weight: 600; }
-  </style>
-        <pattern id="areaHatch-equilateral-triangle" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="10" height="10" fill="rgba(212, 84, 50, 0.08)"/>
-          <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(212, 84, 50, 0.22)" stroke-width="1.6"/>
-        </pattern>
-        <pattern id="areaHatchStrong-equilateral-triangle" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="9" height="9" fill="rgba(212, 84, 50, 0.14)"/>
-          <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(212, 84, 50, 0.32)" stroke-width="2"/>
-        </pattern>
-      </defs>
-
-        <polygon points="110,350 450,350 280,55.5" fill="url(#areaHatch-equilateral-triangle)" stroke="#D45432" stroke-width="2.8" stroke-linejoin="round"/>
-        <line x1="186" y1="198" x2="202" y2="207" stroke="#D45432" stroke-width="2.4"/>
-        <line x1="374" y1="198" x2="358" y2="207" stroke="#D45432" stroke-width="2.4"/>
-        <line x1="280" y1="341" x2="280" y2="359" stroke="#D45432" stroke-width="2.4"/>
-        <text x="168" y="200" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
-        <text x="392" y="200" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
-        <text x="280" y="388" fill="#D45432" font-size="28" text-anchor="middle" class="svg-label">a</text>
-
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="equilateral-triangle diagram"><defs><pattern id="H-equilateral-triangle" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(212,84,50,.08)"/><line y2="10" stroke="rgba(212,84,50,.22)" stroke-width="1.6"/></pattern><marker id="r-equilateral-triangle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D45432"/></marker><marker id="g-equilateral-triangle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2B7A57"/></marker><marker id="o-equilateral-triangle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B87B14"/></marker><marker id="k-equilateral-triangle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#181818"/></marker></defs><rect x="219.1" y="12" width="121.8" height="30" rx="6" fill="#ECEAE2" stroke="#D8D5CA" stroke-width="1.5"/><text x="280" y="32" fill="#181818" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">A = √3/4 a<tspan baseline-shift="super" font-size="70%">2</tspan></text><path d="M130 330L430 330L280 70.2Z" stroke="#181818" stroke-width="1.5" fill="url(#H-equilateral-triangle)" stroke-linejoin="round" stroke-linecap="round"/><path d="M280 337L280 323" stroke="#5E5C56" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M361.1 196.6L348.9 203.6" stroke="#5E5C56" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M198.9 196.6L211.1 203.6" stroke="#5E5C56" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="280" y="362" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">a</text><text x="339.4" y="215.1" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">a</text><text x="220.6" y="215.1" fill="#D45432" font-size="18" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">a</text><text x="174" y="318" fill="#B87B14" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">60°</text><text x="386" y="318" fill="#B87B14" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">60°</text><text x="280" y="116.2" fill="#B87B14" font-size="14" font-weight="600" font-family="'Space Grotesk',system-ui,sans-serif" font-style="normal" text-anchor="middle">60°</text><text x="280" y="405" fill="#5E5C56" font-size="13" font-weight="600" font-family="'JetBrains Mono',ui-monospace,monospace" font-style="normal" text-anchor="middle">all sides a and all angles 60°</text></svg>

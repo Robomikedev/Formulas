@@ -54,6 +54,9 @@
   --svg-grid: #D4CFC5;
   --svg-surface: #FFFFFF;
   --svg-well: #EDEAE2;
+  --svg-steel: #ADA89E;
+  --svg-water: #E3EEF2;
+  --svg-water-line: #4C8FB0;
   --svg-neutral-soft: rgba(28, 28, 28, 0.025);
   --svg-hatch-bg: rgba(212, 84, 50, 0.08);
   --svg-hatch-line: rgba(212, 84, 50, 0.22);
@@ -117,6 +120,9 @@ html.dark {
   --svg-grid: #343434;
   --svg-surface: #1F1F1F;
   --svg-well: #272727;
+  --svg-steel: #5C5C5C;
+  --svg-water: rgba(110, 170, 200, 0.16);
+  --svg-water-line: #7DB6D3;
   --svg-neutral-soft: rgba(255, 255, 255, 0.03);
   --svg-hatch-bg: rgba(232, 116, 82, 0.10);
   --svg-hatch-line: rgba(232, 116, 82, 0.24);
@@ -1888,6 +1894,9 @@ body.hide-diagrams #probRightPane {
   --svg-grid: #D4CFC5;
   --svg-surface: #FFFFFF;
   --svg-well: #EDEAE2;
+  --svg-steel: #ADA89E;
+  --svg-water: #E3EEF2;
+  --svg-water-line: #4C8FB0;
   --svg-neutral-soft: rgba(28, 28, 28, 0.025);
   --svg-hatch-bg: rgba(212, 84, 50, 0.08);
   --svg-hatch-line: rgba(212, 84, 50, 0.22);
@@ -1910,6 +1919,9 @@ body.hide-diagrams #probRightPane {
   --svg-grid: #343434;
   --svg-surface: #1F1F1F;
   --svg-well: #272727;
+  --svg-steel: #5C5C5C;
+  --svg-water: rgba(110, 170, 200, 0.16);
+  --svg-water-line: #7DB6D3;
   --svg-neutral-soft: rgba(255, 255, 255, 0.03);
   --svg-hatch-bg: rgba(232, 116, 82, 0.10);
   --svg-hatch-line: rgba(232, 116, 82, 0.24);

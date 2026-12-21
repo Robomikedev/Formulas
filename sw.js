@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v204';
+const CACHE_NAME = 'formulas-v207';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -162,4 +162,56 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
+});
+
+
+// ---- Offline diagrams --------------------------------------------------------
+// Diagrams are not in PRECACHE_ASSETS (about 1,400 SVGs, around 6 MB), so a fresh install
+// would show blank diagrams offline until each one had been viewed online.
+// The page sends { type: 'cache-diagrams' } after load. This reads the diagram manifest and
+// downloads any diagram missing from the cache, a few at a time. The app works during the
+// download, failures are skipped, and diagrams already cached are not downloaded again.
+const DIAGRAM_BATCH = 6;
+let diagramJob = null;
+
+async function cacheAllDiagrams() {
+  const cache = await caches.open(CACHE_NAME);
+  const manifestRes = (await cache.match('./js/core/diagram-manifest.js')) ||
+    (await fetch('./js/core/diagram-manifest.js'));
+  if (!manifestRes || !manifestRes.ok) return { cached: 0, total: 0 };
+  const text = await manifestRes.clone().text();
+  const paths = [...new Set(text.match(/diagrams\/[A-Za-z0-9_./-]+\.svg/g) || [])].map(p => './' + p);
+
+  const missing = [];
+  for (const p of paths) {
+    if (!(await cache.match(p))) missing.push(p);
+  }
+
+  let cached = paths.length - missing.length;
+  for (let i = 0; i < missing.length; i += DIAGRAM_BATCH) {
+    const batch = missing.slice(i, i + DIAGRAM_BATCH);
+    const results = await Promise.allSettled(batch.map(async (p) => {
+      const res = await fetch(p, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${res.status} ${p}`);
+      await cache.put(p, res);
+    }));
+    cached += results.filter(r => r.status === 'fulfilled').length;
+  }
+  return { cached, total: paths.length };
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type !== 'cache-diagrams') return;
+  if (!diagramJob) {
+    diagramJob = cacheAllDiagrams()
+      .catch(() => ({ cached: 0, total: 0 }))
+      .finally(() => { diagramJob = null; });
+  }
+  const job = diagramJob.then((result) => {
+    if (event.source && event.source.postMessage) {
+      event.source.postMessage({ type: 'diagrams-cached', ...result });
+    }
+  });
+  if (event.waitUntil) event.waitUntil(job);
 });

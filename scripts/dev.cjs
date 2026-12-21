@@ -32,6 +32,35 @@ function resolveSafe(relPath) {
   return full;
 }
 
+// Hosts this server answers to. Anything else (e.g. a DNS-rebinding domain) is refused.
+const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
+const ALLOWED_ORIGINS = new Set([...ALLOWED_HOSTS].map(h => `http://${h}`));
+
+// Guards the /__local/* endpoints against requests from other websites:
+// - Host must be this server, which blocks DNS-rebinding attacks.
+// - Origin, when the browser sends one (it always does for cross-site and POST requests),
+//   must be this server, which blocks pages on other sites.
+// - POSTs must be application/json. A cross-site page cannot send that type without a
+//   CORS preflight, and this server never approves preflights.
+function isTrustedLocalRequest(req) {
+  const host = String(req.headers.host || '').toLowerCase();
+  if (!ALLOWED_HOSTS.has(host)) return false;
+
+  const origin = req.headers.origin;
+  if (origin !== undefined && !ALLOWED_ORIGINS.has(String(origin).toLowerCase())) return false;
+
+  if (req.method === 'POST') {
+    if (origin === undefined) return false;
+    const type = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+    if (type !== 'application/json') return false;
+  }
+
+  const site = req.headers['sec-fetch-site'];
+  if (site !== undefined && site !== 'same-origin' && site !== 'none') return false;
+
+  return true;
+}
+
 function sendJson(res, status, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(status, {
@@ -84,6 +113,12 @@ const server = http.createServer(async (req, res) => {
   const pathname = decodeURIComponent(url.pathname);
 
   // Local Studio API (strictly bound to 127.0.0.1)
+  // Binding to 127.0.0.1 alone does not stop other websites open in your browser from
+  // sending requests here, so every /__local/ call must also pass isTrustedLocalRequest().
+  if (pathname.startsWith('/__local/') && !isTrustedLocalRequest(req)) {
+    return sendJson(res, 403, { ok: false, error: 'Forbidden: request did not come from the local studio page' });
+  }
+
   if (pathname === '/__local/ping' && req.method === 'GET') {
     return sendJson(res, 200, { ok: true, dev: true });
   }

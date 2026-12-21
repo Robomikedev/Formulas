@@ -2210,8 +2210,23 @@ if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
     } else {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
+      requestOfflineDiagrams();
     }
   });
+}
+
+// Ask the service worker to download every diagram for offline use (see sw.js).
+// Skipped when the device has Data Saver on, so it does not use up mobile data.
+// It runs on every load but only downloads diagrams missing from the cache.
+function requestOfflineDiagrams() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return;
+  navigator.serviceWorker.ready
+    .then((reg) => {
+      const worker = reg.active || navigator.serviceWorker.controller;
+      if (worker) worker.postMessage({ type: 'cache-diagrams' });
+    })
+    .catch(() => {});
 }
 
 document.addEventListener('visibilitychange', () => {

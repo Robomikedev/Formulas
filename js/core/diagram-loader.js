@@ -29,7 +29,20 @@ window.DiagramLoader = (() => {
     '#cfcac0': 'var(--svg-grid)',
     '#d4cfc5': 'var(--svg-grid)',
     '#edeae2': 'var(--svg-well)',
-    '#f6f4ef': 'var(--svg-well)'
+    '#f6f4ef': 'var(--svg-well)',
+    // Extra palette used by the diagram set: keep fills theme-aware in dark mode
+    '#eceae2': 'var(--svg-well)',
+    '#e2ded5': 'var(--svg-grid)',
+    '#d8d5ca': 'var(--svg-grid)',
+    '#fffdf8': 'var(--svg-surface)',
+    '#dcebe3': 'var(--svg-sage-soft)',
+    '#8a867c': 'var(--svg-steel)',
+    '#ada89e': 'var(--svg-steel)',
+    '#e3eef2': 'var(--svg-water)',
+    '#4c8fb0': 'var(--svg-water-line)',
+    '#f4c7a8': 'var(--svg-accent-soft)',
+    '#f6dfa0': 'var(--svg-ochre-soft)',
+    '#f6e6c4': 'var(--svg-ochre-soft)'
   };
 
   function mapColorToken(rawVal) {
@@ -55,6 +68,7 @@ window.DiagramLoader = (() => {
       if (rgb === '43,122,87') return 'var(--svg-sage-soft)';
       if (rgb === '184,123,20') return 'var(--svg-ochre-soft)';
       if (rgb === '28,28,28') return 'var(--svg-neutral-soft)';
+      if (rgb === '76,143,176') return 'var(--svg-water)';
     }
 
     const rgbOnly = low.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/);
