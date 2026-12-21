@@ -35,7 +35,7 @@ D['econ-simple-future'] = (growth('sfut'), 'principal plus straight-line interes
 D['econ-compound-future'] = (growth('cmp'), 'interest on interest: growth by (1 + i) each period')
 D['econ-compound-present'] = (growth('cpres'), 'present worth: discount F back n periods')
 D['econ-continuous-future'] = (growth('cont'), 'compounding every instant: F = P e^{in}')
-D['econ-continuous-eff'] = (growth('cont') + sm(300, 110, 'one year continuous = eⁱ − 1 effective', M), 'effective yearly rate under continuous compounding')
+D['econ-continuous-eff'] = (growth('cont') + sm(110, 110, 'one year continuous = eⁱ − 1 effective', M, 'start'), 'effective yearly rate under continuous compounding')
 D['econ-decreasing-value'] = (growth('dec'), 'value that shrinks by a fixed percentage each period')
 def eff_rate():
     s = ln(80, 200, 480, 200, K, 2)
@@ -63,16 +63,19 @@ def breakeven():
 D['econ-breakeven'] = (breakeven(), 'income line meets total-cost line')
 
 # ============================ ANNUITIES ============================
-A6 = {k: (48, 'A') for k in range(1, 7)}
-D['econ-ord-annuity-f'] = (cf(6, ups={6: (120, 'F')}, downs=A6), 'payments at period ends; F at the last payment')
-D['econ-ord-annuity-p'] = (cf(6, ups={0: (120, 'P')}, downs=A6), 'P one period before the first payment')
-D['econ-annuity-due-f'] = (cf(6, ups={6: (120, 'F')}, downs={k: (48, 'A') for k in range(0, 6)}), 'due: payments at period starts; F one period after the last')
-D['econ-annuity-due-p'] = (cf(6, ups={0: (120, 'P')}, downs={k: (48, 'A') for k in range(0, 6)}), 'due: first payment is right now')
+A6 = {k: (48, 'R') for k in range(1, 7)}
+def nbr(k0, k1, n_=6, txt='n payments, rate i'):
+    a, b = xs(n_, k0) - 10, xs(n_, k1) + 10
+    return p(f'M{fmt(a)} 316V326H{fmt(b)}V316', O, w=1.5) + sm((a + b)/2, 348, txt, O)
+D['econ-ord-annuity-f'] = (cf(6, ups={6: (120, 'F')}, downs=A6) + nbr(1, 6), 'payments at period ends; F at the last payment')
+D['econ-ord-annuity-p'] = (cf(6, ups={0: (120, 'P')}, downs=A6) + nbr(1, 6), 'P one period before the first payment')
+D['econ-annuity-due-f'] = (cf(6, ups={6: (120, 'F')}, downs={k: (48, 'R') for k in range(0, 6)}) + nbr(0, 5, txt='n payments, rate i'), 'due: payments at period starts; F one period after the last')
+D['econ-annuity-due-p'] = (cf(6, ups={0: (120, 'P')}, downs={k: (48, 'R') for k in range(0, 6)}) + nbr(0, 5, txt='n payments, rate i'), 'due: first payment is right now')
 D['econ-deferred-annuity'] = (cf(8, ups={0: (120, 'P')}, downs={k: (48, 'A') for k in range(4, 9)}) + p(f'M{xs(8,0)} 296V310H{xs(8,3)}V296', O, w=1.5) + lb((xs(8,0)+xs(8,3))/2, 334, 'k idle periods', O), 'payments start late: shift back k more periods')
-D['econ-perpetuity'] = (cf(6, ups={0: (120, 'P')}, downs={k: (48, 'A') for k in range(1, 7)}, labels=['0', '1', '2', '3', '4', '…', '∞']) + sm(420, 120, 'payments never stop', M), 'endless payments: P = A/i')
+D['econ-perpetuity'] = (cf(6, ups={0: (120, 'P')}, downs={k: (48, 'R') for k in range(1, 7)}, labels=['0', '1', '2', '3', '4', '…', '∞']) + sm(420, 120, 'payments never stop', M) + nbr(1, 6, txt='rate i, forever'), 'endless payments: P = R/i')
 D['econ-uniform-gradient'] = (cf(6, ups={0: (140, 'P')}, downs={k: (22 + 18*(k-1), 'A' if k == 1 else ('A+G' if k == 2 else '')) for k in range(1, 7)}) + sm(420, 110, 'each payment grows by G', M), 'payments that grow by a fixed amount G')
-D['econ-cont-annuity-f'] = (cf(6, ups={6: (120, 'F')}, downs=A6) + sm(280, 110, 'money compounds continuously (e^{in})', M), 'end-of-period payments, continuous compounding')
-D['econ-cont-annuity-p'] = (cf(6, ups={0: (120, 'P')}, downs=A6) + sm(280, 110, 'money compounds continuously (e^{in})', M), 'present worth of A with continuous compounding')
+D['econ-cont-annuity-f'] = (cf(6, ups={6: (120, 'F')}, downs=A6) + sm(280, 110, 'money compounds continuously (e^{in})', M) + nbr(1, 6, txt='n payments, rate i'), 'end-of-period payments, continuous compounding')
+D['econ-cont-annuity-p'] = (cf(6, ups={0: (120, 'P')}, downs=A6) + sm(280, 110, 'money compounds continuously (e^{in})', M) + nbr(1, 6, txt='n payments, rate i'), 'present worth of R with continuous compounding')
 
 # =========================== DEPRECIATION ===========================
 def bv(kind):
@@ -136,6 +139,6 @@ def payback():
     s = ar(90, 220, 510, 220, K, w=1.4) + ar(100, 340, 100, 70, K, w=1.4) + t(505, 244, 'year', K, 16, a='end')
     pts = [(X(y), Y(-90 + 30*y)) for y in range(7)]
     s += pl(pts, R, 3.5) + ''.join(dot(*p_, R, 4) for p_ in pts) + dot(X(3), 220, K, 6) + lb(X(3), 248, 'n_{pb}', K)
-    s += t(92, 82, 'cumulative cash', K, 15, a='start') + lb(X(0)+10, Y(-90)+6, '−FC', R, 'start') + sm(X(5), Y(60)-14, 'slope = net annual inflow', M)
+    s += t(110, 82, 'cumulative cash', K, 15, a='start') + lb(X(0)+10, Y(-90)+6, '−FC', R, 'start') + sm(X(3.6), Y(60)-6, 'slope = net annual inflow', M, 'end')
     return s
 D['econ-payback'] = (payback(), 'years until cumulative cash returns to zero')

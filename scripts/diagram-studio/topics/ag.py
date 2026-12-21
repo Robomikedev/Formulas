@@ -1,7 +1,6 @@
-import os
 from lib import *
 import importlib.util
-_spec = importlib.util.spec_from_file_location('calc', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calc.py'); _c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+_spec = importlib.util.spec_from_file_location('calc', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calc.py')); _c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
 Plot = _c.Plot
 D = {}
 EQ = {
@@ -37,8 +36,8 @@ def dist3d():
     A = (170, 230); B = (400, 120)
     box = [(170, 230), (300, 230), (400, 200), (270, 200)]
     s += poly([(170, 300), (300, 300), (400, 260), (270, 260)], 'rgba(43,122,87,.08)', M, 1) + dash('M170 300V230M300 300V230M400 260V120M270 260V200', M)
-    s += ln(*A, *B, R, 3) + dot(*A, K, 6) + dot(*B, K, 6) + lb(A[0]-10, A[1]-10, 'P_1', K, 'end') + lb(B[0]+10, B[1]-6, 'P_2', K, 'start') + lb(290, 160, 'd', R)
-    s += sm(420, 330, 'box diagonal: Δx² + Δy² + Δz²', M)
+    s += ln(*A, *B, R, 3) + dot(*A, K, 6) + dot(*B, K, 6) + lb(A[0]-10, A[1]-26, 'P_1', K, 'end') + sm(A[0]-10, A[1]-8, '(x_1, y_1, z_1)', K, 'end') + lb(B[0]+10, B[1]-22, 'P_2', K, 'start') + sm(B[0]+10, B[1]-4, '(x_2, y_2, z_2)', K, 'start') + lb(290, 160, 'd', R)
+    s += sm(470, 330, 'box sides: x₂ − x₁, y₂ − y₁, z₂ − z₁', M, 'end')
     return s
 D['ag-dist-3d'] = (dist3d(), 'space diagonal of the box between the points')
 def dircos():

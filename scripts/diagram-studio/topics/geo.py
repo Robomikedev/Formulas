@@ -80,7 +80,7 @@ pent = reg(5)
 D['polygon-angles'] = (poly(pent, H) + adim(*pent[2], 40, -72+0, 0, '', O).replace('', '') if False else poly(pent, H) + adim(pent[2][0], pent[2][1], 36, -72, 0, 'θ', O, 56) + adim(pent[1][0], pent[1][1], 36, 108-180+180, 216-0, '', O) if False else
     poly(pent, H) + adim(pent[2][0], pent[2][1], 34, -72, 0, 'θ', O, 54) + sm(250, 222, 'n = 5 sides', K) + sm(400, 120, 'all angles equal', M, 'start'), 'interior angle of a regular n-gon')
 hexa = reg(6, 250, 215, 135, -90)
-D['polygon-diagonals'] = (poly(hexa, WELL) + ''.join(ln(*hexa[i], *hexa[j], R, 1.6) for i in range(6) for j in range(i+2, 6) if not (i == 0 and j == 5)) + ''.join(dot(*v, K, 4) for v in hexa) + sm(450, 130, 'hexagon:', M, 'start') + lb(450, 156, '9 diagonals', R, 'start'), 'each vertex joins n − 3 others; halve the double count')
+D['polygon-diagonals'] = (poly(hexa, WELL) + ''.join(ln(*hexa[i], *hexa[j], R, 1.6) for i in range(6) for j in range(i+2, 6) if not (i == 0 and j == 5)) + ''.join(dot(*v, K, 4) for v in hexa) + sm(450, 130, 'hexagon: n = 6', M, 'start') + lb(450, 156, 'D = 9', R, 'start'), 'each vertex joins n − 3 others; halve the double count')
 D['regular-polygon'] = (poly(hexa, H) + dot(250, 215, K, 3.5) + ln(250, 215, *mid(hexa[1], hexa[2]), G, 2.5) + right_mark(*mid(hexa[1], hexa[2]), -1, -1, 0) + lb(305, 238, 'a', G) + sm(305, 258, 'apothem', G) + leader(440, 110, *mid(hexa[0], hexa[1]), 'perimeter P', 'start', R), 'half the perimeter times the apothem')
 
 # ============================= TRIANGLES =============================

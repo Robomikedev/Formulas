@@ -207,7 +207,7 @@ def sphere(kind):
 D['md-pv-sph-stress'] = (sphere('stress'), 'sphere: half the hoop stress of a cylinder')
 D['md-pv-sph-dd'] = (sphere('dd'), 'diameter grows a little under internal pressure')
 D['md-pv-sph-dv'] = (sphere('dv'), 'volume grows with the strain in both directions')
-D['md-pv-class'] = (ci(200, 205, 118, H) + ci(200, 205, 106, BLUE) + vdim(340, 87, 99, 't', R) + dim(94, 306, 346, 'D_i', G, off=24) + dash('M94 205V337M306 205V337', M)
+D['md-pv-class'] = (ci(200, 205, 118, H) + ci(200, 205, 106, BLUE) + vdim(222, 87, 99, 't', R, -1) + dim(94, 306, 346, 'D_i', G, off=24) + dash('M94 205V337M306 205V337', M)
                     + lb(450, 190, 'thin wall', G) + sm(450, 212, 't/D_i ≤ 0.1', G) + lb(450, 270, 'thick wall', R) + sm(450, 292, 't/D_i > 0.1 → Lamé', R), 'thin-wall formulas hold only when t is small vs D_i')
 
 # ============================ RIVETED JOINTS ============================
@@ -261,7 +261,7 @@ def width_view():
     return s
 
 D['md-riv-tear-p'] = (pitch_view(('tear',)), 'net plate area left between holes, per pitch')
-D['md-riv-tear-w'] = (width_view() + sm(280, 395, '', M), 'tearing along the row: w minus all holes')
+D['md-riv-tear-w'] = (width_view(), 'tearing along the row: w minus all holes')
 D['md-riv-solid'] = (pitch_view(('solid',)), 'unholed plate strength over one pitch length')
 D['md-riv-eff-geom'] = (pitch_view(('tear',)), 'ligament efficiency: metal left ÷ pitch')
 D['md-riv-shear-1'] = (lap_section(('shear', 't')), 'lap joint: each rivet shears across one plane')
@@ -381,23 +381,19 @@ D['md-sm-eff'] = (sankey('eff'), 'efficiency = useful share = AMA/IMA')
 
 # ============================== WELDED JOINTS ==============================
 def butt(double=False):
-    s = ''
+    WD = 'rgba(212,84,50,.55)'
     if not double:
-        s += poly([(60, 200), (262, 200), (262, 250), (280, 250), (280, 250), (60, 250)], H)
-        s += poly([(500, 200), (298, 200), (298, 250), (280, 250), (500, 250)], SAGE)
-        s += poly([(262, 196), (298, 196), (282, 250), (278, 250)], 'rgba(212,84,50,.55)', K, 1.2)
-        s = (rc(60, 200, 200, 50, H) + rc(300, 200, 200, 50, SAGE) +
-             poly([(240, 200), (320, 200), (300, 250), (260, 250)], 'rgba(212,84,50,.55)', K, 1.2) +
-             p('M240 200Q280 186 320 200', K, 'rgba(212,84,50,.55)', 1.2))
-        s += vdim(530, 200, 250, 't', G) + sm(280, 170, 'single-V groove, full penetration', M)
+        s = (rc(70, 200, 190, 50, H) + rc(300, 200, 160, 50, SAGE) +
+             poly([(240, 200), (320, 200), (300, 250), (260, 250)], WD, K, 1.2) +
+             p('M240 200Q280 186 320 200', K, WD, 1.2))
+        s += vdim(372, 200, 250, 't', G) + sm(270, 166, 'single-V groove, full penetration', M)
     else:
-        s = (rc(60, 190, 200, 70, H) + rc(300, 190, 200, 70, SAGE) +
-             poly([(240, 190), (320, 190), (284, 225), (276, 225)], 'rgba(212,84,50,.55)', K, 1.2) +
-             poly([(240, 260), (320, 260), (284, 225), (276, 225)], 'rgba(212,84,50,.55)', K, 1.2))
-        s += vdim(512, 190, 225, 't_1', G) + vdim(512, 225, 260, 't_2', G) + sm(280, 160, 'double-V groove (X)', M)
-    s += ar(58, 225, 20, 225, R, w=3) + ar(502, 225, 545, 225, R, w=3) if False else ar(58, 225 if double else 225, 18, 225, R, w=3) + ar(502, 225, 545, 225, R, w=3)
-    s += lb(30, 212, 'F', R) + lb(530, 212, 'F', R) if False else ''
-    s += lb(280, 310, 'weld length L into the page', K) + sm(280, 334, 'area = throat × L', M)
+        s = (rc(70, 190, 190, 70, H) + rc(300, 190, 160, 70, SAGE) +
+             poly([(240, 190), (320, 190), (284, 225), (276, 225)], WD, K, 1.2) +
+             poly([(240, 260), (320, 260), (284, 225), (276, 225)], WD, K, 1.2))
+        s += vdim(372, 190, 225, 't_1', G) + vdim(372, 225, 260, 't_2', G) + sm(270, 156, 'double-V groove (X)', M)
+    s += ar(68, 225, 24, 225, R, w=3) + lb(40, 212, 'F', R) + ar(462, 225, 516, 225, R, w=3) + lb(500, 212, 'F', R)
+    s += lb(270, 310, 'weld length L into the page', K) + sm(270, 334, 'area = throat × L', M)
     return s
 D['md-wld-butt-1'] = (butt(), 'single-V butt weld: throat = plate thickness t')
 D['md-wld-butt-2'] = (butt(True), 'double-V: both penetrations carry load')

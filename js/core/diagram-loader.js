@@ -221,8 +221,65 @@ window.DiagramLoader = (() => {
     fetchRaw(id, false);
   }
 
+  // ---- Condition variants (formulas with ± / ∓ cases) ----
+  // DiagramManifest.variants maps a formula id to [{ key, label }]; the files for each case
+  // are registered as "<id>--<key>". The first case is the default (and is also saved as <id>.svg).
+  const selectedVariant = new Map();
+
+  function getVariants(id) {
+    const v = window.DiagramManifest && window.DiagramManifest.variants;
+    const list = v && id ? v[id] : null;
+    return Array.isArray(list) && list.length > 1 ? list : null;
+  }
+
+  function attachVariantBar(containerEl, id, vars, activeKey, opts) {
+    containerEl.classList.add('has-variants');
+    const bar = document.createElement('div');
+    bar.className = 'diagram-variants';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Show the diagram for each case');
+    const stop = (ev) => ev.stopPropagation();
+    ['pointerdown', 'mousedown', 'touchstart', 'dblclick'].forEach((t) => bar.addEventListener(t, stop, { passive: true }));
+    vars.forEach((v) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diagram-variant-btn' + (v.key === activeKey ? ' is-active' : '');
+      b.textContent = v.label;
+      b.setAttribute('aria-pressed', v.key === activeKey ? 'true' : 'false');
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (v.key === activeKey) return;
+        selectedVariant.set(id, v.key);
+        renderInto(containerEl, id, opts);
+      });
+      bar.appendChild(b);
+    });
+    containerEl.appendChild(bar);
+  }
+
   function renderInto(containerEl, id, opts = {}) {
     if (!containerEl || !id) return;
+    if (!opts._variantOf) {
+      containerEl.classList.remove('has-variants');
+      const vars = getVariants(id);
+      if (vars) {
+        const key = vars.some(v => v.key === selectedVariant.get(id)) ? selectedVariant.get(id) : vars[0].key;
+        const vid = `${id}--${key}`;
+        if (hasExternal(vid)) {
+          const showBar = opts.variantBar !== undefined ? !!opts.variantBar : opts.scope !== 'qs';
+          const userOnRendered = typeof opts.onRendered === 'function' ? opts.onRendered : null;
+          const userFallback = typeof opts.fallbackFn === 'function' ? opts.fallbackFn : null;
+          return renderInto(containerEl, vid, Object.assign({}, opts, {
+            _variantOf: id,
+            fallbackFn: userFallback ? () => userFallback(id) : null,
+            onRendered: (el, kind) => {
+              if (showBar) attachVariantBar(el, id, vars, key, opts);
+              if (userOnRendered) userOnRendered(el, kind);
+            }
+          }));
+        }
+      }
+    }
     const token = String(++reqSeq);
     containerEl.dataset.diagramReq = token;
     const scope = `${opts.scope || 'main'}-${token}`;
@@ -277,6 +334,7 @@ window.DiagramLoader = (() => {
     prefetch,
     themeifySvg,
     renderInto,
+    getVariants,
     isLocalhost: () => IS_LOCALHOST,
     isFileProtocol: () => IS_FILE
   };

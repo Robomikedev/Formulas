@@ -22,8 +22,8 @@ def chain_drive(hl=(), r1=46, r2=82, c1=(150, 215), c2=(400, 215)):
     s += sprocket(x1, y1, r1-10, 14, H if 'T1' in hl else WELL).replace('stroke-width="1.5"', 'stroke-width="0"') if False else ''
     s += ci(x1, y1, r1*0.32, WELL) + ci(x1, y1, 6, W) + ci(x2, y2, r2*0.32, WELL) + ci(x2, y2, 8, W)
     if 'C' in hl: s += dim(x1, x2, 340, 'C', G) + dash(f'M{x1} {y1}V331M{x2} {y2}V331', M)
-    if 'T1' in hl: s += lb(x1, y1+r1+40, 'T_1, N_1', R)
-    if 'T2' in hl: s += lb(x2, y2+r2+30, 'T_2, N_2', G)
+    if 'T1' in hl: s += lb(x1, y1+r1+50, 'T_1, N_1', R)
+    if 'T2' in hl: s += lb(x2, y2+r2+38, 'T_2, N_2', G)
     if 'v' in hl: s += ar(200, t1[1]-26, 320, t1[1]-26-0.25*(-120)*0, R, w=3) + lb(260, t1[1]-38, 'v', R)
     return s
 def links_close(hl=()):
@@ -49,7 +49,7 @@ D['md-chn-dia'] = (sprocket(280, 215, 120, 18) + ci(280, 215, 120, 'none', M, 1)
                    + ln(280, 215, 280+120*math.cos(math.radians(-80)), 215+120*math.sin(math.radians(-80)), G, 2.5) + ln(280, 215, 280+120*math.cos(math.radians(-60)), 215+120*math.sin(math.radians(-60)), G, 2.5)
                    + ln(280+120*math.cos(math.radians(-80)), 215+120*math.sin(math.radians(-80)), 280+120*math.cos(math.radians(-60)), 215+120*math.sin(math.radians(-60)), R, 3)
                    + lb(330, 80, 'p (chord)', R, 'start') + dim(160, 400, 372, 'D (pitch circle)', G, off=-10) + adim(280, 215, 46, -80, -60, '', O), None)
-D['md-chn-theta'] = (sprocket(280, 215, 120, 18) + ci(280, 215, 34, WELL) + ci(280, 215, 12, W) + ln(280, 215, 280+130*math.cos(math.radians(-90)), 215+130*math.sin(math.radians(-90)), O, 2) + ln(280, 215, 280+130*math.cos(math.radians(-70)), 215+130*math.sin(math.radians(-70)), O, 2) + adim(280, 215, 70, -90, -70, 'θ', O, 92) + sm(470, 330, 'T teeth round the circle', M, 'end'), None)
+D['md-chn-theta'] = (sprocket(280, 215, 120, 18) + ci(280, 215, 34, WELL) + ci(280, 215, 12, W) + ln(280, 215, 280+130*math.cos(math.radians(-90)), 215+130*math.sin(math.radians(-90)), O, 2) + ln(280, 215, 280+130*math.cos(math.radians(-70)), 215+130*math.sin(math.radians(-70)), O, 2) + adim(280, 215, 70, -90, -70, 'θ', O, 92) + sm(470, 352, 'T teeth round the circle', M, 'end'), None)
 D['md-chn-tmin'] = (sprocket(280, 215, 80, 12) + ci(280, 215, 42, WELL) + ci(280, 215, 26, W) + dim(254, 306, 330, 'bore d', G) + sm(440, 120, 'hub must fit the bore', M), None)
 D['md-chn-vr'] = (chain_drive(('T1', 'T2')), None)
 D['md-chn-vel'] = (chain_drive(('T1', 'v')), None)
@@ -154,4 +154,6 @@ D['md-blt-bt'] = (belt_section('flat'), None)
 for k_ in ['md-blt-v-ratio', 'md-blt-v-diff', 'md-blt-v-hp', 'md-blt-v-adj', 'md-blt-v-dhp', 'md-blt-v-lp']:
     D[k_] = (belt_section('v'), None)
 D['md-blt-v-num'] = (vbelts(), None)
-D['md-blt-v-ratio'] = (belt_section('v') + p('M200 330L280 120', M, w=1, x='stroke-dasharray="4 4"') if False else belt_section('v') + lb(470, 240, 'groove β', O, 'start').replace('x="470"', 'x="432"'), None)
+D['md-blt-v-ratio'] = (belt_section('v') + lb(470, 240, 'groove β', O, 'start').replace('x="470"', 'x="432"'), None)
+D['md-blt-v-diff'] = (flat_drive(('F', 'th')) + sm(280, 92, 'V-belt: x = e^{fθ/sin β};  F_c = centrifugal tension', M), None)
+D['md-blt-v-lp'] = (flat_drive(('D1', 'D2', 'C')) + sm(280, 92, 'L_p = length along the pitch line = nominal L_n + x', M), None)

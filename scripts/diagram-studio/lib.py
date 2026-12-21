@@ -93,11 +93,16 @@ def adim(cx, cy, r, a1, a2, s, c=O, lr=None):
     am = math.radians((a1+a2)/2); lr = lr or r + 18
     return p(f'M{fmt(x1)} {fmt(y1)}A{r} {r} 0 {large} {sweep} {fmt(x2)} {fmt(y2)}', c, w=2) + t(cx+lr*math.cos(am), cy+lr*math.sin(am)+6, s, c)
 
-def leader(x, y, tx, ty, s, a='start', c=M):
-    """Note label at (x,y) with a thin leader line to (tx,ty)."""
-    sx = x - 4 if a == 'start' else x + 4 if a == 'end' else x
-    sy = y - 5
-    return p(f'M{fmt(tx)} {fmt(ty)}L{fmt(sx)} {fmt(sy)}', M, w=1) + ci(tx, ty, 2.2, M, M, 1) + sm(x, y, s, c, a)
+def leader(x, y, tx, ty, s, a='start', c=M, z=14):
+    """Note at (x, y) with a thin leader to (tx, ty); the line meets the end of the text nearest the target."""
+    plain = re.sub(r'[_^]\{([^}]*)\}|[_^](.)', lambda m: m[1] or m[2], s)
+    w = len(plain)*z*0.56
+    x0 = x if a == 'start' else x - w if a == 'end' else x - w/2
+    x1 = x0 + w
+    if tx < x0 - 2: sx, sy = x0 - 4, y - z*0.35
+    elif tx > x1 + 2: sx, sy = x1 + 4, y - z*0.35
+    else: sx, sy = min(max(tx, x0), x1), (y + 5 if ty > y else y - z - 2)
+    return p(f'M{fmt(tx)} {fmt(ty)}L{fmt(sx)} {fmt(sy)}', M, w=1) + ci(tx, ty, 2.2, M, M, 1) + sm(x, y, s, c, a, z)
 
 def dot(x, y, c=R, r=5): return ci(x, y, r, c, c, 1)
 def g(body, tr): return f'<g transform="{tr}">{body}</g>'

@@ -24,7 +24,7 @@ def area_model(parts, cols, x0=120, y0=100, S=250, labels=None):
     return s, xs
 def perf_sq():
     s, xs = area_model([0.62, 0.38], lambda i, j: H if i == j == 0 else (SAGE if i == j else SAND), labels=[['x²', 'xy'], ['xy', 'y²']])
-    s += dim(xs[0], xs[1], 82, 'x', R, off=-12) + dim(xs[1], xs[2], 82, 'y', G, off=-12) + sm(430, 220, '+2xy from the', M, 'start') + sm(430, 240, 'two strips', M, 'start')
+    s += dim(xs[0], xs[1], 82, 'x', R, off=-12) + dim(xs[1], xs[2], 82, 'y', G, off=-12) + sm(392, 220, '+2xy from the', M, 'start') + sm(392, 240, 'two strips', M, 'start')
     return s
 D['alg-perfect-square'] = (perf_sq(), 'square of side x + y: x² + two xy strips + y²')
 def tri_sq():
@@ -35,7 +35,7 @@ D['alg-trinomial-square'] = (tri_sq(), 'diagonal squares plus each cross product
 def diff_sq():
     s = rc(70, 100, 190, 190, H) + rc(190, 220, 70, 70, W, M, 0) + p('M190 220h70v70h-70z', M, 'none', 1, 'stroke-dasharray="4 4"')
     s += dim(70, 260, 82, 'x', R, off=-12) + vdim(276, 220, 290, 'y', G) + lb(130, 170, 'x² − y²')
-    s += ar(285, 200, 320, 200, K, w=2)
+    s += ar(286, 200, 314, 200, K, w=2)
     s += rc(320, 150, 160, 100, H) + rc(320+100, 150, 60, 100, 'none', M, 0)
     s += dim(320, 480, 132, 'x + y', R, off=-12) + vdim(492, 150, 250, 'x − y', G)
     s += sm(390, 300, 'cut the L-shape and slide', M)
@@ -54,9 +54,12 @@ def bin_cube():
     return s
 D['alg-binomial-cube'] = (bin_cube(), 'a cube of side x + y splits into 8 blocks')
 def cubes_diff():
-    s = iso_cube(120, 160, 190) + iso_cube(120+190-80, 160, 80, W, W, W).replace(f'stroke="{K}"', f'stroke="{R}"')
-    s += dim(120, 310, 380, 'x', K, off=-12) + lb(275, 150, 'y³ removed', R) + sm(470, 300, 'x³ − y³ =', M, 'start') + sm(470, 322, '(x−y)(x²+xy+y²)', M, 'start')
-    return s.replace('x="470"', 'x="380"')
+    a, b = 180, 76
+    s = iso_cube(110, 150, a)
+    s += iso_cube(110 + a - b, 150, b, W, W, W).replace(f'stroke="{K}"', f'stroke="{R}"')
+    s += leader(430, 110, 110 + a - b/2, 150 + b/2, 'y³ removed', 'start', R)
+    s += dim(110, 110 + a, 356, 'x', K, off=24) + vdim(110 + a - b - 16, 150, 150 + b, 'y', R, -1)
+    return s
 D['alg-factoring-cubes'] = (cubes_diff(), 'a cube with a corner cube removed factors into two parts')
 def pascal(nrow=5, hl_r=None):
     s = ''
@@ -115,7 +118,7 @@ def parab(kind):
     if kind == 'disc':
         s += curve(lambda x: 0.5*x*x - 3.5, -3.6, 3.6, X, Y, 80, R, 3) + curve(lambda x: 0.5*(x-0)**2, -2.9, 2.9, X, Y, 80, O, 3) + curve(lambda x: 0.5*x*x + 1.6, -2.2, 2.2, X, Y, 80, G, 3)
         s += lb(X(-2.4), Y(4.0), 'Δ < 0', G, 'end') + lb(X(3.0), Y(4.2)+6, 'Δ = 0', O, 'start') + lb(X(3.7), Y(2.4)+30, 'Δ > 0', R, 'start')
-        s += sm(400, 352, 'two / one / no real roots', M)
+        s += sm(470, 352, 'two / one / no real roots', M, 'end')
         return s
     f = lambda x: 0.45*(x+0.6)**2 - 2.6
     r1, r2 = -0.6-math.sqrt(2.6/0.45), -0.6+math.sqrt(2.6/0.45)
@@ -246,7 +249,7 @@ def sigfig():
     for i, ch in enumerate(num):
         sig = i >= 4
         s += t(xs + i*36, 150, ch, G if sig else M, 40, MONO)
-    s += dim(274, 418, 186, '4 significant figures', G) + sm(190, 100, 'leading zeros: placeholders', M)
+    s += dim(262, 394, 186, '4 significant figures', G) + sm(166, 100, 'leading zeros: placeholders', M)
     s += lb(280, 300, '= 4.050 × 10^{−3}', K, z=30) + sm(280, 334, 'trailing 0 after the decimal point counts', M)
     return s
 D['alg-sig-figs'] = (sigfig(), 'scientific notation shows exactly which digits are significant')
@@ -382,7 +385,7 @@ D['stat-perm'] = (dots_choose('perm'), 'number of ordered arrangements of r out 
 def alike():
     letters = 'BALLOON'
     s = ''.join(rc(70 + i*60, 150, 50, 60, SAND if ch == 'L' else (SAGE if ch == 'O' else W), K, 6) + lb(95 + i*60, 190, ch) for i, ch in enumerate(letters))
-    s += sm(280, 250, 'L twice and O twice: swapping them changes nothing', M) + lb(280, 300, '7! / (2! 2!)', K)
+    s += sm(280, 250, 'n = 7 letters;  s = 2 (L),  t = 2 (O)', M) + sm(280, 272, 'swapping identical letters changes nothing', M) + lb(280, 318, '7! / (2! 2!) = 1260', K)
     return s
 D['stat-perm-alike'] = (alike(), 'divide out the swaps of identical objects')
 def round_table():
@@ -425,6 +428,7 @@ def dotplot(kind):
         cnt[v] = cnt.get(v, 0) + 1
         s += ci(X(v), 260 - cnt[v]*26, 11, H)
     mu = sum(data)/len(data)
+    s += sm(280, 100, 'n = 10 values x_i', M)
     if kind == 'mean': s += poly([(X(mu), 262), (X(mu)-16, 292), (X(mu)+16, 292)], 'rgba(212,84,50,.6)', K) + lb(X(mu), 320, 'x̄ = 4.9  balance point', R)
     if kind in ('sd', 'sds', 'var'):
         s += dash(f'M{X(mu)} 120V262', R) + lb(X(mu), 112, 'x̄', R)

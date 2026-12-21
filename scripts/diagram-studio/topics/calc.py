@@ -130,9 +130,9 @@ def tan_normal(kind):
 D['dc-tangent-line'] = (tan_normal('t'), 'line through (h, k) with the curve\'s slope there')
 D['dc-normal-line'] = (tan_normal('n'), 'perpendicular to the tangent at the same point')
 def curvature(kind):
-    fn = lambda x: 0.12*(x-2.5)**2 + 0.6
+    fn = lambda x: 0.2*(x-2.5)**2 + 0.5
     P_ = Plot(-0.5, 6, -0.3, 5)
-    x0 = 2.5; Rr = 1/0.24
+    x0 = 2.5; Rr = 1/0.4
     s = P_.axes() + P_.f(fn, -0.3, 5.8, R, 3.5)
     cx, cy = P_.X(x0), P_.Y(fn(x0)+Rr)
     rpx = P_.Y(fn(x0)) - cy
@@ -290,10 +290,8 @@ def slope_field(kind):
             s += ln(P_.X(x-L*math.cos(a)), P_.Y(y-L*math.sin(a)), P_.X(x+L*math.cos(a)), P_.Y(y+L*math.sin(a)), M, 1.3)
     if kind == 'homog':
         for k in (0.5, -1.2): s += P_.f(lambda x, k=k: k*x, -2.8, 2.8, R, 3)
-        s += sm(400, 110, 'slope depends only on y/x', M)
     else:
         s += ci(P_.X(0), P_.Y(0), P_.X(1.6)-P_.X(0), 'none', R, 3)
-        s += sm(400, 110, 'separate: y dy = −x dx', M)
     return s
 D['de-homog'] = (slope_field('homog'), 'same slope along each ray: substitute v = y/x')
 D['de-separable'] = (slope_field('sep'), 'put all x on one side, all y on the other, integrate')

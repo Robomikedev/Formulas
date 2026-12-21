@@ -1,0 +1,292 @@
+{
+ "ag-parabola-horiz": [
+  {
+   "key": "right",
+   "label": "+ opens right"
+  },
+  {
+   "key": "left",
+   "label": "− opens left"
+  }
+ ],
+ "ag-parabola-vert": [
+  {
+   "key": "up",
+   "label": "+ opens up"
+  },
+  {
+   "key": "down",
+   "label": "− opens down"
+  }
+ ],
+ "ag-polar-circle-cos": [
+  {
+   "key": "plus",
+   "label": "r = +2a cos θ"
+  },
+  {
+   "key": "minus",
+   "label": "r = −2a cos θ"
+  }
+ ],
+ "ag-polar-circle-sin": [
+  {
+   "key": "plus",
+   "label": "r = +2a sin θ"
+  },
+  {
+   "key": "minus",
+   "label": "r = −2a sin θ"
+  }
+ ],
+ "alg-binomial-cube": [
+  {
+   "key": "plus",
+   "label": "(x + y)³"
+  },
+  {
+   "key": "minus",
+   "label": "(x − y)³"
+  }
+ ],
+ "alg-clock": [
+  {
+   "key": "ahead",
+   "label": "+ minute hand ahead"
+  },
+  {
+   "key": "behind",
+   "label": "− minute hand behind"
+  }
+ ],
+ "alg-factoring-cubes": [
+  {
+   "key": "sum",
+   "label": "x³ + y³"
+  },
+  {
+   "key": "diff",
+   "label": "x³ − y³"
+  }
+ ],
+ "alg-mixture": [
+  {
+   "key": "add",
+   "label": "+ adding"
+  },
+  {
+   "key": "remove",
+   "label": "− removing"
+  }
+ ],
+ "alg-perfect-square": [
+  {
+   "key": "plus",
+   "label": "(x + y)²"
+  },
+  {
+   "key": "minus",
+   "label": "(x − y)²"
+  }
+ ],
+ "econ-uniform-gradient": [
+  {
+   "key": "inc",
+   "label": "+ increasing"
+  },
+  {
+   "key": "dec",
+   "label": "− decreasing"
+  }
+ ],
+ "md-blt-open-ang": [
+  {
+   "key": "large",
+   "label": "+ large pulley"
+  },
+  {
+   "key": "small",
+   "label": "− small pulley"
+  }
+ ],
+ "md-mech-proj-y": [
+  {
+   "key": "above",
+   "label": "+ y above launch"
+  },
+  {
+   "key": "below",
+   "label": "− y below launch"
+  }
+ ],
+ "md-mech-rect-s": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "md-mech-rect-v": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "md-mech-rect-v2": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "md-msp-grnd-lc": [
+  {
+   "key": "external",
+   "label": "+ external"
+  },
+  {
+   "key": "internal",
+   "label": "− internal"
+  }
+ ],
+ "md-sg-center": [
+  {
+   "key": "external",
+   "label": "+ external gears"
+  },
+  {
+   "key": "internal",
+   "label": "− internal gear"
+  }
+ ],
+ "md-sg-tt-mod": [
+  {
+   "key": "enlarge",
+   "label": "+ enlarged"
+  },
+  {
+   "key": "reduce",
+   "label": "− reduced"
+  }
+ ],
+ "md-str-thermal-area": [
+  {
+   "key": "heat",
+   "label": "+ heating"
+  },
+  {
+   "key": "cool",
+   "label": "− cooling"
+  }
+ ],
+ "md-str-thermal-vol": [
+  {
+   "key": "heat",
+   "label": "+ heating"
+  },
+  {
+   "key": "cool",
+   "label": "− cooling"
+  }
+ ],
+ "md-wr-tension": [
+  {
+   "key": "up",
+   "label": "+ a upward"
+  },
+  {
+   "key": "down",
+   "label": "− a downward"
+  }
+ ],
+ "pp-fm-hydro-p": [
+  {
+   "key": "down",
+   "label": "+ going down"
+  },
+  {
+   "key": "up",
+   "label": "− going up"
+  }
+ ],
+ "pp-th-pabs": [
+  {
+   "key": "gage",
+   "label": "+ above atmosphere"
+  },
+  {
+   "key": "vacuum",
+   "label": "− vacuum"
+  }
+ ],
+ "sci-circ-w": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "sci-rect-s": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "sci-rect-v2": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "sci-rect-vf": [
+  {
+   "key": "accel",
+   "label": "+ speeding up"
+  },
+  {
+   "key": "decel",
+   "label": "− slowing down"
+  }
+ ],
+ "trig-sum-cos": [
+  {
+   "key": "sum",
+   "label": "cos(x + y)"
+  },
+  {
+   "key": "diff",
+   "label": "cos(x − y)"
+  }
+ ],
+ "trig-sum-sin": [
+  {
+   "key": "sum",
+   "label": "sin(x + y)"
+  },
+  {
+   "key": "diff",
+   "label": "sin(x − y)"
+  }
+ ]
+}

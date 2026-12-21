@@ -21,7 +21,7 @@ def cc(hl=()):
     s += hrsg(300, 100, 100, 150, H if 'hrsg' in hl else WELL)
     s += ar(350, 100, 350, 60, M, w=2) + lb(362, 70, 'stack T_5', M, 'start')
     s += p('M400 130H440V160', R, w=2.5, x='marker-end="url(#r)"') + lb(445, 128, 'steam', R, 'start')
-    s += comp_turb(420, 200, 't', 'steam turbine', H if 'st' in hl else WELL)
+    s += comp_turb(420, 200, 't', '', H if 'st' in hl else WELL) + sm(488, 192, 'steam', K, 'start') + sm(488, 210, 'turbine', K, 'start')
     s += rc(420, 280, 70, 50, BLUE, K, 6) + sm(455, 310, 'condenser', K) + ln(455, 240, 455, 280, K, 2)
     s += p('M420 320H380V250', G, w=2.5, x='marker-end="url(#g)"') + lb(372, 300, 'feed', G, 'end')
     return s
@@ -37,11 +37,11 @@ D['pp-cc-wst'] = (cc(('st',)), None)
 
 # =============================== DRYERS ===============================
 def dryer(hl=()):
-    s = rc(70, 210, 90, 60, PEACH if 'heat' in hl else WELL, K, 6) + sm(115, 244, 'air heater', K) + ''.join(p(f'M{82+i*16} 228q6 12 0 24', R, w=1.6) for i in range(5))
+    s = rc(70, 210, 90, 60, PEACH if 'heat' in hl else WELL, K, 6) + sm(115, 292, 'air heater', K) + ''.join(p(f'M{82+i*16} 228q6 12 0 24', R, w=1.6) for i in range(5))
     s += ar(20, 240, 68, 240, G) + lb(22, 226, '1', G, 'start') + ar(162, 240, 200, 240, R) + lb(182, 226, '2', R)
     s += p('M200 180H440L470 220V300H200Z', K, H if 'dryer' in hl else WELL) + sm(320, 200, 'dryer', K)
     for k in range(7): s += ci(240 + k*28, 290 - (k % 2)*6, 7, SAND, O, 1)
-    s += ar(470, 250, 520, 250, G) + lb(500, 238, '3 humid air', G, 'end').replace('x="500"', 'x="530"')
+    s += ar(472, 250, 540, 250, G) + lb(506, 238, '3', G) + sm(508, 274, 'humid air', G)
     s += ar(200, 150, 240, 178, O) + lb(196, 142, 'wet feed m_{GW4}', O, 'end').replace('end', 'middle').replace('x="196"', 'x="180"')
     s += ar(440, 300, 470, 340, O) + lb(470, 360, 'dried product m_{GW5}', O)
     return s

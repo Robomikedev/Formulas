@@ -277,8 +277,8 @@ def heat(kind):
     X = lambda q: 90 + q*4; Y = lambda T: 330 - T*1.8
     s = axes(90, 330, 510, 70, 'heat added Q', 't')
     s += pl([(X(0), Y(20)), (X(18), Y(60)), (X(70), Y(60)), (X(90), Y(130))], M, 2)
-    if kind == 'sens': s += pl([(X(0), Y(20)), (X(18), Y(60))], R, 4) + lb(X(9)+12, Y(40), 'sensible: t changes', R, 'start')
-    if kind == 'lat': s += pl([(X(18), Y(60)), (X(70), Y(60))], R, 4) + lb(X(44), Y(60)-14, 'latent: t constant', R) + sm(X(44), Y(60)+24, 'phase change', M)
+    if kind == 'sens': s += pl([(X(0), Y(20)), (X(18), Y(60))], R, 4) + lb(X(9)+12, Y(40), 'sensible: t changes', R, 'start') + lb(X(0)-8, Y(20)+6, 't_1', R, 'end') + lb(X(0)-8, Y(60)+6, 't_2', R, 'end') + dash(f'M{X(0)} {Y(60)}H{X(18)}', M) + sm(X(40), Y(20)+10, 'mass m, specific heat c_p', M, 'start')
+    if kind == 'lat': s += pl([(X(18), Y(60)), (X(70), Y(60))], R, 4) + lb(X(44), Y(60)-14, 'latent: t constant', R) + sm(X(44), Y(60)+24, 'Q_L = mass m × latent heat L', M)
     return s
 D['sci-specific-heat'] = (heat('sens'), 'heat that raises temperature')
 D['sci-latent-heat'] = (heat('lat'), 'heat that changes phase at constant temperature')
@@ -337,7 +337,7 @@ def wire(kind):
     s += dim(120, 420, 290, 'L', G) + lb(450, 214, 'A', R, 'start')
     if kind == 'res': s += sm(270, 140, 'ρ: material resistivity', M)
     if kind == 'cm':
-        s = ci(260, 220, 110, H) + dim(150, 370, 360, 'd (mils)', G, off=-10) + sm(260, 226, 'area in circular mils = d²', K) + sm(450, 110, '1 mil = 0.001 in', M)
+        s = ci(260, 220, 110, H) + dim(150, 370, 360, 'd = 1000 × d_{in} mils', G, off=-10) + sm(260, 226, 'area in circular mils = d²', K) + sm(450, 110, '1 mil = 0.001 in', M)
     return s
 D['sci-wire-res'] = (wire('res'), 'longer and thinner wire → more resistance')
 D['sci-circ-mils'] = (wire('cm'), 'wire area in circular mils: diameter in mils, squared')

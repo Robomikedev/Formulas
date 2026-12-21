@@ -2427,3 +2427,19 @@ body.hide-diagrams .hidden-diagram-pill {
   background-color: var(--surface);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
+
+/* Condition switch for diagrams with ± / ∓ cases */
+.has-variants { flex-direction: column; }
+.has-variants > svg, .has-variants > img { flex: 1 1 auto; min-height: 0; }
+.diagram-variants {
+  flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  margin: 6px auto 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface);
+}
+.diagram-variant-btn {
+  font: 600 12px/1.2 'Space Grotesk', system-ui, sans-serif; color: var(--text-muted);
+  padding: 5px 12px; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+}
+.diagram-variant-btn:hover { color: var(--text); background: var(--surface-hover); }
+.diagram-variant-btn.is-active { color: var(--primary-text); background: var(--primary-bg); }
+.diagram-variant-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
