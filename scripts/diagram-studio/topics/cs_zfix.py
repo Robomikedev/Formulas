@@ -20,7 +20,8 @@ thin = lambda s: s.replace('/>', ' stroke-dasharray="6 4"/>')
 
 # ------------------------------------------------ belts and chains
 def drive(lab, cross=False, tg=None, chain=False, r1=44, r2=78, x1=150, x2=400, y=205):
-    s = (sprocket(x1, y, r1, 14, H)+sprocket(x2, y, r2, 24, SAGE)) if chain else pulley(x1, y, r1)+pulley(x2, y, r2)
+    if chain: r2 = r1*math.sin(math.pi/12)/math.sin(math.pi/21)      # same pitch on both wheels
+    s = (sprocket(x1, y, r1, 12, H, 195)+sprocket(x2, y, r2, 21, SAGE, 360/42)) if chain else pulley(x1, y, r1)+pulley(x2, y, r2)
     D_ = x2-x1; b = math.asin(((r1+r2) if cross else (r2-r1))/D_); bd = math.degrees(b)
     if cross: a1, a2 = -90+bd, 90+bd     # tangent directions: small pulley, large pulley
     else: a1 = a2 = -90-bd
@@ -30,16 +31,19 @@ def drive(lab, cross=False, tg=None, chain=False, r1=44, r2=78, x1=150, x2=400, 
     e1, e2 = (b2, t2) if cross else (t2, b2)      # top point, bottom point on the large pulley
     B_ = f'M{fmt(e1[0])} {fmt(e1[1])}A{r2} {r2} 0 1 1 {fmt(e2[0])} {fmt(e2[1])}'
     st = [(t1, t2), (b1, b2)]
-    if chain:
-        for a, c in st:
-            s += ln(*a, *c, K, 10)+ln(*a, *c, WELL, 7); L = math.dist(a, c); n_ = int(L//18); s += ''.join(ci(a[0]+(c[0]-a[0])*k/n_, a[1]+(c[1]-a[1])*k/n_, 3, STEEL, K, 1) for k in range(n_+1))
-        for d in (A_, B_): s += p(d, K, w=10)+p(d, WELL, w=7)
-        s += ci(x1, y, r1*.3, WELL)+ci(x1, y, 5, W)+ci(x2, y, r2*.3, WELL)+ci(x2, y, 7, W)
+    if chain:      # one roller in every tooth space, links between the rollers
+        S_ = [pol(x1, y, r1, 180+q*30) for q in (-2.5, -1.5, -.5, .5, 1.5, 2.5)]; B2 = [pol(x2, y, r2, (q-5.5)*360/21) for q in range(12)]; pit = 2*r1*math.sin(math.pi/12)
+        def run(a, c): n_ = max(1, round(math.dist(a, c)/pit)); return [(a[0]+(c[0]-a[0])*k/n_, a[1]+(c[1]-a[1])*k/n_) for k in range(1, n_)]
+        R_ = S_+run(S_[-1], B2[0])+B2+run(B2[-1], S_[0]); nR = len(R_)
+        for k in range(nR): a, c = R_[k], R_[(k+1) % nR]; s += ln(*a, *c, K, 6.4)+ln(*a, *c, WELL, 4)
+        s += ''.join(ci(*q, 4.6, STEEL, K, 1) for q in R_)
     else: s += ''.join(ln(*a, *c, O, 4) for a, c in st)+p(A_, O, w=4)+p(B_, O, w=4)
     yd = y+r2+22
-    if 'D1' in lab: s += dim(x1-r1, x1+r1, y+r1+34, lab['D1'], R)+dash(f'M{x1-r1} {y}V{y+r1+40}M{x1+r1} {y}V{y+r1+40}')
-    if 'D2' in lab: s += dim(x2-r2, x2+r2, yd+4, lab['D2'], G)+dash(f'M{x2-r2} {y}V{yd+10}M{x2+r2} {y}V{yd+10}')
-    if 'C' in lab: s += dim(x1, x2, y-r2-24, lab['C'], K, off=-10)+dash(f'M{x1} {y}V{y-r2-30}M{x2} {y}V{y-r2-30}')
+    if 'D1' in lab and chain: s += dia(x1, y, r1, lab['D1'], R, 0, .5)
+    elif 'D1' in lab: s += dim(x1-r1, x1+r1, y+r1+34, lab['D1'], R)+dash(f'M{x1-r1} {y}V{y+r1+40}M{x1+r1} {y}V{y+r1+40}')
+    if 'D2' in lab and chain: s += dia(x2, y, r2, lab['D2'], G, 0, .6)
+    elif 'D2' in lab: s += dim(x2-r2, x2+r2, yd+4, lab['D2'], G)+dash(f'M{x2-r2} {y}V{yd+10}M{x2+r2} {y}V{yd+10}')
+    if 'C' in lab: s += dim(x1, x2, y-r2-24, lab['C'], K, off=-10)+(dash(f'M{x1} {y}V{y-r2-30}M{x2} {y}V{y-r2-30}') if not chain else thinl(f'M{x1} {y-r1-14}V{y-r2-32}M{x2} {y-r2-14}V{y-r2-32}'))
     if 'F1' in lab: s += al(*t1, *t2, .3, .66, 13, lab['F1'], R, rev=True)
     if 'F2' in lab: s += al(*b1, *b2, .3, .66, -13, lab['F2'], G, rev=False)
     if 'v' in lab: s += al(*t1, *t2, .3, .66, 13, lab['v'], O, rev=True)

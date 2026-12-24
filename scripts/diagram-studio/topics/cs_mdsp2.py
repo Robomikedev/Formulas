@@ -157,7 +157,7 @@ X('brg-life-ratio', lf(lambda P_: P_.px(1.5, 7.8/1.5**1.8, 'F_{rA}')+P_.py(1.5, 
 X('brg-fm', (lambda P_: P_.ax('N', 'F')+''.join(rc(P_.X(a), P_.Y(h_), P_.X(b)-P_.X(a), P_.b-P_.Y(h_), c)+lb((P_.X(a)+P_.X(b))/2, P_.Y(h_)-8, l, K, z=16)+lb((P_.X(a)+P_.X(b))/2, P_.b+24, n_, G, z=16) for a, b, h_, l, n_, c in ((0, 1.6, 4, 'F_1', 'N_1', H), (1.6, 3.6, 7, 'F_2', 'N_2', SAGE), (3.6, 5, 2.6, 'F_3', 'N_3', SAND)))+dash(f'M{P_.l} {P_.Y(5.5)}H{P_.r}', R, 2)+lb(P_.r+6, P_.Y(5.5)+6, 'F_m', R, 'start'))(PL(0, 5.4, 0, 9)), 'one steady load with the same damage')
 
 topic('md-spur-gears')
-X('sg-pc', gear(230, 460, 280, 34, H, hub=False).replace('<path', '<path', 1)*0+tooth(dict(t='t_t'))*0+(lambda s: s)(p('M60 300H100L116 150H170L186 300H240L256 150H310L326 300H380L396 150H450L466 300H510V340H60Z', K, H))+dash('M50 225H520', O)+dim(108, 248, 225, '', R)+lb(178, 214, 'P_c', R)+tags([('D', 'pitch diameter'), ('T', 'teeth')], 372), 'tooth to tooth along the pitch circle')
+X('sg-pc', '<!--gear-->'+p('M60 300H100L116 150H170L186 300H240L256 150H310L326 300H380L396 150H450L466 300H510V340H60Z', K, H)+p('M50 225H520', O, w=1.2)+dim(108, 248, 225, '', R)+lb(213, 214, 'P_c', R)+tags([('D', 'pitch diameter'), ('T', 'teeth')], 372), 'tooth to tooth along the pitch circle')
 E('sg-center'); X('sg-pd', gears(dict(D2='D', T2='T')), 'teeth per inch of diameter'); X('sg-module', gears(dict(D2='D', T2='T')), 'millimeters of diameter per tooth')
 E('sg-pc-ts sg-backlash sg-clearance sg-ratio')
 def tb(lab, cap, fid, tg=None): X(fid, tooth(lab, tg), cap)
@@ -218,7 +218,7 @@ X('bg-ach-lg', cadd('a_{ch}', 'a', [('t_t', 'thickness'), ('D', 'pitch dia.'), (
 
 topic('md-worm-gears')
 E('wg-pc wg-pcn wg-lead wg-lead-ang wg-lead-compact wg-vel-w wg-vel-g wg-vr wg-center-dia wg-center-vr wg-center-agma wg-hp-agma wg-pf wg-pg wg-wt-wn wg-wa-wn wg-ws-wn')
-N('wg-react', 'Worm & Gear Action–Reaction', r'W_s=F_s\qquad W_t=F_a\qquad W_a=F_t', 'W_t, W_a, W_s=worm tangential, axial, separating force;F_t, F_a, F_s=gear tangential, axial, separating force', 'worm tangential = gear axial, and so on', rc(100, 120, 170, 60, H, K, 6)+''.join(ln(x, 180, x+16, 120, K, 2) for x in range(116, 256, 24))+gear(400, 190, 74, 20, SAGE)+ar(185, 120, 185, 74, K, w=3)+lb(196, 82, 'W_s', K, 'start')+ar(272, 150, 316, 150, R, w=3)+lb(294, 138, 'W_a', R)+dot(120, 208, O, 5)+ci(120, 208, 10, 'none', O)+lb(138, 214, 'W_t', O, 'start')+ar(400, 116, 400, 70, K, w=3)*0+ar(326, 190, 326, 240, R, w=3)*0+lb(400, 302, 'F_t = W_a', R)+lb(400, 328, 'F_a = W_t', O)+lb(400, 354, 'F_s = W_s', K))
+N('wg-react', 'Worm & Gear Action–Reaction', r'W_s=F_s\qquad W_t=F_a\qquad W_a=F_t', 'W_t, W_a, W_s=worm tangential, axial, separating force;F_t, F_a, F_s=gear tangential, axial, separating force', 'worm tangential = gear axial, and so on', rc(100, 120, 170, 60, H, K, 6)+''.join(ln(x, 180, x+16, 120, K, 2) for x in range(116, 256, 24))+gear(400, 190, 74, 18, SAGE)+ar(185, 120, 185, 74, K, w=3)+lb(196, 82, 'W_s', K, 'start')+ar(272, 150, 316, 150, R, w=3)+lb(294, 138, 'W_a', R)+dot(120, 208, O, 5)+ci(120, 208, 10, 'none', O)+lb(138, 214, 'W_t', O, 'start')+ar(400, 116, 400, 70, K, w=3)*0+ar(326, 190, 326, 240, R, w=3)*0+lb(400, 302, 'F_t = W_a', R)+lb(400, 328, 'F_a = W_t', O)+lb(400, 354, 'F_s = W_s', K))
 E('wg-wt-torque wg-ws-wt wg-wn-res wg-ft-wt wg-theta-n wg-eff wg-eff-sq wg-eff-max')
 X('wg-hp-agma', worm(150, 410, 130, 30)+p('M196 300A84 84 0 0 1 364 300', K, SAGE)+dot(280, 300, K, 4)+vdim(280, 130, 300, 'C', R)+tags([('VR', 'velocity ratio'), ('C', 'inches')], 344), 'worm up to 2000 rpm')
 X('wg-center-vr', worm(150, 410, 130, 30)+gear(280, 260, 70, 20, SAGE)*0+arc_ar(280, 300, 1, 0, 1)*0+p('M196 300A84 84 0 0 1 364 300', K, SAGE)+dot(280, 300, K, 4)+vdim(280, 130, 300, 'C', R)+dim(176, 202, 90, 'L', G, off=-8)+tags([('λ', 'lead angle'), ('VR', 'velocity ratio')], 344), 'from the lead and the ratio')
@@ -286,9 +286,9 @@ X('blt-v-num', p('M110 120H450V300H110Z', K, WELL)+''.join(poly([(126+i*80, 120)
 topic('md-roller-chains')
 E('chn-pitch-est chn-vr chn-vel'); X('chn-pitch-est', chain_links(120, 440, 190)+dim(150, 180, 236, 'p', R)+tag(280, 300, 'N_1', 'small sprocket, rpm'), 'fast sprocket needs a small pitch')
 def spk(lab, tg=None):
-    x, y, r = 230, 205, 100; T_ = 10; s = sprocket(x, y, r, T_, H); pts = [(x+r*math.cos(2*math.pi*(i+.0)/T_-math.pi/2), y+r*math.sin(2*math.pi*i/T_-math.pi/2)) for i in range(T_)]; s += ci(x, y, r, 'none', M, 1).replace('/>', ' stroke-dasharray="6 4"/>')+''.join(ci(a, b, 9, STEEL) for a, b in pts)
+    x, y, r = 230, 205, 100; T_ = 10; s = sprocket(x, y, r, T_, H); pts = [(x+r*math.cos(2*math.pi*(i+.0)/T_-math.pi/2), y+r*math.sin(2*math.pi*i/T_-math.pi/2)) for i in range(T_)]; s += ''.join(ci(a, b, 18, STEEL) for a, b in pts)
     if 'p' in lab: s += ln(*pts[0], *pts[1], R, 3.4)+lb((pts[0][0]+pts[1][0])/2+10, pts[0][1]-14, 'p', R, 'start')
-    if 'D' in lab: s += dim(x-r, x+r, 346, 'D', K)
+    if 'D' in lab: s += dia(x, y, r, 'D', K, 90)
     if 'th' in lab: s += ln(x, y, *pts[0], O, 1.6)+ln(x, y, *pts[1], O, 1.6)+adim(x, y, 50, -90, -54, 'θ', O, 68)
     if 'd' in lab: s += dim(x-12, x+12, y, '', G)+lb(x, y-20, 'd', G)
     return s+(''.join(tag(450, 160+i*48, a, b) for i, (a, b) in enumerate(tg)) if tg else '')
@@ -353,7 +353,7 @@ tube = lambda lab, tg: rc(90, 90, 24, 230, STEEL)+rc(114, 160, 260, 90, H)+poly(
 X('wld-circ-tors', tube(p('M344 146C366 160 366 250 344 264', R, w=3, x='marker-end="url(#r)"')+lb(344, 134, 'T', R), [('J', '= πtd³/4')]), 'ring weld around a round bar'); X('wld-circ-bend', tube(p('M200 140Q260 100 320 140', O, w=3, x='marker-end="url(#o)"')+lb(260, 106, 'M', O), [('Z', '= πtd²/4')]), 'ring weld around a round bar'); E('wld-ks-fat')
 
 topic('md-machine-shop')
-E('msp-time msp-cr-mill'); X('msp-time', rc(100, 200, 340, 60, H)+poly([(180, 200), (164, 140), (196, 140)], STEEL)+ar(200, 160, 270, 160, G, w=3)+lb(236, 148, 'C_r', G)+dim(100, 440, 286, 'L_c', K), 'length to cut ÷ cutting rate'); mill = lambda lab, tg: rc(110, 260, 340, 50, H)+gear(250, 180, 70, 10, STEEL, hub=False)+ci(250, 180, 14, W)+arc_ar(250, 180, 90, -150, -60, R)+lb(180, 92, 'N', R)+lab+tags(tg, 350)
+E('msp-time msp-cr-mill'); X('msp-time', rc(100, 200, 340, 60, H)+poly([(180, 200), (164, 140), (196, 140)], STEEL)+ar(200, 160, 270, 160, G, w=3)+lb(236, 148, 'C_r', G)+dim(100, 440, 286, 'L_c', K), 'length to cut ÷ cutting rate'); mill = lambda lab, tg: rc(110, 260, 340, 50, H)+cutter(250, 180, 70)+ci(250, 180, 14, W)+arc_ar(250, 180, 90, -150, -60, R)+lb(180, 92, 'N', R)+lab+tags(tg, 350)
 X('msp-cr-mill', mill(ar(330, 240, 400, 240, G, w=3)+lb(366, 228, 'C_r', G), [('n_t', 'teeth'), ('f_t', 'feed per tooth')]), 'teeth × rpm × feed per tooth'); X('msp-cr-saw', p('M110 180H440L446 160H104Z', K, STEEL)+pl([(110+i*15, 180 if i % 2 else 192) for i in range(23)], K, 2)+rc(240, 196, 90, 100, H)+dim(140, 410, 130, 'stroke', R, off=-10)+vdim(360, 196, 226, 'feed', G)+tag(130, 280, 'N', 'strokes/min'), 'one cutting stroke per revolution')
 E('msp-v-emp msp-mi msp-taylor msp-turn-f msp-turn-p msp-turn-v msp-turn-q msp-turn-ps msp-chip-r msp-shear-ang msp-vc msp-vs msp-fs msp-fn msp-fc-inv msp-ft-inv')
 X('msp-ortho-pq', cut(dict(to='t_o', v='v', Fc='F_c'), [('b', 'width of cut')]), 'force × speed; area × speed'); X('msp-save', cut(dict(to='t_o', phi='φ', Fs='F_s'), [('b', 'width of cut'), ('A_s', 'shear plane')]), 'shear force ÷ shear-plane area'); X('msp-sn', cut(dict(phi='φ', to='t_o'), [('F_n', 'normal force'), ('A_s', 'shear plane')]), 'normal force ÷ shear-plane area')

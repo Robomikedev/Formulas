@@ -466,37 +466,42 @@ def column(lab, tg=None, ends='pin', sec='circ'):
     return s
 
 # ------------------------------------------------ transmission parts
-def gears(lab, tg=None, r1=54, r2=92):
-    """Meshing pair. lab: D1 D2 T1 T2 N1 N2 C P1 P2 Ft Fr b."""
-    x1 = 280-(r1+r2)/2-14; x2 = x1+r1+r2; y = 200
-    s = gear(x1, y, r1, 14, H) + gear(x2, y, r2, 24, SAGE, rot=7)
-    if 'D1' in lab: s += dim(x1-r1, x1+r1, y-r1-26, lab['D1'], R, off=-10)
-    if 'D2' in lab: s += dim(x2-r2, x2+r2, y-r2-16, lab['D2'], G, off=-10)
-    if 'T1' in lab: s += lb(x1-r1-14, y+6, lab['T1'], R, 'end')
-    if 'T2' in lab: s += lb(x2+r2+14, y+6, lab['T2'], G, 'start')
-    if 'N1' in lab: s += arc_ar(x1, y, r1+16, 120, 210, R) + lb(x1-r1-22, y+52, lab['N1'], R, 'end')
-    if 'N2' in lab: s += arc_ar(x2, y, r2+14, 60, -20, G) + lb(x2+r2+22, y+58, lab['N2'], G, 'start')
-    if 'C' in lab: s += dim(x1, x2, y+r2+24, lab['C'], K) + dash(f'M{x1} {y}V{y+r2+24}M{x2} {y}V{y+r2+24}')
-    if 'P1' in lab: s += ar(x1-110, y-r1+4, x1-r1+6, y-r1+30, R, w=3) + lb(x1-104, y-r1-8, lab['P1'], R)
-    if 'P2' in lab: s += ar(x2+r2-8, y-46, x2+r2+44, y-60, G, w=3) + lb(x2+r2+40, y-72, lab['P2'], G)
+def thinl(d): return p(d, M, w=1)
+def dia(x, y, r, l, c, ang=0, k=.56, off=14):
+    """Diameter arrow through the centre, label beside it."""
+    a = math.radians(ang); u, v = math.cos(a), math.sin(a); lx, ly = x-u*r*k, y-v*r*k
+    return ar(x-u*r, y-v*r, x+u*r, y+v*r, c, True, 1.8)+(lb(lx, ly-off, l, c) if abs(u) > .5 else lb(lx+10, ly+6, l, c, 'start'))
+def gears(lab, tg=None, r1=54, r2=92, T1=14, T2=24, y=200):
+    """Meshing pair with real teeth. lab: D1 D2 T1 T2 N1 N2 C P1 P2 Ft Fr."""
+    x1 = 280-(r1+r2)/2-14; x2 = x1+r1+r2; m = 2*(r1+r2)/(T1+T2); r1, r2 = m*T1/2, m*T2/2; a = m*.85
+    s = gear(x1, y, r1, T1, H, rot=0)+gear(x2, y, r2, T2, SAGE, rot=mate(0, T1, 0, T2))
+    if 'D1' in lab: s += dia(x1, y, r1, lab['D1'], R)
+    if 'D2' in lab: s += dia(x2, y, r2, lab['D2'], G, 180)
+    if 'T1' in lab: s += lb(x1-r1-a-12, y+6, lab['T1'], R, 'end') if 'N1' not in lab else lb(x1, y+r1+a+26, lab['T1'], R)
+    if 'T2' in lab: s += lb(x2+r2+a+12, y+6, lab['T2'], G, 'start') if 'N2' not in lab else lb(x2, y+r2+a+26, lab['T2'], G)
+    if 'N1' in lab: s += arc_ar(x1, y, r1+a+12, 120, 210, R)+lb(x1-r1-26, y+54, lab['N1'], R, 'end')
+    if 'N2' in lab: s += arc_ar(x2, y, r2+a+12, 60, -20, G)+lb(x2+r2+26, y+62, lab['N2'], G, 'start')
+    if 'C' in lab: s += dim(x1, x2, y+r2+a+26, lab['C'], K)+thinl(f'M{x1:.1f} {y+r1+a+6:.1f}V{y+r2+a+34:.1f}M{x2:.1f} {y+r2+a+6:.1f}V{y+r2+a+34:.1f}')
+    if 'P1' in lab: s += ar(x1-112, y-r1, x1-r1+2, y-r1+30, R, w=3)+lb(x1-106, y-r1-12, lab['P1'], R)
+    if 'P2' in lab: s += ar(x2+r2+a+4, y-34, x2+r2+a+58, y-48, G, w=3)+lb(x2+r2+46, y-62, lab['P2'], G)
     xp = x1+r1
-    if 'Ft' in lab: s += ar(xp, y, xp, y-84, O, w=3.2) + lb(xp-8, y-90, lab['Ft'], O)
-    if 'Fr' in lab: s += ar(xp, y, xp-38, y, K, w=3) + lb(xp-24, y+24, lab['Fr'], K)
-    if tg: s += tags(tg, 366)
+    if 'Ft' in lab: s += ar(xp, y, xp, y-88, O, w=3.2)+lb(xp-8, y-94, lab['Ft'], O)
+    if 'Fr' in lab: s += ar(xp, y, xp-38, y, K, w=3)+lb(xp-28, y-9, lab['Fr'], K)
+    if tg: s += tags(tg, 366 if 'C' not in lab else 386)
     return s
 def tooth(lab, tg=None):
-    """One gear tooth, large. lab: a d c Wh Wk t p L Ft b"""
-    yt, yp, yr = 100, 180, 290; s = p(f'M90 {yr}H190Q208 {yr} 214 260L240 {yt+8}Q242 {yt} 250 {yt}H310Q318 {yt} 320 {yt+8}L346 260Q352 {yr} 370 {yr}H470V330H90Z', K, H)
-    s += dash(f'M80 {yp}H480', O) + dash(f'M80 {yt}H480M80 {yr}H480', M)
-    if 'a' in lab: s += vdim(410, yt, yp, lab['a'], R)
+    """One gear tooth, large; only the lines the dimensions need. lab: a d c Wh Wk t p L Ft b"""
+    yt, yp, yr = 100, 180, 290; s = '<!--gear-->'+p(f'M90 {yr}H190Q208 {yr} 214 260L240 {yt+8}Q242 {yt} 250 {yt}H310Q318 {yt} 320 {yt+8}L346 260Q352 {yr} 370 {yr}H470V330H90Z', K, H)
+    if 'a' in lab or 'd' in lab: s += p(f'M210 {yp}H420', O, w=1.4)
+    if 'a' in lab: s += thinl(f'M322 {yt}H420')+vdim(410, yt, yp, lab['a'], R)
     if 'd' in lab: s += vdim(410, yp, yr, lab['d'], G)
-    if 'Wh' in lab: s += vdim(130, yt, yr, lab['Wh'], K, -1)
-    if 'Wk' in lab: s += vdim(130, yt, yr-22, lab['Wk'], K, -1) + dash(f'M90 {yr-22}H214', M)
-    if 'c' in lab: s += vdim(440, yr-22, yr, lab['c'], G) + dash(f'M352 {yr-22}H450', M)
-    if 't' in lab: s += dim(228, 332, yp, '', O) + lb(280, yp-10, lab['t'], O)
+    if 'Wh' in lab: s += thinl(f'M120 {yt}H238')+vdim(130, yt, yr, lab['Wh'], K, -1)
+    if 'Wk' in lab: s += thinl(f'M120 {yt}H238M120 {yr-22}H206')+vdim(130, yt, yr-22, lab['Wk'], K, -1)
+    if 'c' in lab: s += vdim(440, yr-22, yr, lab['c'], G)+thinl(f'M356 {yr-22}H450')
+    if 't' in lab: s += dim(228, 332, yp, '', O)+lb(280, yp-10, lab['t'], O)
     if 'tb' in lab: s += dim(208, 352, yr+18, lab['tb'], K)
-    if 'Ft' in lab: s += ar(420, yt+12, 324, yt+12, R, w=3.4) + lb(426, yt+18, lab['Ft'], R, 'start')
-    if 'L' in lab: s += vdim(176, yt+12, yr-10, lab['L'], K, -1)
+    if 'Ft' in lab: s += ar(420, yt+12, 324, yt+12, R, w=3.4)+lb(426, yt+18, lab['Ft'], R, 'start')
+    if 'L' in lab: s += thinl(f'M166 {yt+12}H236')+vdim(176, yt+12, yr-10, lab['L'], K, -1)
     if tg: s += tags(tg, 366)
     return s
 def belt(lab, cross=False, tg=None, kind='belt'):

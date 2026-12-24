@@ -81,6 +81,12 @@ window.DiagramLoader = (() => {
     return trimmed;
   }
 
+  // Thick bars, belts and ropes are a dark line under a soft one: the soft colors are see-through, so mix them solid here
+  function strokeToken(val) {
+    const v = mapColorToken(val), m = /^var\(--svg-(accent|sage|ochre)-soft\)$/.exec(v);
+    return m ? `color-mix(in srgb, var(--svg-${m[1]}) 24%, var(--svg-surface))` : v;
+  }
+
   function scopeSvgIds(svg, scope) {
     const ids = new Set();
     for (const m of svg.matchAll(/\bid="([^"]+)"/g)) {
@@ -133,7 +139,7 @@ window.DiagramLoader = (() => {
       if (/\bdata-fixed="1"/.test(attrs)) return tag;
       let nextAttrs = attrs.replace(
         /\b(fill|stroke|stop-color|color)="([^"]+)"/gi,
-        (m, prop, val) => `${prop}="${mapColorToken(val)}"`
+        (m, prop, val) => `${prop}="${/^stroke$/i.test(prop) ? strokeToken(val) : mapColorToken(val)}"`
       );
       nextAttrs = nextAttrs.replace(
         /\bstyle="([^"]+)"/gi,

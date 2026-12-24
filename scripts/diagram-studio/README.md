@@ -56,3 +56,7 @@ Rebuild, in this order:
     node ../sync-diagrams.cjs && node ../bump-sw.cjs
 
 **Last step after any rebuild:** `python3 scripts/diagram-studio/radical.py` then `notes.py`: radical.py draws root bars, letter bars and vector arrows. Then run `sync-diagrams.cjs` and `bump-sw.cjs`.
+
+## Gears
+`lib.gear` draws real involute teeth (`rot` = middle of a tooth, in degrees); `lib.mate` gives the angle that makes the next gear mesh. Both gears need the same module (2 × radius ÷ teeth).
+Rebuild only the gear drawings with `MARK=gear python3 build_cs.py`, then center, finish, radical and spotlight/tag. Skip labelfix for the `cs_z*` files: their labels are already placed.

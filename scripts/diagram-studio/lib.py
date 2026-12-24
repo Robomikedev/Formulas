@@ -144,23 +144,36 @@ def grid(x0, y0, x1, y1, dx, dy):
     return s
 
 # ---------------- mechanical components ----------------
-def gear(cx, cy, r, teeth=18, fill=H, hub=True, rot=0, bore=None, depth=None):
-    """Spur gear outline with trapezoid teeth, pitch circle dashed."""
-    depth = depth or max(6, r*0.11)
-    ro, rr = r + depth*0.5, r - depth*0.6
+def gear_pts(cx, cy, r, T, rot=-90, add=.85, ded=1.1, thin=.04):
+    """Outline of a real involute gear: pitch radius r, T teeth, the middle of one tooth at angle rot (degrees)."""
+    m = 2*r/T; ra, rf = r+add*m, r-ded*m; pa = math.radians(25); rb = r*math.cos(pa); inv = lambda a: math.tan(a)-a
+    half = math.pi/(2*T)-thin/T+inv(pa); ang = lambda q: half-inv(math.acos(min(1, rb/q))) if q > rb else half
+    lo = max(rb, rf); fl = [lo+(ra-lo)*k/6 for k in range(7)]; pts = []
+    if rf < rb: fl = [rf]+fl
+    for i in range(T):
+        c = math.radians(rot)+2*math.pi*i/T
+        for q, sg in [(q, -1) for q in fl]+[(q, 1) for q in reversed(fl)]: a = c+sg*max(ang(q), .01); pts.append((cx+q*math.cos(a), cy+q*math.sin(a)))
+    return pts
+
+def mate(phi, T1, rot1, T2, internal=False):
+    """Angle for gear 2 so its teeth fall in the spaces of gear 1; phi = direction from gear 1 to gear 2 (degrees)."""
+    u = (phi-rot1)*T1/360; return phi-u*360/T2 if internal else phi+180+(u+.5)*360/T2
+
+def gear(cx, cy, r, teeth=18, fill=H, hub=True, rot=-90, bore=None, depth=None):
+    s = '<!--gear-->'+poly(gear_pts(cx, cy, r, teeth, rot), fill, K, 1.5)
+    return s+ci(cx, cy, max(9, r*0.26), WELL)+ci(cx, cy, bore or max(4, r*0.1), W) if hub else s
+
+def ring_gear(cx, cy, r, teeth, fill=SAGE, rot=-90, wall=20):
+    """Internal gear: rot = middle of one tooth SPACE."""
+    ro = r+2*r/teeth*1.1+wall; pts = gear_pts(cx, cy, r, teeth, rot, 1.1, .85, -.04)
+    d = f'M{fmt(cx+ro)} {fmt(cy)}A{fmt(ro)} {fmt(ro)} 0 1 0 {fmt(cx-ro)} {fmt(cy)}A{fmt(ro)} {fmt(ro)} 0 1 0 {fmt(cx+ro)} {fmt(cy)}Z'
+    return '<!--gear-->'+p(d+'M'+'L'.join(f'{fmt(x)} {fmt(y)}' for x, y in pts)+'Z', K, fill, 1.5, 'fill-rule="evenodd"')
+
+def cutter(cx, cy, r, teeth=10, fill=STEEL):
+    """Milling cutter: saw-like teeth."""
     pts = []
-    for i in range(teeth):
-        a = math.radians(rot) + 2*math.pi*i/teeth; dw = 2*math.pi/teeth
-        for f, rad in [(0.0, rr), (0.18, rr), (0.32, ro), (0.58, ro), (0.72, rr)]:
-            aa = a + f*dw
-            pts.append((cx + rad*math.cos(aa), cy + rad*math.sin(aa)))
-    s = poly(pts, fill, K, 1.5)
-    s += ci(cx, cy, r, 'none', M, 1).replace('/>', ' stroke-dasharray="6 4"/>')
-    if hub:
-        s += ci(cx, cy, max(10, r*0.32), WELL) + ci(cx, cy, bore or max(5, r*0.14), W)
-        kw = max(3, r*0.05)
-        s += rc(cx-kw, cy-(bore or max(5, r*0.14))-kw*1.2, kw*2, kw*1.6, W, K, 0, 1)
-    return s
+    for i in range(teeth): a = 2*math.pi*i/teeth; pts += [(cx+(r+4)*math.cos(a), cy+(r+4)*math.sin(a)), (cx+(r-12)*math.cos(a+.12), cy+(r-12)*math.sin(a+.12))]
+    return "<!--gear-->"+poly(pts, fill, K, 1.5)
 
 def rack(x1, x2, y, pitch=26, h=14, fill=H):
     pts = [(x1, y+h+22)]
@@ -309,13 +322,14 @@ def chain_links(x1, x2, y, pitch=30, rr=9):
         s += ci(x, y, rr, STEEL) + ci(x, y, 3, W); x += pitch
     return s
 
-def sprocket(cx, cy, r, teeth=16, fill=H):
-    pts = []
+def sprocket(cx, cy, r, teeth=16, fill=H, rot=-90, rr=None):
+    """Chain wheel: r = circle through the roller centres, one roller seat at angle rot, rr = roller radius."""
+    pr = 2*r*math.sin(math.pi/teeth); rr = rr or pr*.3; pts = []
     for i in range(teeth):
-        a = 2*math.pi*i/teeth; dw = 2*math.pi/teeth
-        for f, rad in [(0.0, r-7), (0.25, r+8), (0.5, r+8), (0.75, r-7)]:
-            pts.append((cx + rad*math.cos(a+f*dw), cy + rad*math.sin(a+f*dw)))
-    return poly(pts, fill) + ci(cx, cy, r*0.3, WELL) + ci(cx, cy, r*0.12, W)
+        a = math.radians(rot)+2*math.pi*i/teeth; sx, sy = cx+r*math.cos(a), cy+r*math.sin(a)
+        for k in range(9): b = a+math.pi+math.radians(-95+190*k/8)*-1; pts.append((sx+(rr+.8)*math.cos(b), sy+(rr+.8)*math.sin(b)))
+        for q in (.42, .58): b = a+2*math.pi*q/teeth; pts.append((cx+(r+rr*1.15)*math.cos(b), cy+(r+rr*1.15)*math.sin(b)))
+    return '<!--gear-->'+poly(pts, fill, K, 1.5)+ci(cx, cy, r*0.28, WELL)+ci(cx, cy, r*0.1, W)
 
 def pressure_gauge(x, y, r=18, label=None):
     s = ci(x, y, r, W) + ln(x, y, x+r*0.6, y-r*0.5, R, 2) + ci(x, y, 2.5, K, K)

@@ -2,6 +2,7 @@
 from cs_zfix import *
 from cs_zfix import Z, _solo, pol, al, red, rrc, rad, thin
 if _solo and 'cs_zfix' not in sys.argv: cs.REDRAW.clear()
+sol = lambda d, c=M: p(d, c, w=1.1)
 import worm as WM, md2 as M2
 
 # ------------------------------------------------ spur gears
@@ -16,8 +17,8 @@ def one(lab, tg=None, r=96, teeth=20, x=230, y=195, dep=None, fill=H):
 Z('sg-ft-torque', one(dict(D='D', T='T', Ft='F_t'))); Z('sg-power', one(dict(D='D', T='T , N', Ft='F_t'))); Z('sg-do hg-do', one(dict(D='D', Do='D_o', a=1), dep=30, teeth=16))
 def base():
     x, y, r = 250, 210, 120; th = 28; B = pol(x, y, r*math.cos(rad(th)), -90+th); P_ = (x, y-r)
-    s = ci(x, y, r, WELL)+ci(x, y, r*math.cos(rad(th)), H, R, 1.6)+ln(x, y, *P_, K, 2)+ln(x, y, *B, R, 2.4)+ln(*P_, *B, O, 2)+dot(x, y, K, 4)+adim(x, y, 44, -90, -90+th, 'θ', O, 62)
-    rb = r*math.cos(rad(th)); return s+dim(x-rb, x+rb, y+r+22, 'D_b', R)+dash(f'M{x-rb} {y}V{y+r+28}M{x+rb} {y}V{y+r+28}')+dim(x-r, x+r, y+r+60, 'D', K)+dash(f'M{x-r} {y}V{y+r+66}M{x+r} {y}V{y+r+66}')
+    s = '<!--gear-->'+ci(x, y, r, WELL)+ci(x, y, r*math.cos(rad(th)), H, R, 1.6)+ln(x, y, *P_, K, 2)+ln(x, y, *B, R, 2.4)+ln(*P_, *B, O, 2)+dot(x, y, K, 4)+adim(x, y, 44, -90, -90+th, 'θ', O, 62)
+    rb = r*math.cos(rad(th)); return s+dim(x-rb, x+rb, y+r+22, 'D_b', R)+sol(f'M{x-rb} {y}V{y+r+28}M{x+rb} {y}V{y+r+28}')+dim(x-r, x+r, y+r+60, 'D', K)+sol(f'M{x-r} {y}V{y+r+66}M{x+r} {y}V{y+r+66}')
 Z('sg-db', base())
 def act():
     x, y, r = 280, 262, 110; s = gear(x, y, r, 22, H, rot=-4)+gear(x, y-r-58, 58, 12, SAGE, rot=7)+dash(f'M{x} {y}V{y-r}', K)
@@ -25,7 +26,7 @@ def act():
 Z('sg-angle-act', act()); Z('sg-buckingham', gears(dict(Ft='F_t'), [('v', 'pitch speed'), ('b', 'face width'), ('C', 'error factor')])); Z('sg-ratio', gears(dict(D1='D_p', D2='D_g', N1='N_p , T_p', N2='N_g , T_g')))
 def rowt(lab, mate=False):
     """Teeth cut by the pitch line: tooth 74 wide, space 74 (or wider than the mating tooth)."""
-    y = 210; W2 = 148; path = f'M40 280'; s = ''
+    y = 210; W2 = 148; path = f'M40 280'; s = '<!--gear-->'
     for k in range(3): x = 66+k*W2; path += f'H{x}L{x+20} {y-70}H{x+74+-20+20-6}L{x+94} 280'
     s += p(path+'H500V322H40Z', K, H)
     tl = lambda k: 66+k*W2+20*(280-y)/140; w_ = 74+4   # tooth edges on the pitch line
@@ -35,23 +36,23 @@ def teeth(lab):
     s, a, b, W2, y = rowt(lab)
     if 'mate' in lab:
         x0, x1 = b, a+W2; w = x1-x0-16; s += ''.join(p(f'M{x0+W2*k-12} {y-84}L{x0+W2*k+10} {y+52}H{x0+W2*k+w-10}L{x0+W2*k+w+12} {y-84}', K, SAGE) for k in (0, 1))+rc(x0-34, y-116, 2*W2-4, 34, SAGE, 'none')+p(f'M{x0-34} {y-116}H{x0+2*W2-38}M{x0-34} {y-84}H{x0-12}M{x0+w+12} {y-84}H{x0+W2-12}', K)
-        s += dash(f'M30 {y}H510', O)+ln(x1-16, y, x1, y, R, 5)+leader(x1+70, y+92, x1-8, y+2, 'BL', 'start', R, 18)
-        s += dim(x0, x1, 344, 't_s', G)+dash(f'M{x0} {y}V350M{x1} {y}V350')+dim(x0+W2, x0+W2+w, y-134, 't_t', K, off=-10)+dash(f'M{x0+W2} {y}V{y-140}M{x0+W2+w} {y}V{y-140}')
+        s += sol(f'M30 {y}H510', O)+ln(x1-16, y, x1, y, R, 5)+leader(x1+70, y+92, x1-8, y+2, 'BL', 'start', R, 18)
+        s += dim(x0, x1, 344, 't_s', G)+sol(f'M{x0} {y}V350M{x1} {y}V350')+dim(x0+W2, x0+W2+w, y-134, 't_t', K, off=-10)+sol(f'M{x0+W2} {y}V{y-140}M{x0+W2+w} {y}V{y-140}')
         return s
-    return s+dash(f'M30 {y}H510', O)+dim(a, b, y, '', R)+lb((a+b)/2, y-12, 't_t', R)+dim(b, a+W2, y, '', G)+lb((b+a+W2)/2, y-12, 't_s', G)+dim(a, a+W2, 344, 'P_c', K)+dash(f'M{a} {y}V350M{a+W2} {y}V350')
+    return s+sol(f'M30 {y}H510', O)+dim(a, b, y, '', R)+lb((a+b)/2, y-12, 't_t', R)+dim(b, a+W2, y, '', G)+lb((b+a+W2)/2, y-12, 't_s', G)+dim(a, a+W2, 344, 'P_c', K)+sol(f'M{a} {y}V350M{a+W2} {y}V350')
 Z('sg-pc-ts', teeth({})); Z('sg-backlash', teeth(['mate']))
 Z('sg-clearance', tooth(dict(a='a', d='d', c='c'))); Z('sg-lewis', tooth(dict(Ft='F_t'), [('S_a', 'allowable'), ('b', 'face width'), ('Y', 'form factor')])); Z('sg-tooth-stress', tooth(dict(Ft='F_t', L='L', tb=''), [('b', 'face width')])+lb(280, 301, 't', K))
 def chordal(lab, tg=None):
     """One tooth, pitch circle through it: arc and chord thickness, both addendums."""
     x, yc, r = 250, 400, 220; h = 19; A_, B_ = pol(x, yc, r, -90-h), pol(x, yc, r, -90+h); T1, T2 = pol(x, yc, r+64, -90-7), pol(x, yc, r+64, -90+7); R1, R2 = pol(x, yc, r-70, -90-32), pol(x, yc, r-70, -90+32)
-    s = p(f'M{R1[0]:.1f} {R1[1]:.1f}Q{A_[0]-6:.1f} {A_[1]+44:.1f} {A_[0]:.1f} {A_[1]:.1f}Q{A_[0]+14:.1f} {A_[1]-44:.1f} {T1[0]:.1f} {T1[1]:.1f}A{r+64} {r+64} 0 0 1 {T2[0]:.1f} {T2[1]:.1f}Q{B_[0]-14:.1f} {B_[1]-44:.1f} {B_[0]:.1f} {B_[1]:.1f}Q{B_[0]+6:.1f} {B_[1]+44:.1f} {R2[0]:.1f} {R2[1]:.1f}Z', K, H)
-    e1, e2 = pol(x, yc, r, -90-42), pol(x, yc, r, -90+42); s += dash(f'M{e1[0]:.1f} {e1[1]:.1f}A{r} {r} 0 0 1 {e2[0]:.1f} {e2[1]:.1f}')
+    s = '<!--gear-->'+p(f'M{R1[0]:.1f} {R1[1]:.1f}Q{A_[0]-6:.1f} {A_[1]+44:.1f} {A_[0]:.1f} {A_[1]:.1f}Q{A_[0]+14:.1f} {A_[1]-44:.1f} {T1[0]:.1f} {T1[1]:.1f}A{r+64} {r+64} 0 0 1 {T2[0]:.1f} {T2[1]:.1f}Q{B_[0]-14:.1f} {B_[1]-44:.1f} {B_[0]:.1f} {B_[1]:.1f}Q{B_[0]+6:.1f} {B_[1]+44:.1f} {R2[0]:.1f} {R2[1]:.1f}Z', K, H)
+    e1, e2 = pol(x, yc, r, -90-42), pol(x, yc, r, -90+42); s += sol(f'M{e1[0]:.1f} {e1[1]:.1f}A{r} {r} 0 0 1 {e2[0]:.1f} {e2[1]:.1f}')
     top = yc-r-64; arc = lambda c: p(f'M{A_[0]:.1f} {A_[1]:.1f}A{r} {r} 0 0 1 {B_[0]:.1f} {B_[1]:.1f}', c, w=3)
     s += ln(*A_, *B_, R, 2.6)
     if 'tt' in lab: s += arc(G)+lb(x-24, yc-r-9, lab['tt'], G)
-    if 'tc' in lab: s += dim(A_[0], B_[0], 296, lab['tc'], R)+dash(f'M{A_[0]:.1f} {A_[1]:.1f}V302M{B_[0]:.1f} {B_[1]:.1f}V302', R)
-    if 'ac' in lab: s += vdim(108, top, A_[1], lab['ac'], R, -1)+dash(f'M100 {top}H{x}M100 {A_[1]:.1f}H{A_[0]:.1f}')
-    if 'a' in lab: s += arc(G)+vdim(392, top, yc-r, lab['a'], G)+dash(f'M{x} {top}H400M{x} {yc-r}H400')
+    if 'tc' in lab: s += dim(A_[0], B_[0], 296, lab['tc'], R)+sol(f'M{A_[0]:.1f} {A_[1]:.1f}V302M{B_[0]:.1f} {B_[1]:.1f}V302', R)
+    if 'ac' in lab: s += vdim(108, top, A_[1], lab['ac'], R, -1)+sol(f'M100 {top}H{x}M100 {A_[1]:.1f}H{A_[0]:.1f}')
+    if 'a' in lab: s += arc(G)+vdim(392, top, yc-r, lab['a'], G)+sol(f'M{x} {top}H400M{x} {yc-r}H400')
     return s+(tags(tg, 356) if tg else '')
 PD = ('D', 'pitch diameter')
 Z('sg-tc-std', chordal(dict(tc='t_c'), [PD, ('T', 'teeth')])); Z('sg-tc-spec', chordal(dict(tc='t_c', tt='t_t'), [PD])); Z('sg-ac', chordal(dict(ac='a_c', a='a'), [('t_t', 'arc thickness'), PD]))
@@ -102,7 +103,7 @@ def threads(lab, tg=None):
     d = k*P_*math.cos(rad(a)); bx, by = 300, Y(300, 0); s += ar(bx, by, bx-d*math.sin(rad(a)), by-d*math.cos(rad(a)), R, True, 2)+lb(bx+8, by-d*.36, lab['n'], R, 'start')
     return s+(tags(tg, 366) if tg else '')
 Z('wg-lead', threads(dict(L=1, Pa=1, n='L_n'), [('n', 'starts (here 2)')])); Z('wg-pcn', threads(dict(Pa=1, n='P_{cn}')))
-Z('wg-wt-torque', ci(240, 200, 96, H)+ci(240, 200, 74, 'none', M, 1.2).replace('/>', ' stroke-dasharray="6 4"/>')+ci(240, 200, 48, WELL)+arc_ar(240, 200, 30, 200, 340, O)+lb(240, 216, 'T', O)+ar(240, 126, 340, 126, R, w=3.4)+lb(350, 130, 'W_t', R, 'start')+dim(166, 314, 322, 'D_w', K)+dash('M166 200V328M314 200V328'))
+Z('wg-wt-torque', '<!--gear-->'+ci(240, 200, 96, H)+ci(240, 200, 74, 'none', M, 1.2)+ci(240, 200, 48, WELL)+arc_ar(240, 200, 30, 200, 340, O)+lb(240, 216, 'T', O)+ar(240, 126, 340, 126, R, w=3.4)+lb(350, 130, 'W_t', R, 'start')+dim(166, 314, 322, 'D_w', K)+sol('M166 200V328M314 200V328'))
 def pcg():
     x, y, r = 240, 195, 100; s = one(dict(D='D_g'), r=r, teeth=16, x=x, y=y, dep=22, fill=SAGE); a1, a2 = -360/16*3+8, -360/16*2+8
     return s+p(f'M{pol(x,y,r,a1)[0]:.1f} {pol(x,y,r,a1)[1]:.1f}A{r} {r} 0 0 1 {pol(x,y,r,a2)[0]:.1f} {pol(x,y,r,a2)[1]:.1f}', R, w=4)+lb(*pol(x, y, r+18, (a1+a2)/2), 'P_c', R, 'start')+tag(450, 260, 'T_g', 'teeth')

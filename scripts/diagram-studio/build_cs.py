@@ -11,7 +11,10 @@ for m in mods: importlib.import_module(m)
 MAN = dict(re.findall(r'"([^"]+)":\s*"(diagrams/[^"]+\.svg)"', open(f'{ROOT}/js/core/diagram-manifest.js', encoding='utf8').read()))
 F = json.load(open(f'{HERE}/formulas.json', encoding='utf8'))
 out = []
+MARK = os.environ.get('MARK')      # MARK=gear rebuilds only the drawings that hold a gear
 def save(rel, svg):
+    if MARK and f'<!--{MARK}-->' not in svg: return
+    svg = re.sub(r'<!--\w+-->', '', svg)
     os.makedirs(os.path.dirname(f'{ROOT}/{rel}'), exist_ok=True); open(f'{ROOT}/{rel}', 'w', encoding='utf8').write(svg); out.append(rel)
 clean = lambda s: re.sub(r'\s+', ' ', s).strip()
 _ce = chip_eq
