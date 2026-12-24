@@ -1,0 +1,223 @@
+# topic | symbol=meaning ; ...   Fills symbols that a formula uses but its legend does not explain.
+# BASE lines give the meaning of a letter; numbered or lettered versions (T_1, h_fg) are built from it.
+# NAMES are names written with several letters.
+* | e=Euler's number, 2.718 ; Σ=sum of all ; atm=atmospheric
+algebra | N=the number ; a=first number or coefficient ; b=second number or coefficient ; c=constant term ; x=the unknown ; x_i=one term ; x_j=another term ; y=second unknown ; n=exponent or number of terms ; r=term index ; C_r=coefficient of the term ; C_r−1=coefficient of the term before ; P=the polynomial
+algebra NAMES | Δ=discriminant, b² − 4ac
+worded | N=the number ; S_T=distance covered by the target ; t_T=time of the target ; v_ave=average speed ; v_down=speed going down ; v_up=speed going up ; x=the unknown
+progressions | S=sum ; S_∞=sum of endless terms ; n=number of terms ; k=term number ; a=first term ; x=middle term ; b=last term ; c=third number ; d=common difference ; P=the product ; r=common ratio ; A=arithmetic mean ; B=second value ; C=third value ; D=fourth value
+prob-stat | P=probability ; P_r=probability of exactly r successes ; C_r=ways to choose r ; C_n−r=ways to choose the rest ; C_1=ways to choose 1 ; C_n=ways to choose all n ; C_2=ways to choose 2 ; C_3=ways to choose 3 ; E=the event ; A=event A ; B=event B ; n=number of items ; p=chance of success in one try ; x̄=mean ; i=item number ; σ=standard deviation ; x_i=one value ; s=sample standard deviation
+matrices | i=row number ; j=column number ; a_ji=entry in row j, column i ; A=matrix A ; B=matrix B ; T=transpose, rows become columns ; m=number of rows ; n=number of columns ; p=columns of the second matrix ; k=a constant ; C_ij=cofactor ; A_m×n=matrix with m rows and n columns
+complex-vectors | Z=the complex number ; i=imaginary unit, i² = −1 (or unit vector along x) ; a=real part ; b=imaginary part ; r=distance from the origin ; θ=angle ; A=vector A ; B=vector B ; k̂=unit vector along z ; W=work ; a_x=x part of A ; b_x=x part of B ; a_y=y part of A ; b_y=y part of B ; a_z=z part of A ; b_z=z part of B
+trigonometry | A=angle A ; I=intensity ; θ=angle ; x=distance or angle ; t_1/2=half thickness that cuts it in half
+conics | x=x of a point on the curve ; y=y of a point on the curve ; z=z of a point on the surface ; D=coefficient of x ; r_1=distance of point 1 from the origin ; r_2=distance of point 2 from the origin ; θ_1=angle of point 1 ; θ_2=angle of point 2 ; h=x of the center or vertex ; k=y of the center or vertex ; d=distance ; x_1=x of point 1 ; x_2=x of point 2 ; y_1=y of point 1 ; y_2=y of point 2 ; z_1=z of point 1 ; z_2=z of point 2 ; A=coefficient A ; B=coefficient B ; C=coefficient C ; D_0=constant term ; e=eccentricity ; a=half of the long axis ; b=half of the short axis ; r=distance from the origin or axis ; θ=angle ; l=second direction number
+conics NAMES | LR=length of the latus rectum
+diff-calc | y=the function ; k=curvature, or a constant ; x=input value ; h=small step in x ; g=second function ; f=first function ; f'=slope of f ; g'=slope of g ; u=inner function ; t=time ; r=radius ; z=output of the surface ; y'=slope of y ; Q=second function of x and y ; S=position ; v=velocity ; e=Euler's number, 2.718 ; Δy=change in y
+int-calc-de | C=constant of integration ; u=inner function ; V=volume ; y=height of the curve ; n=exponent ; f=function to integrate ; g=second function ; x=input value ; v=second part (by parts) ; θ=angle ; A=area ; I=moment of inertia ; r=radius ; h=height
+polygons | β=exterior angle ; A=area ; s=side length
+triangles | A=area ; a=a side ; B=angle B ; C=angle C ; A_△=triangle area ; x_1=x of corner 1 ; x_2=x of corner 2 ; x_3=x of corner 3 ; y_1=y of corner 1 ; y_2=y of corner 2 ; y_3=y of corner 3
+analytic-geom | x=x of a point on the line ; y=y of a point on the line ; h=x of the center ; k=y of the center ; x_1=x of point 1 ; x_2=x of point 2 ; y_1=y of point 1 ; y_2=y of point 2 ; A=coefficient A ; B=coefficient B ; C=constant ; d=distance ; d_∥=distance between the parallel lines ; Δ=change
+circles | A=area ; S=length ; t=tangent length
+quadrilaterals | A=area
+prisms-cylinders | V=volume ; S=surface area ; A=surface area
+pyramids-cones | V=volume ; S=surface area ; A=surface area ; V_4=volume with 4 faces ; V_6=volume with 6 faces ; V_8=volume with 8 faces ; V_12=volume with 12 faces ; V_20=volume with 20 faces
+spheres | V=volume ; S=surface area ; A=surface area ; A_lune=area of the lune ; V_wedge=volume of the wedge ; V_cyl=cylinder volume ; V_cone=cone volume ; V_sphere=sphere volume
+solids-general | V=volume ; V_prolate=volume, spun about the long axis ; V_oblate=volume, spun about the short axis
+de-laplace | x=input variable ; y=the solution ; v=y divided by x ; M=part that goes with dx ; N=part that goes with dy ; y'=slope of y ; n=power or order ; a_n=coefficient of the highest derivative ; a_1=coefficient of y′ ; a_0=coefficient of y ; C_1=first constant ; C_2=second constant ; a=real part of the root ; b=imaginary part of the root ; P=function multiplying y ; t=time ; L=Laplace transform ; f=function of time ; s=Laplace variable ; f'=slope of f ; τ=earlier time ; g=second function ; ℒ=Laplace transform
+econ-interest | I=interest ; D=discount ; F=future amount ; P=present amount ; n=number of periods ; e=Euler's number, 2.718
+econ-annuities | P=present worth ; P_due=present worth, paid at the start ; i=interest rate per period ; x=growth step ; n=number of payments
+econ-depreciation | V_m=value in the book after m years ; D=yearly depreciation ; i=interest rate ; n=life in years ; m=years passed ; D_m=depreciation in year m ; D_1=depreciation in year 1
+econ-depreciation NAMES | BV=book value ; FC=first cost ; SV=salvage value ; BV_m=book value after m years
+econ-eval | C=cost ; R=resale value ; i=interest rate ; n=life in years ; S=salvage value ; C_∞=cost of running forever ; A=yearly amount ; P=present worth ; D=yearly depreciation ; n_pb=payback time ; B=benefits ; O=operation cost ; M=maintenance cost ; F=first cost ; ΔC=extra cost ; ΔB=extra benefit
+econ-eval NAMES | CC=capitalized cost ; CR=capital recovery ; FC=first cost ; SV=salvage value ; OM=operation and maintenance ; ROR=rate of return
+sci-statics | R=resultant force ; f=friction force ; x=distance ; h=height ; r=radius ; I_g=inertia about the center ; s=arc length ; I_rect=inertia of a rectangle ; I_tri=inertia of a triangle ; I=moment of inertia ; F_x=x part of the force ; F_y=y part of the force ; e=Euler's number, 2.718
+sci-dynamics | g=gravity, 9.81 m/s² ; v=speed ; a=acceleration ; t=time ; v_f=final speed ; v_o=starting speed ; θ=angle ; y=height ; x=horizontal distance ; a_N=acceleration toward the center ; F_c=force toward the center ; f=friction ; F=force ; S=distance ; P=power ; E_rot=spinning energy ; P_in=power going in ; P_out=power coming out ; m=mass ; m_1=first mass ; m_2=second mass ; e=bounciness, 0 to 1 ; v_1=speed of body 1 before ; v_2=speed of body 2 before ; v'_1=speed of body 1 after ; v'_2=speed of body 2 after
+sci-dynamics NAMES | KE=energy of motion ; PE=energy of height
+sci-thermo-ee | Q=heat (or charge) ; t_1=starting temperature ; t_2=final temperature ; Q_L=latent heat ; m=mass ; L=length or latent heat ; Q_gain=heat gained ; Q_loss=heat lost ; Q_T=total heat ; c_w=specific heat of water ; c_st=specific heat of steam ; ΔL=change in length ; k_L=length expansion factor ; ΔV=change in volume ; P=pressure or power ; V=volume or voltage ; V_1=starting volume ; V_2=final volume ; I=current ; R=resistance ; R_T=total resistance ; R_1=first resistor ; R_2=second resistor ; C_T=total capacitance ; C_1=first capacitor ; C_2=second capacitor ; θ_i=angle coming in ; θ_r=angle going out ; p=object distance
+sci-thermo-ee NAMES | pH=acidity ; pOH=basicity
+sci-fluids-shop | d=diameter or depth ; y=distance across the gap ; v=speed ; V=volume ; P=pressure ; γ=specific weight ; F=force ; h̄=depth of the center ; A=area ; F_cy=y part of the force ; F_c=force of the jet ; Q=flow rate ; g=gravity, 9.81 m/s² ; P_1=pressure at point 1 ; v_1=speed at point 1 ; P_2=pressure at point 2 ; v_2=speed at point 2 ; P_jet=power of the jet ; h_L=head loss ; F_b=buoyant force ; V_d=volume pushed aside ; V_o=total volume ; P_atm=air pressure
+sci-strength | M_max=largest bending moment ; d=diameter or depth ; x=distance along the beam ; S_t=hoop stress ; S_L=lengthwise stress
+sci-shop | N=turning speed ; e=efficiency ; t_mill=milling time
+md-materials | d=diameter
+md-strength | σ_12=the two main stresses ; τ_maxmin=largest and smallest shear stress
+md-columns | k=radius of gyration ; L_e=effective length
+md-mechanics | F=force ; e=efficiency
+md-theory-machines | P_2=power at gear 2 ; P_3=power at gear 3 ; P_4=power at gear 4
+md-theory-machines NAMES | MA=mechanical advantage
+md-failure | σ_12=the two main stresses ; τ_12=largest and smallest shear stress ; S_yt=yield strength in tension
+md-shafting | J=polar moment of inertia ; c=distance to the outer surface
+md-couplings-pins | F_b=force on one bolt ; F=force ; b=key width
+md-clutches | r_o=outer radius ; r_i=inner radius ; F_c=centrifugal force ; F_s=spring force ; m=mass of one shoe ; k=ratio of torques
+md-brakes | θ=wrap angle ; d=distance to the pivot
+md-bearings | d=shaft diameter ; y=distance across the film ; v=surface speed ; C_r=radial clearance ; r=shaft radius ; D=bearing diameter ; N=turning speed
+md-spur-gears | I=moment of inertia of the tooth ; M=bending moment on the tooth ; c=half of the tooth thickness ; S_u=ultimate strength
+md-helical-gears | D_p=pitch diameter of the pinion ; D_g=pitch diameter of the gear ; P_a=axial pitch
+md-bevel-gears | N_g=teeth on the gear ; N_p=teeth on the pinion ; D=pitch diameter ; b=face width ; γ=pitch cone angle
+md-gear-trains | N_1=teeth on gear 1 ; N_2=teeth on gear 2 ; N_3=teeth on gear 3 ; N_4=teeth on gear 4 ; N_5=teeth on gear 5
+md-gear-trains NAMES | TV=train value
+md-springs | F_1=first load ; F_2=second load ; δ_1=stretch under the first load ; δ_2=stretch under the second load ; D_m=mean coil diameter
+md-belts | F_2=slack side tension ; F_1=tight side tension ; g=gravity ; f=friction factor ; θ=wrap angle ; β=half of the groove angle
+md-roller-chains | Y=smaller sprocket factor ; p=chain pitch ; A=center distance term
+md-wire-ropes | m=mass
+md-screw-fastenings | D_m=mean thread diameter ; d=bolt diameter ; D_c=mean collar diameter ; A=area ; V=belt speed
+md-welded-joints | A=weld throat area ; L_x=weld length along x ; L_y=weld length along y
+md-machine-shop | M=module ; L_w=length of the work ; L_a=extra length at the ends
+md-machine-shop NAMES | MI=machinability index
+pp-thermo BASE | Q=heat ; W=work ; m=mass ; T=absolute temperature ; V=volume ; P=pressure ; h=enthalpy ; s=entropy ; C=specific heat ; R=gas constant
+pp-thermo | ΔU=change in internal energy ; ΔT=temperature change ; ΔH=change in enthalpy ; C_v=specific heat at constant volume ; C_p=specific heat at constant pressure ; C_n=polytropic specific heat ; W_nf=nonflow work ; W_sf=steady flow work ; k=specific heat ratio ; n=polytropic exponent ; F=Fahrenheit reading ; C=Celsius reading ; g=gravity ; ρ_std=standard density ; γ_std=standard specific weight ; c=compressor clearance or speed ; M=molecular weight ; W_m=work per kg ; Q_A=heat added ; W_net=net work ; T_H=high temperature ; T_L=low temperature ; P_R=reduced pressure ; h=enthalpy ; x=vapor fraction ; H=total enthalpy ; η_exp=expansion efficiency ; η_comp=compression efficiency ; h'_2=actual exit enthalpy ; t_sat=saturation temperature
+pp-thermo NAMES | SG=specific gravity ; COP=coefficient of performance
+pp-fluids BASE | ρ=density ; v=speed ; P=pressure ; z=height ; h=head ; V=volume ; T=temperature
+pp-fluids | W=weight ; d=diameter or depth ; y=distance across the gap ; F=force ; A=area ; γ=specific weight of the fluid ; σ=surface tension ; P_o=pressure on the surface ; V_body=volume of the body ; V_sub=volume under the fluid ; ρ_fluid=density of the fluid ; ρ_body=density of the body ; S=wetted length ; A_p=projected area ; ȳ=depth of the center ; F_y=vertical force ; g=gravity ; R=pipe radius ; e=roughness ; μ_k=kinematic viscosity ; μ_d=dynamic viscosity ; ρ=density ; h_L=head loss ; D=diameter ; L=pipe length ; h_m=manometer reading ; h_L1=head loss in pipe 1 ; h_L2=head loss in pipe 2 ; Q=flow rate ; Q_w=flow over the weir ; C_d=discharge factor ; t=time ; F_d=drag force ; k=specific heat ratio ; M=Mach number ; T=temperature ; T_0=stopped-flow temperature
+pp-fluids NAMES | SG=specific gravity ; SG_fluid=specific gravity of the fluid ; SG_body=specific gravity of the body
+pp-gas-cycles BASE | T=absolute temperature ; P=pressure ; V=volume
+pp-gas-cycles | V_d=swept volume ; V_c=clearance volume ; Q_A=heat added ; m=mass of gas ; C_v=specific heat at constant volume ; C_p=specific heat at constant pressure ; e_Otto=efficiency of the Otto cycle ; k=specific heat ratio ; r_k=compression ratio ; r_e=expansion ratio ; r_c=cutoff ratio ; e_Diesel=efficiency of the Diesel cycle ; Q_AT=total heat added ; e_Dual=efficiency of the dual cycle ; e=efficiency ; T_H=high temperature ; T_L=low temperature ; e_Carnot=efficiency of the Carnot cycle ; e_Brayton=efficiency of the Brayton cycle
+pp-gas-cycles NAMES | MEP=mean effective pressure ; BWR=back work ratio
+pp-fuels | F=mass of fuel ; A=mass of air ; S=sulfur ; O=oxygen ; C=carbon ; t=temperature ; I=indicated power ; E=efficiency ; n=number of carbon atoms ; m=number of hydrogen atoms ; g=grams ; Φ=equivalence ratio ; C_n=n carbon atoms ; H_m=m hydrogen atoms ; O'_a=oxygen in the fuel ; T=temperature ; O_2=oxygen gas ; N_2=nitrogen gas ; H_2=hydrogen gas ; H_2n+2=hydrogen in a paraffin ; H_2n=hydrogen in an olefin ; H_2n−2=hydrogen in a diolefin ; e=excess air
+pp-fuels NAMES | SG=specific gravity ; HHV=higher heating value ; LHV=lower heating value
+pp-diesel | V_D=swept volume rate ; P_mi=indicated mean pressure ; P_b=brake power ; P_ind=indicated power ; P_ind1=indicated power of cylinder 1 ; P_ind2=indicated power of cylinder 2 ; P_b1=brake power, cylinder 1 cut out ; P_b2=brake power, cylinder 2 cut out ; P_mb=brake mean pressure ; e_v=volumetric efficiency ; F=fuel flow ; A=air flow ; P=power ; m_f=fuel flow ; Q_h=heating value of the fuel ; m_g=exhaust gas flow ; C_pg=specific heat of the gas ; t_gin=gas temperature in ; t_gout=gas temperature out
+pp-gas-turbine BASE | h=enthalpy ; T=absolute temperature ; P=pressure
+pp-gas-turbine | W_c=compressor work ; W_t=turbine work ; m_g=gas flow ; C_pg=specific heat of the gas ; W_net=net work ; e_comp=compressor efficiency ; e_turb=turbine efficiency ; m_f=fuel flow ; Q_h=heating value of the fuel ; W_ta=actual turbine work ; W_ca=actual compressor work ; W_aux=power for auxiliaries ; e_regen=regenerator effectiveness ; k=specific heat ratio ; r_p=pressure ratio ; F=thrust ; v_aircraft=speed of the aircraft
+pp-combined BASE | T=absolute temperature ; h=enthalpy
+pp-combined | m_g=gas flow ; C_pg=specific heat of the gas ; m_a=air flow ; C_pa=specific heat of air ; Q_A=heat added ; W_gt=gas turbine work ; h_s=enthalpy of the steam ; h_fw=enthalpy of the feedwater ; e_HRSG=efficiency of the heat recovery boiler ; ε=effectiveness ; m_s=steam flow ; h_b=enthalpy of the blowdown ; e_t=thermal efficiency ; e_st=steam cycle efficiency ; e_gt=gas turbine efficiency ; e_ccideal=ideal combined efficiency
+pp-steam BASE | h=enthalpy ; P=pressure ; v=specific volume
+pp-steam | Q_A=heat added ; W_t=turbine work ; m=steam flow ; W_p=pump work ; h_f2=liquid enthalpy at the exhaust ; h_fg2=latent heat at the exhaust ; m_1=bled steam ; v_f4=liquid volume at point 4 ; v_f6=liquid volume at point 6 ; v_f8=liquid volume at point 8 ; e=efficiency ; e_rt=turbine reheat efficiency ; e_tc=combined thermal efficiency ; V_D=swept volume ; m_s=steam flow ; C_pw=specific heat of water ; e_v=volumetric efficiency ; P_atm=air pressure ; D=diameter ; h_s=enthalpy of the steam ; h_f=enthalpy of the feedwater ; R=ratio ; m_f=fuel flow ; e_b=boiler efficiency ; Q_h=heating value of the fuel ; e_g=generator efficiency ; C=cycles of concentration
+pp-steam NAMES | DBH=developed boiler horsepower ; FE=factor of evaporation ; HS=heating surface ; SR=steam rate ; HR=heat rate ; BH=boiler horsepower
+pp-geothermal BASE | h=enthalpy ; s=entropy ; x=steam fraction ; m=mass flow
+pp-geothermal | s_fg4=entropy of boiling at point 4 ; s_f4=liquid entropy at point 4 ; W_gen=generator output ; m_s=steam flow ; e_t=turbine efficiency ; e_gen=generator efficiency ; e_o=overall efficiency ; m_g=flow from the well ; n=number of wells ; m_s1=steam from the first flash ; m_s2=steam from the second flash ; h_in=enthalpy coming in ; h_out=enthalpy going out ; h_wfin=working fluid enthalpy in ; h_wfout=working fluid enthalpy out
+pp-nuclear | γ=stretch factor ; v=speed ; c=speed of light ; E_p=photon energy ; n_a=absorbed neutrons ; g=grams ; W=work
+pp-nuclear NAMES | KE=energy of motion
+pp-hydro | h_net=net head ; h_g=gross head ; P_gen=generator output ; Q=flow rate ; γ=specific weight of water ; e_h=hydraulic efficiency ; h_eff=effective head ; g=gravity ; Φ=speed ratio ; N=turning speed
+pp-solar | e_a=collector efficiency ; e_o=overall efficiency ; η_pv=panel efficiency
+pp-wind | ṁ=air mass flow ; ρ_a=air density ; A=swept area ; C_p=power factor of the rotor ; v_a=wind speed ; P_out=power delivered
+pp-foundation | L=length ; h=depth ; a=top width ; V_f=volume of concrete ; W_f=weight of the foundation ; S_b=soil bearing strength ; W_m=weight of the machine
+pp-chimney | ρ_g=gas density ; T_g=gas temperature ; P=pressure ; Q=gas flow ; R_g=gas constant of the flue gas ; ρ_a=air density ; H=chimney height ; h_w=draft in water height ; g=gravity ; v_t=ideal gas speed ; h_f=draft lost ; v=actual gas speed
+pp-var-load | A=area ; L=length ; D=demand ; i=interest rate ; k=unit number ; W_maxsim=largest combined demand ; W_maxi=largest demand of each load ; T=time ; W=power ; h=hours
+pp-var-load NAMES | AF=annual factor ; LF=load factor ; CF=capacity factor ; UF=use factor ; DF=demand factor ; PF=plant factor ; PC=plant capacity ; PL=peak load ; AL=average load
+pp-heat-transfer | Q=heat flow ; R=thermal resistance ; k=conductivity ; x=wall thickness ; U=overall heat transfer factor ; k_1=conductivity of layer 1 ; x_1=thickness of layer 1 ; k_2=conductivity of layer 2 ; x_2=thickness of layer 2 ; A=area ; Δt=temperature difference ; r_cr=critical radius ; Q_conv=heat by convection ; Q_rad=heat by radiation ; ε=emissivity ; L=length ; T=absolute temperature ; D=diameter ; Δt_A=difference at end A ; Δt_B=difference at end B ; μ_d=dynamic viscosity ; ρ=density ; g=gravity ; h=surface heat transfer factor
+pp-heat-transfer NAMES | LMTD=log mean temperature difference
+pp-pumps BASE | N=turning speed ; D=impeller diameter ; H=head ; Q=flow rate ; P=pressure or power ; z=height ; v=speed ; h=head
+pp-pumps | h_static=height head ; h_pressure=pressure head ; h_velocity=velocity head ; h_friction=friction head ; H=total head ; z_d=discharge height ; z_s=suction height ; γ=specific weight of water ; P_d=discharge pressure ; P_s=suction pressure ; g=gravity ; v_d=discharge speed ; v_s=suction speed ; h_fd=friction loss, discharge ; h_fs=friction loss, suction ; h_f=friction loss ; f_f=Fanning friction factor ; S=wetted length ; A=area ; P_atm=air pressure ; T=torque ; P_liquid=power to the water ; e_o=overall efficiency ; P_input=power input ; V_d=swept volume rate ; N_s=specific speed ; n=number of stages or cylinders ; N_ss=suction specific speed ; P=power
+pp-pumps NAMES | NPSH=net positive suction head
+pp-compressors BASE | P=pressure ; V=volume rate ; h=enthalpy ; T=absolute temperature
+pp-compressors | V_D=swept volume rate ; D=bore ; L=stroke ; N=turning speed ; n_c=number of cylinders ; n_p=pistons working per turn ; c=clearance ; V_0=free air volume ; W=work ; k=specific heat ratio ; m=mass flow ; e_v=volumetric efficiency ; n=polytropic exponent ; e_poly=polytropic efficiency ; e_o=overall efficiency ; P_im=indicated mean pressure ; W_c=compressor work ; e_m=mechanical efficiency ; e_c=compression efficiency ; e_co=overall compressor efficiency ; P_x=pressure between stages ; P_d=discharge pressure ; Q_R=heat removed ; s=number of stages ; C_p=specific heat of air ; T_x=temperature after the first stage ; W_saved=work saved
+pp-fans BASE | N=turning speed ; D=wheel diameter ; H=head ; Q=air flow ; ρ=air density ; P=power
+pp-fans | h_a=head in meters of air ; H=total head ; g=gravity ; v=air speed ; P_air=power to the air ; γ_a=specific weight of air ; Q=air flow ; e_m=mechanical efficiency
+pp-refrigeration BASE | h=enthalpy ; t=temperature ; P=pressure
+pp-refrigeration | W_c=compressor work ; m=refrigerant flow ; Q_R=heat rejected ; T=absolute temperature ; N=turning speed ; H=heat pump ; P_carnot=ideal power ; P_system=actual power ; P_c=power of the compressor ; Q=heat ; t_f=freezing temperature ; m_1=refrigerant in the low loop ; C_p=specific heat ; W_net=net work ; C=coefficient
+pp-refrigeration NAMES | RE=refrigerating effect ; COP=coefficient of performance ; TR=tons of refrigeration ; SP=specific power ; SC=subcooling ; SH=superheat
+pp-aircon BASE | W=humidity ratio ; h=enthalpy of the air ; t=dry bulb temperature ; m=air flow
+pp-aircon | W=humidity ratio ; P_t=total air pressure ; P_v=pressure of the water vapor ; R=gas constant ; t_db=dry bulb temperature ; n=number of coil rows ; Q_t=total heat ; h_a=enthalpy of dry air ; h_b=enthalpy at the coil surface ; Q_s=sensible heat ; m_s=supply air flow ; Q_L=latent heat ; m_o=outside air flow ; m_r=return air flow ; Q_RE=refrigeration load ; Q_v=ventilation heat ; H=height
+pp-aircon NAMES | BF_C=bypass factor in cooling ; BF=bypass factor ; RH=relative humidity
+pp-cooling-tower | e=efficiency ; t_A=water temperature in ; t_wb1=wet bulb of the air in ; t_B=water temperature out ; C_pw=specific heat of water ; h_1=enthalpy of air in ; h_2=enthalpy of air out ; m_mw=make-up water ; W_1=humidity ratio of air in ; W_2=humidity ratio of air out ; V̇_mw=make-up water flow
+pp-cooling-tower NAMES | COC=cycles of concentration ; EL=evaporation loss ; DL=drift loss ; BL=blowdown loss
+pp-evaporators | m_1=feed flow ; m_2=thick liquor flow ; m_v=vapor flow ; x_v=solids in the vapor ; h_1=enthalpy of the feed ; h_g=enthalpy of the vapor ; h_v=enthalpy of the vapor ; h_f=enthalpy of the liquid ; h_2=enthalpy of the thick liquor ; T_solution=boiling temperature of the solution ; Q=heat ; m_s=heating steam flow ; h_fg=latent heat
+pp-evaporators NAMES | SE=steam economy
+pp-dryers | m_GW=weight of wet material ; m_M=moisture ; m_BD=bone dry material ; M=moisture fraction ; R=regain ; m_R=water removed ; m_GW4=wet material going in ; m_GW5=dried material coming out ; m_a=air flow ; W_3=humidity ratio leaving ; W_2=humidity ratio entering ; Q_sup=heat supplied ; e=efficiency
+pp-piping | t_min=least wall thickness ; S=allowed stress ; P=inside pressure ; D=outside diameter
+pp-mat-handling | H=lift height ; P=power ; C=capacity ; A=cross-section area
+pp-ac-dc BASE | R=resistance ; I=current ; E=generated voltage ; V=voltage ; N=turning speed ; P=power ; t=temperature
+pp-ac-dc | I=current ; P_n=rated power ; a_lap=paths in a lap winding ; a_wave=paths in a wave winding ; I_a=armature current ; I_L=line current ; I_sh=shunt field current ; I_se=series field current ; V_L=line voltage ; R'_a=armature plus series resistance ; R_se=series field resistance ; P_losses=total losses ; P_core=core loss ; P_eddy=eddy current loss ; P_hys=hysteresis loss ; e=efficiency ; P_L=power delivered ; e_max=largest efficiency ; ΔI=change in current ; ΔV=change in voltage ; I_FL=full load current ; V_FL=full load voltage ; R_a=armature resistance ; V_busnew=new bus voltage ; V_bus=bus voltage ; a=number of parallel paths ; P=number of poles, or power ; Z=number of conductors ; Φ=flux per pole ; T=torque ; P_d=power developed ; E_b=back voltage ; V_s=supply voltage ; I_as=armature current at start
+pp-ac-dc NAMES | HP=horsepower
+prisms-cylinders NAMES | SA=total surface area ; LSA=lateral surface area
+pyramids-cones NAMES | SA=total surface area ; LSA=lateral surface area
+spheres NAMES | SA=surface area
+# Single formulas ( @id | ... ); "-" leaves a symbol out
+@alg-heaviside | x=the unknown
+@alg-pf-quadratic | x=the unknown ; r=root of the simple factor ; a=coefficient of x² ; b=coefficient of x ; c=constant term ; P=the polynomial on top ; A=first unknown constant ; B=second unknown constant ; C=third unknown constant
+@alg-pf-quad-rep | x=the unknown ; r=root of the simple factor ; b=coefficient of x ; c=constant term ; P=the polynomial on top ; A=first unknown constant ; B=second unknown constant ; C=third unknown constant ; D=fourth unknown constant ; E=fifth unknown constant
+@alg-pf-linear | x=the unknown ; a=coefficient of x, first factor ; b=constant, first factor ; c=coefficient of x, second factor ; d=constant, second factor ; P=the polynomial on top ; A=first unknown constant ; B=second unknown constant
+@alg-pf-repeated | x=the unknown ; a=coefficient of x ; b=constant term ; P=the polynomial on top
+@alg-pf-int | x=the unknown
+@alg-remainder | a=-
+@wp-total-dist | S_T=total distance ; t_T=total time
+@prog-hp-term | n=term number
+@stat-perm-alike | P=number of arrangements
+@stat-perm | P_r=ways to arrange r of them
+@stat-perm-circle | P=number of arrangements
+@stat-expectation | E=expected value ; P=probability
+@stat-venn2 | n=number of items in a group ; A=group A ; B=group B
+@stat-venn3 | n=number of items in a group ; A=group A ; B=group B ; C=group C
+@ag-polar-dist | D=distance between the points
+@ag-pt-to-plane | D=distance to the plane ; x=x of the point ; y=y of the point ; z=z of the point
+@ag-poly-area | A=area
+@ag-conic-disc | Δ=discriminant, tells the kind of conic
+@ag-sphere | l=z of the center
+@ag-circle-std | x=x of a point on the circle ; y=y of a point on the circle
+@ag-parabola-horiz | x=x of a point on the curve ; y=y of a point on the curve ; h=x of the vertex ; k=y of the vertex
+@ag-parabola-vert | x=x of a point on the curve ; y=y of a point on the curve ; h=x of the vertex ; k=y of the vertex
+@trig-half-life | t_1/2=half-life
+@trig-quadrants | I=first quadrant
+@circle-arc-deg | S=arc length
+@tri-vec-area | B=vector B ; C=vector C
+@dc-normal-line | y=y of a point on the normal ; x=x of a point on the normal ; h=x of the touching point ; k=y of the touching point
+@dc-tangent-line | y=y of a point on the tangent ; x=x of a point on the tangent ; h=x of the touching point ; k=y of the touching point
+@de-euler | y'=derivative of y
+@de-shm | y'=derivative of y
+@dc-second-diff | f'=derivative of f
+@econ-bond-div | A=dividend per period
+@econ-bond-value | C=redeemable value ; P=purchase price ; A=dividend per period ; i=interest rate per period ; n=number of periods
+@econ-annual-cost | A=- ; C=-
+@econ-annual-cost NAMES | AC=annual cost ; FC=first cost
+@st-ig-more | s=- ; e=-
+@sci-gravitation | g=gravity of the planet
+@sci-latent-heat | L=latent heat per kg
+@sci-hydro-curved-r | F_c=resultant force on the surface
+@ht-charles | P=pressure
+@ht-gaylussac | V=volume
+@sci-elec-power | V=voltage
+@ch-molar | L=liter
+@fl-drag | F=drag force on a small ball
+@el-belt-p | e=Euler's number, 2.718
+@sh-clutch | e=Euler's number, 2.718
+@md-mech-belt-friction | e=Euler's number, 2.718
+@md-tm-dof-3d | P_1=joints with 1 freedom ; P_2=joints with 2 freedoms ; P_3=joints with 3 freedoms ; P_4=joints with 4 freedoms ; P_5=joints with 5 freedoms
+@md-clt-start-t | m=mass ; k=radius of gyration
+@md-wr-el-occ | m=-
+@md-scr-v-prop | V=-
+@md-msp-mi | M=- ; I=-
+@pp-th-subcool | S=- ; C=-
+@pp-th-superheat | S=- ; H=-
+@pp-th-charles | c=constant
+@pp-th-rmix | M=- ; W_m=-
+@pp-th-rmix NAMES | MW=molecular weight
+@pp-fm-reynolds | R=- ; e=-
+@pp-fm-reynolds NAMES | Re=Reynolds number
+@pp-fm-minor | h_m=minor head loss
+@pp-fc-excess | T=- ; A=mass of air
+@pp-nuc-na | n_a=atoms in one gram
+@pp-vl-al | A=- ; L=-
+@pp-vl-al NAMES | AL=average load
+@pp-vl-cf | A=- ; L=-
+@pp-vl-cf NAMES | CF=capacity factor ; AL=average load ; PC=plant capacity
+@pp-vl-utf | U=- ; T=- ; F=- ; P=- ; L=- ; C=-
+@pp-vl-utf NAMES | UTF=utilization factor ; PL=peak load ; PC=plant capacity
+@pp-rf-prod | m=mass of the product ; t_1=starting temperature ; t_2=final temperature
+@pp-ac-qt | h_a=enthalpy of the air going in ; h_b=enthalpy of the air leaving
+@pp-ac-qv | h_1=enthalpy of the room air ; h_3=enthalpy of the outside air
+@pp-mh-ca | C=- ; A=-
+@pp-mh-ca NAMES | CA=conveyor capacity
+@pp-el-pow | E=voltage
+@pp-el-droop | V=- ; R=-
+@pp-el-droop NAMES | VR=voltage regulation
+@pp-el-par-droop | V=- ; R=-
+@pp-el-par-droop NAMES | VR=voltage regulation
+@pp-el-torque | P=number of poles
+@pp-gt-regen-e | e_regen=efficiency with a regenerator
+@pp-st-vac-eff | e_v=vacuum efficiency
+@pp-st-pr | P=- ; R=-
+@pp-st-pr NAMES | PR=percent rating ; DBH=developed boiler horsepower ; RBH=rated boiler horsepower
+@pp-st-ese | S=- ; E=-
+@pp-st-ese NAMES | ESE=equivalent specific evaporation ; FE=factor of evaporation
+@pp-st-egrate | e_g=grate efficiency
+@pp-st-cr | C=- ; R=-
+@pp-st-cr NAMES | CR=circulation ratio
+@pp-st-fwh-y | h_A=enthalpy at A ; h_B=enthalpy at B ; h_C=enthalpy at C
+@pp-pm-npsha | N=- ; P=- ; S=- ; H=- ; A=-
+@pp-pm-npsha NAMES | NPSHA=suction head available
+@pp-pm-nss | N_ss=suction specific speed ; P=- ; S=- ; H=- ; R=-
+@pp-pm-nss NAMES | NPSHR=suction head required
+@pp-pm-aff-p | P_1=power, case 1 ; P_2=power, case 2
+@pp-cm-qr | T_1=absolute temperature of the air coming in
+@pp-cm-saved | W_1=work with one stage ; W_2=work with two stages
+@md-tm-4bar-ma NAMES | MA=mechanical advantage
+@pp-vl-dif NAMES | DIF=diversity factor

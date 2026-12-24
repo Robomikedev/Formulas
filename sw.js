@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v219';
+const CACHE_NAME = 'formulas-v220';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -58,6 +58,7 @@ const PRECACHE_ASSETS = [
   './js/core/scene-3d.js',
   './js/core/sheet-order.js',
   './js/core/slide-swipe.js',
+  './js/core/spotlight.js',
   './js/core/studio-2d.js',
   './js/core/studio-3d.js',
   './js/core/var-colors.js',
@@ -71,6 +72,7 @@ const PRECACHE_ASSETS = [
   './js/formulas/mesl-drills-calc.js',
   './js/formulas/scene-3d-overrides.js',
   './js/formulas/slide-notes.js',
+  './js/formulas/symbol-notes.js',
   './js/subjects/cs-mdsp.js',
   './js/subjects/cs-mesl.js',
   './js/subjects/cs-pipe.js',

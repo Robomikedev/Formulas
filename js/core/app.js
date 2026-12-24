@@ -1255,7 +1255,7 @@ function renderMath(slide) {
         displayMode: true,
         throwOnError: false
       });
-      applyFormulaSpotlight(formulaOutput, slide);
+      Spot.bind(slide, formulaOutput, svgContainer);
       fitAllMath();
       return;
     } catch (err) {}
@@ -1295,88 +1295,27 @@ function renderBreakdown(slide) {
   fitAllMath();
 }
 
-function applySvgSpotlight(container, slideId) {
-  if (!container || spotlightVars.size === 0) return;
-  const svg = container.querySelector('svg');
-  if (!svg) return;
-  const dark = document.documentElement.classList.contains('dark');
-  const activeCols = new Set([...spotlightVars].map(v => getSpotlightColor(slideId, v, dark).toLowerCase()));
-  svg.querySelectorAll('line, path, circle, ellipse, polygon, rect, polyline, text').forEach((el) => {
-    const st = (el.getAttribute('stroke') || '').toLowerCase();
-    const fl = (el.getAttribute('fill') || '').toLowerCase();
-    if (activeCols.has(st) || activeCols.has(fl)) {
-      el.classList.add('svg-spot-pulse');
-      if (el.tagName.toLowerCase() !== 'text') {
-        const w = parseFloat(el.getAttribute('stroke-width') || '0');
-        if (w > 0) el.setAttribute('stroke-width', String((w + 1.5).toFixed(1)));
-      }
-    } else if (el.tagName.toLowerCase() === 'text') {
-      el.classList.add('svg-spot-dim');
-    }
+// Symbol highlighting lives in spotlight.js; these keep its state in step with the rest of the slide
+const Spot = window.Spotlight;
+Spot.setNote(document.getElementById('spotNote'));
+Spot.onChange = (keys) => {
+  spotlightVars = new Set(keys || []);
+  const slide = filteredSlides[currentIndex];
+  variableLegend.querySelectorAll('[data-legend-keys]').forEach((row) => {
+    const on = row._keys.some((k) => spotlightVars.has(k));
+    row.classList.toggle('is-spot-active', on);
+    row.classList.toggle('is-spot-dim', spotlightVars.size > 0 && !on);
   });
-}
-
-function getFormulaVarKeys(slide) {
-  const set = new Set();
-  if (!slide || !Array.isArray(slide.legend)) return set;
-  slide.legend.forEach(([sym]) => {
-    parseLegendKeys(sym).forEach(k => set.add(k));
-  });
-  return set;
-}
-
-function applyFormulaSpotlight(container, slide) {
-  if (!container || !slide) return;
-  const validKeys = getFormulaVarKeys(slide);
-  const hasSpot = spotlightVars.size > 0;
-  const compactSpot = new Set([...spotlightVars].map(k => k.replace('_', '')));
-
-  container.querySelectorAll('.katex-spot-hit, .katex-spot-dim').forEach((el) => {
-    el.classList.remove('katex-spot-hit', 'katex-spot-dim');
-  });
-
-  const nodes = container.querySelectorAll('.mord.mathnormal, .mord.mathdefault, .math-var');
-  nodes.forEach((node) => {
-    const raw = (node.textContent || '').trim();
-    if (!raw || raw.length > 3) return;
-    const parentMord = node.closest('.mord');
-    const fullText = parentMord ? (parentMord.textContent || '').replace(/\s+/g, '') : raw;
-    let key = validKeys.has(raw) ? raw : null;
-    if (!key) {
-      for (const vk of validKeys) {
-        if (vk.replace('_', '') === fullText) { key = vk; break; }
-      }
-    }
-    if (!key) return;
-
-    node.dataset.spotVar = key;
-    if (hasSpot) {
-      const hit = spotlightVars.has(key) || compactSpot.has(fullText);
-      node.classList.toggle('katex-spot-hit', hit);
-      node.classList.toggle('katex-spot-dim', !hit);
-    }
-  });
-}
+  if (slide && slide.category !== '2d') Engine3D.requestRender();
+};
 
 function setSpotlight(keys) {
-  const next = new Set((keys || []).map(normalizeVarKey).filter(Boolean));
-  spotlightVars = next;
   haptic(6);
-  refreshSpotlightUI();
+  Spot.pick(keys);
 }
-
-function toggleSpotlight(keys) {
-  const norm = (keys || []).map(normalizeVarKey).filter(Boolean);
-  const same = norm.length > 0 && norm.length === spotlightVars.size && norm.every(k => spotlightVars.has(k));
-  spotlightVars = same ? new Set() : new Set(norm);
-  haptic(6);
-  refreshSpotlightUI();
-}
-
-function clearSpotlight(silent = false) {
-  if (spotlightVars.size === 0) return;
-  spotlightVars.clear();
-  if (!silent) refreshSpotlightUI();
+const toggleSpotlight = setSpotlight;
+function clearSpotlight() {
+  Spot.clear();
 }
 
 function renderSlide2D(slide, forceReload = false) {
@@ -1387,7 +1326,7 @@ function renderSlide2D(slide, forceReload = false) {
       scope: 'slide',
       forceReload,
       fallbackFn: get2DSVG,
-      onRendered: () => applySvgSpotlight(svgContainer, slide.id)
+      onRendered: () => Spot.repaint()
     });
     const nextSlide = filteredSlides[currentIndex + 1];
     if (nextSlide && nextSlide.category === '2d') {
@@ -1395,34 +1334,18 @@ function renderSlide2D(slide, forceReload = false) {
     }
   } else {
     svgContainer.innerHTML = get2DSVG(slide.id);
-    applySvgSpotlight(svgContainer, slide.id);
+    Spot.repaint();
   }
 }
 
-function refreshSpotlightUI() {
-  if (currentScreen !== 'slides') return;
-  const slide = filteredSlides[currentIndex];
-  if (!slide) return;
-  renderLegend(slide);
-  applyFormulaSpotlight(formulaOutput, slide);
-  if (slide.category === '2d') {
-    renderSlide2D(slide);
-  } else {
-    Engine3D.requestRender();
-  }
-}
 function renderLegend(slide) {
-  const hasSpot = spotlightVars.size > 0;
-  const rows = window.FormulaDetails ? window.FormulaDetails.legendRows(slide.legend) : slide.legend;
+  const rows = Spot.rowsOf(slide);
   variableLegend.innerHTML = rows
     .map(([sym, desc]) => {
-      const keys = parseLegendKeys(sym);
-      const isActive = hasSpot && keys.length > 0 && keys.some(k => spotlightVars.has(k));
-      const isDim = hasSpot && keys.length > 0 && !isActive;
       const symText = String(sym).replace(/(^|[\s,/])([A-Za-zα-ωΑ-Ω]+)_\{?([A-Za-z0-9]+)\}?/g, '$1$2<sub>$3</sub>');
       const nice = String(desc).replace(/\s+\|\s+/g, '<br>');
       return `
-        <div data-legend-keys="${keys.join(',')}" class="legend-row ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
+        <div data-legend-keys class="legend-row">
           <span class="dt-sym">${symText}</span>
           <span class="legend-desc">${nice.charAt(0).toUpperCase()}${nice.slice(1)}</span>
         </div>
@@ -1430,12 +1353,9 @@ function renderLegend(slide) {
     })
     .join('');
 
-  variableLegend.querySelectorAll('[data-legend-keys]').forEach((row) => {
-    const raw = row.dataset.legendKeys;
-    if (!raw) return;
-    row.addEventListener('click', () => {
-      toggleSpotlight(raw.split(',').filter(Boolean));
-    });
+  variableLegend.querySelectorAll('[data-legend-keys]').forEach((row, i) => {
+    row._keys = Spot.keysOfSym(rows[i][0]);
+    if (row._keys.length) row.addEventListener('click', () => setSpotlight(row._keys));
   });
 }
 
@@ -1938,19 +1858,31 @@ formulaBox.addEventListener('click', (e) => {
     revealFormula();
     return;
   }
-  const hit = e.target.closest('[data-spot-var]');
-  if (hit && hit.dataset.spotVar) {
-    toggleSpotlight([hit.dataset.spotVar]);
-  }
+  setSpotlight(Spot.keysAt(e.target));
 });
 
 const diagramCardEl = document.getElementById('diagramCard');
+const spotLocked = () => studyMode && !isFormulaRevealed;
 if (diagramCardEl) {
   diagramCardEl.addEventListener('click', (e) => {
-    if (spotlightVars.size > 0 && !e.target.closest('button')) {
-      clearSpotlight();
-    }
+    if (spotLocked() || e.target.closest('button')) return;
+    const keys = Spot.keysNear(e.clientX, e.clientY);
+    if (keys) setSpotlight(keys); else if (Spot.pinned()) clearSpotlight();
   });
+}
+// With a mouse, pointing at a symbol, a part of the drawing or a variable previews it; a click keeps it
+if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+  let last = '';
+  const look = (keys) => {
+    const id = keys ? keys.join(' ') : '';
+    if (id === last) return;
+    last = id;
+    Spot.preview(keys);
+  };
+  const move = (e) => { if (!spotLocked()) look(e.target.closest('button') ? null : Spot.keysAt(e.target)); };
+  [formulaBox, diagramCardEl].forEach((el) => { if (el) { el.addEventListener('pointerover', move); el.addEventListener('pointerleave', () => look(null)); } });
+  variableLegend.addEventListener('pointerover', (e) => { const row = e.target.closest('[data-legend-keys]'); look(row && row._keys.length ? row._keys : null); });
+  variableLegend.addEventListener('pointerleave', () => look(null));
 }
 studyAgainBtn.addEventListener('click', markReviewAgain);
 studyGotItBtn.addEventListener('click', markGotIt);

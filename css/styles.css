@@ -879,23 +879,54 @@ body[data-screen="drill"] #installBtn {
 .ex-answer.is-bad .ex-answer-value { font-size: 0.875rem; font-weight: 500; }
 .ex-tip { margin-top: 0.7rem; font-size: 0.78rem; color: var(--text-muted); }
 
-@keyframes spotPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+/* Symbol highlighting (js/core/spotlight.js) */
+.formula-box { position: relative; overflow: visible !important; }
+.formula-display [data-sp] { cursor: pointer; transition: opacity 0.14s ease, color 0.14s ease; }
+.formula-display.sp-on .katex-html { color: color-mix(in srgb, var(--text) 34%, transparent); }
+.formula-display.sp-on .sp-also { color: var(--text); }
+.formula-display.sp-on .sp-hit { color: var(--accent-text); }
+.formula-display.sp-on[data-tone='sage'] .sp-hit { color: var(--svg-sage); }
+.formula-display.sp-on[data-tone='ochre'] .sp-hit { color: var(--svg-ochre); }
+
+.diagram-svg [data-v] { cursor: pointer; }
+.diagram-svg .body :is(path, rect, circle, ellipse, line, polygon, polyline, text) { transition: opacity 0.14s ease; }
+.diagram-svg.sp-body .body :is(path, rect, circle, ellipse, line, polygon, polyline, text):not(.sp-lit, .sp-has) { opacity: 0.16; }
+.diagram-svg.sp-on text.sp-has:not(.sp-lit), .diagram-svg.sp-on [data-chip-text] { fill-opacity: 0.32; }
+.diagram-svg .sp-dot { opacity: 0; pointer-events: none; }
+.diagram-svg .sp-dot.sp-lit { opacity: 1; }
+.diagram-svg.sp-on tspan.sp-lit { fill-opacity: 1; }
+.diagram-svg.sp-on [data-chip-text] tspan.sp-lit { fill: var(--svg-accent); }
+
+.spot-note {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 94%;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 50%);
+  transition: opacity 0.14s ease;
 }
-
-.svg-spot-pulse { animation: spotPulse 1.15s ease-in-out infinite; }
-.svg-spot-dim { opacity: 0.22 !important; transition: opacity 0.14s ease; }
-
-.katex-spot-hit {
-  color: var(--accent-text) !important;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
-}
-
-.katex-spot-dim { opacity: 0.28; transition: opacity 0.14s ease; }
-.formula-display .katex .mord { cursor: pointer; }
+.spot-note.is-on { opacity: 1; }
+.spot-note b { color: var(--accent-text); white-space: nowrap; }
+.spot-note i { font-style: normal; color: var(--text-muted); }
+.spot-note[data-tone='sage'] { border-color: var(--svg-sage); }
+.spot-note[data-tone='sage'] b { color: var(--svg-sage); }
+.spot-note[data-tone='ochre'] { border-color: var(--svg-ochre); }
+.spot-note[data-tone='ochre'] b { color: var(--svg-ochre); }
 
 /* ==================== ZERO-SCROLL SLIDE & ON-DEMAND DETAILS DRAWER (ALL DEVICES) ==================== */
 .detail-sheet-backdrop {
