@@ -743,24 +743,141 @@ body[data-screen="drill"] #installBtn {
   flex-shrink: 0;
 }
 
-/* ==================== VARIABLE SPOTLIGHT & CALC SLIDERS ==================== */
+/* ==================== DETAILS: VARIABLES, GUIDE, EXAMPLE ==================== */
+.dt-sym {
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  color: var(--accent-text);
+}
+.dt-sym sub { font-size: 0.7em; line-height: 0; }
+.dt-desc { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
+.dt-empty { color: var(--text-muted); font-size: 0.8rem; }
+
+/* one shared symbol column, so every meaning starts on the same line */
+.legend-list { display: grid; grid-template-columns: minmax(2.6rem, max-content) minmax(0, 1fr); }
 .legend-row {
-  padding: 0.28rem 0.45rem;
-  margin: -0.14rem -0.45rem;
-  border-radius: 7px;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.5rem 0.6rem;
+  margin: 0 -0.6rem;
+  border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
 }
-
+.legend-row .dt-sym { max-width: 9rem; overflow-wrap: anywhere; }
+.legend-desc { font-size: 0.875rem; line-height: 1.45; color: var(--text); }
 .legend-row:hover { background-color: var(--surface-alt); }
-
-.legend-row.is-spot-active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-}
-
+.legend-row.is-spot-active { background-color: var(--accent-soft); border-color: var(--accent); }
 .legend-row.is-spot-dim { opacity: 0.38; }
+
+.dt-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.25rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+#panelGuide > * + *, #guideExtras > * + * { margin-top: 1rem; }
+#panelGuide > .hidden + * { margin-top: 0; }
+#guideExtras:empty { display: none; }
+#panelGuide p { font-size: 0.875rem; line-height: 1.55; }
+.dt-trap {
+  padding: 0.6rem 0.8rem 0.7rem;
+  border-radius: 10px;
+  background-color: var(--trap-bg);
+  color: var(--trap-text);
+}
+.dt-trap .dt-label { color: inherit; }
+.dt-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.dt-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.dt-chip .dt-sym { font-size: 0.95rem; }
+.dt-chip b { color: var(--text); font-weight: 700; }
+.dt-solve { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.4rem; }
+.dt-solve-row, .ex-step {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background-color: var(--surface-alt);
+}
+.ex-step-math { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.ex-step-math .katex-display { margin: 0; text-align: left; }
+.ex-step-math .katex-display > .katex { text-align: left; font-size: 1.05rem; }
+
+.ex-given { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); margin-bottom: 0.9rem; }
+.ex-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 0.9rem;
+  align-items: center;
+  min-height: 2.2rem;
+  border-bottom: 1px solid var(--border-muted);
+}
+.ex-row:last-child { border-bottom: 0; }
+.ex-value { font-size: 0.875rem; font-weight: 600; }
+.ex-field { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ex-field input {
+  width: 5.6rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-muted);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ex-field input:hover { border-color: var(--text-muted); }
+.ex-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.ex-field input.is-bad { border-color: var(--accent); background-color: var(--accent-soft); }
+.ex-unit { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.ex-given-text { font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.9rem; }
+.ex-given-text sub { font-size: 0.72em; line-height: 0; }
+.ex-reset { font-size: 0.75rem; font-weight: 700; color: var(--accent-text); background: none; border: 0; padding: 0.1rem 0.2rem; cursor: pointer; }
+.ex-reset:hover { text-decoration: underline; }
+.ex-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.ex-step { gap: 0.75rem; }
+.ex-step-no { flex: none; width: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+.ex-answers { display: grid; gap: 0.4rem; }
+.ex-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background-color: var(--accent-soft);
+}
+.ex-answers .ex-answer { margin-top: 0; }
+.ex-answers { margin-top: 0.4rem; }
+.ex-answer-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-text); }
+.ex-answer-label.dt-sym { font-size: 1.06rem; }
+.ex-answer-label sub { font-size: 0.7em; line-height: 0; }
+.ex-answer-value { font-size: 1rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.ex-answer.is-bad .ex-answer-value { font-size: 0.875rem; font-weight: 500; }
+.ex-tip { margin-top: 0.7rem; font-size: 0.78rem; color: var(--text-muted); }
 
 @keyframes spotPulse {
   0%, 100% { opacity: 1; }
@@ -779,35 +896,6 @@ body[data-screen="drill"] #installBtn {
 
 .katex-spot-dim { opacity: 0.28; transition: opacity 0.14s ease; }
 .formula-display .katex .mord { cursor: pointer; }
-
-.example-given-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 7px;
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  font-size: 0.78rem;
-}
-
-.example-step-box {
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  border-radius: 8px;
-  padding: 0.45rem 0.7rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.example-answer-box {
-  background-color: var(--surface-alt);
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-}
 
 /* ==================== ZERO-SCROLL SLIDE & ON-DEMAND DETAILS DRAWER (ALL DEVICES) ==================== */
 .detail-sheet-backdrop {
@@ -853,7 +941,8 @@ body[data-screen="drill"] #installBtn {
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding: 0.9rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  scrollbar-gutter: stable;
 }
 
 /* Desktop (PC): Pure Diagram + Title + Formula stage; Details floats neatly bottom-right on demand */
@@ -875,32 +964,42 @@ body[data-screen="drill"] #installBtn {
     display: none;
   }
 
-  body.details-open .right-pane {
-    padding-bottom: 268px;
-    transition: padding-bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .right-pane {
-    transition: padding-bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
+  /* Details sits in the same column as the title and formula, so all edges line up */
   #detailCard {
-    right: max(2rem, calc((100vw - 80rem) / 2 + 2.5rem));
-    bottom: 4.5rem;
-    width: min(44vw, 520px);
-    height: 256px;
+    position: static;
+    display: none;
+    width: 100%;
+    flex: 1 1 0 !important;
+    min-height: 250px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
-    opacity: 0;
-    transform: translateY(14px);
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
-  }
-
-  #detailCard.is-sheet-open {
-    opacity: 1;
-    transform: translateY(0);
     pointer-events: auto;
   }
+
+  /* tabs and close button share one row */
+  #detailCard.is-sheet-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    animation: detailIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .detail-tabs { grid-area: 1 / 1; }
+  .detail-sheet-head {
+    grid-area: 1 / 2;
+    padding: 0 0.45rem;
+    border-bottom: 1.5px solid var(--border);
+    border-left: 1px solid var(--border-muted);
+    background-color: var(--surface-alt);
+  }
+  .detail-sheet-head > span { display: none; }
+  .detail-panels { grid-area: 2 / 1 / 3 / 3; }
+  .detail-tab-btn { padding-block: 0.7rem; font-size: 0.8rem; }
+  body.details-open .right-pane { height: 100%; }
+  body.details-open .right-pane-inner { height: 100%; margin-block: 0; }
+
+  @keyframes detailIn { from { opacity: 0; transform: translateY(10px); } }
+
+  body.details-open .formula-box { min-height: 96px; padding-top: 1.1rem !important; padding-bottom: 1.1rem !important; }
 }
 
 /* Mobile & Tablet: Zero-scroll stage + Fixed-height pull-up sheet */

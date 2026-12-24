@@ -477,7 +477,11 @@ function openDetailSheet(tab = null) {
     mobileDetailsBtn.setAttribute('aria-expanded', 'true');
     mobileDetailsBtn.classList.add('is-active');
   }
-  setTimeout(fitAllMath, 30);
+  setTimeout(() => {
+    fitAllMath();
+    if (window.FormulaExamples) window.FormulaExamples.fitMath();
+    if (window.FormulaDetails && guideExtras) window.FormulaDetails.fit(guideExtras);
+  }, 30);
 }
 
 function closeDetailSheet() {
@@ -499,6 +503,7 @@ const trapText = document.getElementById('trapText');
 const intuitionBox = document.getElementById('intuitionBox');
 const intuitionBody = document.getElementById('intuitionBody');
 const guideEmptyMsg = document.getElementById('guideEmptyMsg');
+const guideExtras = document.getElementById('guideExtras');
 
 // ==================== UTILITY & PERSISTENCE ====================
 function haptic(pattern = 10) {
@@ -1408,15 +1413,18 @@ function refreshSpotlightUI() {
 }
 function renderLegend(slide) {
   const hasSpot = spotlightVars.size > 0;
-  variableLegend.innerHTML = slide.legend
+  const rows = window.FormulaDetails ? window.FormulaDetails.legendRows(slide.legend) : slide.legend;
+  variableLegend.innerHTML = rows
     .map(([sym, desc]) => {
       const keys = parseLegendKeys(sym);
       const isActive = hasSpot && keys.length > 0 && keys.some(k => spotlightVars.has(k));
       const isDim = hasSpot && keys.length > 0 && !isActive;
+      const symText = String(sym).replace(/(^|[\s,/])([A-Za-zα-ωΑ-Ω]+)_\{?([A-Za-z0-9]+)\}?/g, '$1$2<sub>$3</sub>');
+      const nice = String(desc).replace(/\s+\|\s+/g, '<br>');
       return `
-        <div data-legend-keys="${keys.join(',')}" class="legend-row flex items-baseline gap-1.5 ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
-          <span class="font-math italic font-semibold text-base nb-accent shrink-0">${sym}</span>
-          <span class="nb-muted leading-snug">= ${String(desc).replace(/\s+\|\s+/g, '<br>')}</span>
+        <div data-legend-keys="${keys.join(',')}" class="legend-row ${isActive ? 'is-spot-active' : ''} ${isDim ? 'is-spot-dim' : ''}">
+          <span class="dt-sym">${symText}</span>
+          <span class="legend-desc">${nice.charAt(0).toUpperCase()}${nice.slice(1)}</span>
         </div>
       `;
     })
@@ -1453,6 +1461,9 @@ function setDetailTab(tab) {
   if (target === 'example' && window.FormulaExamples) {
     setTimeout(() => window.FormulaExamples.fitMath(), 20);
   }
+  if (target === 'guide' && window.FormulaDetails && guideExtras) {
+    setTimeout(() => window.FormulaDetails.fit(guideExtras), 20);
+  }
 }
 
 function renderSlideNotes(slide) {
@@ -1463,12 +1474,13 @@ function renderSlideNotes(slide) {
   if (detailTabGuide) detailTabGuide.disabled = masked;
   if (detailTabExample) detailTabExample.disabled = masked || !hasEx;
 
-  const hasTrap = !!(meta && meta.trap);
+  const trap = (meta && meta.trap) || (window.FormulaDetails ? window.FormulaDetails.extraTrap(slide.id) : '');
+  const hasTrap = !!trap;
   const hasIntuition = !!(meta && meta.intuition);
 
 
   if (hasTrap && !masked) {
-    trapText.textContent = meta.trap;
+    trapText.textContent = trap;
     trapBox.classList.remove('hidden');
   } else {
     trapBox.classList.add('hidden');
@@ -1481,8 +1493,13 @@ function renderSlideNotes(slide) {
     intuitionBox.classList.add('hidden');
   }
 
+  let hasExtras = false;
+  if (guideExtras) {
+    if (masked || !window.FormulaDetails) guideExtras.innerHTML = '';
+    else hasExtras = window.FormulaDetails.renderGuideExtras(guideExtras, slide);
+  }
   if (guideEmptyMsg) {
-    guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition);
+    guideEmptyMsg.classList.toggle('hidden', hasTrap || hasIntuition || hasExtras);
   }
 
   renderBreakdown(slide);

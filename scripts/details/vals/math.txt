@@ -1,0 +1,64 @@
+[*]
+g 9.81 m/s²; k 3; n 5; m 2; x 3; y 4; a 3; b 4; c 5; r 5; h 8; i 0.1; θ 30 deg; d 2; p 2; t 2; z 5
+[algebra]
+a 2; b -7; c 3; x 3; y 2; n 5; r 3; e 2.71828; x_1 3; x_2 0.5; D_x 10; D_y 5; D 5; P 100
+[worded]
+t 4; u 7; h 4; S 120 km; v 60 km/h; S_T 200 km; t_T 5 h; v_1 40 km/h; t_1 2 h; v_2 40 km/h; t_2 3 h; v_down 25 km/h; v_up 15 km/h; v_b 20 km/h; v_c 5 km/h; H 3; M 40; k 4; x 10; y 5; z 5; a 2; b 6; c 9; sum 270; n 3; L 1200 m; L_train 200 m; L_bridge 800 m; fill 4 h; leak 12 h; w 6 m; P 32 m; d 11.66 m; price 500 ₱; cost 400 ₱; L 10 m; S_1 80 km; S_2 120 km; T_1 4; T_2 12; t_u 3
+[progressions]
+a_n 25; a_m 9; n 9; m 1; d 4; a_1 5; a_2 7; S 105; a 1; L 25; b 25; k 5; r 2; GM 5; h 10 m; H_n 0.0625; HM 4; AM 6.25; P 10
+> d 2
+[prob-stat]
+P 0.25; V 400 ₱; n 10; p 0.4; q 0.6; σ 2; μ 4; λ 3; r 3; x 7; s 1.9; z 1.5; x_max 9; x_min 2; Var 4
+[matrices]
+A 5
+[complex-vectors]
+r 5; a 3; b 4; θ 53.13 deg; d 2 m; c 2; A 5; B 6; a_x 2; a_y -1; a_z 2; b_x 1; b_y 2; b_z 2; F 20 N; C 4; V 12; M 40 N·m; W 40 J; A_x 2; α 48.2 deg; B 6; φ 30 deg
+[trigonometry]
+a 3; b 4; c 5; A 30 deg; B 45 deg; C 105 deg; θ 30 deg; x 40 deg; y 20 deg; h 50 m; β 30 deg; α 45 deg; x_0 100; k 0.2; t 5; β_elevation 30 deg; β_depression 30 deg; t_1/2 3.47
+[conics]
+x 3; r 5; θ 60 deg; y 4; D -4; r_1 5; r_2 3; θ_2 70 deg; θ_1 10 deg; x_1 1; y_1 2; x_2 4; y_2 6; z_1 0; z_2 12; z 12; A 1; B 2; C 1; D_0 -12; a 5; b 3; c 4; e 0.8; L 3; R 2; h 2; k 1; E 2; F 5; x' 2; y' 1; p 3; n 3; l 1; centertodirectrix 6.25
+[diff-calc]
+u 2; y 3; k 1; m 2; x 2; h 2; n 3; c 5; v 12 m/s; a 2 m/s²; t 3 s; R_C 5.59; y' 2; y'' 2; κ 0.179; r 3; ṙ 0.5; S 27; s 27 m; Δy 0.4; f' 4; x_n 2; f 1; b 3; f(x_n) 1; Δx 0.1
+[polygons]
+θ 72 deg; n 5; A 40; r 5; h 4; L 6; s 6; P 30; A_1 25; A_2 100; L_1 5; L_2 10; V_1 125; V_2 1000
+[triangles]
+h 4; a 5; b 6; c 7; h_a 5.88; A 14.7; r_a 3.67; s 9; r_i 1.63; r_c 3.57; x 5; b 6
+[analytic-geom]
+x 3; h 3; y 2; k -4; r 6; D -6; E 8; A 1; F -11; x_1 1; y_1 2; x_2 7; y_2 10; m 1.333; r_1 1; r_2 2; x_3 4; y_3 9; B 4; C -5; b 4; a 3; ω 30 deg; p 5; m_1 0.5; m_2 3; Δ -23; e 0.8; distancetofocus 4; distancetodirectrix 5; t 5; LR 12; V 3; C_1 -5; C_2 10; n 2
+[circles]
+A 78.54; r 5; θ 60 deg; c 6; a 3; b 8; d 4; PA 4; PB 9; PC 3; PD 12; t 6; P 30; L 6; D 5; s 9; C 31.42; h 2; D 10
+[quadrilaterals]
+P 28; x 7; D 13; A 60; a 6; b 5; θ 60 deg; s 9; c 5; d 4; C 60 deg; d_1 8; d_2 6; r 3; L 12; w 5; h 5
+[prisms-cylinders]
+x 4 m; a 6 m; b 4 m; c 3 m; r 2 m; h 5 m; A_b 12 m²; L 6 m; A_segment 3 m²; D 2 m; P 10 m; e 5 m
+[pyramids-cones]
+r 3 m; L 5 m; θ 216 deg; R 4 m; h 4 m; x 3 m; F 6; E 12; V 8; P 24 m; P_b 24 m; P_1 24 m; P_2 12 m; θ 3.77 rad; b 3 m; V_4 ~ m³
+[spheres]
+R 6 m; r 4 m; θ 60 deg; E 30 deg; A 80 deg; B 70 deg; C 60 deg; h 3 m; a 4 m; b 2 m; d 4 m
+[solids-general]
+R 6 m; r 2 m; a 5 m; b 3 m; h 4 m; A_1 10 m²; A_2 12 m²; r 3 m; e 0.8
+[int-calc-de]
+L 5 m; x̄ 3 m; I 100 m⁴; A 25 m²; k 200 N/m; x_2 0.3 m; x_1 0.1 m; r 2; w 9.81 kN/m³; h 3 m; F 20 N; m 4
+[de-laplace]
+x 1; m 2; m_1 2; m_2 3; C_1 1; C_2 2; C_3 1; C_4 1; a -1; b 2; n 3; y 2; k 0.05; t 10; P_0 1000; T_s 25; T_0 100; E 12 V; R 4 Ω; L 2 H; ω 3 rad/s; x_0 0.1; T 60; A 4; B 9; P 1000; i 3; v 2
+[econ-interest]
+P 10000 ₱; i 0.08; n 5; F 14693 ₱; O 10000 ₱; d 0.1; A 9000 ₱; i_n 0.12; m 12; i_e 0.1268; f 0.04; years 5; i_real 0.05; D 1000 ₱; I 4000 ₱
+[econ-annuities]
+R 1000 ₱; i 0.1; n 5; P 3791 ₱; F 6105 ₱; F_ord 6105 ₱; F_due 6716 ₱; k 2; G 100 ₱; R_1 1000 ₱; q 0.05; m 2; F_1 6105 ₱; P_1 3791 ₱
+[econ-depreciation]
+FC 100000 ₱; SV 10000 ₱; n 10; m 3; i 0.1; d 9000 ₱; D_m 27000 ₱; BV 73000 ₱; BV_m 73000 ₱; D_T 27000 ₱; k 0.2057; resalevalue 60000 ₱; D 5647 ₱; SOYD 55; BV_m-1 80000 ₱; C 100000 ₱; d_m 9000 ₱; x 2
+[econ-eval]
+C 5000 ₱; R 60 ₱; F 1000 ₱; r 0.06; i 0.08; n 10; CR 15000 ₱; FC 100000 ₱; SV 10000 ₱; OM 5000 ₱; A 5000 ₱; D 9000 ₱; netannualprofit 20000 ₱; capitalinvested 100000 ₱; NetAnnualInflow 25000 ₱; B 30000 ₱; O 5000 ₱; M 3000 ₱; C_ann 15000 ₱; I 100000 ₱; Fixed 40000 ₱; price 500 ₱; VC_u 300 ₱; Variable 45000 ₱; Income 100000 ₱; V 926 ₱; p 500 ₱; v 300 ₱; FC 100000 ₱; Q 300; units 300; B_1 30000 ₱; B_2 45000 ₱; C_1 20000 ₱; C_2 30000 ₱; VC 60000 ₱
+[sci-statics]
+F 100 N; F_x 80 N; F_y 60 N; θ 30 deg; F_1 30 N; F_2 40 N; β 60 deg; α 34.7 deg; M 200 N·m; d 2 m; C 50 N·m; F_r 30 N; f 0.3; N 100 N; φ 16.7 deg; P 80 N; W 200 N; v 10 m/s; H 1500 N; w 50 N/m; L 40 m; T_max 1803 N; S 41 m; y 34 m; c 30 m; x 15 m; s 16 m; T 500 N; h 120 mm; r 25 mm; b 60 mm; D 50 mm; a 30 mm; I_g 5e6 mm⁴; I 8e6 mm⁴; A 3000 mm²; I_x 8.64e6 mm⁴; I_y 2.16e6 mm⁴; k 53.7 mm; MA 4; VR 5; d_P 4 m; d_W 0.8 m; η 0.8; R_h 300 mm; m 7; j 5; R 60.8 N; Ī 5e6 mm⁴; T_1 770 N; T_2 300 N; R 200 mm; p 5 mm
+[sci-dynamics]
+S 100 m; v 20 m/s; t 4 s; v_f 25 m/s; v_o 5 m/s; a 3 m/s²; h 20 m; H 10 m; v_ox 17.3 m/s; v_oy 10 m/s; θ 30 deg; x 30 m; y 10 m; v_x 17.3 m/s; v_y 5 m/s; T 2 s; D 0.5 m; N 10 1/s; ω 20 rad/s; r 0.5 m; ω_o 10 rad/s; ω_f 30 rad/s; α 5 rad/s²; W 200 N; F_c 300 N; R 80 m; φ 11.3 deg; f 0.2; F 100 N; k 200 N/m; P 2 kW; E 5 kJ; m 10 kg; K 200 J; I 2 kg·m²; w 9.81 kN/m³; Q 0.05 m³/s; ṁ_f 0.002 kg/s; Q_h 43000 kJ/kg; V 220 V; I 2 kg·m²; e 0.8; P_out 4 kW; P_in 5 kW; m_1 2 kg; v_1 6 m/s; m_2 3 kg; v_2 2 m/s; v_1' 3 m/s; v_2' 4 m/s; p 200 kg·m/s; h_1 1.5 m; h_2 0.96 m; G 6.674e-11 N·m²/kg²; M 5.97e24 kg; Ī 1.5 kg·m²; d 0.3 m; T 100 N·m; Δt 0.1 s; a_N 4 m/s²; a_T 3 m/s²; γ 9.81 kN/m³; γ_w 9.81 kN/m³; x_1 0.1 m; x 0.2 m
+[sci-thermo-ee]
+m 2 kg; c 4.187 kJ/kg·K; Δt 50 K; L 334 kJ/kg; m_1 1 kg; c_1 0.9 kJ/kg·K; t_1 100 °C; m_2 2 kg; c_2 4.187 kJ/kg·K; t_2 20 °C; t_e 27.8 °C; Q_loss 50 kJ; c_ice 2.09 kJ/kg·K; L_f 334 kJ/kg; c_w 4.187 kJ/kg·K; L_v 2257 kJ/kg; c_st 2.0 kJ/kg·K; k 1.2e-5 1/K; A_o 0.5 m²; k_V 3.6e-5 1/K; V_1 0.02 m³; E 200 GPa; F 212; C 100; K 373; P_1 100 kPa; P_2 200 kPa; V_2 0.01 m³; T_1 300 K; T_2 450 K; P 150 kPa; V 12 V; T 300 K; n 2 ; R_u 8.314 kJ/kmol·K; Q 60 C; A 2e-6 m²; h 10 W/m²·K; ε 0.8; I 2 A; t 300 s; ρ 1.72e-8 Ω·m; R 6 Ω; R_1 10 Ω; R_2 15 Ω; α 0.00393 1/K; A_CM 10000; d_in 0.1; I_1 2 A; I_2 2 A; C_1 4 µF; C_2 6 µF; q_1 2e-6 C; q_2 3e-6 C; r 0.1 m; B 0.5 T; θ 30 deg; v 340 m/s; f 500 Hz; λ 0.68 m; β 80; I_o 1e-12 W/m²; n_1 1; θ_1 30 deg; n_2 1.33; θ_2 22 deg; c_l 3e8 m/s; θ_i 30 deg; d_o 30 cm; d_i 15 cm; I_max 10 A; X 8 Ω; Z 10 Ω; PF 0.8; M 18; N 1.2e24; N_A 6.022e23; molsolute 0.5; Lsolution 2; M_1 2; M_2 0.5; H 0.001; protons 11; neutrons 12; V_STP ~ ; ΔV ~; L_o 2 m; V_T 12 V; I_T 2 A; σ_s 5.67e-8 W/m²·K⁴; O 1e-11; p 3
+[sci-fluids-shop]
+ρ 850 kg/m³; m 850 kg; V 1 m³; γ 8.34 kN/m³; W 8.34 kN; ρ_w 1000 kg/m³; γ_w 9.81 kN/m³; μ 0.02 Pa·s; v 3 m/s; y 0.05 mm; ν 2.35e-5 m²/s; E_B 2.2 GPa; P 200 kPa; σ 0.0728 N/m; d 2 mm; h 5 m; θ 0 deg; P_gage 50 kPa; P_atm 101.325 kPa; F_1 100 N; A_1 0.01 m²; F_2 1000 N; A_2 0.1 m²; P_A 100 kPa; γ_1 9.81 kN/m³; h_1 0.3 m; γ_2 133 kN/m³; h_2 0.2 m; h̄ 3 m; A 2 m²; I_g 0.667 m⁴; F_cx 30 kN; F_cy 40 kN; v_1 2 m/s; v_2 8 m/s; Q 0.05 m³/s; C_d 0.62; z_1 5 m; z_2 2 m; P_1 200 kPa; P_2 150 kPa; H_L 1 m; h_A 0 m; h_L 1 m; h_E 0 m; C_c 0.63; C_v 0.98; f 0.02; L 100 m; D 0.15 m; Re 19125; V_d 0.05 m³; W_o 400 N; B_F 490 N; γ_o 7.85 kN/m³; V_o 0.0625 m³; γ_F 9.81 kN/m³; V_e 0.0125 m³; R 300 N; V_1 0.05 m³; V_2 0.0588 m³; BM 0.8 m; BG 0.5 m; I 20 m⁴; a 2 m/s²; ω 10 rad/s; r 0.3 m; H 0.3 m; c 1400 m/s; ΔP ~ kPa; P_w 4 m; K 2; SG 0.85; b 1 m
+[sci-strength]
+P 50 kN; A 500 mm²; L 2 m; E 200 GPa; F 50 kN; d 20 mm; t 10 mm; τ_u 300 MPa; σ_ult 400 MPa; σ_allow 100 MPa; ε 0.0005; δ 0.5 mm; G 80 GPa; τ 60 MPa; γ 0.00075; ν 0.3; ε_lat 0.00015; ε_long 0.0005; σ 100 MPa; k 1.2e-5 1/K; Δt 50 K; T 800 N·m; c 25 mm; J 6.14e5 mm⁴; D 50 mm; N 10 1/s; M 3 kN·m; I 5e6 mm⁴; Z 5e4 mm³; b 60 mm; h 120 mm; V 10 kN; Q 1.08e5 mm³; w 4 kN/m; x 1 m; e 0.85; D_i 1000 mm; S ~ MPa; θ 0.0326 rad; n 2; P_i 2 MPa; p 2 MPa; a 0.8 m
+> P 50 kN
+[sci-shop]
+D_i 35 mm; d 5 mm; D_o 45 mm; D_m 40 mm; F 200 N; n 8; G 80 GPa; k 10 N/mm; K 1.18; C 8; y 20 mm; k_1 10 N/mm; k_2 15 N/mm; W 200 N; h 50 mm; p 10 mm; L 90 mm; D_1 100 mm; N_1 900 rpm; D_2 300 mm; N_2 300 rpm; T_1 20; T_2 60; T 20; D 80 mm; m 4 mm; T_q 100 N·m; r 40 mm; F_t 2.5 kN; φ 20 deg; P 10 kW; N 10 1/s; a 4 mm; P_d 6 1/in; v 12 m/s; F_1 1500 N; F_2 600 N; f 0.3; θ 2.81 rad; f_t 0.1 mm; n_t 8; Z 8; t 10 mm; lengthtobecut 300 mm; cuttingrate 100 mm/min; feedperstroke 0.5 mm; lengthofseam 2 m; rate 0.5 m/min; V_o 80 V; V_a 30 V; b 12 mm; T 400 N·m; I 5 kg·m²; ω_1 32 rad/s; ω_2 30 rad/s; ω 31 rad/s; r_m 0.5 m; ρ 7200 kg/m³; d_r 20 mm; e 0.65; leaststrength 31.2 kN; solidplatestrength 48 kN; w 60 mm; f_m 96 mm/min; L_s 40 mm; V 5 m/s; S 60 MPa; g 9.81 m/s²; σ 80 MPa; I_a 200 A; x 5 mm; A 300 mm²; σ_t 80 MPa; τ 60 MPa; σ_b 120 MPa

@@ -1,0 +1,141 @@
+pp-th-isom-pt: P_2 150 kPa; T_2 450 K
+pp-th-isob-vt: V_2 1.2 m³; T_2 450 K
+pp-th-isob-w: V_1 0.4 m³; V_2 0.8 m³
+pp-th-isot-ds: V_1 0.4 m³; V_2 0.8 m³
+pp-th-isot-ratio: find P_2; P_1 100 kPa; V_1 0.8 m³; V_2 0.4 m³; P_2 200 kPa
+pp-th-isen-pv: find P_2; k 1.4; V_1 0.8 m³; V_2 0.4 m³; P_1 100 kPa; P_2 264 kPa
+pp-th-poly-pv: find P_2; n 1.3; P_1 100 kPa; V_1 0.8 m³; V_2 0.4 m³; P_2 246 kPa
+pp-th-poly-t: eq0; find T_2; n 1.3; T_1 300 K; V_1 0.8 m³; V_2 0.4 m³; T_2 369 K
+pp-th-poly-q: ΔT 60 K; Q ~ kJ
+pp-th-poly-ds: ΔS ~ kJ/K
+pp-th-du: ΔT 60 K; ΔU ~ kJ
+pp-th-dh: ΔT 60 K; ΔH ~ kJ
+pp-th-pdepth: h 10 m; P ~ kPa
+pp-th-latent: Q_L ~ kJ
+pp-th-mix-rho: V_1 0.003 m³; V_2 0.0025 m³
+pp-th-r-mw: !; R ~ kJ/kg·K
+pp-th-charles: V_2 1.2 m³; T_2 450 K
+pp-th-avogadro: eq0; find MW_2; MW_1 32; m_1 3 kg; m_2 2.625 kg; R_1 0.26 kJ/kg·K; R_2 0.297 kJ/kg·K; MW_2 28
+pp-th-rmix: !; R_m ~ kJ/kg·K; M 29; W_m 1; MW_m 29
+pp-th-pe: h 50 m; PE ~ kJ
+pp-th-ke: !; KE ~ kJ
+pp-th-vel-w: W ~ kJ/kg
+pp-th-stag: !; h_0 ~ kJ/kg; h 2450 kJ/kg
+pp-th-wet-all: v ~ m³/kg
+pp-th-carnot-q: eq2
+pp-th-st-isot: ΔS 0.5 kJ/K; T 300 K
+pp-th-st-isob: Q 160 kJ; ΔH 160 kJ; V_1 0.4 m³; V_2 0.8 m³
+pp-th-st-poly: P_1 500 kPa; V_1 0.1 m³; P_2 100 kPa; V_2 0.35 m³; ΔU 20 kJ; Q ~ kJ
+pp-th-hg-eng: !; t_g 212; t 212; h_g ~ Btu/lbm
+pp-fm-gas-p: P_abs ~ kPa
+pp-fm-stag-si: eq0; !; T_0 ~ K; C_p 1.0 kJ/kg·K
+pp-gc-diesel-ratios: V_2 0.05 m³; V_3 0.1 m³; T_2 994 K; T_3 1988 K; eq1,2
+pp-gc-dual-parts: T_3 1200 K; T_4 2000 K; T_2 689 K
+pp-gc-stirling-q: s_2 1.5 kJ/kg·K; s_1 1.0 kJ/kg·K; Q_A ~ kJ/kg; Q_R ~ kJ/kg
+pp-gc-brayton-w: P_2 600 kPa; T_2 501 K; T_3 1300 K; T_4 779 K
+pp-gc-brayton-q: T_2 501 K; T_3 1300 K; T_4 779 K
+pp-gc-brayton-rp: P_2 600 kPa
+pp-gc-brayton-wmax: eq0; T_3 1300 K; T_1 300 K; W_max ~ kJ
+pp-gc-dual-special: eq0,1
+pp-fc-hhv-hc: !; Q_h ~ Btu/lbm
+pp-fc-ph2o: P_m 101.325 kPa; P_H2O ~ kPa
+pp-fc-cf: t 35; CF ~
+pp-fc-v156: V_15.6 ~ L
+pp-dp-pb-units: !; P_b ~ kW; N 1200; kW 1; eq0
+pp-dp-alt-press: !; P 25; P_s 150 kW; P_h ~ kW
+pp-dp-alt-temp: !; T 540; T_s 520; P_h ~ kW
+pp-dp-alt-stdt: !; T ~ °R; h 5000
+pp-dp-af: !; m_f ~ kg/h; f 60; 
+pp-dp-cl: eq0; CL ~ kW
+pp-dp-rpm: P 6; f 60; N ~ rpm; p 6
+pp-gt-act-qa: Q_A ~ kW
+pp-cc-section: find h_x; m_s 6 kg/s; h_s 3300 kJ/kg; m_g 50 kg/s; T_4 850 K; T_x 600 K; h_x 1217 kJ/kg
+pp-cc-egt: e_gt ~
+pp-st-reheat-qr: eq1; P_6 5000 kPa; P_5 10 kPa; h_1 2200 kJ/kg; W_p ~ kW
+pp-st-regen-q: eq0; Q_A ~ kW
+pp-st-regen-wp: W_p ~ kW
+pp-st-rhreg-qr: eq0; h_4 2200 kJ/kg; h_5 192 kJ/kg; h_6 192 kJ/kg; h_3 2200 kJ/kg; Q_R ~ kW
+pp-st-cogen: Q_R 0 kW; Q_p 10000 kW; Q_A 31000 kW; Q_R 10000 kW; 
+pp-st-vel: !; W_t ~ kW
+pp-st-eng-pmi: eq0; P_mi ~ kPa; K 30 kPa/mm; A 4000 mm²; L 200 mm
+pp-st-eng-mw: C_pw 4.187 kJ/kg·K; C_p 4.187 kJ/kg·K; m 1 kg/s; m_w ~ kg/s; t_2 40 °C; t_1 25 °C
+pp-st-eng-et: m 0.4 kg/s
+pp-st-sr-load: !; e 0.4; e_o 0.4; k 1; W 1; kW 1; SR ~ kg/kWh
+pp-st-hwd: HWD ~ °C
+pp-st-pump: eq0; h_2 197 kJ/kg; h_1 192 kJ/kg; W_p ~ kW
+pp-st-qs: eq0
+pp-st-fe-eng: !; h_s 1195; h_f 180; FE ~
+pp-st-ee: !; m 40000; EE ~ lbm/h; FE 1.05; ASE ~; m_s 40000; m_f 4000; m_ac 40000; eq0
+pp-hy-eo: e_o ~; e_p 0.97; e_m 0.96; e_h 0.9; e_v 0.98; e_gen 0.95; e_t 0.85
+pp-hy-ns-dim: eq0; W 1; k 1; kW 4300; N_rad/s 31.4 rad/s; g 9.81 m/s²; h_net 97 m; N_s ~
+pp-hy-react: P 900 kPa
+pp-wi-ke: !; KE ~ kW; m_a 1000 kg/s; v_a 10 m/s
+pp-wi-kw: !; eq0; P ~ kW; k 1; W 1; kW 1
+pp-mf-thumb: eq0; W 1; L ~ m
+pp-ch-height: h_w 32; ρ_a 1.177 kg/m³; ρ_g 0.65 kg/m³; H ~ m
+pp-ch-hw-m: !; h_w ~ m; H 60 m
+pp-ch-mg: eq0
+pp-ch-hf-emp: !; h_f ~ kPa
+pp-vl-pf: eq0; h 1; 
+pp-ht-uo: !; eq0; R_T 0.0005; U_o ~ W/m²·K; A_o 6.28 m²
+pp-ht-hx-bal: eq0; Q ~ kW
+pp-pm-cost: !; c ~ ₱; E_c 10; t 2000; P_c 23.85; P_input 23.85; c 12
+pp-pm-well: TDH ~ m; OWL 36 m; SWL 30 m; DD 6 m; eq1
+pp-pm-fp: FP ~ kW
+pp-pm-pw-eng: !; P_w ~ hp; Q 800; h 1; H 115; hp 1; SG 1
+pp-pm-recip-vd2: V_d ~ m³/s; D 0.15 m; d 0.03 m; L 0.3 m; N 2 1/s
+pp-pm-slip0: slip ~ m³/s; V_d 0.06 m³/s; Q 0.057 m³/s
+pp-pm-aff-gen: eq0; find Q_2; Q_1 0.05 m³/s; N_1 1200 rpm; N_2 1500 rpm; D_1 0.2 m; D_2 0.22 m; Q_2 0.083 m³/s
+pp-pm-aff-speed: eq0; find Q_2; Q_2 0.0625 m³/s
+pp-pm-aff-dia: eq0; find Q_2; D_1 0.2 m; D_2 0.22 m; Q_2 0.0666 m³/s
+pp-pm-aff-rho: eq0; find P_2; P_1 20 kW; ρ_2 800 kg/m³; H_1 35 m; H_2 28 m; P_2 16 kW
+pp-cm-dyn-gen: find W; W 32 kW; Q 5 kW; ΔH 25 kW; ΔKE 1 kW; ΔPE 0 kW
+pp-cm-aff-speed: eq0; find Q_2; Q_2 0.156 m³/s
+pp-cm-aff-dia: eq0; find Q_2; D_2 0.35 m; Q_2 0.206 m³/s
+pp-cm-aff-rho: eq0; find H_2; H_1 100 kPa; H_2 80 kPa; P_1 10 kW; P_2 8 kW; ρ_2 0.96 kg/m³
+pp-cm-chain: e_co ~; eq0,1
+pp-cm-pr-stage: eq0; find P_x; P_1 100 kPa; P_y 519.6 kPa; P_2 300 kPa; P_x 208 kPa; P_4 900 kPa
+pp-cm-p3: P_1 100 kPa; P_2 2700 kPa; P_4 2700 kPa; P_d 2700 kPa; P_s 100 kPa
+pp-cm-qcw: T_2 312 K; T_1 300 K; t_2 40 °C; t_1 30 °C; Q_cw ~ kW; m_w 0.36 kg/s; m 0.36 kg/s
+pp-fn-aff-gen: eq0; find Q_2; N_2 750 rpm; D_2 1.1 m; Q_2 8.32 m³/s
+pp-fn-aff-speed: eq0; find Q_2; Q_2 6.25 m³/s
+pp-fn-aff-size: eq0; find Q_2; D_2 1.1 m; Q_2 6.66 m³/s
+pp-fn-aff-rho: eq0; find H_2; H_1 50 m; H_2 40 m; ρ_2 0.96 kg/m³; P_1 4 kW; P_2 3.2 kW
+pp-fn-h-bern: P_d 500 Pa; P_s 300 Pa
+pp-rf-m: m ~ kg/s; Q_A 108 kW; TR 30.7; RE 1080 kJ/kg
+pp-rf-ppt: PPT ~ kW/TR
+pp-rf-v1: m 0.1 kg/s; V_1 ~ m³/s
+pp-rf-chill: C_p 4.187 kJ/kg·K
+pp-rf-cw: C_p 4.187 kJ/kg·K; t_1 25 °C; t_2 31 °C; V̇ ~ m³/s
+pp-rf-carnot-q: Q_R ~ kJ/kg; Q_A ~ kJ/kg; W_net ~ kJ/kg
+pp-rf-ev: eq0
+pp-rf-prod-parts: m 0.1 kg/s; t_1 25 °C; t_f -2 °C; t_2 -10 °C; Q_1 ~ kW; Q_2 ~ kW; Q_3 ~ kW
+pp-rf-prod-cool: m 0.1 kg/s; Q ~ kW
+pp-rf-qtot: Q_total ~ kW; Q 25 kW; Q_1 25 kW; misc.loss 0.1
+pp-ac-v-eng: !; v ~ ft³/lbm; t_db 77; P_t 14.7; P_v 0.26; R_a 0.3705
+pp-ac-pv-carrier: !; P_v ~ psi; P_sat 0.31; P_t 14.7; t_db 77; t_wb 65.5; P_atm 14.7
+pp-ac-tdp: eq0; P_v 1.8; t_dp ~ °C
+pp-ac-qa-ref: h_1 1450 kJ/kg; h_4 370 kJ/kg
+pp-ac-oa-qre: h_3 60 kJ/kg; h_1 40 kJ/kg; h_2 40 kJ/kg; h_4 40 kJ/kg; Q_RE ~ kW
+pp-ac-infil: eq0
+pp-ct-el: EL ~ kg/s
+pp-ct-el-perry: !; EL ~ kg/s
+pp-ct-bl-drift: BL ~ kg/s; EL 1.5 kg/s; DL 0.1 kg/s
+pp-ct-full: find t_B; 
+pp-ev-h1: !; h_1 ~ kJ/kg; T_1 40; eq0
+pp-ev-hfg: eq0
+pp-dr-solid: eq0; find W_P; W_P 667 kg/h
+pp-dr-steam: find m_s; m_s 0.18 kg/s; h_2 135 kJ/kg; h_1 60 kJ/kg
+pp-dr-eff-l: !; eq0; e ~; m_R 0.0925; L_v 2400; m_a 5; C_pa 1.0; t_2 100; t_3 45
+pp-pi-tmin-gas: !; t_min ~ in
+pp-pi-hf: D 0.146 m; h_f ~ m
+pp-el-cond: eq0; R 10 Ω; G ~ A/V
+pp-el-vol: V ~ m³
+pp-el-insul: !; ρ 1e12; L 100; R ~ Ω
+pp-el-temp-rho: !; ρ_2 ~ Ω·m; ρ_1 1.72e-8; 
+pp-el-wavep: Y_b 13; Z 240; P 4; m 1; Z 238
+pp-el-eddy: !; eq0; k_e 1.6e-6; P_eddy ~ W; β_m 1.2; f 30; t 0.5; w 10
+pp-el-pd: eq1; P_d ~ kW
+pp-gt-ep: eq0; e_p ~; Ẇ_p 5000 kW; Ẇp 5000 kW; ṁ_f 0.4 kg/s; ṁf 0.4 kg/s
+pp-th-sirr: s_2 6.8 kJ/kg·K; s_2' 7.0 kJ/kg·K; Δs_irr ~ kJ/kg·K
+pp-rf-gas-qr: m 0.5 kg/s; T_2 400 K; T_3 310 K; Q_R ~ kW

@@ -1,0 +1,60 @@
+[*]
+E 200 GPa; G 80 GPa; ν 0.3; g 9.81 m/s²; S_y 350 MPa; S_u 550 MPa; S_yt 350 MPa; S_ut 550 MPa; S_uc 700 MPa; FS 2; f 0.3; μ 0.3; θ_rad 3; θ 30 deg; e 0.8; T 400 N·m; P 20 kW; N 10 1/s; ω 60 rad/s; Design@HP 12 hp
+[md-materials]
+S_y 350 MPa; ε_y 0.00175; σ_y 350 MPa; ε_lat -0.00045; ε_axial 0.0015; ΔD -0.009 mm; D_o 20 mm; δ 0.3 mm; L_o 200 mm; F 3000 N; b 4 mm; t 0.5 mm; K_t 2.2; S_max 220 MPa; S_ave 100 MPa; q 0.85; K_f 1.9; P 3000 kgf; D 10 mm; d 4.2 mm; d_1 0.4 mm; L 0.5 mm; C_1 130; C_2 500; C_H 200; MHN ~ kgf/mm²; BHN ~ kgf/mm²; VHN ~ kgf/mm²; MVHN ~ kgf/mm²; KHN ~ kgf/mm²; RHN ~
+[md-strength]
+P 50 kN; F 50 kN; A 500 mm²; L 2 m; d 20 mm; n 4; n_s 1; A_s 314 mm²; t 10 mm; s 25 mm; S_s 80 MPa; F_s 60 kN; T 800 N·m; c 25 mm; J 6.14e5 mm⁴; D 50 mm; θ 0.03 rad; N 10 1/s; M 3 kN·m; I 5e6 mm⁴; Z 5e4 mm³; b 60 mm; h 120 mm; w 4 kN/m; σ 100 MPa; ε 0.0005; δ 1 mm; τ 60 MPa; γ 2.4e-5 1/K; β 3.6e-5 1/K; α_T 1.2e-5 1/K; A_o 0.5 m²; V_o 0.02 m³; T_1 20 °C; T_2 80 °C; σ_x 80 MPa; σ_y 20 MPa; τ_xy 40 MPa; M_a 3 kN·m; K 160 GPa
+[md-columns]
+K 1; L 3 m; k 25 mm; I 4e6 mm⁴; A 3000 mm²; D 80 mm; h 60 mm; b 80 mm; L_e 3 m; C_c 106; F_c 300 kN; P_cr 300 kN; F 150 kN; α 1.8; e 10 mm; c 40 mm; S_c 170 MPa; P 150 kN
+[md-mechanics]
+F_1 30 kN; F_2 40 kN; θ 60 deg; α 35 deg; δ 55 deg; F_f 60 N; N 200 N; φ 20 deg; T_1 900 N; T_2 300 N; β 3.14 rad; T 2000 N; w 50 N/m; L 40 m; H 1500 N; d 4 m; S 42 m; y 34 m; c 30 m; x 15 m; s 16 m; b 60 mm; h 120 mm; r 25 mm; D 50 mm; a 30 mm; I_g 5e6 mm⁴; A 3000 mm²; m 10 kg; W 100 N; ω 20 rad/s; v 15 m/s; t 4 s; v_1 5 m/s; v_2 15 m/s; ω_1 10 rad/s; ω_2 30 rad/s; v_o 20 m/s; v_ox 17 m/s; v_oy 10 m/s; F 200 N; Δt 0.1 s; m_1 2 kg; m_2 3 kg; v_1' 2 m/s; v_2' 7 m/s; f 0.2; R 80 m; I 10 kg·m²; e 0.5
+[md-simple-machines]
+W_i 500 J; W_o 400 J; W_f 100 J; F_o 2000 N; F_e 250 N; D_i 2 m; D_L 0.2 m; IMA 10; AMA 8; powerout 4 kW; powerin 5 kW; L 400 mm; p 5 mm; R 200 mm; r 180 mm; L_d 4 m; h 1 m; θ 14.5 deg; e 0.8
+[md-theory-machines]
+L 4; p 4; J 4; H 0; P_1 4; P_2 0; P_3 0; P_4 0; P_5 0; H_j 0; T_2 50 N·m; ω_2 20 rad/s; T_4 100 N·m; ω_4 10 rad/s; n 4; r 60 mm; φ 7.2 deg; θ 30 deg; ω 100 rad/s; a_p 400 m/s²; m 2 kg; v 200 mm/s; x 10 mm; r_b 50 mm; R 12 mm; y_b 49 mm; y 60 mm; θ_o 2.094 rad
+> L 25 mm
+[md-failure]
+σ_1 120 MPa; σ_2 40 MPa; σ_x 80 MPa; σ_y 20 MPa; τ_xy 40 MPa; σ_3 0 MPa; S_sy 175 MPa; S_ys 175 MPa; ε_1 0.0006; ε_2 0.0002; ε_3 0; ε 0.00175; S_d 175 MPa; S_all 175 MPa; S_max 200 MPa; S_min 40 MPa; S_m 120 MPa; S_a 80 MPa; S_e 250 MPa; K_f 1.5; R 0.2; A 0.67; τ_max 50 MPa; σ_e 110 MPa; S_s,max 60 MPa
+[md-shafting]
+c 25 mm; J 6.14e5 mm⁴; D_s 50 mm; D_o 60 mm; D_i 40 mm; M 600 N·m; L 2 m; a 45 mm; T 800 N·m; T_e 1000 N·m; M_e 800 N·m; C 0.67; K_s 1.5; K_m 1.5; S_a 100 MPa; S_s 60 MPa; D 50 mm; V 5 kN; Q 1.04e4 mm³; I 3.07e5 mm⁴; b 50 mm; A 1963 mm²; k 2e6 N/m; m 40 kg; δ 0.2 mm; P 50 kW; θ 0.035 rad
+[md-keys-splines]
+D 50 mm; b 12 mm; t 8 mm; L 75 mm; w 12 mm; F 16 kN; F_p 4 kN; R_p 100 mm; R_s 25 mm; S_s 40 MPa; S_c 80 MPa; S_ys 175 MPa; S_yc 350 MPa; S_s,shaft 60 MPa; S_s,key 60 MPa; h 14 mm; F_f 5 kN; f 0.25; d 42 mm; R_m 23 mm; D_m 46 mm; p 7 MPa; A 1800 mm²; n_t 6; F_c 12 kN; k 1000; T_s 400 N·m; e 0.8
+[md-couplings-pins]
+F_f 8 kN; d 50 mm; P 12 MPa; F 20 kN; L 175 mm; A 13700 mm²; F_b 10 kN; d_b 16 mm; S_t 60 MPa; n 4; b 14 mm; S_s 40 MPa; S_c 80 MPa; t 10 mm; D 113 mm; F_t 6 kN; D_bc 150 mm; W_b 1.5 kN; P_b 0.6 MPa; d_2 40 mm; l 60 mm; W_t 9 kN; σ_b 50 MPa; x 5 mm; d_1 20 mm; D_1 150 mm; σ_max 60 MPa; d_o 40 mm; a 20 mm; M 60 N·m; c 10 mm; I 7854 mm⁴; S 6000 psi; HP ~ hp; HP 20 hp; T 400 N·m; N 10 1/s
+[md-clutches]
+F 3 kN; p 0.3 MPa; r_o 100 mm; r_i 60 mm; R_m 80 mm; D 200 mm; d 120 mm; P_max 0.35 MPa; r 80 mm; C 18 N/mm; n 2; n_1 3; n_2 2; n_s 2; A 2500 mm²; α 12.5 deg; P_n 0.2 MPa; b 50 mm; F_n 5 kN; F_e 1.2 kN; F_d 0.8 kN; A_n 15000 mm²; D_m 160 mm; m 2 kg; ω 100 rad/s; F_c 1.6 kN; F_s 0.8 kN; ω_1 75 rad/s; F_net 0.8 kN; F_f 0.25 kN; T_f 30 N·m; R 120 mm; S 125 mm; A_c 6000 mm²; I_m 20 N·m²; ω_2 20 rad/s; H 40 Btu; C_p 0.12 Btu/lbm·°F; w 25 lbm; I 4 kg·m²; Δω 60 rad/s; t 3 s; P_ave 0.25 MPa; P_min 0.2 MPa; W 200 lb; k 10 in; ΔN 300 rpm; T 90 ft·lb; ΔT ~ °F
+[md-brakes]
+F_1 6 kN; F_2 2 kN; θ 3.67 rad; D 300 mm; F_B 1.2 kN; a 60 mm; L 500 mm; b 50 mm; S_t 80 MPa; t 3 mm; P_max 0.7 MPa; R 300 N; P 2 kN; F 600 N; c 40 mm; w 50 mm; r 150 mm; F_L 500 N; F_R 600 N; P_L 2 kN; f_L 0.3; P_R 0.8 MPa; θ_m 90 deg; θ_1 0 deg; θ_2 120 deg; M_n 700 N·m; M_f 250 N·m; M_n' 400 N·m; M_f' 150 N·m; m 1200 kg; v_1 20 m/s; v_2 5 m/s; I 12 kg·m²; ω_1 100 rad/s; ω_2 0 rad/s; E_k 200 kJ; E_p 50 kJ; P_N 3 kN; A 6000 mm²; v 5 m/s; h 0.05 kW/m²·K; A_r 0.3 m²; t_2 120 °C; t_1 30 °C; p 0.4 MPa; T 200 N·m; p_max 0.7 MPa
+[md-bearings]
+d 50 mm; v 3 m/s; y 0.05 mm; h 0.05 mm; μ 0.02 Pa·s; ρ 880 kg/m³; ν 2.3e-5 m²/s; F 8 kN; A 7854 mm²; C_r 0.05 mm; R 25.05 mm; r 25 mm; C_d 0.1 mm; D 50.1 mm; e 0.03 mm; ε 0.6; P 1.6 MPa; L 100 mm; S 0.3; N 20 1/s; T 2 N·m; f 0.01; μ_cP 20; ν_cSt 23; SSU 200; H_g 200 W; Δt 40 °F; k 31; C_h 0.02 kW/m²·K; h_o 0.02 mm; XX 8; d_bore 40 mm; F_eq 5 kN; X 0.56; V 1; F_r 4 kN; Y 1.6; F_a 1.5 kN; N_rpm 1200 ; hr 8000; C 35 kN; L_B 90; F_rB 5 kN; F_rA 4 kN; L_A 180; BM ~ ; BM 30
+[md-spur-gears]
+P_c 12.57 mm; D 80 mm; T 20; C 160 mm; T_2 60; T_1 20; D_g 240 mm; D_p 80 mm; P_d 6; m 4 mm; t_s 6.28 mm; t_t 6.18 mm; c 0.8 mm; d 5 mm; a 4 mm; N_p 1200 rpm; N_g 400 rpm; T_g 60; T_p 20; AoC 20 mm; D_o 248 mm; D_b 225.5 mm; d_o 88 mm; d_b 75.2 mm; θ 20 deg; δ 28 deg; α 14 deg; β 14 deg; a_c 1; G 3; F_t 2.5 kN; S_a 100 MPa; b 40 mm; Y 0.32; M 22 N·m; I 5000 mm⁴; L 9 mm; t 8 mm; F_r 0.9 kN; F_n 2.7 kN; S_as 138 MPa; C_v 0.6; v 5 m/s; P 10 hp; N 600 rpm; F_d 5 kN; e 0.5 mm; P_gear 9.5 kW; P_pinion 10 kW
+[md-helical-gears]
+P_c 13.38 mm; ψ 20 deg; P_dn 6.35; P_d 6; P_cn 12.57 mm; P_a 36.8 mm; θ 20 deg; θ_n 18.9 deg; F_t 2.5 kN; F_r 0.9 kN; F_a 0.9 kN; D 85 mm; T 20; C 170 mm; T_g 60; T_p 20; D_p 85 mm; D_g 255 mm; a 4 mm; t_n 6.28 mm; b 60 mm; F_d 5 kN; v 5 m/s; P 10 hp; N 600 rpm; L 730 mm; W_h 8 mm; T_e 24
+[md-bevel-gears]
+θ_s 90 deg; N_p 900 rpm; N_g 300 rpm; γ_p 18.4 deg; γ_g 71.6 deg; D_p 100 mm; D_g 300 mm; a 5 mm; L 158 mm; d 6.25 mm; γ 18.4 deg; D 100 mm; b 40 mm; P_d 5; c 1.25 mm; F_t 3 kN; T 20; θ_n 20 deg; θ 20 deg; D_m 87 mm; F_n 3.2 kN; R_b 52.7 mm; t 5.9 mm; t_ch1 7.8 mm; a_ch1 5.1 mm; t_ch 5.8 mm; T_e 21; α_add 1.8 deg; α_ded 2.3 deg; N 900 rpm; F_r 1 kN; F_a 0.3 kN; a_st 3.7 mm; θ_c 18.4 deg; T_p 20; W_h 11 mm; N_ph 900 rpm; T 120 N·m
+[md-worm-gears]
+D_g 240 mm; T_g 40; P_a 18.85 mm; λ 14 deg; n 2; L 37.7 mm; D_w 60 mm; N_g 30 rpm; N_w 600 rpm; VR 20; T_w 2; C 150 mm; P_f 1 kW; P 5 kW; e 0.8; P_g 4 kW; P_w 5 kW; W_t 1.5 kN; W_n 4.2 kN; θ_n 14.5 deg; f 0.05; F_s 1.6 kN; F_a 1.5 kN; F_t 3.8 kN; T 80 N·m; W_N 4.2 kN; θ 14.5 deg; P_c 18.85 mm; P_cn 18.3 mm; v 0.5 m/s; W_a 3.8 kN; W_s 1 kN; HP ~ hp
+[md-gear-trains]
+VR 3; TV 0.333; N_1 900 rpm; N_2 300 rpm; N_3 300 rpm; N_4 150 rpm; N_5 150 rpm; N_6 50 rpm; T_1 20; T_2 60; T_3 25; T_4 50; T_5 20; T_6 60; N_sun 600 rpm; N_carrier 150 rpm; N_ring 0 rpm; T_ring 72; T_sun 24; T_planet 24; N_planet -300 rpm; D_1 100 mm; D_2 300 mm; C 200 mm
+[md-flywheels]
+N_1 310 rpm; N_2 290 rpm; N_m 300 rpm; C_f 0.067; E 6 kJ; I_m 30 N·m²; ω_1 32.5 rad/s; ω_2 30.4 rad/s; m_f 150 kg; v_1 16.2 m/s; v_2 15.2 m/s; k 0.5 m; W_f 1500 N; v 15.7 m/s; D_m 1 m; N 5 1/s; v_m 15.7 m/s; b 100 mm; t_rim 60 mm; ρ 7200 kg/m³; W_r 1200 N; W_ah 150 N; F_t 100 kN; F_c 50 kN; m 70 kg; R̄ 318 mm; ω 31.4 rad/s; R 0.5 m; t 60 mm; R_m 0.5 m; D_o 1.1 m; D_i 0.9 m; α 5 rad/s²; I 35 kg·m²; F 200 N; T_f 60 N·m; θ 6.28 rad; T 175 N·m; S_u 400 MPa; d 25 mm; P 2 kW; Time 3 s; x 80; S_s 300 MPa; ΔK 6 kJ; W 1500 N; P_hole 30 ton; A 0.006 m²
+[md-springs]
+D_m 40 mm; d 5 mm; D_o 45 mm; p 10 mm; n_t 10; n 8; SL 50 mm; δ_solid 40 mm; FL 90 mm; δ 25 mm; CL 65 mm; L_1 126 mm; L 1 m; k 10 N/mm; F 200 N; F_1 100 N; F_2 200 N; δ_1 10 mm; δ_2 20 mm; F_t 300 N; δ_t 30 mm; k_1 10 N/mm; k_2 15 N/mm; C 8; K 1.18; K_s 1.06; K_c 1.11; K_b 1.1; K_q 1.06; S_s 170 MPa; b 40 mm; t 5 mm; S_e 300 MPa; n_e 2; n_g 6; S_g 200 MPa; S 250 MPa; W 200 N; h 50 mm; v 1 m/s; G 80 GPa; E 200 GPa
+[md-belts]
+D_2 600 mm; D_1 200 mm; C 1.2 m; θ 2.81 rad; θ_rad 2.81; F_1 1500 N; F_2 600 N; s 300 mm; r 100 mm; F_c 100 N; f 0.3; v 12 m/s; D 200 mm; N 20 1/s; S_b 2 MPa; b 100 mm; t 8 mm; F_i 1000 N; K_θ 0.95; N_p 1; F_net 900 N; T 90 N·m; x 1.75; S_w 2.5 MPa; ρ 1000 kg/m³; m 0.8 kg/m; W 7.85 N/m; β 18 deg; a 2.684; c 5.326; e 0.0136; V_m 3000 fpm; K_d 1.13; SF 1.2; TransmittedHP 10 hp; Adj.RatedHP 4 hp; Adj.RatedHPperbelt 4 hp; K_L 0.98; L_p 80 in; RatedHP 4.2 hp; DesignHP 12 hp; P 10 kW; α_rad 0.17
+> K_θ 0.95
+[md-roller-chains]
+T_2 60; T_1 20; N_1 600 rpm; N_2 200 rpm; D_2 364 mm; D_1 122 mm; p 19.05 mm; T 20; N 10 1/s; v 3.8 m/s; X 6; C 30 in; L_p 100; C_p 40; A 160; θ 9 deg; T_min 17; d 1.5 in; K_r 17; n_s 2; HP 10 hp; HP_input 10 hp; SF 1.3; SF_t 1.5; F_u 30 kN; V 750 fpm; b 2 in; P 1000 kg; HP_rating 13 hp; HP/strand 8 hp; Design@HP 13 hp; @HP/in.ofwidth 7 hp; D 122 mm
+[md-pressure-vessels]
+P_i 2 MPa; D_i 1000 mm; t 12 mm; e 0.85; P 2 MPa; D 1000 mm; S_t 90 MPa; S 80 MPa; D_o 1024 mm; S_a' 90 MPa; r_i 200 mm; P_o 0 MPa; r_o 300 mm; R 1000 mm; P_convex 1.2 MPa; t_convex 20 mm
+[md-wire-ropes]
+W_L 10 kN; n 2; W_R 0.5 kN; a 1 m/s²; F_t 6 kN; D_r 16 mm; L 100 m; E_r 82.7 GPa; A_m 100 mm²; D_w 1 mm; D_s 600 mm; F_u 150 kN; F_b 14 kN; S_b 140 MPa; P_b 5 MPa; FS 5; S_u 1500 MPa; A 1000 m²; W 2000 lb; W_t 1.6 lb/ft; m 1200 kg; Persons ~
+[md-screw-fastenings]
+D_e 18 mm; D_m 18.4 mm; d 16.9 mm; D 20 mm; p 2.5 mm; h 1.5 mm; L 5 mm; T 100 N·m; F 25 kN; b 1.25 mm; n_t 8; F_a 25 kN; A_r 224 mm²; x 0.05 mm; P 200 N; A 245 mm²; S_d 60 MPa; A_s 245 mm²; S_y 250 MPa; S_w 60 MPa; C 5000; W 2 kip; F_i 40 kN; δ_b 0.1 mm; T_i 100 N·m; k 1.5; D_s 100 mm; HP 20 hp; N 5 1/s; α 5 deg; L_t 50 mm; θ 14.5 deg; f 0.15; T_R 45 N·m; T_c 20 N·m; f_c 0.12; D_o 60 mm; D_i 30 mm; D_c 45 mm; T_L 15 N·m; T_t 65 N·m; e 0.35; v 25 mm/s; P_in 2 kW; P_out 0.7 kW; TPI 10; R 300 mm; S_t 90 MPa; F_t 25 kN; no.ofturns 0.5
+[md-riveted-joints]
+t 10 mm; p 60 mm; d 21 mm; A_t 390 mm²; S_t 80 MPa; w 200 mm; n 3; A_s 346 mm²; S_s 60 MPa; n_s 1; A_c 210 mm²; S_c 120 MPa; F 48 kN; F_t 31 kN; F_s 21 kN; F_c 25 kN; L 35 mm
+[md-welded-joints]
+b 8 mm; A 1000 mm²; S_t 80 MPa; L 150 mm; S_s 80 MPa; A_1 600 mm²; A_2 500 mm²; P 60 kN; q 450 N/mm; F 60 kN; t_1 8 mm; t_2 8 mm; L_t 100 mm; L_p 120 mm; F_a 20 kN; L_x 120 mm; L_y 80 mm; y 60 mm; x 40 mm; T 800 N·m; J 6e5 mm³; d 50 mm; M 800 N·m; Z 1963 mm²; S_d,fat 60 MPa; K_s 1.5; t 5.66 mm; e 0.9; S_b 80 MPa; S_allow 80 MPa; h 60 mm
+[md-machine-shop]
+L_c 300 mm; C_r 125 mm/min; n_t 4; N 600 rpm; f_t 0.08 mm; Stroke 200 mm; Rev 600; Feed 0.25 mm; v 100 m/min; f 0.25 mm; d 2 mm; v_t 80 m/min; v_s 100 m/min; n 0.25; C 300; T 60 min; F_c 1200 N; F_r 300 N; F_f 500 N; D 50 mm; t_o 0.25 mm; t_c 0.5 mm; φ 27 deg; α 10 deg; v_c 50 m/min; F_T 600 N; F_s 900 N; F_n 1000 N; b 4 mm; A_s 2.2 mm²; β 36 deg; r 0.5; f_r 200 mm/min; A_r 400 mm²; d_c 80 mm; w 50 mm; S_E 0.05 kW·min/cm³; MRR 40 cm³/min; V 25 m/min; T_m 0.5 min; t 30 mm; D_p 20 mm; A 6 mm; TPF 0.6; L 200 mm; A_o 5000 mm²; A_f 500 mm²; k 300 MPa; l_c 80 mm; D_e 200 mm; h 0.02 mm; D_w 50 mm; L_w 200 mm; L_a 20 mm; S_ave 400 MPa; F 1400 N; Q 5e4 mm³/min; P_s 2 kW; x 5 mm; M.I. ~

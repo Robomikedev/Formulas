@@ -1,0 +1,307 @@
+md-mat-cutting-hardness: C_H ~ N/mm²
+md-mat-vhn: P 30 kgf; d_1 0.5 mm
+md-mat-mvhn: P 30 kgf; d_1 0.5 mm
+md-mat-khn: P 0.5 kgf; L 0.15 mm
+md-mat-su-bhn-si: BHN 200; S_u ~ MPa
+md-mat-su-bhn-en: BHN 200; S_u ~ psi
+md-str-punching-area: d 20 mm
+md-str-shaft-power: T 800 N·m; P ~ W
+md-str-flexure: M 2 kN·m; c 60 mm; I 8.64e6 mm⁴; σ ~ MPa
+md-str-bending-solid: M 1 kN·m; σ ~ MPa
+md-str-bending-hollow: M 1 kN·m; σ ~ MPa; D 60 mm; d 40 mm
+md-str-bending-rect: M 3 kN·m; Z 5e4 mm³; σ ~ MPa
+md-str-torsion-hollow: D 60 mm; d 40 mm
+md-str-polar-hollow: D 60 mm; d 40 mm
+md-str-i-hollow: D 60 mm; d 40 mm
+md-str-beam-cant-c-m: F 5 kN
+md-str-beam-cant-c-d: F 5 kN; I 8e6 mm⁴
+md-str-beam-ss-c-m: F 10 kN
+md-str-beam-ss-c-d: F 10 kN
+md-str-beam-fix-c-m: F 10 kN
+md-str-beam-fix-c-d: F 10 kN
+md-str-thermal-vol: ΔV ~ cm³
+md-str-principal-angle: θ_p ~ deg
+md-str-col-johnson: k 30 mm
+md-str-col-alpha-john: k 30 mm
+md-str-col-alpha-euler: k 20 mm
+md-str-col-euler: k 20 mm; A 2000 mm²
+md-mech-res-collinear: R ~ kN; F_1 40 kN; F_2 30 kN
+md-mech-res-perp: R ~ kN
+md-mech-res-angle: θ ~ deg
+md-mech-res-cos: R ~ kN
+md-mech-res-sin: eq0; find δ; F_1 30 kN; R 36.06 kN; θ 60 deg; δ 46.1 deg
+md-mech-friction-angle: φ 16.7 deg; θ 16.7 deg; μ ~
+md-mech-slide: θ 20 deg; φ ~ deg
+md-mech-belt-friction: find T_1; μ 0.3; β 3.14 rad; T_1 770 N; T_2 300 N
+md-mech-moi-circ2: D 50 mm
+md-mech-parallel-axis: d 40 mm; I ~ mm⁴; I_g 5e6 mm⁴
+md-mech-ref: a 3 m/s²; REF ~ N
+md-mech-cf: r 0.5 m; W 100 N
+md-mech-tangential-f: α 5 rad/s²; r 0.5 m; W 100 N; T ~ N·m
+md-mech-rect-v: a 3 m/s²; v_2 ~ m/s
+md-mech-rect-v2: a 3 m/s²; s 20 m; v_2 ~ m/s
+md-mech-rect-s: a 3 m/s²; s ~ m
+md-mech-rot-w: α 5 rad/s²; ω_2 ~ rad/s
+md-mech-rot-w2: α 5 rad/s²; θ 40 rad; ω_2 ~ rad/s
+md-mech-rot-th: α 5 rad/s²; θ ~ rad
+md-mech-proj-comp: θ 30 deg
+md-mech-proj-x: θ 30 deg; t 1.5 s
+md-mech-proj-y: θ 60 deg; t 2 s
+md-mech-proj-range: θ 30 deg
+md-mech-proj-hmax: θ 30 deg; h ~ m
+md-mech-impulse: find F; F 1000 N; v_1 5 m/s; v_2 15 m/s
+md-mech-momentum: v_1 6 m/s; v_2 2 m/s; v_1' 3 m/s; find v_2'
+md-mech-restitution: v_1 6 m/s; v_2 2 m/s; v_1' 3 m/s; v_2' 5 m/s; e ~
+md-mech-bank-ideal: θ ~ deg
+md-mech-bank-fric: find v; v 20 m/s; θ 15 deg; φ 11.3 deg; R 80 m
+md-mech-bank-min: eq0; find v; v 5 m/s; θ 15 deg; f 0.2; R 80 m
+md-mech-moi-ell: a 60 mm; b 30 mm
+md-mech-moi-ell-y: a 60 mm; b 30 mm
+md-sm-incline-ang: θ 15 deg
+md-sm-wheel-axle: R 200 mm; r 50 mm
+md-sm-incline-sin: θ ~ deg
+md-tm-chain-pairs: L 4; p 4
+md-tm-klein: find L; L 4
+md-tm-dof-3d: L 2; P_1 1; DOF ~
+md-tm-sc-ratio: L 240 mm; r 60 mm; n ~
+md-tm-sc-pos-exact: L 240 mm; r 60 mm; x_p ~ mm
+md-tm-sc-angle: φ ~ deg
+md-tm-sc-vel: v_p ~ m/s
+md-tm-sc-acc: a_p ~ m/s²
+md-tm-cr-omega: ω_cr ~ rad/s
+md-tm-cr-alpha: α_cr ~ rad/s²
+md-tm-cam-phi-off: v 2000 mm/s; ω 100 rad/s; x 10 mm; φ ~ deg
+md-tm-cam-phi-rad: v 2000 mm/s; ω 100 rad/s; φ ~ deg
+md-tm-cam-par1-r: L 25 mm; θ 0.7 rad; R ~ mm
+md-tm-cam-par1-v: L 25 mm; θ 0.7 rad; Ṙ ~ mm/s
+md-tm-cam-par1-a: L 25 mm; R̈ ~ m/s²
+md-tm-cam-par2-r: L 25 mm; θ 1.4 rad; R ~ mm
+md-tm-cam-par2-v: L 25 mm; θ 1.4 rad; Ṙ ~ mm/s
+md-tm-cam-par2-a: L 25 mm; R̈ ~ m/s²
+md-tm-cam-harm-r: L 25 mm; θ 0.7 rad; R ~ mm
+md-tm-cam-harm-v: L 25 mm; θ 0.7 rad; Ṙ ~ mm/s
+md-tm-cam-harm-a: L 25 mm; θ 0.7 rad; R̈ ~ m/s²
+md-tm-cam-cyc-r: L 25 mm; θ 0.7 rad; R ~ mm
+md-tm-cam-cyc-v: L 25 mm; θ 0.7 rad; Ṙ ~ mm/s
+md-tm-cam-cyc-a: L 25 mm; θ 0.7 rad; R̈ ~ m/s²
+md-fail-vm-design: eq0
+md-fail-cm-opp: find FS; σ_2 -40 MPa; FS 3
+md-fail-gerber: find FS; FS 1.8
+md-shf-twist: θ ~ rad
+md-shf-mh-008-t-si: D ~ mm; T 800 N·m
+md-shf-pme-main: P ~ hp
+md-shf-crit-single: ω_c ~ rad/s
+md-shf-fn: f_n ~ Hz
+md-shf-eq-str: D ~ mm
+md-shf-vert-shear: S_v ~ MPa
+md-shf-vmax: S_v,max ~ MPa
+md-shf-halfwt-di: D_o 60.36 mm
+md-key-same-w: t 12.5 mm
+md-key-rect-l: L 62.5 mm
+md-key-moore: h 8 mm; w 12 mm
+md-key-gib-h: t 8.33 mm
+md-key-shaft-75: S_s 60 MPa
+md-key-fric: F ~ kN; f 0.25; F 16 kN
+md-spl-root: h 4 mm
+md-spl-rm: h 4 mm
+md-spl-crush: h 4 mm; S_c ~ MPa
+md-spl-sae-k: T ~ in·lb; k 1000; D 2 in; L 3 in
+md-cpl-comp-ff: P 2 MPa; F_f ~ kN
+md-cpl-muff-tc: b 14 mm
+md-cpl-muff-dim: D ~ mm
+md-cpl-power: P ~ W; T 400 N·m
+md-pin-kn-rod: D 25 mm
+md-pin-kn-eye-t: d 20 mm; d_o 45 mm; b 25 mm
+md-pin-kn-fork-t: d 20 mm; d_o 45 mm; a 15 mm
+md-pin-kn-eye-c: d 25 mm; b 25 mm
+md-pin-kn-fork-c: d 25 mm; a 15 mm
+md-pin-kn-shear1: d 25 mm
+md-pin-kn-shear: d 25 mm
+md-pin-kn-tear-eye: d 20 mm; d_o 45 mm; b 25 mm
+md-pin-kn-tear-fork: d 20 mm; d_o 45 mm; a 15 mm
+md-pin-kn-bend: M 125 N·m; c 12.5 mm; I 19175 mm⁴; b 50 mm; F 20 kN
+md-pin-taper-t: !; T 3540 in·lb; D 2 in; S 6000 psi; d ~ in
+md-pin-taper-hp: !; HP 20 hp; N 600 rpm; D 2 in; S 6000 psi; d ~ in
+md-pin-taper-s: !; T 3540 in·lb; D 2 in; d 0.6 in; S ~ psi
+md-clt-diskbrk-a: θ 60 deg
+md-clt-cone-sin: eq0; find α; α 12.5 deg; b 185 mm; r_o 100 mm; r_i 60 mm
+md-clt-cone-pn: F 1.5 kN
+md-clt-cent-a: θ 1.047 rad; θ_rad 1.047; b 50 mm; R 120 mm
+md-clt-cent-p: θ 1.047 rad; θ_rad 1.047; b 50 mm; R 120 mm; F_net 0.8 kN; A_c 6283 mm²
+md-clt-temp: !; ΔT ~ °F
+md-clt-start-t: T ~ N·m; α 12.5 rad/s²; I 4 kg·m²; I_m 4 kg·m²
+md-brk-band-ratio: find F_1; F_1 6 kN; F_2 2 kN; f 0.3; θ 3.67 rad
+md-brk-blk-ccw: F 600 N
+md-brk-blk-f: θ 1.05 rad; θ_rad 1.05
+md-brk-blk-pmax-p: θ 1.05 rad; θ_rad 1.05; P_max 0.7 MPa
+md-brk-blk-pmax-t: θ 1.05 rad; θ_rad 1.05
+md-brk-dbl-f: eq0; F_L ~ N; θ_L 1.05 rad; f_L 0.36
+md-brk-shoe-p: θ 60 deg; p ~ MPa
+md-brk-shoe-t: T ~ N·m; P_R 0.8 MPa; P_L 0.5 MPa
+md-brk-shoe-fr: c 200 mm
+md-brk-shoe-fl: c 200 mm
+md-brk-shoe-mm: P_L 0.5 MPa; P_R 0.8 MPa; M_n' ~ N·m; M_f' ~ N·m
+md-brk-shoe-pl: c 200 mm; F 2250 N; P_L ~ MPa; F_L 2250 N
+md-brk-ek-trans: E_k ~ kJ
+md-brk-ek-rot: E_k ~ kJ
+md-brk-hg-tot: H_g ~ kJ
+md-brg-tau: F 4 N; A 0.008 m²; τ ~ kPa
+md-brg-newton-visc: y 0.05 mm
+md-brg-hd-mckee: !; H_d ~ ft·lb/min
+md-brg-visc-thin: eq0; τ 1200 Pa; h 0.05 mm; v 3 m/s; μ ~ Pa·s
+md-brg-life-ratio: find L_A; L_A 176; L_B 90; k 3
+md-brg-petroff-shear: T ~ N·m
+md-sg-pd: P_d ~ 1/in; D 80 mm
+md-sg-add: !; a ~ in
+md-sg-wk: !; W_k ~ in
+md-sg-tt-std: !; t_t ~ in
+md-sg-pc-ts: t_s 6.33 mm; t_t 6.24 mm
+md-sg-angle-act: δ ~ deg
+md-sg-lewis: !; S_a 15000 psi; b 1.5 in; Y 0.32; P_d 6; F_t ~ lb
+md-sg-ft-torque: T 100 N·m; D 80 mm; F_t ~ kN
+md-sg-tooth-stress: F_t 2.5 kN; M 22 N·m; t 8 mm; I 1707 mm⁴; b 40 mm
+md-sg-buckingham: F_d ~ lb; F_t 560 lb; v 980 fpm; b 1.5 in; C 1660
+md-sg-ac: a_c ~ mm; a 4 mm
+md-sg-tp-min: a_c 1
+md-hg-pa-pd: !; P_a ~ in
+md-hg-theta-n: θ_n ~ deg
+md-hg-cos-psi: eq0; find ψ; P_d 5.97; ψ ~ deg; ψ 20 deg
+md-hg-sin-psi: ψ ~ deg; ψ 20 deg
+md-hg-fr-fn: F_n 2.8 kN
+md-hg-fa-fn: F_n 2.8 kN
+md-hg-ft-fn: F_n 2.8 kN
+md-hg-dia: !; D ~ in
+md-hg-center: !; C ~ in
+md-hg-add: !; a ~ in
+md-hg-wh: !; W_h ~ in
+md-hg-tn: !; t_n ~ in
+md-hg-buckingham: F_d ~ lb; F_t 560 lb; v 980 fpm; b 2.4 in; C 1660
+md-hg-power: !; F_t 560 lb; v 980 fpm; P ~ hp
+md-bg-gam-p: γ_p ~ deg
+md-bg-gam-g: γ_g ~ deg
+md-bg-shaft-ang: θ_s ~ deg
+md-bg-speed-ang: γ_g ~ deg; find γ_g; γ_g 71.6 deg
+md-bg-face-ang: β ~ deg
+md-bg-prop: !; a ~ in; d ~ in; c ~ in
+md-bg-depth: !; W_k ~ in; W_h ~ in; t_t ~ in
+md-bg-tt: !; t_t ~ in
+md-bg-te: T 20; T_e ~
+md-bg-t-small: t_t 7.9 mm; t ~ mm
+md-bg-tch-lg: t_t 7.9 mm
+md-bg-ach-lg: t_t 7.9 mm
+md-wg-center-agma: C ~ in; HP 5 hp; D_g 9.4 in; D_w 2.4 in; D_p 2.4 in
+md-wg-lead-compact: λ ~ deg
+md-wg-ft-wt: eq0; find F_t; F_t 4.8 kN; W_t 1.5 kN; e 0.8; λ 14 deg
+md-wg-eff-max: λ ~ deg
+md-wg-react: eq0; F_s 1.6 kN
+md-gt-tv: VR 3; TV ~
+md-gt-compound: VR ~
+md-fw-moi: eq0; m_f 150 kg; k 0.5 m; I_m ~ kg·m²
+md-fw-rim-wt: W_r ~ N; ρ 70.6 kN/m³; D_m 1 m; b 100 mm; t_rim 60 mm
+md-fw-hoop-gen: ρ 70.6 kN/m³; S ~ MPa
+md-fw-hoop-ci: S ~ psi; v 80 ft/s
+md-fw-thinrim-moi: I_m ~ kg·m²; m_f 70 kg
+md-fw-disc: I_m ~ kg·m²; ρ 7200 kg/m³
+md-fw-torque: I_m 35 kg·m²; T ~ N·m
+md-fw-torque-fric: find T; T 235 N·m; I_m 35 kg·m²
+md-fw-work-ke: find T; T 380 N·m; I_m 35 kg·m²
+md-fw-alpha-t: α ~ rad/s²; t 0.5 s
+md-fw-alpha-th: α ~ rad/s²
+md-fw-punch-f: t 12 mm; d 25 mm
+md-fw-punch-e: F 377 kN; t 12 mm; E ~ kJ
+md-fw-punch-ton-c: !; P_ton ~ ton; x 80; d 1 in; t 0.5 in
+md-spr-series: F_t ~ N; F_1 200 N; F_2 200 N
+md-spr-parallel: F_1 100 N; F_2 150 N; δ_1 10 mm; δ_2 10 mm
+md-spr-def-sq: b 5 mm
+md-spr-stress-sq: b 5 mm
+md-spr-stress-rec: b 8 mm; t 4 mm; D_m 40 mm
+md-spr-def-rec: b 8 mm; t 4 mm; D_m 40 mm; δ ~ mm
+md-spr-leaf-se: F 2 kN; b 50 mm; t 8 mm; L 0.4 m
+md-spr-leaf-sg: F 2 kN; b 50 mm; t 8 mm; L 0.4 m
+md-spr-leaf-def: F 2 kN; b 50 mm; t 8 mm; L 0.4 m
+md-spr-leaf-pre-s: F 2 kN; b 50 mm; t 8 mm; L 0.4 m
+md-spr-leaf-pre-d: F 2 kN; b 50 mm; t 8 mm; L 0.4 m
+md-spr-impact-fall: find F; F 1200 N; W 200 N; h 50 mm; δ 25 mm
+md-blt-open-ang: eq0; C 1.2 m
+md-blt-ang-rad: eq0
+md-blt-ratio: find F_1; F_1 1500 N; F_2 600 N; F_c 0 N
+md-blt-diff: eq0; find F_1; F_1 1260 N; F_2 600 N; F_c 100 N
+md-blt-power: eq0; P ~ kW
+md-blt-rubber: N_p ~
+md-blt-bt: !; find b; b 6 in; P 15 hp; v 60 ft/s; x 1.75; S_w 300 psi; ρ 0.035 lb/in³; g 32.2 ft/s²; t 0.25 in
+md-blt-fi-emp: !; F_i ~ lb/in; lbinofwidth 1
+md-blt-v-ratio: find F_1; F_1 1700 N; F_2 200 N; F_c 100 N; θ 2.81 rad; β 18 deg
+md-blt-v-diff: F_1 1700 N; F_2 200 N; F_c 100 N; x ~
+md-blt-v-lp: L_p ~ in; L_n 80 in
+md-chn-c-est: eq0
+md-chn-hp-link: !; T_1 20; N_1 600 rpm; p 0.75 in; HP/strand ~ hp
+md-chn-hp-roll: !; T_1 20; N_1 600 rpm; p 0.75 in; HP/strand ~ hp
+md-chn-strands: HP_rating 14 hp; HP/strand 7 hp; Design@HP 14 hp; n_s ~
+md-pv-lame-axial: S_a' ~ MPa
+md-wr-wt: W_R ~ lb
+md-wr-wtotal: W_L 2 kip; W_R 200 lb; W_t ~ lb
+md-wr-fb: E_r 82.7 GPa; A_m 100 mm²; D_w 1 mm; D_s 600 mm
+md-wr-el-occ: A 11000 ft²
+md-wr-el-cap: Persons ~
+md-wr-el-us1: A 40 ft²; W ~ lb
+md-wr-el-us2: A 60 ft²; W ~ lb
+md-wr-el-si1: A 3 m²; W ~ kg
+md-wr-el-si2: A 5 m²; W ~ kg
+md-scr-sb: D 24 mm; x 0.05 mm; L 100 mm; S_b ~ MPa
+md-scr-impact: h 5 mm; P 200 N; L 100 mm; S_t ~ MPa
+md-scr-elong: eq0; find δ_b; p 2.5 mm; no.ofturns 0.25; δ_b 0.6 mm
+md-scr-ti-c: C 0.2; T_i ~ N·m; F_i 25 kN
+md-scr-lead-ang: α ~ deg
+md-scr-eff-gen: e ~; F 25 kN; L 5 mm; T_R 65 N·m; T 65 N·m
+md-scr-eff-lever: e ~; F 80 N; F_e 80 N; R 0.3 m; L 5 mm; W 9 kN
+md-scr-vallance: F_a ~ lb; S_w ~ psi
+md-riv-unwin-mm: d ~ mm
+md-riv-unwin-in: d ~ in
+md-wld-long-j: J ~ mm⁴
+md-wld-circ-tors: J ~ mm⁴
+md-wld-circ-bend: Z ~ mm³
+md-msp-cr-saw: Rev 60 rpm; Stroke 1; Feed 0.25 mm; C_r ~ mm/min
+md-msp-turn-p: !; F_c 1200 N; v 100 m/min; P ~ W
+md-msp-turn-v: !; v ~ m/min
+md-msp-shear-ang: φ ~ deg
+md-msp-ortho-pq: P ~ W; Q ~ mm³/min
+md-msp-merchant: find φ; φ 32 deg; α 10 deg; β 36 deg
+md-msp-mill-p: S_E 0.05 kW·min/cm³; MRR 40 cm³/min; P ~ kW
+md-msp-drill-mrr: MRR ~ mm³/min
+md-msp-drill-t2: A 6 mm; T_m ~ min
+md-msp-taper: !; D 2.5 in; d 2 in; L 10 in; TPF ~ in/ft
+md-msp-grnd-surf: T_m ~ min; w 100 mm; L 200 mm; L_a 20 mm; b 25 mm
+md-msp-grnd-cyl: eq0; T_m ~ min
+md-msp-drill-pt: D_p 20 mm; D 20 mm; A ~ mm
+md-brg-life-rev: !; C_d 35 kN; F_r 5 kN; k 3; L ~ rev
+md-brg-life-hr: !; C_d 35 kN; F_r 5 kN; k 3; L ~ h; N 1200 rpm; N_rpm 1200; C 35 kN; F_eq 5 kN
+md-brk-hg-rate: P_N 0.25 MPa; H_g ~ kW
+md-fw-punch-ton-nc: P_ton ~ ton; x 80; P_hole 6 in; t 0.5 in
+md-clt-heat: !; H ~ Btu; ΔE 373440 in·lb
+md-mech-moi-circ: eq1; r 25 mm; I_x ~ mm⁴
+md-shf-heavy-shear: D ~ in; V 5000 lb; τ_max 8000 psi
+md-sg-ded: eq0; !; P_d 6; d ~ in
+md-sg-wh: eq0; !; P_d 6; W_h ~ in
+md-hg-pcpd: eq1; P_cn 0.495; find P_dn; P_dn 6.35
+md-pv-sph-dd: δD ~ mm; δ_D ~ mm
+md-spr-impact-ke: eq1; k 10 N/mm; v 1 m/s; W 200 N; F ~ N
+md-mat-rhn: t 0.12 mm; C_1 130; C_2 500; RHN ~
+md-clt-start-rpm: !; T ~ ft·lb; W 200 lb; w 200 lb; R 0.8 ft; ΔN 300 rpm; t 5 s
+md-sg-c-std: !; eq0; c ~ in
+md-sg-power: !; P ~ hp; T 147 ; N 600 rpm; F_t 560 lb; D 0.525 ft; eq0
+md-sm-ama: F_e 2000 N; F_o 250 N; AMA ~
+md-msp-mill-mrr: A_r 200 mm²; f_r 200 mm/min; d_c 4 mm; w 50 mm; MRR ~ mm³/min
+md-mech-bank-freq: v 20 m/s; θ 15 deg; f_req ~ ; R 80 m
+md-brg-hd-btu: !; C_h 180; Δt 60 °F; D 2 in; L 4 in; H_d ~ Btu/min
+md-blt-fc-en: !; F_c ~ lb; ρ 0.035 lb/in³; b 6 in; t 0.25 in; v 60 ft/s; g 32.2 ft/s²
+md-fw-hoop-psi: !; S ~ psi; ρ 0.284 lb/in³; v 80 ft/s; g 32.2 ft/s²
+md-wr-sb: S_b ~ psi
+md-msp-turn-ps: P 1000 W; Q 2e4 mm³/min; P_s ~ W·min/mm³
+md-mech-rpm: !; N 300; ω ~ rad/s
+md-fw-dke-cf: C_f 0.067; W_f 12000 N; v_m 15.7 m/s; ΔKE ~ kJ
+md-fw-dke-ang: I_m 35 kg·m²; ΔKE ~ kJ
+md-fw-dke-lin: ΔKE ~ kJ
+md-msp-fric: f ~
+md-msp-drill-vf: eq0; V ~ m/min
+md-sg-fillet: !; r ~ in
+md-mat-poisson: ε_lat 0.00045; ε_axial 0.0015

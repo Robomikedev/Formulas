@@ -1,0 +1,10 @@
+opt-cyl-open | open tank, r=2 m | h=r=2\text{ m} ;; V=\pi(2)^2(2) | 25.13 m³ with the least metal
+sci-milling-time | L=300 mm, Z=8 teeth, N=100 rpm, f=0.1 mm per tooth | t=\frac{300}{8(100)(0.1)}=\frac{300}{80} | 3.75 min
+md-mech-slide | block starts sliding at a 20° slope | \phi=\theta=20^\circ ;; \mu=\tan20^\circ | φ = 20°, μ = 0.364
+md-key-square-prop | D=50 mm | b=t=\frac{50}{4} | 12.5 mm × 12.5 mm
+md-key-same-w | t=12 mm, key and shaft of the same steel | w=t=12 | 12 mm (square key)
+md-wg-react | worm: W_t=1.5 kN, W_a=3.8 kN, W_s=1 kN | F_a=W_t=1.5\qquad F_t=W_a=3.8\qquad F_s=W_s=1 | equal and opposite on the gear
+md-wg-ws-wt | W_s=1 kN on the worm | F_s=W_s=1 | 1 kN on the gear
+md-scr-lead | p=2.5 mm, double thread | \text{single: }L=2.5 ;; \text{double: }L=2(2.5) | 5 mm per turn
+md-scr-sq-prop | p=6 mm square thread | h=b=\frac{6}{2} | 3 mm
+pp-dp-morse | 4 cylinders: 100 kW; three at a time: 70, 71, 69, 70 kW | P_{ind}=4(100)-(70+71+69+70)=120 ;; e_m=\frac{100}{120} | 120 kW indicated, 83.3%

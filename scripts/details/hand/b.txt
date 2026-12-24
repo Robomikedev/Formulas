@@ -1,0 +1,176 @@
+dc-lhopital | lim x→2 of (x² − 4)/(x − 2) | \frac{0}{0}\;\Rightarrow\;\lim_{x\to2}\frac{2x}{1} | 4
+dc-indet | (x² − 1)/(x − 1) at x=1 | \frac{1-1}{1-1}=\frac00\;\Rightarrow\;\text{use L'Hôpital or factor} | limit is 2
+dc-lim-sin | lim x→0 of sin 5x / x | 5\lim_{5x\to0}\frac{\sin5x}{5x}=5(1) | 5
+dc-lim-e | lim n→∞ of (1 + 3/n)ⁿ | \left[\left(1+\frac{1}{n/3}\right)^{n/3}\right]^3=e^3 | 20.09
+dc-lim-rat | lim x→∞ of (3x² + x)/(2x² − 5) | n=m=2\;\Rightarrow\;\frac{a_n}{b_m}=\frac32 | 1.5
+dc-power-rule | y = x⁴ at x=2 | \frac{dy}{dx}=4x^3=4(8) | 32
+dc-linear | y = 3x² + 5x at x=1 | \frac{dy}{dx}=6x+5=6+5 | 11
+dc-product-rule | y = x² sin x | u=x^2,\;v=\sin x ;; y'=x^2\cos x+2x\sin x | x² cos x + 2x sin x
+dc-quotient-rule | y = sin x / x² | u=\sin x,\;v=x^2 ;; y'=\frac{x^2\cos x-2x\sin x}{x^4} | (x cos x − 2 sin x)/x³
+dc-root | y = √x at x=9 | y'=\frac{1}{2\sqrt9} | 1/6
+dc-exp-e | y = e^(3x) at x=0 | y'=3e^{3x}=3e^0 | 3
+dc-exp-a | y = 2ˣ at x=3 | y'=2^3\ln2=8(0.6931) | 5.545
+dc-ln | y = ln(x² + 1) at x=1 | y'=\frac{2x}{x^2+1}=\frac22 | 1
+dc-loga | y = log₂ x at x=4 | y'=\frac{1}{4\ln2} | 0.3607
+dc-uv | y = xˣ at x=2 | y'=x^x(1+\ln x)=4(1+0.6931) | 6.773
+dc-sin | y = sin 3x at x=0 | y'=3\cos3x=3\cos0 | 3
+dc-cos | y = cos 2x at x=π/4 | y'=-2\sin2x=-2\sin\frac\pi2 | −2
+dc-tan | y = tan x at x=π/4 | y'=\sec^2\frac\pi4=(\sqrt2)^2 | 2
+dc-sec | y = sec x at x=π/4 | y'=\sec\frac\pi4\tan\frac\pi4=\sqrt2(1) | 1.414
+dc-cot | y = cot x at x=π/4 | y'=-\csc^2\frac\pi4 | −2
+dc-csc | y = csc x at x=π/4 | y'=-\csc\frac\pi4\cot\frac\pi4 | −1.414
+dc-asin | y = sin⁻¹ x at x=0.6 | y'=\frac{1}{\sqrt{1-0.36}} | 1.25
+dc-atan | y = tan⁻¹ x at x=2 | y'=\frac{1}{1+4} | 0.2
+dc-asec | y = sec⁻¹ x at x=2 | y'=\frac{1}{2\sqrt{4-1}} | 0.2887
+dc-hyper | y = sinh x at x=0 | y'=\cosh0 | 1
+dc-implicit | x² + y² = 25 at (3, 4) | 2(3)+2(4)y'=0 | y′ = −0.75
+dc-partial | M = x²y + y³ at (2, 1) | \frac{\partial M}{\partial x}=2xy=4 ;; \frac{\partial M}{\partial y}=x^2+3y^2=7 | 4 and 7
+dc-total | z = x²y at (2, 3), dx=0.1, dy=0.2 | dz=2xy\,dx+x^2\,dy=12(0.1)+4(0.2) | 2
+dc-param | x = t², y = t³ at t=2 | \frac{dy}{dx}=\frac{3t^2}{2t}=\frac{12}{4} | 3
+dc-critical-pts | y = x² − 4x | 2x-4=0 | x = 2, y = −4
+dc-second-test | y = x³ − 3x | y'=0:\;x=\pm1 ;; y''=6x:\;y''(1)=6,\;y''(-1)=-6 | min at 1, max at −1
+dc-inflection | y = x³ − 3x² | y''=6x-6=0 | x = 1
+dc-partial-rates | Q = xy, x=3, y=4, dx/dt=2, dy/dt=1 | \frac{dQ}{dt}=y\frac{dx}{dt}+x\frac{dy}{dt}=4(2)+3(1) | 11
+dc-ladder | 5 m ladder, x=3 m, dx/dt=1 m/s | y=4 ;; 3(1)+4\dot y=0 | ẏ = −0.75 m/s
+dc-vol-rates | sphere r=3 m, dr/dt=0.1 m/s | \dot V=4\pi(3)^2(0.1) | 11.31 m³/s
+dc-taylor | f = eˣ about a=0, x=0.1 | 1+0.1+\frac{0.1^2}{2} | 1.105
+dc-series | sin 0.5 | 0.5-\frac{0.5^3}{6}=0.5-0.0208 | 0.4792
+dc-newton | x² = 2, start x=1.5 | x_{n+1}=1.5-\frac{1.5^2-2}{2(1.5)} | 1.4167
+dc-vel | s = t³ − 2t at t=2 s | v=\frac{ds}{dt}=3t^2-2=3(4)-2 | 10 m/s
+dc-accel | v = 3t² − 2 at t=2 s | a=\frac{dv}{dt}=6t | 12 m/s²
+dc-avdv | v = 2s at s=3 m | a=v\frac{dv}{ds}=6(2) | 12 m/s²
+ic-power | ∫₀² 3x² dx | \left[\frac{3x^3}{3}\right]_0^2=8 | 8
+ic-ln | ∫₁⁴ dx/x | \ln4-\ln1 | 1.386
+ic-u | ∫ (3x² + 2) dx | \int3x^2dx+\int2\,dx | x³ + 2x + C
+ic-exp-e | ∫₀¹ e^(2x) dx | \frac12\left(e^2-1\right) | 3.195
+ic-exp-a | ∫₀² 3ˣ dx | \frac{3^2-3^0}{\ln3}=\frac{8}{1.0986} | 7.282
+ic-lnu | ∫₁ᵉ ln x dx | [x\ln x-x]_1^e=(e-e)-(0-1) | 1
+ic-definite | f = 2x, a=1, b=3 | F(3)-F(1)=9-1 | 8
+ic-sin | ∫₀^π sin x dx | -\cos\pi+\cos0=1+1 | 2
+ic-cos | ∫₀^(π/2) cos x dx | \sin\frac\pi2-\sin0 | 1
+ic-sec2 | ∫₀^(π/4) sec² x dx | \tan\frac\pi4-\tan0 | 1
+ic-tan | ∫₀^(π/4) tan x dx | \ln|\sec\tfrac\pi4|=\ln1.414 | 0.3466
+ic-csc2 | ∫ csc² x dx, π/4 to π/2 | -\cot\frac\pi2+\cot\frac\pi4 | 1
+ic-secantan | ∫₀^(π/3) sec x tan x dx | \sec60^\circ-\sec0=2-1 | 1
+ic-cot | ∫ cot x dx, π/6 to π/2 | \ln1-\ln0.5 | 0.6931
+ic-sec | ∫₀^(π/4) sec x dx | \ln|1.414+1|-\ln1 | 0.8814
+ic-hyper | ∫₀¹ cosh x dx | \sinh1-\sinh0 | 1.175
+ic-asin | ∫₀¹ dx/√(4 − x²) | \sin^{-1}\frac12=30^\circ | 0.5236 rad
+ic-atan | ∫₀² dx/(4 + x²) | \frac12\tan^{-1}1=\frac12\cdot\frac\pi4 | 0.3927
+ic-asec | ∫₂⁴ dx/(x√(x² − 4)), a=2 | \frac12\left(\sec^{-1}2-\sec^{-1}1\right)=\frac12\cdot\frac\pi3 | 0.5236
+ic-logform | ∫₄⁵ dx/(x² − 9), a=3 | \frac16\left(\ln\frac28-\ln\frac17\right) | 0.0933
+ic-parts | ∫ x eˣ dx | u=x,\;dv=e^xdx ;; xe^x-\int e^xdx | eˣ(x − 1) + C
+ic-trigsub | ∫₀³ √(9 − x²) dx | x=3\sin\theta ;; 9\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac{9\pi}{4} | 7.069
+ic-wallis | m=4, n=2 | \frac{[3\cdot1][1]}{6\cdot4\cdot2}\cdot\frac\pi2=\frac{3}{48}\cdot\frac\pi2 | 0.0982
+ic-area-vert | y = 4 and y = x², 0 to 2 | A=\int_0^2(4-x^2)dx=8-\frac83 | 5.333
+ic-area-horiz | x = 4 and x = y², 0 to 2 | A=\int_0^2(4-y^2)dy=8-\frac83 | 5.333
+ic-area-polar | r = 4, θ from 0 to π/2 | A=\frac12\int_0^{\pi/2}16\,d\theta=8\cdot\frac\pi2 | 12.57
+ic-arc | y = ¾x, 0 to 4 | s=\int_0^4\sqrt{1+0.75^2}\,dx=1.25(4) | 5
+ic-arc-polar | r = 3, θ from 0 to π | s=\int_0^\pi\sqrt{3^2+0}\,d\theta | 9.425
+ic-surface | y = 3 (cylinder), length 5 | S=2\pi(3)(5) | 94.25
+ic-centroid | triangle y = x, 0 to 3 | A=4.5 ;; \bar x=\frac{\int_0^3x(x)dx}{4.5}=\frac{9}{4.5} | x̄ = 2
+ic-centroids | semicircle r=6 | \bar y=\frac{4(6)}{3\pi} | 2.546
+ic-pump | tank A=2 m², 3 m deep, pumped to the top | W=9.81(2)\int_0^3y\,dy=19.62(4.5) | 88.29 kJ
+ic-work | k=200 N/m, x₁=0.1 m, x₂=0.3 m | W=\frac12(200)(0.3^2-0.1^2) | 8 J
+ic-moi | I=100 mm⁴, A=25 mm² | k=\sqrt{\frac{100}{25}} | 2 mm
+de-order | (y″)³ + y′ = x | \text{highest derivative }y''\Rightarrow\text{order }2 ;; \text{its power}=3 | order 2, degree 3
+de-separable | y′ = 2x, y(0) = 1 | \int dy=\int2x\,dx ;; y=x^2+C,\;C=1 | y = x² + 1
+de-homog | (x² + y²)dx = xy dy | y=vx,\;dy=v\,dx+x\,dv ;; \frac{dx}{x}=v\,dv | y² = 2x² ln|x| + Cx²
+de-exact | (2xy)dx + (x² + 3y²)dy = 0 | \frac{\partial M}{\partial y}=2x\qquad\frac{\partial N}{\partial x}=2x | equal, so exact
+de-exact-sol | (2xy)dx + (x² + 3y²)dy = 0 | \int2xy\,\partial x=x^2y ;; \int3y^2dy=y^3 | x²y + y³ = C
+de-inspect | y dx − x dy = 0 | \frac{y\,dx-x\,dy}{y^2}=d\left(\frac xy\right)=0 | x = Cy
+de-linear | y′ + (2/x)y = x | \mu=e^{2\ln x}=x^2 ;; yx^2=\int x^3dx=\frac{x^4}{4}+C | y = x²/4 + C/x²
+de-bernoulli | y′ + y = xy³ | n=3\;\Rightarrow\;v=y^{-2} ;; v'-2v=-2x | linear in v
+de-2nd-distinct | y″ − 5y′ + 6y = 0 | m^2-5m+6=0\;\Rightarrow\;m=2,\,3 | y = C₁e²ˣ + C₂e³ˣ
+de-2nd-equal | y″ − 4y′ + 4y = 0 | (m-2)^2=0\;\Rightarrow\;m=2,\,2 | y = (C₁ + C₂x)e²ˣ
+de-2nd-complex | y″ + 2y′ + 5y = 0 | m=\frac{-2\pm\sqrt{4-20}}{2}=-1\pm2i | y = e⁻ˣ(C₁cos 2x + C₂sin 2x)
+de-cplx-rep | (D² + 4)²y = 0 | m=\pm2i\text{ (twice)} | y = (C₁+C₂x)cos 2x + (C₃+C₄x)sin 2x
+de-yp | y″ − y = 3e²ˣ | y_p=Ae^{2x}:\;4A-A=3 ;; A=1 | y = C₁eˣ + C₂e⁻ˣ + e²ˣ
+de-euler | x²y″ − 2xy′ + 2y = 0 | m(m-1)-2m+2=0 ;; m^2-3m+2=0\;\Rightarrow\;m=1,\,2 | y = C₁x + C₂x²
+de-shm | ω=3 rad/s, y(0)=2, y′(0)=6 | C_1=2\qquad3C_2=6\Rightarrow C_2=2 | y = 2cos 3t + 2sin 3t
+de-mixing | 100 L tank, 5 L/min in at 2 g/L, same out | \frac{dQ}{dt}=5(2)-5\frac{Q}{100} ;; \text{steady: }0=10-0.05Q | Q → 200 g
+lp-def | f(t) = 1 | F(s)=\int_0^\infty e^{-st}dt=\left[-\frac{e^{-st}}{s}\right]_0^\infty | 1/s
+lp-power | t³ | \mathcal L\{t^3\}=\frac{3!}{s^4} | 6/s⁴
+lp-exp | te²ᵗ | n=1,\;a=2:\;\frac{1!}{(s-2)^2} | 1/(s − 2)²
+lp-trig | sin 3t | a=3:\;\frac{3}{s^2+3^2} | 3/(s² + 9)
+lp-hyper | cosh 2t | a=2:\;\frac{s}{s^2-4} | s/(s² − 4)
+lp-ttrig | t sin 3t | \frac{2(3)s}{(s^2+9)^2} | 6s/(s² + 9)²
+lp-shift | e²ᵗ sin 3t | \frac{3}{(s-2)^2+3^2} | 3/(s² − 4s + 13)
+lp-deriv | y′ + 2y = 0, y(0) = 3 | sY-3+2Y=0 ;; Y=\frac{3}{s+2} | y = 3e⁻²ᵗ
+lp-ops | t e⁻ᵗ from F = 1/(s + 1) | -F'(s)=\frac{1}{(s+1)^2} | 1/(s + 1)²
+econ-year | ₱10,000 at 8%, 90 days | \text{ordinary: }10000(0.08)\tfrac{90}{360}=200 ;; \text{exact: }10000(0.08)\tfrac{90}{365} | ₱200 and ₱197.26
+econ-72 | 8% interest | n\approx\frac{72}{8} | 9 years to double
+econ-equiv-rate | 12% monthly → quarterly | \left(1+\frac{0.12}{12}\right)^{12}=\left(1+\frac{i}{4}\right)^4 ;; i=4(1.01^3-1) | 12.12% quarterly
+econ-uniform-gradient | A=₱1,000, G=₱100, i=10%, n=3 | \frac{1000}{1.1}+\frac{1100}{1.1^2}+\frac{1200}{1.1^3}=909.1+909.1+901.6 | ₱2,720
+econ-perpetuity | R=₱5,000, i=8% | P=\frac{5000}{0.08} | ₱62,500
+econ-book-value | FC=₱100,000, D_T=₱27,000 | BV_m=100000-27000 | ₱73,000
+econ-dep-db-bv | FC=₱100,000, k=0.2, m=3 | BV_3=100000(1-0.2)^3=100000(0.512) | ₱51,200
+econ-soyd-cum | FC − SV=₱90,000, n=10, m=3 | D_3=90000\cdot\frac{10+9+8}{55} | ₱44,182
+econ-capital-recovery | FC=₱100,000, SV=₱10,000, i=8%, n=10 | \frac{90000(0.08)}{1.08^{10}-1}+100000(0.08)=6213+8000 | ₱14,213
+econ-capitalized-cost | FC=₱100,000, OM=₱5,000, i=8% | CC=100000+\frac{5000}{0.08} | ₱162,500
+econ-annual-cost | D=₱9,000, FC=₱100,000, i=8%, OM=₱5,000 | AC=9000+100000(0.08)+5000 | ₱22,000
+econ-bc-ratio | B=₱30,000, OM=₱5,000, C=₱15,000 | \frac BC=\frac{30000-5000}{15000} | 1.67 (accept)
+econ-bc-inc | B: 30k → 45k, C: 20k → 30k | \frac{\Delta B}{\Delta C}=\frac{45000-30000}{30000-20000}=1.5\ge1 | choose option 2
+econ-breakeven | p=₱500, v=₱300, FC=₱40,000 | 500Q=300Q+40000 ;; Q=\frac{40000}{200} | 200 units
+st-varignon | F_x=80 N at 2 m, F_y=60 N at 3 m | M_R=60(3)-80(2)=180-160 | 20 N·m
+st-lami | F₃=200 N, α = 120°, 105°, 135° | \frac{F_1}{\sin120^\circ}=\frac{200}{\sin135^\circ}=282.8 ;; F_1=245\qquad F_2=273 | 245 N and 273 N
+st-transfer | Ī=8.64×10⁶ mm⁴, A=7200 mm², d=60 mm | I=8.64\times10^6+7200(60)^2 | 34.56×10⁶ mm⁴
+st-pulley | 4 ropes, W=2 kN | MA=4 ;; P=\frac{2000}{4} | 500 N
+st-truss | j=5, R=3 | m=2(5)-3 | 7 members
+dy-bank-phi | R=80 m, θ=15°, φ=11.3° | v^2=9.81(80)\tan26.3^\circ=387.9 | v = 19.7 m/s
+sci-ke-rot | I=2 kg·m², ω=20 rad/s | KE=\frac12(2)(20)^2 | 400 J
+dy-mmoi | disk m=10 kg, r=0.5 m | I=\frac12(10)(0.5)^2 | 1.25 kg·m²
+dy-mpar | Ī=1.5 kg·m², m=10 kg, d=0.3 m | I=1.5+10(0.3)^2 | 2.4 kg·m²
+ht-water | 1 kg, ice −10 °C → steam 110 °C | 2.09(10)+334+4.187(100)+2257+2.0(10) ;; 20.9+334+418.7+2257+20 | 3,051 kJ
+ee-par-vi | I₁=2 A, I₂=3 A, V=12 V | V_T=V_1=V_2=12 ;; I_T=2+3 | 12 V, 5 A
+ch-percent | 25 g salt in 500 g solution | \%=\frac{25}{500}\times100 | 5%
+ch-ph | [H⁺]=0.001 mol/L | pH=-\log(0.001)=3 ;; pOH=14-3 | pH 3, pOH 11
+ch-dalton | 50, 30 and 20 kPa | P_T=50+30+20 | 100 kPa
+ch-halflife | N₀=80 g, t½=5 yr, t=15 yr | N=80\left(\frac12\right)^{15/5}=80\left(\frac18\right) | 10 g
+fl-bulk | ΔP=22 MPa, ΔV/V=−0.01 | E_B=-\frac{22}{-0.01} | 2,200 MPa
+fl-metacenter | BM=0.8 m, BG=0.5 m | MG=0.8-0.5 | 0.3 m (stable)
+sci-bernoulli | P₁=200 kPa, v=2 → 8 m/s, z=5 → 2 m, H_L=1 m | \frac{200}{9.81}+\frac{2^2}{19.62}+5=\frac{P_2}{9.81}+\frac{8^2}{19.62}+2+1 ;; \frac{P_2}{9.81}=25.59-6.26=19.33 | P₂ = 189.6 kPa
+fl-energy | P₁=200, P₂=150 kPa, same v and z, h_A=10 m | \frac{200}{9.81}+10=\frac{150}{9.81}+h_L ;; h_L=5.10+10 | 15.1 m
+fl-venturi-v | P₁ − P₂=50 kPa, v₁=2 m/s, level | \frac{50}{9.81}=\frac{v_2^2-2^2}{19.62} ;; v_2=\sqrt{100+4} | 10.2 m/s
+md-sg-ded | P_d=6 (20° FD) | d=\frac{1.25}{6} | 0.2083 in
+md-sg-wh | P_d=6 (20° FD) | W_h=\frac{2.25}{6} | 0.375 in
+md-sg-c-std | P_d=6 (20° FD) | c=\frac{0.25}{6} | 0.0417 in
+md-sg-fillet | P_d=6 | r=\frac{0.3}{6} | 0.05 in
+md-sg-emesh | P_pinion=10 kW, P_gear=9.6 kW | e=\frac{9.6}{10}\times100\% | 96%
+md-mat-strain-energy | elastic to σ=350 MPa, ε=0.00175 | U=\frac12(350)(0.00175) | 0.306 MJ/m³
+md-mat-work-vol | F=0 → 50 kN, ΔL=1 mm, A=500 mm², L=2 m | \int F\,dL=\frac12(50000)(0.001)=25\text{ J} ;; U=\frac{25}{0.0005(2)} | 25 kJ/m³
+md-col-slender | L_e=3 m, k=25 mm | \frac{3000}{25} | 120
+md-col-short | P=300 kN, A=3000 mm², S_y=350 MPa, FS=2 | \sigma=\frac{300000}{3000}=100 ;; \frac{350}{2}=175 | 100 ≤ 175 MPa, safe
+md-tm-grashof | S=40, L=120, P=90, Q=100 mm | 40+120=160 ;; 90+100=190 | 160 ≤ 190, a link rotates fully
+md-fail-rankine | S_ut=300 MPa, FS=3 | \sigma_1=\frac{300}{3} | 100 MPa
+md-shf-twist-deg-s | T=800 N·m, L=2 m, D=50 mm, G=80 GPa | \theta=\frac{584(800)(2)}{(0.05)^4(80\times10^9)} | 1.87°
+md-shf-twist-deg-h | T=800 N·m, L=2 m, D_o=60, D_i=40 mm, G=80 GPa | \theta=\frac{584(800)(2)}{(0.06^4-0.04^4)(80\times10^9)} | 1.12°
+md-shf-asme-taud | S_y=350 MPa, S_u=550 MPa | 0.30(350)=105\qquad0.18(550)=99 | use 99 MPa
+md-shf-asme-sigd | S_y=350 MPa, S_u=550 MPa | 0.60(350)=210\qquad0.36(550)=198 | use 198 MPa
+md-shf-wt-saved | D=55.8 mm, D_o=60, D_i=40 mm | \frac{55.8^2-(60^2-40^2)}{55.8^2}\times100 | 35.8% lighter
+md-shf-rayleigh | m=20, 30 kg; δ=0.1, 0.2 mm | \frac{\sum m\delta}{\sum m\delta^2}=\frac{0.002+0.006}{2\times10^{-7}+1.2\times10^{-6}}=5714 ;; \omega_n=\sqrt{9.81(5714)} | 236.8 rad/s
+md-shf-dunkerley | ω₁=300, ω₂=400 rad/s | \frac{1}{\omega_c^2}=\frac{1}{300^2}+\frac{1}{400^2} | 240 rad/s
+md-key-rect-l | D=50 mm | 1.5(50)=75\qquad3(50)=150 | 75 to 150 mm
+md-key-wood-tl | D=50 mm | t=0.35(50)\text{ to }0.4(50) ;; L=0.15(50)\text{ to }0.4(50) | t 17.5–20 mm, L 7.5–20 mm
+md-brk-diff-lock | F₁=6 kN at 20 mm, F₂=2 kN at 60 mm, L=500 mm | F_B=\frac{2(60)-6(20)}{500}=0 | self-locking
+md-brk-shoe-mf | f=0.3, P_R=0.8 MPa, w=50, r=150, a=120 mm, 0–120° | \int=150(1.5)-\frac{120}{2}\sin^2120^\circ=180 ;; M_f=0.3(0.8)(50)(150)(180) | 324 N·m
+md-brk-shoe-mn | P_R=0.8 MPa, w=50, r=150, a=120 mm, 0–120° | \int\sin^2\theta\,d\theta=1.047+0.217=1.264 ;; M_n=0.8(50)(150)(120)(1.264) | 910 N·m
+md-brg-bm2 | μ₁=0.02, N₁=20, P₁=1.6; N₂=10, P₂=1.6 | \frac{0.02(20)}{1.6}=\frac{\mu_2(10)}{1.6} | μ₂ = 0.04 Pa·s
+md-brg-roll-speed | d=40 mm, D=80 mm | N<\frac{10^6}{40+80} | 8,333 rpm
+md-brg-fm | 5 kN for 60%, 3 kN for 40% of life | F_m=\sqrt[3]{5^3(0.6)+3^3(0.4)}=\sqrt[3]{85.8} | 4.41 kN
+md-bg-bmax | L=6 in, P_d=5 | \frac63=2\qquad\frac85=1.6 | use 1.6 in
+md-spr-ends | n=8, d=5 mm, p=10 mm, squared & ground | n_t=8+2=10 ;; SL=10(5)=50\qquad FL=8(10)+2(5)=90 | SL 50 mm, FL 90 mm
+md-blt-open-ang | D₁=200, D₂=600 mm, C=1200 mm | \sin^{-1}\frac{400}{2400}=9.59^\circ ;; \theta=180^\circ\mp19.2^\circ | 160.8° small, 199.2° large
+md-blt-cross-ang | D₁=200, D₂=600 mm, C=1200 mm | \sin^{-1}\frac{800}{2400}=19.47^\circ ;; \theta=180^\circ+38.9^\circ | 218.9° on both
+md-blt-slip | D₁=200 mm, N₁=1200 rpm, D₂=600 mm, slip 2% | N_2=\frac{200(1200)(0.98)}{600} | 392 rpm
+md-chn-pitch-est | N₁=600 rpm | p\le\left(\frac{900}{600}\right)^{2/3} | 1.31 in (use 1¼ in)
+md-chn-hp-link | T₁=20, N₁=600 rpm, p=0.75 in | 0.004(20)^{1.08}(600)^{0.9}(0.75)^{2.9475} | 13.8 hp per strand
+md-chn-hp-roll | K_r=17, T₁=20, N₁=600 rpm, p=0.75 in | 17\left(\frac{100(20)}{600}\right)^{1.5}(0.75)^{0.8} | 82.2 hp per strand
+md-chn-silent-hp | p=0.75 in, V=1500 fpm, T₁=21 | \frac{0.75(1500)}{53}\left[1-\frac{1500}{425(13)}\right]=21.2(0.7285) | 15.5 hp per inch
+md-pv-class | t=12 mm, D_i=1000 mm | \frac{12}{1000}=0.012\le0.1 | thin-walled
+md-pv-sph-dd | P=2 MPa, D_i=1000 mm, t=12 mm, E=200 GPa | \delta D=\frac{2(1000)^2(0.7)}{4(12)(200000)} | 0.146 mm
+md-pv-sph-dv | P=2 MPa, D_i=1 m, t=12 mm, E=200 GPa | \delta V=\frac{\pi(2\times10^6)(1)^4(0.7)}{8(0.012)(200\times10^9)} | 229 cm³
+md-wr-fs-fat | (P_b/S_u) allow=0.0028, S_u=1500 MPa, P_b=1.25 MPa | FS=0.0028\cdot\frac{1500}{1.25} | 3.36
+md-scr-press | ACME thread | \theta=14.5^\circ\quad\cos14.5^\circ=0.968 | use 0.968 in the torque formula
+md-riv-eff | F_t=31.2, F_s=20.8, F_c=25.2, F=48 kN | e=\frac{\min(31.2,\,20.8,\,25.2)}{48} | 43.3%
+md-wr-el-cap | W=2000 lb | \frac{2000}{150}=13.3 | 13 persons

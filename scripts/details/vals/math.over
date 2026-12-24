@@ -1,0 +1,167 @@
+alg-rate-dist: v 60 km/h; t 4 h; S ~ km
+wp-equal-dist: v_1 40 km/h; v_2 60 km/h; v_ave ~ km/h
+wp-clock-angle: !; θ ~ deg; H 3; M 40
+wp-train: v 20 m/s; t ~ s
+wp-leak: eq0
+alg-var-inverse: k 40; x 5; y ~
+alg-var-direct: k 4; x 5
+alg-var-joint: k 4; y 5; z 5; x 3
+prog-ap-any: eq0; a_m 9; n 5; m 1; d 4
+prog-ap-sum: a 1; L 25; n 7; a_1 1; d 4
+prog-gp-r: a_1 3; a_2 6; n 5
+prog-gp-sum: a 3; r 2; n 5
+prog-gp-inf: r 0.5; a 8
+prog-ball: r 0.5; h 10 m
+prog-hp-term: a 1; d 3; n 5
+prog-mean-rel: AM 6.25; HM 4; GM 5
+stat-poisson: eq0
+stat-z: x 7; μ 4; σ 2
+trig-elev: x 80 m; θ 30 deg; h ~ m; d 80 m; b 80 m
+trig-exp-decay: x_0 100; k -0.2; t 5; x ~
+trig-half-life: k -0.2; t_1/2 ~
+pg-side: L ~
+qd-circum: s 9; r 3
+sm-ungula: r 3 m; h 4 m; V ~ m³
+sm-lune: !; R 6; θ 60; A_lune ~ m²; V_wedge ~ m³
+sm-excess: !; eq1; E 30; R 6; V ~ m³
+sm-hemi: A ~ m²
+sm-euler: find E; F 6; V 8; E 12
+sm-tank: A_segment 3 m²; L 6 m; h 6 m; c 6 m
+sm-torus-a: R 6 m; r 2 m
+sm-cone-dev: θ ~ rad
+sm-prism: A_b 12 m²; h 5 m
+ag-pt-to-plane: A 2; B -1; C 2; D_0 -9; x 1; y 2; z 3; x_1 1; y_1 2; z_1 3; D ~
+ag-conic-disc: A 2; B 3; C 4
+ag-circle-std: find r; x 5; y 3; h 1; k 0; r 5
+ag-circle-tan: x_1 9; y_1 4; D -6; E 8; F -11; A 1
+ag-ellipse-lr: find LR; a 5; b 3; LR 3.6
+ag-parabola-vert: find a; x 5; h 1; y 5; k 1; a 1
+ag-parabola-horiz: find a; y 5; k 1; x 5; h 1; a 1
+ag-par-vertex: A 1; D -6; E 4; F 1
+ag-par-vertex-h: C 1; E -4; D 8; F 12
+ag-par-ratio: find y_2; x_1 2; y_1 1; x_2 4; y_2 4
+ag-ell-ecc: eq0; c 4; a 5
+ag-ell-gen: A 1; C 4; D -4; E -8
+ag-hyperbola-asymp: find y; x 6; h 1; k 2; a 5; b 3; y 5
+ag-rose: a 5; n 3; θ 20 deg; r ~
+ag-line-pt-slope: find y; x 4; x_1 1; y_1 2; m 2; y 8
+ag-line-slope-int: m 2; x 3; b 4; y ~
+ag-two-point: find y; x 4; x_1 1; y_1 2; x_2 7; y_2 10; y 6
+ag-line-intercept: find y; a 3; b 4; x 1.5; y 2
+ag-normal: find p; x 3; y 2; ω 30 deg; p 3.6
+ag-parallel-lines: A 3; B 4; C_1 -5; C_2 10
+ag-angle-lines: θ ~ deg; m_1 0.5; m_2 3
+ag-angle-3d: x_1 1; y_1 2; z_1 2; x_2 2; y_2 -1; z_2 2
+de-growth: eq0; x_0 1000; k 0.05; t 10
+de-rl: E 12 V; R 4 Ω; L 2 H; t 0.5 s; i ~ A
+de-cooling: T ~ °C; T_s 25; T_0 100; k 0.05; t 10
+econ-bank-disc: F 10000 ₱; d 0.1; n 0.5
+econ-continuous-eff: i_n 0.08; i 0.08
+econ-cont-p: F 10000 ₱; i_n 0.08; n 5; i 0.08
+econ-sf-cum: D 5647 ₱; d 5647 ₱; i 0.1
+econ-capitalized-cost: !; find CC_∞; FC 100000 ₱; OM 5000 ₱; i 0.08; CC 162500 ₱
+econ-disc-int: eq0; i 0.08
+econ-inflation: i_real 0.05; f 0.04
+st-res-90: R ~ N
+st-res-ang: R ~ N
+st-res-sin: eq0; θ 120 deg; R ~ N; β 60 deg
+st-belt-p: F_1 500 N; F_2 200 N; T_1 500 N; T_2 200 N; P ~ W; v 10 m/s
+st-cable-h: d 4 m
+st-cable-s: d 4 m
+st-inc-down: θ 10 deg; f 0.3
+st-lever: W 200 N; a 0.3 m; P 60 N; find b; b 1 m
+st-truss: !; j 5; m 7; find m; R 3; R_h 3
+st-screw: α 5 deg; r 25 mm; p 5 mm; φ 8.5 deg; W 2 kN; eq0,1
+st-polar: eq0
+dy-uniform: v 20 m/s
+sci-rect-v2: S 100 m
+dy-drop: t 2 s; h ~ m; H ~ m; v_o 5 m/s; eq0,1
+dy-proj-comp: v_o 20 m/s
+dy-proj-xy: v_o 20 m/s; t 1 s; θ 30 deg
+dy-proj-v: v_o 20 m/s; t 0.5 s; eq1; v_x 17.3 m/s
+sci-proj-traj: v_o 20 m/s; x 10 m; θ 30 deg
+sci-proj-height: v_o 20 m/s
+sci-proj-time: v_o 20 m/s; T ~ s
+dy-circ-v: θ ~ rad; 
+dy-circ-more: eq0; θ 40 rad; ω_f ~ rad/s
+dy-acc-tot: ω 4 rad/s; α 5 rad/s²; r 0.5 m
+sci-circ-an: v 4 m/s; r 0.5 m
+dy-conical: v 2 m/s; r 0.5 m; R 0.5 m
+sci-work: W ~ J; θ 30 deg; S 10 m; d 10 m
+dy-spring-w: W ~ J; x 0.2 m; x_1 0 m; x_2 0.2 m
+sci-pe: PE ~ J; find PE; h 5 m
+sci-ke: KE ~ J; find KE; v 20 m/s; m 10 kg
+dy-power: P ~ W; W 1000 J; eq0; F 100 N; v 20 m/s; t 4 s
+sci-power-rot: P ~ kW
+sci-impulse: Ft ~ N·s
+dy-ballistic: v 5 m/s; V 5 m/s
+sci-gravitation: R 6.371e6 m; r 6.371e6 m; g ~ m/s²
+sci-latent-heat: Q_L ~ kJ
+sci-thermal-vol: !; V_1 0.02 m³; t_1 20 °C; t_2 100 °C; ΔV ~ m³
+ht-temp: !; F ~ °F; K ~ K; R ~ °R; C 100
+ht-charles: eq0; find V_2; T_1 300 K; T_2 450 K; V_1 0.02 m³; V_2 0.03 m³
+ht-gaylussac: eq0; find P_2; P_1 100 kPa; T_1 300 K; T_2 450 K; P_2 150 kPa
+sci-combined-gas: find P_2; V_1 0.02 m³; V_2 0.01 m³; T_1 300 K; T_2 450 K; P_2 300 kPa
+ht-ideal: eq0; find P; V 0.5 m³; m 1 kg; R 0.287 kJ/kg·K; T 300 K; P 172 kPa
+ht-conduction: k 0.8 W/m·K; A 10 m²; Δt 20 K; L 0.2 m; t_1 25 °C; t_2 5 °C; Q ~ W
+ht-convection: h 10 W/m²·K; A 10 m²; Δt 20 K; Q ~ W
+ht-radiation: ε 0.8; σ 5.67e-8 W/m²·K⁴; A 1 m²; T_1 500 K; T_2 300 K; T 500 K; T_s 300 K; T_s 300 K; Q ~ W
+sci-charge: Q ~ C
+ee-energy: E ~ J
+sci-elec-power: P ~ W
+sci-wire-res: L 100 m; R ~ Ω
+ee-temp: t_1 20 °C; t_2 75 °C
+ee-series-vi: V_1 12 V; V_2 18 V; V_T ~ V
+ee-par-vi: V_1 12 V; V_2 12 V; eq1
+ee-coulomb: k 9e9 N·m²/C²; F ~ N
+sci-capacitance: Q 2.4e-5 C; V 12 V; C ~ µF
+ee-cap-e: C 100 µF; V 12 V; E ~ J
+ee-bil: L 0.4 m; F ~ N
+ph-wave: eq0
+ph-sound: !; β ~ dB; I 1e-4; I_o 1e-12
+ph-snell: eq0; find θ_2; θ_2 22 deg
+ph-lens: find f; f 10 cm
+ph-photon: !; eq0; h 6.626e-34; f 5e14; E ~ J
+ch-moles: !; m 36; M 18; n ~ kmol
+ch-molar: eq1; find V_2; M_1 2; V_1 0.5 L; M_2 0.5; V_2 2 L
+ch-atom: A ~
+fl-rho: v ~ m³/kg; 
+fl-visc: v 3 m/s; ν ~ m²/s
+fl-surface: d 2 mm; P ~ Pa; eq0
+fl-capillary: d 2 mm; h ~ mm; γ 9.81 kN/m³
+fl-pabs: eq0,1; h 5 m
+fl-pascal: find F_2; F_2 1000 N
+sci-flow-rate: A 0.02 m²; C_d 0.62; v 4 m/s
+fl-mdot: eq0; ρ 1000 kg/m³
+sci-hydro-force: γ 9.81 kN/m³
+sci-bernoulli: find P_2; P_2 137 kPa; γ 9.81 kN/m³; H_L 1 m
+fl-energy: find h_L; h_L 2 m; γ 9.81 kN/m³; h_A 0 m; h_E 0 m
+sci-jet-power: γ 9.81 kN/m³; h 20 m
+fl-orifice: eq0; A 0.002 m²; H 5 m; C_d 0.62
+fl-venturi-v: find v_2; v_1 2 m/s; v_2 10 m/s; z_1 0 m; z_2 0 m; γ 9.81 kN/m³
+fl-re: eq0; v 0.2 m/s
+sci-morse: f 0.005
+fl-floating: eq0; find V_d; V_d 0.05 m³
+fl-bubble: eq0; find V_2
+fl-accel: P ~ kPa; h 2 m; γ 9.81 kN/m³
+fl-rotating: y ~ m
+fl-weir: !; L 2; H 0.3; Q ~ m³/s
+fl-weir-v: !; H 0.3; Q ~ m³/s
+fl-hammer: eq0; v 2 m/s; ρ 1000 kg/m³; c 1400 m/s; ΔP ~ kPa
+fl-jet: ρ 1000 kg/m³; v 20 m/s; Q 0.01 m³/s
+sci-pitot: v 5 m/s
+ms-hooke: L 2 m; δ 1 mm; eq0,1
+ms-poisson: ε_lat -0.00015; eq0
+ms-flexure: M 2 kN·m; c 60 mm; I 8.64e6 mm⁴; S_b ~ MPa
+ms-shear-beam: I 8.64e6 mm⁴; A 7200 mm²
+ms-power: P ~ W
+ms-bm-ss-p: P 10 kN; F 10 kN
+ms-bm-c-p: P 5 kN; F 5 kN
+ms-bm-c-mid: P 5 kN; F 5 kN
+ms-bm-f-p: P 10 kN; F 10 kN
+sci-beam-ss-udl: w 4 kN/m
+ms-energy: U ~ J
+ms-twist: θ ~ rad
+ic-moi: !; eq0; k ~ ; I 100; A 25
+el-g-pc: eq0
+sci-restitution: v_1 6 m/s; v_2 2 m/s; v_1' 3 m/s; v_2' 5 m/s

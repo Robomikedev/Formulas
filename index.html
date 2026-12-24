@@ -333,26 +333,28 @@
             </div>
 
             <div class="detail-panels">
-              <div id="panelVars" class="p-3.5 sm:p-4" role="tabpanel">
-                <div id="variableLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
+              <div id="panelVars" role="tabpanel">
+                <div id="variableLegend" class="legend-list"></div>
               </div>
 
-              <div id="panelGuide" class="hidden p-3.5 sm:p-4 space-y-2.5" role="tabpanel">
+              <div id="panelGuide" class="hidden" role="tabpanel">
                 <div id="breakdownStrip" class="hidden nb-well px-3 py-2">
                   <div id="breakdownOutput" class="breakdown-display flex items-center justify-center"></div>
                 </div>
-                <div id="trapBox" class="hidden nb-trap w-full px-3 py-2 text-xs sm:text-sm leading-snug">
-                  <span class="font-bold uppercase tracking-wider text-[10px] mr-1.5">Trap:</span>
-                  <span id="trapText"></span>
-                </div>
-                <div id="intuitionBox" class="hidden nb-guide-block w-full px-3 py-2.5">
-                  <p id="intuitionBody" class="text-xs sm:text-sm leading-relaxed"></p>
-                </div>
-                <p id="guideEmptyMsg" class="hidden text-xs nb-muted">No notes.</p>
+                <section id="intuitionBox" class="hidden dt-sec">
+                  <div class="dt-label"><span>The idea</span></div>
+                  <p id="intuitionBody"></p>
+                </section>
+                <section id="trapBox" class="hidden dt-trap">
+                  <div class="dt-label"><span>Watch out</span></div>
+                  <p id="trapText"></p>
+                </section>
+                <div id="guideExtras"></div>
+                <p id="guideEmptyMsg" class="hidden dt-empty">No notes for this formula.</p>
               </div>
 
-              <div id="panelExample" class="hidden p-3.5 sm:p-4" role="tabpanel">
-                <div id="exampleContent" class="space-y-2.5"></div>
+              <div id="panelExample" class="hidden" role="tabpanel">
+                <div id="exampleContent"></div>
               </div>
             </div>
           </div>
@@ -873,6 +875,7 @@
   <div id="detailSheetBackdrop" class="detail-sheet-backdrop hidden" aria-hidden="true"></div>
 
   <script defer src="./js/core/registry.js"></script>
+  <script defer src="./js/formulas/formula-details.js"></script>
   <script defer src="./js/core/sheet-order.js"></script>
   <script defer src="./js/core/pack-loader.js"></script>
   <script defer src="./js/subjects/math.js"></script>
@@ -887,6 +890,7 @@
   <script defer src="./js/subjects/mesl-study-notes.js"></script>
   <script defer src="./js/subjects/mesl-ode-char.js"></script>
   <script defer src="./js/subjects/cs-mesl.js"></script>
+  <script defer src="./js/subjects/details-math.js"></script>
   <script defer src="./js/core/var-colors.js"></script>
   <script defer src="./js/formulas/slide-notes.js"></script>
   <script defer src="./js/formulas/examples.js"></script>

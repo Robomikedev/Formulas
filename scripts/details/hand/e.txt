@@ -1,0 +1,47 @@
+alg-quadratic | a=1, b=−5, c=6 | x=\frac{5\pm\sqrt{(-5)^2-4(1)(6)}}{2(1)}=\frac{5\pm1}{2} | x = 3 or 2
+alg-vieta-sum | a=2, b=−7, c=3 | x_1+x_2=-\frac{-7}{2} ;; \text{check: roots }3\text{ and }\tfrac12 | 3.5
+alg-rate-avg | 60 km at 40 km/h, then 60 km at 60 km/h | t=\frac{60}{40}+\frac{60}{60}=1.5+1 ;; v_{ave}=\frac{60+60}{2.5} | 48 km/h
+alg-work-rate | A=6 h, B=12 h | \frac16+\frac1{12}=\frac{3}{12}=\frac1T | T = 4 h
+alg-clock | after 3:00, hands opposite (θ=180°) | \angle_{ref}=3(30^\circ)=90^\circ ;; t=\frac{2}{11}(90+180) | 49.09 min → 3:49
+prog-ap-term | a=2, d=3, n=10 | L=2+(10-1)(3)=2+27 | 29
+prog-am | a=4, b=16 | AM=\frac{4+16}{2} | 10
+prog-gp-term | a=3, r=2, n=6 | L=3(2)^{6-1}=3(32) | 96
+prog-gp-inf | a=12, r=0.5 | S_\infty=\frac{12}{1-0.5} | 24
+stat-perm | n=6, r=3 | {}_6P_3=\frac{6!}{3!}=6(5)(4) | 120
+stat-comb | n=9, r=2 | {}_9C_2=\frac{9(8)}{2} | 36
+stat-binomial-dist | n=5, r=2, p=0.4 | P(2)={}_5C_2(0.4)^2(0.6)^3=10(0.16)(0.216) | 0.3456
+alg-complex-polar | Z = 3 + 4i | r=\sqrt{3^2+4^2}=5\qquad\theta=\tan^{-1}\frac43=53.13^\circ ;; Z=5(\cos53.13^\circ+i\sin53.13^\circ) | 5∠53.13°
+polygon-diagonals | n=9 | D=\frac{9(9-3)}{2}=\frac{54}{2} | 27
+tri-angle-bisector | a=7, b=8, c=9 | s=\frac{7+8+9}{2}=12 ;; h_A=\frac{2}{17}\sqrt{8(9)(12)(12-7)}=\frac{2}{17}(65.73) | 7.733
+tri-median | a=6, b=7, c=8 | m_a=\frac12\sqrt{2(49)+2(64)-36}=\frac12\sqrt{190} | 6.892
+ag-ellipse-std | center (0, 0), a=10, b=6, x=6 | \frac{6^2}{100}+\frac{y^2}{36}=1 ;; y^2=36(0.64) | y = ±4.8
+ag-hyperbola-std | center (0, 0), a=4, b=3, x=5 | \frac{25}{16}-\frac{y^2}{9}=1 ;; y^2=9(0.5625) | y = ±2.25
+circle-arc-deg | D=20, θ=60° | S=\pi(20)\left(\frac{60^\circ}{360^\circ}\right) | 10.47
+circle-tangent-radius | r=5, d=13 | t=\sqrt{13^2-5^2}=\sqrt{144} | 12
+truncated-tri-prism | A=24, h = 6, 9, 12 | V=24\left(\frac{6+9+12}{3}\right)=24(9) | 216
+truncated-cylinder | r=4, h₁=6, h₂=10 | V=\pi(4)^2\left(\frac{6+10}{2}\right)=16\pi(8) | 402.1
+ag-midpoint | (1, 2) and (7, 10) | M=\left(\frac{1+7}{2},\,\frac{2+10}{2}\right) | (4, 6)
+ag-pt-to-line | 3x − 4y + 5 = 0, point (2, −1) | d=\frac{|3(2)-4(-1)+5|}{\sqrt{3^2+(-4)^2}}=\frac{15}{5} | 3
+econ-simple-interest | P=₱10,000, i=8%, n=3 yr | I=10000(0.08)(3) ;; F=10000+2400 | I = ₱2,400
+econ-discount-rate | O=₱2,000, A=₱1,850 | d=\frac{2000-1850}{2000} | 7.5%
+econ-compound-future | P=₱5,000, i=6%, n=10 | F=5000(1.06)^{10}=5000(1.7908) | ₱8,954.24
+econ-effective-rate | iₙ=12%, m=12 | i_e=\left(1+\frac{0.12}{12}\right)^{12}-1=1.01^{12}-1 | 12.68%
+econ-continuous-future | P=₱10,000, i=8%, n=5 | F=10000e^{0.08(5)}=10000(1.4918) | ₱14,918.25
+econ-ord-annuity-p | R=₱1,000, i=5%, n=10 | P=1000\left[\frac{1.05^{10}-1}{1.05^{10}(0.05)}\right]=1000(7.7217) | ₱7,721.73
+econ-annuity-due-p | P_ord=₱7,721.73, i=5% | P_{due}=7721.73(1.05) | ₱8,107.82
+econ-dep-sl | FC=₱50,000, SV=₱5,000, n=9 | D=\frac{50000-5000}{9} | ₱5,000 per year
+econ-dep-db-rate | FC=₱50,000, SV=₱5,000, n=10 | k=1-\sqrt[10]{\frac{5000}{50000}}=1-0.7943 | 20.57%
+econ-dep-soyd-dm | FC=₱40,000, SV=₱4,000, n=8, m=2 | SOYD=\frac{8(9)}{2}=36 ;; D_2=36000\left(\frac{8-2+1}{36}\right) | ₱7,000
+econ-bond-value | ₱1,000 bond, A=₱40, i=5%, n=20 | P=40(12.4622)+\frac{1000}{1.05^{20}}=498.49+376.89 | ₱875.38
+sci-belt-friction | F₂=200 N, f=0.3, θ=180°=π rad | \frac{F_1}{200}=e^{0.3\pi}=2.566 | F₁ = 513.3 N
+sci-banking | v=25 m/s, R=120 m, f=0 | \tan\theta=\frac{25^2}{9.81(120)}=0.5309 | θ = 27.96°
+sci-proj-range | v₀=30 m/s, θ=45° | R=\frac{30^2\sin90^\circ}{9.81} | 91.74 m
+sci-centrifugal | m=5 kg, v=12 m/s, r=3 m | F_c=\frac{5(12)^2}{3} | 240 N
+sci-specific-heat | m=2 kg water, 20 °C → 85 °C | Q=2(4.187)(85-20) | 544.3 kJ
+sci-thermal-lin | L₀=20 m steel, k_L=11.7×10⁻⁶ /°C, Δt=40 °C | \Delta L=11.7\times10^{-6}(20)(40)=0.00936\text{ m} | 9.36 mm
+sci-ohms-law | V=220 V, R=44 Ω | I=\frac{220}{44} | 5 A
+sci-transformer-impedance | N_p=500, N_s=100, Z_L=8 Ω | Z_{in}=\left(\frac{500}{100}\right)^2(8)=25(8) | 200 Ω
+sci-ac-power | P=80 kW, Q=60 kVAR | S=\sqrt{80^2+60^2} | 100 kVA
+sci-press-head | water, h=10 m | P=9.81(10) | 98.1 kPa
+sci-venturi | v₁=2 m/s, D₁=0.3 m, D₂=0.15 m, water | v_2=2\left(\frac{0.3}{0.15}\right)^2=8 ;; P_1-P_2=9.81\left(\frac{8^2-2^2}{19.62}\right) | 30 kPa
+sci-darcy | f=0.02, L=100 m, D=0.25 m, v=3 m/s | h_L=\frac{0.02(100)(3)^2}{2(9.81)(0.25)} | 3.67 m

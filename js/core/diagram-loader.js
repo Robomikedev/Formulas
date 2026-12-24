@@ -107,6 +107,9 @@ window.DiagramLoader = (() => {
       .replace(/<!DOCTYPE[\s\S]*?>/gi, '')
       .replace(/<script\b[\s\S]*?<\/script>/gi, '')
       .trim();
+    // The caption is shown in Details > Guide; as a <title> it would pop up as a tooltip over the drawing
+    const cap = out.match(/<title>([\s\S]*?)<\/title>/i);
+    if (cap) out = out.replace(cap[0], '').replace(/<svg\b/i, () => `<svg role="img" aria-label="${cap[1].replace(/"/g, '&quot;').trim()}"`);
 
     // Ensure responsive sizing class on root <svg>
     out = out.replace(/<svg\b([^>]*)>/i, (full, attrs) => {

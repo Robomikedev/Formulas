@@ -264,8 +264,11 @@ window.FormulaExamples = (() => {
     return null;
   }
 
+  const details = () => window.FormulaDetails;
+
   function hasExample(slideOrId) {
     if (!slideOrId) return false;
+    if (details() && details().hasExample(typeof slideOrId === 'string' ? slideOrId : slideOrId.id)) return true;
     if (typeof slideOrId === 'string') {
       return !!(EXAMPLES[slideOrId] || SPEC_ADAPTERS[slideOrId]);
     }
@@ -273,13 +276,7 @@ window.FormulaExamples = (() => {
   }
 
   function fitMath() {
-    if (!containerEl || !window.AppBridge || typeof window.AppBridge.fitMathToBox !== 'function') return;
-    requestAnimationFrame(() => {
-      containerEl.querySelectorAll('[data-ex-box]').forEach(box => {
-        const inner = box.querySelector('[data-ex-math]');
-        if (inner) window.AppBridge.fitMathToBox(box, inner);
-      });
-    });
+    if (containerEl && details()) details().fit(containerEl);
   }
 
   function render(slide, masked = false) {
@@ -291,77 +288,40 @@ window.FormulaExamples = (() => {
       return;
     }
 
+    if (!slide.example && details() && details().renderExample(containerEl, slide)) return;
+
     const ex = resolveExample(slide);
     if (!ex) {
-      containerEl.innerHTML = '<p class="text-xs nb-muted">No example available yet.</p>';
+      containerEl.innerHTML = '<p class="dt-empty">No example for this formula yet.</p>';
       return;
     }
-
-    const parts = [];
-
-    if (ex.prompt) {
-      parts.push(`<p class="text-xs sm:text-sm font-medium leading-snug">${ex.prompt}</p>`);
-    }
-
-    if (Array.isArray(ex.given) && ex.given.length > 0) {
-      const chips = ex.given.map(([sym, val, desc]) => {
-        const titleAttr = desc ? ` title="${String(desc).replace(/"/g, '&quot;')}"` : '';
-        return `<span class="example-given-chip"${titleAttr}><span class="font-math italic font-semibold nb-accent">${sym}</span><span class="nb-muted">=</span><span class="font-mono font-bold tabular-nums">${val}</span></span>`;
-      }).join('');
-      parts.push(`
-        <div class="space-y-1">
-          <span class="block text-[10px] font-bold uppercase tracking-wider nb-muted">Given</span>
-          <div class="flex flex-wrap gap-1.5">${chips}</div>
-        </div>
-      `);
-    }
-
+    const label = (t) => `<div class="dt-label"><span>${t}</span></div>`;
     const steps = Array.isArray(ex.steps) ? ex.steps : (ex.latex ? [ex.latex] : []);
-    if (steps.length > 0) {
-      parts.push(`
-        <div class="space-y-1.5">
-          ${steps.map((_, i) => `
-            <div data-ex-box class="example-step-box">
-              <div data-ex-math="${i}" class="breakdown-display"></div>
-            </div>
-          `).join('')}
-        </div>
-      `);
+    const results = Array.isArray(ex.results) ? ex.results : (ex.answer ? [{ label: 'Answer', text: ex.answer }] : []);
+    // "Pb_1" / "h2" in older notes -> proper subscripts
+    const sym = (t) => String(t).replace(/_\{?([A-Za-z0-9,]+)\}?/g, '<sub>$1</sub>');
+    const parts = [];
+    if (ex.prompt) parts.push(`${label('Problem')}<p class="ex-given-text">${sym(ex.prompt)}</p>`);
+    if (Array.isArray(ex.given) && ex.given.length) {
+      parts.push(`${label('Given')}<div class="ex-given">${ex.given.map(([s, v, d]) => `
+        <div class="ex-row"><span class="dt-sym">${sym(s)}</span><span class="ex-value">${v}</span><span class="dt-desc">${d || ''}</span></div>`).join('')}</div>`);
     }
-
-    const results = Array.isArray(ex.results)
-      ? ex.results
-      : (ex.answer ? [{ label: 'Answer', text: ex.answer }] : []);
-    if (results.length > 0) {
-      parts.push(`
-        <div class="example-answer-box">
-          <div class="flex flex-wrap gap-x-4 gap-y-1 items-baseline">
-            ${results.map((item, idx) => `
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wide nb-muted">${item.label}:</span>
-                <span class="${idx === 0 ? 'text-sm sm:text-base font-bold nb-accent' : 'text-xs sm:text-sm font-semibold nb-muted'} tabular-nums">${item.text}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `);
+    if (steps.length) {
+      parts.push(`${label('Solution')}<div class="ex-steps">${steps.map((_, i) => `
+        <div data-ex-box class="ex-step"><span class="ex-step-no">${i + 1}</span><div class="ex-step-math" data-ex-math="${i}"></div></div>`).join('')}</div>`);
     }
-
+    if (results.length) {
+      parts.push(`<div class="ex-answers">${results.map((r) => `
+        <div class="ex-answer"><span class="ex-answer-label">${sym(r.label)}</span><span class="ex-answer-value">${r.text}</span></div>`).join('')}</div>`);
+    }
     containerEl.innerHTML = parts.join('');
-
-    if (steps.length > 0) {
-      containerEl.querySelectorAll('[data-ex-math]').forEach((el, i) => {
-        const tex = steps[i];
-        if (window.katex && typeof window.katex.render === 'function') {
-          try {
-            window.katex.render(tex, el, { displayMode: true, throwOnError: false });
-            return;
-          } catch (e) {}
-        }
-        el.textContent = tex;
-      });
-      fitMath();
-    }
+    containerEl.querySelectorAll('[data-ex-math]').forEach((el, i) => {
+      if (window.katex && typeof window.katex.render === 'function') {
+        try { window.katex.render(steps[i], el, { displayMode: true, throwOnError: false }); return; } catch (e) {}
+      }
+      el.textContent = steps[i];
+    });
+    fitMath();
   }
 
   return {

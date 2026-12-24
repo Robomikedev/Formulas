@@ -1,0 +1,206 @@
+alg-sig-figs | N=0.004050 | N=4.050\times10^{-3} ;; \text{digits kept: }4,\,0,\,5,\,0 | 4 significant figures
+alg-perfect-square | x=5, y=2 | (5+2)^2=25+2(5)(2)+4=49 ;; (5-2)^2=25-20+4=9 | 49 and 9
+alg-diff-squares | x=7, y=3 | 7^2-3^2=(7+3)(7-3)=10(4) | 40
+alg-binomial-ab | a=2, b=3 | (x+2)(x+3)=x^2+(2+3)x+2(3) | x² + 5x + 6
+alg-distribute | a=3, x=2, y=5 | 3(2+5)=3(2)+3(5)=6+15 | 21
+alg-binomial-cube | x=4, y=1 | (4+1)^3=64+3(16)(1)+3(4)(1)+1=125 ;; (4-1)^3=64-48+12-1=27 | 125 and 27
+alg-factoring-cubes | x=3, y=2 | 3^3+2^3=(3+2)(9-6+4)=5(7)=35 ;; 3^3-2^3=(3-2)(9+6+4)=1(19)=19 | 35 and 19
+alg-trinomial-square | x=1, y=2, z=3 | (1+2+3)^2=1+4+9+2(2+6+3)=14+22 | 36
+alg-quartic | x=2, y=1 | 16+4+1=(4+2+1)(4-2+1)=7(3) | 21
+alg-exp-product | x=2, a=3, b=4 | 2^3\cdot2^4=2^{3+4}=2^7 | 128
+alg-exp-quotient | x=2, a=5, b=2 | \frac{2^5}{2^2}=2^{5-2}=2^3 | 8
+alg-exp-power | x=2, a=3, b=2 | (2^3)^2=2^{3(2)}=2^6 | 64
+alg-exp-zero | x=7 | \frac{7^2}{7^2}=7^{2-2}=7^0 | 1
+alg-exp-radical | x=8, a=2, b=3 | 8^{2/3}=\sqrt[3]{8^2}=\sqrt[3]{64} | 4
+alg-exp-dist | x=2, y=5, a=3 | (2\cdot5)^3=2^3\cdot5^3=8(125)=1000 ;; \left(\frac{2}{5}\right)^3=\frac{8}{125} | 1000 and 0.064
+alg-exp-negative | x=2, a=3 | 2^{-3}=\frac{1}{2^3} | 1/8 = 0.125
+alg-exp-equate | 8 = 2ˣ | 2^3=2^x ;; x=3 | x = 3
+alg-rad-parity | x=−2 | \sqrt[3]{(-2)^3}=\sqrt[3]{-8}=-2 ;; \sqrt{(-2)^2}=\sqrt4=|-2|=2 | −2 (odd) and 2 (even)
+alg-rad-prod | x=4, y=9, n=2 | \sqrt{4(9)}=\sqrt4\,\sqrt9=2(3)=6 ;; \sqrt{\frac{4}{9}}=\frac{\sqrt4}{\sqrt9}=\frac23 | 6 and 2/3
+alg-rad-nest | x=64, m=2, n=3 | \sqrt{\sqrt[3]{64}}=\sqrt[6]{64}=2 ;; \sqrt[3]{64}\,\sqrt{64}=64^{\frac13+\frac12}=64^{5/6}=32 | 2 and 32
+alg-rationalize | a=5, b=3 | \frac{1}{\sqrt5+\sqrt3}=\frac{\sqrt5-\sqrt3}{5-3}=\frac{2.236-1.732}{2} | 0.252
+alg-log-def | a=2, x=8 | \log_2 8=y\iff 8=2^y ;; 2^3=2^y | y = 3
+alg-log-basic | b=10 | \log_{10}10=1\quad\log_{10}1=0\quad\log_{10}10^3=3 ;; 10^{\log_{10}5}=5 | 1, 0, 3 and 5
+alg-ln | x=3 | \ln e^3=3\qquad e^{\ln3}=3 ;; \log^{-1}(2)=10^2=100 | 3, 3 and 100
+trig-log-prod | x=4, y=25 | \log(4\cdot25)=\log4+\log25=0.6021+1.3979 | 2
+trig-log-quot | x=500, y=5 | \log\frac{500}{5}=\log500-\log5=2.699-0.699 | 2
+trig-log-pow | x=10, n=3 | \log(10^3)=3\log10=3(1) | 3
+alg-log-root | x=100, n=4 | \log\sqrt[4]{100}=\frac{\log100}{4}=\frac24 | 0.5
+trig-log-base | b=2, x=20 | \log_2 20=\frac{\ln20}{\ln2}=\frac{2.9957}{0.6931} | 4.322
+alg-log-recip | a=8, b=2 | \log_8 2=\frac{1}{\log_2 8}=\frac13 | 0.3333
+alg-vieta-prod | a=2, b=−7, c=3 | x_1x_2=\frac{c}{a}=\frac32 ;; \text{check: roots }3,\,\tfrac12\;\Rightarrow\;3(\tfrac12)=1.5 | 1.5
+alg-from-roots | x₁=2, x₂=3 | x^2-(2+3)x+2(3)=0 | x² − 5x + 6 = 0
+alg-cubic-roots | x³ − 6x² + 11x − 6 = 0 | \sum x=-\frac{-6}{1}=6 ;; \sum x_ix_j=\frac{11}{1}=11 ;; x_1x_2x_3=-\frac{-6}{1}=6 | roots 1, 2, 3
+alg-binomial-thm | (x + 2)³ | x^3+3x^2(2)+3x(2)^2+2^3 | x³ + 6x² + 12x + 8
+alg-bin-rth | (x + 2)⁸, r = 5 | {}_8C_4\,x^{8-5+1}(2)^{4}=70x^4(16) | 1120x⁴
+alg-binomial-term | (x + 2)⁸, r = 4 | T_5={}_8C_4\,x^{4}(2)^4=70(16)x^4 | 1120x⁴
+alg-bin-mid | (x + y)⁶ | r=\frac{6}{2}+1=4 ;; T_4={}_6C_3\,x^3y^3 | 20x³y³ (4th term)
+alg-bin-next | 5x⁴y in (x + y)⁵ | \frac{5(4)}{2}=10 | next term 10x³y²
+alg-bin-sum | (2x + 3y)⁴ | x=1,\;y=1 ;; (2+3)^4=5^4 | 625
+alg-remainder | P(x) = x² + 3x + 5, r = 2 | P(2)=2^2+3(2)+5 | remainder 15
+alg-rational | 2x³ − 3x² − 3x + 2 = 0 | \pm\frac{1,\,2}{1,\,2}=\pm1,\,\pm2,\,\pm\tfrac12 ;; P(2)=16-12-6+2=0 | x = 2 is a root
+alg-descartes | P(x) = x³ − 6x² + 11x − 6 | \text{signs: }+\,-\,+\,-\;\Rightarrow\;3\text{ changes} ;; P(-x):\;-\,-\,-\,-\;\Rightarrow\;0\text{ changes} | 3 or 1 positive, 0 negative roots
+alg-abs-ineq | |x − 2| < 5 | -5<x-2<5 ;; -5+2<x<5+2 | −3 < x < 7
+alg-abs-props | x=−3, y=5 | |(-3)(5)|=|-3||5|=15 ;; |-3+5|=2\le3+5=8 | 15; 2 ≤ 8
+alg-amgm | a=4, b=9 | \frac{4+9}{2}=6.5 ;; \sqrt{4(9)}=6 ;; \frac{2(4)(9)}{4+9}=5.54 | 6.5 ≥ 6 ≥ 5.54
+wp-consec | three consecutive integers, sum 48 | x+(x+1)+(x+2)=48 ;; 3x+3=48\;\Rightarrow\;x=15 | 15, 16, 17
+wp-digits | t=4, u=7 | N=10(4)+7=47 ;; \text{reversed}=10(7)+4=74 | 47 → 74
+wp-ratio | ratio 2 : 5 : 8, sum 150 | 2x+5x+8x=150 ;; x=10 | 20, 50, 80
+wp-age | father 40, son 10; when is he twice as old? | 40+t=2(10+t) ;; t=40-20 | in 20 years
+wp-meet | S=200 km, v₁=60 km/h, v₂=40 km/h | 60t+40t=200 ;; t=\frac{200}{100} | meet after 2 h
+wp-work-twice | slower 6 h alone (B = 3 h) | \frac{1}{6}+\frac{1}{3}=\frac{1}{T} ;; \frac12=\frac1T | T = 2 h
+wp-pipes | A=4 h, C=6 h (in), B=12 h (out) | \frac14+\frac16-\frac1{12}=\frac13=\frac1T | T = 3 h
+wp-replace | A=10, B=15, C=20 days, x=3 | 3\left(\frac1{10}+\frac1{15}\right)=0.5 ;; y\left(\frac1{10}+\frac1{20}\right)=1-0.5 | y = 3.33 days
+wp-mandays | 12 men, 10 days; how many days for 8 men? | 12(10)=8(d) | d = 15 days
+alg-work-sim | A=1, B=1, t₁=4 h, t₂=6 h | t\left(\frac14+\frac16\right)=1 ;; t=\frac{12}{5} | t = 2.4 h
+alg-mixture | m₁=10 L at 20%, m₂=5 L at 50% | 10(0.20)+5(0.50)=15x_3 ;; x_3=\frac{4.5}{15} | 30%
+wp-invest | total ₱100,000 at 6% and 10%, income ₱8,000 | 0.06P_A+0.10(100000-P_A)=8000 ;; P_A=\frac{2000}{0.04} | ₱50,000 each
+wp-proportion | 3 : 4 = x : 20 | 4x=3(20) | x = 15
+wp-mean-prop | a=4, b=6, c=9 | \text{mean of 4 and 9}=\sqrt{4(9)}=6 ;; \text{third}=\frac{6^2}{4}=9 ;; \text{fourth}=\frac{6(9)}{4}=13.5 | 6, 9 and 13.5
+wp-percent | old=400, new=500 | \frac{500-400}{400}\times100\% | +25%
+wp-track | L=400 m, v₁=6 m/s, v₂=4 m/s | \text{same way: }t=\frac{400}{6-4}=200\text{ s} ;; \text{opposite: }t=\frac{400}{6+4}=40\text{ s} | 200 s and 40 s
+wp-clock-angle | H=3, M=40 | \theta=|30(3)-5.5(40)|=|90-220| | 130°
+prog-repeat | 0.363636… | \frac{36}{99}=\frac{4}{11} | 4/11
+prog-sum-n | n=10 | \frac{10(11)}{2} | 55
+prog-sum-sq | n=5 | \frac{5(6)(11)}{6}=\frac{330}{6} | 55
+prog-sum-cube | n=4 | \left[\frac{4(5)}{2}\right]^2=10^2 | 100
+prog-sum-odd | n=5 | 1+3+5+7+9=5^2 | 25
+prog-sum-even | n=5 | 2+4+6+8+10=5(6) | 30
+alg-pf-linear | (5x + 1) / [(x − 1)(x + 2)] | 5x+1=A(x+2)+B(x-1) ;; x=1:\;6=3A\Rightarrow A=2 ;; x=-2:\;-9=-3B\Rightarrow B=3 | 2/(x − 1) + 3/(x + 2)
+alg-heaviside | (5x + 1) / [(x − 1)(x + 2)], a = 1 | \text{cover }(x-1),\text{ put }x=1 ;; A=\frac{5(1)+1}{1+2} | A = 2
+alg-pf-repeated | (3x + 5) / (x + 1)² | 3x+5=A_1(x+1)+A_2 ;; x=-1:\;A_2=2\qquad A_1=3 | 3/(x + 1) + 2/(x + 1)²
+alg-pf-quadratic | 5 / [(x − 1)(x² + 4)] | 5=A(x^2+4)+(Bx+C)(x-1) ;; x=1:\;A=1\qquad B=-1,\;C=-1 | 1/(x − 1) − (x + 1)/(x² + 4)
+alg-pf-quad-rep | 1 / [x(x² + 1)²] | 1=A(x^2+1)^2+(Bx+C)x(x^2+1)+(Dx+E)x ;; A=1,\;B=-1,\;D=-1,\;C=E=0 | 1/x − x/(x² + 1) − x/(x² + 1)²
+alg-pf-int | a=5, b=2 | \int\frac{dx}{(x-5)(x-2)}=\frac{1}{5-2}\ln\left|\frac{x-5}{x-2}\right|+C | (1/3) ln|(x − 5)/(x − 2)| + C
+stat-and | 4 shirts and 3 pants | 4\times3 | 12 outfits
+stat-or | 4 buses or 3 trains | 4+3 | 7 ways
+stat-perm-alike | BANANA: n=6, A×3, N×2 | P=\frac{6!}{3!\,2!\,1!}=\frac{720}{12} | 60
+stat-perm-circle | n=6 people, round table | P=(6-1)!=5! | 120
+stat-keychain | n=6 keys on a ring | P=\frac{(6-1)!}{2}=\frac{120}{2} | 60
+stat-repeat | 4-digit PIN: n=10, r=4 | 10^4 | 10,000
+stat-comb-sym | n=5, r=2 | {}_5C_2={}_5C_3=10 ;; 2^5-1=31 | 10; 31 non-empty groups
+stat-pairs | 10 people | {}_{10}C_2=\frac{10(9)}{2}=45 ;; {}_{10}C_3=\frac{10(9)(8)}{6}=120 | 45 handshakes, 120 triangles
+stat-prob | 3 red of 15 balls | P=\frac{3}{15} | 0.2
+stat-prob-comp | P(rain)=0.3 | P(\text{no rain})=1-0.3 | 0.7
+stat-mutex | one die: roll 2 or 5 | P=\frac16+\frac16 | 1/3
+stat-prob-total | one card: heart or king | P=\frac{13}{52}+\frac{4}{52}-\frac{1}{52}=\frac{16}{52} | 0.3077
+stat-indep | two coins, both heads | P=\frac12\cdot\frac12 | 0.25
+stat-cond | two aces, no replacement | P=\frac{4}{52}\cdot\frac{3}{51} | 0.004525
+stat-atleast | 3 coins, at least one head | P=1-\left(\frac12\right)^3 | 0.875
+stat-odds | P=0.75 | 0.75:0.25 | 3 : 1
+stat-venn2 | n(A)=30, n(B)=25, both 10 | n(A\cup B)=30+25-10 | 45
+stat-sets | U={1…6}, A={1,2,3}, B={3,4} | A-B=\{1,2\} ;; A^c=U-A=\{4,5,6\} | {1, 2} and {4, 5, 6}
+stat-venn3 | singles 30, 25, 20; pairs 10, 8, 6; all 3 | 30+25+20-10-8-6+3 | 54
+stat-mean | 2, 4, 6, 8 | \bar x=\frac{2+4+6+8}{4}=\frac{20}{4} | 5
+stat-rms | 1, 7 | \text{RMS}=\sqrt{\frac{1^2+7^2}{2}}=\sqrt{25} | 5
+stat-grouped | x = 10, 20, 30; f = 2, 5, 3 | \bar x=\frac{10(2)+20(5)+30(3)}{2+5+3}=\frac{210}{10} | 21
+stat-median | 2, 3, 3, 5, 9 | \text{median}=3\quad\text{mode}=3\quad\text{range}=9-2 | 3, 3 and 7
+stat-empirical | mean=20, median=18 | 20-\text{mode}\approx3(20-18)=6 | mode ≈ 14
+stat-sd-pop | 2, 4, 6 | \bar x=4 ;; \sigma=\sqrt{\frac{(-2)^2+0+2^2}{3}}=\sqrt{\frac83} | 1.633
+stat-sd-sample | 2, 4, 6 | \bar x=4 ;; s=\sqrt{\frac{(-2)^2+0+2^2}{3-1}}=\sqrt4 | 2
+stat-var-short | 1, 2, 3 | \sigma^2=\frac{1+4+9}{3}-2^2=4.667-4 | 0.667
+stat-cv | σ=2, mean=8; data 6, 10 | CV=\frac28\times100\%=25\% ;; MAD=\frac{|6-8|+|10-8|}{2}=2 | 25% and 2
+stat-normal | μ=100, σ=15, find P(85 to 115) | 85=\mu-\sigma,\;115=\mu+\sigma | 68.27%
+stat-bin-mv | n=10, p=0.4 | \mu=10(0.4)=4 ;; \sigma=\sqrt{10(0.4)(0.6)} | 4 and 1.549
+mx-size | A = [1 2 3; 4 5 6] | \text{2 rows, 3 columns}\Rightarrow A_{2\times3} ;; a_{12}=\text{row 1, column 2} | a₁₂ = 2
+mx-transpose | A = [1 2; 3 4] | A^T=\begin{bmatrix}1&3\\2&4\end{bmatrix} | rows become columns
+mx-special | A = [1 2; 2 4] | A^T=\begin{bmatrix}1&2\\2&4\end{bmatrix}=A ;; |A|=1(4)-2(2)=0 | symmetric and singular
+mx-add | A = [1 2; 3 4], B = [5 6; 7 8] | A+B=\begin{bmatrix}6&8\\10&12\end{bmatrix} ;; 2A=\begin{bmatrix}2&4\\6&8\end{bmatrix} | add matching positions
+mx-mult | A = [1 2; 3 4], B = [5 6; 7 8] | c_{11}=1(5)+2(7)=19 ;; AB=\begin{bmatrix}19&22\\43&50\end{bmatrix} | [19 22; 43 50]
+mx-det2 | a=4, b=3, c=2, d=5 | \begin{vmatrix}4&3\\2&5\end{vmatrix}=4(5)-3(2) | 14
+mx-det3 | A = [1 2 3; 0 4 5; 1 0 6] | 1(4)(6)+2(5)(1)+3(0)(0)=34 ;; 3(4)(1)+2(0)(6)+1(5)(0)=12 ;; |A|=34-12 | 22
+mx-expand | A = [1 2 3; 0 4 5; 1 0 6], row 1 | |A|=1(24-0)-2(0-5)+3(0-4)=24+10-12 | 22
+mx-det-props | |A|=5, |B|=2, n=3, k=2 | |AB|=5(2)=10 ;; |2A|=2^3(5)=40 | 10 and 40
+mx-minor | A = [1 2 3; 0 4 5; 1 0 6] | M_{11}=\begin{vmatrix}4&5\\0&6\end{vmatrix}=4(6)-5(0) | 24
+alg-matrix-cofactor | i=1, j=2, M₁₂=−5 | C_{12}=(-1)^{1+2}(-5) | 5
+alg-matrix-adjoint | A = [4 3; 2 5] | C=\begin{bmatrix}5&-2\\-3&4\end{bmatrix} ;; \operatorname{adj}(A)=C^T=\begin{bmatrix}5&-3\\-2&4\end{bmatrix} | [5 −3; −2 4]
+alg-matrix-inverse | A = [4 3; 2 5], |A|=14 | A^{-1}=\frac{1}{14}\begin{bmatrix}5&-3\\-2&4\end{bmatrix} | [0.357 −0.214; −0.143 0.286]
+mx-inv2 | a=4, b=3, c=2, d=5 | \frac{1}{4(5)-3(2)}\begin{bmatrix}5&-3\\-2&4\end{bmatrix} | (1/14)[5 −3; −2 4]
+mx-inv-props | |A|=4 | |A^{-1}|=\frac14 ;; AA^{-1}=\begin{bmatrix}1&0\\0&1\end{bmatrix} | 0.25
+mx-axb | 2x + 3y = 8, x + 4y = 9 | X=\frac{1}{5}\begin{bmatrix}4&-3\\-1&2\end{bmatrix}\begin{bmatrix}8\\9\end{bmatrix}=\frac15\begin{bmatrix}5\\10\end{bmatrix} | x = 1, y = 2
+mx-cramer | 2x + 3y = 8, x + 4y = 9 | |A|=5 ;; x=\frac{8(4)-3(9)}{5}=1\qquad y=\frac{2(9)-8(1)}{5}=2 | x = 1, y = 2
+alg-cramer | 2x + 3y = 8, x + 4y = 9 | D=8-3=5\quad D_x=32-27=5\quad D_y=18-8=10 ;; x=\frac55\qquad y=\frac{10}{5} | x = 1, y = 2
+mx-eigen | A = [4 1; 2 3] | (4-\lambda)(3-\lambda)-2=0 ;; \lambda^2-7\lambda+10=0 | λ = 2, 5 (sum 7 = trace)
+cx-ipow | i²⁷ | 27\div4=6\text{ remainder }3 ;; i^{27}=i^3 | −i
+cx-add | (3 + 2i) + (1 − 5i) | (3+1)+(2-5)i | 4 − 3i
+cx-mult | (2 + 7i)(3 − 4i) | [2(3)-7(-4)]+[2(-4)+7(3)]i | 34 + 13i
+cx-div | (3 + 4i) / (1 + 2i) | \frac{(3+8)+(4-6)i}{1+4} | 2.2 − 0.4i
+cx-polar-ops | 6∠50° and 2∠20° | 6(2)\angle(50^\circ+20^\circ)=12\angle70^\circ ;; \frac62\angle(50^\circ-20^\circ)=3\angle30^\circ | 12∠70° and 3∠30°
+cx-conj | z = 3 + 4i | (3+4i)(3-4i)=3^2+4^2 | 25
+alg-demoivre | Z = 2∠15°, n = 4 | Z^4=2^4(\cos60^\circ+i\sin60^\circ)=16(0.5+0.866i) | 8 + 13.86i
+alg-demoivre-roots | Z = 8∠0°, k = 3 | r^{1/3}=2 ;; \text{angles: }0^\circ,\;120^\circ,\;240^\circ | 2∠0°, 2∠120°, 2∠240°
+cx-euler | θ = π/3 | e^{i\pi/3}=\cos60^\circ+i\sin60^\circ | 0.5 + 0.866i
+cx-ln | z = 5∠0.9273 rad (3 + 4i) | \ln z=\ln5+0.9273i | 1.609 + 0.927i
+cx-trig-exp | θ = π/3 | \cos\frac\pi3=\frac{(0.5+0.866i)+(0.5-0.866i)}{2} | 0.5
+cx-hyper | x=1 | \sinh1=\frac{2.718-0.368}{2}=1.175 ;; \cosh1=\frac{2.718+0.368}{2}=1.543 ;; \tanh1=\frac{1.175}{1.543} | 1.175, 1.543, 0.762
+cx-hyper-id | x=1 | 1.543^2-1.175^2=2.381-1.381 | 1
+cx-hyper-i | x=1 | \sin(i)=i\sinh1=1.175i ;; \cos(i)=\cosh1 | 1.175i and 1.543
+vec-mag | A = 2i − j + 2k | |\vec A|=\sqrt{2^2+(-1)^2+2^2}=\sqrt9 | 3
+vec-unit | A = 2i − j + 2k | \hat u=\frac{2\hat\imath-\hat\jmath+2\hat k}{3} | 0.667i − 0.333j + 0.667k
+vec-dircos | A = 2i − j + 2k, |A| = 3 | \cos\alpha=\frac23\quad\cos\beta=-\frac13\quad\cos\gamma=\frac23 ;; \frac49+\frac19+\frac49=1 | 48.2°, 109.5°, 48.2°
+vec-sum | A = 2i − j + 2k, B = i + 3j | (2+1)\hat\imath+(-1+3)\hat\jmath+(2+0)\hat k | 3i + 2j + 2k
+alg-vector-dot-comp | A = (2, −1, 2), B = (1, 2, 2) | 2(1)+(-1)(2)+2(2) | 4
+alg-vector-dot | |A|=5, |B|=6, θ=60° | 5(6)\cos60^\circ=30(0.5) | 15
+vec-angle | A = (2, −1, 2), B = (1, 2, 2) | \cos\theta=\frac{4}{3(3)}=0.4444 | θ = 63.6°
+vec-proj | A = (3, 4), B = (1, 0) | \frac{3(1)+4(0)}{1} | 3
+alg-vector-cross | A = (1, 2, 3), B = (4, 5, 6) | \hat\imath(12-15)-\hat\jmath(6-12)+\hat k(5-8) | −3i + 6j − 3k
+alg-vector-cross-mag | |A|=5, |B|=6, θ=30° | 5(6)\sin30^\circ=30(0.5) | 15
+vec-area | A = (3, 0, 0), B = (1, 2, 0) | \vec A\times\vec B=6\hat k ;; A=|6| | 6 (triangle: 3)
+vec-triple | A=(1,0,0), B=(0,2,0), C=(0,0,3) | \begin{vmatrix}1&0&0\\0&2&0\\0&0&3\end{vmatrix}=1(2)(3) | 6
+vec-moment | r = 2i m, F = 20j N | \vec M=(2\hat\imath)\times(20\hat\jmath) | 40k N·m
+trig-angles | 45° | 45^\circ\times\frac{\pi}{180^\circ}=0.7854\text{ rad} ;; 45^\circ\times\frac{400}{360}=50\text{ grad} | 0.7854 rad = 50 grad = 800 mils
+trig-angle-types | 30°, 90°, 120°, 200° | 30^\circ<90^\circ\qquad90^\circ<120^\circ<180^\circ\qquad200^\circ>180^\circ | acute, right, obtuse, reflex
+trig-comp-supp | θ=35° | 90^\circ-35^\circ=55^\circ\quad180^\circ-35^\circ=145^\circ\quad360^\circ-35^\circ=325^\circ | 55°, 145°, 325°
+trig-recip-fn | a=3, b=4, c=5 | \csc\theta=\frac53\quad\sec\theta=\frac54\quad\cot\theta=\frac43 | 1.667, 1.25, 1.333
+trig-special | 45° leg = 6 | c=6\sqrt2 | 8.485
+trig-quadrants | θ=150° (QII) | \sin150^\circ=+0.5 ;; \cos150^\circ=-0.866 | only sine is positive
+trig-recip | θ=30° | \sin30^\circ=\frac{1}{\csc30^\circ}=\frac12 ;; \tan30^\circ=\frac{0.5}{0.866}=0.5774 | 0.5 and 0.5774
+trig-pyth-sin-cos | sin θ=0.6 | \cos\theta=\sqrt{1-0.6^2}=\sqrt{0.64} | 0.8
+trig-pyth-tan-sec | tan θ=0.75 | \sec\theta=\sqrt{1+0.75^2}=\sqrt{1.5625} | 1.25
+trig-pyth-cot-csc | cot θ=2.4 | \csc\theta=\sqrt{1+2.4^2}=\sqrt{6.76} | 2.6
+trig-cofn | θ=25° | \sin25^\circ=\cos65^\circ=0.4226 ;; \tan25^\circ=\cot65^\circ=0.4663 | 0.4226 and 0.4663
+trig-neg | θ=30° | \sin(-30^\circ)=-0.5\quad\cos(-30^\circ)=0.866\quad\tan(-30^\circ)=-0.577 | only cosine keeps its sign
+trig-sum-sin | x=45°, y=30° | \sin75^\circ=\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ=0.6124+0.3536 | 0.9659
+trig-sum-cos | x=45°, y=30° | \cos75^\circ=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ=0.6124-0.3536 | 0.2588
+trig-sum-tan | x=45°, y=30° | \tan75^\circ=\frac{1+0.5774}{1-1(0.5774)} | 3.732
+trig-double-sin | x=30° | \sin60^\circ=2\sin30^\circ\cos30^\circ=2(0.5)(0.866) | 0.866
+trig-double-cos | x=30° | \cos60^\circ=\cos^230^\circ-\sin^230^\circ=0.75-0.25 | 0.5
+trig-double-cos2 | x=30° | 2\cos^230^\circ-1=2(0.75)-1 ;; 1-2\sin^230^\circ=1-2(0.25) | 0.5 both ways
+trig-double-tan | x=30° | \tan60^\circ=\frac{2(0.5774)}{1-0.3333} | 1.732
+trig-half | x=60° | \sin30^\circ=\sqrt{\frac{1-0.5}{2}}=0.5 ;; \cos30^\circ=\sqrt{\frac{1+0.5}{2}}=0.866 | 0.5 and 0.866
+trig-power | x=30° | \sin^230^\circ=\frac12(1-\cos60^\circ)=\frac12(0.5) | 0.25
+trig-triple | x=30° | \sin90^\circ=3(0.5)-4(0.125) | 1
+trig-tan-law | a=8, b=5, C=60° (A + B = 120°) | \tan\frac{A-B}{2}=\frac{8-5}{8+5}\tan60^\circ=0.3997 ;; \frac{A-B}{2}=21.8^\circ | A = 81.8°, B = 38.2°
+trig-bearing | N 40° E, 100 m | \text{north}=100\cos40^\circ=76.6 ;; \text{east}=100\sin40^\circ=64.3 | 76.6 m N, 64.3 m E
+trig-inverse | x=−0.5 | \sin^{-1}(-0.5)=-30^\circ ;; \cos^{-1}(-0.5)=120^\circ | −30° and 120°
+trig-inv-tri | x=0.6 | \cos\alpha=\sqrt{1-0.6^2}=0.8 ;; \sec\alpha=\frac{1}{0.8} | 0.8 and 1.25
+pg-sum | n=5 | \sum\beta=(5-2)180^\circ | 540°
+pg-names | 8 sides | (8-2)180^\circ=1080^\circ | octagon, 135° per corner
+pg-angles | one angle 65° | \text{vertical}=65^\circ\qquad\text{alternate interior}=65^\circ | supplement 115°
+tri-centers | vertices (0,0), (6,0), (0,3) | \text{centroid}=\left(\frac{0+6+0}{3},\frac{0+0+3}{3}\right) | (2, 1)
+tri-vec-area | B = (4, 0), C = (1, 3) | A=\frac12|4(3)-0(1)| | 6
+ag-coord-area | (0,0), (4,0), (1,3) | A=\frac12|0(0-3)+4(3-0)+1(0-0)|=\frac{12}{2} | 6
+cr-inscribed | central angle 80° | \text{inscribed}=\frac12(80^\circ) | 40°
+cr-semi | diameter 10, one leg 6 | \text{other leg}=\sqrt{10^2-6^2} | 8 (corner is 90°)
+qd-bret | a=6, b=5, c=5, d=4, s=10, A + C = 180° | \cos90^\circ=0 ;; A=\sqrt{(4)(5)(5)(6)} | 24.49
+sm-ratio | h=2r, sphere 40 m³ | V_{cone}=\frac12(40)=20\qquad V_{cyl}=\frac32(40)=60 | 20 and 60 m³
+ic-vol-disk | y = x, 0 to 3, about the x-axis | V=\pi\int_0^3x^2\,dx=\pi\frac{27}{3} | 9π = 28.27
+ic-vol-ring | r_o = 2, r_i = x, 0 to 2 | V=\pi\int_0^2(4-x^2)dx=\pi\left(8-\frac83\right) | 16.76
+ic-shell-method | y = x, 0 to 3, about the y-axis | V=\int_0^3 2\pi x(x)\,dx=2\pi\frac{27}{3} | 18π = 56.55
+ag-poly-area | (0,0), (4,0), (4,3), (0,3) | A=\frac12|(0+12+12+0)-(0+0+0+0)| | 12
+ag-line-general | 3x + 4y − 12 = 0 | \text{slope}=-\frac{A}{B}=-\frac34 ;; y\text{-intercept}=-\frac{C}{B}=\frac{12}{4} | m = −0.75, b = 3
+ag-parallel-m | m₁=2 | \text{parallel: }m_2=2 ;; \text{perpendicular: }m_2=-\frac12 | 2 and −0.5
+ag-family | L₁: x + y − 2, L₂: x − y, through (3, 0) | (3+0-2)+k(3-0)=0 ;; k=-\frac13 | k = −1/3
+dc-tangent-line | y = x² at (2, 4) | \frac{dy}{dx}=2x=4 ;; y-4=4(x-2) | y = 4x − 4
+dc-normal-line | y = x² at (2, 4), m = 4 | y-4=-\frac14(x-2) | x + 4y = 18
+ag-conic-test | 2x² + 5y² + 3x = 8 | A=2,\;C=5\quad A\ne C,\text{ same sign} | ellipse
+ag-par-props | y² = 12x | 4a=12\;\Rightarrow\;a=3 | LR = 12, VF = 3
+ag-ell-def | a=5, PF₁=6 | PF_2=2(5)-6 | PF₂ = 4
+ag-hyp-def | a=3, PF₁=10 | |10-PF_2|=6 | PF₂ = 4 or 16
+ag-conic-compare | e=0.5, 1, 2 | e<1:\text{ ellipse}\quad e=1:\text{ parabola}\quad e>1:\text{ hyperbola} | ellipse, parabola, hyperbola
+ag-rot | A=5, B=4, C=2 | \tan2\theta=\frac{4}{5-2}=1.333 ;; 2\theta=53.13^\circ | θ = 26.57°
+ag-lemniscate | a=4, θ=15° | r^2=16\cos30^\circ=13.86 | r = 3.72
+ag-plane | 2x − y + 2z = 9, point (3, 1, z) | 2(3)-1+2z=9 | z = 2
+ag-sphere | center (1, 2, 3), r=5 | (x-1)^2+(y-2)^2+(z-3)^2=25 | equation of the sphere
+ag-line-3d | through (1, 2, 0), direction (3, 1, 2), x = 7 | \frac{7-1}{3}=2 ;; y=2+1(2)=4\qquad z=0+2(2)=4 | (7, 4, 4)
+ag-tangent-conic | x² + y² = 25 at (3, 4) | x(3)+y(4)=25 | 3x + 4y = 25
