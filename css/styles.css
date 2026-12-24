@@ -2732,3 +2732,6 @@ body.hide-diagrams .hidden-diagram-pill {
 .diagram-variant-btn:hover { color: var(--text); background: var(--surface-hover); }
 .diagram-variant-btn.is-active { color: var(--primary-text); background: var(--primary-bg); }
 .diagram-variant-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Drill: the formula bar on the drawing would give the answer away */
+.drill-stage svg > [data-chip], .drill-stage svg > [data-chip-text], .drill-stage svg > [data-rad] { display: none; }

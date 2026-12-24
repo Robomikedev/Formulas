@@ -46,7 +46,7 @@ window.CalcView = (() => {
   const STAT = { 41: 'Σx<sup>2</sup>', 42: 'Σx', 51: 'n', 52: X_BAR, 53: 'xσn', 54: 'xσn-1', 71: 'P(', 74: '▶t' };
   const REG = { 2: { 1: 'A', 2: 'B', 3: 'r', 4: X_HAT, 5: 'ŷ' }, 3: { 1: 'A', 2: 'B', 3: 'C', 4: `${X_HAT}1`, 5: `${X_HAT}2`, 6: 'ŷ' } };
   const MODES = { 1: 'COMP', 2: 'CPLX', 3: 'STAT', 5: 'EQN', 7: 'MATX', 8: 'VCTR' };
-  const KIND = { 1: 'SD', 2: 'Lin', 3: 'Quad', 5: 'e EXP', 6: 'ab EXP' };
+  const KIND = { 1: 'SD', 2: 'Lin', 3: 'Quad', 5: 'e EXP', 6: 'ab EXP', 7: 'Pwr' };
   const SLOTS = { frac: 2, sup: 1, sqrt: 1, root: 2, logb: 2, abs: 1, sum: 3, int: 3, ddx: 2 };
   // The root and integral signs stretch with what is next to them
   const ROOT = '<svg class="lrs" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H2.5L5 19L9.6 .6" vector-effect="non-scaling-stroke"/></svg>';
@@ -300,14 +300,15 @@ window.CalcView = (() => {
     const ART = {
       'calc-exam': ['tint-indigo', '<polyline points="5,15 11,21 23,8"/>'], 'calc-seq': ['tint-amber', '<path d="M5 23v-4M11 23v-8M17 23V11M23 23V5"/>'], 'calc-stat': ['tint-rose', '<path d="M5 5v18h18"/><path d="M8 8c3 9 7 11 14 11"/>'],
       'calc-solve': ['tint-mint', '<path d="M5 9l7 10M12 9L5 19M17 12h7M17 17h7"/>'], 'calc-calculus': ['tint-violet', '<path d="M18 5c-5-2-3 9-4 13s-2 6-5 4"/>'], 'calc-geom': ['tint-sky', '<polygon points="5,22 23,22 23,7"/><path d="M19 22v-4h4"/>'],
-      'calc-matrix': ['tint-indigo', '<path d="M9 5H5v18h4M19 5h4v18h-4"/><path d="M11 11h.01M17 11h.01M11 17h.01M17 17h.01"/>'], 'calc-complex': ['tint-amber', '<path d="M5 23L21 7M14 7h7v7M5 23h18"/>'], 'calc-data': ['tint-mint', '<path d="M4 22c6 0 6-15 10-15s4 15 10 15"/>'], 'calc-money': ['tint-rose', '<circle cx="14" cy="14" r="9"/><path d="M12 19V9h3a3 3 0 010 6h-3"/>']
+      'calc-matrix': ['tint-indigo', '<path d="M9 5H5v18h4M19 5h4v18h-4"/><path d="M11 11h.01M17 11h.01M11 17h.01M17 17h.01"/>'], 'calc-complex': ['tint-amber', '<path d="M5 23L21 7M14 7h7v7M5 23h18"/>'], 'calc-data': ['tint-mint', '<path d="M4 22c6 0 6-15 10-15s4 15 10 15"/>'], 'calc-money': ['tint-rose', '<circle cx="14" cy="14" r="9"/><path d="M12 19V9h3a3 3 0 010 6h-3"/>'], 'calc-machine': ['tint-sky', '<circle cx="14" cy="14" r="6"/><circle cx="14" cy="14" r="1.5"/><path d="M14 8V4M14 24v-4M8 14H4M24 14h-4M9.8 9.8L7 7M21 21l-2.8-2.8M18.2 9.8L21 7M7 21l2.8-2.8"/>']
     };
-    window.FormulaRegistry.registerPack({
-      subject: 'math',
-      topics: D0.topics.map(([i, name]) => ({ id: i, name, group: 'Calculator Techniques' })),
-      topicVisuals: Object.fromEntries(D0.topics.map(([i]) => [i, { tint: ART[i][0], svg: art(ART[i][1]) }])),
-      formulas: D0.slides.map((s) => Object.assign({ calc: true, category: 'calc', latex: '', fallbackHtml: '', legend: [], intuition: `calculator ${s.when} ${s.how} ${s.tabs.map(([name, k]) => `${name} ${D0.t[k][0]} ${D0.t[k][5]}`).join(' ')}` }, s, { topics: [s.topic] }))
-    });
+    // Machine Design tricks sit in the Machine Design tab, everything else in Math
+    ['math', 'machine-design'].forEach((subject) => { const T0 = D0.topics.filter(([i]) => (i === 'calc-machine') === (subject === 'machine-design')); window.FormulaRegistry.registerPack({
+      subject,
+      topics: T0.map(([i, name]) => ({ id: i, name, group: 'Calculator Techniques' })),
+      topicVisuals: Object.fromEntries(T0.map(([i]) => [i, { tint: ART[i][0], svg: art(ART[i][1]) }])),
+      formulas: D0.slides.filter((s) => T0.some(([i]) => i === s.topic)).map((s) => Object.assign({ calc: true, category: 'calc', latex: '', fallbackHtml: '', legend: [], intuition: `calculator ${s.when} ${s.how} ${s.tabs.map(([name, k]) => `${name} ${D0.t[k][0]} ${D0.t[k][5]}`).join(' ')}` }, s, { topics: [s.topic] }))
+    }); });
   }
   return { init, sync, renderInfo, toggle: () => { if (id) set(!open); return !!id; }, get, html, cards, fit, isOpen: () => open };
 })();

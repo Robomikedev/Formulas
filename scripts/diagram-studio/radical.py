@@ -22,12 +22,12 @@ def parse(inner):
         if c[0] in '\u0304\u20d7':
             if r: r[-1].append(c[0])
             continue
-        if c[0] == '∛':
-            col = re.search(r' fill="[^"]+"', c[1]); r.append(['3', ' baseline-shift="85%" font-size="58%"'+(col[0] if col else ''), 'index']); c = ['√', c[1]]
+        if c[0] in '∛∜':
+            col = re.search(r' fill="[^"]+"', c[1]); r.append(['3' if c[0] == '∛' else '4', ' baseline-shift="85%" font-size="58%"'+(col[0] if col else ''), 'index']); c = ['√', c[1]]
         r.append(c)
     while r and r[-1][0] == ' ': r.pop()
     return r
-HIT = re.compile('[√∛\u0304\u20d7ȳ]')
+HIT = re.compile('[√∛∜\u0304\u20d7ȳ]')
 sh = lambda c: 'super' in c[1] or 'sub' in c[1]
 
 def spans(ch, keep):
@@ -129,5 +129,5 @@ def main(files):
                     t = re.sub(r'\bx="[^"]+"', f'x="{f1(x+chipd/2)}"', r[0], count=1); return re.sub(r'(?<![-\w])width="[^"]+"', f'width="{f1(w-chipd)}"', t, count=1)
                 out = re.sub(r'<rect\b[^>]*data-chip="c"[^>]*>', fit, out)
             open(f, 'w').write(out); n += 1; print(f)
-        tmp.unlink(); print(n, 'diagrams with drawn roots', file=sys.stderr)
+        tmp.unlink(missing_ok=True); print(n, 'diagrams with drawn roots', file=sys.stderr)
 main(sys.argv[1:] or sorted(glob.glob(str(ROOT/'diagrams/formulas/**/*.svg'), recursive=True)))

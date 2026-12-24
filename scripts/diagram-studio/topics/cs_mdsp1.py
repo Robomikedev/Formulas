@@ -19,7 +19,7 @@ def hard(kind, lab, tg=None):
     if 'd' in lab: s += dim(x-38, x+38, 290, lab['d'], G, off=-8) if False else dim(x-38, x+38, 336, lab['d'], G)+dash(f'M{x-38} 232V340M{x+38} 232V340')
     if 't' in lab: s += vdim(x+90, 230, 262, 't', O)
     if 'sq' in lab: s += poly([(490, 200), (524, 234), (490, 268), (456, 234)], PEACH)+dim(456, 524, 290, lab['sq'], G)
-    if 'rh' in lab: s += poly([(430, 234), (485, 222), (540, 234), (485, 246)], PEACH)+dim(430, 540, 270, lab['rh'], G)
+    if 'rh' in lab: s += poly([(454, 180), (504, 168), (554, 180), (504, 192)], PEACH)+dim(454, 554, 216, lab['rh'], G)
     return s+(tags(tg, 380) if tg else '')
 topic('md-materials')
 X('mat-resilience-sy', ss(dict(Sy='S_y', ey='ε_y', U='U_R'), True), 'triangle under the elastic line')

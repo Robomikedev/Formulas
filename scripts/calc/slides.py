@@ -45,6 +45,18 @@ NEW = {
  # ---- statistics
  'normal': ('Normal curve with P(', 'Area to the left of z = 1.5', [('Statistics', 'MODE 3 1', ''), ('Area to the left', 'CA Apps 7 1 1.5 ) =', '0.9331927987')], '0.9332', 'For the area to the right, subtract it from 1. Your screen may show fewer decimals.', 'Find the chance, without a z table.'),
  'at-least': ('At least', 'At least 3 heads in 5 tosses', [COMP, ('Add the chances of 3, 4 and 5', 'Apps 2 5 S:nCr A:X × 0.5 ^ 5 ▶ ▶ 3 ▶ 5 =', '0.5')], '0.5', 'For chances that are not 0.5, type p^X × q^(5 − X).', 'Find the chance of 3 or more heads.'),
+ # ---- machine design
+ 'md-hollow': ('Hollow shaft diameter', 'T = 1000000 N·mm, inside d = 40 mm, shear 50 MPa.  Find D', [COMP, ('Type {16TD|π(D⁴ − d⁴)} = 50, with X for D', 'F 16 × 1000000 A:X ▶ S:π ( A:X ^ 4 ▶ − 40 ^ 4 ▶ ) ▶ A:= 50', ''), ('Initial guess: 50', 'S:Solve 50 =', 'X = 53.13721655')], 'D = 53.14 mm', 'D is on both sides, so algebra takes long. The initial guess must be bigger than d.', 'Find the outside diameter D.'),
+ 'md-solid': ('Solid shaft diameter', 'T = 1000000 N·mm, shear 50 MPa.  Find D', [COMP, ('Type {16T|πD³} = 50, with X for D', 'F 16 × 1000000 ▶ S:π A:X ^ 3 ▶ ▶ A:= 50', ''), ('Initial guess: 50', 'S:Solve 50 =', 'X = 46.70177299')], 'D = 46.7 mm', 'MPa is N/mm², so with N·mm the answer is in mm.', 'Find the diameter D, without moving terms.'),
+ 'md-te': ('Twisting and bending', 'T = 3, M = 4.  Find √(T² + M²)', [COMP, ('Pol(T, M)', 'S:Pol( 3 S:, 4 =', 'r = 5, θ = 53.13010235')], '5', 'r is the answer. Ignore θ.', 'Find the equivalent torque Tₑ.'),
+ 'md-principal': ('Principal stresses', 'σx = 50, σy = 10, τ = 15', [('σ² − (σx + σy)σ + (σxσy − τ²) = 0', '', 'σ² − 60σ + 275 = 0'), ('Equation mode, quadratic', 'MODE 5 ▼ 1', 'a  b  c'), ('Type the numbers', seq('1 −60 275'), ''), ('Largest', '=', 'X₁ = 55'), ('Smallest', '=', 'X₂ = 5')], '55 and 5', 'The biggest shear is half of their difference: 25.', 'Find σ₁ and σ₂, without the long square root.'),
+ 'md-two-belts': ('Both belt pulls', 'F₁ − F₂ = 100,  F₁ ÷ F₂ = 3', [('Write the second one as F₁ − 3F₂ = 0', '', ''), ('Equation mode, 2 unknowns', 'MODE 5 1', 'a  b  c'), ('First equation', seq('1 −1 100'), ''), ('Second equation', seq('1 −3 0'), ''), ('Read F₁', '=', 'X = 150'), ('Read F₂', '=', 'Y = 50')], '150 and 50', 'The 3 is e^(fθ). Solve that first, with θ in radians.', 'Find F₁ and F₂.'),
+ 'md-teeth': ('Teeth of two gears', '60 teeth in all, and the gear has twice the pinion', [('T₁ + T₂ = 60 and 2T₁ − T₂ = 0', '', ''), ('Equation mode, 2 unknowns', 'MODE 5 1', 'a  b  c'), ('First equation', seq('1 1 60'), ''), ('Second equation', seq('2 −1 0'), ''), ('Read T₁', '=', 'X = 20'), ('Read T₂', '=', 'Y = 40')], '20 and 40', 'When C and the pitch are given, the total is 2 × C × P_d.'.replace('P_d', 'Pd'), 'Find the teeth on each gear.'),
+ 'md-belt-c': ('Center distance from belt length', 'D₂ = 0.6 m, D₁ = 0.4 m, L = 5 m.  Find C', [COMP, ('Type the length formula with X for C', 'F S:π ▶ 2 ▶ ( 0.6 + 0.4 ) + 2 A:X + F ( 0.6 − 0.4 ) x² ▶ 4 A:X ▶ A:= 5', ''), ('Initial guess: 1', 'S:Solve 1 =', 'X = 1.711680731')], 'C = 1.712 m', 'C is in two places, so Solve is faster than the quadratic formula.', 'Find the center distance C.'),
+ 'md-many': ('Try many sizes', 'Wahl factor for C = 6 and C = 8', [COMP, ('Type the formula with X for C', 'F 4 A:X − 1 ▶ 4 A:X − 4 ▶ + F 0.615 ▶ A:X ▶', ''), ('C = 6', 'CALC 6 =', '1.2525'), ('Again, C = 8', 'CALC 8 =', '1.184017857')], '1.253 and 1.184', 'Type it once. Good when you must try sizes until one works.', 'Find K for each spring index.'),
+ 'md-table': ('Read between two table rows', '10 teeth gives 0.201, 12 gives 0.245.  Find it at 11', reg('2', 'linear', '10 12', '0.201 0.245') + [('Value at 11 (ŷ)', 'CA 11 Apps 8 5 =', '0.223')], '0.223', 'Teeth in X, table value in Y.', 'Find a table value that is not listed.'),
+ 'md-taylor': ('n and C from two tests', '100 m/min lasts 1 min, 50 m/min lasts 16 min', reg('7', 'Pwr', '1 16', '100 50') + [('A is C', 'CA Apps 8 1 =', '100'), ('B is −n', 'CA Apps 8 2 =', '−0.25'), ('Speed for 81 min (ŷ)', 'CA 81 Apps 8 5 =', '33.33333333')], 'n = 0.25, C = 100', 'Life T in X, speed v in Y. Any two tests work.', 'Find n and C, then the speed for 81 min.'),
+ 'md-flip2': ('Critical speed of two masses', 'ω₁ = 3, ω₂ = 4', [COMP, ('Add 1 over each square', '3 ^ − 2 ▶ + 4 ^ − 2 ▶ =', '0.1736111111'), ('Flip, then square root', '√ Ans x⁻¹ ▶ =', '2.4')], '2.4', 'The answer is always lower than the lowest one.', 'Find the speed of the whole shaft.'),
 }
 # Formulas whose technique was only a general exam trick, or an example of a different problem
 DROP = set('''alg-perfect-square alg-diff-squares alg-binomial-ab alg-distribute alg-binomial-cube alg-factoring-cubes alg-trinomial-square alg-quartic alg-exp-product alg-exp-quotient alg-exp-power alg-exp-negative alg-exp-dist alg-rationalize alg-rad-prod alg-rad-nest
@@ -55,8 +67,10 @@ ic-power ic-ln ic-u ic-exp-e ic-exp-a ic-lnu ic-hyper ic-logform ic-parts ic-sin
 lp-power lp-def lp-shift lp-ops lp-exp lp-trig lp-ttrig lp-hyper
 alg-exp-equate alg-rad-parity alg-from-roots alg-descartes alg-work-sim wp-replace wp-digits wp-coins econ-72 cx-hyper-id'''.split())
 # Formulas that use a technique from NEW
-USE = {'dc-implicit': 'implicit-solve'}
-TOPICS = [('calc-exam', 'Exam Tricks'), ('calc-seq', 'Sequences & Sums'), ('calc-stat', 'STAT Mode'), ('calc-solve', 'Solving Equations'), ('calc-calculus', 'Calculus'), ('calc-geom', 'Geometry'), ('calc-matrix', 'Matrices & Vectors'), ('calc-complex', 'Complex & Forces'), ('calc-data', 'Probability & Data'), ('calc-money', 'Money')]
+USE = {'dc-implicit': 'implicit-solve', **{'md-'+i: k for k, v in {
+ 'md-hollow': 'str-torsion-hollow shf-tau-hollow', 'md-solid': 'shf-tau-solid', 'md-te': 'shf-te', 'md-principal': 'fail-principal str-principal-stress', 'md-two-belts': 'blt-ratio blt-diff brk-band-ratio brk-band-t mech-belt-friction',
+ 'md-teeth': 'sg-center', 'md-belt-c': 'blt-open-len blt-cross-len', 'md-many': 'spr-wahl', 'md-table': 'sg-lewis', 'md-taylor': 'msp-taylor', 'md-flip2': 'shf-dunkerley'}.items() for i in v.split()}}
+TOPICS = [('calc-exam', 'Exam Tricks'), ('calc-seq', 'Sequences & Sums'), ('calc-stat', 'STAT Mode'), ('calc-solve', 'Solving Equations'), ('calc-calculus', 'Calculus'), ('calc-geom', 'Geometry'), ('calc-matrix', 'Matrices & Vectors'), ('calc-complex', 'Complex & Forces'), ('calc-data', 'Probability & Data'), ('calc-money', 'Money'), ('calc-machine', 'Calculator')]
 # (id, title, when to use it, how it works, [(tab, technique)])   a technique is named by its key in NEW, or by its first formula id in tech.py
 S = {
  'calc-exam': [
@@ -136,4 +150,13 @@ S = {
   ('gradient', 'Growing Payments', 'Each payment is bigger than the last one.', 'Put the growth inside Σ.', [('Same amount', 'econ-uniform-gradient'), ('Same percent', 'econ-geo')]),
   ('depr', 'Depreciation', 'You need the book value after some years.', 'STAT mode. X is the year, Y is the book value.', [('Straight line', 'econ-dep-sl'), ('Declining', 'econ-dep-db-rate'), ('Years digits', 'syd'), ('Sum of years', 'econ-dep-soyd-sum')]),
   ('bond', 'Bond Value', 'You need the price of a bond.', 'Add the dividends with Σ, then add the redemption.', [('', 'econ-bond-value')])],
+ 'calc-machine': [
+  ('md-size', 'Find the Shaft Size', 'The stress is given and the diameter is missing.', 'Type the formula as it looks, with X for the diameter. Then Solve.', [('Solid', 'md-solid'), ('Hollow', 'md-hollow'), ('T and M together', 'md-te')]),
+  ('md-principal', 'Principal Stresses', 'σx, σy and τ are given.', 'EQN mode. The two stresses are the roots of a quadratic.', [('', 'md-principal')]),
+  ('md-pairs', 'Two Unknowns at Once', 'You know the difference or total, and the ratio.', 'EQN mode, 2 unknowns.', [('Belt pulls', 'md-two-belts'), ('Gear teeth', 'md-teeth')]),
+  ('md-belt', 'Center Distance of a Belt', 'The belt length is given and C is missing.', 'Type the length formula with X for C. Then Solve.', [('', 'md-belt-c')]),
+  ('md-try', 'Try Many Sizes', 'You must test sizes until one works.', 'Type the formula once with X. CALC asks for a new X each time.', [('', 'md-many')]),
+  ('md-table', 'Between Two Table Rows', 'The value you need is not in the table.', 'STAT mode, Lin. Type the row above and the row below.', [('', 'md-table')]),
+  ('md-flip', 'Springs and Shaft Speeds', 'The formula adds 1 over each value.', 'Use x⁻¹ for each one, add, then flip the answer.', [('Springs in a line', 'sci-res-parallel'), ('Critical speed', 'md-flip2')]),
+  ('md-taylor', 'Tool Life', 'Two cutting tests are given.', 'STAT mode, Pwr. X is the life, Y is the speed.', [('', 'md-taylor')])],
 }

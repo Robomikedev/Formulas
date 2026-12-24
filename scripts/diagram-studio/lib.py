@@ -252,13 +252,13 @@ def belt_open(c1, r1, c2, r2, c=O, w=4):
     (x1, y1), (x2, y2) = c1, c2
     dx, dy = x2-x1, y2-y1; D = math.hypot(dx, dy)
     ang = math.atan2(dy, dx); beta = math.asin((r1-r2)/D)
-    a_top = ang - math.pi/2 - beta; a_bot = ang + math.pi/2 + beta
+    a_top = ang - math.pi/2 + beta; a_bot = ang + math.pi/2 - beta; f1, f2 = int(r1 > r2), int(r2 > r1)   # the bigger pulley is wrapped more than half
     def pt(cx, cy, r, a): return cx + r*math.cos(a), cy + r*math.sin(a)
     t1 = pt(x1, y1, r1, a_top); t2 = pt(x2, y2, r2, a_top)
     b1 = pt(x1, y1, r1, a_bot); b2 = pt(x2, y2, r2, a_bot)
     return (ln(*t1, *t2, c, w) + ln(*b1, *b2, c, w) +
-            p(f'M{fmt(t1[0])} {fmt(t1[1])}A{r1} {r1} 0 1 0 {fmt(b1[0])} {fmt(b1[1])}', c, w=w) +
-            p(f'M{fmt(t2[0])} {fmt(t2[1])}A{r2} {r2} 0 0 1 {fmt(b2[0])} {fmt(b2[1])}', c, w=w))
+            p(f'M{fmt(t1[0])} {fmt(t1[1])}A{r1} {r1} 0 {f1} 0 {fmt(b1[0])} {fmt(b1[1])}', c, w=w) +
+            p(f'M{fmt(t2[0])} {fmt(t2[1])}A{r2} {r2} 0 {f2} 1 {fmt(b2[0])} {fmt(b2[1])}', c, w=w))
 
 def ball_bearing(cx, cy, ro, ri, balls=10):
     rm = (ro+ri)/2; br = (ro-ri)*0.32

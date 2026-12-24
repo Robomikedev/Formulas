@@ -551,7 +551,7 @@ def drum(lab, tg=None):
     for sg, c in ((1, H), (-1, SAGE)):
         a1, a2 = (math.radians(-55), math.radians(62)) if sg > 0 else (math.radians(118), math.radians(235)); P1 = [(x+97*math.cos(a1+(a2-a1)*i/20), y+97*math.sin(a1+(a2-a1)*i/20)) for i in range(21)]; P2 = [(x+80*math.cos(a1+(a2-a1)*i/20), y+80*math.sin(a1+(a2-a1)*i/20)) for i in range(20, -1, -1)]; s += poly(P1+P2, c)
     s += dot(x+20, y+70, K, 5) + dot(x-20, y+70, K, 5)
-    if 'F' in lab: s += ar(x, y-62, x+44, y-62, R, w=3) + ar(x, y-62, x-44, y-62, R, w=3) + lb(x, y-38, lab['F'], R)
+    if 'F' in lab: s += ar(x, y-62, x+44, y-62, R, w=3) + ar(x, y-62, x-44, y-62, R, w=3) + lb(x, y-72, lab['F'], R)
     if 'c' in lab: s += vdim(x+4, y-62, y+70, '', G) + lb(x+14, y+34, lab['c'], G, 'start')
     if 'r' in lab: s += ar(x, y, x+72, y-68, K, w=1.6) + lb(x+22, y-14, lab['r'], K, 'start') + dot(x, y, K, 3)
     if 'a' in lab: s += ln(x, y, x+20, y+70, O, 2) + lb(x-6, y+36, lab['a'], O, 'end')

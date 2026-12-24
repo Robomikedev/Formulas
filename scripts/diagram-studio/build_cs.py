@@ -15,7 +15,7 @@ def save(rel, svg):
     os.makedirs(os.path.dirname(f'{ROOT}/{rel}'), exist_ok=True); open(f'{ROOT}/{rel}', 'w', encoding='utf8').write(svg); out.append(rel)
 clean = lambda s: re.sub(r'\s+', ' ', s).strip()
 _ce = chip_eq
-chip_eq = lambda l: _ce(re.sub(r',?\s*\\q?quad', r' \\;,\\; ', l))
+chip_eq = lambda l: _ce(re.sub(r',?\s*\\q?quad', r' \\;,\\; ', l)).replace('Δ ', 'Δ')
 clones = []
 for fid, n in cs.NEW.items():
     if isinstance(n['svg'], tuple): clones.append(fid); continue   # reuses another drawing

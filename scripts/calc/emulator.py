@@ -33,10 +33,11 @@ class Vec:
     def flat(s): return s.v
 
 def fit(kind, X, Y):
-    f, g = {'2': (lambda x: x, lambda y: y), '5': (lambda x: x, math.log), '6': (lambda x: x, math.log)}[kind]
+    f, g = {'2': (lambda x: x, lambda y: y), '5': (lambda x: x, math.log), '6': (lambda x: x, math.log), '7': (math.log, math.log)}[kind]
     x = [f(a) for a in X]; y = [g(b) for b in Y]; n = len(x); mx = sum(x) / n; my = sum(y) / n
     B = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x); A = my - B * mx
     if kind == '2': return A, B, (lambda q: A + B * q), (lambda q: (q - A) / B)
+    if kind == '7': return math.exp(A), B, (lambda q: math.exp(A) * q ** B), (lambda q: (q / math.exp(A)) ** (1 / B))
     A2 = math.exp(A); B2 = math.exp(B) if kind == '6' else B
     return A2, B2, (lambda q: math.exp(A + B * q)), (lambda q: (math.log(q) - A) / B)
 
