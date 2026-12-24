@@ -55,7 +55,7 @@ class Calc:
         d = dict(sqrt=lambda x: cmath.sqrt(x) if isinstance(x, complex) else math.sqrt(x), nroot=lambda n, x: x ** (1 / n), logb=lambda b, x: math.log(x) / math.log(b), log=math.log10, ln=math.log,
                  sin=s.trig(math.sin), cos=s.trig(math.cos), tan=s.trig(math.tan), asin=s.trig(math.asin, 1), acos=s.trig(math.acos, 1), atan=s.trig(math.atan, 1), sinh=math.sinh, cosh=math.cosh, tanh=math.tanh,
                  sum=lambda f, a, b: math.fsum(f(x) for x in range(int(a), int(b) + 1)), prod=lambda f, a, b: math.prod(f(x) for x in range(int(a), int(b) + 1)), integ=integ, diff=lambda f, a: (f(a + 1e-5) - f(a - 1e-5)) / 2e-5,
-                 mod=lambda a, b: a % b, lcm=lambda *a: math.lcm(*map(int, a)), gcd=lambda *a: math.gcd(*map(int, a)), COMB=math.comb, PERM=math.perm, fact=lambda n: math.factorial(int(n)), e=math.e, pi=math.pi, Ans=s.ans,
+                 mod=lambda a, b: a % b, lcm=lambda *a: math.lcm(*map(int, a)), gcd=lambda *a: math.gcd(*map(int, a)), COMB=lambda n, r: math.comb(int(n), int(r)), PERM=math.perm, fact=lambda n: math.factorial(int(n)), e=math.e, pi=math.pi, Ans=s.ans,
                  Abs=lambda x: math.sqrt(sum(q * q for q in x.v)) if isinstance(x, Vec) else abs(x), polar=lambda r, t: cmath.rect(r, t * k), arg=lambda z: cmath.phase(z) / k, conj=lambda z: complex(z).conjugate(), real=lambda z: complex(z).real, imag=lambda z: complex(z).imag,
                  Det=lambda m: det(m.r), Trn=lambda m: m.T(), Adj=lambda m: m.adj(), Inv=lambda m: m.inv(), PN=lambda z: .5 * (1 + math.erf(z / math.sqrt(2))), **s.vars)
         d.update({'Mat' + a: m for a, m in s.mats.items()}); d.update({'Vct' + a: m for a, m in s.vecs.items()}); return d
@@ -66,7 +66,7 @@ class Calc:
         x = ''.join(t for t, _ in (s.e if e is None else e))
         for c in reversed(s.tpl): x += c[-1]
         x += ')' * (x.count('(') - x.count(')'))
-        x = re.sub(r'([\d.]+)nCr([\d.]+)', r'COMB(\1,\2)', x); x = re.sub(r'([\d.]+)nPr([\d.]+)', r'PERM(\1,\2)', x); x = re.sub(r'([\d.]+)!', r'fact(\1)', x); x = re.sub(r'([\d.]+)∠([\d.]+)', r'polar(\1,\2)', x)
+        x = re.sub(r'([\d.]+)nCr([\d.]+|X)', r'COMB(\1,\2)', x); x = re.sub(r'([\d.]+)nPr([\d.]+)', r'PERM(\1,\2)', x); x = re.sub(r'([\d.]+)!', r'fact(\1)', x); x = re.sub(r'([\d.]+)∠([\d.]+)', r'polar(\1,\2)', x)
         return x
     def ev(s, x): return eval(x, dict(s.env(), __builtins__={}))
     def finish(s, v):
@@ -145,14 +145,17 @@ class Calc:
             elif k == 'S:Pol(': s.put('POL(', True, False)
             elif k == 'S:Rec(': s.put('REC(', True, False)
             elif k == 'A:=': s.put('==', False, False)
-            elif k == 'S:Solve': s.src = ('solve', s.text()); s.reset()
+            elif k == 'S:Solve':
+                q, _, v = s.text().partition(','); v = v or 'X'
+                s.src = ('solve', q, v, [c for c in 'ABCDEFMXY' if c != v and c in q]); s.reset()
             elif k == 'CALC':
                 if s.e: s.src = ('calc', s.text())
                 s.reset()
             elif k == '=':
                 x = s.text()
                 if s.src and s.src[0] == 'solve':
-                    l, r = s.src[1].split('=='); f = lambda q: (s.vars.__setitem__('X', q), s.ev(l) - s.ev(r))[1]; q = float(s.ev(x))
+                    if s.src[3]: s.vars[s.src[3].pop(0)] = s.ev(x); s.reset(); continue  # it asks for the other letters first
+                    l, r = s.src[1].split('=='); u = s.src[2]; f = lambda q: (s.vars.__setitem__(u, q), s.ev(l) - s.ev(r))[1]; q = float(s.ev(x))
                     for _ in range(200):
                         d = (f(q + 1e-6) - f(q - 1e-6)) / 2e-6; q -= f(q) / d
                     assert abs(f(q)) < 1e-6; s.src = None; s.finish(q)

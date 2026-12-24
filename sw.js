@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v223';
+const CACHE_NAME = 'formulas-v227';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   './vendor/fonts/jetbrains-mono-greek-wght-normal.woff2',
   './vendor/fonts/jetbrains-mono-latin-ext-wght-normal.woff2',
   './vendor/fonts/jetbrains-mono-latin-wght-normal.woff2',
+  './vendor/fonts/lcd-5x7.woff2',
   './vendor/fonts/space-grotesk-latin-ext-wght-normal.woff2',
   './vendor/fonts/space-grotesk-latin-wght-normal.woff2',
   './vendor/fonts/stix-two-text-greek-400-italic.woff2',

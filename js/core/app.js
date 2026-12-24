@@ -531,7 +531,7 @@ function queryDeckSlides({ subject = activeSubject, topics = selectedTopics, doS
 }
 
 function getValidSlideIdSet() {
-  return new Set(getAllFormulas().map(s => s.id));
+  return new Set([...getAllFormulas(), ...window.FormulaRegistry.getCalcSlides()].map(s => s.id));
 }
 
 function loadMasteredIds() {
@@ -915,13 +915,15 @@ function renderSubjectChipRow(containerEl, activeId, onPick) {
 function getFilteredHomeFormulas() {
   const q = homeFormulaQuery.trim().toLowerCase();
   if (!q) {
-    return queryDeckSlides({
+    const list = queryDeckSlides({
       subject: activeSubject,
       topics: homeSelectedTopics,
       doShuffle: false
     });
+    return homeMode === 'drill' ? list.filter(f => !f.calc) : list; // calculator slides have no drills
   }
-  return getAllFormulas().filter(item => window.OverviewModal ? window.OverviewModal.slideMatchesQuery(item, q) : true);
+  const pool = homeMode === 'drill' ? getAllFormulas() : [...getAllFormulas(), ...window.FormulaRegistry.getCalcSlides()];
+  return pool.filter(item => window.OverviewModal ? window.OverviewModal.slideMatchesQuery(item, q) : true);
 }
 
 function renderHomeFormulaSearch(matches) {
@@ -967,6 +969,7 @@ function renderHomeFormulaSearch(matches) {
 
   homeFormulaSearchList.querySelectorAll('[data-open-formula]').forEach(btn => {
     btn.addEventListener('click', () => {
+      studyMode = (homeMode === 'recall');
       jumpToSlideById(btn.dataset.openFormula);
     });
   });
@@ -1215,7 +1218,7 @@ function getSlideMeta(slide) {
 
 
 function fitMathToBox(boxEl, innerEl) {
-  if (!boxEl || !innerEl || boxEl.classList.contains('hidden')) return;
+  if (!boxEl || !innerEl || boxEl.classList.contains('hidden') || innerEl.querySelector('.cv-info')) return;
   const target = innerEl.querySelector('.katex') || innerEl.querySelector('.math-fallback') || innerEl;
   target.style.fontSize = '';
   innerEl.style.transform = '';
@@ -1249,6 +1252,10 @@ function fitAllMath() {
 
 function renderMath(slide) {
   if (!slide) return;
+  if (slide.calc) {
+    window.CalcView.renderInfo(formulaOutput, slide, jumpToSlideById);
+    return;
+  }
   if (window.katex && typeof window.katex.render === 'function') {
     try {
       window.katex.render(slide.latex, formulaOutput, {
@@ -1267,7 +1274,7 @@ function renderMath(slide) {
 function renderBreakdown(slide) {
   if (!breakdownStrip || !breakdownOutput || !window.FormulaBreakdowns) return;
   const masked = studyMode && !isFormulaRevealed;
-  if (!slide || masked) {
+  if (!slide || masked || slide.calc) {
     breakdownStrip.classList.add('hidden');
     breakdownOutput.innerHTML = '';
     return;
@@ -1340,6 +1347,7 @@ function renderSlide2D(slide, forceReload = false) {
 }
 
 function renderLegend(slide) {
+  if (slide.calc) { variableLegend.innerHTML = ''; return; }
   const rows = Spot.rowsOf(slide);
   variableLegend.innerHTML = rows
     .map(([sym, desc]) => {
@@ -1388,6 +1396,7 @@ function setDetailTab(tab) {
 }
 
 function renderSlideNotes(slide) {
+  if (slide.calc) { renderBreakdown(slide); return; }
   const meta = getSlideMeta(slide) || (slide && (slide.trap || slide.intuition) ? { trap: slide.trap, intuition: slide.intuition } : null);
   const masked = studyMode && !isFormulaRevealed;
 
@@ -1456,8 +1465,9 @@ function updateStudyUI(statusMsg = '', syncNotes = true) {
   if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
   if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
   if (mobileDetailsBtn) {
-    mobileDetailsBtn.classList.toggle('hidden', studyMode);
-    mobileDetailsBtn.classList.toggle('inline-flex', !studyMode);
+    const noDetails = studyMode || !!(filteredSlides[currentIndex] && filteredSlides[currentIndex].calc);
+    mobileDetailsBtn.classList.toggle('hidden', noDetails);
+    mobileDetailsBtn.classList.toggle('inline-flex', !noDetails);
   }
   if (studyMode) closeDetailSheet();
 
@@ -1501,6 +1511,7 @@ function closeRecallSummary() {
 
 function openViewDoneModal() {
   if (!viewDoneModal) return;
+  if (viewDoneDrillBtn) viewDoneDrillBtn.classList.toggle('hidden', filteredSlides.every(s => s.calc));
   const label = getActiveDeckLabel();
   if (viewDoneSub) viewDoneSub.textContent = label;
   viewDoneModal.classList.remove('hidden');
@@ -1581,6 +1592,7 @@ function renderSlide(direction = 'fade') {
   slideContainer.classList.add(animClass);
 
   slideTitle.textContent = slide.title;
+  document.body.classList.toggle('calc-slide', !!slide.calc);
   renderMath(slide);
   isFormulaRevealed = !studyMode;
   updateStudyUI('', false);
@@ -1591,8 +1603,13 @@ function renderSlide(direction = 'fade') {
   renderSlideNotes(slide);
 
   if (window.DiagramEditor) window.DiagramEditor.syncButtonForSlide(slide);
-  if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(slide);
-  if (slide.category === '2d') {
+  if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(slide.calc ? null : slide);
+  if (slide.calc) {
+    Engine3D.stop();
+    canvas3dWrapper.classList.add('hidden');
+    if (autoRotateBtn) autoRotateBtn.classList.add('hidden');
+    svgContainer.classList.add('hidden');
+  } else if (slide.category === '2d') {
     Engine3D.stop();
     canvas3dWrapper.classList.add('hidden');
     if (autoRotateBtn) autoRotateBtn.classList.add('hidden');
@@ -1658,7 +1675,7 @@ function jumpToSlideById(targetId) {
   showSlideView();
   let idx = filteredSlides.findIndex(s => s.id === targetId);
   if (idx === -1 || (targetSlide && filteredSlides[idx] && filteredSlides[idx].subject !== activeSubject)) {
-    applyDeckSelection({ topics: [], doShuffle: false, targetSlideId: targetId });
+    applyDeckSelection({ topics: targetSlide && targetSlide.calc ? [targetSlide.topics[0]] : [], doShuffle: false, targetSlideId: targetId });
     if (window.OverviewModal) window.OverviewModal.close();
     return;
   }
@@ -1770,7 +1787,7 @@ if (homeStartBtn) {
             subject: activeSubject,
             topics: homeSelectedTopics,
             doShuffle: true
-          });
+          }).filter(f => !f.calc);
       if (!drillSlides.length) return;
       showDrillView(drillSlides);
       return;
@@ -2092,7 +2109,7 @@ window.addEventListener('keydown', (e) => {
     window.CalcView.toggle();
   } else if (e.key === 'd' || e.key === 'D') {
     e.preventDefault();
-    if (studyMode) return;
+    if (studyMode || (filteredSlides[currentIndex] && filteredSlides[currentIndex].calc)) return;
     if (isDetailSheetOpen()) closeDetailSheet();
     else openDetailSheet();
     return;

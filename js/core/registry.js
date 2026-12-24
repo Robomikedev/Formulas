@@ -11,6 +11,7 @@ window.FormulaRegistry = (() => {
 
   // Cached lookup indexes ordered by Subject -> Topic grid order (auto-invalidated on registration)
   let sortedAll = null;
+  let calcSlides = []; // calculator slides: listed only when their own topic is asked for
   let bySubject = null;
   let bySubjectTopic = null;
 
@@ -54,10 +55,13 @@ window.FormulaRegistry = (() => {
       .sort((a, b) => (a.rank - b.rank) || (a.pos - b.pos) || (a.idx - b.idx))
       .map(x => x.f);
 
-    for (const f of sortedAll) {
+    calcSlides = sortedAll.filter(f => f.calc);
+    const everything = sortedAll;
+    sortedAll = sortedAll.filter(f => !f.calc);
+    for (const f of everything) {
       const sub = f.subject || 'math';
       if (!bySubject.has(sub)) bySubject.set(sub, []);
-      bySubject.get(sub).push(f);
+      if (!f.calc) bySubject.get(sub).push(f);
       for (const t of f.topics) {
         const key = `${sub}:${t}`;
         if (!bySubjectTopic.has(key)) bySubjectTopic.set(key, []);
@@ -295,7 +299,8 @@ window.FormulaRegistry = (() => {
     }
 
     if (!hasIds && !hasSubject && !hasTopics) return sortedAll.slice();
-    const base = hasSubject ? (bySubject.get(subjectId) || []) : sortedAll;
+    const base = (hasSubject ? (bySubject.get(subjectId) || []) : sortedAll)
+      .concat(calcSlides.filter(f => !hasSubject || f.subject === subjectId));
     const idSet = hasIds ? new Set(ids) : null;
     const topicSet = hasTopics ? new Set(topics) : null;
 
@@ -304,6 +309,11 @@ window.FormulaRegistry = (() => {
       if (idSet && !idSet.has(f.id)) return false;
       return true;
     });
+  }
+
+  function getCalcSlides() {
+    ensureIndexes();
+    return calcSlides.slice();
   }
 
   function getFormulaById(id) {
@@ -447,6 +457,7 @@ window.FormulaRegistry = (() => {
     getTopics,
     getTopicLabel,
     getTopicVisual,
+    getCalcSlides,
     getProblemFolderVisual,
     getProblemTopicsForFormulaTopic,
     getFormulas,
