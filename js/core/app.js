@@ -1297,6 +1297,7 @@ function renderBreakdown(slide) {
 
 // Symbol highlighting lives in spotlight.js; these keep its state in step with the rest of the slide
 const Spot = window.Spotlight;
+window.CalcView.init();
 Spot.setNote(document.getElementById('spotNote'));
 Spot.onChange = (keys) => {
   spotlightVars = new Set(keys || []);
@@ -1451,6 +1452,7 @@ function refreshCurrentSlideColors() {
 }
 // ==================== RECALL MODE & REVIEW QUEUE ====================
 function updateStudyUI(statusMsg = '', syncNotes = true) {
+  if (filteredSlides[currentIndex]) window.CalcView.sync(filteredSlides[currentIndex].id, studyMode && !isFormulaRevealed);
   if (viewNavGroup) viewNavGroup.classList.toggle('hidden', studyMode);
   if (recallNavGroup) recallNavGroup.classList.toggle('hidden', !studyMode);
   if (mobileDetailsBtn) {
@@ -2086,6 +2088,8 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     toggleStudyMode();
 
+  } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey) {
+    window.CalcView.toggle();
   } else if (e.key === 'd' || e.key === 'D') {
     e.preventDefault();
     if (studyMode) return;

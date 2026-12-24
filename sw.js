@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v220';
+const CACHE_NAME = 'formulas-v223';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -47,6 +47,7 @@ const PRECACHE_ASSETS = [
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './js/core/app.js',
+  './js/core/calc-view.js',
   './js/core/diagram-editor.js',
   './js/core/diagram-loader.js',
   './js/core/diagram-manifest.js',
@@ -63,6 +64,7 @@ const PRECACHE_ASSETS = [
   './js/core/studio-3d.js',
   './js/core/var-colors.js',
   './js/formulas/breakdowns.js',
+  './js/formulas/calc-tech.js',
   './js/formulas/drill.js',
   './js/formulas/examples.js',
   './js/formulas/extra-slides.js',
