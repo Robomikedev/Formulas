@@ -2,7 +2,7 @@ import os
 import re
 GREEK={'alpha':'α','beta':'β','gamma':'γ','delta':'δ','epsilon':'ε','varepsilon':'ε','zeta':'ζ','eta':'η','theta':'θ','vartheta':'θ','iota':'ι','kappa':'κ','lambda':'λ','mu':'μ','nu':'ν','xi':'ξ','pi':'π','rho':'ρ','sigma':'σ','tau':'τ','upsilon':'υ','phi':'φ','varphi':'φ','chi':'χ','psi':'ψ','omega':'ω',
 'Gamma':'Γ','Delta':'Δ','Theta':'Θ','Lambda':'Λ','Xi':'Ξ','Pi':'Π','Sigma':'Σ','Phi':'Φ','Psi':'Ψ','Omega':'Ω'}
-SYM={'cdot':'·','times':'×','div':'÷','pm':'±','mp':'∓','approx':'≈','neq':'≠','ne':'≠','le':'≤','leq':'≤','ge':'≥','geq':'≥','infty':'∞','to':'→','rightarrow':'→','Rightarrow':'⇒','leftarrow':'←','circ':'°','degree':'°','partial':'∂','int':'∫','sum':'Σ','prod':'Π','sim':'~','propto':'∝','ldots':'…','cdots':'…','dots':'…','prime':'′','quad':' ','qquad':'  ','implies':'⇒','because':'∵','therefore':'∴','perp':'⊥','parallel':'∥','angle':'∠','triangle':'△','oint':'∮','nabla':'∇','in':'∈','cup':'∪','cap':'∩','equiv':'≡','ell':'ℓ','hbar':'ħ','%':'%','$':'$',',':' ',';':' ','!':'',' ':' ','{':'{','}':'}','|':'‖','lfloor':'⌊','rfloor':'⌋','lceil':'⌈','rceil':'⌉','langle':'⟨','rangle':'⟩','mid':'|','gg':'≫','ll':'≪','wedge':'∧','vee':'∨','neg':'¬','forall':'∀','exists':'∃','emptyset':'∅','subset':'⊂','cong':'≅','checkmark':'✓','star':'*','ast':'*','bullet':'•','lt':'<','gt':'>','colon':':','iff':'⇔','Leftrightarrow':'⇔','leftrightarrow':'↔'}
+SYM={'imath':'i','jmath':'j','uparrow':'↑','downarrow':'↓','leftrightarrow':'↔','cdot':'·','times':'×','div':'÷','pm':'±','mp':'∓','approx':'≈','neq':'≠','ne':'≠','le':'≤','leq':'≤','ge':'≥','geq':'≥','infty':'∞','to':'→','rightarrow':'→','Rightarrow':'⇒','leftarrow':'←','circ':'°','degree':'°','partial':'∂','int':'∫','sum':'Σ','prod':'Π','sim':'~','propto':'∝','ldots':'…','cdots':'…','dots':'…','prime':'′','quad':' ','qquad':'  ','implies':'⇒','because':'∵','therefore':'∴','perp':'⊥','parallel':'∥','angle':'∠','triangle':'△','oint':'∮','nabla':'∇','in':'∈','cup':'∪','cap':'∩','equiv':'≡','ell':'ℓ','hbar':'ħ','%':'%','$':'$',',':' ',';':' ','!':'',' ':' ','{':'{','}':'}','|':'‖','lfloor':'⌊','rfloor':'⌋','lceil':'⌈','rceil':'⌉','langle':'⟨','rangle':'⟩','mid':'|','gg':'≫','ll':'≪','wedge':'∧','vee':'∨','neg':'¬','forall':'∀','exists':'∃','emptyset':'∅','subset':'⊂','cong':'≅','checkmark':'✓','star':'*','ast':'*','bullet':'•','lt':'<','gt':'>','colon':':','iff':'⇔','Leftrightarrow':'⇔','leftrightarrow':'↔'}
 FUNCS=['sin','cos','tan','cot','sec','csc','ln','log','exp','lim','max','min','arcsin','arccos','arctan','sinh','cosh','tanh','det','mod','gcd','arg']
 def grp(s,i):
     # s[i]=='{' -> return content, end index
@@ -31,7 +31,7 @@ def conv(s):
             m=re.match(r'\\([A-Za-z]+|.)',s[i:]); name=m.group(1); i+=len(m.group(0))
             if name in('frac','dfrac','tfrac'):
                 a,i=arg(s,i); b,i=arg(s,i); a=conv(a); b=conv(b)
-                A=a if simple(a) else f'({a})'; B=b if simple(b) else f'({b})'
+                A=a if simple(a) else f'({a})'; B=b if simple(b) and not (a.isdigit() and re.match(r'\d+[^\W\d_]',b)) else f'({b})'
                 out+=f'{A}/{B}'
             elif name=='sqrt':
                 n_=''
@@ -47,11 +47,12 @@ def conv(s):
             elif name in('overline','bar'):
                 a,i=arg(s,i); out+=conv(a)+'̄'
             elif name in('vec','hat','tilde','dot','ddot'):
-                a,i=arg(s,i); out+=conv(a)+{'vec':'⃗','hat':'̂','tilde':'̃','dot':'̇','ddot':'̈'}[name]
+                a,i=arg(s,i); out+=conv(a)+{'vec':'','hat':'','tilde':'̃','dot':'̇','ddot':'̈'}[name]
             elif name in('overset','underset','stackrel'):
                 a,i=arg(s,i); b,i=arg(s,i); out+=conv(b)
             elif name=='binom':
                 a,i=arg(s,i); b,i=arg(s,i); out+=f'C({conv(a)},{conv(b)})'
+            elif name=='bmod': out+=' mod '
             elif name in GREEK: out+=GREEK[name]
             elif name in SYM: out+=SYM[name]
             elif name in FUNCS:

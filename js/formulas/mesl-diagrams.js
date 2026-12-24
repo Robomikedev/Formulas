@@ -30,6 +30,34 @@ window.MeslData = (() => {
 // MeslDiagrams retains topic-card icon visuals and no-op compatibility shims.
 window.MeslDiagrams = (() => {
   const TOPIC_VISUALS = {
+    'worded': {
+      tint: 'tint-amber',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><polyline points="20,12 20,20 26,24"/></svg>'
+    },
+    'matrices': {
+      tint: 'tint-sky',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="12,8 7,8 7,32 12,32"/><polyline points="28,8 33,8 33,32 28,32"/><circle cx="15" cy="15" r="1.6"/><circle cx="25" cy="15" r="1.6"/><circle cx="15" cy="25" r="1.6"/><circle cx="25" cy="25" r="1.6"/></svg>'
+    },
+    'complex-vectors': {
+      tint: 'tint-indigo',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="32" x2="34" y2="32"/><line x1="8" y1="32" x2="8" y2="6"/><line x1="8" y1="32" x2="28" y2="13"/><polyline points="21,13 28,13 28,20"/></svg>'
+    },
+    'conics': {
+      tint: 'tint-emerald',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="20" rx="14" ry="9"/><circle cx="12" cy="20" r="1.4"/><circle cx="28" cy="20" r="1.4"/></svg>'
+    },
+    'de-laplace': {
+      tint: 'tint-rose',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20C10 4 15 4 18 20S26 34 29 20S33 14 35 18"/><line x1="6" y1="20" x2="35" y2="20" stroke-dasharray="3 3"/></svg>'
+    },
+    'sci-strength': {
+      tint: 'tint-violet',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="16" x2="33" y2="16"/><path d="M7 22Q20 32 33 22"/><line x1="20" y1="5" x2="20" y2="13"/><polyline points="17,10 20,13 23,10"/></svg>'
+    },
+    'sci-shop': {
+      tint: 'tint-mint',
+      svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="2.5"/><path d="M20 6V12M20 28V34M6 20H12M28 20H34M10 10L14.4 14.4M25.6 25.6L30 30M30 10L25.6 14.4M14.4 25.6L10 30"/></svg>'
+    },
     'algebra': {
       tint: 'tint-rose',
       svg: '<svg viewBox="0 0 40 40" class="w-full h-full"><text x="20" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="currentColor">x²</text></svg>'

@@ -187,9 +187,33 @@ window.DiagramLoader = (() => {
     }
   }
 
+  // Opened from disk: load the topic's diagrams as a script (diagrams/packs/<subject>--<topic>.js)
+  const packLoads = new Map();
+  function addPack(set) {
+    Object.keys(set).forEach((id) => { if (!rawCache.has(id)) rawCache.set(id, set[id]); });
+  }
+  function loadPack(rel) {
+    const parts = rel.split('/');
+    const name = `${parts[2]}--${parts[3]}`;
+    if (!packLoads.has(name)) {
+      packLoads.set(name, new Promise((resolve) => {
+        const el = document.createElement('script');
+        el.src = `./diagrams/packs/${name}.js`;
+        el.onload = resolve;
+        el.onerror = resolve;
+        document.head.appendChild(el);
+      }));
+    }
+    return packLoads.get(name);
+  }
+
   async function fetchRaw(id, forceReload = false) {
     const rel = getPath(id);
-    if (!rel || IS_FILE || typeof fetch !== 'function') return null;
+    if (rel && IS_FILE) {
+      if (!rawCache.has(id)) await loadPack(rel);
+      return rawCache.get(id) || null;
+    }
+    if (!rel || typeof fetch !== 'function') return null;
     if (!forceReload && rawCache.has(id)) return rawCache.get(id);
     if (!forceReload && inflight.has(id)) return inflight.get(id);
 
@@ -217,7 +241,7 @@ window.DiagramLoader = (() => {
   }
 
   function prefetch(id) {
-    if (!id || IS_FILE || rawCache.has(id) || !hasExternal(id)) return;
+    if (!id || rawCache.has(id) || !hasExternal(id)) return;
     fetchRaw(id, false);
   }
 
@@ -308,11 +332,16 @@ window.DiagramLoader = (() => {
       return;
     }
 
-    // 3. On file:// protocol, external SVGs cannot be fetched via CORS — fall back to <img> for migrated SVGs
+    // 3. On file://, .svg files cannot be fetched: use the topic's script pack, or <img> if that is missing
     const relPath = getPath(id);
     if (IS_FILE && relPath) {
-      containerEl.innerHTML = `<img src="./${relPath}" alt="${id} diagram" class="diagram-svg-img w-full h-full max-w-full max-h-full object-contain" />`;
-      if (onRendered) onRendered(containerEl, 'img');
+      fetchRaw(id).then((raw) => {
+        if (containerEl.dataset.diagramReq !== token) return;
+        containerEl.innerHTML = raw
+          ? themeifySvg(raw, scope)
+          : `<img src="./${relPath}" alt="${id} diagram" class="diagram-svg-img w-full h-full max-w-full max-h-full object-contain" />`;
+        if (onRendered) onRendered(containerEl, raw ? 'external' : 'img');
+      });
       return;
     }
 
@@ -330,6 +359,7 @@ window.DiagramLoader = (() => {
     getCachedRaw: (id) => rawCache.get(id) || null,
     setCachedRaw,
     invalidate,
+    addPack,
     fetchRaw,
     prefetch,
     themeifySvg,

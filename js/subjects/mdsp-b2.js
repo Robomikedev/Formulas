@@ -12,7 +12,7 @@
   },
   {
     "id": "md-failure",
-    "name": "Theories of Failure",
+    "name": "Theories of Failure & Fatigue",
     "group": "Kinematics & Design Core"
   },
   {
@@ -280,7 +280,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Four-Bar Mechanical Advantage",
-    "latex": "M.A. = \\frac{T_2}{T_4} = \\frac{\\omega_4}{\\omega_2}",
+    "latex": "M.A. = \\frac{T_4}{T_2} = \\frac{\\omega_2}{\\omega_4}",
     "fallbackHtml": "<span class=\"math-var\">Four-Bar Mechanical Advantage</span>",
     "legend": [
       [
@@ -288,11 +288,11 @@
         "instantaneous mechanical advantage"
       ],
       [
-        "T<sub>2</sub>, T<sub>4</sub>",
+        "T<sub>4</sub>, T<sub>2</sub>",
         "output and input link torques"
       ],
       [
-        "ω<sub>4</sub>, ω<sub>2</sub>",
+        "ω<sub>2</sub>, ω<sub>4</sub>",
         "input and output angular speeds"
       ]
     ]

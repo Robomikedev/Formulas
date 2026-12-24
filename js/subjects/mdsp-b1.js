@@ -16,6 +16,11 @@
     "group": "Materials & Mechanics"
   },
   {
+    "id": "md-columns",
+    "name": "Columns",
+    "group": "Materials & Mechanics"
+  },
+  {
     "id": "md-mechanics",
     "name": "Engineering Mechanics",
     "group": "Materials & Mechanics"

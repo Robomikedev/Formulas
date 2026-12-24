@@ -22,7 +22,8 @@ def existing(fid, which='cap'):
                 txt = c.text or ''
                 out += ('_{' + txt + '}' if bs == 'sub' else '^{' + txt + '}' if bs == 'super' else txt) + (c.tail or '')
             return out
-    return None
+    ti = root.find(NS+'title') if which == 'cap' else None      # finished diagrams keep the caption as <title>
+    return ti.text if ti is not None else None
 def run(mod):
     spec = importlib.util.spec_from_file_location(mod, os.path.join(HERE, 'topics', f'{mod}.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

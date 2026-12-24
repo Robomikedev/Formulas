@@ -38,3 +38,21 @@ python3 qa.py -f last_build.txt
 
 Label text uses `_x` / `^x` for a one-character subscript/superscript; use braces for longer ones: `P_{max}`, `e^{fθ}`.
 A caption of `None` keeps the caption already in the SVG.
+
+## Cheat-sheet formulas (cs_*.py)
+
+`topics/cs_mesl*.py`, `cs_pipe*.py` and `cs_mdsp*.py` list every formula in the order of the MESL, PIPE and MDSP cheat sheets:
+
+- `E('id id')` keeps an existing formula, `X(id, svg, cap)` also redraws it, `N(...)` adds a new one, `C(...)` adds one that reuses another drawing.
+- Shared pictures are in `scenes.py` and `mesl_lib.py`.
+
+Rebuild, in this order:
+
+    python3 build_cs.py [topic files]
+    python3 center.py   $(cat last_build.txt)      drawing on the centre line, labels follow
+    python3 labelfix.py fix -f last_build.txt
+    python3 finish.py                              one look for all diagrams, caption -> <title>
+    python3 pack_cs.py                             js/subjects/cs-*.js and js/core/sheet-order.js
+    node ../sync-diagrams.cjs && node ../bump-sw.cjs
+
+**Last step after any rebuild:** `python3 scripts/diagram-studio/radical.py` then `notes.py`: radical.py draws root bars, letter bars and vector arrows. Then run `sync-diagrams.cjs` and `bump-sw.cjs`.

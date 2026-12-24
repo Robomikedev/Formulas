@@ -4,8 +4,8 @@
   window.FormulaRegistry.addTopics('math', [
       { id: 'sci-statics',     name: 'Statics & Friction',   group: 'Engineering Sciences' },
       { id: 'sci-dynamics',    name: 'Dynamics & Energy',    group: 'Engineering Sciences' },
-      { id: 'sci-thermo-ee',   name: 'Thermo & Circuits',    group: 'Engineering Sciences' },
-      { id: 'sci-fluids-shop', name: 'Fluids, Beams & Shop', group: 'Engineering Sciences' }
+      { id: 'sci-thermo-ee',   name: 'Heat, Electricity & Physics',   group: 'Engineering Sciences' },
+      { id: 'sci-fluids-shop', name: 'Fluid Mechanics', group: 'Engineering Sciences' }
     ].map(t => Object.assign({}, t, { group: 'Engineering Sciences' })));
 
   if (window.MeslDiagrams && typeof window.MeslDiagrams.registerTopicVisuals === 'function') {

@@ -5,6 +5,9 @@ window.FormulaRegistry = (() => {
   const formulaMap = new Map();
   const problems = [];
   const metaOverrides = new Map();
+  // Cheat-sheet order: topicId -> Map(formulaId -> position), and topics of formulas that moved
+  const sheetPos = new Map();
+  let sheetTopics = {};
 
   // Cached lookup indexes ordered by Subject -> Topic grid order (auto-invalidated on registration)
   let sortedAll = null;
@@ -28,22 +31,27 @@ window.FormulaRegistry = (() => {
       topicOrderBySub.set(s.id, new Map((s.topics || []).map((t, i) => [t.id, i])));
     });
 
+    const posIn = (topicId, id) => {
+      const m = sheetPos.get(topicId);
+      return m && m.has(id) ? m.get(id) : 1e6;
+    };
+
     const rankOf = (f) => {
       const sub = f.subject || 'math';
       const sRank = subOrder.has(sub) ? subOrder.get(sub) : 999;
       const tMap = topicOrderBySub.get(sub);
-      let tRank = 999;
+      let tRank = 999, topic = null;
       if (tMap && Array.isArray(f.topics)) {
         for (const t of f.topics) {
-          if (tMap.has(t)) tRank = Math.min(tRank, tMap.get(t));
+          if (tMap.has(t) && tMap.get(t) < tRank) { tRank = tMap.get(t); topic = t; }
         }
       }
-      return sRank * 10000 + tRank;
+      return { rank: sRank * 10000 + tRank, pos: posIn(topic, f.id) };
     };
 
     sortedAll = formulas
-      .map((f, idx) => ({ f, idx, rank: rankOf(f) }))
-      .sort((a, b) => (a.rank - b.rank) || (a.idx - b.idx))
+      .map((f, idx) => Object.assign({ f, idx }, rankOf(f)))
+      .sort((a, b) => (a.rank - b.rank) || (a.pos - b.pos) || (a.idx - b.idx))
       .map(x => x.f);
 
     for (const f of sortedAll) {
@@ -56,6 +64,20 @@ window.FormulaRegistry = (() => {
         bySubjectTopic.get(key).push(f);
       }
     }
+    // A formula can sit in two topics: order each topic by its own list
+    for (const [key, list] of bySubjectTopic) {
+      const topicId = key.slice(key.indexOf(':') + 1);
+      if (sheetPos.has(topicId)) list.sort((a, b) => posIn(topicId, a.id) - posIn(topicId, b.id));
+    }
+  }
+
+  function registerSheetOrder({ order = {}, topics = {} } = {}) {
+    Object.entries(order).forEach(([topicId, ids]) => {
+      sheetPos.set(topicId, new Map(ids.map((id, i) => [id, i])));
+    });
+    sheetTopics = topics;
+    formulas.forEach(f => { if (sheetTopics[f.id]) f.topics = sheetTopics[f.id].slice(); });
+    invalidateIndexes();
   }
 
   function registerSubject(subjectDef) {
@@ -89,6 +111,7 @@ window.FormulaRegistry = (() => {
       metaOverrides.set(id, meta);
       if (formulaMap.has(id)) {
         Object.assign(formulaMap.get(id), meta);
+        if (sheetTopics[id]) formulaMap.get(id).topics = sheetTopics[id].slice();
       }
     });
     invalidateIndexes();
@@ -108,6 +131,7 @@ window.FormulaRegistry = (() => {
         raw,
         meta
       );
+      if (sheetTopics[raw.id]) item.topics = sheetTopics[raw.id].slice();
       if (!formulaMap.has(item.id)) {
         formulas.push(item);
       } else {
@@ -410,6 +434,7 @@ window.FormulaRegistry = (() => {
   }
 
   return {
+    registerSheetOrder,
     registerSubject,
     addTopics,
     registerMeta,

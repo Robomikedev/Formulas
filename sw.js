@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v210';
+const CACHE_NAME = 'formulas-v218';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -8,8 +8,22 @@ const PRECACHE_ASSETS = [
   './icon-512.png',
   './icon.svg',
   './manifest.webmanifest',
+  './css/fonts.css',
   './css/styles.css',
   './css/tailwind.css',
+  './vendor/fonts/jetbrains-mono-greek-wght-normal.woff2',
+  './vendor/fonts/jetbrains-mono-latin-ext-wght-normal.woff2',
+  './vendor/fonts/jetbrains-mono-latin-wght-normal.woff2',
+  './vendor/fonts/space-grotesk-latin-ext-wght-normal.woff2',
+  './vendor/fonts/space-grotesk-latin-wght-normal.woff2',
+  './vendor/fonts/stix-two-text-greek-400-italic.woff2',
+  './vendor/fonts/stix-two-text-greek-400-normal.woff2',
+  './vendor/fonts/stix-two-text-greek-600-italic.woff2',
+  './vendor/fonts/stix-two-text-greek-600-normal.woff2',
+  './vendor/fonts/stix-two-text-latin-400-italic.woff2',
+  './vendor/fonts/stix-two-text-latin-400-normal.woff2',
+  './vendor/fonts/stix-two-text-latin-600-italic.woff2',
+  './vendor/fonts/stix-two-text-latin-600-normal.woff2',
   './vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
   './vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
   './vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2',
@@ -42,6 +56,7 @@ const PRECACHE_ASSETS = [
   './js/core/pack-loader.js',
   './js/core/registry.js',
   './js/core/scene-3d.js',
+  './js/core/sheet-order.js',
   './js/core/slide-swipe.js',
   './js/core/studio-2d.js',
   './js/core/studio-3d.js',
@@ -55,6 +70,9 @@ const PRECACHE_ASSETS = [
   './js/formulas/mesl-drills-calc.js',
   './js/formulas/scene-3d-overrides.js',
   './js/formulas/slide-notes.js',
+  './js/subjects/cs-mdsp.js',
+  './js/subjects/cs-mesl.js',
+  './js/subjects/cs-pipe.js',
   './js/subjects/geometry-base.js',
   './js/subjects/math.js',
   './js/subjects/mdsp-b1.js',

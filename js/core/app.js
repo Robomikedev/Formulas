@@ -354,10 +354,15 @@ const FORMULA_TO_PROB_TOPICS = {
   'spheres':          ['spheres', 'Geometry'],
   'solids-general':   ['solids-general', 'Geometry'],
   'algebra':         ['Algebra'],
+  'worded':          ['Algebra'],
+  'matrices':        ['Algebra'],
+  'complex-vectors': ['Algebra'],
   'prob-stat':       ['Prob & Stat'],
   'progressions':    ['Algebra'],
   'trigonometry':    ['Trigonometry'],
   'analytic-geom':   ['Analytic Geom'],
+  'conics':          ['Analytic Geom'],
+  'de-laplace':      ['Calculus'],
   'diff-calc':       ['Calculus'],
   'int-calc-de':     ['Calculus'],
   'econ-interest':   ['Eng Econ'],
@@ -367,7 +372,9 @@ const FORMULA_TO_PROB_TOPICS = {
   'sci-statics':     ['Physics & EE'],
   'sci-dynamics':    ['Physics & EE'],
   'sci-thermo-ee':   ['Physics & EE', 'Thermo & Fluids'],
-  'sci-fluids-shop': ['Thermo & Fluids']
+  'sci-fluids-shop': ['Thermo & Fluids'],
+  'sci-strength':    ['Physics & EE'],
+  'sci-shop':        ['Physics & EE']
 };
 
 
