@@ -120,10 +120,10 @@ def median():
     return s
 D['tri-median'] = (median(), 'from vertex A to the midpoint of side a')
 def vec_area():
-    O_ = (110, 330); Bv = (200, 160); Cv = (360, 270)
+    O_ = (110, 320); Bv = (200, 160); Cv = (360, 270)
     s = axes(110, 320, 500, 80, 'x', 'y') + poly([O_, Bv, Cv], H) + ar(*O_, *Bv, R, w=3) + ar(*O_, *Cv, G, w=3)
-    s += lb(Bv[0]-10, Bv[1]-10, 'B⃗', R, 'end') + lb(Cv[0]+10, Cv[1]-6, 'C⃗', G, 'start') + lb(270, 230, 'A', K) + sm(110, 342, 'origin', M)
-    s += dash(f'M{Bv[0]} {Bv[1]}L{Bv[0]+Cv[0]-O_[0]} {Bv[1]+Cv[1]-O_[1]}L{Cv[0]} {Cv[1]}', M) + sm(470, 372, 'dashed: parallelogram |B⃗ × C⃗|', M, 'end')
+    s += lb(Bv[0]-10, Bv[1]-10, 'B⃗', R, 'end') + lb(Cv[0]+12, Cv[1]+15, 'C⃗', G, 'start') + lb(223, 256, 'A', K) + sm(103, 340, 'origin', M, 'end')
+    s += dash(f'M{Bv[0]} {Bv[1]}L{Bv[0]+Cv[0]-O_[0]} {Bv[1]+Cv[1]-O_[1]}L{Cv[0]} {Cv[1]}', M)
     return s
 D['tri-vec-area'] = (vec_area(), 'triangle is half the parallelogram of the two vectors')
 def eq_tri():

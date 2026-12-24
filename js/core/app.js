@@ -1574,6 +1574,7 @@ function renderSlide(direction = 'fade') {
   const slide = filteredSlides[currentIndex];
   if (!slide) return;
 
+  if (slideStageEl) slideStageEl.scrollTop = 0; // phones scroll the whole slide
   slideContainer.style.transition = '';
   slideContainer.style.transform = '';
   slideContainer.style.opacity = '';
