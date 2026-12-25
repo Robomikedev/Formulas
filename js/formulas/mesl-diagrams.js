@@ -99,7 +99,6 @@ window.MeslDiagrams = (() => {
 
   return {
     register: () => {},
-    registerAliases: () => {},
     get2DSVG: () => null,
     getTopicVisual,
     registerTopicVisuals,

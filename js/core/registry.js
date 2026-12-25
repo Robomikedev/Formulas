@@ -3,7 +3,6 @@ window.FormulaRegistry = (() => {
   const subjectMap = new Map();
   const formulas = [];
   const formulaMap = new Map();
-  const problems = [];
   const metaOverrides = new Map();
   // Cheat-sheet order: topicId -> Map(formulaId -> position), and topics of formulas that moved
   const sheetPos = new Map();
@@ -147,120 +146,6 @@ window.FormulaRegistry = (() => {
     invalidateIndexes();
   }
 
-  function normalizeSubjectId(raw) {
-    const s = String(raw || '').trim().toLowerCase();
-    if (!s || s === 'math' || s === 'mesl' || s === 'eng-econ' || s === 'eng-sciences') return 'math';
-    if (s.includes('machine') || s === 'mdsp') return 'machine-design';
-    if (s.includes('power') || s.includes('refrig') || s === 'pipe') return 'power-plant';
-    return s;
-  }
-
-  function normalizeProblemStatement(s) {
-    return String(s || '')
-      .toLowerCase()
-      .replace(/°/g, ' deg ')
-      .replace(/\bdegrees?\b/g, 'deg')
-      .replace(/[−–—]/g, '-')
-      .replace(/×/g, '*')
-      .replace(/÷/g, '/')
-      .replace(/²/g, '^2')
-      .replace(/³/g, '^3')
-      .replace(/([+=*/^<>])/g, ' $1 ')
-      .replace(/(^|[\s(])-(?=[\s\d])/g, '$1 - ')
-      .replace(/(\d|[a-z])-(?=\d)/g, '$1 - ')
-      .replace(/[^a-z0-9+\-=/^*<>]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function canonicalizeSourceLabel(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return '';
-    const mRef = s.match(/(?:math\s+)?refresher[\s_-]*(?:set[\s_-]*)?(\d+)/i);
-    if (mRef) return `Refresher Set ${mRef[1]}`;
-    const mRs = s.match(/^rs\s*[-_]?\s*(\d+)$/i);
-    if (mRs) return `Refresher Set ${mRs[1]}`;
-    return s;
-  }
-
-  function extractProblemSources(p) {
-    const set = new Set();
-    const add = (val) => {
-      const c = canonicalizeSourceLabel(val);
-      if (c) set.add(c);
-    };
-    if (Array.isArray(p.sources)) p.sources.forEach(add);
-    if (p.set) add(p.set);
-    if (Array.isArray(p.tags)) {
-      p.tags.forEach(t => {
-        if (/refresher[\s_-]*(?:set[\s_-]*)?\d+|^rs\d+$/i.test(String(t || ''))) {
-          add(String(t).replace(/[-_]+/g, ' '));
-        }
-      });
-    }
-    const idMatch = String(p.id || '').match(/^rs(\d+)[-_]/i);
-    if (idMatch) add(`Refresher Set ${idMatch[1]}`);
-    const titleMatch = String(p.title || '').match(/^rs\s*(\d+)\b/i);
-    if (titleMatch) add(`Refresher Set ${titleMatch[1]}`);
-    return [...set];
-  }
-
-  const problemById = new Map();
-  const problemByStem = new Map();
-  const subjectProblemSeq = new Map();
-
-  function registerProblems(list) {
-    if (!Array.isArray(list)) return;
-    list.forEach((p) => {
-      if (!p || !p.id) return;
-      const sub = normalizeSubjectId(p.subject);
-      const sources = extractProblemSources(p);
-      const stem = normalizeProblemStatement(p.statement);
-      const stemKey = stem ? `${sub}:${stem}` : '';
-
-      // Deduplicate by ID or normalized statement within the same subject, merging sources/tags/topics
-      let existing = problemById.get(p.id) || (stemKey ? problemByStem.get(stemKey) : null);
-      if (existing) {
-        const mergedSources = new Set(Array.isArray(existing.sources) ? existing.sources : []);
-        sources.forEach(s => mergedSources.add(s));
-        existing.sources = [...mergedSources];
-        if (existing.sources.length) existing.set = existing.sources[0];
-
-        if (Array.isArray(p.tags) && p.tags.length) {
-          const mergedTags = new Set(Array.isArray(existing.tags) ? existing.tags : []);
-          p.tags.forEach(t => mergedTags.add(t));
-          existing.tags = [...mergedTags];
-        }
-        if (Array.isArray(p.topics) && p.topics.length) {
-          const mergedTopics = new Set(Array.isArray(existing.topics) ? existing.topics : []);
-          p.topics.forEach(t => mergedTopics.add(t));
-          existing.topics = [...mergedTopics];
-        }
-        if ((!existing.steps || !existing.steps.length) && Array.isArray(p.steps) && p.steps.length) {
-          existing.steps = p.steps;
-        }
-        if (!existing.formula && p.formula) existing.formula = p.formula;
-        if (!existing.given && p.given) existing.given = p.given;
-        if (!existing.explanation && p.explanation) existing.explanation = p.explanation;
-        return;
-      }
-
-      const nextNum = (subjectProblemSeq.get(sub) || 0) + 1;
-      subjectProblemSeq.set(sub, nextNum);
-
-      const clean = Object.assign({}, p, {
-        subject: sub,
-        title: `#${nextNum}`,
-        sources
-      });
-      if (sources.length) clean.set = sources[0];
-
-      problems.push(clean);
-      problemById.set(clean.id, clean);
-      if (stemKey) problemByStem.set(stemKey, clean);
-    });
-  }
-
   function getSubjects() {
     return subjects.slice();
   }
@@ -320,18 +205,6 @@ window.FormulaRegistry = (() => {
     return formulaMap.get(id) || null;
   }
 
-  function getProblems({ subjectId = null, topics = null } = {}) {
-    const topicSet = (Array.isArray(topics) && topics.length > 0) ? new Set(topics) : null;
-    return problems.filter((p) => {
-      if (subjectId && subjectId !== 'all' && p.subject !== subjectId) return false;
-      if (topicSet) {
-        const pTopics = Array.isArray(p.topics) ? p.topics : [];
-        if (!pTopics.some(t => topicSet.has(t))) return false;
-      }
-      return true;
-    });
-  }
-
   function getTopicCount(topicId, subjectId = null) {
     ensureIndexes();
     if (subjectId && subjectId !== 'all') {
@@ -345,8 +218,6 @@ window.FormulaRegistry = (() => {
   }
 
   const topicVisuals = new Map();
-  const problemFolderVisuals = new Map();
-  const formulaProblemTopics = new Map();
   const pendingPacks = [];
 
   function flushPacks() {
@@ -398,25 +269,11 @@ window.FormulaRegistry = (() => {
     if (Array.isArray(pack.formulas) && pack.formulas.length) {
       registerFormulas(pack.formulas.map(f => Object.assign({ subject: subId, category: '2d' }, f)));
     }
-    if (Array.isArray(pack.problems) && pack.problems.length) {
-      registerProblems(pack.problems.map(pr => Object.assign({ subject: subId }, pr)));
-    }
     if (pack.topicVisuals && typeof pack.topicVisuals === 'object') {
       Object.entries(pack.topicVisuals).forEach(([id, vis]) => {
         if (id && vis) topicVisuals.set(id, vis);
       });
     }
-    if (pack.problemFolderVisuals && typeof pack.problemFolderVisuals === 'object') {
-      Object.entries(pack.problemFolderVisuals).forEach(([name, vis]) => {
-        if (name && vis) problemFolderVisuals.set(name, vis);
-      });
-    }
-    if (pack.formulaProblemTopics && typeof pack.formulaProblemTopics === 'object') {
-      Object.entries(pack.formulaProblemTopics).forEach(([fTopic, pTopics]) => {
-        if (fTopic && Array.isArray(pTopics)) formulaProblemTopics.set(fTopic, pTopics.slice());
-      });
-    }
-
     const deferred = {};
     if (pack.diagrams) deferred.diagrams = pack.diagrams;
     if (pack.drills) deferred.drills = pack.drills;
@@ -435,21 +292,12 @@ window.FormulaRegistry = (() => {
     return topicVisuals.get(topicId) || null;
   }
 
-  function getProblemFolderVisual(folderName) {
-    return problemFolderVisuals.get(folderName) || null;
-  }
-
-  function getProblemTopicsForFormulaTopic(topicId) {
-    return formulaProblemTopics.get(topicId) || null;
-  }
-
   return {
     registerSheetOrder,
     registerSubject,
     addTopics,
     registerMeta,
     registerFormulas,
-    registerProblems,
     registerPack,
     flushPacks,
     getSubjects,
@@ -458,11 +306,8 @@ window.FormulaRegistry = (() => {
     getTopicLabel,
     getTopicVisual,
     getCalcSlides,
-    getProblemFolderVisual,
-    getProblemTopicsForFormulaTopic,
     getFormulas,
     getFormulaById,
-    getProblems,
     getTopicCount
   };
 })();

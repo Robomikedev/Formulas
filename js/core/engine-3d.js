@@ -17,7 +17,6 @@ window.Engine3D = (() => {
   let rafId = null;
   let lastTime = 0;
   let dirty = true;
-  let inThumbnail = false;
   let activeSpotColors = new Set();
   let spotPulse = 0;
 
@@ -382,7 +381,7 @@ window.Engine3D = (() => {
     const pal = getPalette(meta3d ? meta3d.measure : 'volume');
     activeSpotColors.clear();
     const sp = spotlightProvider();
-    const hasSpot = !inThumbnail && sp.active;
+    const hasSpot = sp.active;
     spotPulse = hasSpot ? (0.5 + 0.5 * Math.sin(performance.now() * 0.0085)) : 0;
     const vc = (v, fb = pal.accentLabel) => {
       const baseCol = window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb;
@@ -843,32 +842,6 @@ window.Engine3D = (() => {
     },
     requestRender() {
       wake();
-    },
-    renderThumbnail(id, targetCanvas) {
-      if (!targetCanvas) return;
-      const targetCtx = targetCanvas.getContext('2d');
-      if (!targetCtx) return;
-      const prevCanvas = canvas;
-      const prevCtx = ctx;
-      const prevId = currentId;
-      const prevYaw = yaw;
-      const prevPitch = pitch;
-      try {
-        inThumbnail = true;
-        canvas = targetCanvas;
-        ctx = targetCtx;
-        currentId = id;
-        yaw = -0.58;
-        pitch = 0.36;
-        renderScene();
-      } finally {
-        inThumbnail = false;
-        canvas = prevCanvas;
-        ctx = prevCtx;
-        currentId = prevId;
-        yaw = prevYaw;
-        pitch = prevPitch;
-      }
     }
   };
 })();

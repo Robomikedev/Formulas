@@ -170,8 +170,6 @@ button, a, select {
 .bento-count,
 .drill-stat,
 .drill-choice-key,
-.prob-tag,
-.nb-jump-num,
 #homeMasteryPill {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
@@ -270,18 +268,6 @@ html.dark .nb-btn-primary {
   border-color: var(--border);
 }
 
-.nb-badge-2d {
-  background-color: var(--badge-2d-bg);
-  color: var(--badge-2d-text);
-  border: 1px solid var(--accent);
-}
-
-.nb-badge-3d {
-  background-color: var(--badge-3d-bg);
-  color: var(--badge-3d-text);
-  border: 1px solid var(--sage);
-}
-
 .nb-muted { color: var(--text-muted); }
 .nb-accent { color: var(--accent-text); }
 
@@ -370,12 +356,6 @@ html.dark .nb-btn-primary {
 }
 
 .quick-pill:hover { background-color: var(--surface-hover); }
-
-.quick-pill.is-accent {
-  background-color: var(--trap-bg);
-  color: var(--trap-text);
-  border-color: var(--trap-border);
-}
 
 .bento-card {
   position: relative;
@@ -529,11 +509,6 @@ html.dark .bento-check {
   }
 }
 
-/* ==================== MODAL FOOTER SAFE AREA ==================== */
-.topic-modal-footer {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-}
-
 /* ==================== SLIDE STAGE & DIAGRAM ==================== */
 #slideStage { position: relative; }
 /* Keep slideContainer free of permanent stacking contexts so fixed Details sheet renders above everything */
@@ -541,7 +516,6 @@ body[data-screen="slides"] #installBtn,
 body[data-screen="drill"] #installBtn {
   display: none !important;
 }
-
 
 .measure-pill {
   position: absolute;
@@ -722,27 +696,6 @@ body[data-screen="drill"] #installBtn {
 
 .detail-tab-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-.nb-trap {
-  background-color: var(--trap-bg);
-  color: var(--trap-text);
-  border: 1.5px solid var(--trap-border);
-  border-radius: 8px;
-}
-
-.nb-guide-block {
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  border-radius: 8px;
-}
-
-.var-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-
 /* ==================== DETAILS: VARIABLES, GUIDE, EXAMPLE ==================== */
 .dt-sym {
   font-family: 'STIX Two Text', Georgia, serif;
@@ -906,16 +859,21 @@ body[data-screen="drill"] #installBtn {
 .cv-steps { list-style: none; margin: 0.8rem 0 0; padding: 0; border-top: 1px solid var(--border-muted); }
 .cv-steps li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.4rem 0.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border-muted); }
 .cv-n { align-self: start; padding-top: 0.05rem; font-size: 0.78rem; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
-.cv-what { display: block; font-size: 0.84rem; line-height: 1.35; color: var(--text); }
+.cv-what { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: var(--text); }
 .cv-keys { display: none; }
 .with-keys .cv-keys { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.1rem 0.25rem; width: fit-content; max-width: 100%; margin-top: 0.5rem; padding: 0.45rem 0.6rem 0.55rem; border: 1px solid var(--border-muted); border-radius: 8px; background-color: var(--surface-alt); }
 .cv-ans { margin-top: 0.8rem; }
 .cv-ans b { font-size: 1.05rem; color: var(--accent-text); }
 .cv-tip { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.45; color: var(--text-muted); }
 .cv-screens { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
-.cv-then { margin-top: 0.4rem; font-size: 0.84rem; line-height: 1.4; }
-.cv-find { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin-top: 0.35rem; font-size: 0.76rem; line-height: 1.5; color: var(--text-muted); }
-.cv-find b { font-weight: 600; color: var(--text); }
+.cv-rows { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; align-items: center; gap: 0.4rem 0.8rem; margin-top: 0.55rem; font-size: 0.84rem; line-height: 1.3; color: var(--text); }
+.cv-rows .is-save { font-weight: 700; color: var(--accent-text); }
+.cv-why { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
+.cv-start { font-weight: 400; }
+/* small keys inside a sentence */
+.cv-info .kc { display: inline-flex; margin: 0; }
+.kc { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; vertical-align: middle; }
+.kc kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.35rem; padding: 0 0.35rem; border: 1px solid var(--border-muted); border-radius: 5px; background-color: var(--surface-alt); color: var(--text); font-family: inherit; font-size: 0.74rem; font-weight: 600; line-height: 1; white-space: nowrap; }
 .cv-toggle { margin-top: 0.9rem; padding: 0.35rem 0.8rem; border: 1px solid var(--border-muted); border-radius: 7px; background-color: var(--surface-alt); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
 /* The calculator screen */
 .lcd { display: flex; flex-direction: column; width: 100%; max-width: 23rem; min-height: 6.4rem; padding: 0.3rem 0.65rem 0.5rem; border: 3px solid #a9b88a; outline: 1px solid #2f3538; border-radius: 5px; background-color: #a2bcb8; color: #1f3a8c; font-family: 'LCD 5x7', ui-monospace, monospace; font-size: 16px; line-height: 1.2; white-space: nowrap; overflow: hidden; }
@@ -1302,12 +1260,6 @@ body.calc-slide .hidden-diagram-pill { display: none !important; }
   transition: opacity 0.08s linear, transform 0.08s linear;
 }
 
-.swipe-stamp.is-again {
-  background-color: var(--trap-bg);
-  color: var(--trap-text);
-  border-color: var(--trap-border);
-}
-
 .swipe-stamp.is-gotit {
   background-color: var(--success-bg);
   color: var(--success-text);
@@ -1425,65 +1377,8 @@ body.calc-slide .hidden-diagram-pill { display: none !important; }
   .drill-choice { min-height: 54px; padding: 0.5rem 0.55rem; }
 }
 
-/* ==================== OVERVIEW, QUICK SHEET & PROBLEMS ==================== */
+/* ==================== POP-UPS ==================== */
 .nb-modal-backdrop { background-color: var(--modal-backdrop); }
-
-.nb-jump {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.25px solid var(--border-muted);
-  border-radius: 8px;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-}
-
-.nb-jump:hover { background-color: var(--surface-alt); border-color: var(--border); }
-.nb-jump.is-active { background-color: var(--accent-soft); border: 1.5px solid var(--accent); }
-
-.nb-jump-num {
-  background-color: var(--surface-alt);
-  color: var(--text-muted);
-  border: 1px solid var(--border-muted);
-}
-
-.nb-jump.is-active .nb-jump-num {
-  background-color: var(--accent);
-  color: #FFFFFF;
-  border-color: var(--accent);
-}
-
-html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
-
-.qs-card {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  transition: background-color 0.12s ease;
-  cursor: pointer;
-}
-
-.qs-card:hover { background-color: var(--surface-alt); }
-.qs-thumb { background-color: var(--surface-alt); border: 1px solid var(--border-muted); border-radius: 8px; }
-.qs-formula .katex { font-size: 1.05rem; line-height: 1.3; }
-.qs-formula .katex-display { margin: 0; text-align: left; }
-.qs-formula .math-fallback { font-size: 1.05rem; justify-content: flex-start; }
-
-.prob-tag {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  padding: 0.12rem 0.5rem;
-  font-size: 0.66rem;
-  font-weight: 700;
-}
-
-.prob-answer-box {
-  background-color: var(--surface-alt);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem 0.9rem;
-}
 
 /* ==================== ANIMATIONS & MATH TYPOGRAPHY ==================== */
 .safe-top { padding-top: env(safe-area-inset-top, 0px); }
@@ -1540,17 +1435,7 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 999px; }
-
-@media print {
-  body * { visibility: hidden; }
-  #overviewModal, #overviewModal * { visibility: visible; }
-  #overviewModal { position: static !important; display: block !important; background: #FFFFFF !important; padding: 0 !important; }
-  #overviewModal > div { max-width: 100% !important; max-height: none !important; border: none !important; overflow: visible !important; }
-  .no-print { display: none !important; }
-  #overviewContent { overflow: visible !important; padding: 0 !important; }
-  .qs-card { break-inside: avoid; page-break-inside: avoid; }
-}
-/* ==================== HOME PROBLEMS LIST & STATUS DOTS ==================== */
+/* ==================== SEARCH RESULT ROWS ==================== */
 .prob-list-row {
   width: 100%;
   background-color: var(--surface);
@@ -1576,40 +1461,7 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
   transform: translateY(1px);
 }
 
-/* ==================== CUSTOM EXAM SET CARDS ==================== */
-.exam-set-card {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 0.72rem 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-}
-
-.exam-set-card:hover {
-  background-color: var(--surface-alt);
-  border-color: var(--accent);
-}
-
-.exam-set-bar-track {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-muted);
-  overflow: hidden;
-}
-
-.exam-set-bar-fill {
-  height: 100%;
-  background-color: var(--sage);
-  transition: width 0.2s ease;
-}
+/* ==================== SMALL DELETE BUTTONS ==================== */
 
 .exam-set-del {
   width: 30px;
@@ -1644,20 +1496,6 @@ html.dark .nb-jump.is-active .nb-jump-num { color: #141414; }
   border-color: var(--danger-text);
 }
 
-/* ==================== 1-PROBLEM-PER-SLIDE STAGE (DIAGRAM + BIG STEPS + CONCEPT) ==================== */
-#problemStage {
-  position: relative;
-}
-
-body[data-screen="problems"] #installBtn {
-  display: none !important;
-}
-
-.prob-right-pane {
-  display: flex;
-  flex-direction: column;
-}
-
 .prob-mode-pill {
   background-color: var(--surface-alt);
   color: var(--text-muted);
@@ -1670,323 +1508,7 @@ body[data-screen="problems"] #installBtn {
   text-transform: uppercase;
 }
 
-.prob-stage-choice {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--border);
-  border-radius: 9px;
-  padding: 0.68rem 0.8rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
-}
-
-.prob-stage-choice:hover:not(:disabled) {
-  background-color: var(--surface-alt);
-  border-color: var(--accent);
-}
-
-.prob-stage-choice:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.prob-stage-choice:disabled {
-  cursor: default;
-}
-
-.prob-stage-choice.is-correct {
-  background-color: var(--success-bg);
-  color: var(--success-text);
-  border-color: var(--sage);
-  font-weight: 700;
-}
-
-.prob-stage-choice.is-wrong {
-  background-color: var(--danger-bg);
-  color: var(--danger-text);
-  border-color: var(--danger-text);
-}
-
-.prob-choice-key {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  border: 1px solid var(--border-muted);
-  background-color: var(--surface-alt);
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.prob-stage-choice.is-correct .prob-choice-key {
-  border-color: var(--sage);
-  background-color: transparent;
-  color: var(--success-text);
-}
-
-.prob-stage-choice.is-wrong .prob-choice-key {
-  border-color: var(--danger-text);
-  background-color: transparent;
-  color: var(--danger-text);
-}
-
-.prob-feedback {
-  border: 1.5px solid var(--border);
-  border-radius: 9px;
-  padding: 0.55rem 0.75rem;
-}
-
-.prob-feedback.is-correct {
-  background-color: var(--success-bg);
-  color: var(--success-text);
-  border-color: var(--sage);
-}
-
-.prob-feedback.is-wrong {
-  background-color: var(--trap-bg);
-  color: var(--trap-text);
-  border-color: var(--trap-border);
-}
-
-/* ==================== VISUAL STEPPER & WALKTHROUGH TABLES ==================== */
-.prob-visual-card {
-  padding: 0 !important;
-}
-
-.prob-visual-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--border-muted);
-  background-color: var(--surface-alt);
-  flex-shrink: 0;
-}
-
-.prob-inline-pill {
-  position: static !important;
-}
-
-
-.prob-step-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background-color: var(--surface);
-  color: var(--text-muted);
-  border: 1.25px solid var(--border-muted);
-}
-
-.prob-step-badge.is-active {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-
-.prob-visual-viewport {
-  flex: 1 1 0%;
-  min-height: 0;
-  width: 100%;
-  padding: 0.5rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  overflow-y: auto;
-}
-
-.prob-step-caption {
-  flex-shrink: 0;
-  padding: 0.65rem 0.85rem;
-  border-top: 1.5px solid var(--border);
-  background-color: var(--surface-alt);
-}
-
-.prob-step-pill {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--accent-text);
-}
-
-.prob-step-eq-box {
-  background-color: var(--surface);
-  border: 1.25px solid var(--border-muted);
-  border-radius: 8px;
-  padding: 0.35rem 0.65rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.prob-stepper-bar {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.5rem 0.7rem;
-  border-top: 1.5px solid var(--border);
-  background-color: var(--surface);
-}
-
-.prob-step-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.38rem;
-  flex-wrap: wrap;
-}
-
-.prob-step-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  border: 1.5px solid var(--border-muted);
-  background-color: var(--surface-alt);
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
-}
-
-.prob-step-dot.is-done {
-  background-color: var(--sage);
-  border-color: var(--sage);
-}
-
-.prob-step-dot.is-active {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  transform: scale(1.28);
-}
-
 /* Walkthrough Compact Tables */
-.wt-table-wrap {
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.wt-table-caption {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
-  text-align: left;
-}
-
-.wt-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.78rem;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--surface);
-}
-
-.wt-table th,
-.wt-table td {
-  padding: 0.42rem 0.6rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-muted);
-  border-right: 1px solid var(--border-muted);
-}
-
-.wt-table th:last-child,
-.wt-table td:last-child {
-  border-right: 0;
-}
-
-.wt-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.wt-table thead th {
-  background-color: var(--surface-alt);
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.wt-table tbody tr.is-hl-row td {
-  background-color: var(--accent-soft);
-  font-weight: 700;
-}
-
-.wt-table td.is-hl-col,
-.wt-table th.is-hl-col {
-  background-color: var(--sage-soft);
-  font-weight: 700;
-}
-
-@media (max-width: 1023px) {
-  #probDiagramCard:not(.hidden) {
-    height: auto !important;
-    min-height: 220px !important;
-    max-height: 52dvh !important;
-  }
-}
-
-/* ==================== PROBLEM DIAGRAM ANIMATIONS ==================== */
-@keyframes probDashFlow {
-  from { stroke-dashoffset: 48; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes probSoftPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-@keyframes probBeamSweep {
-  0%, 100% { transform: rotate(-18deg); }
-  50% { transform: rotate(18deg); }
-}
-
-.prob-anim-flow {
-  animation: probDashFlow 1.8s linear infinite;
-}
-
-.prob-anim-pulse {
-  animation: probSoftPulse 1.8s ease-in-out infinite;
-}
-
-.prob-anim-beam {
-  animation: probBeamSweep 3.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .prob-anim-flow,
-  .prob-anim-pulse,
-  .prob-anim-beam {
-    animation: none !important;
-  }
-}
 
 /* ==================== BALATRO BLENDED PORTAL FIRE STREAK ==================== */
 .streak-fire-hud-row {
@@ -2025,7 +1547,6 @@ body[data-screen="problems"] #installBtn {
   padding: 0 !important;
   color: inherit !important;
 }
-
 
 /* ==================== TOGGLEABLE DIAGRAM VISIBILITY (ALL MODES) ==================== */
 .diagram-icon-on { display: block; }
@@ -2072,60 +1593,6 @@ body.hide-diagrams #drillActiveGrid > div:last-child {
   max-width: 42rem;
   margin-left: auto;
   margin-right: auto;
-}
-
-/* Problems — hide diagram card completely & center question pane */
-body.hide-diagrams #probDiagramCard {
-  display: none !important;
-}
-
-body.hide-diagrams #probRightPane {
-  width: 100% !important;
-  max-width: 48rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Compact inline step-by-step box when diagrams are hidden in Problems */
-.prob-inline-stepper {
-  margin-top: 0.6rem;
-  border-top: 1px solid var(--border-muted);
-  padding-top: 0.55rem;
-}
-
-/* Exam Set Builder custom count & timer badge */
-.set-custom-count {
-  padding-left: 0.25rem;
-  padding-right: 0.25rem;
-  -moz-appearance: textfield;
-}
-.set-custom-count::-webkit-outer-spin-button,
-.set-custom-count::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.set-custom-count.is-active {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-
-.prob-timer-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.16rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background-color: var(--surface-alt);
-  color: var(--text);
-  border: 1.25px solid var(--border);
-}
-
-.prob-timer-badge.is-low {
-  background-color: var(--danger-bg);
-  color: var(--danger-text);
-  border-color: var(--danger-text);
 }
 
 /* ==================== LOCAL DIAGRAM EDITOR STUDIO ==================== */
@@ -2316,15 +1783,6 @@ body.hide-diagrams .hidden-diagram-pill {
   right: 78px;
 }
 
-.studio2d-board {
-  height: auto !important;
-  aspect-ratio: 4 / 3;
-  max-height: 370px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 !important;
-}
-
 .studio-swatch {
   width: 22px;
   height: 22px;
@@ -2345,24 +1803,6 @@ body.hide-diagrams .hidden-diagram-pill {
 .studio-swatch.swatch-sage   { background-color: var(--sage); }
 .studio-swatch.swatch-ochre  { background-color: var(--ochre); }
 .studio-swatch.swatch-muted  { background-color: var(--text-muted); }
-
-.studio-obj-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.28rem 0.45rem;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  background-color: var(--surface);
-  cursor: pointer;
-}
-
-.studio-obj-row.is-active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
 
 #studio3dModal.is-readonly .studio-edit-surface {
   opacity: 0.42;
@@ -2398,36 +1838,6 @@ body.hide-diagrams .hidden-diagram-pill {
     overflow-y: auto;
     overflow-x: hidden;
   }
-}
-
-.studio-tool-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 48px;
-  height: 40px;
-  padding: 0 6px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
-}
-
-.studio-tool-btn:hover {
-  background-color: var(--surface-alt);
-  color: var(--text);
-}
-
-.studio-tool-btn.is-active {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: var(--accent);
 }
 
 .studio2d-artboard {

@@ -1,15 +1,5 @@
 window.ExtraSlides = (() => {
   const PI = Math.PI;
-  const toRad = (val, unit) => (unit === 'deg' ? (val * PI) / 180 : val);
-  const pos = (...vals) => vals.every((v) => Number.isFinite(v) && v > 0);
-  const fmt = (num) => {
-    if (!Number.isFinite(num)) return '—';
-    const abs = Math.abs(num);
-    if (abs !== 0 && (abs >= 1e9 || abs < 1e-4)) {
-      return num.toExponential(4).replace(/\.?0+e/, 'e');
-    }
-    return Number(num.toFixed(4)).toString();
-  };
 
   // ==================== 6 NEW 2D PLANE GEOMETRY SLIDES ====================
   const slides2D = [

@@ -58,7 +58,6 @@
         ]
     }
 ],
-    problems: [],
     varColors: {
     "de-aux-method": {
         "m": "c1",

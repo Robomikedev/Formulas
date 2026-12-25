@@ -1460,7 +1460,7 @@ window.Studio2D = (() => {
           dragState.cloned = true;
           const newIds = new Set();
           const newOrigMap = new Map();
-          for (const [oldId, origObj] of dragState.origMap.entries()) {
+          for (const origObj of dragState.origMap.values()) {
             const clone = JSON.parse(JSON.stringify(origObj));
             clone.id = nextId();
             items.push(clone);

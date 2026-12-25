@@ -546,7 +546,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-th-pabs': { P_abs: 'c1', P_atm: 'c2', P_gage: 'c4' },
       'pp-th-temp-f': { F: 'c1', C: 'c2' },

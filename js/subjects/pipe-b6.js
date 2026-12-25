@@ -1115,7 +1115,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-rf-wc': { W_c: 'c1', h_2: 'c2', h_1: 'c4' },
       'pp-rf-re': { RE: 'c1', h_1: 'c2', h_4: 'c4' },

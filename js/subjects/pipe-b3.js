@@ -629,7 +629,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-st-rankine-qa': { Q_A: 'c1', h_1: 'c2', h_4: 'c4' },
       'pp-st-rankine-wt': { W_t: 'c1', h_1: 'c2', h_2: 'c4' },

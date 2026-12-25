@@ -743,7 +743,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-ht-plane': { Q: 'c1', k: 'c2', x: 'c4' },
       'pp-ht-res': { R: 'c1', x: 'c2', k: 'c4' },

@@ -698,7 +698,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-fm-gamma': { W: 'c1', V: 'c2', g: 'c4' },
       'pp-fm-visc-dyn': { F: 'c1', A: 'c2' },

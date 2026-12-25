@@ -299,7 +299,7 @@ window.DiagramLoader = (() => {
         const key = vars.some(v => v.key === selectedVariant.get(id)) ? selectedVariant.get(id) : vars[0].key;
         const vid = `${id}--${key}`;
         if (hasExternal(vid)) {
-          const showBar = opts.variantBar !== undefined ? !!opts.variantBar : opts.scope !== 'qs';
+          const showBar = opts.variantBar !== undefined ? !!opts.variantBar : true;
           const userOnRendered = typeof opts.onRendered === 'function' ? opts.onRendered : null;
           const userFallback = typeof opts.fallbackFn === 'function' ? opts.fallbackFn : null;
           return renderInto(containerEl, vid, Object.assign({}, opts, {
@@ -365,16 +365,12 @@ window.DiagramLoader = (() => {
     getPath,
     getDefaultPath,
     hasExternal,
-    getCachedRaw: (id) => rawCache.get(id) || null,
     setCachedRaw,
     invalidate,
     addPack,
     fetchRaw,
     prefetch,
     themeifySvg,
-    renderInto,
-    getVariants,
-    isLocalhost: () => IS_LOCALHOST,
-    isFileProtocol: () => IS_FILE
+    renderInto
   };
 })();

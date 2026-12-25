@@ -649,7 +649,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-hy-hg': { h_g: 'c1', h_hw: 'c2', h_tw: 'c4' },
       'pp-hy-hnet': { h_net: 'c1', h_g: 'c2', h_f: 'c4' },

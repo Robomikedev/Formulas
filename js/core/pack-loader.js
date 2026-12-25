@@ -47,7 +47,6 @@ window.PackLoader = (() => {
     isLoaded: (g) => loaded.has(g),
     areAllFormulasLoaded: () => loaded.has('power-plant') && loaded.has('machine-design'),
     markLoaded: (g) => { if (g && GROUPS[g]) loaded.add(g); },
-    getGroupScripts: (g) => (GROUPS[g] ? GROUPS[g].slice() : []),
     getAllScripts: () => Object.values(GROUPS).flat()
   };
 })();

@@ -813,7 +813,6 @@
         ]
       }
     ],
-    problems: [],
     varColors: {
       'pp-fc-air-ratio': { N_2: 'c1', O_2: 'c2' },
       'pp-fc-flue-mass': { W_fg: 'c1', W_a: 'c2', W_f: 'c4' },

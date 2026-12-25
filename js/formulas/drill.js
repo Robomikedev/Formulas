@@ -60,7 +60,6 @@ window.FormulaDrill = (() => {
   let streak = 0;
   let bestStreak = 0;
   let correctCount = 0;
-  let wrongCount = 0;
   let locked = false;
   let activeQuestion = null;
   let autoTimer = null;
@@ -69,7 +68,7 @@ window.FormulaDrill = (() => {
   // DOM refs
   let hudEl, progressEl, streakEl, modeBadgeEl, svgEl, canvasWrapEl, canvasEl, measurePillEl, measureSwatchEl, measureLabelEl, hiddenTopicSwatchEl, hiddenTopicLabelEl;
   let titleEl, promptBoxEl, promptOutEl, choicesEl, nextBtnEl, doneCardEl, activeGridEl;
-  let doneAccEl, doneStreakEl, doneSolveBtnEl, doneAgainBtnEl, doneHomeBtnEl;
+  let doneAccEl, doneStreakEl, doneAgainBtnEl, doneHomeBtnEl;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -104,7 +103,6 @@ window.FormulaDrill = (() => {
     doneAccEl = document.getElementById('drillDoneAcc');
     doneStreakEl = document.getElementById('drillDoneStreak');
     doneAgainBtnEl = document.getElementById('drillDoneAgainBtn');
-    doneSolveBtnEl = document.getElementById('drillDoneSolveBtn');
     doneHomeBtnEl = document.getElementById('drillDoneHomeBtn');
 
     if (nextBtnEl) nextBtnEl.addEventListener('click', advance);
@@ -634,7 +632,6 @@ window.FormulaDrill = (() => {
       const leftX = PAD_SIDE;
       const rightX = PAD_SIDE + bw;
       const topY = PAD_TOP;
-      const botY = PAD_TOP + bh;
       const cy = topY + bh * 0.5;
       const halfSpan = bw * 0.5 - 5;
 
@@ -1008,7 +1005,6 @@ window.FormulaDrill = (() => {
       if (pickedBtn) pickedBtn.classList.add('is-wrong');
       if (correctBtn) correctBtn.classList.add('is-correct');
       streak = 0;
-      wrongCount++;
       if (bridge) {
         bridge.haptic([18, 28, 18]);
         bridge.recordDrillResult(slide.id, false);
@@ -1055,7 +1051,6 @@ window.FormulaDrill = (() => {
     streak = 0;
     bestStreak = 0;
     correctCount = 0;
-    wrongCount = 0;
     syncKindTabs();
     renderQuestion();
   }

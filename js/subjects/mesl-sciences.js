@@ -544,17 +544,4 @@
   // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (50) ====================
   if (!window.MeslDiagrams) return;
 
-  const flowCard = (left, op, right, foot, colKey = 'accent') => (p, { wrap, box, arrow, mono }) => {
-    const c = p[colKey] || p.accent;
-    const cs = p[colKey + 'Soft'] || p.accentSoft;
-    const ak = colKey === 'sage' ? 's' : 'a';
-    return wrap(
-      box(56, 152, 184, 84, left[0], { sub: left[1] }) +
-      arrow(248, 194, 344, 194, ak, 2.6) +
-      mono(296, 178, op, c, 13) +
-      box(352, 152, 192, 84, right[0], { fill: cs, border: c, color: c, sub: right[1] }) +
-      mono(300, 316, foot, p.muted, 12.5)
-    );
-  };
-
 })();

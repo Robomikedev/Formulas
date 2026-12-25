@@ -13,7 +13,6 @@ const links = [...html.matchAll(/<link\b[^>]*href="\.\/([^"]+)"/g)].map(m => m[1
 for (const rel of [...scripts, ...links]) {
   if (!fs.existsSync(path.join(ROOT, rel))) fail(`Missing index.html asset: ${rel}`);
 }
-if (/js\/problems\/|exam-sets\.js/i.test(html)) fail('index.html still references removed Problems/ExamSets scripts.');
 if (/id="(?:diagramEditBtn|formulaEditBtn)"/.test(html)) fail('index.html still contains hardcoded edit icon buttons.');
 
 const katexPath = path.join(ROOT, 'vendor/katex/katex.min.js');
@@ -135,7 +134,7 @@ else {
       if (m[1] !== './' && !fs.existsSync(path.join(ROOT, m[1].slice(2)))) fail(`Broken sw.js entry: ${m[1]}`);
     }
   }
-  console.log(`Validated ${subjects.length} subjects · ${formulas.length} formulas (${c2d} 2D SVGs, ${c3d} 3D solids) · 0 Problems/Elements · DOM boot OK.`);
+  console.log(`Validated ${subjects.length} subjects · ${formulas.length} formulas (${c2d} 2D SVGs, ${c3d} 3D solids) · DOM boot OK.`);
 }
 
 if (failures > 0) { console.error(`Validation failed with ${failures} error(s).`); process.exit(1); }

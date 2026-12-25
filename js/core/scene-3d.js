@@ -830,7 +830,7 @@ window.Scene3D = (() => {
     }
   }
 
-  // Wrap window.Engine3D seamlessly so app.js, drill.js, and overview-modal.js automatically use Scene3DOverrides
+  // Wrap window.Engine3D seamlessly so app.js, and drill.js automatically use Scene3DOverrides
   window.Engine3D = {
     start(id, targetCanvas) {
       if (hasOverride(id)) {
@@ -862,13 +862,6 @@ window.Scene3D = (() => {
     setSpotlightProvider(fn) {
       spotlightProvider = fn;
       if (baseEngine && typeof baseEngine.setSpotlightProvider === 'function') baseEngine.setSpotlightProvider(fn);
-    },
-    renderThumbnail(id, cv) {
-      if (hasOverride(id)) {
-        renderSceneToCanvas(cv, getOverride(id), { slideId: id });
-      } else if (baseEngine && typeof baseEngine.renderThumbnail === 'function') {
-        baseEngine.renderThumbnail(id, cv);
-      }
     }
   };
 

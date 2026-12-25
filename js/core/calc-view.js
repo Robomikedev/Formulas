@@ -28,9 +28,13 @@ window.CalcView = (() => {
       return cap(k, '', /^[\d.]+$/.test(k) || /^(=|\+|−|×|÷|EXP|Ans)$/.test(k) ? 'is-num' : '');
     }).join('');
   }
+  // 'Shift, Mode, 4' -> three small keys in a row. Each key keeps the name printed on it
+  const chips = (list) => `<span class="kc">${list.split(/, |[ ]/).filter(Boolean).map((k) => `<kbd>${esc(k)}</kbd>`).join('')}</span>`;
+  // Key steps inside a sentence: Apps 8 4   Mode 5 ▼ 3   Shift, Setup, ▼, 4, 2
+  const inKeys = (h) => h.replace(/(?:(?:Shift|Alpha),? )?(?:Apps|Mode|Setup)(?:,? (?:▼|\d)(?!\d))+/g, (m) => chips(m.replace('Setup', 'Mode').replace(/,/g, '')));
   // [1 2; 3 4] is drawn as a matrix
   // and {a|b} as a fraction
-  const pretty = (s) => esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\[([^\]]+)\]/g, (_, body) => {
+  const pretty = (s) => inKeys(esc(s)).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\[([^\]]+)\]/g, (_, body) => {
     const rows = body.split(';').map((r) => r.trim().split(/\s+/));
     return `<span class="cmx" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map((x) => `<span>${x}</span>`).join('')}</span>`;
   });
@@ -118,18 +122,16 @@ window.CalcView = (() => {
     if (m) return cells(m[1].split(';').map((r) => r.trim().split(/\s+/)));
     return s.split(/, /).map((p) => { const q = /^([A-Zrθ][₁₂₃₄]?) = (.+)$/.exec(p); return q ? `<span class="lv"><span>${q[1].replace(/[₁₂₃₄]/, (d) => `<sub>${'₁₂₃₄'.indexOf(d) + 1}</sub>`)}=</span><span>${num(q[2]).replace(/i$/, '<em>i</em>')}</span></span>` : num(p).replace(/i$/, '<em>i</em>'); }).join('');
   };
-  // How to reach a function that is not printed on a plain key
-  const FIND = { 'S:d/dx': ['d/dx', 'Shift, ∫ key'], 'S:Solve': ['Solve', 'Shift, Calc'], 'A:=': ['= inside an equation', 'Alpha, Calc'], 'S:nCr': ['C', 'Shift, ÷'], 'S:nPr': ['P', 'Shift, ×'], 'S:x!': ['!', 'Shift, x⁻¹'], 'S:Pol(': ['Pol(', 'Shift, +'], 'S:Rec(': ['Rec(', 'Shift, −'], 'S:,': [', (comma)', 'Shift, )'], 'A:log▯': ['log with a base', 'Alpha, log'], 'S:ⁿ√': ['nth root', 'Shift, power key'], 'S:STO': ['STO', 'Shift, RCL'], 'S:DRG▶': ['°', 'Shift, Ans, 1'], '∠': ['∠', 'the ∫ key'], i: ['i', 'the Eng key'], hyp: ['sinh', 'hyp, 1'] };
+  // Only menu items are explained (Apps ...). Readers already know how to type X, =, π and the like
   function find(K, mode, kind) {
     const out = new Map();
     for (let i = 0; i < K.length; i++) {
-      if (FIND[K[i]]) out.set(...FIND[K[i]]);
       if (K[i] !== 'Apps') continue;
       let n = K[i + 1]; const via = ['Apps'];
       if (n === '▼') { via.push('▼', K[i + 2]); n += K[i + 2]; } else via.push(n);
-      let name = mode === 'COMP' && n === '2' ? 'Σ' : mode === 'STAT' ? null : (APPS[mode] || {})[n];
+      let name = (mode === 'COMP' && n === '2') || mode === 'STAT' ? null : (APPS[mode] || {})[n];
       if (mode === 'STAT') { via.push(K[i + 2]); name = n === '8' ? REG[kind === '3' ? 3 : 2][K[i + 2]] : STAT[n + K[i + 2]]; }
-      if (name) out.set(name.replace(/<[^>]+>/g, (t) => (/2|sup/.test(t) ? '' : t)).replace('Σx2', 'Σx²').replace(/\($/, ''), via.join(', '));
+      if (name) out.set(name.replace(/<[^>]+>/g, (t) => (/2|sup/.test(t) ? '' : t)).replace('Σx2', 'Σx²').replace(/\($/, ''), via.join(' '));
     }
     return [...out];
   }
@@ -139,21 +141,23 @@ window.CalcView = (() => {
     const tags = () => `${mode === 'COMP' ? '' : mode}|${rad ? 'R' : 'D'}|${/MATX|VCTR|STAT/.test(mode) ? 'LINE' : ''}`;
     const start = (what) => { card = { what: [what], how: '', screens: [], then: '', find: [], keys: [] }; out.push(card); return card; };
     const vals = (K) => { const v = []; let s = ''; K.forEach((k) => { if (k === '=') { v.push(s); s = ''; } else s += k === '(−)' ? '−' : k; }); return v; };
+    const said = new Set(); const note = (c, t) => { if (!c.what.some((w) => / \/\/ /.test(w))) c.what[c.what.length - 1] += ` // ${t}`; };
+    const once = (id, c, t) => { if (!said.has(id)) { said.add(id); note(c, t); } };
     steps.forEach(([what, k, scr], si) => {
       if (!k) { out.push({ note: what, scr }); card = null; return; }
       let K = k.split(' ');
       if (K[0] === 'MODE') {
         mode = MODES[K[1]]; L = null; expr = ''; fill = null;
-        if (mode === 'COMP' || mode === 'CPLX') { meta = `Press Mode, ${K[1]} for ${mode}`; out.meta = (out.meta ? `${out.meta}. ` : '') + meta; card = null; return; }
+        if (mode === 'COMP' || mode === 'CPLX') { meta = `Press ${chips(`Mode ${K[1]}`)} ${mode === 'COMP' ? 'for normal mode' : 'for complex numbers'}`; out.meta = (out.meta ? `${out.meta}, then ` : '') + meta; card = null; return; }
       }
-      if (K[0] === 'S:SET-UP' && K[1] === '▼') { freq = K[3] === '1'; out.meta = 'Turn on the FREQ column: Shift, Mode, ▼, 4, 1'; card = null; return; }
-      if (K[0] === 'S:SET-UP') { rad = K[1] === '4'; out.meta += `. Then Shift, Mode, ${K[1]} for radians`; card = null; return; }
+      if (K[0] === 'S:SET-UP' && K[1] === '▼') { freq = K[3] === '1'; out.meta = `Press ${chips('Shift Mode ▼ 4 1')} to turn on the FREQ column`; card = null; return; }
+      if (K[0] === 'S:SET-UP') { rad = K[1] === '4'; out.meta += `, then ${chips(`Shift Mode ${K[1]}`)} for radians`; card = null; return; }
       const dim = K[0] === 'CA' && K[1] === 'Apps' && K[2] === '1' && /MATX|VCTR/.test(mode);
       if (K[0] === 'MODE' || dim) {
-        const at = dim ? 3 : 2; const c = start(what); c.keys.push(k); const lead = dim ? 'Apps, 1' : `Mode, ${K[1]}`;
-        if (mode === 'MATX' || mode === 'VCTR') { const nm = `${mode === 'MATX' ? 'Mat' : 'Vct'}${'ABCD'[K[at] - 1]}`; c.how = `${dim ? 'CA, ' : ''}${lead}, ${K.slice(at).join(', ')}`; fill = { t: 'grid', nm, w: mode === 'MATX' ? +scr.split('×')[1] : 9, size: scr.split(':')[1] }; c.what = [`Fill ${nm} until it looks like this`]; }
-        if (mode === 'EQN') { const down = K[2] === '▼'; const n = +K[K.length - 1]; const w = down ? n + 2 : n + 2; c.how = `Mode, ${K.slice(1).join(', ')}`; fill = { t: 'eqn', w, h: down ? 1 : n + 1, v: [] }; c.what = ['Fill the table until it looks like this']; }
-        if (mode === 'STAT') { kind = K[2]; c.how = `Mode, 3, ${kind} for ${KIND[kind]}`; fill = { t: 'stat', x: [], y: [] }; c.what = ['Fill the table until it looks like this']; }
+        const at = dim ? 3 : 2; const c = start(what); c.keys.push(k); const lead = dim ? 'Apps 1' : `Mode ${K[1]}`;
+        if (mode === 'MATX' || mode === 'VCTR') { const nm = `${mode === 'MATX' ? 'Mat' : 'Vct'}${'ABCD'[K[at] - 1]}`; c.how = `${dim ? 'CA ' : ''}${lead} ${K.slice(at).join(' ')}`; fill = { t: 'grid', nm, w: mode === 'MATX' ? +scr.split('×')[1] : 9, size: scr.split(':')[1] }; c.what = [`Fill in ${nm} // Press = after each number.`]; c.menu = `Open ${nm}`; }
+        if (mode === 'EQN') { const down = K[2] === '▼'; const n = +K[K.length - 1]; const w = down ? n + 2 : n + 2; c.how = `Mode ${K.slice(1).join(' ')}`; fill = { t: 'eqn', w, h: down ? 1 : n + 1, v: [] }; c.what = [K[2] === '▼' ? 'Fill in the numbers, highest power first // Press = after each number. Missing power = 0.' : 'Fill in the numbers, one equation per row // Press = after each number.']; c.menu = 'Open the table'; }
+        if (mode === 'STAT') { kind = K[2]; c.how = `Mode 3 ${kind}`; c.menu = `Open ${KIND[kind]}`; fill = { t: 'stat', x: [], y: [] }; c.what = ['Fill in the data // Press = after each number.']; }
         return;
       }
       if (fill) {
@@ -166,14 +170,14 @@ window.CalcView = (() => {
         }
         if (fill.t === 'stat' && K[0] !== 'CA') {
           const y = K[0] === '▼'; fill[y ? 'y' : 'x'] = vals(y ? K.slice(2) : K); c.keys.push(k);
-          if ((kind === '1' && !freq) || y) { const rows = fill.x.map((x, i) => (y ? [x, fill.y[i]] : [x])); c.screens.push({ tag: tags(), mid: `<span class="lt is-stat" style="grid-template-columns:auto repeat(${y ? 2 : 1},minmax(3.5em,auto))"><i></i><b>X</b>${y ? `<b>${freq ? 'FREQ' : 'Y'}</b>` : ''}${rows.map((r, i) => `<i>${i + 1}</i>${r.map((q) => `<span>${num(q)}</span>`).join('')}`).join('')}</span>` }); if (y) c.then = `Press ▼ then ▶ to move from X to ${freq ? 'FREQ' : 'Y'}`; }
+          if ((kind === '1' && !freq) || y) { const rows = fill.x.map((x, i) => (y ? [x, fill.y[i]] : [x])); c.screens.push({ tag: tags(), mid: `<span class="lt is-stat" style="grid-template-columns:auto repeat(${y ? 2 : 1},minmax(3.5em,auto))"><i></i><b>X</b>${y ? `<b>${freq ? 'FREQ' : 'Y'}</b>` : ''}${rows.map((r, i) => `<i>${i + 1}</i>${r.map((q) => `<span>${num(q)}</span>`).join('')}`).join('')}</span>` }); if (y) c.then = [`Go to ${freq ? 'FREQ' : 'Y'}`, '▼ ▶']; }
           return;
         }
-        if (fill.t === 'stat' && !fill.x.length) { out.pop(); out.meta = `Press Mode, 3, ${kind} for ${KIND[kind]}. Then press CA`; }
+        if (fill.t === 'stat' && !fill.x.length) { out.pop(); out.meta = `Press ${chips(`Mode 3 ${kind}`)} for ${KIND[kind]}, then ${chips('CA')}`; }
         fill = null;
       }
       // ---- typing
-      if (K[0] === 'S:STO') { if (card) { card.then = `Then save it in ${K[1]}: Shift, RCL, ${ALPHA[K[1]]}`; card.keys.push(k); } L = null; return; }
+      if (K[0] === 'S:STO') { if (card) { card.then = [`Save as ${K[1]}`, `Shift RCL ${ALPHA[K[1]].replace(/ /g, '\u00a0')}`]; card.keys.push(k); } L = null; return; }
       const run = K[0] === 'CALC' || K[0] === 'S:Solve';
       if (run) {
         if (L) expr = L.html();
@@ -181,18 +185,23 @@ window.CalcView = (() => {
         const solve = K[0] !== 'CALC';
         if (L && card) card.screens = [{ tag: tags(), top: expr }];
         const u = (/,([A-Z])$/.exec(expr) || [0, 'X'])[1]; const eqn = expr.replace(/,[A-Z]$/, ''); // ", Y" means solve for Y
-        L = null; start(`${solve ? 'Press Shift, Calc (Solve)' : 'Press Calc'}. ${what}`);
+        L = null; start(what); card.how = solve ? 'Shift Calc' : 'Calc'; card.menu = solve ? 'Open Solve' : 'Press';
+        if (solve && !/ \/\/ /.test(what)) card.what[0] = `Solve for ${u} // Initial guess: any number near the answer. Not sure? Use 1.`;
         card.screens = [
-          ...vs.slice(0, -1).map((x) => ({ tag: tags(), top: 'X?', res: num(x), half: true, cap: `It asks for X. Type ${x}, press =` })),
-          { tag: tags(), top: solve ? `Solve for ${u}` : 'X?', res: num(v), half: true, cap: `It asks for ${u}. Type ${v}` },
-          { tag: tags(), top: eqn, res: solve ? `${result(scr)}<span class="lv"><span>L-R=</span><span>0</span></span>` : result(scr), half: true, cap: 'Press = to get this' }
+          ...vs.slice(0, -1).map((x) => ({ tag: tags(), top: 'X?', res: num(x), half: true, cap: `Type ${x}, press =` })),
+          { tag: tags(), top: solve ? `Solve for ${u}` : 'X?', res: num(v), half: true, cap: solve ? `Initial guess: ${v}, press =` : `Type ${v}, press =` },
+          { tag: tags(), top: eqn, res: solve ? `${result(scr)}<span class="lv"><span>L-R=</span><span>0</span></span>` : result(scr), half: true, cap: 'Answer' }
         ];
         card.keys.push(k); return;
       }
       if (K[0] === 'CA') { L = null; K = K.slice(1); }
       const fresh = !L; if (fresh) { L = line(mode, kind); start(what); if (/^(x²|S:x³|x⁻¹|\+|÷|×|−|\^)$/.test(K[0])) L.put('Ans'); } else card.what.push(what);
       card.keys.push(k); card.find.push(...find(K, mode, kind));
-      const eq = K[K.length - 1] === '='; L.press(eq ? K.slice(0, -1) : K);
+      const eq = K[K.length - 1] === '=';
+      const at = K.lastIndexOf('8'); const f = mode === 'STAT' && at > 0 && K[at - 1] === 'Apps' ? (REG[kind === '3' ? 3 : 2][K[at + 1]] || '') : ''; const given = K.slice(0, at - 1).join('').replace('(−)', '−');
+      if (given && f) note(card, f === 'ŷ' ? `ŷ finds Y when X = ${given}.` : `x̂ finds X when Y = ${given}.`);
+      if (/^(x²|S:x³|x⁻¹|\+|÷|×|−|\^)$/.test(K[0]) || K.includes('Ans')) once('ans', card, 'Ans = the last answer.');
+      if (mode === 'COMP' && K.some((k, q) => k === 'Apps' && K[q + 1] === '2')) once('sum', card, 'Bottom = first X. Top = last X.'); L.press(eq ? K.slice(0, -1) : K);
       if (eq) { card.screens = [{ tag: tags(), top: L.html(), res: result(scr) }]; L = null; }
     });
     return out;
@@ -211,20 +220,23 @@ window.CalcView = (() => {
   function html([title, ex, steps, ans, tip, goal]) {
     const C = cards(steps); let n = 0;
     const fd = (s) => esc(s).replace(X_HAT, 'x̂').replace(X_BAR, 'mean');
+    const shown = new Set();
+    const rows = (list) => (list.length ? `<div class="cv-rows">${list.map(([a, b, save]) => `<span${save ? ' class="is-save"' : ''}>${a}</span>${chips(b)}`).join('')}</div>` : '');
+    const words = (list) => { const W = list.map((w) => w.split(' // ')); const why = W.map((w) => w[1]).filter(Boolean).join(' '); return `<span class="cv-what">${W.map((w) => pretty(w[0])).join('. ')}</span>${why ? `<span class="cv-why">${pretty(why)}</span>` : ''}`; };
     const body = C.map((c) => {
-      if (c.note) return `<li class="is-note"><span class="cv-n">${++n}</span><div class="cv-main"><span class="cv-what">${pretty(c.note)}${c.scr ? `: <b>${pretty(c.scr)}</b>` : ''}</span></div></li>`;
-      const F = [...new Map(c.find)];
-      return `<li><span class="cv-n">${++n}</span><div class="cv-main"><span class="cv-what">${c.what.map(pretty).join('. ')}</span>
+      if (c.note) return `<li class="is-note"><span class="cv-n">${++n}</span><div class="cv-main">${words([c.note + (c.scr ? `: ${c.scr}` : '')])}</div></li>`;
+      const F = [...new Map(c.find)].filter(([a, b]) => !shown.has(a + b) && shown.add(a + b)); // each key is explained once
+      return `<li><span class="cv-n">${++n}</span><div class="cv-main">${words(c.what)}
+        ${c.how ? rows([[c.menu, c.how]]) : ''}
         <div class="cv-screens">${c.screens.map(lcd).join('')}</div>
-        ${c.then ? `<p class="cv-then">${esc(c.then)}</p>` : ''}
-        ${c.how || F.length ? `<p class="cv-find">${c.how ? `<span>Get there: <b>${esc(c.how)}</b></span>` : ''}${F.map(([a, b]) => `<span>${fd(a)}: <b>${esc(b)}</b></span>`).join('')}</p>` : ''}
+        ${rows([...F.map(([a, b]) => [`For ${fd(a)}`, b]), ...(c.then ? [[c.then[0], c.then[1], /^Save/.test(c.then[0])]] : [])])}
         <div class="cv-keys">${c.keys.map(keys).join('')}</div></div></li>`;
     }).join('');
     const dec = steps.some((s) => /\.\d/.test(s[2] || '')) && !/MODE [3-8]/.test(steps.map((s) => s[1]).join(' '));
     return `<div class="cv-head"><h3>${esc(title)}</h3></div>
       ${goal ? `<p class="cv-ex"><span>Goal</span><b>${pretty(goal)}</b></p>` : ''}
       <p class="cv-ex"><span>Example</span><b class="cv-prob">${example(ex)}</b></p>
-      ${C.meta ? `<p class="cv-ex"><span>Start</span>${esc(C.meta)}</p>` : ''}
+      ${C.meta ? `<p class="cv-ex"><span>Start</span><b class="cv-start">${C.meta}</b></p>` : ''}
       <ol class="cv-steps">${body}</ol>
       <p class="cv-ans"><span>Answer</span><b>${pretty(ans)}</b></p>
       ${tip ? `<p class="cv-tip">${pretty(tip)}</p>` : ''}
@@ -252,7 +264,7 @@ window.CalcView = (() => {
   function renderInfo(box, s, jump) {
     const R = window.FormulaRegistry; const rel = (s.rel || []).filter((i) => R.getFormulaById(i));
     box.style.transform = '';
-    box.innerHTML = `<div class="cv-info"><p><span>Use it when</span>${esc(s.when)}</p><p><span>How</span>${esc(s.how)}</p>${rel.length ? `<div class="cv-rel"><span>Formulas</span><div>${rel.map((i) => `<button type="button" data-cv-go="${i}">${esc(R.getFormulaById(i).title)}</button>`).join('')}</div></div>` : ''}</div>`;
+    box.innerHTML = `<div class="cv-info"><p><span>Use it when</span>${esc(s.when)}</p><p><span>How</span>${inKeys(esc(s.how))}</p>${rel.length ? `<div class="cv-rel"><span>Formulas</span><div>${rel.map((i) => `<button type="button" data-cv-go="${i}">${esc(R.getFormulaById(i).title)}</button>`).join('')}</div></div>` : ''}</div>`;
     box.querySelectorAll('[data-cv-go]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); jump(b.dataset.cvGo); }));
   }
   function set(on) {
@@ -313,5 +325,8 @@ window.CalcView = (() => {
   }
   // Opens a calculator slide at one of its cases (from the search)
   const openTab = (slideId, k) => { if (slide && slide.id === slideId && slide.tabs[k]) { tab = k; panel.scrollTop = 0; drawSlide(); } };
-  return { init, sync, openTab, renderInfo, toggle: () => { if (id) set(!open); return !!id; }, get, html, cards, fit, isOpen: () => open };
+  // Where the reader is, so a refresh can come back to it
+  const getPlace = () => ({ tab: slide ? tab : 0, open: !slide && open, y: panel ? panel.scrollTop : 0 });
+  const setPlace = (p) => { if (!p || !panel) return; if (slide) openTab(slide.id, p.tab); else if (p.open && id) set(true); panel.scrollTop = p.y || 0; };
+  return { getPlace, setPlace, init, sync, openTab, renderInfo, toggle: () => { if (id) set(!open); return !!id; }, get, html, cards, fit, isOpen: () => open };
 })();
