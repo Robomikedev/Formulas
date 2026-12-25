@@ -253,7 +253,7 @@
     "category": "2d",
     "measure": "volume",
     "title": "Flywheel Rim Weight",
-    "latex": "W_r = (\\pi D_m b t_{\\text{rim}})\\rho",
+    "latex": "W_r = (\\pi D_m b t_{\\text{rim}})\\gamma",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Weight</span>",
     "legend": [
       [
@@ -269,7 +269,7 @@
         "rim axial width and radial thickness (A = b·t_rim)"
       ],
       [
-        "ρ",
+        "γ",
         "specific weight (steel 0.284, cast iron 0.26 lb/in³)"
       ]
     ]
@@ -391,7 +391,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Flywheel Work-Energy Theorem",
-    "latex": "T\\theta = \\frac{1}{2} I_m (\\omega_1^2 - \\omega_2^2)",
+    "latex": "T\\theta = \\frac{1}{2} I_m (\\omega_o^2 - \\omega_f^2)",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Work-Energy Theorem</span>",
     "legend": [
       [
@@ -407,7 +407,7 @@
         "mass moment of inertia"
       ],
       [
-        "ω<sub>1</sub>, ω<sub>2</sub>",
+        "ω<sub>o</sub>, ω<sub>f</sub>",
         "initial and final angular speeds (rad/s)"
       ]
     ]
@@ -421,7 +421,7 @@
     "category": "2d",
     "measure": "angle",
     "title": "Flywheel Angular Acceleration (Time)",
-    "latex": "\\alpha = \\frac{\\omega_1 - \\omega_2}{t}",
+    "latex": "\\alpha = \\frac{\\omega_o - \\omega_f}{t}",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Angular Acceleration (Time)</span>",
     "legend": [
       [
@@ -429,7 +429,7 @@
         "constant angular acceleration/deceleration (rad/s²)"
       ],
       [
-        "ω<sub>1</sub>, ω<sub>2</sub>",
+        "ω<sub>o</sub>, ω<sub>f</sub>",
         "angular speeds (rad/s)"
       ],
       [
@@ -447,7 +447,7 @@
     "category": "2d",
     "measure": "angle",
     "title": "Flywheel Angular Acceleration (Angle)",
-    "latex": "\\alpha = \\frac{\\omega_1^2 - \\omega_2^2}{2\\theta}",
+    "latex": "\\alpha = \\frac{\\omega_o^2 - \\omega_f^2}{2\\theta}",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Angular Acceleration (Angle)</span>",
     "legend": [
       [
@@ -455,7 +455,7 @@
         "constant angular acceleration (rad/s²)"
       ],
       [
-        "ω<sub>1</sub>, ω<sub>2</sub>",
+        "ω<sub>o</sub>, ω<sub>f</sub>",
         "angular speeds (rad/s)"
       ],
       [
@@ -473,15 +473,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Flywheel Rim Hoop Stress (Consistent Units)",
-    "latex": "S = \\frac{\\rho v^2}{g}",
+    "latex": "\\sigma_t = \\frac{\\gamma v^2}{g}",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Hoop Stress (Consistent Units)</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>t</sub>",
         "centrifugal hoop tensile stress in rim"
       ],
       [
-        "ρ",
+        "γ",
         "specific weight (SI: use mass density ρv² without g)"
       ],
       [
@@ -503,15 +503,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Flywheel Rim Hoop Stress (English psi)",
-    "latex": "S = \\frac{12 \\rho v^2}{g}",
+    "latex": "\\sigma_t = \\frac{12 \\gamma v^2}{g}",
     "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Hoop Stress (English psi)</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>t</sub>",
         "rim hoop tensile stress (psi)"
       ],
       [
-        "ρ",
+        "γ",
         "specific weight (lb/in³: steel 0.284, cast iron 0.26, copper 0.322)"
       ],
       [
@@ -533,11 +533,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Cast-Iron Flywheel Bursting Stress Rule",
-    "latex": "S \\approx \\frac{v^2}{10}",
+    "latex": "\\sigma_t \\approx \\frac{v^2}{10}",
     "fallbackHtml": "<span class=\"math-var\">Cast-Iron Flywheel Bursting Stress Rule</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>t</sub>",
         "approximate rim hoop stress (psi)"
       ],
       [
@@ -671,7 +671,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Plate Punching Force",
-    "latex": "F = S_u (\\pi d t)",
+    "latex": "F = S_{us} (\\pi d t)",
     "fallbackHtml": "<span class=\"math-var\">Plate Punching Force</span>",
     "legend": [
       [
@@ -679,7 +679,7 @@
         "maximum punching force"
       ],
       [
-        "S<sub>u</sub>",
+        "S<sub>us</sub>",
         "ultimate shear strength of plate"
       ],
       [
@@ -1143,11 +1143,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Round-Wire Coil Spring Shear Stress",
-    "latex": "S_s = \\frac{8 K F D_m}{\\pi d^3} = \\frac{8 K F C}{\\pi d^2}",
+    "latex": "\\tau = \\frac{8 K F D_m}{\\pi d^3} = \\frac{8 K F C}{\\pi d^2}",
     "fallbackHtml": "<span class=\"math-var\">Round-Wire Coil Spring Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "maximum torsional + direct shear stress (inner fiber)"
       ],
       [
@@ -1211,11 +1211,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Square-Wire Coil Spring Shear Stress",
-    "latex": "S_s = K_q \\frac{2.4\\,F D_m}{b^3}",
+    "latex": "\\tau = K_q \\frac{2.4\\,F D_m}{b^3}",
     "fallbackHtml": "<span class=\"math-var\">Square-Wire Coil Spring Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "maximum shear stress in square wire"
       ],
       [
@@ -1283,11 +1283,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Rectangular-Wire Coil Spring Shear Stress",
-    "latex": "S_s = K_q \\frac{F D_m (3b + 1.8 t)}{2 b^2 t^2}",
+    "latex": "\\tau = K_q \\frac{F D_m (3b + 1.8 t)}{2 b^2 t^2}",
     "fallbackHtml": "<span class=\"math-var\">Rectangular-Wire Coil Spring Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "maximum shear stress (rectangular wire)"
       ],
       [
@@ -1355,11 +1355,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Leaf Spring Stress (Extra Full-Length Leaves)",
-    "latex": "S_e = \\frac{18 F L}{b t^2 (3 n_e + 2 n_g)}",
+    "latex": "\\sigma_{be} = \\frac{18 F L}{b t^2 (3 n_e + 2 n_g)}",
     "fallbackHtml": "<span class=\"math-var\">Leaf Spring Stress (Extra Full-Length Leaves)</span>",
     "legend": [
       [
-        "S<sub>e</sub>",
+        "σ<sub>be</sub>",
         "bending stress in extra full-length leaves (not pre-stressed)"
       ],
       [
@@ -1389,11 +1389,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Leaf Spring Stress (Graduated Leaves)",
-    "latex": "S_g = \\frac{12 F L}{b t^2 (3 n_e + 2 n_g)}",
+    "latex": "\\sigma_{bg} = \\frac{12 F L}{b t^2 (3 n_e + 2 n_g)}",
     "fallbackHtml": "<span class=\"math-var\">Leaf Spring Stress (Graduated Leaves)</span>",
     "legend": [
       [
-        "S<sub>g</sub>",
+        "σ<sub>bg</sub>",
         "bending stress in graduated leaves (not pre-stressed)"
       ],
       [
@@ -1461,11 +1461,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Pre-Stressed Leaf Spring Bending Stress",
-    "latex": "S = \\frac{6 F L}{n b t^2},\\quad n = n_e + n_g",
+    "latex": "\\sigma_b = \\frac{6 F L}{n b t^2},\\quad n = n_e + n_g",
     "fallbackHtml": "<span class=\"math-var\">Pre-Stressed Leaf Spring Bending Stress</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>b</sub>",
         "equalized bending stress in all leaves (with nip pre-stress)"
       ],
       [
@@ -1769,7 +1769,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Belt Centrifugal Tension (English)",
-    "latex": "F_c = \\frac{12 \\rho b t v^2}{g}",
+    "latex": "F_c = \\frac{12 \\gamma b t v^2}{g}",
     "fallbackHtml": "<span class=\"math-var\">Belt Centrifugal Tension (English)</span>",
     "legend": [
       [
@@ -1777,7 +1777,7 @@
         "centrifugal tension (lb)"
       ],
       [
-        "ρ",
+        "γ",
         "belt density (lb/in³: leather 0.035, rubber 0.041, balata 0.040)"
       ],
       [
@@ -1941,11 +1941,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Flat Belt Tensile Stress",
-    "latex": "S_b = \\frac{F_1}{b t}",
+    "latex": "\\sigma_t = \\frac{F_1}{b t}",
     "fallbackHtml": "<span class=\"math-var\">Flat Belt Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>b</sub>",
+        "σ<sub>t</sub>",
         "maximum belt tensile stress (Sw ≈ 300 psi for leather)"
       ],
       [
@@ -2037,7 +2037,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Flat Belt Cross-Section Sizing (b·t)",
-    "latex": "b t = \\frac{550\\,P\\,x}{v\\left(S_w - \\frac{12 \\rho v^2}{g}\\right)}",
+    "latex": "b t = \\frac{550\\,P\\,x}{v\\left(\\sigma_d - \\frac{12 \\gamma v^2}{g}\\right)}",
     "fallbackHtml": "<span class=\"math-var\">Flat Belt Cross-Section Sizing (b·t)</span>",
     "legend": [
       [
@@ -2057,11 +2057,11 @@
         "belt speed (ft/s)"
       ],
       [
-        "S<sub>w</sub>",
+        "σ<sub>d</sub>",
         "allowable stress (psi)"
       ],
       [
-        "ρ",
+        "γ",
         "belt density (lb/in³)"
       ]
     ]
@@ -2813,15 +2813,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Thin Cylinder Tangential (Hoop) Stress",
-    "latex": "S = \\frac{P_i D_i}{2 t e}",
+    "latex": "\\sigma_t = \\frac{P D_i}{2 t e}",
     "fallbackHtml": "<span class=\"math-var\">Thin Cylinder Tangential (Hoop) Stress</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>t</sub>",
         "hoop / circumferential / girth tensile stress"
       ],
       [
-        "P<sub>i</sub>",
+        "P",
         "internal gauge pressure"
       ],
       [
@@ -2847,15 +2847,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Thin Cylinder Longitudinal (Axial) Stress",
-    "latex": "S = \\frac{P_i D_i}{4 t e}",
+    "latex": "\\sigma_L = \\frac{P D_i}{4 t e}",
     "fallbackHtml": "<span class=\"math-var\">Thin Cylinder Longitudinal (Axial) Stress</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>L</sub>",
         "longitudinal (axial) tensile stress"
       ],
       [
-        "P<sub>i</sub>",
+        "P",
         "internal gauge pressure"
       ],
       [
@@ -2881,11 +2881,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Thin Spherical Shell Stress",
-    "latex": "S = \\frac{P D_i}{4 t e}",
+    "latex": "\\sigma_t = \\frac{P D_i}{4 t e}",
     "fallbackHtml": "<span class=\"math-var\">Thin Spherical Shell Stress</span>",
     "legend": [
       [
-        "S",
+        "σ<sub>t</sub>",
         "equal biaxial membrane tensile stress"
       ],
       [
@@ -2987,7 +2987,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Lamé's Thick-Wall Thickness (Brittle)",
-    "latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{S_t + P_i}{S_t - P_i}} - 1\\right)",
+    "latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{\\sigma_t + P}{\\sigma_t - P}} - 1\\right)",
     "fallbackHtml": "<span class=\"math-var\">Lamé's Thick-Wall Thickness (Brittle)</span>",
     "legend": [
       [
@@ -2999,11 +2999,11 @@
         "inside diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile stress"
       ],
       [
-        "P<sub>i</sub>",
+        "P",
         "internal pressure"
       ]
     ]
@@ -3017,7 +3017,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Thick-Wall Cylinder Thickness (Ductile)",
-    "latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{S_t}{S_t - 2 P_i}} - 1\\right)",
+    "latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{\\sigma_t}{\\sigma_t - 2 P}} - 1\\right)",
     "fallbackHtml": "<span class=\"math-var\">Thick-Wall Cylinder Thickness (Ductile)</span>",
     "legend": [
       [
@@ -3029,11 +3029,11 @@
         "inside diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile stress (2 τ_all)"
       ],
       [
-        "P<sub>i</sub>",
+        "P",
         "internal pressure"
       ]
     ]
@@ -3047,11 +3047,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Thick-Wall Axial Stress (Closed Ends)",
-    "latex": "S_a' = \\frac{P_i r_i^2 - P_o r_o^2}{r_o^2 - r_i^2}",
+    "latex": "\\sigma_L = \\frac{P_i r_i^2 - P_o r_o^2}{r_o^2 - r_i^2}",
     "fallbackHtml": "<span class=\"math-var\">Thick-Wall Axial Stress (Closed Ends)</span>",
     "legend": [
       [
-        "S<sub>a</sub>’",
+        "σ<sub>L</sub>",
         "uniform axial stress across thick wall"
       ],
       [
@@ -3073,11 +3073,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Lamé's Inner Circumferential Stress (Max)",
-    "latex": "S_{ti} = \\frac{P_i (r_o^2 + r_i^2) - 2 P_o r_o^2}{r_o^2 - r_i^2}",
+    "latex": "\\sigma_{ti} = \\frac{P_i (r_o^2 + r_i^2) - 2 P_o r_o^2}{r_o^2 - r_i^2}",
     "fallbackHtml": "<span class=\"math-var\">Lamé's Inner Circumferential Stress (Max)</span>",
     "legend": [
       [
-        "S<sub>ti</sub>",
+        "σ<sub>ti</sub>",
         "tangential (hoop) stress at inner wall (r = ri)"
       ],
       [
@@ -3099,11 +3099,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Lamé's Outer Circumferential Stress",
-    "latex": "S_{to} = \\frac{2 P_i r_i^2 - P_o (r_o^2 + r_i^2)}{r_o^2 - r_i^2}",
+    "latex": "\\sigma_{to} = \\frac{2 P_i r_i^2 - P_o (r_o^2 + r_i^2)}{r_o^2 - r_i^2}",
     "fallbackHtml": "<span class=\"math-var\">Lamé's Outer Circumferential Stress</span>",
     "legend": [
       [
-        "S<sub>to</sub>",
+        "σ<sub>to</sub>",
         "tangential (hoop) stress at outer wall (r = ro)"
       ],
       [
@@ -3125,7 +3125,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Birnie's Equation (Open-End Ductile Thick Wall)",
-    "latex": "t = \\frac{D_i}{2}\\left[\\sqrt{\\frac{S_t + P_i(1 - \\nu)}{S_t - P_i(1 - \\nu)}} - 1\\right]",
+    "latex": "t = \\frac{D_i}{2}\\left[\\sqrt{\\frac{\\sigma_t + P(1 - \\nu)}{\\sigma_t - P(1 - \\nu)}} - 1\\right]",
     "fallbackHtml": "<span class=\"math-var\">Birnie's Equation (Open-End Ductile Thick Wall)</span>",
     "legend": [
       [
@@ -3137,11 +3137,11 @@
         "inside diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile stress"
       ],
       [
-        "P<sub>i</sub>",
+        "P",
         "internal pressure"
       ],
       [
@@ -3159,7 +3159,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Barlow's Equation (Thick-Wall Pipe)",
-    "latex": "t = \\frac{P D_o}{2 S_t}",
+    "latex": "t = \\frac{P D_o}{2 \\sigma_t}",
     "fallbackHtml": "<span class=\"math-var\">Barlow's Equation (Thick-Wall Pipe)</span>",
     "legend": [
       [
@@ -3175,7 +3175,7 @@
         "OUTSIDE diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile stress"
       ]
     ]
@@ -3244,15 +3244,15 @@
   },
   "md-fw-hoop-gen": {
     "intuition": "Thin unrestrained rotating ring stress (Faires): independent of rim thickness t and radius R!",
-    "trap": "In SI with density ρ in kg/m³ and v in m/s, omit g: S (Pa) = ρ v²."
+    "trap": "In SI with density ρ in kg/m³ and v in m/s, omit g: σt (Pa) = ρ v²."
   },
   "md-fw-hoop-psi": {
-    "intuition": "Factor of 12 converts ft to in. so mixed units (ρ in lb/in³, v in ft/s, g in ft/s²) output psi directly.",
+    "intuition": "Factor of 12 converts ft to in. so mixed units (γ in lb/in³, v in ft/s, g in ft/s²) output psi directly.",
     "trap": "Ensure v is in FT/SEC (divide fpm by 60) — do not plug fpm directly!"
   },
   "md-fw-hoop-ci": {
     "intuition": "Quick cast-iron shortcut since 12 × 0.26 / 32.2 ≈ 0.097 ≈ 1/10.",
-    "trap": "Strictly for CAST IRON with v in ft/s and S in psi."
+    "trap": "Strictly for CAST IRON with v in ft/s and σt in psi."
   },
   "md-fw-halfring": {
     "intuition": "Free-body cut across a diameter: two rim cross-sections resist the half-ring centrifugal force.",
@@ -3367,7 +3367,7 @@
     "trap": "Check that t (narrower side) is CUBED and (b − 0.56t) stays positive (b ≥ t)."
   },
   "md-spr-leaf-se": {
-    "intuition": "Full-length leaves are 1.5× stiffer than graduated leaves, so without pre-stress they carry 50% higher stress (Se = 1.5 Sg).",
+    "intuition": "Full-length leaves are 1.5× stiffer than graduated leaves, so without pre-stress they carry 50% higher stress (σbe = 1.5 Sg).",
     "trap": "L is the HALF-SPAN (cantilever length) and F is the END load (half of central axle load W)!"
   },
   "md-spr-leaf-sg": {
@@ -3419,7 +3419,7 @@
     "trap": "Maximum power occurs when Fc = F1 / 3 (i.e. optimal speed v = √(F1 / 3m))."
   },
   "md-blt-fc-en": {
-    "intuition": "Since weight per foot W = 12 ρ b t, this outputs centrifugal force directly in pounds.",
+    "intuition": "Since weight per foot W = 12 γ b t, this outputs centrifugal force directly in pounds.",
     "trap": "v MUST be in ft/s (divide fpm by 60)."
   },
   "md-blt-ratio": {
@@ -3459,8 +3459,8 @@
     "trap": "Solve as Fi = [(√F1 + √F2) / 2]² — remember to SQUARE the final average!"
   },
   "md-blt-bt": {
-    "intuition": "One-step flat-belt sizing accounting for friction wrap, allowable stress Sw, and centrifugal stress 12ρv²/g.",
-    "trap": "Strictly English units: P in hp, v in ft/s, Sw in psi, ρ in lb/in³, g = 32.2 ft/s²."
+    "intuition": "One-step flat-belt sizing accounting for friction wrap, allowable stress σd, and centrifugal stress 12ρv²/g.",
+    "trap": "Strictly English units: P in hp, v in ft/s, σd in psi, γ in lb/in³, g = 32.2 ft/s²."
   },
   "md-blt-rubber": {
     "intuition": "Standard ply-rated rubber belt capacity using 13.75 lb/ply/in. of width.",
@@ -3591,23 +3591,23 @@
     "trap": "Inside diameter Di is raised to the 4th power!"
   },
   "md-pv-lame-brittle": {
-    "intuition": "Based on maximum normal stress theory (Rankine) for brittle materials like cast iron (requires Pi < St).",
+    "intuition": "Based on maximum normal stress theory (Rankine) for brittle materials like cast iron (requires P < σt).",
     "trap": "Use ONLY for brittle materials — ductile steels use the Clavarino/Tresca or Birnie forms."
   },
   "md-pv-lame-ductile": {
-    "intuition": "Derived from maximum shear stress (Tresca) theory at the inner bore where σt is tensile and σr = −Pi is compressive.",
-    "trap": "Requires Pi < St / 2 (denominator St − 2Pi must stay positive)."
+    "intuition": "Derived from maximum shear stress (Tresca) theory at the inner bore where σt is tensile and σr = −P is compressive.",
+    "trap": "Requires P < σt / 2 (denominator σt − 2P must stay positive)."
   },
   "md-pv-lame-axial": {
     "intuition": "Uniform across the wall thickness for closed-end cylinders (zero for open-end cylinders where ends are unrestrained).",
     "trap": "Notice numerator is Pi ri² − Po ro² while denominator is ro² − ri²."
   },
   "md-pv-lame-sti": {
-    "intuition": "Maximum hoop tension occurs at the INNER bore under internal pressure; external shrink-fit pressure Po reduces Sti!",
-    "trap": "When Po = 0 (internal pressure only), simplifies cleanly to Sti = Pi(ro² + ri²)/(ro² − ri²)."
+    "intuition": "Maximum hoop tension occurs at the INNER bore under internal pressure; external shrink-fit pressure Po reduces σti!",
+    "trap": "When Po = 0 (internal pressure only), simplifies cleanly to σti = Pi(ro² + ri²)/(ro² − ri²)."
   },
   "md-pv-lame-sto": {
-    "intuition": "Hoop stress drops from its peak at the inner bore down to Sto at the outer surface (with Po = 0, Sto = 2 Pi ri² / (ro² − ri²)).",
+    "intuition": "Hoop stress drops from its peak at the inner bore down to σto at the outer surface (with Po = 0, σto = 2 Pi ri² / (ro² − ri²)).",
     "trap": "Check that outer stress is always smaller in magnitude than inner stress under internal pressure alone."
   },
   "md-pv-birnie": {

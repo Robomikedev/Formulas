@@ -43,7 +43,7 @@ window.CalcView = (() => {
     MATX: { 3: 'MatA', 4: 'MatB', 5: 'MatC', 6: 'MatD', 7: 'MatAns', '▼1': 'Det(', '▼2': 'Trn(', '▼3': 'Ide(', '▼4': 'Adj(', '▼5': 'Inv(' },
     VCTR: { 3: 'VctA', 4: 'VctB', 5: 'VctC', 6: 'VctD', 7: 'VctAns', 8: '•' }
   };
-  const STAT = { 41: 'Σx<sup>2</sup>', 42: 'Σx', 51: 'n', 52: X_BAR, 53: 'xσn', 54: 'xσn-1', 71: 'P(', 74: '▶t' };
+  const STAT = { 41: 'Σx<sup>2</sup>', 42: 'Σx', 51: 'n', 52: X_BAR, 53: 'xσn', 54: 'xσn-1', 61: 'minX', 62: 'maxX', 71: 'P(', 74: '▶t' };
   const REG = { 2: { 1: 'A', 2: 'B', 3: 'r', 4: X_HAT, 5: 'ŷ' }, 3: { 1: 'A', 2: 'B', 3: 'C', 4: `${X_HAT}1`, 5: `${X_HAT}2`, 6: 'ŷ' } };
   const MODES = { 1: 'COMP', 2: 'CPLX', 3: 'STAT', 5: 'EQN', 7: 'MATX', 8: 'VCTR' };
   const KIND = { 1: 'SD', 2: 'Lin', 3: 'Quad', 5: 'e EXP', 6: 'ab EXP', 7: 'Pwr' };
@@ -135,7 +135,7 @@ window.CalcView = (() => {
   }
   // Turns the key steps into cards: { what, how, screens, then, find, keys }
   function cards(steps) {
-    const out = []; let mode = 'COMP'; let kind = ''; let rad = false; let L = null; let card = null; let expr = ''; let fill = null; let meta = '';
+    const out = []; let mode = 'COMP'; let kind = ''; let rad = false; let L = null; let card = null; let expr = ''; let fill = null; let meta = ''; let freq = false;
     const tags = () => `${mode === 'COMP' ? '' : mode}|${rad ? 'R' : 'D'}|${/MATX|VCTR|STAT/.test(mode) ? 'LINE' : ''}`;
     const start = (what) => { card = { what: [what], how: '', screens: [], then: '', find: [], keys: [] }; out.push(card); return card; };
     const vals = (K) => { const v = []; let s = ''; K.forEach((k) => { if (k === '=') { v.push(s); s = ''; } else s += k === '(−)' ? '−' : k; }); return v; };
@@ -146,6 +146,7 @@ window.CalcView = (() => {
         mode = MODES[K[1]]; L = null; expr = ''; fill = null;
         if (mode === 'COMP' || mode === 'CPLX') { meta = `Press Mode, ${K[1]} for ${mode}`; out.meta = (out.meta ? `${out.meta}. ` : '') + meta; card = null; return; }
       }
+      if (K[0] === 'S:SET-UP' && K[1] === '▼') { freq = K[3] === '1'; out.meta = 'Turn on the FREQ column: Shift, Mode, ▼, 4, 1'; card = null; return; }
       if (K[0] === 'S:SET-UP') { rad = K[1] === '4'; out.meta += `. Then Shift, Mode, ${K[1]} for radians`; card = null; return; }
       const dim = K[0] === 'CA' && K[1] === 'Apps' && K[2] === '1' && /MATX|VCTR/.test(mode);
       if (K[0] === 'MODE' || dim) {
@@ -165,7 +166,7 @@ window.CalcView = (() => {
         }
         if (fill.t === 'stat' && K[0] !== 'CA') {
           const y = K[0] === '▼'; fill[y ? 'y' : 'x'] = vals(y ? K.slice(2) : K); c.keys.push(k);
-          if (kind === '1' || y) { const rows = fill.x.map((x, i) => (y ? [x, fill.y[i]] : [x])); c.screens.push({ tag: tags(), mid: `<span class="lt is-stat" style="grid-template-columns:auto repeat(${y ? 2 : 1},minmax(3.5em,auto))"><i></i><b>X</b>${y ? '<b>Y</b>' : ''}${rows.map((r, i) => `<i>${i + 1}</i>${r.map((q) => `<span>${num(q)}</span>`).join('')}`).join('')}</span>` }); if (y) c.then = 'Press ▼ then ▶ to move from X to Y'; }
+          if ((kind === '1' && !freq) || y) { const rows = fill.x.map((x, i) => (y ? [x, fill.y[i]] : [x])); c.screens.push({ tag: tags(), mid: `<span class="lt is-stat" style="grid-template-columns:auto repeat(${y ? 2 : 1},minmax(3.5em,auto))"><i></i><b>X</b>${y ? `<b>${freq ? 'FREQ' : 'Y'}</b>` : ''}${rows.map((r, i) => `<i>${i + 1}</i>${r.map((q) => `<span>${num(q)}</span>`).join('')}`).join('')}</span>` }); if (y) c.then = `Press ▼ then ▶ to move from X to ${freq ? 'FREQ' : 'Y'}`; }
           return;
         }
         if (fill.t === 'stat' && !fill.x.length) { out.pop(); out.meta = `Press Mode, 3, ${kind} for ${KIND[kind]}. Then press CA`; }
@@ -310,5 +311,7 @@ window.CalcView = (() => {
       formulas: D0.slides.filter((s) => T0.some(([i]) => i === s.topic)).map((s) => Object.assign({ calc: true, category: 'calc', latex: '', fallbackHtml: '', legend: [], intuition: `calculator ${s.when} ${s.how} ${s.tabs.map(([name, k]) => `${name} ${D0.t[k][0]} ${D0.t[k][5]}`).join(' ')}` }, s, { topics: [s.topic] }))
     }); });
   }
-  return { init, sync, renderInfo, toggle: () => { if (id) set(!open); return !!id; }, get, html, cards, fit, isOpen: () => open };
+  // Opens a calculator slide at one of its cases (from the search)
+  const openTab = (slideId, k) => { if (slide && slide.id === slideId && slide.tabs[k]) { tab = k; panel.scrollTop = 0; drawSlide(); } };
+  return { init, sync, openTab, renderInfo, toggle: () => { if (id) set(!open); return !!id; }, get, html, cards, fit, isOpen: () => open };
 })();

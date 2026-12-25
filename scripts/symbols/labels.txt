@@ -1,0 +1,20 @@
+# Words and symbols inside single drawings that the rename rules cannot see.   id | old label >> new label     (_x = subscript)
+md-fail-fat-a md-fail-fat-r md-fail-fat-rev md-fail-fat-sa md-fail-fat-sm md-fail-smax md-fail-smin md-fail-design-stress | S >> σ
+md-fail-asme-ell | S_u >> S_y
+md-brk-blk-f | p_max >> P_max
+md-brk-dbl-f | P_R >> N_R
+md-fw-hoop-gen md-blt-bt md-blt-fc-en md-fw-rim-wt | density >> specific weight
+md-msp-mill-p | SE >> P_s
+md-cpl-comp-ff | = ½πdL >> = ½πDL
+md-mech-bank-freq md-mech-bank-fric md-mech-bank-ideal md-mech-bank-min | CF >> F_c
+md-mech-rect-cv | v_1 >> v
+md-mech-rect-cv | v_2 >> v
+md-mech-rect-s--decel | s = area >> S = area
+md-pv-barlow | P_i >> P
+md-pv-lame-axial | S_a' uniform >> σ_L uniform
+md-pv-sph-stress | S on whole rim πD_i t >> σ_t on whole rim πD_i t
+md-wld-circ-bend | = πtd²/4 >> = πtD²/4
+md-wld-circ-tors | = πtd³/4 >> = πtD³/4
+sh-shaft | = πd⁴/32 >> = πD⁴/32
+pp-el-brushes pp-el-paths | P  poles >> P_o  poles
+pp-pm-eo | P_brake >> P_b

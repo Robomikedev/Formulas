@@ -179,11 +179,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Wire Rope Bending Stress",
-    "latex": "S_b = E_r \\left(\\frac{D_w}{D_s}\\right)",
+    "latex": "\\sigma_b = E_r \\left(\\frac{D_w}{D_s}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Wire Rope Bending Stress</span>",
     "legend": [
       [
-        "S<sub>b</sub>",
+        "σ<sub>b</sub>",
         "outer-fiber wire bending stress (psi)"
       ],
       [
@@ -575,11 +575,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bolt Torsional Shear Stress (Root)",
-    "latex": "S_s = \\frac{16 T}{\\pi d^3}",
+    "latex": "\\tau = \\frac{16 T}{\\pi d^3}",
     "fallbackHtml": "<span class=\"math-var\">Bolt Torsional Shear Stress (Root)</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "torsional shear stress during tightening"
       ],
       [
@@ -601,11 +601,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Thread Stripping (Transverse) Shear Stress",
-    "latex": "S_s = \\frac{F}{(\\pi D_m b) n_t}",
+    "latex": "\\tau = \\frac{F}{(\\pi D_m b) n_t}",
     "fallbackHtml": "<span class=\"math-var\">Thread Stripping (Transverse) Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "mean thread stripping shear stress"
       ],
       [
@@ -635,11 +635,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bolt Direct Tensile Stress",
-    "latex": "S_{ts} = \\frac{F_a}{A_r} = \\frac{F_a}{A_s}",
+    "latex": "\\sigma_t = \\frac{F_a}{A_r} = \\frac{F_a}{A_s}",
     "fallbackHtml": "<span class=\"math-var\">Bolt Direct Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>ts</sub>",
+        "σ<sub>t</sub>",
         "axial tensile stress"
       ],
       [
@@ -661,11 +661,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Thread Compressive (Bearing) Stress",
-    "latex": "S_c = \\frac{F_a}{\\frac{\\pi}{4}(D^2 - d^2) n_t}",
+    "latex": "\\sigma_c = \\frac{F_a}{\\frac{\\pi}{4}(D^2 - d^2) n_t}",
     "fallbackHtml": "<span class=\"math-var\">Thread Compressive (Bearing) Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "bearing pressure between mating thread flanks"
       ],
       [
@@ -691,11 +691,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bolt Bending Stress (Misalignment)",
-    "latex": "S_b = \\frac{x E}{2 L}",
+    "latex": "\\sigma_b = \\frac{x E}{2 L}",
     "fallbackHtml": "<span class=\"math-var\">Bolt Bending Stress (Misalignment)</span>",
     "legend": [
       [
-        "S<sub>b</sub>",
+        "σ<sub>b</sub>",
         "bending stress from non-parallel seating faces"
       ],
       [
@@ -721,11 +721,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bolt Stress Under Axial Impact Load",
-    "latex": "S_t = \\frac{P}{A}\\left(1 + \\sqrt{\\frac{2 A E h}{P L} + 1}\\right)",
+    "latex": "\\sigma_t = \\frac{P}{A}\\left(1 + \\sqrt{\\frac{2 A E h}{P L} + 1}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Bolt Stress Under Axial Impact Load</span>",
     "legend": [
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "peak dynamic impact tensile stress"
       ],
       [
@@ -755,11 +755,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Faires Design Tensile Stress (Bolts)",
-    "latex": "S_d = \\frac{S_y A_s^{0.5}}{6}",
+    "latex": "\\sigma_d = \\frac{S_y A_s^{0.5}}{6}",
     "fallbackHtml": "<span class=\"math-var\">Faires Design Tensile Stress (Bolts)</span>",
     "legend": [
       [
-        "S<sub>d</sub>",
+        "σ<sub>d</sub>",
         "allowable design tensile stress (psi)"
       ],
       [
@@ -807,11 +807,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Vallance Bolt Working Stress & Load",
-    "latex": "S_w = C A_r^{0.418},\\quad F_a = C A_r^{1.418}",
+    "latex": "\\sigma_d = C A_r^{0.418},\\quad F_a = C A_r^{1.418}",
     "fallbackHtml": "<span class=\"math-var\">Vallance Bolt Working Stress & Load</span>",
     "legend": [
       [
-        "S<sub>w</sub>, F<sub>a</sub>",
+        "σ<sub>d</sub>, F<sub>a</sub>",
         "permissible working stress (psi) and load (lb)"
       ],
       [
@@ -833,7 +833,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Bolt Strength in Tightly Packed Joint",
-    "latex": "W = S_t (0.55 D^2 - 0.25 D)",
+    "latex": "W = \\sigma_t (0.55 D^2 - 0.25 D)",
     "fallbackHtml": "<span class=\"math-var\">Bolt Strength in Tightly Packed Joint</span>",
     "legend": [
       [
@@ -841,7 +841,7 @@
         "safe working external load (lb)"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile stress (psi)"
       ],
       [
@@ -985,7 +985,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Single Set Screw Torque Capacity",
-    "latex": "T = 1250\\,D_s d^{2.3}",
+    "latex": "T = 1250\\,D d^{2.3}",
     "fallbackHtml": "<span class=\"math-var\">Single Set Screw Torque Capacity</span>",
     "legend": [
       [
@@ -993,7 +993,7 @@
         "safe torque transmitted (in-lb)"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "shaft diameter (in.)"
       ],
       [
@@ -1011,7 +1011,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Single Set Screw Horsepower Capacity",
-    "latex": "\\text{HP} = \\frac{D_s N d^{2.3}}{50}",
+    "latex": "\\text{HP} = \\frac{D N d^{2.3}}{50}",
     "fallbackHtml": "<span class=\"math-var\">Single Set Screw Horsepower Capacity</span>",
     "legend": [
       [
@@ -1019,7 +1019,7 @@
         "permissible horsepower transmitted"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "shaft diameter (in.)"
       ],
       [
@@ -1041,11 +1041,11 @@
     "category": "2d",
     "measure": "angle",
     "title": "Power Screw Lead Angle",
-    "latex": "\\tan\\alpha = \\frac{L}{\\pi D_m}",
+    "latex": "\\tan\\lambda = \\frac{L}{\\pi D_m}",
     "fallbackHtml": "<span class=\"math-var\">Power Screw Lead Angle</span>",
     "legend": [
       [
-        "α",
+        "λ",
         "thread lead (helix) angle"
       ],
       [
@@ -1093,7 +1093,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Power Screw Torque to Raise Load",
-    "latex": "T_R = \\frac{W D_m}{2}\\left(\\frac{\\cos\\theta\\tan\\alpha + f}{\\cos\\theta - f\\tan\\alpha}\\right)",
+    "latex": "T_R = \\frac{W D_m}{2}\\left(\\frac{\\cos\\theta\\tan\\lambda + f}{\\cos\\theta - f\\tan\\lambda}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Power Screw Torque to Raise Load</span>",
     "legend": [
       [
@@ -1113,7 +1113,7 @@
         "thread half-angle (0° square, 7° buttress, 14.5° Acme, 15° trap., 30° V)"
       ],
       [
-        "α, f",
+        "λ, f",
         "lead angle and thread friction coeff."
       ]
     ]
@@ -1127,7 +1127,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Power Screw Torque to Lower Load",
-    "latex": "T_L = \\frac{W D_m}{2}\\left(\\frac{f - \\cos\\theta\\tan\\alpha}{\\cos\\theta + f\\tan\\alpha}\\right)",
+    "latex": "T_L = \\frac{W D_m}{2}\\left(\\frac{f - \\cos\\theta\\tan\\lambda}{\\cos\\theta + f\\tan\\lambda}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Power Screw Torque to Lower Load</span>",
     "legend": [
       [
@@ -1143,7 +1143,7 @@
         "mean thread diameter"
       ],
       [
-        "θ, α, f",
+        "θ, λ, f",
         "thread pressure angle, lead angle, friction coeff."
       ]
     ]
@@ -1213,12 +1213,12 @@
     "category": "2d",
     "measure": "area",
     "title": "Power Screw Mechanical Efficiency",
-    "latex": "e = \\frac{W L}{2\\pi T_t} = \\frac{A\\tan\\alpha}{\\cos\\theta\\tan\\alpha + f + \\frac{f_c D_c}{D_m} A}",
+    "latex": "e = \\frac{W L}{2\\pi T_t} = \\frac{A\\tan\\lambda}{\\cos\\theta\\tan\\lambda + f + \\frac{f_c D_c}{D_m} A}",
     "fallbackHtml": "<span class=\"math-var\">Power Screw Mechanical Efficiency</span>",
     "legend": [
       [
         "e",
-        "overall screw efficiency (A = cos θ − f tan α)"
+        "overall screw efficiency (A = cos θ − f tan λ)"
       ],
       [
         "W, L",
@@ -1229,7 +1229,7 @@
         "total input torque (TR + Tc)"
       ],
       [
-        "θ, α, f, f<sub>c</sub>",
+        "θ, λ, f, f<sub>c</sub>",
         "thread angle, lead angle, thread/collar friction"
       ]
     ]
@@ -1411,7 +1411,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Riveted Plate Tearing Resistance (Pitch)",
-    "latex": "F_t = A_t S_t,\\quad A_t = t(p - d)",
+    "latex": "F_t = A_t \\sigma_t,\\quad A_t = t(p - d)",
     "fallbackHtml": "<span class=\"math-var\">Riveted Plate Tearing Resistance (Pitch)</span>",
     "legend": [
       [
@@ -1423,7 +1423,7 @@
         "net plate tearing area"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable plate tensile stress"
       ],
       [
@@ -1441,7 +1441,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Riveted Plate Tearing Resistance (Width)",
-    "latex": "F_t = S_t (w - n d) t",
+    "latex": "F_t = \\sigma_t (w - n d) t",
     "fallbackHtml": "<span class=\"math-var\">Riveted Plate Tearing Resistance (Width)</span>",
     "legend": [
       [
@@ -1449,7 +1449,7 @@
         "plate tearing resistance across full width"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable plate tensile stress"
       ],
       [
@@ -1475,7 +1475,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Rivet Single-Shear Resistance",
-    "latex": "F_s = A_s S_s,\\quad A_s = \\frac{\\pi}{4} d^2 n",
+    "latex": "F_s = A_s \\tau,\\quad A_s = \\frac{\\pi}{4} d^2 n",
     "fallbackHtml": "<span class=\"math-var\">Rivet Single-Shear Resistance</span>",
     "legend": [
       [
@@ -1487,7 +1487,7 @@
         "total rivet shear area"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "allowable rivet shear stress"
       ],
       [
@@ -1505,7 +1505,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Rivet Shear Resistance (General Shear Planes)",
-    "latex": "F_s = S_s \\left(\\frac{\\pi}{4} d^2\\right) n\\, n_s",
+    "latex": "F_s = \\tau \\left(\\frac{\\pi}{4} d^2\\right) n\\, n_s",
     "fallbackHtml": "<span class=\"math-var\">Rivet Shear Resistance (General Shear Planes)</span>",
     "legend": [
       [
@@ -1513,7 +1513,7 @@
         "total rivet shear resistance"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "allowable rivet shear stress"
       ],
       [
@@ -1539,7 +1539,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Rivet / Plate Crushing (Bearing) Resistance",
-    "latex": "F_c = A_c S_c,\\quad A_c = n d t",
+    "latex": "F_c = A_c \\sigma_c,\\quad A_c = n d t",
     "fallbackHtml": "<span class=\"math-var\">Rivet / Plate Crushing (Bearing) Resistance</span>",
     "legend": [
       [
@@ -1551,7 +1551,7 @@
         "projected bearing area"
       ],
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "allowable crushing (bearing) stress"
       ],
       [
@@ -1569,7 +1569,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Solid Un-Riveted Plate Strength",
-    "latex": "F = p\\, t\\, S_t",
+    "latex": "F = p\\, t\\, \\sigma_t",
     "fallbackHtml": "<span class=\"math-var\">Solid Un-Riveted Plate Strength</span>",
     "legend": [
       [
@@ -1585,7 +1585,7 @@
         "plate thickness"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable plate tensile stress"
       ]
     ]
@@ -1769,7 +1769,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Transverse Fillet Weld Strength",
-    "latex": "F_t = A S_t,\\quad A = 0.707\\,b L",
+    "latex": "F_t = A \\sigma_t,\\quad A = 0.707\\,b L",
     "fallbackHtml": "<span class=\"math-var\">Transverse Fillet Weld Strength</span>",
     "legend": [
       [
@@ -1781,7 +1781,7 @@
         "effective throat area (t L = b cos 45° L)"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile (or throat shear) stress"
       ],
       [
@@ -1799,19 +1799,19 @@
     "category": "2d",
     "measure": "length",
     "title": "Double Parallel Fillet Weld Strength",
-    "latex": "F_s = 2 A S_s,\\quad A = (b\\cos 45^\\circ) L",
+    "latex": "F_s = 2 A \\tau,\\quad A = (b\\cos 45^\\circ) L",
     "fallbackHtml": "<span class=\"math-var\">Double Parallel Fillet Weld Strength</span>",
     "legend": [
       [
         "F<sub>s</sub>",
-        "safe shear load for twin parallel fillets (A Ss if single)"
+        "safe shear load for twin parallel fillets (A τ if single)"
       ],
       [
         "A",
         "throat area per weld bead (0.707 b L)"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "allowable weld shear stress"
       ],
       [
@@ -1829,7 +1829,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Combined Transverse + Parallel Fillet Weld",
-    "latex": "F = A_1 S_t + A_2 S_s",
+    "latex": "F = A_1 \\sigma_t + A_2 \\tau",
     "fallbackHtml": "<span class=\"math-var\">Combined Transverse + Parallel Fillet Weld</span>",
     "legend": [
       [
@@ -1845,7 +1845,7 @@
         "double parallel throat area (2 × 0.707 b L2)"
       ],
       [
-        "S<sub>t</sub>, S<sub>s</sub>",
+        "σ<sub>t</sub>, τ",
         "allowable transverse and shear weld stresses"
       ]
     ]
@@ -1889,7 +1889,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Single V-Butt Weld Strength",
-    "latex": "F_t = A S_t,\\quad A = t L",
+    "latex": "F_t = A \\sigma_t,\\quad A = t L",
     "fallbackHtml": "<span class=\"math-var\">Single V-Butt Weld Strength</span>",
     "legend": [
       [
@@ -1909,7 +1909,7 @@
         "weld length"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable tensile/compressive stress"
       ]
     ]
@@ -1923,7 +1923,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Double V-Butt Weld Strength",
-    "latex": "F_t = A S_t,\\quad A = (t_1 + t_2) L",
+    "latex": "F_t = A \\sigma_t,\\quad A = (t_1 + t_2) L",
     "fallbackHtml": "<span class=\"math-var\">Double V-Butt Weld Strength</span>",
     "legend": [
       [
@@ -1939,7 +1939,7 @@
         "weld length"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable stress"
       ]
     ]
@@ -1953,11 +1953,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Unsymmetrical Axial Weld Shear Stress",
-    "latex": "S_s = \\frac{F_a}{(b\\cos 45^\\circ) L_t},\\quad L_t = L_x + L_y",
+    "latex": "\\tau = \\frac{F_a}{(b\\cos 45^\\circ) L_t},\\quad L_t = L_x + L_y",
     "fallbackHtml": "<span class=\"math-var\">Unsymmetrical Axial Weld Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "uniform shear stress across balanced welds"
       ],
       [
@@ -2009,11 +2009,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Long Twin Fillet Weld Torsional Stress",
-    "latex": "S_s = \\frac{3 T}{t L^2}",
+    "latex": "\\tau = \\frac{3 T}{t L^2}",
     "fallbackHtml": "<span class=\"math-var\">Long Twin Fillet Weld Torsional Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "maximum torsional shear stress at weld ends"
       ],
       [
@@ -2065,11 +2065,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Circular Fillet Weld in Torsion",
-    "latex": "S_s = \\frac{2 T}{\\pi t d^2},\\quad J = \\frac{\\pi t d^3}{4}",
+    "latex": "\\tau = \\frac{2 T}{\\pi t D^2},\\quad J = \\frac{\\pi t D^3}{4}",
     "fallbackHtml": "<span class=\"math-var\">Circular Fillet Weld in Torsion</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "uniform torsional shear stress in circular weld"
       ],
       [
@@ -2081,7 +2081,7 @@
         "fillet throat thickness (0.707 b)"
       ],
       [
-        "d",
+        "D",
         "welded shaft/rod diameter"
       ],
       [
@@ -2099,11 +2099,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Circular Fillet Weld in Bending",
-    "latex": "S_b = \\frac{4 M}{\\pi t d^2},\\quad Z = \\frac{\\pi t d^2}{4}",
+    "latex": "\\sigma_b = \\frac{4 M}{\\pi t D^2},\\quad Z = \\frac{\\pi t D^2}{4}",
     "fallbackHtml": "<span class=\"math-var\">Circular Fillet Weld in Bending</span>",
     "legend": [
       [
-        "S<sub>b</sub>",
+        "σ<sub>b</sub>",
         "maximum bending stress in circular weld"
       ],
       [
@@ -2115,7 +2115,7 @@
         "throat thickness (0.707 b)"
       ],
       [
-        "d",
+        "D",
         "shaft/rod diameter"
       ],
       [
@@ -2133,15 +2133,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Welded Joint Fatigue Stress Concentration (Ks)",
-    "latex": "S_{d,\\text{fat}} = \\frac{S_{\\text{allow}}}{K_s}",
+    "latex": "\\sigma_{d,\\text{fat}} = \\frac{\\sigma_d}{K_s}",
     "fallbackHtml": "<span class=\"math-var\">Welded Joint Fatigue Stress Concentration (Ks)</span>",
     "legend": [
       [
-        "S<sub>d,fat</sub>",
+        "σ<sub>d,fat</sub>",
         "fatigue-adjusted allowable weld stress"
       ],
       [
-        "S<sub>allow</sub>",
+        "σ<sub>d</sub>",
         "base allowable weld stress"
       ],
       [
@@ -2159,11 +2159,11 @@
     "category": "2d",
     "measure": "length",
     "title": "Basic Machining Time",
-    "latex": "T = \\frac{L_c}{C_r}",
+    "latex": "T_m = \\frac{L_c}{C_r}",
     "fallbackHtml": "<span class=\"math-var\">Basic Machining Time</span>",
     "legend": [
       [
-        "T",
+        "T<sub>m</sub>",
         "machining cut time (min)"
       ],
       [
@@ -2417,11 +2417,11 @@
     "category": "2d",
     "measure": "volume",
     "title": "Turning Metal Removal Rate (MRR)",
-    "latex": "Q = \\pi (D - d)\\, d\\, f\\, N",
+    "latex": "\\text{MRR} = \\pi (D - d)\\, d\\, f\\, N",
     "fallbackHtml": "<span class=\"math-var\">Turning Metal Removal Rate (MRR)</span>",
     "legend": [
       [
-        "Q",
+        "MRR",
         "metal removal rate (mm³/min)"
       ],
       [
@@ -2451,7 +2451,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Specific Cutting Power Consumption",
-    "latex": "P_s = \\frac{P}{Q}",
+    "latex": "P_s = \\frac{P}{\\text{MRR}}",
     "fallbackHtml": "<span class=\"math-var\">Specific Cutting Power Consumption</span>",
     "legend": [
       [
@@ -2463,7 +2463,7 @@
         "cutting power"
       ],
       [
-        "Q",
+        "MRR",
         "metal removal rate"
       ]
     ]
@@ -2701,7 +2701,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Orthogonal Cutting Power & MRR",
-    "latex": "P = F_c v,\\quad Q = b t_o v",
+    "latex": "P = F_c v,\\quad \\text{MRR} = b t_o v",
     "fallbackHtml": "<span class=\"math-var\">Orthogonal Cutting Power & MRR</span>",
     "legend": [
       [
@@ -2717,7 +2717,7 @@
         "cutting velocity"
       ],
       [
-        "Q",
+        "MRR",
         "material removal rate"
       ],
       [
@@ -2735,11 +2735,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Average Shear Stress on Shear Plane",
-    "latex": "S_{\\text{ave}} = \\frac{F_s}{A_s},\\quad A_s = \\frac{b t_o}{\\sin\\phi}",
+    "latex": "\\tau = \\frac{F_s}{A_s},\\quad A_s = \\frac{b t_o}{\\sin\\phi}",
     "fallbackHtml": "<span class=\"math-var\">Average Shear Stress on Shear Plane</span>",
     "legend": [
       [
-        "S<sub>ave</sub>",
+        "τ",
         "average flow shear stress on shear plane"
       ],
       [
@@ -2765,11 +2765,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Normal Stress on Shear Plane",
-    "latex": "S_n = \\frac{F_n}{A_s}",
+    "latex": "\\sigma_n = \\frac{F_n}{A_s}",
     "fallbackHtml": "<span class=\"math-var\">Normal Stress on Shear Plane</span>",
     "legend": [
       [
-        "S<sub>n</sub>",
+        "σ<sub>n</sub>",
         "average compressive normal stress on shear plane"
       ],
       [
@@ -2877,7 +2877,7 @@
     "category": "2d",
     "measure": "volume",
     "title": "Slab Milling Material Removal Rate",
-    "latex": "\\text{MRR} = f_r A_r,\\quad A_r = d_c w",
+    "latex": "\\text{MRR} = f_r A_r,\\quad A_r = d_c b",
     "fallbackHtml": "<span class=\"math-var\">Slab Milling Material Removal Rate</span>",
     "legend": [
       [
@@ -2890,10 +2890,10 @@
       ],
       [
         "A<sub>r</sub>",
-        "cut cross-sectional area (dc · w)"
+        "cut cross-sectional area (dc · b)"
       ],
       [
-        "d<sub>c</sub>, w",
+        "d<sub>c</sub>, b",
         "depth of cut and cut width"
       ]
     ]
@@ -2907,7 +2907,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Milling Power from Specific Energy",
-    "latex": "P = S_E \\cdot \\text{MRR}",
+    "latex": "P = P_s \\cdot \\text{MRR}",
     "fallbackHtml": "<span class=\"math-var\">Milling Power from Specific Energy</span>",
     "legend": [
       [
@@ -2915,7 +2915,7 @@
         "spindle cutting power (hp)"
       ],
       [
-        "S<sub>E</sub>",
+        "P<sub>s</sub>",
         "specific cutting energy (hp·min/in³)"
       ],
       [
@@ -3342,11 +3342,11 @@
   },
   "md-scr-sb": {
     "intuition": "Uneven seating surfaces bend the bolt shank; longer grip length L dramatically lowers bending stress.",
-    "trap": "Match units of x and L (both in. or both mm) so Sb takes the units of E."
+    "trap": "Match units of x and L (both in. or both mm) so σb takes the units of E."
   },
   "md-scr-impact": {
     "intuition": "Longer elastic stretch length L (or waisted/drilled shanks) absorbs shock energy and reduces peak stress!",
-    "trap": "At h = 0 (suddenly applied load), the radical becomes √1 = 1 → St = 2 P/A."
+    "trap": "At h = 0 (suddenly applied load), the radical becomes √1 = 1 → σt = 2 P/A."
   },
   "md-scr-faires-sd": {
     "intuition": "Faires empirical bolt sizing formula accounting for higher accidental wrench over-tightening on small bolts.",
@@ -3390,11 +3390,11 @@
   },
   "md-scr-set-hp": {
     "intuition": "Derived directly from HP = T·N / 63025 with T = 1250 Ds d^2.3 (63025 / 1250 ≈ 50.4).",
-    "trap": "Strictly English units: Ds, d in inches and N in rpm."
+    "trap": "Strictly English units: D, d in inches and N in rpm."
   },
   "md-scr-lead-ang": {
     "intuition": "Slope of the unwrapped thread incline: rise L over one mean circumference πDm.",
-    "trap": "Self-locking occurs when lead angle α < friction angle φ (tan α < f / cos θ)."
+    "trap": "Self-locking occurs when lead angle λ < friction angle φ (tan λ < f / cos θ)."
   },
   "md-scr-helix-len": {
     "intuition": "Hypotenuse of the unwrapped thread right triangle (base πDm, height L).",
@@ -3405,8 +3405,8 @@
     "trap": "θ is HALF the included thread angle (29° Acme → θ = 14.5°; 60° V-thread → θ = 30°)!"
   },
   "md-scr-tl": {
-    "intuition": "When f > cos θ tan α, TL > 0 so the screw is SELF-LOCKING (requires active effort to lower); if negative, the load overhauls (backs down on its own).",
-    "trap": "Also written with (cos θ tan α − f) in the numerator — magnitude is identical, sign simply indicates overhauling vs. self-locking."
+    "intuition": "When f > cos θ tan λ, TL > 0 so the screw is SELF-LOCKING (requires active effort to lower); if negative, the load overhauls (backs down on its own).",
+    "trap": "Also written with (cos θ tan λ − f) in the numerator — magnitude is identical, sign simply indicates overhauling vs. self-locking."
   },
   "md-scr-tc": {
     "intuition": "Friction torque on the thrust collar supporting axial load W (uniform-wear mean radius Dc/2 = (Do + Di)/4).",
@@ -3466,7 +3466,7 @@
   },
   "md-riv-solid": {
     "intuition": "Reference 100%-strength baseline denominator for computing riveted joint efficiency e.",
-    "trap": "If full width w is used instead of pitch p, F = w · t · St."
+    "trap": "If full width w is used instead of pitch p, F = w · t · σt."
   },
   "md-riv-eff": {
     "intuition": "Compute all three resistances per pitch length — the SMALLEST mode fails first and governs joint strength.",
@@ -3497,7 +3497,7 @@
     "trap": "NEVER use leg size b directly as throat thickness t for fillet welds!"
   },
   "md-wld-trans": {
-    "intuition": "Weld bead runs perpendicular to the applied load; double transverse fillet carries 2 A St.",
+    "intuition": "Weld bead runs perpendicular to the applied load; double transverse fillet carries 2 A σt.",
     "trap": "When reinforcement/crater losses are specified, deduct ~12.5 mm (0.5 in.) or add allowance to weld length L."
   },
   "md-wld-par": {
@@ -3537,7 +3537,7 @@
     "trap": "If two welds are separated by wide distance d, add parallel-axis term 2·(tL)·(d/2)² = t L d²/2."
   },
   "md-wld-circ-tors": {
-    "intuition": "Shaft/boss welded around its full circumference to a plate: τ = T(d/2) / (π t d³/4) = 2T / (π t d²).",
+    "intuition": "Shaft/boss welded around its full circumference to a plate: τ = T(D/2) / (π t D³/4) = 2T / (π t D²).",
     "trap": "Use throat thickness t = 0.707 b (not leg size b) when evaluating weld stress."
   },
   "md-wld-circ-bend": {
@@ -3590,7 +3590,7 @@
   },
   "md-msp-turn-ps": {
     "intuition": "Material-dependent energy needed to remove one unit volume of metal.",
-    "trap": "Watch time units: W·min/mm³ = 60 J/mm³ (convert Q to mm³/s to get J/mm³ = N/mm² = MPa directly!)."
+    "trap": "Watch time units: W·min/mm³ = 60 J/mm³ (convert MRR to mm³/s to get J/mm³ = N/mm² = MPa directly!)."
   },
   "md-msp-chip-r": {
     "intuition": "Because metal compresses and thickens during shearing (tc > to), chip ratio r is always less than 1.",

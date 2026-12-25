@@ -1,5 +1,10 @@
 """The "Calculator Techniques" section: extra techniques, the slides, and the formulas that lose their Calculator button."""
-from tech import COMP, CPX, reg, seq
+from tech import COMP, CPX, SD, reg, seq
+# Data with a FREQ column. It is turned on in the set-up menu, page 2
+FREQ = [('Turn on FREQ', 'S:SET-UP ▼ 4 1', ''), ('Statistics, one variable', 'MODE 3 1', 'X | FREQ')]
+GQ = 'Score 70: 2 students.  80: 5 students.  90: 3 students'
+GRP = FREQ + [('Type the scores', seq('70 80 90'), ''), ('Type how many', '▼ ▶ ' + seq('2 5 3'), '')]
+GT = 'For classes like 10–20, type the middle: 15. Turn FREQ off after: Shift, SET-UP, ▼, 4, 2.'
 # Techniques made only for the section:  key: (title, example, steps, answer, tip, goal)
 FT = 'Fraction'
 NEW = {
@@ -42,6 +47,17 @@ NEW = {
  'frustum-int': ('Frustum', 'Radius 3 to 1, height 4', [COMP, ('π times ∫ of radius², with radius 3 − 0.5X', 'S:π ∫ ( 3 − 0.5 A:X ) x² ▶ 0 ▶ 4 =', '54.45427266')], '54.45', 'The radius drops from 3 to 1 in a height of 4, so it loses 2 ÷ 4 = 0.5 for every 1.', 'Find the volume of the frustum.'),
  'cap-int': ('Sphere cap', 'Sphere radius 3, cap height 1', [COMP, ('π times ∫ of 9 − X², from 2 to 3', 'S:π ∫ 9 − A:X x² ▶ 2 ▶ 3 =', '8.37758041')], '8.378', 'X is the distance from the center. The cap starts at 3 − 1 = 2 and ends at 3.', 'Find the volume of the cap.'),
  'pt-line': ('Point to line', '(1, 2) to 3x + 4y + 5 = 0', [COMP, ('Put in the point, over √(3² + 4²)', 'F Abs 3 × 1 + 4 × 2 + 5 ▶ ▶ √ 3 x² + 4 x² ▶ ▶ =', '3.2')], '3.2', '', 'Find the shortest distance from the point to the line.'),
+ # ---- measures of dispersion
+ 'range': ('Largest minus smallest', '2, 4, 6', SD + [('maxX − minX', 'CA Apps 6 2 − Apps 6 1 =', '4')], '4', 'Good for a long list that is not in order.', 'Find the range.'),
+ 'mad': ('Mean deviation', '2, 4, 6', [('Get the mean first', '', '4'), COMP, ('Add each distance from the mean, over n', 'F Abs 2 − 4 ▶ + Abs 4 − 4 ▶ + Abs 6 − 4 ▶ ▶ 3 ▶ =', '1.333333333')], '1.333', 'Also called mean absolute deviation (MAD). Abs makes every distance positive.', 'Find the average distance from the mean.'),
+ 'sem': ('Deviation ÷ √n', '2, 4, 6', SD + [('σₙ₋₁ ÷ √n', 'CA Apps 5 4 ÷ √ Apps 5 1 =', '1.154700538')], '1.155', '', 'Find the standard error of the mean.'),
+ 'sums-pop': ('Only the sums are given', 'n = 10, Σx = 50, Σx² = 290', [COMP, ('√(Σx² ÷ n − mean²)', '√ 290 ÷ 10 − ( 50 ÷ 10 ) x² ▶ =', '2')], '2', 'Square the answer for the variance.', 'Find the population standard deviation, without the data.'),
+ 'sums-samp': ('Only the sums are given', 'n = 10, Σx = 50, Σx² = 290', [COMP, ('√ of Σx² − (Σx)² ÷ n, over n − 1', '√ F 290 − 50 x² ÷ 10 ▶ 9 ▶ ▶ =', '2.108185107')], '2.108', 'The bottom is n − 1, so 10 − 1 = 9.', 'Find the sample standard deviation, without the data.'),
+ 'grp-mean': ('Mean with FREQ', GQ, GRP + [('Get the mean', 'CA Apps 5 2 =', '81')], '81', GT, 'Find the mean of a table.'),
+ 'grp-pop': ('Population deviation with FREQ', GQ, GRP + [('Item 3 is σₙ', 'CA Apps 5 3 =', '7')], '7', GT, 'Find the population standard deviation of a table.'),
+ 'grp-samp': ('Sample deviation with FREQ', GQ, GRP + [('Item 4 is σₙ₋₁', 'CA Apps 5 4 =', '7.378647874')], '7.379', GT, 'Find the sample standard deviation of a table.'),
+ 'grp-var': ('Variance with FREQ', GQ, GRP + [('Get σₙ₋₁', 'CA Apps 5 4 =', '7.378647874'), ('Square it', 'x² =', '54.44444444')], '54.44', 'For the population variance, square σₙ (Apps 5 3): 49.', 'Find the sample variance of a table.'),
+ 'weighted': ('Weighted mean', 'Grade 80 for 3 units, 90 for 2 units', FREQ + [('Type the grades', seq('80 90'), ''), ('Type the units as FREQ', '▼ ▶ ' + seq('3 2'), ''), ('Get the mean', 'CA Apps 5 2 =', '84')], '84', 'The weights go in FREQ. Turn it off after: Shift, SET-UP, ▼, 4, 2.', 'Find the average when some values count more.'),
  # ---- statistics
  'normal': ('Normal curve with P(', 'Area to the left of z = 1.5', [('Statistics', 'MODE 3 1', ''), ('Area to the left', 'CA Apps 7 1 1.5 ) =', '0.9331927987')], '0.9332', 'For the area to the right, subtract it from 1. Your screen may show fewer decimals.', 'Find the chance, without a z table.'),
  'at-least': ('At least', 'At least 3 heads in 5 tosses', [COMP, ('Add the chances of 3, 4 and 5', 'Apps 2 5 S:nCr A:X × 0.5 ^ 5 ▶ ▶ 3 ▶ 5 =', '0.5')], '0.5', 'For chances that are not 0.5, type p^X × q^(5 − X).', 'Find the chance of 3 or more heads.'),
@@ -67,7 +83,7 @@ ic-power ic-ln ic-u ic-exp-e ic-exp-a ic-lnu ic-hyper ic-logform ic-parts ic-sin
 lp-power lp-def lp-shift lp-ops lp-exp lp-trig lp-ttrig lp-hyper
 alg-exp-equate alg-rad-parity alg-from-roots alg-descartes alg-work-sim wp-replace wp-digits wp-coins econ-72 cx-hyper-id'''.split())
 # Formulas that use a technique from NEW
-USE = {'dc-implicit': 'implicit-solve', **{'md-'+i: k for k, v in {
+USE = {'dc-implicit': 'implicit-solve', 'stat-median': 'range', 'stat-grouped': 'grp-mean', **{'md-'+i: k for k, v in {
  'md-hollow': 'str-torsion-hollow shf-tau-hollow', 'md-solid': 'shf-tau-solid', 'md-te': 'shf-te', 'md-principal': 'fail-principal str-principal-stress', 'md-two-belts': 'blt-ratio blt-diff brk-band-ratio brk-band-t mech-belt-friction',
  'md-teeth': 'sg-center', 'md-belt-c': 'blt-open-len blt-cross-len', 'md-many': 'spr-wahl', 'md-table': 'sg-lewis', 'md-taylor': 'msp-taylor', 'md-flip2': 'shf-dunkerley'}.items() for i in v.split()}}
 TOPICS = [('calc-exam', 'Exam Tricks'), ('calc-seq', 'Sequences & Sums'), ('calc-stat', 'STAT Mode'), ('calc-solve', 'Solving Equations'), ('calc-calculus', 'Calculus'), ('calc-geom', 'Geometry'), ('calc-matrix', 'Matrices & Vectors'), ('calc-complex', 'Complex & Forces'), ('calc-data', 'Probability & Data'), ('calc-money', 'Money'), ('calc-machine', 'Calculator')]
@@ -139,7 +155,10 @@ S = {
   ('forces', 'Resultant of Forces', 'You need the total of forces at different angles.', 'CPLX mode. Type each force as size ∠ angle and add.', [('Resultant', 'st-res-sum'), ('Angle between', 'st-res-ang'), ('Subtract', 'md-mech-res-cos'), ('3 forces', 'md-hg-fn')]),
   ('parts', 'Parts of a Force', 'You need the x and y parts, or the size and angle.', 'Rec gives the parts. Pol puts them back together.', [('Find the parts', 'sci-force-x'), ('Size and angle', 'st-dir'), ('Impedance', 'sci-ac-impedance')])],
  'calc-data': [
-  ('meansd', 'Mean and Deviation', 'You have a list of numbers.', 'STAT mode, SD. The answers are in Apps, 5.', [('Mean', 'stat-mean'), ('Sample', 'stat-sd-sample'), ('Population', 'stat-sd-pop'), ('Variance', 'stat-variance'), ('Population variance', 'stat-var-short'), ('RMS', 'stat-rms'), ('CV', 'stat-cv')]),
+('center', 'Mean, Weighted Mean and RMS', 'You need an average.', 'STAT mode, SD. The mean is Apps, 5, 2.', [('Mean', 'stat-mean'), ('Weighted', 'weighted'), ('RMS', 'stat-rms')]),
+  ('dispersion', 'Measures of Dispersion', 'The question asks how spread out the numbers are.', 'STAT mode, SD. Type the data once, then get any of these.', [('Range', 'range'), ('Mean deviation', 'mad'), ('Standard deviation', 'stat-sd-sample'), ('Variance', 'stat-variance'), ('CV', 'stat-cv')]),
+  ('meansd', 'Standard Deviation and Variance', 'You need the deviation or the variance of a list.', 'Apps, 5. Item 4 (σₙ₋₁) is for a sample. Item 3 (σₙ) is for the whole population.', [('Sample', 'stat-sd-sample'), ('Population', 'stat-sd-pop'), ('Sample variance', 'stat-variance'), ('Population variance', 'stat-var-short'), ('From sums, sample', 'sums-samp'), ('From sums, population', 'sums-pop'), ('Standard error', 'sem')]),
+  ('grouped', 'Grouped Data', 'The data is a table with how many of each.', 'Turn on the FREQ column, then type it like normal data.', [('Mean', 'grp-mean'), ('Sample', 'grp-samp'), ('Population', 'grp-pop'), ('Variance', 'grp-var')]),
   ('normal', 'Normal Curve', 'The question gives a z value, or asks for one.', 'STAT mode. Apps, 7 has P( and ▶t.', [('Area', 'normal'), ('z-score', 'stat-z')]),
   ('count', 'Counting Ways', 'The question asks how many ways.', 'nPr when order matters. nCr when it does not.', [('In order', 'stat-perm'), ('Any order', 'stat-comb'), ('Handshakes', 'stat-pairs'), ('Same letters', 'stat-perm-alike'), ('Circle', 'stat-perm-circle'), ('Key ring', 'stat-keychain')]),
   ('chance', 'Repeated Tries', 'The same thing is tried many times.', 'nCr × pˣ × qⁿ⁻ˣ. Use Σ to add many of them.', [('Exactly', 'stat-binomial-dist'), ('At least', 'at-least'), ('Poisson', 'stat-poisson')])],

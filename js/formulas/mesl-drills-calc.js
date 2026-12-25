@@ -91,7 +91,7 @@
     // ---- ENG SCIENCES ----
     'sci-belt-friction':     { prompt: String.raw`\frac{F_1}{F_2} = \boxed{?}`, answer: String.raw`e^{f\theta}`, distractors: [String.raw`e^{-f\theta}`, String.raw`1 + f\theta`, String.raw`f\theta`] },
     'sci-proj-range':        { prompt: String.raw`R = \frac{v_o^2\,\boxed{?}}{g}`, answer: String.raw`\sin 2\theta`, distractors: [String.raw`\sin^2\theta`, String.raw`\cos 2\theta`, String.raw`2\sin\theta`] },
-    'sci-darcy':             { prompt: String.raw`h_L = \frac{fLv^2}{\,\boxed{?}\,}`, answer: String.raw`2gD`, distractors: [String.raw`gD`, String.raw`4gD`, String.raw`2gD^2`] },
+    'sci-darcy':             { prompt: String.raw`h_f = \frac{fLv^2}{\,\boxed{?}\,}`, answer: String.raw`2gD`, distractors: [String.raw`gD`, String.raw`4gD`, String.raw`2gD^2`] },
     'sci-beam-ss-udl':       { prompt: String.raw`M_{\max} = \frac{wL^2}{\,\boxed{?}\,}`, answer: String.raw`8`, distractors: [String.raw`4`, String.raw`2`, String.raw`12`] },
     'sci-transformer-impedance':{ prompt: String.raw`Z_{\text{in}} = \left(\,\boxed{?}\,\right)^2 Z_L`, answer: String.raw`\frac{N_p}{N_s}`, distractors: [String.raw`\frac{N_s}{N_p}`, String.raw`\sqrt{\frac{N_p}{N_s}}`, String.raw`N_p N_s`] },
     'sci-ac-rms':            { prompt: String.raw`I_{\text{rms}} = \frac{I_{\max}}{\,\boxed{?}\,}`, answer: String.raw`\sqrt{2}`, distractors: [String.raw`2`, String.raw`\pi`, String.raw`\sqrt{3}`] },
@@ -739,7 +739,7 @@
     'sci-thermal-lin': {
       inputs: [
         { key: 'L_0', label: 'L₀', desc: 'length (m)', sample: 20 },
-        { key: 'k_L', label: 'k_L', desc: '×10⁻⁶ /°C', sample: 11.7, min: 0.5, max: 50, step: 0.1 },
+        { key: 'k_L', label: 'α_T', desc: '×10⁻⁶ /°C', sample: 11.7, min: 0.5, max: 50, step: 0.1 },
         { key: 'dt', label: 'Δt', desc: 'temp change', sample: 40, min: -100, max: 300, step: 5 }
       ],
       compute: ({ L_0, k_L, dt }) => (pos(L_0, k_L) && fin(dt))
@@ -747,7 +747,7 @@
             { label: 'ΔL (mm)', value: L_0 * (k_L * 1e-6) * dt * 1000 },
             { label: 'Final L (m)', value: L_0 * (1 + k_L * 1e-6 * dt) }
           ]
-        : { error: 'Enter positive L₀, k_L and valid Δt.' }
+        : { error: 'Enter positive L₀, α_T and valid Δt.' }
     },
     'sci-ohms-law': {
       inputs: [
@@ -786,8 +786,8 @@
       ],
       compute: ({ f, L, D, v }) => pos(f, L, D, v)
         ? [
-            { label: 'Darcy h_L (m)', value: (f * L * v * v) / (2 * 9.81 * D) },
-            { label: 'Morse h_L (m)', value: (2 * f * L * v * v) / (9.81 * D) }
+            { label: 'Darcy h_f (m)', value: (f * L * v * v) / (2 * 9.81 * D) },
+            { label: 'Morse h_f (m)', value: (2 * f * L * v * v) / (9.81 * D) }
           ]
         : { error: 'Enter positive f, L, D, and v.' }
     },

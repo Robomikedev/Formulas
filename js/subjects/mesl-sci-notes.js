@@ -181,10 +181,10 @@
       id: 'sci-bernoulli',
       subject: 'math', topics: ['sci-fluids-shop'], category: '2d', measure: 'length',
       title: 'Bernoulli Energy Equation',
-      latex: String.raw`\frac{P_1}{\gamma} + \frac{v_1^2}{2g} + z_1 = \frac{P_2}{\gamma} + \frac{v_2^2}{2g} + z_2 + H_L`,
-      fallbackHtml: 'P₁/γ + v₁²/(2g) + z₁ = P₂/γ + v₂²/(2g) + z₂ + H_L',
-      legend: [['P/γ, v²/2g, z', 'pressure head, velocity head, and elevation head'], ['H_L', 'head loss added on the downstream side (point 2)']],
-      trap: 'Always track flow direction 1 → 2 so head loss H_L is placed on the downstream side (2).',
+      latex: String.raw`\frac{P_1}{\gamma} + \frac{v_1^2}{2g} + z_1 = \frac{P_2}{\gamma} + \frac{v_2^2}{2g} + z_2 + h_L`,
+      fallbackHtml: 'P₁/γ + v₁²/(2g) + z₁ = P₂/γ + v₂²/(2g) + z₂ + h_L',
+      legend: [['P/γ, v²/2g, z', 'pressure head, velocity head, and elevation head'], ['h<sub>L</sub>', 'head loss added on the downstream side (point 2)']],
+      trap: 'Always track flow direction 1 → 2 so head loss h_L is placed on the downstream side (2).',
       intuition: 'Conservation of mechanical energy per unit weight of flowing fluid.'
     },
     {

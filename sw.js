@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formulas-v239';
+const CACHE_NAME = 'formulas-v243';
 const NAV_TIMEOUT_MS = 2500;
 
 const PRECACHE_ASSETS = [
@@ -58,6 +58,7 @@ const PRECACHE_ASSETS = [
   './js/core/pack-loader.js',
   './js/core/registry.js',
   './js/core/scene-3d.js',
+  './js/core/search.js',
   './js/core/sheet-order.js',
   './js/core/slide-swipe.js',
   './js/core/spotlight.js',

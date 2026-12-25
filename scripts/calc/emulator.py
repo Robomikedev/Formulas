@@ -91,6 +91,7 @@ class Calc:
                     n = nxt(); s.kind = ('L' if not pg else 'P') + n; s.co = []; s.entry = 'eqn'; s.need = {'L1': 6, 'L2': 12, 'L3': 20, 'P1': 3, 'P2': 4, 'P3': 5}[s.kind]; s.roots = None
                 if m in '78': s.dim(nxt, lambda: K[i])
                 continue
+            if k == 'S:SET-UP' and K[i] == '▼': i += 1; assert nxt() == '4'; s.freq = nxt() == '1'; continue      # second page, 4: STAT, 1: ON
             if k == 'S:SET-UP': n = nxt(); s.rad = {'3': False, '4': True}.get(n, s.rad); continue
             ent = getattr(s, 'entry', None) if s.mode != 'COMP' and s.mode != 'CPLX' else None
             if ent:
@@ -200,10 +201,13 @@ class Calc:
             elif n == '8': s.put('@', False, False)
             else: s.put({'3': 'VctA', '4': 'VctB', '5': 'VctC', '6': 'VctD', '7': 'VctAns'}[n])
         elif s.mode == 'STAT':
-            X, Y = s.D; N = len(X); q = nxt()
+            X, Y = s.D; q = nxt()
+            if s.kind == '1' and getattr(s, 'freq', False): X = [x for x, f in zip(X, Y) for _ in range(int(f))]
+            N = len(X)
             if n == '4': s.put(repr(sum(x * x for x in X) if q == '1' else sum(X)))
             elif n == '5':
                 m = sum(X) / N; v = sum((x - m) ** 2 for x in X); s.put(repr({'1': N, '2': m, '3': math.sqrt(v / N), '4': math.sqrt(v / (N - 1)) if N > 1 else 0}[q]))
+            elif n == '6': s.put(repr({'1': min(X), '2': max(X)}[q]))
             elif n == '7':
                 m = sum(X) / N if N else 0
                 if q == '4': z = (s.ev(s.text()) - m) / math.sqrt(sum((x - m) ** 2 for x in X) / N); s.reset(); s.put(repr(z))

@@ -958,8 +958,8 @@ body[data-screen="drill"] #installBtn {
 .lb { display: inline-block; width: 0.45em; height: 0.7em; border: 1.5px solid currentColor; text-decoration: none; }
 .lm { --i: linear-gradient(currentColor, currentColor); display: inline-grid; gap: 0.1em 0.9em; padding: 0.15em 0.5em; border: solid currentColor; border-width: 0 2px; background: var(--i) 0 0 / 5px 2px, var(--i) 100% 0 / 5px 2px, var(--i) 0 100% / 5px 2px, var(--i) 100% 100% / 5px 2px; background-repeat: no-repeat; text-align: right; }
 .lt { display: inline-grid; gap: 0.1em 1.1em; text-align: right; }
-.lt.is-stat { gap: 0.1em 0.5em; } .lt.is-stat > b { text-align: center; } .lt i { font-style: normal; }
-.lt.is-stat > span { padding-right: 0.35em; border-right: 2px solid currentColor; }
+.lt.is-stat { gap: 0; } .lt.is-stat > b { text-align: center; } /* lines beside every column, as on the calculator */  .lt i { font-style: normal; }
+.lt.is-stat > * { padding: 0.05em 0.35em; border-right: 2px solid currentColor; } .lt.is-stat > i { padding-left: 0; padding-right: 0.15em; }
 .lv { display: flex; justify-content: space-between; gap: 1em; }
 .lcd-out > span:has(.lv) { display: block; }
 .cmx { display: inline-grid; gap: 0 0.6rem; padding: 0 0.35rem; border: solid currentColor; border-width: 0 1px; border-radius: 4px; vertical-align: middle; text-align: right; line-height: 1.35; }

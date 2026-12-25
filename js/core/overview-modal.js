@@ -15,27 +15,6 @@ window.OverviewModal = (() => {
     return window.FormulaRegistry ? window.FormulaRegistry.getFormulas() : [];
   }
 
-  function slideMatchesQuery(item, q) {
-    if (!q) return true;
-    const sub = window.FormulaRegistry ? window.FormulaRegistry.getSubject(item.subject || 'math') : null;
-    const topicNames = (item.topics || []).map(t => window.FormulaRegistry ? window.FormulaRegistry.getTopicLabel(t) : t).join(' ');
-    const hay = [
-      item.title,
-      sub ? `${sub.name} ${sub.shortName}` : '',
-      topicNames,
-      item.category === '3d' ? '3d solid mensuration volume' : '2d',
-      (item.legend || []).map(([s, d]) => `${s} ${d}`).join(' ')
-    ];
-    if (item.intuition) hay.push(item.intuition);
-    if (item.trap) hay.push(item.trap);
-    const meta = window.SLIDE_NOTES && window.SLIDE_NOTES[item.id];
-    if (meta) {
-      if (meta.intuition) hay.push(meta.intuition);
-      if (meta.trap) hay.push(meta.trap);
-    }
-    return hay.join(' ').toLowerCase().includes(q);
-  }
-
   function buildOverviewFilters() {
     if (!overviewFilterChips) return;
     const allList = getAllFormulas();
@@ -64,17 +43,27 @@ window.OverviewModal = (() => {
 
   function getOverviewMatches() {
     const q = overviewQuery.trim().toLowerCase();
-    return getAllFormulas().filter((item) => {
+    const calc = q && overviewMode === 'index' && window.FormulaRegistry ? window.FormulaRegistry.getCalcSlides() : []; // techniques show only in a search
+    const pool = [...calc, ...getAllFormulas()].filter((item) => {
       if (overviewFilter === '3d') {
         if (item.category !== '3d') return false;
       } else if (overviewFilter !== 'all') {
         if ((item.subject || 'math') !== overviewFilter) return false;
       }
-      return slideMatchesQuery(item, q);
+      return true;
     });
+    return q ? window.FormulaSearch.run(pool, q).map((r) => r.item) : pool;
   }
 
-  function buildOverviewGroups(matches) {
+  function buildOverviewGroups(all) {
+    const calc = all.filter(f => f.calc); const matches = all.filter(f => !f.calc);
+    const groups = groupFormulas(matches);
+    if (!calc.length) return groups;
+    const first = all[0].calc; const c = { label: 'Calculator Techniques', items: calc };
+    return first ? [c, ...groups] : [...groups, c];
+  }
+
+  function groupFormulas(matches) {
     if (!window.FormulaRegistry) {
       return [{ label: 'Formulas', items: matches }];
     }
@@ -219,7 +208,7 @@ window.OverviewModal = (() => {
               const showTopic = overviewFilter === 'all' && topicLbl;
               return `
                 <button data-jump="${item.id}" class="jump-btn nb-jump ${isActive ? 'is-active' : ''} text-left p-2.5 flex items-center gap-2.5">
-                  <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
+                  <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${item.calc ? '▶' : globalNum}</span>
                   <div class="min-w-0 flex-1">
                     <span class="block text-xs sm:text-sm font-semibold truncate">${item.title}</span>
                     ${showTopic ? `<span class="block text-[10px] font-mono nb-muted truncate">${topicLbl}</span>` : ''}
@@ -257,7 +246,7 @@ window.OverviewModal = (() => {
               <div data-jump="${item.id}" class="qs-card p-3 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${globalNum}</span>
+                    <span class="nb-jump-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0">${item.calc ? '▶' : globalNum}</span>
                     <span class="${badgeClass} px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0">${badgeText}</span>
                     <h5 class="text-xs sm:text-sm font-bold truncate">${item.title}</h5>
                   </div>
@@ -390,7 +379,6 @@ window.OverviewModal = (() => {
     close,
     refreshTheme,
     isOpen: () => !!(overviewModal && !overviewModal.classList.contains('hidden')),
-    getMode: () => overviewMode,
-    slideMatchesQuery
+    getMode: () => overviewMode
   };
 })();

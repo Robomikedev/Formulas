@@ -549,7 +549,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Spur Gear Beam Strength (Lewis Equation)",
-    "latex": "F_t = \\frac{S_a b Y}{P_d}",
+    "latex": "F_t = \\frac{\\sigma_b b Y}{P_d}",
     "fallbackHtml": "<span class=\"math-var\">Spur Gear Beam Strength (Lewis Equation)</span>",
     "legend": [
       [
@@ -557,7 +557,7 @@
         "transmitted tangential tooth load (beam strength)"
       ],
       [
-        "S<sub>a</sub>",
+        "σ<sub>b</sub>",
         "allowable bending stress"
       ],
       [
@@ -570,7 +570,7 @@
       ],
       [
         "P<sub>d</sub>",
-        "diametral pitch (SI: Ft = Sa b Y m)"
+        "diametral pitch (SI: Ft = σb b Y m)"
       ]
     ]
   },
@@ -583,11 +583,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Lewis Tooth Cantilever Bending Stress",
-    "latex": "S_a = \\frac{M c}{I} = \\frac{6 F_t L}{b t^2}",
+    "latex": "\\sigma_b = \\frac{M c}{I} = \\frac{6 F_t L}{b t^2}",
     "fallbackHtml": "<span class=\"math-var\">Lewis Tooth Cantilever Bending Stress</span>",
     "legend": [
       [
-        "S<sub>a</sub>",
+        "σ<sub>b</sub>",
         "bending stress at critical root section"
       ],
       [
@@ -713,15 +713,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Allowable Dynamic Stress (Barth)",
-    "latex": "S_a = S_{as} C_v,\\quad S_{as} = \\frac{S_u}{3}",
+    "latex": "\\sigma_b = \\sigma_{bs} C_v,\\quad \\sigma_{bs} = \\frac{S_u}{3}",
     "fallbackHtml": "<span class=\"math-var\">Allowable Dynamic Stress (Barth)</span>",
     "legend": [
       [
-        "S<sub>a</sub>",
+        "σ<sub>b</sub>",
         "allowable dynamic bending stress"
       ],
       [
-        "S<sub>as</sub>",
+        "σ<sub>bs</sub>",
         "allowable static bending stress (Su/3 for steel)"
       ],
       [

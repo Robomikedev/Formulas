@@ -144,12 +144,12 @@
         category: '2d',
         measure: 'other',
         title: 'Ideal Gas Law',
-        latex: String.raw`PV = mRT = n\bar{R}T`,
-        fallbackHtml: 'PV = mRT = nR&#772;T',
+        latex: String.raw`PV = mRT = nR_uT`,
+        fallbackHtml: 'PV = mRT = nR̅T',
         legend: [
           ['P, T', 'absolute pressure (kPa) and absolute temperature (K)'],
-          ['R', 'specific gas constant R = R&#772;/MW (R<sub>air</sub> = 0.287 kJ/kg&middot;K)'],
-          ['R&#772;, n', 'universal gas constant 8.314 kJ/kmol&middot;K and moles n = m/MW']
+          ['R', 'specific gas constant R = R<sub>u</sub>/MW (R<sub>air</sub> = 0.287 kJ/kg&middot;K)'],
+          ['R<sub>u</sub>, n', 'universal gas constant 8.314 kJ/kmol&middot;K and moles n = m/MW']
         ]
       },
       {
@@ -482,8 +482,8 @@
         category: '2d',
         measure: 'other',
         title: 'Isentropic Expansion Efficiency',
-        latex: String.raw`\eta_{\text{exp}} = \frac{h_1 - h_{2'}}{h_1 - h_2}`,
-        fallbackHtml: '&eta;<sub>exp</sub> = (h<sub>1</sub> &minus; h<sub>2\'</sub>)/(h<sub>1</sub> &minus; h<sub>2</sub>)',
+        latex: String.raw`e_{\text{exp}} = \frac{h_1 - h_{2'}}{h_1 - h_2}`,
+        fallbackHtml: 'e<sub>exp</sub> = (h<sub>1</sub> &minus; h<sub>2\'</sub>)/(h<sub>1</sub> &minus; h<sub>2</sub>)',
         legend: [
           ['State 2', 'ideal (isentropic) exit state where s<sub>2</sub> = s<sub>1</sub>'],
           ["State 2'", 'actual exit state; &Delta;s<sub>irr</sub> = s<sub>2\'</sub> &minus; s<sub>2</sub>, internal reheat = h<sub>2\'</sub> &minus; h<sub>2</sub>']
@@ -496,8 +496,8 @@
         category: '2d',
         measure: 'other',
         title: 'Isentropic Compression Efficiency',
-        latex: String.raw`\eta_{\text{comp}} = \frac{h_2 - h_1}{h_{2'} - h_1}`,
-        fallbackHtml: '&eta;<sub>comp</sub> = (h<sub>2</sub> &minus; h<sub>1</sub>)/(h<sub>2\'</sub> &minus; h<sub>1</sub>)',
+        latex: String.raw`e_{\text{comp}} = \frac{h_2 - h_1}{h_{2'} - h_1}`,
+        fallbackHtml: 'e<sub>comp</sub> = (h<sub>2</sub> &minus; h<sub>1</sub>)/(h<sub>2\'</sub> &minus; h<sub>1</sub>)',
         legend: [
           ['State 2', 'ideal (isentropic) discharge state (smaller work input)'],
           ["State 2'", 'actual discharge state (larger work input due to friction)']
@@ -621,8 +621,8 @@
       'pp-th-steam-quality': { latex: String.raw`x = \frac{m_g}{m_t},\qquad y = \frac{m_f}{m_t},\qquad x + y = 1`, fallback: 'Vapor mass fraction of a two-phase wet mixture' },
       'pp-th-subcool': { latex: String.raw`{}^\circ SC = t_{\text{sat}}(P_a) - t_a > 0 \quad(\text{compressed liquid})`, fallback: 'Degrees below boiling temperature at the same pressure' },
       'pp-th-superheat': { latex: String.raw`{}^\circ SH = t_a - t_{\text{sat}}(P_a) > 0 \quad(\text{superheated vapor})`, fallback: 'Degrees above boiling temperature at the same pressure' },
-      'pp-th-eta-exp': { latex: String.raw`\eta_{\text{exp}} = \frac{\text{actual drop } (h_1 - h_{2'})}{\text{ideal drop } (h_1 - h_2)} \le 1`, fallback: 'Friction reduces actual enthalpy drop in turbines and nozzles' },
-      'pp-th-eta-comp': { latex: String.raw`\eta_{\text{comp}} = \frac{\text{ideal rise } (h_2 - h_1)}{\text{actual rise } (h_{2'} - h_1)} \le 1`, fallback: 'Friction increases actual work required by compressors and pumps' },
+      'pp-th-eta-exp': { latex: String.raw`e_{\text{exp}} = \frac{\text{actual drop } (h_1 - h_{2'})}{\text{ideal drop } (h_1 - h_2)} \le 1`, fallback: 'Friction reduces actual enthalpy drop in turbines and nozzles' },
+      'pp-th-eta-comp': { latex: String.raw`e_{\text{comp}} = \frac{\text{ideal rise } (h_2 - h_1)}{\text{actual rise } (h_{2'} - h_1)} \le 1`, fallback: 'Friction increases actual work required by compressors and pumps' },
       'pp-th-tsat-approx': { latex: String.raw`\text{Modified Lilley: solves } t_{\text{sat}}\;(^\circ\text{C}) \text{ directly from } P_{\text{sat}}\;(\text{kPa})`, fallback: 'Empirical Antoine-type approximation when steam tables are unavailable' },
       'pp-th-hg-approx': { latex: String.raw`h_g \approx \underbrace{2500.9}_{h_g\text{ at }0^\circ\text{C}} + 1.82\,t_{\text{sat}}\;\;(\text{kJ/kg})`, fallback: 'Linear fit for low-temperature saturated steam (−10 to 50 °C)' },
       'pp-th-water-rho': { latex: String.raw`\text{Peaks at } t = 4^\circ\text{C}\;(\rho = 1000\text{ kg/m}^3) \text{ and drops symmetrically}`, fallback: 'Quadratic approximation for liquid water density vs. °C' }
@@ -701,8 +701,8 @@
       'pp-th-steam-quality': { prompt: 'Mixture holds 1.5 kg liquid and 8.5 kg vapor. Find quality x.', given: [['mf', '1.5 kg'], ['mg', '8.5 kg']], steps: [String.raw`x = \frac{8.5}{1.5 + 8.5} = 0.85 = 85\%`], results: [{ label: 'Quality x', text: '85%' }] },
       'pp-th-subcool': { prompt: 'Water at 80 °C sits at 1 atm (t_sat = 100 °C). Find °SC.', given: [['t_sat', '100 °C'], ['t_a', '80 °C']], steps: [String.raw`{}^\circ SC = 100 - 80 = 20^\circ\text{C}`], results: [{ label: '°SC', text: '20 °C' }] },
       'pp-th-superheat': { prompt: 'Steam at 260 °C sits at P where t_sat = 180 °C. Find °SH.', given: [['t_a', '260 °C'], ['t_sat', '180 °C']], steps: [String.raw`{}^\circ SH = 260 - 180 = 80^\circ\text{C}`], results: [{ label: '°SH', text: '80 °C' }] },
-      'pp-th-eta-exp': { prompt: 'Turbine ideal drop is 800 kJ/kg; actual drop is 680 kJ/kg. Find η_exp.', given: [['Actual', '680'], ['Ideal', '800']], steps: [String.raw`\eta_{\text{exp}} = \frac{680}{800} = 85\%`], results: [{ label: 'η_exp', text: '85%' }] },
-      'pp-th-eta-comp': { prompt: 'Compressor ideal rise is 200 kJ/kg; actual rise is 250 kJ/kg. Find η_comp.', given: [['Ideal', '200'], ['Actual', '250']], steps: [String.raw`\eta_{\text{comp}} = \frac{200}{250} = 80\%`], results: [{ label: 'η_comp', text: '80%' }] },
+      'pp-th-eta-exp': { prompt: 'Turbine ideal drop is 800 kJ/kg; actual drop is 680 kJ/kg. Find e_exp.', given: [['Actual', '680'], ['Ideal', '800']], steps: [String.raw`e_{\text{exp}} = \frac{680}{800} = 85\%`], results: [{ label: 'e_exp', text: '85%' }] },
+      'pp-th-eta-comp': { prompt: 'Compressor ideal rise is 200 kJ/kg; actual rise is 250 kJ/kg. Find e_comp.', given: [['Ideal', '200'], ['Actual', '250']], steps: [String.raw`e_{\text{comp}} = \frac{200}{250} = 80\%`], results: [{ label: 'e_comp', text: '80%' }] },
       'pp-th-tsat-approx': { prompt: 'Estimate t_sat at P_sat = 101.325 kPa via Modified Lilley.', given: [['1.638 P', '165.97'], ['ln', '5.1118']], steps: [String.raw`t_{\text{sat}} = \frac{237.7(5.1118)}{17.27 - 5.1118} = 99.9^\circ\text{C}`], results: [{ label: 't_sat', text: '99.9 °C' }] },
       'pp-th-hg-approx': { prompt: 'Estimate hg of saturated steam at 25 °C.', given: [['t_sat', '25 °C']], steps: [String.raw`h_g = 2500.9 + 1.82(25) = 2546.4\text{ kJ/kg}`], results: [{ label: 'hg', text: '2546.4 kJ/kg' }] },
       'pp-th-water-rho': { prompt: 'Estimate water density at t = 40 °C.', given: [['t', '40 °C']], steps: [String.raw`\rho = 1000 - \frac{(40 - 4)^2}{180} = 1000 - 7.2 = 992.8\text{ kg/m}^3`], results: [{ label: 'ρ', text: '992.8 kg/m³' }] }
@@ -741,8 +741,8 @@
       'pp-th-steam-quality': { prompt: String.raw`x = \frac{\boxed{?}}{m_f + m_g}`, answer: String.raw`m_g`, distractors: [String.raw`m_f`, String.raw`m_g - m_f`, String.raw`1`] },
       'pp-th-subcool': { prompt: String.raw`{}^\circ SC = \boxed{?}`, answer: String.raw`t_{\text{sat}} - t_a`, distractors: [String.raw`t_a - t_{\text{sat}}`, String.raw`t_{\text{sat}} + t_a`, String.raw`t_a / t_{\text{sat}}`] },
       'pp-th-superheat': { prompt: String.raw`{}^\circ SH = \boxed{?}`, answer: String.raw`t_a - t_{\text{sat}}`, distractors: [String.raw`t_{\text{sat}} - t_a`, String.raw`t_a + t_{\text{sat}}`, String.raw`t_{\text{sat}} / t_a`] },
-      'pp-th-eta-exp': { prompt: String.raw`\eta_{\text{exp}} = \frac{h_1 - h_{2'}}{\boxed{?}}`, answer: String.raw`h_1 - h_2`, distractors: [String.raw`h_2 - h_1`, String.raw`h_{2'} - h_2`, String.raw`h_{2'} - h_1`] },
-      'pp-th-eta-comp': { prompt: String.raw`\eta_{\text{comp}} = \frac{h_2 - h_1}{\boxed{?}}`, answer: String.raw`h_{2'} - h_1`, distractors: [String.raw`h_1 - h_{2'}`, String.raw`h_{2'} - h_2`, String.raw`h_1 - h_2`] },
+      'pp-th-eta-exp': { prompt: String.raw`e_{\text{exp}} = \frac{h_1 - h_{2'}}{\boxed{?}}`, answer: String.raw`h_1 - h_2`, distractors: [String.raw`h_2 - h_1`, String.raw`h_{2'} - h_2`, String.raw`h_{2'} - h_1`] },
+      'pp-th-eta-comp': { prompt: String.raw`e_{\text{comp}} = \frac{h_2 - h_1}{\boxed{?}}`, answer: String.raw`h_{2'} - h_1`, distractors: [String.raw`h_1 - h_{2'}`, String.raw`h_{2'} - h_2`, String.raw`h_1 - h_2`] },
       'pp-th-tsat-approx': { prompt: String.raw`t_{\text{sat}} = \frac{237.7\ln(1.638P_{\text{sat}})}{\boxed{?} - \ln(1.638P_{\text{sat}})}`, answer: String.raw`17.27`, distractors: [String.raw`237.7`, String.raw`273`, String.raw`101.3`] },
       'pp-th-hg-approx': { prompt: String.raw`h_g = 2500.9 + \boxed{?}\,t_{\text{sat}}`, answer: String.raw`1.82`, distractors: [String.raw`4.187`, String.raw`0.435`, String.raw`2.50`] },
       'pp-th-water-rho': { prompt: String.raw`\rho = 1000 - \frac{(t - \boxed{?})^2}{180}`, answer: String.raw`4`, distractors: [String.raw`0`, String.raw`20`, String.raw`100`] }

@@ -1,0 +1,1045 @@
+{
+"md-str-kt": {
+"S_max": "σ_max",
+"S_ave": "σ_ave"
+},
+"md-str-bolt-shear": {
+"S_s": "τ"
+},
+"md-key-shear": {
+"S_s": "τ"
+},
+"md-key-allow-ss": {
+"S_s": "τ"
+},
+"md-cpl-flg-ss": {
+"S_s": "τ"
+},
+"md-cpl-bpin-ss": {
+"S_s": "τ"
+},
+"md-cpl-bpin-smax": {
+"S_s": "τ"
+},
+"md-pin-kn-shear1": {
+"S_s": "τ"
+},
+"md-pin-kn-shear": {
+"S_s": "τ"
+},
+"md-scr-ss-tors": {
+"S_s": "τ"
+},
+"md-scr-ss-strip": {
+"S_s": "τ"
+},
+"md-riv-shear-1": {
+"S_s": "τ"
+},
+"md-riv-shear-ns": {
+"S_s": "τ"
+},
+"md-wld-par": {
+"S_s": "τ"
+},
+"md-wld-unsym-ss": {
+"S_s": "τ"
+},
+"md-wld-long-tors": {
+"S_s": "τ"
+},
+"md-wld-circ-tors": {
+"S_s": "τ",
+"d": "D"
+},
+"md-spr-stress-rnd": {
+"S_s": "τ"
+},
+"md-spr-stress-sq": {
+"S_s": "τ"
+},
+"md-spr-stress-rec": {
+"S_s": "τ"
+},
+"md-cpl-bpin-ssmax": {
+"S_s,max": "τ_max",
+"S_s": "τ"
+},
+"md-pin-kn-tear-eye": {
+"S_s1": "τ"
+},
+"md-pin-kn-tear-fork": {
+"S_s2": "τ"
+},
+"md-pin-taper-t": {
+"S": "τ"
+},
+"md-pin-taper-hp": {
+"S": "τ"
+},
+"md-pin-taper-s": {
+"S": "τ"
+},
+"md-key-shaft-75": {
+"S_s,shaft": "τ_shaft",
+"S_s,key": "τ_key"
+},
+"md-spl-shear": {
+"S_s": "τ",
+"w": "b"
+},
+"md-spl-crush": {
+"S_c": "σ_c",
+"F_c": "F"
+},
+"md-shf-vert-shear": {
+"S_v": "τ"
+},
+"md-shf-vmax": {
+"S_v,max": "τ_max"
+},
+"md-shf-tors-axial": {
+"σ_t,max": "σ_max",
+"S_a": "σ",
+"S_s": "τ"
+},
+"md-shf-sig-hollow": {
+"σ_f": "σ_b"
+},
+"md-shf-sig-solid": {
+"σ_f": "σ_b",
+"D_s": "D"
+},
+"md-key-crush": {
+"S_c": "σ_c"
+},
+"md-key-allow-sc": {
+"S_c": "σ_c"
+},
+"md-cpl-flg-sc": {
+"S_c": "σ_c"
+},
+"md-pin-kn-eye-c": {
+"S_c": "σ_c"
+},
+"md-scr-sc": {
+"S_c": "σ_c"
+},
+"md-riv-crush": {
+"S_c": "σ_c"
+},
+"md-pin-kn-fork-c": {
+"S_c1": "σ_c"
+},
+"md-pin-kn-rod": {
+"S_t": "σ_t"
+},
+"md-cpl-comp-fb": {
+"S_t": "σ_t"
+},
+"md-brk-band-st": {
+"S_t": "σ_t"
+},
+"md-brk-band-thick": {
+"S_t": "σ_t"
+},
+"md-scr-impact": {
+"S_t": "σ_t"
+},
+"md-scr-packed": {
+"S_t": "σ_t"
+},
+"md-riv-tear-p": {
+"S_t": "σ_t"
+},
+"md-riv-tear-w": {
+"S_t": "σ_t"
+},
+"md-riv-solid": {
+"S_t": "σ_t"
+},
+"md-wld-trans": {
+"S_t": "σ_t"
+},
+"md-wld-butt-1": {
+"S_t": "σ_t"
+},
+"md-wld-butt-2": {
+"S_t": "σ_t"
+},
+"md-pv-barlow": {
+"S_t": "σ_t"
+},
+"md-pin-kn-eye-t": {
+"S_t1": "σ_t"
+},
+"md-pin-kn-fork-t": {
+"S_t2": "σ_t"
+},
+"md-wld-comb": {
+"S_t": "σ_t",
+"S_s": "τ"
+},
+"md-scr-st": {
+"S_ts": "σ_t"
+},
+"md-pin-kn-bend": {
+"S_b": "σ_b"
+},
+"md-wr-sb": {
+"S_b": "σ_b"
+},
+"md-scr-sb": {
+"S_b": "σ_b"
+},
+"md-blt-stress": {
+"S_b": "σ_t"
+},
+"md-wld-circ-bend": {
+"S_b": "σ_b",
+"d": "D"
+},
+"md-spr-leaf-se": {
+"S_e": "σ_be"
+},
+"md-spr-leaf-sg": {
+"S_g": "σ_bg"
+},
+"md-spr-leaf-pre-s": {
+"S": "σ_b"
+},
+"md-sg-lewis": {
+"S_a": "σ_b"
+},
+"md-sg-tooth-stress": {
+"S_a": "σ_b"
+},
+"md-sg-sa-barth": {
+"S_a": "σ_b",
+"S_as": "σ_bs"
+},
+"md-str-flexure": {
+"σ": "σ_b"
+},
+"md-str-bending-solid": {
+"σ": "σ_b"
+},
+"md-str-bending-rect": {
+"σ": "σ_b"
+},
+"md-str-bending-hollow": {
+"σ": "σ_b",
+"D": "D_o",
+"d": "D_i"
+},
+"md-fw-hoop-gen": {
+"S": "σ_t",
+"ρ": "γ"
+},
+"md-fw-hoop-psi": {
+"S": "σ_t",
+"ρ": "γ"
+},
+"md-fw-hoop-ci": {
+"S": "σ_t"
+},
+"md-blt-bt": {
+"S_w": "σ_d",
+"ρ": "γ"
+},
+"md-blt-fc-en": {
+"ρ": "γ"
+},
+"md-fw-rim-wt": {
+"ρ": "γ"
+},
+"md-scr-vallance": {
+"S_w": "σ_d"
+},
+"md-scr-faires-sd": {
+"S_d": "σ_d"
+},
+"md-fail-design-stress": {
+"S_d": "σ_d"
+},
+"md-fail-fs": {
+"S_all": "σ_d"
+},
+"md-fail-fs-shear": {
+"S_s,max": "τ_max"
+},
+"md-wld-ks-fat": {
+"S_d,fat": "σ_d,fat",
+"S_allow": "σ_d"
+},
+"md-fail-fat-sm": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-fat-sa": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-smax": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-smin": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-fat-r": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-fat-a": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-fat-rev": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-gerber": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-goodman": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-soderberg": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-fail-asme-ell": {
+"S_max": "σ_max",
+"S_min": "σ_min",
+"S_m": "σ_m",
+"S_a": "σ_a"
+},
+"md-pv-thin-hoop": {
+"S": "σ_t",
+"P_i": "P"
+},
+"md-pv-thin-long": {
+"S": "σ_L",
+"P_i": "P"
+},
+"md-pv-sph-stress": {
+"S": "σ_t"
+},
+"md-pv-dish-t": {
+"S": "σ_t"
+},
+"md-pv-dish-tcx": {
+"S": "σ_t"
+},
+"md-pv-lame-brittle": {
+"S_t": "σ_t",
+"P_i": "P"
+},
+"md-pv-lame-ductile": {
+"S_t": "σ_t",
+"P_i": "P"
+},
+"md-pv-birnie": {
+"S_t": "σ_t",
+"P_i": "P"
+},
+"md-pv-lame-axial": {
+"S_a'": "σ_L"
+},
+"md-pv-lame-sti": {
+"S_ti": "σ_ti"
+},
+"md-pv-lame-sto": {
+"S_to": "σ_to"
+},
+"md-msp-save": {
+"S_ave": "τ"
+},
+"md-msp-sn": {
+"S_n": "σ_n"
+},
+"md-fw-punch-f": {
+"S_u": "S_us"
+},
+"ms-flexure": {
+"S_b": "σ_b"
+},
+"ms-flex-sec": {
+"S_b": "σ_b"
+},
+"ms-hoop": {
+"S_t": "σ_t"
+},
+"ms-long": {
+"S_L": "σ_L"
+},
+"ms-sphere": {
+"S": "σ_t"
+},
+"ms-joint": {
+"S_t": "σ_t",
+"S_L": "σ_L"
+},
+"ms-bearing": {
+"σ_b": "σ_c"
+},
+"sh-rivet-b": {
+"σ_b": "σ_c"
+},
+"md-str-bearing-stress": {
+"σ_b": "σ_c",
+"F": "P"
+},
+"ms-punch": {
+"τ_u": "S_us"
+},
+"ms-fs": {
+"σ_ult": "S_u",
+"σ_allow": "σ_d"
+},
+"pp-pi-sched": {
+"S": "σ_t"
+},
+"pp-pi-tmin": {
+"S": "σ_t"
+},
+"pp-pi-tmin-gas": {
+"S": "σ_t"
+},
+"md-str-axial-def": {
+"F": "P"
+},
+"md-str-shear-def": {
+"F": "P"
+},
+"md-str-single-shear": {
+"F": "P"
+},
+"md-str-thermal-force": {
+"F": "P"
+},
+"md-str-beam-cant-c-m": {
+"F": "P"
+},
+"md-str-beam-cant-c-d": {
+"F": "P"
+},
+"md-str-beam-ss-c-m": {
+"F": "P"
+},
+"md-str-beam-ss-c-d": {
+"F": "P"
+},
+"md-str-beam-fix-c-m": {
+"F": "P"
+},
+"md-str-beam-fix-c-d": {
+"F": "P"
+},
+"md-str-col-johnson": {
+"F_c": "P_cr"
+},
+"md-str-col-euler": {
+"F_c": "P_cr"
+},
+"md-str-col-fs": {
+"F_c": "P_cr",
+"F": "P",
+"S_c": "σ_c"
+},
+"md-str-col-eq-stress": {
+"S_c": "σ_c",
+"F": "P"
+},
+"md-str-col-secant-stress": {
+"S_max": "σ_max",
+"F": "P"
+},
+"ms-bm-ss-p": {
+"y_max": "δ_max"
+},
+"ms-bm-ss-w": {
+"y_max": "δ_max"
+},
+"ms-bm-c-p": {
+"y_max": "δ_max"
+},
+"ms-bm-c-w": {
+"y_max": "δ_max"
+},
+"ms-bm-c-mid": {
+"y_max": "δ_max"
+},
+"ms-bm-c-m": {
+"y_max": "δ_max"
+},
+"ms-bm-f-p": {
+"y_max": "δ_max"
+},
+"ms-bm-f-w": {
+"y_max": "δ_max"
+},
+"md-mech-friction": {
+"μ": "f"
+},
+"md-cpl-comp-ff": {
+"μ": "f"
+},
+"md-mech-friction-angle": {
+"μ": "f",
+"θ": "φ"
+},
+"md-mech-belt-friction": {
+"T_1": "F_1",
+"T_2": "F_2",
+"μ": "f",
+"β": "θ"
+},
+"md-mech-bank-fric": {
+"μ": "f"
+},
+"md-mech-bank-freq": {
+"f_req": "f"
+},
+"sci-friction-block": {
+"F_r": "F_f"
+},
+"sh-clutch": {
+"r_m": "R_m"
+},
+"sci-darcy": {
+"h_L": "h_f"
+},
+"pp-fm-darcy": {
+"h_L": "h_f"
+},
+"sci-morse": {
+"h_L": "h_f",
+"f": "f_f"
+},
+"pp-hy-hf": {
+"f_d": "f"
+},
+"pp-pm-darcy": {
+"f_d": "f"
+},
+"pp-pm-fanning": {
+"f_d": "f"
+},
+"sci-bernoulli": {
+"H_L": "h_L"
+},
+"el-g-f": {
+"φ": "θ",
+"T_q": "T"
+},
+"st-screw": {
+"α": "λ"
+},
+"md-scr-lead-ang": {
+"α": "λ"
+},
+"md-scr-tr": {
+"α": "λ"
+},
+"md-scr-tl": {
+"α": "λ"
+},
+"md-scr-eff-gen": {
+"α": "λ"
+},
+"md-shf-tau-solid": {
+"D_s": "D"
+},
+"md-shf-comb-tau-s": {
+"D_s": "D"
+},
+"md-shf-comb-sig-s": {
+"D_s": "D"
+},
+"md-shf-shock-tau-s": {
+"D_s": "D"
+},
+"md-shf-shock-sig-s": {
+"D_s": "D"
+},
+"md-scr-set-t": {
+"D_s": "D"
+},
+"md-scr-set-hp": {
+"D_s": "D"
+},
+"sh-shaft": {
+"d": "D"
+},
+"md-cpl-comp-t": {
+"d": "D"
+},
+"md-cpl-comp-p": {
+"d": "D"
+},
+"md-cpl-comp-a": {
+"d": "D"
+},
+"md-cpl-muff-len": {
+"d": "D"
+},
+"md-cpl-muff-ts": {
+"d": "D",
+"S_s": "τ"
+},
+"md-cpl-muff-tc": {
+"S_c": "σ_c",
+"d": "D"
+},
+"md-cpl-muff-dim": {
+"D": "D_o",
+"d": "D"
+},
+"md-cpl-muff-ss": {
+"S_s": "τ",
+"D": "D_o",
+"d": "D"
+},
+"ms-torsion-h": {
+"D": "D_o",
+"d": "D_i"
+},
+"md-str-torsion-hollow": {
+"D": "D_o",
+"d": "D_i"
+},
+"md-str-polar-hollow": {
+"D": "D_o",
+"d": "D_i"
+},
+"md-str-i-hollow": {
+"D": "D_o",
+"d": "D_i"
+},
+"md-clt-up-rm": {
+"D": "D_o",
+"d": "D_i"
+},
+"dy-power-fluid": {
+"w": "γ"
+},
+"pp-th-pdepth": {
+"w": "γ"
+},
+"pp-hy-react": {
+"w": "γ"
+},
+"pp-fm-visc-dyn": {
+"μ_d": "μ"
+},
+"pp-ht-pr": {
+"μ_d": "μ"
+},
+"pp-ht-gr": {
+"μ_d": "μ"
+},
+"pp-fm-visc-kin": {
+"μ_d": "μ",
+"μ_k": "ν"
+},
+"pp-fm-reynolds": {
+"μ_d": "μ",
+"μ_k": "ν"
+},
+"pp-ht-re": {
+"μ_d": "μ",
+"μ_k": "ν"
+},
+"fl-bulk": {
+"E_B": "K"
+},
+"fl-hammer": {
+"E_B": "K"
+},
+"fl-floating": {
+"B_F": "F_b"
+},
+"fl-submerged": {
+"B_F": "F_b"
+},
+"pp-fm-drag": {
+"F_d": "F_D",
+"C_d": "C_D"
+},
+"sci-thermal-lin": {
+"k_L": "α_T"
+},
+"sci-thermal-vol": {
+"k_V": "β",
+"k_L": "α_T"
+},
+"ht-area-exp": {
+"k": "α_T"
+},
+"ht-th-stress": {
+"k": "α_T"
+},
+"ms-thermal": {
+"k": "α_T"
+},
+"st-ma": {
+"η": "e"
+},
+"pp-th-eta-exp": {
+"η_exp": "e_exp"
+},
+"pp-th-eta-comp": {
+"η_comp": "e_comp"
+},
+"pp-so-pv-eff": {
+"η_pv": "e_pv"
+},
+"pp-wi-pout": {
+"η_m": "e_m",
+"η_g": "e_gen"
+},
+"pp-rf-ppt": {
+"η_R": "e_R"
+},
+"pp-rf-cop": {
+"η_R": "e_R"
+},
+"md-mech-cf": {
+"CF": "F_c"
+},
+"md-mech-cf-v": {
+"CF": "F_c"
+},
+"md-mech-rect-cv": {
+"s": "S"
+},
+"md-mech-rect-v": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-rect-v2": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-rect-s": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-vert-v": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-vert-v2": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-vert-s": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-vert-hmax": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-vert-time": {
+"v_1": "v_o",
+"v_2": "v_f",
+"s": "S",
+"s_max": "S_max"
+},
+"md-mech-rot-w": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-mech-rot-w2": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-mech-rot-th": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-clt-energy": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-fw-work-ke": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-fw-alpha-t": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-fw-alpha-th": {
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"md-mech-impulse": {
+"v_1": "v_o",
+"v_2": "v_f"
+},
+"md-brk-ek-trans": {
+"v_1": "v_o",
+"v_2": "v_f"
+},
+"md-brk-ek-rot": {
+"I": "I_m",
+"ω_1": "ω_o",
+"ω_2": "ω_f"
+},
+"sci-ke-rot": {
+"I": "I_m"
+},
+"sh-flywheel": {
+"I": "I_m"
+},
+"dy-roll": {
+"I̅": "I_m",
+"I": "I_m"
+},
+"md-mech-parallel-axis": {
+"I_g": "I̅"
+},
+"md-clt-up-f": {
+"p": "P"
+},
+"md-spl-pressure": {
+"p": "P"
+},
+"md-spl-torque-p": {
+"p": "P"
+},
+"md-clt-cent-p": {
+"p": "P"
+},
+"md-brk-shoe-p": {
+"p": "P"
+},
+"md-brk-hg-rate": {
+"P_N": "P_n"
+},
+"md-brk-blk-ccw": {
+"P": "N"
+},
+"md-brk-blk-cw": {
+"P": "N"
+},
+"md-brk-blk-f": {
+"P": "N"
+},
+"md-brk-dbl-f": {
+"P_L": "N_L"
+},
+"md-brk-blk-pmax-p": {
+"P": "N",
+"p_max": "P_max",
+"w": "b"
+},
+"md-brk-blk-pmax-t": {
+"p_max": "P_max",
+"w": "b"
+},
+"md-brk-shoe-t": {
+"w": "b"
+},
+"md-brk-shoe-mf": {
+"w": "b"
+},
+"md-brk-shoe-mn": {
+"w": "b"
+},
+"md-key-same-w": {
+"w": "b"
+},
+"pp-cm-pind": {
+"PMEP": "P_mi"
+},
+"el-spr-y": {
+"y": "δ"
+},
+"el-spr-u": {
+"y": "δ"
+},
+"el-spr-l": {
+"L_s": "SL",
+"L": "FL"
+},
+"el-g-pc": {
+"p_c": "P_c"
+},
+"md-tm-cam-phi-rad": {
+"y_b": "r_b"
+},
+"md-msp-turn-q": {
+"Q": "MRR"
+},
+"md-msp-turn-ps": {
+"Q": "MRR"
+},
+"md-msp-ortho-pq": {
+"Q": "MRR"
+},
+"md-msp-mill-p": {
+"S_E": "P_s"
+},
+"md-msp-mill-mrr": {
+"w": "b"
+},
+"md-msp-time": {
+"T": "T_m"
+},
+"pp-gc-vd": {
+"V_d": "V_D"
+},
+"pp-gc-vc": {
+"V_d": "V_D"
+},
+"pp-gc-rk": {
+"V_d": "V_D"
+},
+"pp-gc-mep": {
+"V_d": "V_D"
+},
+"pp-pm-recip-vd": {
+"V_d": "V_D"
+},
+"pp-pm-recip-vd2": {
+"V_d": "V_D"
+},
+"pp-pm-recip-q": {
+"V_d": "V_D"
+},
+"pp-pm-slip0": {
+"V_d": "V_D"
+},
+"pp-pm-slip": {
+"V_d": "V_D"
+},
+"pp-pm-ev": {
+"V_d": "V_D"
+},
+"pp-st-eng-p": {
+"P_bp": "P_b"
+},
+"pp-st-eng-fp": {
+"P_bp": "P_b"
+},
+"pp-st-eng-et": {
+"P_bp": "P_b"
+},
+"pp-pm-ep": {
+"P_brake": "P_b"
+},
+"pp-pm-em": {
+"P_brake": "P_b"
+},
+"pp-pm-fp": {
+"P_brake": "P_b"
+},
+"pp-fn-em": {
+"P_brake": "P_b"
+},
+"pp-ac-ql": {
+"h_v": "h_fg"
+},
+"pp-dr-eff-l": {
+"L_v": "h_fg"
+},
+"pp-fc-hhv-lhv": {
+"HHV": "Q_h",
+"LHV": "Q_L"
+},
+"pp-th-ideal-gas": {
+"R̅": "R_u"
+},
+"pp-th-r-mw": {
+"R̅": "R_u"
+},
+"pp-th-rmix": {
+"R̅": "R_u"
+},
+"pp-pm-well": {
+"TDH": "H"
+},
+"pp-el-paths": {
+"P": "P_o"
+},
+"pp-el-brushes": {
+"P": "P_o"
+},
+"pp-el-wavep": {
+"P": "P_o"
+},
+"pp-el-emf": {
+"P": "P_o"
+},
+"pp-el-series": {
+"R_t": "R_T",
+"I_t": "I_T",
+"E_t": "E_T"
+},
+"pp-el-parallel": {
+"R_t": "R_T",
+"I_t": "I_T",
+"E_t": "E_T"
+},
+"pp-el-par": {
+"I_t": "I_T",
+"P_t": "P_T"
+},
+"pp-el-ptot": {
+"P_t": "P_T"
+},
+"md-pv-dish-p": {
+"S": "σ_t"
+},
+"md-pv-dish-pcx": {
+"S": "σ_t"
+},
+"md-str-col-secant-def": {
+"F": "P"
+},
+"pp-pm-eo": {
+"P_brake": "P_b"
+}
+}

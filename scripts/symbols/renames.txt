@@ -1,0 +1,173 @@
+# One quantity, one symbol. Format:  formula ids : old>new, old>new        (applied everywhere by rename.py; drawings pass through it on every rebuild)
+# House style: S = what the material can take (Sy, Su, Se...). σ = normal stress, τ = shear stress (acting or allowed).
+
+# --- Stress, machine design
+md-str-kt : S_max>σ_max, S_ave>σ_ave
+md-str-bolt-shear md-key-shear md-key-allow-ss md-cpl-flg-ss md-cpl-bpin-ss md-cpl-bpin-smax md-pin-kn-shear1 md-pin-kn-shear md-scr-ss-tors md-scr-ss-strip md-riv-shear-1 md-riv-shear-ns md-wld-par md-wld-unsym-ss md-wld-long-tors md-wld-circ-tors md-spr-stress-rnd md-spr-stress-sq md-spr-stress-rec : S_s>τ
+md-cpl-bpin-ssmax : S_s,max>τ_max, S_s>τ
+md-pin-kn-tear-eye : S_s1>τ
+md-pin-kn-tear-fork : S_s2>τ
+md-pin-taper-t md-pin-taper-hp md-pin-taper-s : S>τ
+md-key-shaft-75 : S_s,shaft>τ_shaft, S_s,key>τ_key
+md-spl-shear : S_s>τ, w>b
+md-spl-crush : S_c>σ_c, F_c>F
+md-shf-vert-shear : S_v>τ
+md-shf-vmax : S_v,max>τ_max
+md-shf-tors-axial : σ_t,max>σ_max, S_a>σ, S_s>τ
+md-shf-sig-hollow : σ_f>σ_b
+md-shf-sig-solid : σ_f>σ_b, D_s>D
+md-key-crush md-key-allow-sc md-cpl-flg-sc md-pin-kn-eye-c md-scr-sc md-riv-crush : S_c>σ_c
+md-pin-kn-fork-c : S_c1>σ_c
+md-pin-kn-rod md-cpl-comp-fb md-brk-band-st md-brk-band-thick md-scr-impact md-scr-packed md-riv-tear-p md-riv-tear-w md-riv-solid md-wld-trans md-wld-butt-1 md-wld-butt-2 md-pv-barlow : S_t>σ_t
+md-pin-kn-eye-t : S_t1>σ_t
+md-pin-kn-fork-t : S_t2>σ_t
+md-wld-comb : S_t>σ_t, S_s>τ
+md-scr-st : S_ts>σ_t
+md-pin-kn-bend md-wr-sb md-scr-sb : S_b>σ_b
+md-blt-stress : S_b>σ_t
+md-wld-circ-bend : S_b>σ_b, d>D
+md-spr-leaf-se : S_e>σ_be
+md-spr-leaf-sg : S_g>σ_bg
+md-spr-leaf-pre-s : S>σ_b
+md-sg-lewis md-sg-tooth-stress : S_a>σ_b
+md-sg-sa-barth : S_a>σ_b, S_as>σ_bs
+md-str-flexure md-str-bending-solid md-str-bending-rect : σ>σ_b
+md-str-bending-hollow : σ>σ_b, D>D_o, d>D_i
+md-fw-hoop-gen md-fw-hoop-psi : S>σ_t, ρ>γ
+md-fw-hoop-ci : S>σ_t
+md-blt-bt : S_w>σ_d, ρ>γ
+md-blt-fc-en md-fw-rim-wt : ρ>γ
+md-scr-vallance : S_w>σ_d
+md-scr-faires-sd md-fail-design-stress : S_d>σ_d
+md-fail-fs : S_all>σ_d
+md-fail-fs-shear : S_s,max>τ_max
+md-wld-ks-fat : S_d,fat>σ_d,fat, S_allow>σ_d
+md-fail-fat-sm md-fail-fat-sa md-fail-smax md-fail-smin md-fail-fat-r md-fail-fat-a md-fail-fat-rev md-fail-gerber md-fail-goodman md-fail-soderberg md-fail-asme-ell : S_max>σ_max, S_min>σ_min, S_m>σ_m, S_a>σ_a
+md-pv-thin-hoop : S>σ_t, P_i>P
+md-pv-thin-long : S>σ_L, P_i>P
+md-pv-sph-stress : S>σ_t
+md-pv-dish-t md-pv-dish-tcx md-pv-dish-p md-pv-dish-pcx : S>σ_t
+md-pv-lame-brittle md-pv-lame-ductile md-pv-birnie : S_t>σ_t, P_i>P
+md-pv-lame-axial : S_a'>σ_L
+md-pv-lame-sti : S_ti>σ_ti
+md-pv-lame-sto : S_to>σ_to
+md-msp-save : S_ave>τ
+md-msp-sn : S_n>σ_n
+md-fw-punch-f : S_u>S_us
+
+# --- Stress, math and power plant
+ms-flexure ms-flex-sec : S_b>σ_b
+ms-hoop : S_t>σ_t
+ms-long : S_L>σ_L
+ms-sphere : S>σ_t
+ms-joint : S_t>σ_t, S_L>σ_L
+ms-bearing sh-rivet-b : σ_b>σ_c
+md-str-bearing-stress : σ_b>σ_c, F>P
+ms-punch : τ_u>S_us
+ms-fs : σ_ult>S_u, σ_allow>σ_d
+pp-pi-sched pp-pi-tmin pp-pi-tmin-gas : S>σ_t
+
+# --- Loads on bars, beams and columns
+md-str-axial-def md-str-shear-def md-str-single-shear md-str-thermal-force md-str-col-secant-def md-str-beam-cant-c-m md-str-beam-cant-c-d md-str-beam-ss-c-m md-str-beam-ss-c-d md-str-beam-fix-c-m md-str-beam-fix-c-d : F>P
+md-str-col-johnson md-str-col-euler : F_c>P_cr
+md-str-col-fs : F_c>P_cr, F>P, S_c>σ_c
+md-str-col-eq-stress : S_c>σ_c, F>P
+md-str-col-secant-stress : S_max>σ_max, F>P
+ms-bm-ss-p ms-bm-ss-w ms-bm-c-p ms-bm-c-w ms-bm-c-mid ms-bm-c-m ms-bm-f-p ms-bm-f-w : y_max>δ_max
+
+# --- Friction
+md-mech-friction md-cpl-comp-ff : μ>f
+md-mech-friction-angle : μ>f, θ>φ
+md-mech-belt-friction : T_1>F_1, T_2>F_2, μ>f, β>θ
+md-mech-bank-fric : μ>f
+md-mech-bank-freq : f_req>f
+sci-friction-block : F_r>F_f
+sh-clutch : r_m>R_m
+sci-darcy pp-fm-darcy : h_L>h_f
+sci-morse : h_L>h_f, f>f_f
+pp-hy-hf pp-pm-darcy pp-pm-fanning : f_d>f
+sci-bernoulli : H_L>h_L
+
+# --- Angles
+el-g-f : φ>θ, T_q>T
+st-screw md-scr-lead-ang md-scr-tr md-scr-tl md-scr-eff-gen : α>λ
+
+# --- Shaft and tube diameters
+md-shf-tau-solid md-shf-comb-tau-s md-shf-comb-sig-s md-shf-shock-tau-s md-shf-shock-sig-s md-scr-set-t md-scr-set-hp : D_s>D
+sh-shaft md-cpl-comp-t md-cpl-comp-p md-cpl-comp-a md-cpl-muff-len : d>D
+md-cpl-muff-ts : d>D, S_s>τ
+md-cpl-muff-tc : S_c>σ_c, d>D
+md-cpl-muff-dim : D>D_o, d>D
+md-cpl-muff-ss : S_s>τ, D>D_o, d>D
+md-wld-circ-tors : d>D
+ms-torsion-h md-str-torsion-hollow md-str-polar-hollow md-str-i-hollow md-clt-up-rm : D>D_o, d>D_i
+
+# --- Specific weight, viscosity, bulk modulus
+dy-power-fluid pp-th-pdepth pp-hy-react : w>γ
+pp-fm-visc-dyn pp-ht-pr pp-ht-gr : μ_d>μ
+pp-fm-visc-kin pp-fm-reynolds pp-ht-re : μ_d>μ, μ_k>ν
+fl-bulk fl-hammer : E_B>K
+fl-floating fl-submerged : B_F>F_b
+pp-fm-drag : F_d>F_D, C_d>C_D
+
+# --- Expansion by heat
+sci-thermal-lin : k_L>α_T
+sci-thermal-vol : k_V>β, k_L>α_T
+ht-area-exp ht-th-stress ms-thermal : k>α_T
+
+# --- Efficiency
+st-ma : η>e
+pp-th-eta-exp : η_exp>e_exp
+pp-th-eta-comp : η_comp>e_comp
+pp-so-pv-eff : η_pv>e_pv
+pp-wi-pout : η_m>e_m, η_g>e_gen
+pp-rf-ppt pp-rf-cop : η_R>e_R
+
+# --- Motion
+md-mech-cf md-mech-cf-v : CF>F_c
+md-mech-rect-cv : s>S
+md-mech-rect-v md-mech-rect-v2 md-mech-rect-s md-mech-vert-v md-mech-vert-v2 md-mech-vert-s md-mech-vert-hmax md-mech-vert-time : v_1>v_o, v_2>v_f, s>S, s_max>S_max
+md-mech-rot-w md-mech-rot-w2 md-mech-rot-th md-clt-energy md-fw-work-ke md-fw-alpha-t md-fw-alpha-th : ω_1>ω_o, ω_2>ω_f
+md-mech-impulse md-brk-ek-trans : v_1>v_o, v_2>v_f
+md-brk-ek-rot : I>I_m, ω_1>ω_o, ω_2>ω_f
+sci-ke-rot sh-flywheel : I>I_m
+dy-roll : I̅>I_m, I>I_m
+md-mech-parallel-axis : I_g>I̅
+
+# --- Pressure
+md-clt-up-f md-spl-pressure md-spl-torque-p md-clt-cent-p md-brk-shoe-p : p>P
+md-brk-hg-rate : P_N>P_n
+md-brk-blk-ccw md-brk-blk-cw md-brk-blk-f : P>N
+md-brk-dbl-f : P_L>N_L
+md-brk-blk-pmax-p : P>N, p_max>P_max, w>b
+md-brk-blk-pmax-t : p_max>P_max, w>b
+md-brk-shoe-t md-brk-shoe-mf md-brk-shoe-mn md-key-same-w : w>b
+pp-cm-pind : PMEP>P_mi
+
+# --- Springs, gears, cams, machining
+el-spr-y el-spr-u : y>δ
+el-spr-l : L_s>SL, L>FL
+el-g-pc : p_c>P_c
+md-tm-cam-phi-rad : y_b>r_b
+md-msp-turn-q md-msp-turn-ps md-msp-ortho-pq : Q>MRR
+md-msp-mill-p : S_E>P_s
+md-msp-mill-mrr : w>b
+md-msp-time : T>T_m
+
+# --- Power plant
+pp-gc-vd pp-gc-vc pp-gc-rk pp-gc-mep pp-pm-recip-vd pp-pm-recip-vd2 pp-pm-recip-q pp-pm-slip0 pp-pm-slip pp-pm-ev : V_d>V_D
+pp-st-eng-p pp-st-eng-fp pp-st-eng-et : P_bp>P_b
+pp-pm-ep pp-pm-em pp-pm-fp pp-fn-em : P_brake>P_b
+pp-ac-ql : h_v>h_fg
+pp-dr-eff-l : L_v>h_fg
+pp-fc-hhv-lhv : HHV>Q_h, LHV>Q_L
+pp-th-ideal-gas pp-th-r-mw pp-th-rmix : R̅>R_u
+pp-pm-well : TDH>H
+pp-el-paths pp-el-brushes pp-el-wavep pp-el-emf : P>P_o
+pp-el-series pp-el-parallel : R_t>R_T, I_t>I_T, E_t>E_T
+pp-el-par : I_t>I_T, P_t>P_T
+pp-el-ptot : P_t>P_T
+
+pp-pm-eo : P_brake>P_b
+
+# --- Everywhere: ε is always drawn the same way (the rename is done by rename.py for all formulas)

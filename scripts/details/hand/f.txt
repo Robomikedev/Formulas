@@ -8,3 +8,7 @@ md-wg-ws-wt | W_s=1 kN on the worm | F_s=W_s=1 | 1 kN on the gear
 md-scr-lead | p=2.5 mm, double thread | \text{single: }L=2.5 ;; \text{double: }L=2(2.5) | 5 mm per turn
 md-scr-sq-prop | p=6 mm square thread | h=b=\frac{6}{2} | 3 mm
 pp-dp-morse | 4 cylinders: 100 kW; three at a time: 70, 71, 69, 70 kW | P_{ind}=4(100)-(70+71+69+70)=120 ;; e_m=\frac{100}{120} | 120 kW indicated, 83.3%
+fl-visc | oil μ=0.02 Pa·s, v=3 m/s across y=0.05 mm, ρ=850 kg/m³ | \tau=0.02\left(\frac{3}{0.00005}\right)=1200 ;; \nu=\frac{0.02}{850} | 1.2 kPa, 23.5 mm²/s
+ms-relations | simple beam: w=10 kN/m, L=4 m | V=\frac{wL}{2}=\frac{10(4)}{2}=20 ;; M=\frac{wL^2}{8}=\frac{10(4)^2}{8}=20 | V falls 10 kN each meter; M peaks at 20 kN·m where V=0
+md-brg-newton-visc | oil μ=0.02 Pa·s, v=3 m/s across y=0.05 mm | \tau=0.02\left(\frac{3}{0.00005}\right)=1200 | 1.2 kPa
+pp-th-rmix | air, MW_m=29 | R_m=\frac{8.314}{29} | 0.287 kJ/kg·K

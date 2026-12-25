@@ -924,8 +924,11 @@ function getFilteredHomeFormulas() {
     return homeMode === 'drill' ? list.filter(f => !f.calc) : list; // calculator slides have no drills
   }
   const pool = homeMode === 'drill' ? getAllFormulas() : [...getAllFormulas(), ...window.FormulaRegistry.getCalcSlides()];
-  return pool.filter(item => window.OverviewModal ? window.OverviewModal.slideMatchesQuery(item, q) : true);
+  const found = window.FormulaSearch ? window.FormulaSearch.run(pool, q) : [];
+  homeSearchTabs = new Map(found.map(r => [r.item.id, r.tab]));
+  return found.map(r => r.item);
 }
+let homeSearchTabs = new Map(); // the tab of a calculator slide that fits the search
 
 function renderHomeFormulaSearch(matches) {
   if (!homeFormulaSearchWrap || !homeFormulaSearchList) return;
@@ -948,7 +951,7 @@ function renderHomeFormulaSearch(matches) {
     homeFormulaSearchList.innerHTML = `
       <div class="nb-well p-6 text-center space-y-1">
         <p class="text-xs sm:text-sm font-bold">No matching formulas</p>
-        <p class="text-xs nb-muted">Try a different title, topic, or variable name.</p>
+        <p class="text-xs nb-muted">Try fewer words, or a symbol like Sy.</p>
       </div>
     `;
     return;
@@ -961,8 +964,11 @@ function renderHomeFormulaSearch(matches) {
     return `
       <button type="button" data-open-formula="${item.id}" class="prob-list-row">
         <div class="min-w-0 flex-1 flex items-center justify-between gap-2.5">
-          <span class="text-xs sm:text-sm font-bold truncate">${item.title}</span>
-          <span class="prob-mode-pill shrink-0">${topicLbl}</span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs sm:text-sm font-bold truncate">${item.title}</span>
+            ${item.calc ? `<span class="block text-[11px] nb-muted truncate">${item.when}</span>` : ''}
+          </span>
+          <span class="prob-mode-pill shrink-0">${item.calc ? 'Calculator' : topicLbl}</span>
         </div>
       </button>
     `;
@@ -971,7 +977,10 @@ function renderHomeFormulaSearch(matches) {
   homeFormulaSearchList.querySelectorAll('[data-open-formula]').forEach(btn => {
     btn.addEventListener('click', () => {
       studyMode = (homeMode === 'recall');
-      jumpToSlideById(btn.dataset.openFormula);
+      const id = btn.dataset.openFormula;
+      const tab = homeSearchTabs.get(id) || 0;
+      jumpToSlideById(id);
+      if (tab && window.CalcView) window.CalcView.openTab(id, tab);
     });
   });
 }

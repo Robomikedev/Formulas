@@ -626,7 +626,7 @@
     "category": "2d",
     "measure": "angle",
     "title": "Cam Pressure Angle (Radial Follower)",
-    "latex": "\\tan\\phi = \\frac{v}{\\omega(y_b + R)}",
+    "latex": "\\tan\\phi = \\frac{v}{\\omega(r_b + R)}",
     "fallbackHtml": "<span class=\"math-var\">Cam Pressure Angle (Radial Follower)</span>",
     "legend": [
       [
@@ -642,7 +642,7 @@
         "cam angular speed (rad/s)"
       ],
       [
-        "y<sub>b</sub>",
+        "r<sub>b</sub>",
         "base circle radius (x = 0)"
       ],
       [
@@ -1072,11 +1072,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Distortion Energy Shear Yield Strength",
-    "latex": "S_{sy} = 0.577\\,S_{yt}",
+    "latex": "S_{ys} = 0.577\\,S_{yt}",
     "fallbackHtml": "<span class=\"math-var\">Distortion Energy Shear Yield Strength</span>",
     "legend": [
       [
-        "S<sub>sy</sub>",
+        "S<sub>ys</sub>",
         "shear yield strength"
       ],
       [
@@ -1354,11 +1354,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Design (Allowable) Stress",
-    "latex": "S_d = \\frac{S_y}{FS} \\quad\\text{or}\\quad S_d = \\frac{S_u}{FS}",
+    "latex": "\\sigma_d = \\frac{S_y}{FS} \\quad\\text{or}\\quad \\sigma_d = \\frac{S_u}{FS}",
     "fallbackHtml": "<span class=\"math-var\">Design (Allowable) Stress</span>",
     "legend": [
       [
-        "S<sub>d</sub>",
+        "σ<sub>d</sub>",
         "design (allowable) stress"
       ],
       [
@@ -1384,7 +1384,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Factor of Safety (Normal Stress)",
-    "latex": "FS = \\frac{S_y}{S_{\\text{all}}} \\quad\\text{or}\\quad FS = \\frac{S_u}{S_{\\text{all}}}",
+    "latex": "FS = \\frac{S_y}{\\sigma_d} \\quad\\text{or}\\quad FS = \\frac{S_u}{\\sigma_d}",
     "fallbackHtml": "<span class=\"math-var\">Factor of Safety (Normal Stress)</span>",
     "legend": [
       [
@@ -1396,7 +1396,7 @@
         "yield or ultimate material strength"
       ],
       [
-        "S<sub>all</sub>",
+        "σ<sub>d</sub>",
         "actual / allowable working stress"
       ]
     ]
@@ -1432,7 +1432,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Factor of Safety (Shear / Tresca Basis)",
-    "latex": "FS = \\frac{S_{ys}}{S_{s,\\max}},\\quad S_{ys} = \\frac{S_{yt}}{2}",
+    "latex": "FS = \\frac{S_{ys}}{\\tau_{\\max}},\\quad S_{ys} = \\frac{S_{yt}}{2}",
     "fallbackHtml": "<span class=\"math-var\">Factor of Safety (Shear / Tresca Basis)</span>",
     "legend": [
       [
@@ -1444,7 +1444,7 @@
         "shear yield strength (Syt/2 under Tresca)"
       ],
       [
-        "S<sub>s,max</sub>",
+        "τ<sub>max</sub>",
         "maximum induced shear stress"
       ]
     ]
@@ -1484,7 +1484,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Principal Total Strain Energy (Haigh)",
-    "latex": "U_p = \\frac{1}{2}(\\sigma_1\\epsilon_1 + \\sigma_2\\epsilon_2 + \\sigma_3\\epsilon_3)",
+    "latex": "U_p = \\frac{1}{2}(\\sigma_1\\varepsilon_1 + \\sigma_2\\varepsilon_2 + \\sigma_3\\varepsilon_3)",
     "fallbackHtml": "<span class=\"math-var\">Principal Total Strain Energy (Haigh)</span>",
     "legend": [
       [
@@ -1510,7 +1510,7 @@
     "category": "2d",
     "measure": "length",
     "title": "3D Principal Strain (Generalized Hooke)",
-    "latex": "\\epsilon_1 = \\frac{\\sigma_1}{E} - \\frac{\\nu}{E}(\\sigma_2 + \\sigma_3)",
+    "latex": "\\varepsilon_1 = \\frac{\\sigma_1}{E} - \\frac{\\nu}{E}(\\sigma_2 + \\sigma_3)",
     "fallbackHtml": "<span class=\"math-var\">3D Principal Strain (Generalized Hooke)</span>",
     "legend": [
       [
@@ -1540,7 +1540,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Saint-Venant Max Principal Strain Limit",
-    "latex": "\\epsilon = \\frac{S_{yt}}{E}",
+    "latex": "\\varepsilon = \\frac{S_{yt}}{E}",
     "fallbackHtml": "<span class=\"math-var\">Saint-Venant Max Principal Strain Limit</span>",
     "legend": [
       [
@@ -1566,11 +1566,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Fatigue Design (Completely Reversed)",
-    "latex": "S_a = \\frac{S_e}{FS}",
+    "latex": "\\sigma_a = \\frac{S_e}{FS}",
     "fallbackHtml": "<span class=\"math-var\">Fatigue Design (Completely Reversed)</span>",
     "legend": [
       [
-        "S<sub>a</sub>",
+        "σ<sub>a</sub>",
         "allowable alternating stress"
       ],
       [
@@ -1592,15 +1592,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Fluctuating Mean Stress",
-    "latex": "S_m = \\frac{S_{\\max} + S_{\\min}}{2}",
+    "latex": "\\sigma_m = \\frac{\\sigma_{\\max} + \\sigma_{\\min}}{2}",
     "fallbackHtml": "<span class=\"math-var\">Fluctuating Mean Stress</span>",
     "legend": [
       [
-        "S<sub>m</sub>",
+        "σ<sub>m</sub>",
         "mean (steady) stress component"
       ],
       [
-        "S<sub>max</sub>, S<sub>min</sub>",
+        "σ<sub>max</sub>, σ<sub>min</sub>",
         "maximum and minimum cyclic stresses"
       ]
     ]
@@ -1614,15 +1614,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Fluctuating Alternating Stress",
-    "latex": "S_a = \\frac{S_{\\max} - S_{\\min}}{2}",
+    "latex": "\\sigma_a = \\frac{\\sigma_{\\max} - \\sigma_{\\min}}{2}",
     "fallbackHtml": "<span class=\"math-var\">Fluctuating Alternating Stress</span>",
     "legend": [
       [
-        "S<sub>a</sub>",
+        "σ<sub>a</sub>",
         "alternating (amplitude) stress"
       ],
       [
-        "S<sub>max</sub>, S<sub>min</sub>",
+        "σ<sub>max</sub>, σ<sub>min</sub>",
         "maximum and minimum cyclic stresses"
       ]
     ]
@@ -1636,7 +1636,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Fatigue Stress Ratio (R)",
-    "latex": "R = \\frac{S_{\\min}}{S_{\\max}}",
+    "latex": "R = \\frac{\\sigma_{\\min}}{\\sigma_{\\max}}",
     "fallbackHtml": "<span class=\"math-var\">Fatigue Stress Ratio (R)</span>",
     "legend": [
       [
@@ -1644,7 +1644,7 @@
         "stress ratio"
       ],
       [
-        "S<sub>min</sub>, S<sub>max</sub>",
+        "σ<sub>min</sub>, σ<sub>max</sub>",
         "minimum and maximum cyclic stress"
       ]
     ]
@@ -1658,7 +1658,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Fatigue Amplitude Ratio (A)",
-    "latex": "A = \\frac{S_a}{S_m}",
+    "latex": "A = \\frac{\\sigma_a}{\\sigma_m}",
     "fallbackHtml": "<span class=\"math-var\">Fatigue Amplitude Ratio (A)</span>",
     "legend": [
       [
@@ -1666,11 +1666,11 @@
         "amplitude ratio"
       ],
       [
-        "S<sub>a</sub>",
+        "σ<sub>a</sub>",
         "alternating stress"
       ],
       [
-        "S<sub>m</sub>",
+        "σ<sub>m</sub>",
         "mean stress"
       ]
     ]
@@ -1684,7 +1684,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Gerber Parabolic Fatigue Criterion",
-    "latex": "\\frac{1}{FS} = FS\\left(\\frac{S_m}{S_u}\\right)^2 + K_f\\frac{S_a}{S_e}",
+    "latex": "\\frac{1}{FS} = FS\\left(\\frac{\\sigma_m}{S_u}\\right)^2 + K_f\\frac{\\sigma_a}{S_e}",
     "fallbackHtml": "<span class=\"math-var\">Gerber Parabolic Fatigue Criterion</span>",
     "legend": [
       [
@@ -1692,7 +1692,7 @@
         "factor of safety"
       ],
       [
-        "S<sub>m</sub>, S<sub>a</sub>",
+        "σ<sub>m</sub>, σ<sub>a</sub>",
         "mean and alternating stress"
       ],
       [
@@ -1714,7 +1714,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Modified Goodman Fatigue Criterion",
-    "latex": "\\frac{1}{FS} = \\frac{S_m}{S_u} + K_f\\frac{S_a}{S_e}",
+    "latex": "\\frac{1}{FS} = \\frac{\\sigma_m}{S_u} + K_f\\frac{\\sigma_a}{S_e}",
     "fallbackHtml": "<span class=\"math-var\">Modified Goodman Fatigue Criterion</span>",
     "legend": [
       [
@@ -1722,7 +1722,7 @@
         "factor of safety"
       ],
       [
-        "S<sub>m</sub>, S<sub>a</sub>",
+        "σ<sub>m</sub>, σ<sub>a</sub>",
         "mean and alternating stress"
       ],
       [
@@ -1744,7 +1744,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Soderberg Fatigue Criterion",
-    "latex": "\\frac{1}{FS} = \\frac{S_m}{S_y} + K_f\\frac{S_a}{S_e}",
+    "latex": "\\frac{1}{FS} = \\frac{\\sigma_m}{S_y} + K_f\\frac{\\sigma_a}{S_e}",
     "fallbackHtml": "<span class=\"math-var\">Soderberg Fatigue Criterion</span>",
     "legend": [
       [
@@ -1752,7 +1752,7 @@
         "factor of safety"
       ],
       [
-        "S<sub>m</sub>, S<sub>a</sub>",
+        "σ<sub>m</sub>, σ<sub>a</sub>",
         "mean and alternating stress"
       ],
       [
@@ -1774,7 +1774,7 @@
     "category": "2d",
     "measure": "area",
     "title": "ASME Elliptic Fatigue Criterion",
-    "latex": "\\frac{1}{FS^2} = \\left(\\frac{S_m}{S_y}\\right)^2 + \\left(\\frac{K_f S_a}{S_e}\\right)^2",
+    "latex": "\\frac{1}{FS^2} = \\left(\\frac{\\sigma_m}{S_y}\\right)^2 + \\left(\\frac{K_f \\sigma_a}{S_e}\\right)^2",
     "fallbackHtml": "<span class=\"math-var\">ASME Elliptic Fatigue Criterion</span>",
     "legend": [
       [
@@ -1782,7 +1782,7 @@
         "factor of safety"
       ],
       [
-        "S<sub>m</sub>, S<sub>a</sub>",
+        "σ<sub>m</sub>, σ<sub>a</sub>",
         "mean and alternating stress"
       ],
       [
@@ -1804,19 +1804,19 @@
     "category": "2d",
     "measure": "area",
     "title": "Maximum Fluctuating Stress",
-    "latex": "S_{\\max} = S_m + S_a",
+    "latex": "\\sigma_{\\max} = \\sigma_m + \\sigma_a",
     "fallbackHtml": "<span class=\"math-var\">Maximum Fluctuating Stress</span>",
     "legend": [
       [
-        "S<sub>max</sub>",
+        "σ<sub>max</sub>",
         "maximum cyclic stress"
       ],
       [
-        "S<sub>m</sub>",
+        "σ<sub>m</sub>",
         "mean stress"
       ],
       [
-        "S<sub>a</sub>",
+        "σ<sub>a</sub>",
         "alternating stress"
       ]
     ]
@@ -1830,19 +1830,19 @@
     "category": "2d",
     "measure": "area",
     "title": "Minimum Fluctuating Stress",
-    "latex": "S_{\\min} = S_m - S_a",
+    "latex": "\\sigma_{\\min} = \\sigma_m - \\sigma_a",
     "fallbackHtml": "<span class=\"math-var\">Minimum Fluctuating Stress</span>",
     "legend": [
       [
-        "S<sub>min</sub>",
+        "σ<sub>min</sub>",
         "minimum cyclic stress"
       ],
       [
-        "S<sub>m</sub>",
+        "σ<sub>m</sub>",
         "mean stress"
       ],
       [
-        "S<sub>a</sub>",
+        "σ<sub>a</sub>",
         "alternating stress"
       ]
     ]
@@ -1856,7 +1856,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Solid Shaft Torsional Shear Stress",
-    "latex": "\\tau = \\frac{Tc}{J} = \\frac{16T}{\\pi D_s^3}",
+    "latex": "\\tau = \\frac{Tc}{J} = \\frac{16T}{\\pi D^3}",
     "fallbackHtml": "<span class=\"math-var\">Solid Shaft Torsional Shear Stress</span>",
     "legend": [
       [
@@ -1868,7 +1868,7 @@
         "transmitted torque"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ]
     ]
@@ -1934,11 +1934,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Solid Shaft Bending Stress",
-    "latex": "\\sigma_f = \\frac{32M}{\\pi D_s^3}",
+    "latex": "\\sigma_b = \\frac{32M}{\\pi D^3}",
     "fallbackHtml": "<span class=\"math-var\">Solid Shaft Bending Stress</span>",
     "legend": [
       [
-        "σ<sub>f</sub>",
+        "σ<sub>b</sub>",
         "maximum flexural (bending) stress"
       ],
       [
@@ -1946,7 +1946,7 @@
         "bending moment"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ]
     ]
@@ -1960,11 +1960,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Hollow Shaft Bending Stress",
-    "latex": "\\sigma_f = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
+    "latex": "\\sigma_b = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
     "fallbackHtml": "<span class=\"math-var\">Hollow Shaft Bending Stress</span>",
     "legend": [
       [
-        "σ<sub>f</sub>",
+        "σ<sub>b</sub>",
         "maximum outer-fiber bending stress"
       ],
       [
@@ -2064,7 +2064,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Solid Shaft Combined Max Shear Stress",
-    "latex": "\\tau_{\\max} = \\frac{16 T_e}{\\pi D_s^3}",
+    "latex": "\\tau_{\\max} = \\frac{16 T_e}{\\pi D^3}",
     "fallbackHtml": "<span class=\"math-var\">Solid Shaft Combined Max Shear Stress</span>",
     "legend": [
       [
@@ -2076,7 +2076,7 @@
         "equivalent torque √(T² + M²)"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ]
     ]
@@ -2090,7 +2090,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Solid Shaft Combined Max Normal Stress",
-    "latex": "\\sigma_{\\max} = \\frac{32 M_e}{\\pi D_s^3}",
+    "latex": "\\sigma_{\\max} = \\frac{32 M_e}{\\pi D^3}",
     "fallbackHtml": "<span class=\"math-var\">Solid Shaft Combined Max Normal Stress</span>",
     "legend": [
       [
@@ -2102,7 +2102,7 @@
         "equivalent bending moment ½(M + √(T²+M²))"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ]
     ]
@@ -2176,7 +2176,7 @@
     "category": "2d",
     "measure": "area",
     "title": "ASME Solid Shaft Shear (Shock & Fatigue)",
-    "latex": "\\tau_{\\max} = \\frac{16}{\\pi D_s^3}\\sqrt{(K_s T)^2 + (K_m M)^2}",
+    "latex": "\\tau_{\\max} = \\frac{16}{\\pi D^3}\\sqrt{(K_s T)^2 + (K_m M)^2}",
     "fallbackHtml": "<span class=\"math-var\">ASME Solid Shaft Shear (Shock & Fatigue)</span>",
     "legend": [
       [
@@ -2184,7 +2184,7 @@
         "design max shear stress"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ],
       [
@@ -2206,7 +2206,7 @@
     "category": "2d",
     "measure": "area",
     "title": "ASME Solid Shaft Principal Stress (Shock)",
-    "latex": "\\sigma_{\\max} = \\frac{16}{\\pi D_s^3}\\left[K_m M + \\sqrt{(K_s T)^2 + (K_m M)^2}\\right]",
+    "latex": "\\sigma_{\\max} = \\frac{16}{\\pi D^3}\\left[K_m M + \\sqrt{(K_s T)^2 + (K_m M)^2}\\right]",
     "fallbackHtml": "<span class=\"math-var\">ASME Solid Shaft Principal Stress (Shock)</span>",
     "legend": [
       [
@@ -2214,7 +2214,7 @@
         "maximum principal normal stress"
       ],
       [
-        "D<sub>s</sub>",
+        "D",
         "solid shaft diameter"
       ],
       [
@@ -2682,11 +2682,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Transverse (Vertical) Shear Stress",
-    "latex": "S_v = \\frac{VQ}{Ib}",
+    "latex": "\\tau = \\frac{VQ}{Ib}",
     "fallbackHtml": "<span class=\"math-var\">Transverse (Vertical) Shear Stress</span>",
     "legend": [
       [
-        "S<sub>v</sub>",
+        "τ",
         "transverse shear stress"
       ],
       [
@@ -2828,19 +2828,19 @@
     "category": "2d",
     "measure": "area",
     "title": "Combined Torsion & Axial Max Normal Stress",
-    "latex": "\\sigma_{t,\\max} = \\frac{S_a}{2} + \\sqrt{\\left(\\frac{S_a}{2}\\right)^2 + S_s^2}",
+    "latex": "\\sigma_{\\max} = \\frac{\\sigma}{2} + \\sqrt{\\left(\\frac{\\sigma}{2}\\right)^2 + \\tau^2}",
     "fallbackHtml": "<span class=\"math-var\">Combined Torsion & Axial Max Normal Stress</span>",
     "legend": [
       [
-        "σ<sub>t,max</sub>",
+        "σ<sub>max</sub>",
         "maximum principal tensile stress"
       ],
       [
-        "S<sub>a</sub>",
+        "σ",
         "direct axial stress (F/A, + tension)"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "torsional shear stress"
       ]
     ]
@@ -3108,11 +3108,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Key Shearing Stress",
-    "latex": "S_s = \\frac{F}{b L}",
+    "latex": "\\tau = \\frac{F}{b L}",
     "fallbackHtml": "<span class=\"math-var\">Key Shearing Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "key shearing stress"
       ],
       [
@@ -3138,11 +3138,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Key Compressive (Crushing) Stress",
-    "latex": "S_c = \\frac{F}{\\frac{1}{2} t L}",
+    "latex": "\\sigma_c = \\frac{F}{\\frac{1}{2} t L}",
     "fallbackHtml": "<span class=\"math-var\">Key Compressive (Crushing) Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "key bearing/crushing stress"
       ],
       [
@@ -3220,11 +3220,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Key Allowable Shear Stress",
-    "latex": "S_s = \\frac{S_{ys}}{FS}",
+    "latex": "\\tau = \\frac{S_{ys}}{FS}",
     "fallbackHtml": "<span class=\"math-var\">Key Allowable Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "allowable key shear stress"
       ],
       [
@@ -3246,11 +3246,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Key Allowable Crushing Stress",
-    "latex": "S_c = \\frac{S_{yc}}{FS}",
+    "latex": "\\sigma_c = \\frac{S_{yc}}{FS}",
     "fallbackHtml": "<span class=\"math-var\">Key Allowable Crushing Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "allowable compressive (bearing) stress"
       ],
       [
@@ -3328,15 +3328,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Keyway Shaft Strength Reduction (25%)",
-    "latex": "S_{s,\\text{shaft}} = 0.75\\,S_{s,\\text{key}}",
+    "latex": "\\tau_{\\text{shaft}} = 0.75\\,\\tau_{\\text{key}}",
     "fallbackHtml": "<span class=\"math-var\">Keyway Shaft Strength Reduction (25%)</span>",
     "legend": [
       [
-        "S<sub>s,shaft</sub>",
+        "τ<sub>shaft</sub>",
         "effective allowable shaft shear stress"
       ],
       [
-        "S<sub>s,key</sub>",
+        "τ<sub>key</sub>",
         "key allowable shear stress (same material)"
       ]
     ]
@@ -3376,7 +3376,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Spline Torque Capacity (Pressure)",
-    "latex": "T = p A R_m",
+    "latex": "T = P A R_m",
     "fallbackHtml": "<span class=\"math-var\">Spline Torque Capacity (Pressure)</span>",
     "legend": [
       [
@@ -3384,7 +3384,7 @@
         "torque capacity"
       ],
       [
-        "p",
+        "P",
         "permissible bearing pressure (1000 psi if sliding under load)"
       ],
       [
@@ -3406,11 +3406,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Spline Bearing Pressure",
-    "latex": "p = \\frac{F}{A}",
+    "latex": "P = \\frac{F}{A}",
     "fallbackHtml": "<span class=\"math-var\">Spline Bearing Pressure</span>",
     "legend": [
       [
-        "p",
+        "P",
         "bearing pressure on spline sides"
       ],
       [
@@ -3514,11 +3514,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Spline Tooth Shearing Stress",
-    "latex": "S_s = \\frac{F}{w L n_t}",
+    "latex": "\\tau = \\frac{F}{b L n_t}",
     "fallbackHtml": "<span class=\"math-var\">Spline Tooth Shearing Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "shear stress across spline tooth roots"
       ],
       [
@@ -3526,7 +3526,7 @@
         "total tangential force"
       ],
       [
-        "w",
+        "b",
         "spline tooth width"
       ],
       [
@@ -3548,15 +3548,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Spline Side Crushing Stress",
-    "latex": "S_c = \\frac{F_c}{n_t h L}",
+    "latex": "\\sigma_c = \\frac{F}{n_t h L}",
     "fallbackHtml": "<span class=\"math-var\">Spline Side Crushing Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "crushing (bearing) stress on spline sides"
       ],
       [
-        "F<sub>c</sub>",
+        "F",
         "total tangential contact force"
       ],
       [
@@ -3712,8 +3712,8 @@
     "trap": "Offsetting the follower in the direction of cam rotation reduces pressure angle during rise."
   },
   "md-tm-cam-phi-rad": {
-    "intuition": "Special case of zero offset (x = 0, yb = rb) for an in-line radial follower.",
-    "trap": "Increasing base circle radius yb directly decreases pressure angle φ."
+    "intuition": "Special case of zero offset (x = 0, rb = rb) for an in-line radial follower.",
+    "trap": "Increasing base circle radius rb directly decreases pressure angle φ."
   },
   "md-tm-cam-geom": {
     "intuition": "Right-triangle relation locating the initial contact point on the base circle (similarly r² = y² + x² at any lift).",
@@ -3848,20 +3848,20 @@
     "trap": "In 2D plane stress this becomes |σ1 − νσ2| ≤ Syt / FS."
   },
   "md-fail-fat-rev": {
-    "intuition": "Purely reversed cyclic loading (Sm = 0, R = −1) for infinite life (or finite-life strength Sf).",
-    "trap": "Remember to include fatigue notch factor Kf when stress concentrations exist: Kf Sa = Se / FS."
+    "intuition": "Purely reversed cyclic loading (σm = 0, R = −1) for infinite life (or finite-life strength Sf).",
+    "trap": "Remember to include fatigue notch factor Kf when stress concentrations exist: Kf σa = Se / FS."
   },
   "md-fail-fat-sm": {
     "intuition": "Midpoint of the cyclic stress wave.",
-    "trap": "Keep signs! For completely reversed stress (Smin = −Smax), Sm = 0."
+    "trap": "Keep signs! For completely reversed stress (σmin = −σmax), σm = 0."
   },
   "md-fail-fat-sa": {
     "intuition": "Half of the peak-to-peak stress range (ΔS / 2).",
-    "trap": "For completely reversed stress from −σ to +σ, Sa = (σ − (−σ))/2 = σ (NOT 0)."
+    "trap": "For completely reversed stress from −σ to +σ, σa = (σ − (−σ))/2 = σ (NOT 0)."
   },
   "md-fail-fat-r": {
     "intuition": "Characterizes cyclic wave shape: R = −1 completely reversed, R = 0 repeated (pulsating), R = +1 static.",
-    "trap": "Smin goes in the numerator and Smax in the denominator."
+    "trap": "σmin goes in the numerator and σmax in the denominator."
   },
   "md-fail-fat-a": {
     "intuition": "Ratio of alternating component to mean component (A = ∞ for completely reversed, A = 1 for repeated).",
@@ -3872,28 +3872,28 @@
     "trap": "Less conservative than Goodman and Soderberg; always check first-cycle yielding separately."
   },
   "md-fail-goodman": {
-    "intuition": "Most widely used board-exam fatigue line connecting Se on the Sa-axis to Su on the Sm-axis.",
-    "trap": "Uses ULTIMATE strength Su on Sm (contrast with Soderberg which uses yield Sy)."
+    "intuition": "Most widely used board-exam fatigue line connecting Se on the σa-axis to Su on the σm-axis.",
+    "trap": "Uses ULTIMATE strength Su on σm (contrast with Soderberg which uses yield Sy)."
   },
   "md-fail-soderberg": {
     "intuition": "Most conservative linear fatigue criterion — automatically guards against static yielding too.",
-    "trap": "Uses YIELD strength Sy on Sm, giving a larger shaft/part size than Goodman."
+    "trap": "Uses YIELD strength Sy on σm, giving a larger shaft/part size than Goodman."
   },
   "md-fail-asme-ell": {
     "intuition": "Elliptic curve linking Se and Sy — tracks ductile fatigue data closely while guarding against yielding.",
     "trap": "Remember to take the square root at the end to get FS (the LHS is 1/FS²)."
   },
   "md-fail-smax": {
-    "intuition": "Peak stress reached in each cycle (check Smax ≤ Sy / FS for static yielding).",
-    "trap": "Sa is always positive; Sm can be positive (tensile) or negative (compressive)."
+    "intuition": "Peak stress reached in each cycle (check σmax ≤ Sy / FS for static yielding).",
+    "trap": "σa is always positive; σm can be positive (tensile) or negative (compressive)."
   },
   "md-fail-smin": {
     "intuition": "Valley stress reached in each load cycle.",
-    "trap": "If Sa > Sm, Smin becomes negative (stress reverses into compression)."
+    "trap": "If σa > σm, σmin becomes negative (stress reverses into compression)."
   },
   "md-shf-tau-solid": {
     "intuition": "Pure torsion shear stress at the outer radius of a solid circular shaft.",
-    "trap": "Keep T and Ds in matching units (N·mm & mm → MPa; in-lb & in. → psi)."
+    "trap": "Keep T and D in matching units (N·mm & mm → MPa; in-lb & in. → psi)."
   },
   "md-shf-tau-hollow": {
     "intuition": "Torsion shear stress at the outer radius of a hollow shaft.",
@@ -3928,7 +3928,7 @@
     "trap": "Compare τmax against ASME allowable shear stress τd."
   },
   "md-shf-comb-sig-s": {
-    "intuition": "Equals (16 / πDs³)(M + √(T² + M²)) once Me = ½(M + √(T² + M²)) is substituted.",
+    "intuition": "Equals (16 / πD³)(M + √(T² + M²)) once Me = ½(M + √(T² + M²)) is substituted.",
     "trap": "Watch the 32 vs. 16 trap: use 32·Me when Me has the ½ factor, or 16·(M + √(T²+M²)) without ½."
   },
   "md-shf-comb-tau-h": {
@@ -3945,7 +3945,7 @@
   },
   "md-shf-shock-sig-s": {
     "intuition": "Maximum principal stress form for solid shafts with shock & fatigue factors (critical for brittle shafts).",
-    "trap": "Notice 16/(πDs³) multiplies the bracket without a ½ factor inside."
+    "trap": "Notice 16/(πD³) multiplies the bracket without a ½ factor inside."
   },
   "md-shf-shock-tau-h": {
     "intuition": "ASME shaft design equation for hollow rotating shafts under combined shock loading.",
@@ -4016,7 +4016,7 @@
     "trap": "Mixed units: D in INCHES → L in FEET."
   },
   "md-shf-vert-shear": {
-    "intuition": "General Jourawski shear formula; peaks at neutral axis: Sv,max = 4V/(3A) for solid circle and 3V/(2A) for rectangle.",
+    "intuition": "General Jourawski shear formula; peaks at neutral axis: τmax = 4V/(3A) for solid circle and 3V/(2A) for rectangle.",
     "trap": "Transverse shear is MAX at the neutral axis and ZERO at the outer fibers (opposite of bending)."
   },
   "md-shf-crit-single": {
@@ -4037,7 +4037,7 @@
   },
   "md-shf-tors-axial": {
     "intuition": "Principal stress equation for propeller or thrust shafts carrying axial load plus torque.",
-    "trap": "Use negative Sa if axial load is compressive (find max compressive stress with −√)."
+    "trap": "Use negative σ if axial load is compressive (find max compressive stress with −√)."
   },
   "md-shf-eq-str": {
     "intuition": "Equates section modulus Z (or Zp) of a solid shaft and hollow shaft made of the same material.",
@@ -4125,10 +4125,10 @@
   },
   "md-spl-torque-p": {
     "intuition": "Combines bearing force F = pA with mean moment arm Rm.",
-    "trap": "For SAE sliding splines under load, standard allowable pressure is p = 1000 psi."
+    "trap": "For SAE sliding splines under load, standard allowable pressure is P = 1000 psi."
   },
   "md-spl-pressure": {
-    "intuition": "Check p ≤ 1000 psi when axial sliding occurs under load to prevent galling.",
+    "intuition": "Check P ≤ 1000 psi when axial sliding occurs under load to prevent galling.",
     "trap": "Higher permissible pressures apply for permanent (non-sliding) fits."
   },
   "md-spl-area": {
@@ -4144,7 +4144,7 @@
     "trap": "Always multiply total spline force F by Rm (not D/2) to get torque."
   },
   "md-spl-shear": {
-    "intuition": "Direct shear check across the root width w of all nt splines.",
+    "intuition": "Direct shear check across the root width b of all nt splines.",
     "trap": "Bearing pressure (crushing) usually governs before tooth root shear."
   },
   "md-spl-crush": {

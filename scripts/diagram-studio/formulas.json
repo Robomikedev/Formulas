@@ -323,7 +323,7 @@
 },
 "md-str-i-hollow": {
 "title": "Moment of Inertia (Hollow Shaft)",
-"latex": "I=\\frac{\\pi}{64}(D^4-d^4)",
+"latex": "I=\\frac{\\pi}{64}(D_o^4-D_i^4)",
 "fallbackHtml": "<span class=\"math-var\">Moment of Inertia (Hollow Shaft)</span>",
 "intuition": "Outer circle minus inner circle.",
 "category": "2d",
@@ -334,11 +334,11 @@
 "moment of inertia"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "outside diameter"
 ],
 [
-"d",
+"D<sub>i</sub>",
 "inside diameter"
 ]
 ],
@@ -369,14 +369,14 @@
 },
 "md-str-thermal-force": {
 "title": "Restrained Thermal Force",
-"latex": "F=\\alpha_TEA(T_2-T_1)",
+"latex": "P=\\alpha_TEA(T_2-T_1)",
 "fallbackHtml": "<span class=\"math-var\">Restrained Thermal Force</span>",
 "intuition": "Walls stop the bar from growing.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"F",
+"P",
 "force from the walls"
 ],
 [
@@ -615,14 +615,14 @@
 },
 "md-mech-vert-v": {
 "title": "Vertical Motion: Velocity–Time",
-"latex": "v_2=v_1\\pm gt",
+"latex": "v_f=v_o\\pm gt",
 "fallbackHtml": "<span class=\"math-var\">Vertical Motion: Velocity–Time</span>",
 "intuition": "+ going down, − going up.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"v<sub>1</sub>, v<sub>2</sub>",
+"v<sub>o</sub>, v<sub>f</sub>",
 "initial, final velocity"
 ],
 [
@@ -638,14 +638,14 @@
 },
 "md-mech-vert-v2": {
 "title": "Vertical Motion: Velocity–Height",
-"latex": "v_2^2=v_1^2\\pm2gs",
+"latex": "v_f^2=v_o^2\\pm2gS",
 "fallbackHtml": "<span class=\"math-var\">Vertical Motion: Velocity–Height</span>",
 "intuition": "+ going down, − going up.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"v<sub>1</sub>, v<sub>2</sub>",
+"v<sub>o</sub>, v<sub>f</sub>",
 "initial, final velocity"
 ],
 [
@@ -653,7 +653,7 @@
 "gravity"
 ],
 [
-"s",
+"S",
 "height moved"
 ]
 ],
@@ -661,18 +661,18 @@
 },
 "md-mech-vert-s": {
 "title": "Vertical Motion: Height–Time",
-"latex": "s=v_1t\\pm\\frac{1}{2}gt^2",
+"latex": "S=v_ot\\pm\\frac{1}{2}gt^2",
 "fallbackHtml": "<span class=\"math-var\">Vertical Motion: Height–Time</span>",
 "intuition": "+ going down, − going up.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"s",
+"S",
 "height moved"
 ],
 [
-"v<sub>1</sub>",
+"v<sub>o</sub>",
 "initial velocity"
 ],
 [
@@ -688,14 +688,14 @@
 },
 "md-mech-rot-w": {
 "title": "Rotation: Angular Speed–Time",
-"latex": "\\omega_2=\\omega_1\\pm\\alpha t",
+"latex": "\\omega_f=\\omega_o\\pm\\alpha t",
 "fallbackHtml": "<span class=\"math-var\">Rotation: Angular Speed–Time</span>",
 "intuition": "S → θ, v → ω, a → α.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "initial, final angular speed"
 ],
 [
@@ -711,14 +711,14 @@
 },
 "md-mech-rot-w2": {
 "title": "Rotation: Angular Speed–Angle",
-"latex": "\\omega_2^2=\\omega_1^2\\pm2\\alpha\\theta",
+"latex": "\\omega_f^2=\\omega_o^2\\pm2\\alpha\\theta",
 "fallbackHtml": "<span class=\"math-var\">Rotation: Angular Speed–Angle</span>",
 "intuition": "Same pattern as v² = v² ± 2as.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "initial, final angular speed"
 ],
 [
@@ -734,7 +734,7 @@
 },
 "md-mech-rot-th": {
 "title": "Rotation: Angle–Time",
-"latex": "\\theta=\\omega_1t\\pm\\frac{1}{2}\\alpha t^2",
+"latex": "\\theta=\\omega_ot\\pm\\frac{1}{2}\\alpha t^2",
 "fallbackHtml": "<span class=\"math-var\">Rotation: Angle–Time</span>",
 "intuition": "Same pattern as s = vt ± ½at².",
 "category": "2d",
@@ -745,7 +745,7 @@
 "angle turned, rad"
 ],
 [
-"ω<sub>1</sub>",
+"ω<sub>o</sub>",
 "initial angular speed"
 ],
 [
@@ -869,14 +869,14 @@
 },
 "md-mech-bank-freq": {
 "title": "Friction Needed on a Banked Curve",
-"latex": "f_{req}=\\frac{v^2/gR-\\tan\\theta}{1+(v^2/gR)\\tan\\theta}",
+"latex": "f=\\frac{v^2/gR-\\tan\\theta}{1+(v^2/gR)\\tan\\theta}",
 "fallbackHtml": "<span class=\"math-var\">Friction Needed on a Banked Curve</span>",
 "intuition": "When v is above the ideal speed.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"f<sub>req</sub>",
+"f",
 "required friction coefficient"
 ],
 [
@@ -900,14 +900,14 @@
 },
 "md-mech-cf-v": {
 "title": "Centrifugal Force from Speed",
-"latex": "CF=\\frac{W}{g}\\frac{v^2}{R}",
+"latex": "F_c=\\frac{W}{g}\\frac{v^2}{R}",
 "fallbackHtml": "<span class=\"math-var\">Centrifugal Force from Speed</span>",
 "intuition": "Points away from the center.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"CF",
+"F<sub>c</sub>",
 "centrifugal (inertia) force"
 ],
 [
@@ -1046,14 +1046,14 @@
 },
 "md-shf-vmax": {
 "title": "Maximum Vertical Shear Stress",
-"latex": "S_{v,max}=\\frac{4V}{3A}\\;(\\text{circle})\\qquad S_{v,max}=\\frac{3V}{2A}\\;(\\text{rectangle})",
+"latex": "\\tau_{\\max}=\\frac{4V}{3A}\\;(\\text{circle})\\qquad \\tau_{\\max}=\\frac{3V}{2A}\\;(\\text{rectangle})",
 "fallbackHtml": "<span class=\"math-var\">Maximum Vertical Shear Stress</span>",
 "intuition": "Largest at the neutral axis.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>v,max</sub>",
+"τ<sub>max</sub>",
 "maximum shear stress at the neutral axis"
 ],
 [
@@ -1157,14 +1157,14 @@
 },
 "md-key-same-w": {
 "title": "Same-Material Square Key Size",
-"latex": "w=h=\\frac{D}{4}",
+"latex": "b=h=\\frac{D}{4}",
 "fallbackHtml": "<span class=\"math-var\">Same-Material Square Key Size</span>",
 "intuition": "Use with L ≈ 1.2D.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"w",
+"b",
 "key width"
 ],
 [
@@ -1226,14 +1226,14 @@
 },
 "md-pin-kn-shear1": {
 "title": "Knuckle Pin Single Shear",
-"latex": "S_s=\\frac{F}{\\frac{\\pi}{4}d^2}",
+"latex": "\\tau=\\frac{F}{\\frac{\\pi}{4}d^2}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Pin Single Shear</span>",
 "intuition": "Only one section resists.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "shear stress"
 ],
 [
@@ -1265,7 +1265,7 @@
 ],
 [
 "C",
-"wear constant p·r"
+"wear constant P·r"
 ],
 [
 "r<sub>o</sub>, r<sub>i</sub>",
@@ -1365,7 +1365,7 @@
 },
 "md-brk-dbl-f": {
 "title": "Double Block Brake Friction (Each Shoe)",
-"latex": "F_L=P_Lf_L\\left(\\frac{4\\sin\\theta_L}{2\\theta_L+\\sin2\\theta_L}\\right)",
+"latex": "F_L=N_Lf_L\\left(\\frac{4\\sin\\theta_L}{2\\theta_L+\\sin2\\theta_L}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Double Block Brake Friction (Each Shoe)</span>",
 "intuition": "Compute each shoe with its own P, f and θ.",
 "category": "2d",
@@ -1376,7 +1376,7 @@
 "friction force, left shoe"
 ],
 [
-"P<sub>L</sub>",
+"N<sub>L</sub>",
 "normal force on the left shoe"
 ],
 [
@@ -1721,7 +1721,7 @@
 },
 "md-pv-dish-t": {
 "title": "Dished Head Thickness (Pressure on Concave Side)",
-"latex": "t=\\frac{5PR}{6S}",
+"latex": "t=\\frac{5PR}{6\\sigma_t}",
 "fallbackHtml": "<span class=\"math-var\">Dished Head Thickness (Pressure on Concave Side)</span>",
 "intuition": "Pressure inside the dish.",
 "category": "2d",
@@ -1740,7 +1740,7 @@
 "dish radius"
 ],
 [
-"S",
+"σ<sub>t</sub>",
 "allowable stress"
 ]
 ],
@@ -1748,7 +1748,7 @@
 },
 "md-pv-dish-p": {
 "title": "Dished Head Allowable Pressure (Concave Side)",
-"latex": "P=\\frac{6St}{5R}",
+"latex": "P=\\frac{6\\sigma_tt}{5R}",
 "fallbackHtml": "<span class=\"math-var\">Dished Head Allowable Pressure (Concave Side)</span>",
 "intuition": "Pressure inside the dish.",
 "category": "2d",
@@ -1759,7 +1759,7 @@
 "allowable pressure"
 ],
 [
-"S",
+"σ<sub>t</sub>",
 "allowable stress"
 ],
 [
@@ -1775,7 +1775,7 @@
 },
 "md-pv-dish-pcx": {
 "title": "Dished Head Allowable Pressure (Convex Side)",
-"latex": "P_{convex}=0.60\\,\\frac{6St}{5R}",
+"latex": "P_{convex}=0.60\\,\\frac{6\\sigma_tt}{5R}",
 "fallbackHtml": "<span class=\"math-var\">Dished Head Allowable Pressure (Convex Side)</span>",
 "intuition": "Only 60% of the concave pressure.",
 "category": "2d",
@@ -1786,7 +1786,7 @@
 "allowable pressure on the convex side"
 ],
 [
-"S",
+"σ<sub>t</sub>",
 "allowable stress"
 ],
 [
@@ -1802,7 +1802,7 @@
 },
 "md-pv-dish-tcx": {
 "title": "Dished Head Thickness (Pressure on Convex Side)",
-"latex": "t_{convex}=\\frac{25PR}{18S}",
+"latex": "t_{convex}=\\frac{25PR}{18\\sigma_t}",
 "fallbackHtml": "<span class=\"math-var\">Dished Head Thickness (Pressure on Convex Side)</span>",
 "intuition": "Thicker because the dish can buckle.",
 "category": "2d",
@@ -1821,7 +1821,7 @@
 "dish radius"
 ],
 [
-"S",
+"σ<sub>t</sub>",
 "allowable stress"
 ]
 ],
@@ -9156,7 +9156,7 @@
 },
 "st-ma": {
 "title": "Mechanical Advantage & Efficiency",
-"latex": "MA=\\frac WP\\qquad VR=\\frac{d_P}{d_W}\\qquad\\eta=\\frac{MA}{VR}",
+"latex": "MA=\\frac WP\\qquad VR=\\frac{d_P}{d_W}\\qquad e=\\frac{MA}{VR}",
 "fallbackHtml": "<span class=\"math-var\">Mechanical Advantage &amp; Efficiency</span>",
 "intuition": "Small force, long travel.",
 "category": "2d",
@@ -9183,7 +9183,7 @@
 "distances moved"
 ],
 [
-"η",
+"e",
 "efficiency"
 ]
 ],
@@ -9256,9 +9256,9 @@
 },
 "st-screw": {
 "title": "Square-Thread Screw & Jack",
-"latex": "T_{raise}=Wr\\tan(\\alpha+\\phi)\\quad T_{lower}=Wr\\tan(\\phi-\\alpha)\\quad PR_h=T_{raise}\\quad\\tan\\alpha=\\frac{L}{2\\pi r}",
+"latex": "T_{raise}=Wr\\tan(\\lambda+\\phi)\\quad T_{lower}=Wr\\tan(\\phi-\\lambda)\\quad PR_h=T_{raise}\\quad\\tan\\lambda=\\frac{L}{2\\pi r}",
 "fallbackHtml": "<span class=\"math-var\">Square-Thread Screw &amp; Jack</span>",
-"intuition": "Self-locking when φ > α.",
+"intuition": "Self-locking when φ > λ.",
 "category": "2d",
 "measure": "length",
 "legend": [
@@ -9275,7 +9275,7 @@
 "mean thread radius"
 ],
 [
-"α",
+"λ",
 "lead angle"
 ],
 [
@@ -9790,7 +9790,7 @@
 },
 "dy-roll": {
 "title": "Rolling Kinetic Energy & Torque",
-"latex": "KE=\\frac12mv^2+\\frac12\\bar I\\omega^2\\qquad T=I\\alpha",
+"latex": "KE=\\frac12mv^2+\\frac12I_m\\omega^2\\qquad T=I_m\\alpha",
 "fallbackHtml": "<span class=\"math-var\">Rolling Kinetic Energy &amp; Torque</span>",
 "intuition": "Moves forward and spins.",
 "category": "2d",
@@ -9805,7 +9805,7 @@
 "speed of the center"
 ],
 [
-"Ī",
+"I<sub>m</sub>",
 "mass moment of inertia about the center"
 ],
 [
@@ -9860,14 +9860,14 @@
 },
 "dy-power-fluid": {
 "title": "Hydraulic, Fuel & Electric Power; Efficiency",
-"latex": "P=wQh\\qquad P=\\dot m_fQ_h\\qquad P=VI\\qquad e=\\frac{P_{out}}{P_{in}}",
+"latex": "P=\\gamma Qh\\qquad P=\\dot m_fQ_h\\qquad P=VI\\qquad e=\\frac{P_{out}}{P_{in}}",
 "fallbackHtml": "<span class=\"math-var\">Hydraulic, Fuel &amp; Electric Power; Efficiency</span>",
 "intuition": "Power out ÷ power in.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"w",
+"γ",
 "specific weight"
 ],
 [
@@ -10088,9 +10088,9 @@
 },
 "ht-area-exp": {
 "title": "Area Expansion",
-"latex": "\\Delta A=2kA_o\\Delta t",
+"latex": "\\Delta A=2\\alpha_TA_o\\Delta t",
 "fallbackHtml": "<span class=\"math-var\">Area Expansion</span>",
-"intuition": "Two directions, so 2k.",
+"intuition": "Two directions, so 2αT.",
 "category": "2d",
 "measure": "length",
 "legend": [
@@ -10099,7 +10099,7 @@
 "change in area"
 ],
 [
-"k",
+"α<sub>T</sub>",
 "linear expansion coefficient"
 ],
 [
@@ -10115,7 +10115,7 @@
 },
 "ht-th-stress": {
 "title": "Thermal Stress (Restrained)",
-"latex": "\\sigma=Ek\\,\\Delta t",
+"latex": "\\sigma=E\\alpha_T\\,\\Delta t",
 "fallbackHtml": "<span class=\"math-var\">Thermal Stress (Restrained)</span>",
 "intuition": "Walls stop the bar from growing.",
 "category": "2d",
@@ -10130,7 +10130,7 @@
 "modulus of elasticity"
 ],
 [
-"k",
+"α<sub>T</sub>",
 "linear expansion coefficient"
 ],
 [
@@ -10916,14 +10916,14 @@
 },
 "fl-bulk": {
 "title": "Bulk Modulus",
-"latex": "E_B=-\\frac{dP}{dV/V}",
+"latex": "K=-\\frac{dP}{dV/V}",
 "fallbackHtml": "<span class=\"math-var\">Bulk Modulus</span>",
 "intuition": "Large pressure, tiny squeeze.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"E<sub>B</sub>",
+"K",
 "bulk modulus"
 ],
 [
@@ -11249,7 +11249,7 @@
 },
 "fl-floating": {
 "title": "Floating Body",
-"latex": "W_o=B_F\\qquad\\gamma_oV_o=\\gamma_FV_d\\qquad V_o=V_d+V_e",
+"latex": "W_o=F_b\\qquad\\gamma_oV_o=\\gamma_FV_d\\qquad V_o=V_d+V_e",
 "fallbackHtml": "<span class=\"math-var\">Floating Body</span>",
 "intuition": "Weight = weight of fluid pushed aside.",
 "category": "2d",
@@ -11260,7 +11260,7 @@
 "object weight"
 ],
 [
-"B<sub>F</sub>",
+"F<sub>b</sub>",
 "buoyant force"
 ],
 [
@@ -11284,14 +11284,14 @@
 },
 "fl-submerged": {
 "title": "Submerged Body (Apparent Weight)",
-"latex": "B_F=W_o-R\\qquad V_d=V_o",
+"latex": "F_b=W_o-R\\qquad V_d=V_o",
 "fallbackHtml": "<span class=\"math-var\">Submerged Body (Apparent Weight)</span>",
 "intuition": "Fluid carries part of the weight.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"B<sub>F</sub>",
+"F<sub>b</sub>",
 "buoyant force"
 ],
 [
@@ -11570,7 +11570,7 @@
 },
 "fl-hammer": {
 "title": "Water Hammer & Hydraulic Radius",
-"latex": "\\Delta P=\\rho cv\\quad c=\\sqrt{\\frac{E_B}{\\rho}}\\qquad R=\\frac{A}{P_w}",
+"latex": "\\Delta P=\\rho cv\\quad c=\\sqrt{\\frac{K}{\\rho}}\\qquad R=\\frac{A}{P_w}",
 "fallbackHtml": "<span class=\"math-var\">Water Hammer &amp; Hydraulic Radius</span>",
 "intuition": "Sudden stop sends a wave back.",
 "category": "2d",
@@ -11593,7 +11593,7 @@
 "flow speed stopped"
 ],
 [
-"E<sub>B</sub>",
+"K",
 "bulk modulus"
 ],
 [
@@ -11694,14 +11694,14 @@
 },
 "ms-bearing": {
 "title": "Bearing Stress",
-"latex": "\\sigma_b=\\frac{P}{td}",
+"latex": "\\sigma_c=\\frac{P}{td}",
 "fallbackHtml": "<span class=\"math-var\">Bearing Stress</span>",
 "intuition": "Projected area t × d.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"σ<sub>b</sub>",
+"σ<sub>c</sub>",
 "bearing stress"
 ],
 [
@@ -11721,7 +11721,7 @@
 },
 "ms-punch": {
 "title": "Punching a Hole",
-"latex": "P=\\tau_u\\pi dt",
+"latex": "P=S_{us}\\pi dt",
 "fallbackHtml": "<span class=\"math-var\">Punching a Hole</span>",
 "intuition": "Sheared area is the rim of the slug.",
 "category": "2d",
@@ -11732,7 +11732,7 @@
 "punching force"
 ],
 [
-"τ<sub>u</sub>",
+"S<sub>us</sub>",
 "ultimate shear strength"
 ],
 [
@@ -11748,7 +11748,7 @@
 },
 "ms-fs": {
 "title": "Factor of Safety",
-"latex": "FS=\\frac{\\sigma_{ult}}{\\sigma_{allow}}",
+"latex": "FS=\\frac{S_u}{\\sigma_d}",
 "fallbackHtml": "<span class=\"math-var\">Factor of Safety</span>",
 "intuition": "Room between working and breaking.",
 "category": "2d",
@@ -11759,11 +11759,11 @@
 "factor of safety"
 ],
 [
-"σ<sub>ult</sub>",
-"ultimate stress"
+"S<sub>u</sub>",
+"ultimate strength"
 ],
 [
-"σ<sub>allow</sub>",
+"σ<sub>d</sub>",
 "allowable stress"
 ]
 ],
@@ -11876,7 +11876,7 @@
 },
 "ms-thermal": {
 "title": "Thermal Deformation & Stress",
-"latex": "\\delta_T=kL\\Delta t\\qquad\\sigma=Ek\\Delta t\\;(\\text{restrained})",
+"latex": "\\delta_T=\\alpha_TL\\Delta t\\qquad\\sigma=E\\alpha_T\\Delta t\\;(\\text{restrained})",
 "fallbackHtml": "<span class=\"math-var\">Thermal Deformation &amp; Stress</span>",
 "intuition": "Free bar grows, held bar is stressed.",
 "category": "2d",
@@ -11887,7 +11887,7 @@
 "free expansion"
 ],
 [
-"k",
+"α<sub>T</sub>",
 "thermal coefficient"
 ],
 [
@@ -11942,7 +11942,7 @@
 },
 "ms-torsion-h": {
 "title": "Torsion of Hollow Shafts",
-"latex": "\\tau=\\frac{16TD}{\\pi(D^4-d^4)}",
+"latex": "\\tau=\\frac{16TD_o}{\\pi(D_o^4-D_i^4)}",
 "fallbackHtml": "<span class=\"math-var\">Torsion of Hollow Shafts</span>",
 "intuition": "Center material does little work.",
 "category": "2d",
@@ -11957,11 +11957,11 @@
 "torque"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "outside diameter"
 ],
 [
-"d",
+"D<sub>i</sub>",
 "inside diameter"
 ]
 ],
@@ -12023,14 +12023,14 @@
 },
 "ms-flexure": {
 "title": "Flexure Formula",
-"latex": "S_b=\\frac{Mc}{I}=\\frac MZ\\qquad Z=\\frac Ic",
+"latex": "\\sigma_b=\\frac{Mc}{I}=\\frac MZ\\qquad Z=\\frac Ic",
 "fallbackHtml": "<span class=\"math-var\">Flexure Formula</span>",
 "intuition": "Zero at the neutral axis.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "bending stress"
 ],
 [
@@ -12054,14 +12054,14 @@
 },
 "ms-flex-sec": {
 "title": "Bending Stress (Rectangle & Circle)",
-"latex": "S_b=\\frac{6M}{bh^2}\\qquad S_b=\\frac{32M}{\\pi d^3}",
+"latex": "\\sigma_b=\\frac{6M}{bh^2}\\qquad \\sigma_b=\\frac{32M}{\\pi d^3}",
 "fallbackHtml": "<span class=\"math-var\">Bending Stress (Rectangle &amp; Circle)</span>",
 "intuition": "Depth matters most.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "bending stress"
 ],
 [
@@ -12120,7 +12120,7 @@
 },
 "ms-bm-ss-p": {
 "title": "Simple Beam, Center Load",
-"latex": "M_{max}=\\frac{PL}{4}\\qquad y_{max}=\\frac{PL^3}{48EI}",
+"latex": "M_{max}=\\frac{PL}{4}\\qquad \\delta_{max}=\\frac{PL^3}{48EI}",
 "fallbackHtml": "<span class=\"math-var\">Simple Beam, Center Load</span>",
 "intuition": "Largest at mid-span.",
 "category": "2d",
@@ -12131,7 +12131,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12155,7 +12155,7 @@
 },
 "ms-bm-ss-w": {
 "title": "Simple Beam, Uniform Load",
-"latex": "M_{max}=\\frac{wL^2}{8}\\qquad y_{max}=\\frac{5wL^4}{384EI}",
+"latex": "M_{max}=\\frac{wL^2}{8}\\qquad \\delta_{max}=\\frac{5wL^4}{384EI}",
 "fallbackHtml": "<span class=\"math-var\">Simple Beam, Uniform Load</span>",
 "intuition": "Largest at mid-span.",
 "category": "2d",
@@ -12166,7 +12166,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12190,7 +12190,7 @@
 },
 "ms-bm-c-p": {
 "title": "Cantilever, End Load",
-"latex": "M_{max}=PL\\qquad y_{max}=\\frac{PL^3}{3EI}",
+"latex": "M_{max}=PL\\qquad \\delta_{max}=\\frac{PL^3}{3EI}",
 "fallbackHtml": "<span class=\"math-var\">Cantilever, End Load</span>",
 "intuition": "Moment at the wall, sag at the free end.",
 "category": "2d",
@@ -12201,7 +12201,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12225,7 +12225,7 @@
 },
 "ms-bm-c-w": {
 "title": "Cantilever, Uniform Load",
-"latex": "M_{max}=\\frac{wL^2}{2}\\qquad y_{max}=\\frac{wL^4}{8EI}",
+"latex": "M_{max}=\\frac{wL^2}{2}\\qquad \\delta_{max}=\\frac{wL^4}{8EI}",
 "fallbackHtml": "<span class=\"math-var\">Cantilever, Uniform Load</span>",
 "intuition": "Moment at the wall, sag at the free end.",
 "category": "2d",
@@ -12236,7 +12236,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12260,7 +12260,7 @@
 },
 "ms-bm-c-mid": {
 "title": "Cantilever, Mid Load",
-"latex": "M_{max}=\\frac{PL}{2}\\qquad y_{max}=\\frac{5PL^3}{48EI}",
+"latex": "M_{max}=\\frac{PL}{2}\\qquad \\delta_{max}=\\frac{5PL^3}{48EI}",
 "fallbackHtml": "<span class=\"math-var\">Cantilever, Mid Load</span>",
 "intuition": "Moment at the wall, sag at the free end.",
 "category": "2d",
@@ -12271,7 +12271,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12295,7 +12295,7 @@
 },
 "ms-bm-c-m": {
 "title": "Cantilever, End Couple",
-"latex": "M_{max}=M\\qquad y_{max}=\\frac{ML^2}{2EI}",
+"latex": "M_{max}=M\\qquad \\delta_{max}=\\frac{ML^2}{2EI}",
 "fallbackHtml": "<span class=\"math-var\">Cantilever, End Couple</span>",
 "intuition": "Moment at the wall, sag at the free end.",
 "category": "2d",
@@ -12306,7 +12306,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12330,7 +12330,7 @@
 },
 "ms-bm-f-p": {
 "title": "Fixed Beam, Center Load",
-"latex": "M_{max}=\\frac{PL}{8}\\qquad y_{max}=\\frac{PL^3}{192EI}",
+"latex": "M_{max}=\\frac{PL}{8}\\qquad \\delta_{max}=\\frac{PL^3}{192EI}",
 "fallbackHtml": "<span class=\"math-var\">Fixed Beam, Center Load</span>",
 "intuition": "Walls hold the ends flat.",
 "category": "2d",
@@ -12341,7 +12341,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12365,7 +12365,7 @@
 },
 "ms-bm-f-w": {
 "title": "Fixed Beam, Uniform Load",
-"latex": "M_{max}=\\frac{wL^2}{12}\\qquad y_{max}=\\frac{wL^4}{384EI}",
+"latex": "M_{max}=\\frac{wL^2}{12}\\qquad \\delta_{max}=\\frac{wL^4}{384EI}",
 "fallbackHtml": "<span class=\"math-var\">Fixed Beam, Uniform Load</span>",
 "intuition": "Walls hold the ends flat.",
 "category": "2d",
@@ -12376,7 +12376,7 @@
 "largest moment"
 ],
 [
-"y<sub>max</sub>",
+"δ<sub>max</sub>",
 "largest deflection"
 ],
 [
@@ -12435,14 +12435,14 @@
 },
 "ms-hoop": {
 "title": "Thin Vessel: Hoop Stress",
-"latex": "S_t=\\frac{PD_i}{2t}",
+"latex": "\\sigma_t=\\frac{PD_i}{2t}",
 "fallbackHtml": "<span class=\"math-var\">Thin Vessel: Hoop Stress</span>",
 "intuition": "Twice the longitudinal stress.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "hoop (tangential) stress"
 ],
 [
@@ -12462,14 +12462,14 @@
 },
 "ms-long": {
 "title": "Thin Vessel: Longitudinal Stress",
-"latex": "S_L=\\frac{PD_i}{4t}",
+"latex": "\\sigma_L=\\frac{PD_i}{4t}",
 "fallbackHtml": "<span class=\"math-var\">Thin Vessel: Longitudinal Stress</span>",
 "intuition": "Pulls the ends apart.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S<sub>L</sub>",
+"σ<sub>L</sub>",
 "longitudinal stress"
 ],
 [
@@ -12489,14 +12489,14 @@
 },
 "ms-sphere": {
 "title": "Thin Vessel: Sphere",
-"latex": "S=\\frac{PD_i}{4t}",
+"latex": "\\sigma_t=\\frac{PD_i}{4t}",
 "fallbackHtml": "<span class=\"math-var\">Thin Vessel: Sphere</span>",
 "intuition": "Same stress in every direction.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "wall stress"
 ],
 [
@@ -12516,7 +12516,7 @@
 },
 "ms-joint": {
 "title": "Vessel with Joint Efficiency; Thin-Wall Test",
-"latex": "S_t=\\frac{PD_i}{2te}\\qquad S_L=\\frac{PD_i}{4te}\\qquad\\frac{t}{D_i}<0.07",
+"latex": "\\sigma_t=\\frac{PD_i}{2te}\\qquad \\sigma_L=\\frac{PD_i}{4te}\\qquad\\frac{t}{D_i}<0.07",
 "fallbackHtml": "<span class=\"math-var\">Vessel with Joint Efficiency; Thin-Wall Test</span>",
 "intuition": "Seam is weaker than the plate.",
 "category": "2d",
@@ -12570,14 +12570,14 @@
 },
 "el-spr-y": {
 "title": "Spring Deflection & Rate",
-"latex": "y=\\frac{8FD_m^3n}{Gd^4}=\\frac{8FC^3n}{Gd}\\qquad k=\\frac Fy",
+"latex": "\\delta=\\frac{8FD_m^3n}{Gd^4}=\\frac{8FC^3n}{Gd}\\qquad k=\\frac F\\delta",
 "fallbackHtml": "<span class=\"math-var\">Spring Deflection &amp; Rate</span>",
 "intuition": "Round wire.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"y",
+"δ",
 "deflection"
 ],
 [
@@ -12686,9 +12686,9 @@
 },
 "el-spr-u": {
 "title": "Spring Energy & Dropped Weight",
-"latex": "U=\\frac12Fy=\\frac12ky^2\\qquad W(h+y)=\\frac12Fy",
+"latex": "U=\\frac12F\\delta=\\frac12k\\delta^2\\qquad W(h+\\delta)=\\frac12F\\delta",
 "fallbackHtml": "<span class=\"math-var\">Spring Energy &amp; Dropped Weight</span>",
-"intuition": "Weight falls h, then y more.",
+"intuition": "Weight falls h, then δ more.",
 "category": "2d",
 "measure": "length",
 "legend": [
@@ -12701,7 +12701,7 @@
 "maximum force"
 ],
 [
-"y",
+"δ",
 "deflection"
 ],
 [
@@ -12721,14 +12721,14 @@
 },
 "el-spr-l": {
 "title": "Spring Solid Length & Pitch",
-"latex": "L_s=(n+2)d\\qquad p=\\frac{L-2d}{n}",
+"latex": "SL=(n+2)d\\qquad p=\\frac{FL-2d}{n}",
 "fallbackHtml": "<span class=\"math-var\">Spring Solid Length &amp; Pitch</span>",
 "intuition": "Squared and ground ends.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"L<sub>s</sub>",
+"SL",
 "solid length"
 ],
 [
@@ -12744,7 +12744,7 @@
 "pitch"
 ],
 [
-"L",
+"FL",
 "free length"
 ]
 ],
@@ -12844,14 +12844,14 @@
 },
 "el-g-pc": {
 "title": "Circular Pitch",
-"latex": "p_c=\\frac{\\pi D}{T}\\qquad p_cP_d=\\pi",
+"latex": "P_c=\\frac{\\pi D}{T}\\qquad P_cP_d=\\pi",
 "fallbackHtml": "<span class=\"math-var\">Circular Pitch</span>",
 "intuition": "Tooth to tooth along the pitch circle.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"p<sub>c</sub>",
+"P<sub>c</sub>",
 "circular pitch"
 ],
 [
@@ -12871,7 +12871,7 @@
 },
 "el-g-f": {
 "title": "Gear Tooth Forces & Power",
-"latex": "F_t=\\frac{T_q}{r}\\quad F_r=F_t\\tan\\phi\\quad F_n=\\frac{F_t}{\\cos\\phi}\\quad P=2\\pi T_qN=F_tV",
+"latex": "F_t=\\frac{T}{r}\\quad F_r=F_t\\tan\\theta\\quad F_n=\\frac{F_t}{\\cos\\theta}\\quad P=2\\pi TN=F_tV",
 "fallbackHtml": "<span class=\"math-var\">Gear Tooth Forces &amp; Power</span>",
 "intuition": "Ft drives, Fr pushes apart.",
 "category": "2d",
@@ -12882,7 +12882,7 @@
 "tangential force"
 ],
 [
-"T<sub>q</sub>",
+"T",
 "torque"
 ],
 [
@@ -12894,7 +12894,7 @@
 "radial force"
 ],
 [
-"φ",
+"θ",
 "pressure angle"
 ],
 [
@@ -13227,14 +13227,14 @@
 },
 "sh-shaft": {
 "title": "Solid Shaft Size & Power",
-"latex": "d^3=\\frac{16T}{\\pi\\tau}\\qquad P=2\\pi TN",
+"latex": "D^3=\\frac{16T}{\\pi\\tau}\\qquad P=2\\pi TN",
 "fallbackHtml": "<span class=\"math-var\">Solid Shaft Size &amp; Power</span>",
-"intuition": "Solve for d with the cube root.",
+"intuition": "Solve for D with the cube root.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"d",
+"D",
 "shaft diameter"
 ],
 [
@@ -13293,7 +13293,7 @@
 },
 "sh-flywheel": {
 "title": "Flywheel Energy",
-"latex": "\\Delta KE=\\frac12I(\\omega_1^2-\\omega_2^2)=I\\omega^2C_f\\qquad C_f=\\frac{\\omega_1-\\omega_2}{\\omega}",
+"latex": "\\Delta KE=\\frac12I_m(\\omega_1^2-\\omega_2^2)=I_m\\omega^2C_f\\qquad C_f=\\frac{\\omega_1-\\omega_2}{\\omega}",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Energy</span>",
 "intuition": "Speed dips as energy is given.",
 "category": "2d",
@@ -13304,7 +13304,7 @@
 "energy released"
 ],
 [
-"I",
+"I<sub>m</sub>",
 "mass moment of inertia"
 ],
 [
@@ -13324,7 +13324,7 @@
 },
 "sh-clutch": {
 "title": "Disk Clutch & Band Brake",
-"latex": "T=fFr_mn\\qquad\\frac{F_1}{F_2}=e^{f\\theta},\\;T=(F_1-F_2)r",
+"latex": "T=fFR_mn\\qquad\\frac{F_1}{F_2}=e^{f\\theta},\\;T=(F_1-F_2)r",
 "fallbackHtml": "<span class=\"math-var\">Disk Clutch &amp; Band Brake</span>",
 "intuition": "Friction at the mean radius.",
 "category": "2d",
@@ -13343,7 +13343,7 @@
 "axial force"
 ],
 [
-"r<sub>m</sub>",
+"R<sub>m</sub>",
 "mean radius"
 ],
 [
@@ -13417,7 +13417,7 @@
 },
 "sh-rivet-b": {
 "title": "Rivet Bearing",
-"latex": "P=n\\sigma_bdt",
+"latex": "P=n\\sigma_cdt",
 "fallbackHtml": "<span class=\"math-var\">Rivet Bearing</span>",
 "intuition": "Projected area d × t per rivet.",
 "category": "2d",
@@ -13432,7 +13432,7 @@
 "rivets"
 ],
 [
-"σ<sub>b</sub>",
+"σ<sub>c</sub>",
 "bearing stress"
 ],
 [
@@ -13961,7 +13961,7 @@
 },
 "pp-th-pdepth": {
 "title": "Pressure at a Depth in a Liquid",
-"latex": "P=wh=\\rho gh",
+"latex": "P=\\gamma h=\\rho gh",
 "fallbackHtml": "<span class=\"math-var\">Pressure at a Depth in a Liquid</span>",
 "intuition": "Grows straight down with depth.",
 "category": "2d",
@@ -13972,7 +13972,7 @@
 "gage pressure"
 ],
 [
-"w",
+"γ",
 "specific weight = SG(9.81 kN/m³)"
 ],
 [
@@ -14080,7 +14080,7 @@
 },
 "pp-th-r-mw": {
 "title": "Gas Constant from Molecular Weight",
-"latex": "R=\\frac{\\bar{R}}{MW}",
+"latex": "R=\\frac{R_u}{MW}",
 "fallbackHtml": "<span class=\"math-var\">Gas Constant from Molecular Weight</span>",
 "intuition": "Share the universal constant by MW.",
 "category": "2d",
@@ -14091,7 +14091,7 @@
 "specific gas constant"
 ],
 [
-"R̄",
+"R<sub>u</sub>",
 "universal gas constant, 8.314 kJ/kmol·K"
 ],
 [
@@ -14276,7 +14276,7 @@
 },
 "pp-th-rmix": {
 "title": "Mixture Gas Constant",
-"latex": "R_m=\\frac{\\bar{R}}{MW_m}=\\sum(\\%m_i)R_i",
+"latex": "R_m=\\frac{R_u}{MW_m}=\\sum(\\%m_i)R_i",
 "fallbackHtml": "<span class=\"math-var\">Mixture Gas Constant</span>",
 "intuition": "Mass-weighted average.",
 "category": "2d",
@@ -14287,7 +14287,7 @@
 "mixture gas constant"
 ],
 [
-"R̄",
+"R<sub>u</sub>",
 "8.314 kJ/kmol·K"
 ],
 [
@@ -15177,7 +15177,7 @@
 },
 "pp-gc-vc": {
 "title": "Clearance Volume",
-"latex": "V_c=cV_d",
+"latex": "V_c=cV_D",
 "fallbackHtml": "<span class=\"math-var\">Clearance Volume</span>",
 "intuition": "Gas left when the piston is at TDC.",
 "category": "2d",
@@ -15192,7 +15192,7 @@
 "fractional clearance"
 ],
 [
-"V<sub>d</sub>",
+"V<sub>D</sub>",
 "displacement volume"
 ]
 ],
@@ -15810,18 +15810,18 @@
 },
 "pp-fc-hhv-lhv": {
 "title": "HHV–LHV General Link",
-"latex": "HHV=LHV+m_{H_2O}\\,h_{fg}",
+"latex": "Q_h=Q_L+m_{H_2O}\\,h_{fg}",
 "fallbackHtml": "<span class=\"math-var\">HHV–LHV General Link</span>",
 "intuition": "Difference = latent heat of the water.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"HHV",
+"Q<sub>h</sub>",
 "higher heating value"
 ],
 [
-"LHV",
+"Q<sub>L</sub>",
 "lower heating value"
 ],
 [
@@ -17747,7 +17747,7 @@
 },
 "pp-st-eng-p": {
 "title": "Steam Engine Indicated & Brake Power",
-"latex": "P_{ind}=P_{mi}V_D\\qquad P_{bp}=P_{mb}V_D=2\\pi TN",
+"latex": "P_{ind}=P_{mi}V_D\\qquad P_b=P_{mb}V_D=2\\pi TN",
 "fallbackHtml": "<span class=\"math-var\">Steam Engine Indicated &amp; Brake Power</span>",
 "intuition": "Mean pressure × displacement.",
 "category": "2d",
@@ -17758,7 +17758,7 @@
 "indicated power"
 ],
 [
-"P<sub>bp</sub>",
+"P<sub>b</sub>",
 "brake power"
 ],
 [
@@ -17786,7 +17786,7 @@
 },
 "pp-st-eng-fp": {
 "title": "Steam Engine Friction Power & Mechanical Efficiency",
-"latex": "FP=P_{ind}-P_{bp}\\qquad e_m=\\frac{P_{bp}}{P_{ind}}",
+"latex": "FP=P_{ind}-P_b\\qquad e_m=\\frac{P_b}{P_{ind}}",
 "fallbackHtml": "<span class=\"math-var\">Steam Engine Friction Power &amp; Mechanical Efficiency</span>",
 "intuition": "Friction takes the difference.",
 "category": "2d",
@@ -17801,7 +17801,7 @@
 "indicated power"
 ],
 [
-"P<sub>bp</sub>",
+"P<sub>b</sub>",
 "brake power"
 ],
 [
@@ -17879,7 +17879,7 @@
 },
 "pp-st-eng-et": {
 "title": "Steam Engine Thermal Efficiencies",
-"latex": "e_{ti}=\\frac{P_{ind}}{m_s(h_1-h_{f2})}\\qquad e_{tb}=\\frac{P_{bp}}{m_s(h_1-h_{f2})}",
+"latex": "e_{ti}=\\frac{P_{ind}}{m_s(h_1-h_{f2})}\\qquad e_{tb}=\\frac{P_b}{m_s(h_1-h_{f2})}",
 "fallbackHtml": "<span class=\"math-var\">Steam Engine Thermal Efficiencies</span>",
 "intuition": "Power ÷ heat to make the steam.",
 "category": "2d",
@@ -17894,7 +17894,7 @@
 "indicated power"
 ],
 [
-"P<sub>bp</sub>",
+"P<sub>b</sub>",
 "brake power"
 ],
 [
@@ -18347,7 +18347,7 @@
 },
 "pp-hy-hf": {
 "title": "Penstock Friction Head Loss",
-"latex": "h_f=\\frac{f_dLv^2}{2gD}=\\frac{2f_fLv^2}{gD}",
+"latex": "h_f=\\frac{fLv^2}{2gD}=\\frac{2f_fLv^2}{gD}",
 "fallbackHtml": "<span class=\"math-var\">Penstock Friction Head Loss</span>",
 "intuition": "Longer or narrower pipe loses more.",
 "category": "2d",
@@ -18358,8 +18358,8 @@
 "friction head"
 ],
 [
-"f<sub>d</sub>, f<sub>f</sub>",
-"Darcy, Fanning friction factor (f<sub>d</sub> = 4f<sub>f</sub>)"
+"f, f<sub>f</sub>",
+"Darcy, Fanning friction factor (f = 4f<sub>f</sub>)"
 ],
 [
 "L",
@@ -18540,7 +18540,7 @@
 },
 "pp-hy-react": {
 "title": "Reaction Turbine Head",
-"latex": "h=\\frac{P}{w}+\\frac{v_a^2-v_b^2}{2g}+z",
+"latex": "h=\\frac{P}{\\gamma}+\\frac{v_a^2-v_b^2}{2g}+z",
 "fallbackHtml": "<span class=\"math-var\">Reaction Turbine Head</span>",
 "intuition": "Francis and Kaplan: a in, b out.",
 "category": "2d",
@@ -18555,7 +18555,7 @@
 "inlet pressure"
 ],
 [
-"w",
+"γ",
 "specific weight of water"
 ],
 [
@@ -19380,7 +19380,7 @@
 },
 "pp-ht-re": {
 "title": "Reynolds Number (Heat Transfer)",
-"latex": "Re=\\frac{vD}{\\mu_k}=\\frac{\\rho vD}{\\mu_d}",
+"latex": "Re=\\frac{vD}{\\nu}=\\frac{\\rho vD}{\\mu}",
 "fallbackHtml": "<span class=\"math-var\">Reynolds Number (Heat Transfer)</span>",
 "intuition": "Flow regime over or inside the tube.",
 "category": "2d",
@@ -19399,11 +19399,11 @@
 "characteristic diameter"
 ],
 [
-"μ<sub>k</sub>",
+"ν",
 "kinematic viscosity"
 ],
 [
-"μ<sub>d</sub>",
+"μ",
 "dynamic viscosity"
 ],
 [
@@ -19465,7 +19465,7 @@
 },
 "pp-pm-darcy": {
 "title": "Darcy Pipe Friction Head",
-"latex": "h_f=f_d\\frac{L}{D}\\frac{v^2}{2g}",
+"latex": "h_f=f\\frac{L}{D}\\frac{v^2}{2g}",
 "fallbackHtml": "<span class=\"math-var\">Darcy Pipe Friction Head</span>",
 "intuition": "Loss grows with length and speed squared.",
 "category": "2d",
@@ -19476,7 +19476,7 @@
 "friction head"
 ],
 [
-"f<sub>d</sub>",
+"f",
 "Darcy friction factor"
 ],
 [
@@ -19519,7 +19519,7 @@
 },
 "pp-pm-em": {
 "title": "Pump Motor Efficiency",
-"latex": "e_M=\\frac{P_{brake}}{P_{input}}",
+"latex": "e_M=\\frac{P_b}{P_{input}}",
 "fallbackHtml": "<span class=\"math-var\">Pump Motor Efficiency</span>",
 "intuition": "Shaft power ÷ electrical power.",
 "category": "2d",
@@ -19530,7 +19530,7 @@
 "motor efficiency"
 ],
 [
-"P<sub>brake</sub>",
+"P<sub>b</sub>",
 "shaft power"
 ],
 [
@@ -19569,7 +19569,7 @@
 },
 "pp-pm-fp": {
 "title": "Pump Friction Power & Motor Input",
-"latex": "FP=P_{brake}-P_w\\qquad P_c=\\frac{P_w}{e_pe_M}",
+"latex": "FP=P_b-P_w\\qquad P_c=\\frac{P_w}{e_pe_M}",
 "fallbackHtml": "<span class=\"math-var\">Pump Friction Power &amp; Motor Input</span>",
 "intuition": "Friction power is lost in the pump.",
 "category": "2d",
@@ -19580,7 +19580,7 @@
 "friction power"
 ],
 [
-"P<sub>brake</sub>",
+"P<sub>b</sub>",
 "shaft power"
 ],
 [
@@ -19631,14 +19631,14 @@
 },
 "pp-pm-well": {
 "title": "Deep-Well Pump Head & Operating Level",
-"latex": "TDH=Z_1+Z_2-(SWL-DD)\\qquad OWL=SWL-DD",
+"latex": "H=Z_1+Z_2-(SWL-DD)\\qquad OWL=SWL-DD",
 "fallbackHtml": "<span class=\"math-var\">Deep-Well Pump Head &amp; Operating Level</span>",
 "intuition": "Water level drops while pumping.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"TDH",
+"H",
 "total dynamic head"
 ],
 [
@@ -19697,14 +19697,14 @@
 },
 "pp-pm-recip-vd2": {
 "title": "Reciprocating Pump Displacement (Double-Acting)",
-"latex": "V_d=\\frac{\\pi}{4}D^2LN+\\frac{\\pi}{4}(D^2-d^2)LN",
+"latex": "V_D=\\frac{\\pi}{4}D^2LN+\\frac{\\pi}{4}(D^2-d^2)LN",
 "fallbackHtml": "<span class=\"math-var\">Reciprocating Pump Displacement (Double-Acting)</span>",
 "intuition": "Rod side loses the rod area.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"V<sub>d</sub>",
+"V<sub>D</sub>",
 "piston displacement"
 ],
 [
@@ -19728,7 +19728,7 @@
 },
 "pp-pm-slip0": {
 "title": "Reciprocating Pump Slip",
-"latex": "\\text{slip}=V_d-Q",
+"latex": "\\text{slip}=V_D-Q",
 "fallbackHtml": "<span class=\"math-var\">Reciprocating Pump Slip</span>",
 "intuition": "What leaks back.",
 "category": "2d",
@@ -19739,7 +19739,7 @@
 "leakage past piston and valves"
 ],
 [
-"V<sub>d</sub>",
+"V<sub>D</sub>",
 "piston displacement"
 ],
 [
@@ -19751,7 +19751,7 @@
 },
 "pp-pm-ev": {
 "title": "Pump Volumetric Efficiency",
-"latex": "e_v=\\frac{Q}{V_d}\\times100\\%",
+"latex": "e_v=\\frac{Q}{V_D}\\times100\\%",
 "fallbackHtml": "<span class=\"math-var\">Pump Volumetric Efficiency</span>",
 "intuition": "Actual ÷ displacement.",
 "category": "2d",
@@ -19766,7 +19766,7 @@
 "actual discharge"
 ],
 [
-"V<sub>d</sub>",
+"V<sub>D</sub>",
 "piston displacement"
 ]
 ],
@@ -20014,7 +20014,7 @@
 },
 "pp-cm-pind": {
 "title": "Compressor Indicated Power",
-"latex": "P_{ind}=PMEP\\,V_D",
+"latex": "P_{ind}=P_{mi}\\,V_D",
 "fallbackHtml": "<span class=\"math-var\">Compressor Indicated Power</span>",
 "intuition": "Mean pressure × displacement.",
 "category": "2d",
@@ -20025,7 +20025,7 @@
 "indicated power"
 ],
 [
-"PMEP",
+"P<sub>mi</sub>",
 "piston mean effective pressure"
 ],
 [
@@ -20742,7 +20742,7 @@
 },
 "pp-rf-ppt": {
 "title": "Power per Ton & Refrigeration Efficiency",
-"latex": "PPT=\\frac{W_c}{TR}\\qquad\\eta_R=\\frac{COP_{system}}{COP_{carnot}}\\times100\\%",
+"latex": "PPT=\\frac{W_c}{TR}\\qquad e_R=\\frac{COP_{system}}{COP_{carnot}}\\times100\\%",
 "fallbackHtml": "<span class=\"math-var\">Power per Ton &amp; Refrigeration Efficiency</span>",
 "intuition": "Actual COP ÷ Carnot COP.",
 "category": "2d",
@@ -20761,7 +20761,7 @@
 "tons of refrigeration"
 ],
 [
-"η<sub>R</sub>",
+"e<sub>R</sub>",
 "refrigeration efficiency"
 ]
 ],
@@ -22015,7 +22015,7 @@
 },
 "pp-dr-eff-l": {
 "title": "Dryer Efficiency from Moisture Removed",
-"latex": "e=\\frac{m_RL_v}{m_aC_{pa}(t_2-t_3)}",
+"latex": "e=\\frac{m_Rh_{fg}}{m_aC_{pa}(t_2-t_3)}",
 "fallbackHtml": "<span class=\"math-var\">Dryer Efficiency from Moisture Removed</span>",
 "intuition": "Evaporation heat ÷ heat given by air.",
 "category": "2d",
@@ -22030,7 +22030,7 @@
 "moisture removed"
 ],
 [
-"L<sub>v</sub>",
+"h<sub>fg</sub>",
 "latent heat of vaporization"
 ],
 [
@@ -22110,7 +22110,7 @@
 },
 "pp-pi-tmin-gas": {
 "title": "Pipe Wall Thickness (Gas & Refrigeration)",
-"latex": "t_{min}=\\frac{PD}{2S+0.8P}+C",
+"latex": "t_{min}=\\frac{PD}{2\\sigma_t+0.8P}+C",
 "fallbackHtml": "<span class=\"math-var\">Pipe Wall Thickness (Gas &amp; Refrigeration)</span>",
 "intuition": "Industrial, gas and refrigeration piping.",
 "category": "2d",
@@ -22129,7 +22129,7 @@
 "outside diameter"
 ],
 [
-"S",
+"σ<sub>t</sub>",
 "allowable stress, psi"
 ],
 [
@@ -22326,22 +22326,22 @@
 },
 "pp-el-series": {
 "title": "Series Circuit",
-"latex": "R_t=R_1+R_2+R_3\\qquad I_t=I_1=I_2\\qquad E_t=E_1+E_2",
+"latex": "R_T=R_1+R_2+R_3\\qquad I_T=I_1=I_2\\qquad E_T=E_1+E_2",
 "fallbackHtml": "<span class=\"math-var\">Series Circuit</span>",
 "intuition": "One path: same current.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"R<sub>t</sub>",
+"R<sub>T</sub>",
 "total resistance"
 ],
 [
-"I<sub>t</sub>",
+"I<sub>T</sub>",
 "total current"
 ],
 [
-"E<sub>t</sub>",
+"E<sub>T</sub>",
 "total voltage"
 ]
 ],
@@ -22349,22 +22349,22 @@
 },
 "pp-el-parallel": {
 "title": "Parallel Circuit",
-"latex": "R_t=\\left(R_1^{-1}+R_2^{-1}+R_3^{-1}\\right)^{-1}\\qquad I_t=I_1+I_2\\qquad E_t=E_1=E_2",
+"latex": "R_T=\\left(R_1^{-1}+R_2^{-1}+R_3^{-1}\\right)^{-1}\\qquad I_T=I_1+I_2\\qquad E_T=E_1=E_2",
 "fallbackHtml": "<span class=\"math-var\">Parallel Circuit</span>",
 "intuition": "Branches share the voltage.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"R<sub>t</sub>",
+"R<sub>T</sub>",
 "total resistance"
 ],
 [
-"I<sub>t</sub>",
+"I<sub>T</sub>",
 "total current"
 ],
 [
-"E<sub>t</sub>",
+"E<sub>T</sub>",
 "total voltage"
 ]
 ],
@@ -22372,14 +22372,14 @@
 },
 "pp-el-ptot": {
 "title": "Total Power of a Circuit",
-"latex": "P_t=P_1+P_2+\\cdots+P_n",
+"latex": "P_T=P_1+P_2+\\cdots+P_n",
 "fallbackHtml": "<span class=\"math-var\">Total Power of a Circuit</span>",
 "intuition": "Series or parallel, powers add.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"P<sub>t</sub>",
+"P<sub>T</sub>",
 "total power"
 ],
 [
@@ -22410,7 +22410,7 @@
 },
 "pp-el-brushes": {
 "title": "Number of Brushes",
-"latex": "N_{lap}=P\\qquad N_{wave}=2",
+"latex": "N_{lap}=P_o\\qquad N_{wave}=2",
 "fallbackHtml": "<span class=\"math-var\">Number of Brushes</span>",
 "intuition": "When not specified.",
 "category": "2d",
@@ -22421,7 +22421,7 @@
 "number of brushes"
 ],
 [
-"P",
+"P<sub>o</sub>",
 "number of poles"
 ]
 ],
@@ -22456,7 +22456,7 @@
 },
 "pp-el-wavep": {
 "title": "Wave Winding Pitch",
-"latex": "Y=\\frac{Z\\pm2m}{P}=\\frac{Y_b+Y_f}{2}",
+"latex": "Y=\\frac{Z\\pm2m}{P_o}=\\frac{Y_b+Y_f}{2}",
 "fallbackHtml": "<span class=\"math-var\">Wave Winding Pitch</span>",
 "intuition": "Both pitches step forward.",
 "category": "2d",
@@ -22475,7 +22475,7 @@
 "winding multiplicity"
 ],
 [
-"P",
+"P<sub>o</sub>",
 "poles"
 ],
 [
@@ -22840,7 +22840,7 @@
 },
 "pp-el-par": {
 "title": "Generators in Parallel",
-"latex": "V_{bus}I_a=P_a\\qquad I_t=I_a+I_b\\qquad P_t=V_{bus}I_t",
+"latex": "V_{bus}I_a=P_a\\qquad I_T=I_a+I_b\\qquad P_T=V_{bus}I_T",
 "fallbackHtml": "<span class=\"math-var\">Generators in Parallel</span>",
 "intuition": "Same voltage, currents add.",
 "category": "2d",
@@ -22859,7 +22859,7 @@
 "power of machine a"
 ],
 [
-"I<sub>t</sub>, P<sub>t</sub>",
+"I<sub>T</sub>, P<sub>T</sub>",
 "bus current, power"
 ]
 ],
@@ -23831,7 +23831,7 @@
 },
 "md-mat-poisson": {
 "title": "Poisson's Ratio",
-"latex": "\\nu = \\frac{\\epsilon_{\\text{lat}}}{\\epsilon_{\\text{axial}}} = \\frac{\\Delta D / D_o}{\\delta / L_o}",
+"latex": "\\nu = \\frac{\\varepsilon_{\\text{lat}}}{\\varepsilon_{\\text{axial}}} = \\frac{\\Delta D / D_o}{\\delta / L_o}",
 "fallbackHtml": "<span class=\"math-var\">Poisson's Ratio</span>",
 "category": "2d",
 "measure": "length",
@@ -23857,7 +23857,7 @@
 },
 "md-mat-resilience-sy": {
 "title": "Modulus of Resilience (Yield Strain)",
-"latex": "U_R = \\frac{1}{2} S_y \\epsilon_y",
+"latex": "U_R = \\frac{1}{2} S_y \\varepsilon_y",
 "fallbackHtml": "<span class=\"math-var\">Modulus of Resilience (Yield Strain)</span>",
 "category": "2d",
 "measure": "area",
@@ -23879,7 +23879,7 @@
 },
 "md-mat-resilience-e": {
 "title": "Modulus of Resilience (from E)",
-"latex": "U_R = \\frac{\\sigma_y^2}{2E}",
+"latex": "U_R = \\frac{S_y^2}{2E}",
 "fallbackHtml": "<span class=\"math-var\">Modulus of Resilience (from E)</span>",
 "category": "2d",
 "measure": "area",
@@ -23889,8 +23889,8 @@
 "modulus of resilience"
 ],
 [
-"σ<sub>y</sub>",
-"yield stress"
+"S<sub>y</sub>",
+"yield strength"
 ],
 [
 "E",
@@ -23901,7 +23901,7 @@
 },
 "md-mat-strain-energy": {
 "title": "Strain Energy per Unit Volume",
-"latex": "U = \\int_0^{\\epsilon_{\\text{final}}} \\sigma \\, d\\epsilon",
+"latex": "U = \\int_0^{\\varepsilon_{\\text{final}}} \\sigma \\, d\\varepsilon",
 "fallbackHtml": "<span class=\"math-var\">Strain Energy per Unit Volume</span>",
 "category": "2d",
 "measure": "area",
@@ -24165,7 +24165,7 @@
 },
 "md-str-normal-strain": {
 "title": "Unit Axial Strain",
-"latex": "\\epsilon = \\frac{\\delta}{L}",
+"latex": "\\varepsilon = \\frac{\\delta}{L}",
 "fallbackHtml": "<span class=\"math-var\">Unit Axial Strain</span>",
 "category": "2d",
 "measure": "length",
@@ -24187,7 +24187,7 @@
 },
 "md-str-axial-def": {
 "title": "Axial Deformation (Hooke's Law)",
-"latex": "\\delta = \\frac{FL}{AE}",
+"latex": "\\delta = \\frac{PL}{AE}",
 "fallbackHtml": "<span class=\"math-var\">Axial Deformation (Hooke's Law)</span>",
 "category": "2d",
 "measure": "length",
@@ -24197,7 +24197,7 @@
 "axial elongation / contraction"
 ],
 [
-"F",
+"P",
 "axial force"
 ],
 [
@@ -24217,7 +24217,7 @@
 },
 "md-str-shear-def": {
 "title": "Shear Deformation",
-"latex": "\\delta = \\frac{FL}{AG}",
+"latex": "\\delta = \\frac{PL}{AG}",
 "fallbackHtml": "<span class=\"math-var\">Shear Deformation</span>",
 "category": "2d",
 "measure": "length",
@@ -24227,7 +24227,7 @@
 "shear displacement"
 ],
 [
-"F",
+"P",
 "shear force"
 ],
 [
@@ -24269,7 +24269,7 @@
 },
 "md-str-single-shear": {
 "title": "Direct Shear Stress",
-"latex": "\\tau = \\frac{F}{A}",
+"latex": "\\tau = \\frac{P}{A}",
 "fallbackHtml": "<span class=\"math-var\">Direct Shear Stress</span>",
 "category": "2d",
 "measure": "area",
@@ -24279,7 +24279,7 @@
 "average shear stress"
 ],
 [
-"F",
+"P",
 "shear force"
 ],
 [
@@ -24331,17 +24331,17 @@
 },
 "md-str-bearing-stress": {
 "title": "Bearing (Contact) Stress",
-"latex": "\\sigma_b = \\frac{F}{d t}",
+"latex": "\\sigma_c = \\frac{P}{d t}",
 "fallbackHtml": "<span class=\"math-var\">Bearing (Contact) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ<sub>b</sub>",
+"σ<sub>c</sub>",
 "bearing (crushing) stress"
 ],
 [
-"F",
+"P",
 "transmitted load"
 ],
 [
@@ -24357,13 +24357,13 @@
 },
 "md-str-bolt-shear": {
 "title": "Bolt / Rivet Group Shear Stress",
-"latex": "S_s = \\frac{F_s}{n\\, n_s\\, A_s}",
+"latex": "\\tau = \\frac{F_s}{n\\, n_s\\, A_s}",
 "fallbackHtml": "<span class=\"math-var\">Bolt / Rivet Group Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "shear stress per bolt/rivet"
 ],
 [
@@ -24453,7 +24453,7 @@
 },
 "md-str-torsion-hollow": {
 "title": "Torsional Stress (Hollow Circular Shaft)",
-"latex": "\\tau = \\frac{16 T D}{\\pi (D^4 - d^4)}",
+"latex": "\\tau = \\frac{16 T D_o}{\\pi (D_o^4 - D_i^4)}",
 "fallbackHtml": "<span class=\"math-var\">Torsional Stress (Hollow Circular Shaft)</span>",
 "category": "2d",
 "measure": "area",
@@ -24467,11 +24467,11 @@
 "torque"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "outside diameter"
 ],
 [
-"d",
+"D<sub>i</sub>",
 "inside diameter"
 ]
 ],
@@ -24479,7 +24479,7 @@
 },
 "md-str-polar-hollow": {
 "title": "Polar Moment of Inertia (Hollow Circle)",
-"latex": "J = \\frac{\\pi}{32}(D^4 - d^4)",
+"latex": "J = \\frac{\\pi}{32}(D_o^4 - D_i^4)",
 "fallbackHtml": "<span class=\"math-var\">Polar Moment of Inertia (Hollow Circle)</span>",
 "category": "2d",
 "measure": "area",
@@ -24489,11 +24489,11 @@
 "polar moment of inertia"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "outside diameter"
 ],
 [
-"d",
+"D<sub>i</sub>",
 "inside diameter"
 ]
 ],
@@ -24553,13 +24553,13 @@
 },
 "md-str-flexure": {
 "title": "Flexure Formula (Bending Stress)",
-"latex": "\\sigma = \\frac{Mc}{I}",
+"latex": "\\sigma_b = \\frac{Mc}{I}",
 "fallbackHtml": "<span class=\"math-var\">Flexure Formula (Bending Stress)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ",
+"σ<sub>b</sub>",
 "bending (flexural) normal stress"
 ],
 [
@@ -24579,13 +24579,13 @@
 },
 "md-str-bending-solid": {
 "title": "Bending Stress (Solid Round Shaft)",
-"latex": "\\sigma = \\frac{32M}{\\pi D^3}",
+"latex": "\\sigma_b = \\frac{32M}{\\pi D^3}",
 "fallbackHtml": "<span class=\"math-var\">Bending Stress (Solid Round Shaft)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ",
+"σ<sub>b</sub>",
 "maximum bending stress"
 ],
 [
@@ -24601,13 +24601,13 @@
 },
 "md-str-bending-hollow": {
 "title": "Bending Stress (Hollow Round Shaft)",
-"latex": "\\sigma = \\frac{32 M D}{\\pi (D^4 - d^4)}",
+"latex": "\\sigma_b = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
 "fallbackHtml": "<span class=\"math-var\">Bending Stress (Hollow Round Shaft)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ",
+"σ<sub>b</sub>",
 "maximum outer-fiber bending stress"
 ],
 [
@@ -24615,11 +24615,11 @@
 "bending moment"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "outside diameter"
 ],
 [
-"d",
+"D<sub>i</sub>",
 "inside diameter"
 ]
 ],
@@ -24627,13 +24627,13 @@
 },
 "md-str-bending-rect": {
 "title": "Bending Stress (Rectangular Section)",
-"latex": "\\sigma = \\frac{M}{Z} = \\frac{6M}{b h^2}",
+"latex": "\\sigma_b = \\frac{M}{Z} = \\frac{6M}{b h^2}",
 "fallbackHtml": "<span class=\"math-var\">Bending Stress (Rectangular Section)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ",
+"σ<sub>b</sub>",
 "maximum bending stress"
 ],
 [
@@ -24657,7 +24657,7 @@
 },
 "md-str-beam-cant-c-m": {
 "title": "Cantilever Max Moment (End Load)",
-"latex": "M_{\\max} = FL",
+"latex": "M_{\\max} = PL",
 "fallbackHtml": "<span class=\"math-var\">Cantilever Max Moment (End Load)</span>",
 "category": "2d",
 "measure": "area",
@@ -24667,7 +24667,7 @@
 "maximum bending moment (at fixed wall)"
 ],
 [
-"F",
+"P",
 "concentrated end load"
 ],
 [
@@ -24679,7 +24679,7 @@
 },
 "md-str-beam-cant-c-d": {
 "title": "Cantilever Max Deflection (End Load)",
-"latex": "\\delta_{\\max} = \\frac{FL^3}{3EI}",
+"latex": "\\delta_{\\max} = \\frac{PL^3}{3EI}",
 "fallbackHtml": "<span class=\"math-var\">Cantilever Max Deflection (End Load)</span>",
 "category": "2d",
 "measure": "length",
@@ -24689,7 +24689,7 @@
 "maximum deflection (at free end)"
 ],
 [
-"F",
+"P",
 "concentrated end load"
 ],
 [
@@ -24813,7 +24813,7 @@
 },
 "md-str-beam-ss-c-m": {
 "title": "Simply Supported Max Moment (Midspan Load)",
-"latex": "M_{\\max} = \\frac{FL}{4}",
+"latex": "M_{\\max} = \\frac{PL}{4}",
 "fallbackHtml": "<span class=\"math-var\">Simply Supported Max Moment (Midspan Load)</span>",
 "category": "2d",
 "measure": "area",
@@ -24823,7 +24823,7 @@
 "maximum moment (at midspan)"
 ],
 [
-"F",
+"P",
 "concentrated midspan load"
 ],
 [
@@ -24835,7 +24835,7 @@
 },
 "md-str-beam-ss-c-d": {
 "title": "Simply Supported Max Deflection (Midspan Load)",
-"latex": "\\delta_{\\max} = \\frac{FL^3}{48EI}",
+"latex": "\\delta_{\\max} = \\frac{PL^3}{48EI}",
 "fallbackHtml": "<span class=\"math-var\">Simply Supported Max Deflection (Midspan Load)</span>",
 "category": "2d",
 "measure": "length",
@@ -24845,7 +24845,7 @@
 "maximum deflection (at midspan)"
 ],
 [
-"F",
+"P",
 "concentrated midspan load"
 ],
 [
@@ -24969,7 +24969,7 @@
 },
 "md-str-beam-fix-c-m": {
 "title": "Fixed-End Beam Max Moment (Midspan Load)",
-"latex": "M_{\\max} = \\frac{FL}{8}",
+"latex": "M_{\\max} = \\frac{PL}{8}",
 "fallbackHtml": "<span class=\"math-var\">Fixed-End Beam Max Moment (Midspan Load)</span>",
 "category": "2d",
 "measure": "area",
@@ -24979,7 +24979,7 @@
 "max moment (at fixed ends and midspan)"
 ],
 [
-"F",
+"P",
 "concentrated midspan load"
 ],
 [
@@ -24991,7 +24991,7 @@
 },
 "md-str-beam-fix-c-d": {
 "title": "Fixed-End Beam Max Deflection (Midspan Load)",
-"latex": "\\delta_{\\max} = \\frac{FL^3}{192EI}",
+"latex": "\\delta_{\\max} = \\frac{PL^3}{192EI}",
 "fallbackHtml": "<span class=\"math-var\">Fixed-End Beam Max Deflection (Midspan Load)</span>",
 "category": "2d",
 "measure": "length",
@@ -25001,7 +25001,7 @@
 "maximum deflection (at midspan)"
 ],
 [
-"F",
+"P",
 "concentrated midspan load"
 ],
 [
@@ -25205,13 +25205,13 @@
 },
 "md-str-col-euler": {
 "title": "Euler Critical Buckling Load (Long Column)",
-"latex": "F_c = \\frac{\\pi^2 E A}{(L_e / k)^2}",
+"latex": "P_{cr} = \\frac{\\pi^2 E A}{(L_e / k)^2}",
 "fallbackHtml": "<span class=\"math-var\">Euler Critical Buckling Load (Long Column)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"F<sub>c</sub>",
+"P<sub>cr</sub>",
 "critical elastic buckling load"
 ],
 [
@@ -25253,13 +25253,13 @@
 },
 "md-str-col-johnson": {
 "title": "J.B. Johnson Critical Load (Intermediate Column)",
-"latex": "F_c = S_y A \\left(1 - \\frac{S_y (L_e / k)^2}{4\\pi^2 E}\\right)",
+"latex": "P_{cr} = S_y A \\left(1 - \\frac{S_y (L_e / k)^2}{4\\pi^2 E}\\right)",
 "fallbackHtml": "<span class=\"math-var\">J.B. Johnson Critical Load (Intermediate Column)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"F<sub>c</sub>",
+"P<sub>cr</sub>",
 "critical column load"
 ],
 [
@@ -25283,17 +25283,17 @@
 },
 "md-str-col-eq-stress": {
 "title": "Equivalent Column Stress",
-"latex": "S_c = \\frac{F}{A}\\,\\alpha",
+"latex": "\\sigma_c = \\frac{P}{A}\\,\\alpha",
 "fallbackHtml": "<span class=\"math-var\">Equivalent Column Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "equivalent column compressive stress"
 ],
 [
-"F",
+"P",
 "applied compressive load"
 ],
 [
@@ -25361,7 +25361,7 @@
 },
 "md-str-col-fs": {
 "title": "Column Factor of Safety",
-"latex": "FS = \\frac{F_c}{F} = \\frac{S_y}{S_c}",
+"latex": "FS = \\frac{P_{cr}}{P} = \\frac{S_y}{\\sigma_c}",
 "fallbackHtml": "<span class=\"math-var\">Column Factor of Safety</span>",
 "category": "2d",
 "measure": "length",
@@ -25371,11 +25371,11 @@
 "factor of safety"
 ],
 [
-"F<sub>c</sub>",
+"P<sub>cr</sub>",
 "critical buckling load"
 ],
 [
-"F",
+"P",
 "applied axial load"
 ],
 [
@@ -25383,7 +25383,7 @@
 "yield strength"
 ],
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "equivalent column stress"
 ]
 ],
@@ -25391,7 +25391,7 @@
 },
 "md-str-col-secant-def": {
 "title": "Secant Formula: Eccentric Column Deflection",
-"latex": "\\delta_{\\max} = e\\left[\\sec\\left(\\frac{L}{2}\\sqrt{\\frac{F}{EI}}\\right) - 1\\right]",
+"latex": "\\delta_{\\max} = e\\left[\\sec\\left(\\frac{L}{2}\\sqrt{\\frac{P}{EI}}\\right) - 1\\right]",
 "fallbackHtml": "<span class=\"math-var\">Secant Formula: Eccentric Column Deflection</span>",
 "category": "2d",
 "measure": "length",
@@ -25409,7 +25409,7 @@
 "column length"
 ],
 [
-"F",
+"P",
 "axial load"
 ],
 [
@@ -25421,17 +25421,17 @@
 },
 "md-str-col-secant-stress": {
 "title": "Secant Formula: Eccentric Column Max Stress",
-"latex": "S_{\\max} = \\frac{F}{A}\\left[1 + \\frac{e c}{k^2}\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{F}{EA}}\\right)\\right]",
+"latex": "\\sigma_{\\max} = \\frac{P}{A}\\left[1 + \\frac{e c}{k^2}\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{P}{EA}}\\right)\\right]",
 "fallbackHtml": "<span class=\"math-var\">Secant Formula: Eccentric Column Max Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>max</sub>",
+"σ<sub>max</sub>",
 "maximum combined compressive stress"
 ],
 [
-"F, A",
+"P, A",
 "axial load and area"
 ],
 [
@@ -25669,7 +25669,7 @@
 },
 "md-str-kt": {
 "title": "Stress Concentration Factor",
-"latex": "K_t = \\frac{S_{\\max}}{S_{\\text{ave}}}",
+"latex": "K_t = \\frac{\\sigma_{\\max}}{\\sigma_{\\text{ave}}}",
 "fallbackHtml": "<span class=\"math-var\">Stress Concentration Factor</span>",
 "category": "2d",
 "measure": "length",
@@ -25679,11 +25679,11 @@
 "geometric stress concentration factor"
 ],
 [
-"S<sub>max</sub>",
+"σ<sub>max</sub>",
 "peak localized stress at discontinuity"
 ],
 [
-"S<sub>ave</sub>",
+"σ<sub>ave</sub>",
 "nominal (average) stress on net section"
 ]
 ],
@@ -25785,7 +25785,7 @@
 },
 "md-mech-friction": {
 "title": "Dry Friction Force (Impending Motion)",
-"latex": "F_f = \\mu N",
+"latex": "F_f = f N",
 "fallbackHtml": "<span class=\"math-var\">Dry Friction Force (Impending Motion)</span>",
 "category": "2d",
 "measure": "length",
@@ -25795,7 +25795,7 @@
 "maximum static (or kinetic) friction force"
 ],
 [
-"μ",
+"f",
 "coefficient of friction"
 ],
 [
@@ -25807,17 +25807,17 @@
 },
 "md-mech-friction-angle": {
 "title": "Angle of Friction / Repose",
-"latex": "\\mu = \\tan\\theta",
+"latex": "f = \\tan\\phi",
 "fallbackHtml": "<span class=\"math-var\">Angle of Friction / Repose</span>",
 "category": "2d",
 "measure": "angle",
 "legend": [
 [
-"μ",
+"f",
 "coefficient of static friction"
 ],
 [
-"θ",
+"φ",
 "maximum incline angle before sliding (angle of repose φ)"
 ]
 ],
@@ -25825,25 +25825,25 @@
 },
 "md-mech-belt-friction": {
 "title": "Belt / Rope Friction on a Drum",
-"latex": "\\frac{T_1}{T_2} = e^{\\mu \\beta}",
+"latex": "\\frac{F_1}{F_2} = e^{f \\theta}",
 "fallbackHtml": "<span class=\"math-var\">Belt / Rope Friction on a Drum</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"T<sub>1</sub>",
+"F<sub>1</sub>",
 "tight-side tension"
 ],
 [
-"T<sub>2</sub>",
+"F<sub>2</sub>",
 "slack-side tension"
 ],
 [
-"μ",
+"f",
 "coefficient of friction"
 ],
 [
-"β",
+"θ",
 "angle of contact (radians)"
 ]
 ],
@@ -26127,7 +26127,7 @@
 },
 "md-mech-parallel-axis": {
 "title": "Parallel-Axis (Transfer) Theorem",
-"latex": "I = I_g + A d^2",
+"latex": "I = \\bar{I} + A d^2",
 "fallbackHtml": "<span class=\"math-var\">Parallel-Axis (Transfer) Theorem</span>",
 "category": "2d",
 "measure": "area",
@@ -26137,7 +26137,7 @@
 "moment of inertia about new parallel axis"
 ],
 [
-"I<sub>g</sub>",
+"Ī",
 "centroidal moment of inertia"
 ],
 [
@@ -26179,13 +26179,13 @@
 },
 "md-mech-cf": {
 "title": "Centrifugal Force",
-"latex": "CF = \\frac{W}{g} \\omega^2 r",
+"latex": "F_c = \\frac{W}{g} \\omega^2 r",
 "fallbackHtml": "<span class=\"math-var\">Centrifugal Force</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"CF",
+"F<sub>c</sub>",
 "outward centrifugal force"
 ],
 [
@@ -26239,13 +26239,13 @@
 },
 "md-mech-rect-cv": {
 "title": "Uniform Rectilinear Motion",
-"latex": "s = v t",
+"latex": "S = v t",
 "fallbackHtml": "<span class=\"math-var\">Uniform Rectilinear Motion</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"s",
+"S",
 "distance traveled"
 ],
 [
@@ -26261,13 +26261,13 @@
 },
 "md-mech-rect-v": {
 "title": "Velocity-Time Relation (Constant Accel.)",
-"latex": "v_2 = v_1 \\pm a t",
+"latex": "v_f = v_o \\pm a t",
 "fallbackHtml": "<span class=\"math-var\">Velocity-Time Relation (Constant Accel.)</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"v<sub>2</sub>, v<sub>1</sub>",
+"v<sub>f</sub>, v<sub>o</sub>",
 "final and initial velocity"
 ],
 [
@@ -26283,13 +26283,13 @@
 },
 "md-mech-rect-v2": {
 "title": "Velocity-Distance Relation (Constant Accel.)",
-"latex": "v_2^2 = v_1^2 \\pm 2 a s",
+"latex": "v_f^2 = v_o^2 \\pm 2 a S",
 "fallbackHtml": "<span class=\"math-var\">Velocity-Distance Relation (Constant Accel.)</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"v<sub>2</sub>, v<sub>1</sub>",
+"v<sub>f</sub>, v<sub>o</sub>",
 "final and initial velocity"
 ],
 [
@@ -26297,7 +26297,7 @@
 "constant acceleration"
 ],
 [
-"s",
+"S",
 "displacement"
 ]
 ],
@@ -26305,17 +26305,17 @@
 },
 "md-mech-rect-s": {
 "title": "Displacement-Time Relation (Constant Accel.)",
-"latex": "s = v_1 t \\pm \\frac{1}{2} a t^2",
+"latex": "S = v_o t \\pm \\frac{1}{2} a t^2",
 "fallbackHtml": "<span class=\"math-var\">Displacement-Time Relation (Constant Accel.)</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"s",
+"S",
 "displacement"
 ],
 [
-"v<sub>1</sub>",
+"v<sub>o</sub>",
 "initial velocity"
 ],
 [
@@ -26331,17 +26331,17 @@
 },
 "md-mech-vert-hmax": {
 "title": "Vertical Throw Maximum Height",
-"latex": "s_{\\max} = \\frac{v_1^2}{2g}",
+"latex": "S_{\\max} = \\frac{v_o^2}{2g}",
 "fallbackHtml": "<span class=\"math-var\">Vertical Throw Maximum Height</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"s<sub>max</sub>",
+"S<sub>max</sub>",
 "maximum height reached"
 ],
 [
-"v<sub>1</sub>",
+"v<sub>o</sub>",
 "initial upward velocity"
 ],
 [
@@ -26353,7 +26353,7 @@
 },
 "md-mech-vert-time": {
 "title": "Vertical Throw Total Time of Flight",
-"latex": "t = \\frac{2 v_1}{g}",
+"latex": "t = \\frac{2 v_o}{g}",
 "fallbackHtml": "<span class=\"math-var\">Vertical Throw Total Time of Flight</span>",
 "category": "2d",
 "measure": "length",
@@ -26363,7 +26363,7 @@
 "total time up and back to launch level"
 ],
 [
-"v<sub>1</sub>",
+"v<sub>o</sub>",
 "initial upward velocity"
 ],
 [
@@ -26483,7 +26483,7 @@
 },
 "md-mech-impulse": {
 "title": "Impulse-Momentum Theorem",
-"latex": "F \\Delta t = m v_2 - m v_1",
+"latex": "F \\Delta t = m v_f - m v_o",
 "fallbackHtml": "<span class=\"math-var\">Impulse-Momentum Theorem</span>",
 "category": "2d",
 "measure": "length",
@@ -26497,7 +26497,7 @@
 "mass"
 ],
 [
-"v<sub>1</sub>, v<sub>2</sub>",
+"v<sub>o</sub>, v<sub>f</sub>",
 "initial and final velocity"
 ]
 ],
@@ -26586,7 +26586,7 @@
 ],
 [
 "φ",
-"angle of friction (tan φ = μ)"
+"angle of friction (tan φ = f)"
 ],
 [
 "v",
@@ -27293,7 +27293,7 @@
 },
 "md-tm-cam-phi-rad": {
 "title": "Cam Pressure Angle (Radial Follower)",
-"latex": "\\tan\\phi = \\frac{v}{\\omega(y_b + R)}",
+"latex": "\\tan\\phi = \\frac{v}{\\omega(r_b + R)}",
 "fallbackHtml": "<span class=\"math-var\">Cam Pressure Angle (Radial Follower)</span>",
 "category": "2d",
 "measure": "angle",
@@ -27311,7 +27311,7 @@
 "cam angular speed (rad/s)"
 ],
 [
-"y<sub>b</sub>",
+"r<sub>b</sub>",
 "base circle radius (x = 0)"
 ],
 [
@@ -27679,13 +27679,13 @@
 },
 "md-fail-de-shear-yield": {
 "title": "Distortion Energy Shear Yield Strength",
-"latex": "S_{sy} = 0.577\\,S_{yt}",
+"latex": "S_{ys} = 0.577\\,S_{yt}",
 "fallbackHtml": "<span class=\"math-var\">Distortion Energy Shear Yield Strength</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>sy</sub>",
+"S<sub>ys</sub>",
 "shear yield strength"
 ],
 [
@@ -27917,13 +27917,13 @@
 },
 "md-fail-design-stress": {
 "title": "Design (Allowable) Stress",
-"latex": "S_d = \\frac{S_y}{FS} \\quad\\text{or}\\quad S_d = \\frac{S_u}{FS}",
+"latex": "\\sigma_d = \\frac{S_y}{FS} \\quad\\text{or}\\quad \\sigma_d = \\frac{S_u}{FS}",
 "fallbackHtml": "<span class=\"math-var\">Design (Allowable) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>d</sub>",
+"σ<sub>d</sub>",
 "design (allowable) stress"
 ],
 [
@@ -27943,7 +27943,7 @@
 },
 "md-fail-fs": {
 "title": "Factor of Safety (Normal Stress)",
-"latex": "FS = \\frac{S_y}{S_{\\text{all}}} \\quad\\text{or}\\quad FS = \\frac{S_u}{S_{\\text{all}}}",
+"latex": "FS = \\frac{S_y}{\\sigma_d} \\quad\\text{or}\\quad FS = \\frac{S_u}{\\sigma_d}",
 "fallbackHtml": "<span class=\"math-var\">Factor of Safety (Normal Stress)</span>",
 "category": "2d",
 "measure": "length",
@@ -27957,7 +27957,7 @@
 "yield or ultimate material strength"
 ],
 [
-"S<sub>all</sub>",
+"σ<sub>d</sub>",
 "actual / allowable working stress"
 ]
 ],
@@ -27983,7 +27983,7 @@
 },
 "md-fail-fs-shear": {
 "title": "Factor of Safety (Shear / Tresca Basis)",
-"latex": "FS = \\frac{S_{ys}}{S_{s,\\max}},\\quad S_{ys} = \\frac{S_{yt}}{2}",
+"latex": "FS = \\frac{S_{ys}}{\\tau_{\\max}},\\quad S_{ys} = \\frac{S_{yt}}{2}",
 "fallbackHtml": "<span class=\"math-var\">Factor of Safety (Shear / Tresca Basis)</span>",
 "category": "2d",
 "measure": "length",
@@ -27997,7 +27997,7 @@
 "shear yield strength (Syt/2 under Tresca)"
 ],
 [
-"S<sub>s,max</sub>",
+"τ<sub>max</sub>",
 "maximum induced shear stress"
 ]
 ],
@@ -28027,7 +28027,7 @@
 },
 "md-fail-haigh-up": {
 "title": "Principal Total Strain Energy (Haigh)",
-"latex": "U_p = \\frac{1}{2}(\\sigma_1\\epsilon_1 + \\sigma_2\\epsilon_2 + \\sigma_3\\epsilon_3)",
+"latex": "U_p = \\frac{1}{2}(\\sigma_1\\varepsilon_1 + \\sigma_2\\varepsilon_2 + \\sigma_3\\varepsilon_3)",
 "fallbackHtml": "<span class=\"math-var\">Principal Total Strain Energy (Haigh)</span>",
 "category": "2d",
 "measure": "area",
@@ -28049,7 +28049,7 @@
 },
 "md-fail-hooke-3d": {
 "title": "3D Principal Strain (Generalized Hooke)",
-"latex": "\\epsilon_1 = \\frac{\\sigma_1}{E} - \\frac{\\nu}{E}(\\sigma_2 + \\sigma_3)",
+"latex": "\\varepsilon_1 = \\frac{\\sigma_1}{E} - \\frac{\\nu}{E}(\\sigma_2 + \\sigma_3)",
 "fallbackHtml": "<span class=\"math-var\">3D Principal Strain (Generalized Hooke)</span>",
 "category": "2d",
 "measure": "length",
@@ -28075,7 +28075,7 @@
 },
 "md-fail-st-venant": {
 "title": "Saint-Venant Max Principal Strain Limit",
-"latex": "\\epsilon = \\frac{S_{yt}}{E}",
+"latex": "\\varepsilon = \\frac{S_{yt}}{E}",
 "fallbackHtml": "<span class=\"math-var\">Saint-Venant Max Principal Strain Limit</span>",
 "category": "2d",
 "measure": "length",
@@ -28097,13 +28097,13 @@
 },
 "md-fail-fat-rev": {
 "title": "Fatigue Design (Completely Reversed)",
-"latex": "S_a = \\frac{S_e}{FS}",
+"latex": "\\sigma_a = \\frac{S_e}{FS}",
 "fallbackHtml": "<span class=\"math-var\">Fatigue Design (Completely Reversed)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>a</sub>",
+"σ<sub>a</sub>",
 "allowable alternating stress"
 ],
 [
@@ -28119,17 +28119,17 @@
 },
 "md-fail-fat-sm": {
 "title": "Fluctuating Mean Stress",
-"latex": "S_m = \\frac{S_{\\max} + S_{\\min}}{2}",
+"latex": "\\sigma_m = \\frac{\\sigma_{\\max} + \\sigma_{\\min}}{2}",
 "fallbackHtml": "<span class=\"math-var\">Fluctuating Mean Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>m</sub>",
+"σ<sub>m</sub>",
 "mean (steady) stress component"
 ],
 [
-"S<sub>max</sub>, S<sub>min</sub>",
+"σ<sub>max</sub>, σ<sub>min</sub>",
 "maximum and minimum cyclic stresses"
 ]
 ],
@@ -28137,17 +28137,17 @@
 },
 "md-fail-fat-sa": {
 "title": "Fluctuating Alternating Stress",
-"latex": "S_a = \\frac{S_{\\max} - S_{\\min}}{2}",
+"latex": "\\sigma_a = \\frac{\\sigma_{\\max} - \\sigma_{\\min}}{2}",
 "fallbackHtml": "<span class=\"math-var\">Fluctuating Alternating Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>a</sub>",
+"σ<sub>a</sub>",
 "alternating (amplitude) stress"
 ],
 [
-"S<sub>max</sub>, S<sub>min</sub>",
+"σ<sub>max</sub>, σ<sub>min</sub>",
 "maximum and minimum cyclic stresses"
 ]
 ],
@@ -28155,7 +28155,7 @@
 },
 "md-fail-fat-r": {
 "title": "Fatigue Stress Ratio (R)",
-"latex": "R = \\frac{S_{\\min}}{S_{\\max}}",
+"latex": "R = \\frac{\\sigma_{\\min}}{\\sigma_{\\max}}",
 "fallbackHtml": "<span class=\"math-var\">Fatigue Stress Ratio (R)</span>",
 "category": "2d",
 "measure": "length",
@@ -28165,7 +28165,7 @@
 "stress ratio"
 ],
 [
-"S<sub>min</sub>, S<sub>max</sub>",
+"σ<sub>min</sub>, σ<sub>max</sub>",
 "minimum and maximum cyclic stress"
 ]
 ],
@@ -28173,7 +28173,7 @@
 },
 "md-fail-fat-a": {
 "title": "Fatigue Amplitude Ratio (A)",
-"latex": "A = \\frac{S_a}{S_m}",
+"latex": "A = \\frac{\\sigma_a}{\\sigma_m}",
 "fallbackHtml": "<span class=\"math-var\">Fatigue Amplitude Ratio (A)</span>",
 "category": "2d",
 "measure": "length",
@@ -28183,11 +28183,11 @@
 "amplitude ratio"
 ],
 [
-"S<sub>a</sub>",
+"σ<sub>a</sub>",
 "alternating stress"
 ],
 [
-"S<sub>m</sub>",
+"σ<sub>m</sub>",
 "mean stress"
 ]
 ],
@@ -28195,7 +28195,7 @@
 },
 "md-fail-gerber": {
 "title": "Gerber Parabolic Fatigue Criterion",
-"latex": "\\frac{1}{FS} = FS\\left(\\frac{S_m}{S_u}\\right)^2 + K_f\\frac{S_a}{S_e}",
+"latex": "\\frac{1}{FS} = FS\\left(\\frac{\\sigma_m}{S_u}\\right)^2 + K_f\\frac{\\sigma_a}{S_e}",
 "fallbackHtml": "<span class=\"math-var\">Gerber Parabolic Fatigue Criterion</span>",
 "category": "2d",
 "measure": "area",
@@ -28205,7 +28205,7 @@
 "factor of safety"
 ],
 [
-"S<sub>m</sub>, S<sub>a</sub>",
+"σ<sub>m</sub>, σ<sub>a</sub>",
 "mean and alternating stress"
 ],
 [
@@ -28221,7 +28221,7 @@
 },
 "md-fail-goodman": {
 "title": "Modified Goodman Fatigue Criterion",
-"latex": "\\frac{1}{FS} = \\frac{S_m}{S_u} + K_f\\frac{S_a}{S_e}",
+"latex": "\\frac{1}{FS} = \\frac{\\sigma_m}{S_u} + K_f\\frac{\\sigma_a}{S_e}",
 "fallbackHtml": "<span class=\"math-var\">Modified Goodman Fatigue Criterion</span>",
 "category": "2d",
 "measure": "area",
@@ -28231,7 +28231,7 @@
 "factor of safety"
 ],
 [
-"S<sub>m</sub>, S<sub>a</sub>",
+"σ<sub>m</sub>, σ<sub>a</sub>",
 "mean and alternating stress"
 ],
 [
@@ -28247,7 +28247,7 @@
 },
 "md-fail-soderberg": {
 "title": "Soderberg Fatigue Criterion",
-"latex": "\\frac{1}{FS} = \\frac{S_m}{S_y} + K_f\\frac{S_a}{S_e}",
+"latex": "\\frac{1}{FS} = \\frac{\\sigma_m}{S_y} + K_f\\frac{\\sigma_a}{S_e}",
 "fallbackHtml": "<span class=\"math-var\">Soderberg Fatigue Criterion</span>",
 "category": "2d",
 "measure": "area",
@@ -28257,7 +28257,7 @@
 "factor of safety"
 ],
 [
-"S<sub>m</sub>, S<sub>a</sub>",
+"σ<sub>m</sub>, σ<sub>a</sub>",
 "mean and alternating stress"
 ],
 [
@@ -28273,7 +28273,7 @@
 },
 "md-fail-asme-ell": {
 "title": "ASME Elliptic Fatigue Criterion",
-"latex": "\\frac{1}{FS^2} = \\left(\\frac{S_m}{S_y}\\right)^2 + \\left(\\frac{K_f S_a}{S_e}\\right)^2",
+"latex": "\\frac{1}{FS^2} = \\left(\\frac{\\sigma_m}{S_y}\\right)^2 + \\left(\\frac{K_f \\sigma_a}{S_e}\\right)^2",
 "fallbackHtml": "<span class=\"math-var\">ASME Elliptic Fatigue Criterion</span>",
 "category": "2d",
 "measure": "area",
@@ -28283,7 +28283,7 @@
 "factor of safety"
 ],
 [
-"S<sub>m</sub>, S<sub>a</sub>",
+"σ<sub>m</sub>, σ<sub>a</sub>",
 "mean and alternating stress"
 ],
 [
@@ -28299,21 +28299,21 @@
 },
 "md-fail-smax": {
 "title": "Maximum Fluctuating Stress",
-"latex": "S_{\\max} = S_m + S_a",
+"latex": "\\sigma_{\\max} = \\sigma_m + \\sigma_a",
 "fallbackHtml": "<span class=\"math-var\">Maximum Fluctuating Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>max</sub>",
+"σ<sub>max</sub>",
 "maximum cyclic stress"
 ],
 [
-"S<sub>m</sub>",
+"σ<sub>m</sub>",
 "mean stress"
 ],
 [
-"S<sub>a</sub>",
+"σ<sub>a</sub>",
 "alternating stress"
 ]
 ],
@@ -28321,21 +28321,21 @@
 },
 "md-fail-smin": {
 "title": "Minimum Fluctuating Stress",
-"latex": "S_{\\min} = S_m - S_a",
+"latex": "\\sigma_{\\min} = \\sigma_m - \\sigma_a",
 "fallbackHtml": "<span class=\"math-var\">Minimum Fluctuating Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>min</sub>",
+"σ<sub>min</sub>",
 "minimum cyclic stress"
 ],
 [
-"S<sub>m</sub>",
+"σ<sub>m</sub>",
 "mean stress"
 ],
 [
-"S<sub>a</sub>",
+"σ<sub>a</sub>",
 "alternating stress"
 ]
 ],
@@ -28343,7 +28343,7 @@
 },
 "md-shf-tau-solid": {
 "title": "Solid Shaft Torsional Shear Stress",
-"latex": "\\tau = \\frac{Tc}{J} = \\frac{16T}{\\pi D_s^3}",
+"latex": "\\tau = \\frac{Tc}{J} = \\frac{16T}{\\pi D^3}",
 "fallbackHtml": "<span class=\"math-var\">Solid Shaft Torsional Shear Stress</span>",
 "category": "2d",
 "measure": "area",
@@ -28357,7 +28357,7 @@
 "transmitted torque"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ]
 ],
@@ -28409,13 +28409,13 @@
 },
 "md-shf-sig-solid": {
 "title": "Solid Shaft Bending Stress",
-"latex": "\\sigma_f = \\frac{32M}{\\pi D_s^3}",
+"latex": "\\sigma_b = \\frac{32M}{\\pi D^3}",
 "fallbackHtml": "<span class=\"math-var\">Solid Shaft Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ<sub>f</sub>",
+"σ<sub>b</sub>",
 "maximum flexural (bending) stress"
 ],
 [
@@ -28423,7 +28423,7 @@
 "bending moment"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ]
 ],
@@ -28431,13 +28431,13 @@
 },
 "md-shf-sig-hollow": {
 "title": "Hollow Shaft Bending Stress",
-"latex": "\\sigma_f = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
+"latex": "\\sigma_b = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
 "fallbackHtml": "<span class=\"math-var\">Hollow Shaft Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ<sub>f</sub>",
+"σ<sub>b</sub>",
 "maximum outer-fiber bending stress"
 ],
 [
@@ -28519,7 +28519,7 @@
 },
 "md-shf-comb-tau-s": {
 "title": "Solid Shaft Combined Max Shear Stress",
-"latex": "\\tau_{\\max} = \\frac{16 T_e}{\\pi D_s^3}",
+"latex": "\\tau_{\\max} = \\frac{16 T_e}{\\pi D^3}",
 "fallbackHtml": "<span class=\"math-var\">Solid Shaft Combined Max Shear Stress</span>",
 "category": "2d",
 "measure": "area",
@@ -28533,7 +28533,7 @@
 "equivalent torque √(T² + M²)"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ]
 ],
@@ -28541,7 +28541,7 @@
 },
 "md-shf-comb-sig-s": {
 "title": "Solid Shaft Combined Max Normal Stress",
-"latex": "\\sigma_{\\max} = \\frac{32 M_e}{\\pi D_s^3}",
+"latex": "\\sigma_{\\max} = \\frac{32 M_e}{\\pi D^3}",
 "fallbackHtml": "<span class=\"math-var\">Solid Shaft Combined Max Normal Stress</span>",
 "category": "2d",
 "measure": "area",
@@ -28555,7 +28555,7 @@
 "equivalent bending moment ½(M + √(T²+M²))"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ]
 ],
@@ -28615,7 +28615,7 @@
 },
 "md-shf-shock-tau-s": {
 "title": "ASME Solid Shaft Shear (Shock & Fatigue)",
-"latex": "\\tau_{\\max} = \\frac{16}{\\pi D_s^3}\\sqrt{(K_s T)^2 + (K_m M)^2}",
+"latex": "\\tau_{\\max} = \\frac{16}{\\pi D^3}\\sqrt{(K_s T)^2 + (K_m M)^2}",
 "fallbackHtml": "<span class=\"math-var\">ASME Solid Shaft Shear (Shock & Fatigue)</span>",
 "category": "2d",
 "measure": "area",
@@ -28625,7 +28625,7 @@
 "design max shear stress"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ],
 [
@@ -28641,7 +28641,7 @@
 },
 "md-shf-shock-sig-s": {
 "title": "ASME Solid Shaft Principal Stress (Shock)",
-"latex": "\\sigma_{\\max} = \\frac{16}{\\pi D_s^3}\\left[K_m M + \\sqrt{(K_s T)^2 + (K_m M)^2}\\right]",
+"latex": "\\sigma_{\\max} = \\frac{16}{\\pi D^3}\\left[K_m M + \\sqrt{(K_s T)^2 + (K_m M)^2}\\right]",
 "fallbackHtml": "<span class=\"math-var\">ASME Solid Shaft Principal Stress (Shock)</span>",
 "category": "2d",
 "measure": "area",
@@ -28651,7 +28651,7 @@
 "maximum principal normal stress"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "solid shaft diameter"
 ],
 [
@@ -29045,13 +29045,13 @@
 },
 "md-shf-vert-shear": {
 "title": "Transverse (Vertical) Shear Stress",
-"latex": "S_v = \\frac{VQ}{Ib}",
+"latex": "\\tau = \\frac{VQ}{Ib}",
 "fallbackHtml": "<span class=\"math-var\">Transverse (Vertical) Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>v</sub>",
+"τ",
 "transverse shear stress"
 ],
 [
@@ -29171,21 +29171,21 @@
 },
 "md-shf-tors-axial": {
 "title": "Combined Torsion & Axial Max Normal Stress",
-"latex": "\\sigma_{t,\\max} = \\frac{S_a}{2} + \\sqrt{\\left(\\frac{S_a}{2}\\right)^2 + S_s^2}",
+"latex": "\\sigma_{\\max} = \\frac{\\sigma}{2} + \\sqrt{\\left(\\frac{\\sigma}{2}\\right)^2 + \\tau^2}",
 "fallbackHtml": "<span class=\"math-var\">Combined Torsion & Axial Max Normal Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"σ<sub>t,max</sub>",
+"σ<sub>max</sub>",
 "maximum principal tensile stress"
 ],
 [
-"S<sub>a</sub>",
+"σ",
 "direct axial stress (F/A, + tension)"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "torsional shear stress"
 ]
 ],
@@ -29403,13 +29403,13 @@
 },
 "md-key-shear": {
 "title": "Key Shearing Stress",
-"latex": "S_s = \\frac{F}{b L}",
+"latex": "\\tau = \\frac{F}{b L}",
 "fallbackHtml": "<span class=\"math-var\">Key Shearing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "key shearing stress"
 ],
 [
@@ -29429,13 +29429,13 @@
 },
 "md-key-crush": {
 "title": "Key Compressive (Crushing) Stress",
-"latex": "S_c = \\frac{F}{\\frac{1}{2} t L}",
+"latex": "\\sigma_c = \\frac{F}{\\frac{1}{2} t L}",
 "fallbackHtml": "<span class=\"math-var\">Key Compressive (Crushing) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "key bearing/crushing stress"
 ],
 [
@@ -29499,13 +29499,13 @@
 },
 "md-key-allow-ss": {
 "title": "Key Allowable Shear Stress",
-"latex": "S_s = \\frac{S_{ys}}{FS}",
+"latex": "\\tau = \\frac{S_{ys}}{FS}",
 "fallbackHtml": "<span class=\"math-var\">Key Allowable Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "allowable key shear stress"
 ],
 [
@@ -29521,13 +29521,13 @@
 },
 "md-key-allow-sc": {
 "title": "Key Allowable Crushing Stress",
-"latex": "S_c = \\frac{S_{yc}}{FS}",
+"latex": "\\sigma_c = \\frac{S_{yc}}{FS}",
 "fallbackHtml": "<span class=\"math-var\">Key Allowable Crushing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "allowable compressive (bearing) stress"
 ],
 [
@@ -29591,17 +29591,17 @@
 },
 "md-key-shaft-75": {
 "title": "Keyway Shaft Strength Reduction (25%)",
-"latex": "S_{s,\\text{shaft}} = 0.75\\,S_{s,\\text{key}}",
+"latex": "\\tau_{\\text{shaft}} = 0.75\\,\\tau_{\\text{key}}",
 "fallbackHtml": "<span class=\"math-var\">Keyway Shaft Strength Reduction (25%)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s,shaft</sub>",
+"τ<sub>shaft</sub>",
 "effective allowable shaft shear stress"
 ],
 [
-"S<sub>s,key</sub>",
+"τ<sub>key</sub>",
 "key allowable shear stress (same material)"
 ]
 ],
@@ -29631,7 +29631,7 @@
 },
 "md-spl-torque-p": {
 "title": "Spline Torque Capacity (Pressure)",
-"latex": "T = p A R_m",
+"latex": "T = P A R_m",
 "fallbackHtml": "<span class=\"math-var\">Spline Torque Capacity (Pressure)</span>",
 "category": "2d",
 "measure": "area",
@@ -29641,7 +29641,7 @@
 "torque capacity"
 ],
 [
-"p",
+"P",
 "permissible bearing pressure (1000 psi if sliding under load)"
 ],
 [
@@ -29657,13 +29657,13 @@
 },
 "md-spl-pressure": {
 "title": "Spline Bearing Pressure",
-"latex": "p = \\frac{F}{A}",
+"latex": "P = \\frac{F}{A}",
 "fallbackHtml": "<span class=\"math-var\">Spline Bearing Pressure</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"p",
+"P",
 "bearing pressure on spline sides"
 ],
 [
@@ -29749,13 +29749,13 @@
 },
 "md-spl-shear": {
 "title": "Spline Tooth Shearing Stress",
-"latex": "S_s = \\frac{F}{w L n_t}",
+"latex": "\\tau = \\frac{F}{b L n_t}",
 "fallbackHtml": "<span class=\"math-var\">Spline Tooth Shearing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "shear stress across spline tooth roots"
 ],
 [
@@ -29763,7 +29763,7 @@
 "total tangential force"
 ],
 [
-"w",
+"b",
 "spline tooth width"
 ],
 [
@@ -29779,17 +29779,17 @@
 },
 "md-spl-crush": {
 "title": "Spline Side Crushing Stress",
-"latex": "S_c = \\frac{F_c}{n_t h L}",
+"latex": "\\sigma_c = \\frac{F}{n_t h L}",
 "fallbackHtml": "<span class=\"math-var\">Spline Side Crushing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "crushing (bearing) stress on spline sides"
 ],
 [
-"F<sub>c</sub>",
+"F",
 "total tangential contact force"
 ],
 [
@@ -29859,7 +29859,7 @@
 },
 "md-cpl-comp-t": {
 "title": "Compression Coupling Friction Torque",
-"latex": "T = F_f \\left(\\frac{d}{2}\\right)",
+"latex": "T = F_f \\left(\\frac{D}{2}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Compression Coupling Friction Torque</span>",
 "category": "2d",
 "measure": "area",
@@ -29873,7 +29873,7 @@
 "tangential friction force on shaft"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ]
 ],
@@ -29881,7 +29881,7 @@
 },
 "md-cpl-comp-p": {
 "title": "Compression Coupling Clamping Pressure",
-"latex": "P = \\frac{F}{\\frac{1}{2} L d}",
+"latex": "P = \\frac{F}{\\frac{1}{2} L D}",
 "fallbackHtml": "<span class=\"math-var\">Compression Coupling Clamping Pressure</span>",
 "category": "2d",
 "measure": "area",
@@ -29899,7 +29899,7 @@
 "coupling sleeve length"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ]
 ],
@@ -29907,7 +29907,7 @@
 },
 "md-cpl-comp-ff": {
 "title": "Compression Coupling Friction Force",
-"latex": "F_f = \\mu P A",
+"latex": "F_f = f P A",
 "fallbackHtml": "<span class=\"math-var\">Compression Coupling Friction Force</span>",
 "category": "2d",
 "measure": "length",
@@ -29917,7 +29917,7 @@
 "total tangential friction force"
 ],
 [
-"μ",
+"f",
 "coefficient of friction (0.3 if not given)"
 ],
 [
@@ -29933,7 +29933,7 @@
 },
 "md-cpl-comp-a": {
 "title": "Compression Coupling Contact Area",
-"latex": "A = \\frac{1}{2}\\pi d L",
+"latex": "A = \\frac{1}{2}\\pi D L",
 "fallbackHtml": "<span class=\"math-var\">Compression Coupling Contact Area</span>",
 "category": "2d",
 "measure": "area",
@@ -29943,7 +29943,7 @@
 "cylindrical contact area per shaft"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ],
 [
@@ -29955,7 +29955,7 @@
 },
 "md-cpl-comp-fb": {
 "title": "Compression Coupling Force per Bolt",
-"latex": "F_b = \\frac{\\pi}{4} d_b^2 S_t",
+"latex": "F_b = \\frac{\\pi}{4} d_b^2 \\sigma_t",
 "fallbackHtml": "<span class=\"math-var\">Compression Coupling Force per Bolt</span>",
 "category": "2d",
 "measure": "length",
@@ -29969,7 +29969,7 @@
 "bolt core / nominal diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "permissible tensile stress of bolt"
 ]
 ],
@@ -29999,7 +29999,7 @@
 },
 "md-cpl-muff-ts": {
 "title": "Muff Coupling Torque (Key Shear)",
-"latex": "T = b S_s \\left(\\frac{L}{2}\\right)\\left(\\frac{d}{2}\\right)",
+"latex": "T = b \\tau \\left(\\frac{L}{2}\\right)\\left(\\frac{D}{2}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Muff Coupling Torque (Key Shear)</span>",
 "category": "2d",
 "measure": "area",
@@ -30013,7 +30013,7 @@
 "key width"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "allowable key shear stress"
 ],
 [
@@ -30021,7 +30021,7 @@
 "total muff length"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ]
 ],
@@ -30029,7 +30029,7 @@
 },
 "md-cpl-muff-tc": {
 "title": "Muff Coupling Torque (Key Crushing)",
-"latex": "T = S_c \\left(\\frac{L}{2}\\right)\\left(\\frac{t}{2}\\right)\\left(\\frac{d}{2}\\right)",
+"latex": "T = \\sigma_c \\left(\\frac{L}{2}\\right)\\left(\\frac{t}{2}\\right)\\left(\\frac{D}{2}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Muff Coupling Torque (Key Crushing)</span>",
 "category": "2d",
 "measure": "area",
@@ -30039,7 +30039,7 @@
 "torque capacity based on key crushing"
 ],
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "allowable crushing (bearing) stress"
 ],
 [
@@ -30051,7 +30051,7 @@
 "key thickness"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ]
 ],
@@ -30059,13 +30059,13 @@
 },
 "md-cpl-muff-ss": {
 "title": "Muff Coupling Sleeve Shear Stress",
-"latex": "S_s = \\frac{16 T D}{\\pi (D^4 - d^4)}",
+"latex": "\\tau = \\frac{16 T D_o}{\\pi (D_o^4 - D^4)}",
 "fallbackHtml": "<span class=\"math-var\">Muff Coupling Sleeve Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "torsional shear stress in hollow muff"
 ],
 [
@@ -30073,11 +30073,11 @@
 "transmitted torque"
 ],
 [
-"D",
+"D<sub>o</sub>",
 "muff outside diameter"
 ],
 [
-"d",
+"D",
 "shaft (inside) diameter"
 ]
 ],
@@ -30085,17 +30085,17 @@
 },
 "md-cpl-muff-dim": {
 "title": "Muff Coupling Empirical Outer Diameter",
-"latex": "D = 2d + 13\\text{ mm}",
+"latex": "D_o = 2D + 13\\text{ mm}",
 "fallbackHtml": "<span class=\"math-var\">Muff Coupling Empirical Outer Diameter</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"D",
+"D<sub>o</sub>",
 "muff outside diameter (mm)"
 ],
 [
-"d",
+"D",
 "shaft diameter (mm)"
 ]
 ],
@@ -30103,7 +30103,7 @@
 },
 "md-cpl-muff-len": {
 "title": "Muff Coupling Empirical Length",
-"latex": "L = 3.5\\,d",
+"latex": "L = 3.5\\,D",
 "fallbackHtml": "<span class=\"math-var\">Muff Coupling Empirical Length</span>",
 "category": "2d",
 "measure": "length",
@@ -30113,7 +30113,7 @@
 "total muff sleeve length"
 ],
 [
-"d",
+"D",
 "shaft diameter"
 ]
 ],
@@ -30165,13 +30165,13 @@
 },
 "md-cpl-flg-sc": {
 "title": "Flange Coupling Bolt Bearing Stress",
-"latex": "S_c = \\frac{2T}{n d_b t D_{bc}} = \\frac{F_b}{t d_b}",
+"latex": "\\sigma_c = \\frac{2T}{n d_b t D_{bc}} = \\frac{F_b}{t d_b}",
 "fallbackHtml": "<span class=\"math-var\">Flange Coupling Bolt Bearing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "compressive (bearing) stress on bolt/flange"
 ],
 [
@@ -30199,13 +30199,13 @@
 },
 "md-cpl-flg-ss": {
 "title": "Flange Coupling Bolt Shear Stress",
-"latex": "S_s = \\frac{8T}{\\pi d_b^2 n D_{bc}} = \\frac{F_b}{\\frac{\\pi}{4} d_b^2}",
+"latex": "\\tau = \\frac{8T}{\\pi d_b^2 n D_{bc}} = \\frac{F_b}{\\frac{\\pi}{4} d_b^2}",
 "fallbackHtml": "<span class=\"math-var\">Flange Coupling Bolt Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "bolt direct shearing stress"
 ],
 [
@@ -30307,13 +30307,13 @@
 },
 "md-cpl-bpin-ss": {
 "title": "Bushed-Pin Direct Shear Stress",
-"latex": "S_s = \\frac{W_b}{\\frac{\\pi}{4} d_1^2}",
+"latex": "\\tau = \\frac{W_b}{\\frac{\\pi}{4} d_1^2}",
 "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Direct Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "direct shear stress in steel pin"
 ],
 [
@@ -30351,7 +30351,7 @@
 },
 "md-cpl-bpin-smax": {
 "title": "Bushed-Pin Max Principal Stress",
-"latex": "\\sigma_{\\max} = \\frac{1}{2}\\left(\\sigma_b + \\sqrt{\\sigma_b^2 + 4 S_s^2}\\right)",
+"latex": "\\sigma_{\\max} = \\frac{1}{2}\\left(\\sigma_b + \\sqrt{\\sigma_b^2 + 4 \\tau^2}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Max Principal Stress</span>",
 "category": "2d",
 "measure": "area",
@@ -30365,7 +30365,7 @@
 "pin bending stress"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "pin direct shear stress"
 ]
 ],
@@ -30373,13 +30373,13 @@
 },
 "md-cpl-bpin-ssmax": {
 "title": "Bushed-Pin Max Shear Stress",
-"latex": "S_{s,\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4 S_s^2}",
+"latex": "\\tau_{\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4 \\tau^2}",
 "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Max Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s,max</sub>",
+"τ<sub>max</sub>",
 "maximum combined shear stress in pin"
 ],
 [
@@ -30387,7 +30387,7 @@
 "pin bending stress"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "pin direct shear stress"
 ]
 ],
@@ -30395,13 +30395,13 @@
 },
 "md-pin-kn-rod": {
 "title": "Knuckle Joint Rod Tensile Stress",
-"latex": "S_t = \\frac{F}{\\frac{\\pi}{4} D^2}",
+"latex": "\\sigma_t = \\frac{F}{\\frac{\\pi}{4} D^2}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Rod Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "tensile stress in solid rod"
 ],
 [
@@ -30417,13 +30417,13 @@
 },
 "md-pin-kn-eye-t": {
 "title": "Knuckle Joint Eye Net Tensile Stress",
-"latex": "S_{t1} = \\frac{F}{(d_o - d) b}",
+"latex": "\\sigma_t = \\frac{F}{(d_o - d) b}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Eye Net Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>t1</sub>",
+"σ<sub>t</sub>",
 "tensile stress across eye net section"
 ],
 [
@@ -30447,13 +30447,13 @@
 },
 "md-pin-kn-fork-t": {
 "title": "Knuckle Joint Fork (Clevis) Tensile Stress",
-"latex": "S_{t2} = \\frac{F}{2 a (d_o - d)}",
+"latex": "\\sigma_t = \\frac{F}{2 a (d_o - d)}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Fork (Clevis) Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>t2</sub>",
+"σ<sub>t</sub>",
 "tensile stress across double-eye fork"
 ],
 [
@@ -30477,13 +30477,13 @@
 },
 "md-pin-kn-eye-c": {
 "title": "Knuckle Joint Pin-on-Eye Bearing Stress",
-"latex": "S_c = \\frac{F}{d b}",
+"latex": "\\sigma_c = \\frac{F}{d b}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin-on-Eye Bearing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "crushing/bearing stress on central eye"
 ],
 [
@@ -30503,13 +30503,13 @@
 },
 "md-pin-kn-fork-c": {
 "title": "Knuckle Joint Pin-on-Fork Bearing Stress",
-"latex": "S_{c1} = \\frac{F}{2 a d}",
+"latex": "\\sigma_c = \\frac{F}{2 a d}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin-on-Fork Bearing Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c1</sub>",
+"σ<sub>c</sub>",
 "crushing/bearing stress on fork jaws"
 ],
 [
@@ -30529,13 +30529,13 @@
 },
 "md-pin-kn-shear": {
 "title": "Knuckle Joint Pin Double Shear Stress",
-"latex": "S_s = \\frac{2F}{\\pi d^2}",
+"latex": "\\tau = \\frac{2F}{\\pi d^2}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin Double Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "pin shear stress (double shear)"
 ],
 [
@@ -30551,13 +30551,13 @@
 },
 "md-pin-kn-tear-eye": {
 "title": "Knuckle Joint Eye Tear-Out Shear",
-"latex": "S_{s1} = \\frac{F}{(d_o - d) b}",
+"latex": "\\tau = \\frac{F}{(d_o - d) b}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Eye Tear-Out Shear</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s1</sub>",
+"τ",
 "tear-out shear stress in central eye"
 ],
 [
@@ -30577,13 +30577,13 @@
 },
 "md-pin-kn-tear-fork": {
 "title": "Knuckle Joint Fork Tear-Out Shear",
-"latex": "S_{s2} = \\frac{F}{2 a (d_o - d)}",
+"latex": "\\tau = \\frac{F}{2 a (d_o - d)}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Fork Tear-Out Shear</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s2</sub>",
+"τ",
 "tear-out shear stress in fork jaws"
 ],
 [
@@ -30603,13 +30603,13 @@
 },
 "md-pin-kn-bend": {
 "title": "Knuckle Joint Pin Bending Stress",
-"latex": "S_b = \\frac{M c}{I},\\quad M = \\frac{F b}{8}",
+"latex": "\\sigma_b = \\frac{M c}{I},\\quad M = \\frac{F b}{8}",
 "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "maximum bending stress at pin center"
 ],
 [
@@ -30629,7 +30629,7 @@
 },
 "md-pin-taper-hp": {
 "title": "Taper Pin Diameter (from HP & RPM)",
-"latex": "d = 283\\left(\\frac{\\text{HP}}{N D S}\\right)^{0.5}",
+"latex": "d = 283\\left(\\frac{\\text{HP}}{N D \\tau}\\right)^{0.5}",
 "fallbackHtml": "<span class=\"math-var\">Taper Pin Diameter (from HP & RPM)</span>",
 "category": "2d",
 "measure": "length",
@@ -30651,7 +30651,7 @@
 "shaft diameter (in.)"
 ],
 [
-"S",
+"τ",
 "safe shear stress (psi)"
 ]
 ],
@@ -30659,7 +30659,7 @@
 },
 "md-pin-taper-t": {
 "title": "Taper Pin Diameter (from Torque)",
-"latex": "d = 1.13\\left(\\frac{T}{D S}\\right)^{0.5}",
+"latex": "d = 1.13\\left(\\frac{T}{D \\tau}\\right)^{0.5}",
 "fallbackHtml": "<span class=\"math-var\">Taper Pin Diameter (from Torque)</span>",
 "category": "2d",
 "measure": "length",
@@ -30677,7 +30677,7 @@
 "shaft diameter (in.)"
 ],
 [
-"S",
+"τ",
 "safe shear stress (psi)"
 ]
 ],
@@ -30685,13 +30685,13 @@
 },
 "md-pin-taper-s": {
 "title": "Taper Pin Shear Stress",
-"latex": "S = \\frac{1.27\\,T}{D d^2}",
+"latex": "\\tau = \\frac{1.27\\,T}{D d^2}",
 "fallbackHtml": "<span class=\"math-var\">Taper Pin Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"τ",
 "shear stress in taper pin"
 ],
 [
@@ -30741,7 +30741,7 @@
 },
 "md-clt-up-f": {
 "title": "Disc Clutch Axial Force (Uniform Pressure)",
-"latex": "F = p\\,\\pi (r_o^2 - r_i^2)",
+"latex": "F = P\\,\\pi (r_o^2 - r_i^2)",
 "fallbackHtml": "<span class=\"math-var\">Disc Clutch Axial Force (Uniform Pressure)</span>",
 "category": "2d",
 "measure": "length",
@@ -30751,8 +30751,8 @@
 "axial engaging force"
 ],
 [
-"p",
-"uniform contact pressure (p = Pmax)"
+"P",
+"uniform contact pressure (P = Pmax)"
 ],
 [
 "r<sub>o</sub>, r<sub>i</sub>",
@@ -30763,7 +30763,7 @@
 },
 "md-clt-up-rm": {
 "title": "Mean Friction Radius (Uniform Pressure)",
-"latex": "R_m = \\frac{2}{3}\\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2} = \\frac{1}{3}\\frac{D^3 - d^3}{D^2 - d^2}",
+"latex": "R_m = \\frac{2}{3}\\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2} = \\frac{1}{3}\\frac{D_o^3 - D_i^3}{D_o^2 - D_i^2}",
 "fallbackHtml": "<span class=\"math-var\">Mean Friction Radius (Uniform Pressure)</span>",
 "category": "2d",
 "measure": "length",
@@ -30777,7 +30777,7 @@
 "outer and inner radii"
 ],
 [
-"D, d",
+"D<sub>o</sub>, D<sub>i</sub>",
 "outer and inner diameters"
 ]
 ],
@@ -30884,7 +30884,7 @@
 "legend": [
 [
 "C",
-"uniform wear constant (p·r)"
+"uniform wear constant (P·r)"
 ],
 [
 "F",
@@ -31143,7 +31143,7 @@
 },
 "md-clt-energy": {
 "title": "Clutch Slip Energy Dissipated",
-"latex": "\\Delta E = \\frac{I_m (\\omega_1^2 - \\omega_2^2)}{2g}",
+"latex": "\\Delta E = \\frac{I_m (\\omega_o^2 - \\omega_f^2)}{2g}",
 "fallbackHtml": "<span class=\"math-var\">Clutch Slip Energy Dissipated</span>",
 "category": "2d",
 "measure": "area",
@@ -31157,7 +31157,7 @@
 "weight moment of inertia (W k²)"
 ],
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "initial and final angular speeds (rad/s)"
 ],
 [
@@ -31317,13 +31317,13 @@
 },
 "md-clt-cent-p": {
 "title": "Centrifugal Clutch Shoe Pressure",
-"latex": "p = \\frac{F_{\\text{net}}}{A_c},\\quad A_c = R\\theta_{\\text{rad}} b",
+"latex": "P = \\frac{F_{\\text{net}}}{A_c},\\quad A_c = R\\theta_{\\text{rad}} b",
 "fallbackHtml": "<span class=\"math-var\">Centrifugal Clutch Shoe Pressure</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"p",
+"P",
 "lining contact pressure"
 ],
 [
@@ -31587,13 +31587,13 @@
 },
 "md-brk-band-st": {
 "title": "Band Brake Tensile Stress",
-"latex": "S_t = \\frac{F_1}{b t}",
+"latex": "\\sigma_t = \\frac{F_1}{b t}",
 "fallbackHtml": "<span class=\"math-var\">Band Brake Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "tensile stress in steel band"
 ],
 [
@@ -31639,7 +31639,7 @@
 },
 "md-brk-band-thick": {
 "title": "Band Thickness from Lining Pressure",
-"latex": "t = \\frac{P_{\\max} D}{2 S_t}",
+"latex": "t = \\frac{P_{\\max} D}{2 \\sigma_t}",
 "fallbackHtml": "<span class=\"math-var\">Band Thickness from Lining Pressure</span>",
 "category": "2d",
 "measure": "length",
@@ -31657,7 +31657,7 @@
 "drum diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable band tensile stress"
 ]
 ],
@@ -31665,7 +31665,7 @@
 },
 "md-brk-blk-ccw": {
 "title": "Single Block Brake Lever Force (CCW)",
-"latex": "R = \\frac{P a + F c}{a + b}",
+"latex": "R = \\frac{N a + F c}{a + b}",
 "fallbackHtml": "<span class=\"math-var\">Single Block Brake Lever Force (CCW)</span>",
 "category": "2d",
 "measure": "length",
@@ -31675,7 +31675,7 @@
 "applied lever force"
 ],
 [
-"P",
+"N",
 "normal force on block"
 ],
 [
@@ -31691,7 +31691,7 @@
 },
 "md-brk-blk-cw": {
 "title": "Single Block Brake Lever Force (CW)",
-"latex": "R = \\frac{P a - F c}{a + b}",
+"latex": "R = \\frac{N a - F c}{a + b}",
 "fallbackHtml": "<span class=\"math-var\">Single Block Brake Lever Force (CW)</span>",
 "category": "2d",
 "measure": "length",
@@ -31701,7 +31701,7 @@
 "applied lever force"
 ],
 [
-"P",
+"N",
 "normal force on block"
 ],
 [
@@ -31717,7 +31717,7 @@
 },
 "md-brk-blk-f": {
 "title": "Long-Shoe Block Brake Friction Force",
-"latex": "F = P f\\left[\\frac{4\\sin\\theta}{2\\theta_{\\text{rad}} + \\sin 2\\theta}\\right]",
+"latex": "F = N f\\left[\\frac{4\\sin\\theta}{2\\theta_{\\text{rad}} + \\sin 2\\theta}\\right]",
 "fallbackHtml": "<span class=\"math-var\">Long-Shoe Block Brake Friction Force</span>",
 "category": "2d",
 "measure": "length",
@@ -31727,7 +31727,7 @@
 "equivalent tangential friction force"
 ],
 [
-"P",
+"N",
 "normal force on shoe"
 ],
 [
@@ -31765,21 +31765,21 @@
 },
 "md-brk-blk-pmax-p": {
 "title": "Block Brake Normal Force (from Max Pressure)",
-"latex": "P = \\frac{p_{\\max} w r (2\\theta_{\\text{rad}} + \\sin 2\\theta)}{2}",
+"latex": "N = \\frac{P_{\\max} b r (2\\theta_{\\text{rad}} + \\sin 2\\theta)}{2}",
 "fallbackHtml": "<span class=\"math-var\">Block Brake Normal Force (from Max Pressure)</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"P",
+"N",
 "resultant normal force on block"
 ],
 [
-"p<sub>max</sub>",
+"P<sub>max</sub>",
 "maximum lining pressure (at center of shoe)"
 ],
 [
-"w",
+"b",
 "shoe face width"
 ],
 [
@@ -31795,7 +31795,7 @@
 },
 "md-brk-blk-pmax-t": {
 "title": "Block Brake Torque (from Max Pressure)",
-"latex": "T = 2 f p_{\\max} w r^2 \\sin\\theta",
+"latex": "T = 2 f P_{\\max} b r^2 \\sin\\theta",
 "fallbackHtml": "<span class=\"math-var\">Block Brake Torque (from Max Pressure)</span>",
 "category": "2d",
 "measure": "area",
@@ -31809,11 +31809,11 @@
 "coefficient of friction"
 ],
 [
-"p<sub>max</sub>",
+"P<sub>max</sub>",
 "maximum lining pressure"
 ],
 [
-"w",
+"b",
 "shoe width"
 ],
 [
@@ -31851,7 +31851,7 @@
 },
 "md-brk-ek-trans": {
 "title": "Brake Kinetic Energy (Translation)",
-"latex": "E_k = \\frac{1}{2} m (v_1^2 - v_2^2)",
+"latex": "E_k = \\frac{1}{2} m (v_o^2 - v_f^2)",
 "fallbackHtml": "<span class=\"math-var\">Brake Kinetic Energy (Translation)</span>",
 "category": "2d",
 "measure": "area",
@@ -31865,7 +31865,7 @@
 "moving mass (W / g)"
 ],
 [
-"v<sub>1</sub>, v<sub>2</sub>",
+"v<sub>o</sub>, v<sub>f</sub>",
 "initial and final velocities"
 ]
 ],
@@ -31873,7 +31873,7 @@
 },
 "md-brk-ek-rot": {
 "title": "Brake Kinetic Energy (Rotation)",
-"latex": "E_k = \\frac{1}{2} I (\\omega_1^2 - \\omega_2^2)",
+"latex": "E_k = \\frac{1}{2} I_m (\\omega_o^2 - \\omega_f^2)",
 "fallbackHtml": "<span class=\"math-var\">Brake Kinetic Energy (Rotation)</span>",
 "category": "2d",
 "measure": "area",
@@ -31883,11 +31883,11 @@
 "rotational kinetic energy absorbed"
 ],
 [
-"I",
+"I<sub>m</sub>",
 "mass moment of inertia (m k²)"
 ],
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "initial and final angular speeds (rad/s)"
 ]
 ],
@@ -31917,7 +31917,7 @@
 },
 "md-brk-hg-rate": {
 "title": "Friction Heat Generation Rate",
-"latex": "H_g = f P_N A v",
+"latex": "H_g = f P_n A v",
 "fallbackHtml": "<span class=\"math-var\">Friction Heat Generation Rate</span>",
 "category": "2d",
 "measure": "area",
@@ -31931,7 +31931,7 @@
 "coefficient of friction"
 ],
 [
-"P<sub>N</sub>",
+"P<sub>n</sub>",
 "normal lining pressure"
 ],
 [
@@ -31973,7 +31973,7 @@
 },
 "md-brk-shoe-t": {
 "title": "Internal Shoe Brake Torque (Both Shoes)",
-"latex": "T = f w r^2 \\frac{\\cos\\theta_1 - \\cos\\theta_2}{\\sin\\theta_m}(P_R + P_L)",
+"latex": "T = f b r^2 \\frac{\\cos\\theta_1 - \\cos\\theta_2}{\\sin\\theta_m}(P_R + P_L)",
 "fallbackHtml": "<span class=\"math-var\">Internal Shoe Brake Torque (Both Shoes)</span>",
 "category": "2d",
 "measure": "area",
@@ -31983,7 +31983,7 @@
 "total braking torque"
 ],
 [
-"f, w, r",
+"f, b, r",
 "friction coeff., shoe width, drum radius"
 ],
 [
@@ -32003,13 +32003,13 @@
 },
 "md-brk-shoe-p": {
 "title": "Internal Shoe Lining Pressure at Angle θ",
-"latex": "p = P_R \\frac{\\sin\\theta}{\\sin\\theta_m}",
+"latex": "P = P_R \\frac{\\sin\\theta}{\\sin\\theta_m}",
 "fallbackHtml": "<span class=\"math-var\">Internal Shoe Lining Pressure at Angle θ</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"p",
+"P",
 "local normal pressure at angle θ"
 ],
 [
@@ -32029,7 +32029,7 @@
 },
 "md-brk-shoe-mf": {
 "title": "Internal Shoe Friction Moment (Mf)",
-"latex": "M_f = \\frac{f P_R w r}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin\\theta\\,(r - a\\cos\\theta)\\,d\\theta",
+"latex": "M_f = \\frac{f P_R b r}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin\\theta\\,(r - a\\cos\\theta)\\,d\\theta",
 "fallbackHtml": "<span class=\"math-var\">Internal Shoe Friction Moment (Mf)</span>",
 "category": "2d",
 "measure": "area",
@@ -32039,7 +32039,7 @@
 "moment of friction forces about shoe pivot"
 ],
 [
-"f, P<sub>R</sub>, w, r",
+"f, P<sub>R</sub>, b, r",
 "friction, max pressure, width, drum radius"
 ],
 [
@@ -32055,7 +32055,7 @@
 },
 "md-brk-shoe-mn": {
 "title": "Internal Shoe Normal Moment (Mn)",
-"latex": "M_n = \\frac{P_R w r a}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin^2\\theta\\,d\\theta",
+"latex": "M_n = \\frac{P_R b r a}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin^2\\theta\\,d\\theta",
 "fallbackHtml": "<span class=\"math-var\">Internal Shoe Normal Moment (Mn)</span>",
 "category": "2d",
 "measure": "area",
@@ -32065,7 +32065,7 @@
 "moment of normal lining forces about shoe pivot"
 ],
 [
-"P<sub>R</sub>, w, r",
+"P<sub>R</sub>, b, r",
 "max pressure, shoe width, drum radius"
 ],
 [
@@ -32357,7 +32357,7 @@
 },
 "md-brg-ho": {
 "title": "Minimum Oil Film Thickness",
-"latex": "h_o = R - (r + e) = C_r(1 - \\epsilon)",
+"latex": "h_o = R - (r + e) = C_r(1 - \\varepsilon)",
 "fallbackHtml": "<span class=\"math-var\">Minimum Oil Film Thickness</span>",
 "category": "2d",
 "measure": "length",
@@ -32383,7 +32383,7 @@
 },
 "md-brg-ecc": {
 "title": "Journal Bearing Eccentricity Ratio",
-"latex": "\\epsilon = \\frac{e}{C_r} = 1 - \\frac{h_o}{C_r}",
+"latex": "\\varepsilon = \\frac{e}{C_r} = 1 - \\frac{h_o}{C_r}",
 "fallbackHtml": "<span class=\"math-var\">Journal Bearing Eccentricity Ratio</span>",
 "category": "2d",
 "measure": "length",
@@ -33163,7 +33163,7 @@
 },
 "md-sg-lewis": {
 "title": "Spur Gear Beam Strength (Lewis Equation)",
-"latex": "F_t = \\frac{S_a b Y}{P_d}",
+"latex": "F_t = \\frac{\\sigma_b b Y}{P_d}",
 "fallbackHtml": "<span class=\"math-var\">Spur Gear Beam Strength (Lewis Equation)</span>",
 "category": "2d",
 "measure": "length",
@@ -33173,7 +33173,7 @@
 "transmitted tangential tooth load (beam strength)"
 ],
 [
-"S<sub>a</sub>",
+"σ<sub>b</sub>",
 "allowable bending stress"
 ],
 [
@@ -33186,20 +33186,20 @@
 ],
 [
 "P<sub>d</sub>",
-"diametral pitch (SI: Ft = Sa b Y m)"
+"diametral pitch (SI: Ft = σb b Y m)"
 ]
 ],
 "file": "js/subjects/mdsp-b4.js"
 },
 "md-sg-tooth-stress": {
 "title": "Lewis Tooth Cantilever Bending Stress",
-"latex": "S_a = \\frac{M c}{I} = \\frac{6 F_t L}{b t^2}",
+"latex": "\\sigma_b = \\frac{M c}{I} = \\frac{6 F_t L}{b t^2}",
 "fallbackHtml": "<span class=\"math-var\">Lewis Tooth Cantilever Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>a</sub>",
+"σ<sub>b</sub>",
 "bending stress at critical root section"
 ],
 [
@@ -33303,17 +33303,17 @@
 },
 "md-sg-sa-barth": {
 "title": "Allowable Dynamic Stress (Barth)",
-"latex": "S_a = S_{as} C_v,\\quad S_{as} = \\frac{S_u}{3}",
+"latex": "\\sigma_b = \\sigma_{bs} C_v,\\quad \\sigma_{bs} = \\frac{S_u}{3}",
 "fallbackHtml": "<span class=\"math-var\">Allowable Dynamic Stress (Barth)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>a</sub>",
+"σ<sub>b</sub>",
 "allowable dynamic bending stress"
 ],
 [
-"S<sub>as</sub>",
+"σ<sub>bs</sub>",
 "allowable static bending stress (Su/3 for steel)"
 ],
 [
@@ -35721,7 +35721,7 @@
 },
 "md-fw-rim-wt": {
 "title": "Flywheel Rim Weight",
-"latex": "W_r = (\\pi D_m b t_{\\text{rim}})\\rho",
+"latex": "W_r = (\\pi D_m b t_{\\text{rim}})\\gamma",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Weight</span>",
 "category": "2d",
 "measure": "volume",
@@ -35739,7 +35739,7 @@
 "rim axial width and radial thickness (A = b·t_rim)"
 ],
 [
-"ρ",
+"γ",
 "specific weight (steel 0.284, cast iron 0.26 lb/in³)"
 ]
 ],
@@ -35839,7 +35839,7 @@
 },
 "md-fw-work-ke": {
 "title": "Flywheel Work-Energy Theorem",
-"latex": "T\\theta = \\frac{1}{2} I_m (\\omega_1^2 - \\omega_2^2)",
+"latex": "T\\theta = \\frac{1}{2} I_m (\\omega_o^2 - \\omega_f^2)",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Work-Energy Theorem</span>",
 "category": "2d",
 "measure": "area",
@@ -35857,7 +35857,7 @@
 "mass moment of inertia"
 ],
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "initial and final angular speeds (rad/s)"
 ]
 ],
@@ -35865,7 +35865,7 @@
 },
 "md-fw-alpha-t": {
 "title": "Flywheel Angular Acceleration (Time)",
-"latex": "\\alpha = \\frac{\\omega_1 - \\omega_2}{t}",
+"latex": "\\alpha = \\frac{\\omega_o - \\omega_f}{t}",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Angular Acceleration (Time)</span>",
 "category": "2d",
 "measure": "angle",
@@ -35875,7 +35875,7 @@
 "constant angular acceleration/deceleration (rad/s²)"
 ],
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "angular speeds (rad/s)"
 ],
 [
@@ -35887,7 +35887,7 @@
 },
 "md-fw-alpha-th": {
 "title": "Flywheel Angular Acceleration (Angle)",
-"latex": "\\alpha = \\frac{\\omega_1^2 - \\omega_2^2}{2\\theta}",
+"latex": "\\alpha = \\frac{\\omega_o^2 - \\omega_f^2}{2\\theta}",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Angular Acceleration (Angle)</span>",
 "category": "2d",
 "measure": "angle",
@@ -35897,7 +35897,7 @@
 "constant angular acceleration (rad/s²)"
 ],
 [
-"ω<sub>1</sub>, ω<sub>2</sub>",
+"ω<sub>o</sub>, ω<sub>f</sub>",
 "angular speeds (rad/s)"
 ],
 [
@@ -35909,17 +35909,17 @@
 },
 "md-fw-hoop-gen": {
 "title": "Flywheel Rim Hoop Stress (Consistent Units)",
-"latex": "S = \\frac{\\rho v^2}{g}",
+"latex": "\\sigma_t = \\frac{\\gamma v^2}{g}",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Hoop Stress (Consistent Units)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "centrifugal hoop tensile stress in rim"
 ],
 [
-"ρ",
+"γ",
 "specific weight (SI: use mass density ρv² without g)"
 ],
 [
@@ -35935,17 +35935,17 @@
 },
 "md-fw-hoop-psi": {
 "title": "Flywheel Rim Hoop Stress (English psi)",
-"latex": "S = \\frac{12 \\rho v^2}{g}",
+"latex": "\\sigma_t = \\frac{12 \\gamma v^2}{g}",
 "fallbackHtml": "<span class=\"math-var\">Flywheel Rim Hoop Stress (English psi)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "rim hoop tensile stress (psi)"
 ],
 [
-"ρ",
+"γ",
 "specific weight (lb/in³: steel 0.284, cast iron 0.26, copper 0.322)"
 ],
 [
@@ -35961,13 +35961,13 @@
 },
 "md-fw-hoop-ci": {
 "title": "Cast-Iron Flywheel Bursting Stress Rule",
-"latex": "S \\approx \\frac{v^2}{10}",
+"latex": "\\sigma_t \\approx \\frac{v^2}{10}",
 "fallbackHtml": "<span class=\"math-var\">Cast-Iron Flywheel Bursting Stress Rule</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "approximate rim hoop stress (psi)"
 ],
 [
@@ -36079,7 +36079,7 @@
 },
 "md-fw-punch-f": {
 "title": "Plate Punching Force",
-"latex": "F = S_u (\\pi d t)",
+"latex": "F = S_{us} (\\pi d t)",
 "fallbackHtml": "<span class=\"math-var\">Plate Punching Force</span>",
 "category": "2d",
 "measure": "length",
@@ -36089,7 +36089,7 @@
 "maximum punching force"
 ],
 [
-"S<sub>u</sub>",
+"S<sub>us</sub>",
 "ultimate shear strength of plate"
 ],
 [
@@ -36479,13 +36479,13 @@
 },
 "md-spr-stress-rnd": {
 "title": "Round-Wire Coil Spring Shear Stress",
-"latex": "S_s = \\frac{8 K F D_m}{\\pi d^3} = \\frac{8 K F C}{\\pi d^2}",
+"latex": "\\tau = \\frac{8 K F D_m}{\\pi d^3} = \\frac{8 K F C}{\\pi d^2}",
 "fallbackHtml": "<span class=\"math-var\">Round-Wire Coil Spring Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "maximum torsional + direct shear stress (inner fiber)"
 ],
 [
@@ -36539,13 +36539,13 @@
 },
 "md-spr-stress-sq": {
 "title": "Square-Wire Coil Spring Shear Stress",
-"latex": "S_s = K_q \\frac{2.4\\,F D_m}{b^3}",
+"latex": "\\tau = K_q \\frac{2.4\\,F D_m}{b^3}",
 "fallbackHtml": "<span class=\"math-var\">Square-Wire Coil Spring Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "maximum shear stress in square wire"
 ],
 [
@@ -36603,13 +36603,13 @@
 },
 "md-spr-stress-rec": {
 "title": "Rectangular-Wire Coil Spring Shear Stress",
-"latex": "S_s = K_q \\frac{F D_m (3b + 1.8 t)}{2 b^2 t^2}",
+"latex": "\\tau = K_q \\frac{F D_m (3b + 1.8 t)}{2 b^2 t^2}",
 "fallbackHtml": "<span class=\"math-var\">Rectangular-Wire Coil Spring Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "maximum shear stress (rectangular wire)"
 ],
 [
@@ -36667,13 +36667,13 @@
 },
 "md-spr-leaf-se": {
 "title": "Leaf Spring Stress (Extra Full-Length Leaves)",
-"latex": "S_e = \\frac{18 F L}{b t^2 (3 n_e + 2 n_g)}",
+"latex": "\\sigma_{be} = \\frac{18 F L}{b t^2 (3 n_e + 2 n_g)}",
 "fallbackHtml": "<span class=\"math-var\">Leaf Spring Stress (Extra Full-Length Leaves)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>e</sub>",
+"σ<sub>be</sub>",
 "bending stress in extra full-length leaves (not pre-stressed)"
 ],
 [
@@ -36697,13 +36697,13 @@
 },
 "md-spr-leaf-sg": {
 "title": "Leaf Spring Stress (Graduated Leaves)",
-"latex": "S_g = \\frac{12 F L}{b t^2 (3 n_e + 2 n_g)}",
+"latex": "\\sigma_{bg} = \\frac{12 F L}{b t^2 (3 n_e + 2 n_g)}",
 "fallbackHtml": "<span class=\"math-var\">Leaf Spring Stress (Graduated Leaves)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>g</sub>",
+"σ<sub>bg</sub>",
 "bending stress in graduated leaves (not pre-stressed)"
 ],
 [
@@ -36761,13 +36761,13 @@
 },
 "md-spr-leaf-pre-s": {
 "title": "Pre-Stressed Leaf Spring Bending Stress",
-"latex": "S = \\frac{6 F L}{n b t^2},\\quad n = n_e + n_g",
+"latex": "\\sigma_b = \\frac{6 F L}{n b t^2},\\quad n = n_e + n_g",
 "fallbackHtml": "<span class=\"math-var\">Pre-Stressed Leaf Spring Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>b</sub>",
 "equalized bending stress in all leaves (with nip pre-stress)"
 ],
 [
@@ -37029,7 +37029,7 @@
 },
 "md-blt-fc-en": {
 "title": "Belt Centrifugal Tension (English)",
-"latex": "F_c = \\frac{12 \\rho b t v^2}{g}",
+"latex": "F_c = \\frac{12 \\gamma b t v^2}{g}",
 "fallbackHtml": "<span class=\"math-var\">Belt Centrifugal Tension (English)</span>",
 "category": "2d",
 "measure": "length",
@@ -37039,7 +37039,7 @@
 "centrifugal tension (lb)"
 ],
 [
-"ρ",
+"γ",
 "belt density (lb/in³: leather 0.035, rubber 0.041, balata 0.040)"
 ],
 [
@@ -37177,13 +37177,13 @@
 },
 "md-blt-stress": {
 "title": "Flat Belt Tensile Stress",
-"latex": "S_b = \\frac{F_1}{b t}",
+"latex": "\\sigma_t = \\frac{F_1}{b t}",
 "fallbackHtml": "<span class=\"math-var\">Flat Belt Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>t</sub>",
 "maximum belt tensile stress (Sw ≈ 300 psi for leather)"
 ],
 [
@@ -37257,7 +37257,7 @@
 },
 "md-blt-bt": {
 "title": "Flat Belt Cross-Section Sizing (b·t)",
-"latex": "b t = \\frac{550\\,P\\,x}{v\\left(S_w - \\frac{12 \\rho v^2}{g}\\right)}",
+"latex": "b t = \\frac{550\\,P\\,x}{v\\left(\\sigma_d - \\frac{12 \\gamma v^2}{g}\\right)}",
 "fallbackHtml": "<span class=\"math-var\">Flat Belt Cross-Section Sizing (b·t)</span>",
 "category": "2d",
 "measure": "area",
@@ -37279,11 +37279,11 @@
 "belt speed (ft/s)"
 ],
 [
-"S<sub>w</sub>",
+"σ<sub>d</sub>",
 "allowable stress (psi)"
 ],
 [
-"ρ",
+"γ",
 "belt density (lb/in³)"
 ]
 ],
@@ -37921,17 +37921,17 @@
 },
 "md-pv-thin-hoop": {
 "title": "Thin Cylinder Tangential (Hoop) Stress",
-"latex": "S = \\frac{P_i D_i}{2 t e}",
+"latex": "\\sigma_t = \\frac{P D_i}{2 t e}",
 "fallbackHtml": "<span class=\"math-var\">Thin Cylinder Tangential (Hoop) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "hoop / circumferential / girth tensile stress"
 ],
 [
-"P<sub>i</sub>",
+"P",
 "internal gauge pressure"
 ],
 [
@@ -37951,17 +37951,17 @@
 },
 "md-pv-thin-long": {
 "title": "Thin Cylinder Longitudinal (Axial) Stress",
-"latex": "S = \\frac{P_i D_i}{4 t e}",
+"latex": "\\sigma_L = \\frac{P D_i}{4 t e}",
 "fallbackHtml": "<span class=\"math-var\">Thin Cylinder Longitudinal (Axial) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>L</sub>",
 "longitudinal (axial) tensile stress"
 ],
 [
-"P<sub>i</sub>",
+"P",
 "internal gauge pressure"
 ],
 [
@@ -37981,13 +37981,13 @@
 },
 "md-pv-sph-stress": {
 "title": "Thin Spherical Shell Stress",
-"latex": "S = \\frac{P D_i}{4 t e}",
+"latex": "\\sigma_t = \\frac{P D_i}{4 t e}",
 "fallbackHtml": "<span class=\"math-var\">Thin Spherical Shell Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S",
+"σ<sub>t</sub>",
 "equal biaxial membrane tensile stress"
 ],
 [
@@ -38075,7 +38075,7 @@
 },
 "md-pv-lame-brittle": {
 "title": "Lamé's Thick-Wall Thickness (Brittle)",
-"latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{S_t + P_i}{S_t - P_i}} - 1\\right)",
+"latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{\\sigma_t + P}{\\sigma_t - P}} - 1\\right)",
 "fallbackHtml": "<span class=\"math-var\">Lamé's Thick-Wall Thickness (Brittle)</span>",
 "category": "2d",
 "measure": "length",
@@ -38089,11 +38089,11 @@
 "inside diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile stress"
 ],
 [
-"P<sub>i</sub>",
+"P",
 "internal pressure"
 ]
 ],
@@ -38101,7 +38101,7 @@
 },
 "md-pv-lame-ductile": {
 "title": "Thick-Wall Cylinder Thickness (Ductile)",
-"latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{S_t}{S_t - 2 P_i}} - 1\\right)",
+"latex": "t = \\frac{D_i}{2}\\left(\\sqrt{\\frac{\\sigma_t}{\\sigma_t - 2 P}} - 1\\right)",
 "fallbackHtml": "<span class=\"math-var\">Thick-Wall Cylinder Thickness (Ductile)</span>",
 "category": "2d",
 "measure": "length",
@@ -38115,11 +38115,11 @@
 "inside diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile stress (2 τ_all)"
 ],
 [
-"P<sub>i</sub>",
+"P",
 "internal pressure"
 ]
 ],
@@ -38127,13 +38127,13 @@
 },
 "md-pv-lame-axial": {
 "title": "Thick-Wall Axial Stress (Closed Ends)",
-"latex": "S_a' = \\frac{P_i r_i^2 - P_o r_o^2}{r_o^2 - r_i^2}",
+"latex": "\\sigma_L = \\frac{P_i r_i^2 - P_o r_o^2}{r_o^2 - r_i^2}",
 "fallbackHtml": "<span class=\"math-var\">Thick-Wall Axial Stress (Closed Ends)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>a</sub>’",
+"σ<sub>L</sub>",
 "uniform axial stress across thick wall"
 ],
 [
@@ -38149,13 +38149,13 @@
 },
 "md-pv-lame-sti": {
 "title": "Lamé's Inner Circumferential Stress (Max)",
-"latex": "S_{ti} = \\frac{P_i (r_o^2 + r_i^2) - 2 P_o r_o^2}{r_o^2 - r_i^2}",
+"latex": "\\sigma_{ti} = \\frac{P_i (r_o^2 + r_i^2) - 2 P_o r_o^2}{r_o^2 - r_i^2}",
 "fallbackHtml": "<span class=\"math-var\">Lamé's Inner Circumferential Stress (Max)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>ti</sub>",
+"σ<sub>ti</sub>",
 "tangential (hoop) stress at inner wall (r = ri)"
 ],
 [
@@ -38171,13 +38171,13 @@
 },
 "md-pv-lame-sto": {
 "title": "Lamé's Outer Circumferential Stress",
-"latex": "S_{to} = \\frac{2 P_i r_i^2 - P_o (r_o^2 + r_i^2)}{r_o^2 - r_i^2}",
+"latex": "\\sigma_{to} = \\frac{2 P_i r_i^2 - P_o (r_o^2 + r_i^2)}{r_o^2 - r_i^2}",
 "fallbackHtml": "<span class=\"math-var\">Lamé's Outer Circumferential Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>to</sub>",
+"σ<sub>to</sub>",
 "tangential (hoop) stress at outer wall (r = ro)"
 ],
 [
@@ -38193,7 +38193,7 @@
 },
 "md-pv-birnie": {
 "title": "Birnie's Equation (Open-End Ductile Thick Wall)",
-"latex": "t = \\frac{D_i}{2}\\left[\\sqrt{\\frac{S_t + P_i(1 - \\nu)}{S_t - P_i(1 - \\nu)}} - 1\\right]",
+"latex": "t = \\frac{D_i}{2}\\left[\\sqrt{\\frac{\\sigma_t + P(1 - \\nu)}{\\sigma_t - P(1 - \\nu)}} - 1\\right]",
 "fallbackHtml": "<span class=\"math-var\">Birnie's Equation (Open-End Ductile Thick Wall)</span>",
 "category": "2d",
 "measure": "length",
@@ -38207,11 +38207,11 @@
 "inside diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile stress"
 ],
 [
-"P<sub>i</sub>",
+"P",
 "internal pressure"
 ],
 [
@@ -38223,7 +38223,7 @@
 },
 "md-pv-barlow": {
 "title": "Barlow's Equation (Thick-Wall Pipe)",
-"latex": "t = \\frac{P D_o}{2 S_t}",
+"latex": "t = \\frac{P D_o}{2 \\sigma_t}",
 "fallbackHtml": "<span class=\"math-var\">Barlow's Equation (Thick-Wall Pipe)</span>",
 "trap": "Do not divide by N1 — always divide the speed swing by the MEAN speed Nm.",
 "intuition": "Equivalently (ω1 − ω2)/ωm or (v1 − v2)/vm; smaller Cf means a heavier flywheel and steadier speed.",
@@ -38243,7 +38243,7 @@
 "OUTSIDE diameter"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile stress"
 ]
 ],
@@ -38351,13 +38351,13 @@
 },
 "md-wr-sb": {
 "title": "Wire Rope Bending Stress",
-"latex": "S_b = E_r \\left(\\frac{D_w}{D_s}\\right)",
+"latex": "\\sigma_b = E_r \\left(\\frac{D_w}{D_s}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Wire Rope Bending Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "outer-fiber wire bending stress (psi)"
 ],
 [
@@ -38683,13 +38683,13 @@
 },
 "md-scr-ss-tors": {
 "title": "Bolt Torsional Shear Stress (Root)",
-"latex": "S_s = \\frac{16 T}{\\pi d^3}",
+"latex": "\\tau = \\frac{16 T}{\\pi d^3}",
 "fallbackHtml": "<span class=\"math-var\">Bolt Torsional Shear Stress (Root)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "torsional shear stress during tightening"
 ],
 [
@@ -38705,13 +38705,13 @@
 },
 "md-scr-ss-strip": {
 "title": "Thread Stripping (Transverse) Shear Stress",
-"latex": "S_s = \\frac{F}{(\\pi D_m b) n_t}",
+"latex": "\\tau = \\frac{F}{(\\pi D_m b) n_t}",
 "fallbackHtml": "<span class=\"math-var\">Thread Stripping (Transverse) Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "mean thread stripping shear stress"
 ],
 [
@@ -38735,13 +38735,13 @@
 },
 "md-scr-st": {
 "title": "Bolt Direct Tensile Stress",
-"latex": "S_{ts} = \\frac{F_a}{A_r} = \\frac{F_a}{A_s}",
+"latex": "\\sigma_t = \\frac{F_a}{A_r} = \\frac{F_a}{A_s}",
 "fallbackHtml": "<span class=\"math-var\">Bolt Direct Tensile Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>ts</sub>",
+"σ<sub>t</sub>",
 "axial tensile stress"
 ],
 [
@@ -38757,13 +38757,13 @@
 },
 "md-scr-sc": {
 "title": "Thread Compressive (Bearing) Stress",
-"latex": "S_c = \\frac{F_a}{\\frac{\\pi}{4}(D^2 - d^2) n_t}",
+"latex": "\\sigma_c = \\frac{F_a}{\\frac{\\pi}{4}(D^2 - d^2) n_t}",
 "fallbackHtml": "<span class=\"math-var\">Thread Compressive (Bearing) Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "bearing pressure between mating thread flanks"
 ],
 [
@@ -38783,13 +38783,13 @@
 },
 "md-scr-sb": {
 "title": "Bolt Bending Stress (Misalignment)",
-"latex": "S_b = \\frac{x E}{2 L}",
+"latex": "\\sigma_b = \\frac{x E}{2 L}",
 "fallbackHtml": "<span class=\"math-var\">Bolt Bending Stress (Misalignment)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "bending stress from non-parallel seating faces"
 ],
 [
@@ -38809,13 +38809,13 @@
 },
 "md-scr-impact": {
 "title": "Bolt Stress Under Axial Impact Load",
-"latex": "S_t = \\frac{P}{A}\\left(1 + \\sqrt{\\frac{2 A E h}{P L} + 1}\\right)",
+"latex": "\\sigma_t = \\frac{P}{A}\\left(1 + \\sqrt{\\frac{2 A E h}{P L} + 1}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Bolt Stress Under Axial Impact Load</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "peak dynamic impact tensile stress"
 ],
 [
@@ -38839,13 +38839,13 @@
 },
 "md-scr-faires-sd": {
 "title": "Faires Design Tensile Stress (Bolts)",
-"latex": "S_d = \\frac{S_y A_s^{0.5}}{6}",
+"latex": "\\sigma_d = \\frac{S_y A_s^{0.5}}{6}",
 "fallbackHtml": "<span class=\"math-var\">Faires Design Tensile Stress (Bolts)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>d</sub>",
+"σ<sub>d</sub>",
 "allowable design tensile stress (psi)"
 ],
 [
@@ -38883,13 +38883,13 @@
 },
 "md-scr-vallance": {
 "title": "Vallance Bolt Working Stress & Load",
-"latex": "S_w = C A_r^{0.418},\\quad F_a = C A_r^{1.418}",
+"latex": "\\sigma_d = C A_r^{0.418},\\quad F_a = C A_r^{1.418}",
 "fallbackHtml": "<span class=\"math-var\">Vallance Bolt Working Stress & Load</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>w</sub>, F<sub>a</sub>",
+"σ<sub>d</sub>, F<sub>a</sub>",
 "permissible working stress (psi) and load (lb)"
 ],
 [
@@ -38905,7 +38905,7 @@
 },
 "md-scr-packed": {
 "title": "Bolt Strength in Tightly Packed Joint",
-"latex": "W = S_t (0.55 D^2 - 0.25 D)",
+"latex": "W = \\sigma_t (0.55 D^2 - 0.25 D)",
 "fallbackHtml": "<span class=\"math-var\">Bolt Strength in Tightly Packed Joint</span>",
 "category": "2d",
 "measure": "length",
@@ -38915,7 +38915,7 @@
 "safe working external load (lb)"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile stress (psi)"
 ],
 [
@@ -39033,7 +39033,7 @@
 },
 "md-scr-set-t": {
 "title": "Single Set Screw Torque Capacity",
-"latex": "T = 1250\\,D_s d^{2.3}",
+"latex": "T = 1250\\,D d^{2.3}",
 "fallbackHtml": "<span class=\"math-var\">Single Set Screw Torque Capacity</span>",
 "category": "2d",
 "measure": "area",
@@ -39043,7 +39043,7 @@
 "safe torque transmitted (in-lb)"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "shaft diameter (in.)"
 ],
 [
@@ -39055,7 +39055,7 @@
 },
 "md-scr-set-hp": {
 "title": "Single Set Screw Horsepower Capacity",
-"latex": "\\text{HP} = \\frac{D_s N d^{2.3}}{50}",
+"latex": "\\text{HP} = \\frac{D N d^{2.3}}{50}",
 "fallbackHtml": "<span class=\"math-var\">Single Set Screw Horsepower Capacity</span>",
 "category": "2d",
 "measure": "area",
@@ -39065,7 +39065,7 @@
 "permissible horsepower transmitted"
 ],
 [
-"D<sub>s</sub>",
+"D",
 "shaft diameter (in.)"
 ],
 [
@@ -39081,13 +39081,13 @@
 },
 "md-scr-lead-ang": {
 "title": "Power Screw Lead Angle",
-"latex": "\\tan\\alpha = \\frac{L}{\\pi D_m}",
+"latex": "\\tan\\lambda = \\frac{L}{\\pi D_m}",
 "fallbackHtml": "<span class=\"math-var\">Power Screw Lead Angle</span>",
 "category": "2d",
 "measure": "angle",
 "legend": [
 [
-"α",
+"λ",
 "thread lead (helix) angle"
 ],
 [
@@ -39125,7 +39125,7 @@
 },
 "md-scr-tr": {
 "title": "Power Screw Torque to Raise Load",
-"latex": "T_R = \\frac{W D_m}{2}\\left(\\frac{\\cos\\theta\\tan\\alpha + f}{\\cos\\theta - f\\tan\\alpha}\\right)",
+"latex": "T_R = \\frac{W D_m}{2}\\left(\\frac{\\cos\\theta\\tan\\lambda + f}{\\cos\\theta - f\\tan\\lambda}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Power Screw Torque to Raise Load</span>",
 "category": "2d",
 "measure": "area",
@@ -39147,7 +39147,7 @@
 "thread half-angle (0° square, 7° buttress, 14.5° Acme, 15° trap., 30° V)"
 ],
 [
-"α, f",
+"λ, f",
 "lead angle and thread friction coeff."
 ]
 ],
@@ -39155,7 +39155,7 @@
 },
 "md-scr-tl": {
 "title": "Power Screw Torque to Lower Load",
-"latex": "T_L = \\frac{W D_m}{2}\\left(\\frac{f - \\cos\\theta\\tan\\alpha}{\\cos\\theta + f\\tan\\alpha}\\right)",
+"latex": "T_L = \\frac{W D_m}{2}\\left(\\frac{f - \\cos\\theta\\tan\\lambda}{\\cos\\theta + f\\tan\\lambda}\\right)",
 "fallbackHtml": "<span class=\"math-var\">Power Screw Torque to Lower Load</span>",
 "category": "2d",
 "measure": "area",
@@ -39173,7 +39173,7 @@
 "mean thread diameter"
 ],
 [
-"θ, α, f",
+"θ, λ, f",
 "thread pressure angle, lead angle, friction coeff."
 ]
 ],
@@ -39229,14 +39229,14 @@
 },
 "md-scr-eff-gen": {
 "title": "Power Screw Mechanical Efficiency",
-"latex": "e = \\frac{W L}{2\\pi T_t} = \\frac{A\\tan\\alpha}{\\cos\\theta\\tan\\alpha + f + \\frac{f_c D_c}{D_m} A}",
+"latex": "e = \\frac{W L}{2\\pi T_t} = \\frac{A\\tan\\lambda}{\\cos\\theta\\tan\\lambda + f + \\frac{f_c D_c}{D_m} A}",
 "fallbackHtml": "<span class=\"math-var\">Power Screw Mechanical Efficiency</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
 "e",
-"overall screw efficiency (A = cos θ − f tan α)"
+"overall screw efficiency (A = cos θ − f tan λ)"
 ],
 [
 "W, L",
@@ -39247,7 +39247,7 @@
 "total input torque (TR + Tc)"
 ],
 [
-"θ, α, f, f<sub>c</sub>",
+"θ, λ, f, f<sub>c</sub>",
 "thread angle, lead angle, thread/collar friction"
 ]
 ],
@@ -39399,7 +39399,7 @@
 },
 "md-riv-tear-p": {
 "title": "Riveted Plate Tearing Resistance (Pitch)",
-"latex": "F_t = A_t S_t,\\quad A_t = t(p - d)",
+"latex": "F_t = A_t \\sigma_t,\\quad A_t = t(p - d)",
 "fallbackHtml": "<span class=\"math-var\">Riveted Plate Tearing Resistance (Pitch)</span>",
 "category": "2d",
 "measure": "length",
@@ -39413,7 +39413,7 @@
 "net plate tearing area"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable plate tensile stress"
 ],
 [
@@ -39425,7 +39425,7 @@
 },
 "md-riv-tear-w": {
 "title": "Riveted Plate Tearing Resistance (Width)",
-"latex": "F_t = S_t (w - n d) t",
+"latex": "F_t = \\sigma_t (w - n d) t",
 "fallbackHtml": "<span class=\"math-var\">Riveted Plate Tearing Resistance (Width)</span>",
 "category": "2d",
 "measure": "length",
@@ -39435,7 +39435,7 @@
 "plate tearing resistance across full width"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable plate tensile stress"
 ],
 [
@@ -39455,7 +39455,7 @@
 },
 "md-riv-shear-1": {
 "title": "Rivet Single-Shear Resistance",
-"latex": "F_s = A_s S_s,\\quad A_s = \\frac{\\pi}{4} d^2 n",
+"latex": "F_s = A_s \\tau,\\quad A_s = \\frac{\\pi}{4} d^2 n",
 "fallbackHtml": "<span class=\"math-var\">Rivet Single-Shear Resistance</span>",
 "category": "2d",
 "measure": "length",
@@ -39469,7 +39469,7 @@
 "total rivet shear area"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "allowable rivet shear stress"
 ],
 [
@@ -39481,7 +39481,7 @@
 },
 "md-riv-shear-ns": {
 "title": "Rivet Shear Resistance (General Shear Planes)",
-"latex": "F_s = S_s \\left(\\frac{\\pi}{4} d^2\\right) n\\, n_s",
+"latex": "F_s = \\tau \\left(\\frac{\\pi}{4} d^2\\right) n\\, n_s",
 "fallbackHtml": "<span class=\"math-var\">Rivet Shear Resistance (General Shear Planes)</span>",
 "category": "2d",
 "measure": "length",
@@ -39491,7 +39491,7 @@
 "total rivet shear resistance"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "allowable rivet shear stress"
 ],
 [
@@ -39511,7 +39511,7 @@
 },
 "md-riv-crush": {
 "title": "Rivet / Plate Crushing (Bearing) Resistance",
-"latex": "F_c = A_c S_c,\\quad A_c = n d t",
+"latex": "F_c = A_c \\sigma_c,\\quad A_c = n d t",
 "fallbackHtml": "<span class=\"math-var\">Rivet / Plate Crushing (Bearing) Resistance</span>",
 "category": "2d",
 "measure": "length",
@@ -39525,7 +39525,7 @@
 "projected bearing area"
 ],
 [
-"S<sub>c</sub>",
+"σ<sub>c</sub>",
 "allowable crushing (bearing) stress"
 ],
 [
@@ -39537,7 +39537,7 @@
 },
 "md-riv-solid": {
 "title": "Solid Un-Riveted Plate Strength",
-"latex": "F = p\\, t\\, S_t",
+"latex": "F = p\\, t\\, \\sigma_t",
 "fallbackHtml": "<span class=\"math-var\">Solid Un-Riveted Plate Strength</span>",
 "category": "2d",
 "measure": "length",
@@ -39555,7 +39555,7 @@
 "plate thickness"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable plate tensile stress"
 ]
 ],
@@ -39705,7 +39705,7 @@
 },
 "md-wld-trans": {
 "title": "Transverse Fillet Weld Strength",
-"latex": "F_t = A S_t,\\quad A = 0.707\\,b L",
+"latex": "F_t = A \\sigma_t,\\quad A = 0.707\\,b L",
 "fallbackHtml": "<span class=\"math-var\">Transverse Fillet Weld Strength</span>",
 "category": "2d",
 "measure": "length",
@@ -39719,7 +39719,7 @@
 "effective throat area (t L = b cos 45° L)"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile (or throat shear) stress"
 ],
 [
@@ -39731,21 +39731,21 @@
 },
 "md-wld-par": {
 "title": "Double Parallel Fillet Weld Strength",
-"latex": "F_s = 2 A S_s,\\quad A = (b\\cos 45^\\circ) L",
+"latex": "F_s = 2 A \\tau,\\quad A = (b\\cos 45^\\circ) L",
 "fallbackHtml": "<span class=\"math-var\">Double Parallel Fillet Weld Strength</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
 "F<sub>s</sub>",
-"safe shear load for twin parallel fillets (A Ss if single)"
+"safe shear load for twin parallel fillets (A τ if single)"
 ],
 [
 "A",
 "throat area per weld bead (0.707 b L)"
 ],
 [
-"S<sub>s</sub>",
+"τ",
 "allowable weld shear stress"
 ],
 [
@@ -39757,7 +39757,7 @@
 },
 "md-wld-comb": {
 "title": "Combined Transverse + Parallel Fillet Weld",
-"latex": "F = A_1 S_t + A_2 S_s",
+"latex": "F = A_1 \\sigma_t + A_2 \\tau",
 "fallbackHtml": "<span class=\"math-var\">Combined Transverse + Parallel Fillet Weld</span>",
 "category": "2d",
 "measure": "length",
@@ -39775,7 +39775,7 @@
 "double parallel throat area (2 × 0.707 b L2)"
 ],
 [
-"S<sub>t</sub>, S<sub>s</sub>",
+"σ<sub>t</sub>, τ",
 "allowable transverse and shear weld stresses"
 ]
 ],
@@ -39809,7 +39809,7 @@
 },
 "md-wld-butt-1": {
 "title": "Single V-Butt Weld Strength",
-"latex": "F_t = A S_t,\\quad A = t L",
+"latex": "F_t = A \\sigma_t,\\quad A = t L",
 "fallbackHtml": "<span class=\"math-var\">Single V-Butt Weld Strength</span>",
 "category": "2d",
 "measure": "length",
@@ -39831,7 +39831,7 @@
 "weld length"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable tensile/compressive stress"
 ]
 ],
@@ -39839,7 +39839,7 @@
 },
 "md-wld-butt-2": {
 "title": "Double V-Butt Weld Strength",
-"latex": "F_t = A S_t,\\quad A = (t_1 + t_2) L",
+"latex": "F_t = A \\sigma_t,\\quad A = (t_1 + t_2) L",
 "fallbackHtml": "<span class=\"math-var\">Double V-Butt Weld Strength</span>",
 "category": "2d",
 "measure": "length",
@@ -39857,7 +39857,7 @@
 "weld length"
 ],
 [
-"S<sub>t</sub>",
+"σ<sub>t</sub>",
 "allowable stress"
 ]
 ],
@@ -39865,13 +39865,13 @@
 },
 "md-wld-unsym-ss": {
 "title": "Unsymmetrical Axial Weld Shear Stress",
-"latex": "S_s = \\frac{F_a}{(b\\cos 45^\\circ) L_t},\\quad L_t = L_x + L_y",
+"latex": "\\tau = \\frac{F_a}{(b\\cos 45^\\circ) L_t},\\quad L_t = L_x + L_y",
 "fallbackHtml": "<span class=\"math-var\">Unsymmetrical Axial Weld Shear Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "uniform shear stress across balanced welds"
 ],
 [
@@ -39913,13 +39913,13 @@
 },
 "md-wld-long-tors": {
 "title": "Long Twin Fillet Weld Torsional Stress",
-"latex": "S_s = \\frac{3 T}{t L^2}",
+"latex": "\\tau = \\frac{3 T}{t L^2}",
 "fallbackHtml": "<span class=\"math-var\">Long Twin Fillet Weld Torsional Stress</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "maximum torsional shear stress at weld ends"
 ],
 [
@@ -39961,13 +39961,13 @@
 },
 "md-wld-circ-tors": {
 "title": "Circular Fillet Weld in Torsion",
-"latex": "S_s = \\frac{2 T}{\\pi t d^2},\\quad J = \\frac{\\pi t d^3}{4}",
+"latex": "\\tau = \\frac{2 T}{\\pi t D^2},\\quad J = \\frac{\\pi t D^3}{4}",
 "fallbackHtml": "<span class=\"math-var\">Circular Fillet Weld in Torsion</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>s</sub>",
+"τ",
 "uniform torsional shear stress in circular weld"
 ],
 [
@@ -39979,7 +39979,7 @@
 "fillet throat thickness (0.707 b)"
 ],
 [
-"d",
+"D",
 "welded shaft/rod diameter"
 ],
 [
@@ -39991,13 +39991,13 @@
 },
 "md-wld-circ-bend": {
 "title": "Circular Fillet Weld in Bending",
-"latex": "S_b = \\frac{4 M}{\\pi t d^2},\\quad Z = \\frac{\\pi t d^2}{4}",
+"latex": "\\sigma_b = \\frac{4 M}{\\pi t D^2},\\quad Z = \\frac{\\pi t D^2}{4}",
 "fallbackHtml": "<span class=\"math-var\">Circular Fillet Weld in Bending</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>b</sub>",
+"σ<sub>b</sub>",
 "maximum bending stress in circular weld"
 ],
 [
@@ -40009,7 +40009,7 @@
 "throat thickness (0.707 b)"
 ],
 [
-"d",
+"D",
 "shaft/rod diameter"
 ],
 [
@@ -40021,17 +40021,17 @@
 },
 "md-wld-ks-fat": {
 "title": "Welded Joint Fatigue Stress Concentration (Ks)",
-"latex": "S_{d,\\text{fat}} = \\frac{S_{\\text{allow}}}{K_s}",
+"latex": "\\sigma_{d,\\text{fat}} = \\frac{\\sigma_d}{K_s}",
 "fallbackHtml": "<span class=\"math-var\">Welded Joint Fatigue Stress Concentration (Ks)</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>d,fat</sub>",
+"σ<sub>d,fat</sub>",
 "fatigue-adjusted allowable weld stress"
 ],
 [
-"S<sub>allow</sub>",
+"σ<sub>d</sub>",
 "base allowable weld stress"
 ],
 [
@@ -40043,13 +40043,13 @@
 },
 "md-msp-time": {
 "title": "Basic Machining Time",
-"latex": "T = \\frac{L_c}{C_r}",
+"latex": "T_m = \\frac{L_c}{C_r}",
 "fallbackHtml": "<span class=\"math-var\">Basic Machining Time</span>",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"T",
+"T<sub>m</sub>",
 "machining cut time (min)"
 ],
 [
@@ -40265,13 +40265,13 @@
 },
 "md-msp-turn-q": {
 "title": "Turning Metal Removal Rate (MRR)",
-"latex": "Q = \\pi (D - d)\\, d\\, f\\, N",
+"latex": "\\text{MRR} = \\pi (D - d)\\, d\\, f\\, N",
 "fallbackHtml": "<span class=\"math-var\">Turning Metal Removal Rate (MRR)</span>",
 "category": "2d",
 "measure": "volume",
 "legend": [
 [
-"Q",
+"MRR",
 "metal removal rate (mm³/min)"
 ],
 [
@@ -40295,7 +40295,7 @@
 },
 "md-msp-turn-ps": {
 "title": "Specific Cutting Power Consumption",
-"latex": "P_s = \\frac{P}{Q}",
+"latex": "P_s = \\frac{P}{\\text{MRR}}",
 "fallbackHtml": "<span class=\"math-var\">Specific Cutting Power Consumption</span>",
 "category": "2d",
 "measure": "area",
@@ -40309,7 +40309,7 @@
 "cutting power"
 ],
 [
-"Q",
+"MRR",
 "metal removal rate"
 ]
 ],
@@ -40509,7 +40509,7 @@
 },
 "md-msp-ortho-pq": {
 "title": "Orthogonal Cutting Power & MRR",
-"latex": "P = F_c v,\\quad Q = b t_o v",
+"latex": "P = F_c v,\\quad \\text{MRR} = b t_o v",
 "fallbackHtml": "<span class=\"math-var\">Orthogonal Cutting Power & MRR</span>",
 "category": "2d",
 "measure": "area",
@@ -40527,7 +40527,7 @@
 "cutting velocity"
 ],
 [
-"Q",
+"MRR",
 "material removal rate"
 ],
 [
@@ -40539,13 +40539,13 @@
 },
 "md-msp-save": {
 "title": "Average Shear Stress on Shear Plane",
-"latex": "S_{\\text{ave}} = \\frac{F_s}{A_s},\\quad A_s = \\frac{b t_o}{\\sin\\phi}",
+"latex": "\\tau = \\frac{F_s}{A_s},\\quad A_s = \\frac{b t_o}{\\sin\\phi}",
 "fallbackHtml": "<span class=\"math-var\">Average Shear Stress on Shear Plane</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>ave</sub>",
+"τ",
 "average flow shear stress on shear plane"
 ],
 [
@@ -40565,13 +40565,13 @@
 },
 "md-msp-sn": {
 "title": "Normal Stress on Shear Plane",
-"latex": "S_n = \\frac{F_n}{A_s}",
+"latex": "\\sigma_n = \\frac{F_n}{A_s}",
 "fallbackHtml": "<span class=\"math-var\">Normal Stress on Shear Plane</span>",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"S<sub>n</sub>",
+"σ<sub>n</sub>",
 "average compressive normal stress on shear plane"
 ],
 [
@@ -40661,7 +40661,7 @@
 },
 "md-msp-mill-mrr": {
 "title": "Slab Milling Material Removal Rate",
-"latex": "\\text{MRR} = f_r A_r,\\quad A_r = d_c w",
+"latex": "\\text{MRR} = f_r A_r,\\quad A_r = d_c b",
 "fallbackHtml": "<span class=\"math-var\">Slab Milling Material Removal Rate</span>",
 "category": "2d",
 "measure": "volume",
@@ -40676,10 +40676,10 @@
 ],
 [
 "A<sub>r</sub>",
-"cut cross-sectional area (dc · w)"
+"cut cross-sectional area (dc · b)"
 ],
 [
-"d<sub>c</sub>, w",
+"d<sub>c</sub>, b",
 "depth of cut and cut width"
 ]
 ],
@@ -40687,7 +40687,7 @@
 },
 "md-msp-mill-p": {
 "title": "Milling Power from Specific Energy",
-"latex": "P = S_E \\cdot \\text{MRR}",
+"latex": "P = P_s \\cdot \\text{MRR}",
 "fallbackHtml": "<span class=\"math-var\">Milling Power from Specific Energy</span>",
 "category": "2d",
 "measure": "area",
@@ -40697,7 +40697,7 @@
 "spindle cutting power (hp)"
 ],
 [
-"S<sub>E</sub>",
+"P<sub>s</sub>",
 "specific cutting energy (hp·min/in³)"
 ],
 [
@@ -45465,9 +45465,9 @@
 },
 "sci-bernoulli": {
 "title": "Bernoulli Energy Equation",
-"latex": "\\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + H_L",
-"fallbackHtml": "P₁/γ + v₁²/(2g) + z₁ = P₂/γ + v₂²/(2g) + z₂ + H_L",
-"trap": "Always track flow direction 1 → 2 so head loss H_L is placed on the downstream side (2).",
+"latex": "\\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L",
+"fallbackHtml": "P₁/γ + v₁²/(2g) + z₁ = P₂/γ + v₂²/(2g) + z₂ + h_L",
+"trap": "Always track flow direction 1 → 2 so head loss h_L is placed on the downstream side (2).",
 "intuition": "Conservation of mechanical energy per unit weight of flowing fluid.",
 "category": "2d",
 "measure": "length",
@@ -45477,7 +45477,7 @@
 "pressure head, velocity head, and elevation head"
 ],
 [
-"H_L",
+"h<sub>L</sub>",
 "head loss added on the downstream side (point 2)"
 ]
 ],
@@ -45565,15 +45565,15 @@
 },
 "sci-friction-block": {
 "title": "Dry Block Friction",
-"latex": "F_r = fN",
-"fallbackHtml": "F_r = f · N",
+"latex": "F_f = fN",
+"fallbackHtml": "F_f = f · N",
 "trap": "Normal force N does NOT always equal weight W—sum perpendicular forces (ΣF_⊥ = 0) on inclines or angled pulls.",
 "intuition": "Friction scales strictly with normal pressing force N, independent of contact area.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"F_r",
+"F<sub>f</sub>",
 "frictional force opposing impending or actual motion"
 ],
 [
@@ -45909,15 +45909,15 @@
 },
 "sci-ke-rot": {
 "title": "Rotational Kinetic Energy",
-"latex": "KE_{\\text{rot}} = \\frac{1}{2}I\\omega^2",
-"fallbackHtml": "KE_rot = (1/2) I ω²",
+"latex": "KE_{\\text{rot}} = \\frac{1}{2}I_m\\omega^2",
+"fallbackHtml": "KE_rot = (1/2) Im ω²",
 "trap": "ω MUST be in rad/s (multiply rpm by 2π/60), never rpm.",
-"intuition": "Rotational counterpart of ½mv² replacing mass m with I and speed v with ω.",
+"intuition": "Rotational counterpart of ½mv² replacing mass m with Im and speed v with ω.",
 "category": "2d",
 "measure": "area",
 "legend": [
 [
-"I",
+"I<sub>m</sub>",
 "mass moment of inertia (kg·m²)"
 ],
 [
@@ -46093,15 +46093,15 @@
 },
 "sci-thermal-lin": {
 "title": "Linear Thermal Expansion",
-"latex": "\\Delta L = k_L L_0(t_2 - t_1)",
-"fallbackHtml": "ΔL = k_L · L₀ · (t₂ − t₁)",
+"latex": "\\Delta L = \\alpha_T L_0(t_2 - t_1)",
+"fallbackHtml": "ΔL = α_T · L₀ · (t₂ − t₁)",
 "trap": "Check whether the question asks for the CHANGE ΔL or the FINAL length L_f = L₀ + ΔL.",
 "intuition": "Heating widens atomic spacing uniformly in proportion to original length and Δt.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"k_L (steel)",
+"α<sub>T</sub> (steel)",
 "11.7 × 10⁻⁶ /°C = 6.5 × 10⁻⁶ /°F"
 ],
 [
@@ -46113,16 +46113,16 @@
 },
 "sci-thermal-vol": {
 "title": "Volumetric Thermal Expansion",
-"latex": "\\Delta V = k_V V_1(t_2 - t_1)",
-"fallbackHtml": "ΔV = k_V · V₁ · (t₂ − t₁)",
-"trap": "For isotropic solids, k_V ≈ 3 k_L (three perpendicular expansion directions).",
+"latex": "\\Delta V = \\beta V_1(t_2 - t_1)",
+"fallbackHtml": "ΔV = β · V₁ · (t₂ − t₁)",
+"trap": "For isotropic solids, β ≈ 3 α_T (three perpendicular expansion directions).",
 "intuition": "Expanding along x, y, and z simultaneously triples the linear expansion rate.",
 "category": "2d",
 "measure": "volume",
 "legend": [
 [
-"k_V",
-"volumetric expansion coefficient (≈ 3 k_L for isotropic solids)"
+"β",
+"volumetric expansion coefficient (≈ 3 α_T for isotropic solids)"
 ],
 [
 "V₁",
@@ -46365,9 +46365,9 @@
 },
 "sci-darcy": {
 "title": "Pipe Head Loss (Darcy–Weisbach)",
-"latex": "h_L = \\frac{fLv^2}{2gD}",
-"fallbackHtml": "h_L = f L v² / (2gD)",
-"trap": "Pressure drop along the pipe is simply ΔP = γ·h_L.",
+"latex": "h_f = \\frac{fLv^2}{2gD}",
+"fallbackHtml": "h_f = f L v² / (2gD)",
+"trap": "Pressure drop along the pipe is simply ΔP = γ·h_f.",
 "intuition": "Friction head loss scales with L/D and velocity head v²/(2g).",
 "category": "2d",
 "measure": "length",
@@ -46385,15 +46385,15 @@
 },
 "sci-morse": {
 "title": "Pipe Head Loss (Morse / Fanning)",
-"latex": "h_L = \\frac{2fLv^2}{gD}",
-"fallbackHtml": "h_L = 2 f L v² / (gD)",
+"latex": "h_f = \\frac{2f_fLv^2}{gD}",
+"fallbackHtml": "h_f = 2 ff L v² / (gD)",
 "trap": "Check which friction factor convention is given: Morse multiplies by 2/(gD) whereas Darcy divides by 2gD.",
 "intuition": "Identical physics to Darcy–Weisbach using the Fanning shear-stress friction factor.",
 "category": "2d",
 "measure": "length",
 "legend": [
 [
-"f",
+"f<sub>f</sub>",
 "Morse/Fanning friction factor (1/4 of Darcy f; ≈ 0.005)"
 ],
 [
@@ -46737,13 +46737,13 @@
 },
 "pp-fm-visc-dyn": {
 "title": "Dynamic Viscosity (Newtonian Fluid)",
-"latex": "\\mu_d = \\frac{F/A}{dv/dy}",
-"fallbackHtml": "&mu;<sub>d</sub> = (F/A) / (dv/dy)",
+"latex": "\\mu = \\frac{F/A}{dv/dy}",
+"fallbackHtml": "μ = (F/A) / (dv/dy)",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"&mu;<sub>d</sub>",
+"μ",
 "dynamic (absolute) viscosity in Pa&middot;s (N&middot;s/m²)"
 ],
 [
@@ -46755,17 +46755,17 @@
 },
 "pp-fm-visc-kin": {
 "title": "Kinematic Viscosity",
-"latex": "\\mu_k = \\frac{\\mu_d}{\\rho}",
-"fallbackHtml": "&mu;<sub>k</sub> = &mu;<sub>d</sub> / &rho;",
+"latex": "\\nu = \\frac{\\mu}{\\rho}",
+"fallbackHtml": "ν = μ / &rho;",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"&mu;<sub>k</sub>",
+"ν",
 "kinematic viscosity in m²/s (1 stoke = 10<sup>&minus;4</sup> m²/s)"
 ],
 [
-"&mu;<sub>d</sub>, &rho;",
+"μ, &rho;",
 "dynamic viscosity (Pa&middot;s) and fluid density (kg/m³)"
 ]
 ],
@@ -46989,8 +46989,8 @@
 },
 "pp-fm-reynolds": {
 "title": "Reynolds Number (Pipe Flow)",
-"latex": "Re = \\frac{vD}{\\mu_k} = \\frac{\\rho vD}{\\mu_d}",
-"fallbackHtml": "Re = vD/&mu;<sub>k</sub> = &rho;vD/&mu;<sub>d</sub>",
+"latex": "Re = \\frac{vD}{\\nu} = \\frac{\\rho vD}{\\mu}",
+"fallbackHtml": "Re = vD/ν = &rho;vD/μ",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -47007,8 +47007,8 @@
 },
 "pp-fm-darcy": {
 "title": "Darcy-Weisbach Major Head Loss",
-"latex": "h_L = f\\frac{L}{D}\\frac{v^2}{2g}",
-"fallbackHtml": "h<sub>L</sub> = f (L/D) (v&sup2;/2g)",
+"latex": "h_f = f\\frac{L}{D}\\frac{v^2}{2g}",
+"fallbackHtml": "h<sub>f</sub> = f (L/D) (v&sup2;/2g)",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -47018,7 +47018,7 @@
 ],
 [
 "Networks",
-"series: Q same, h<sub>L</sub> = &Sigma;h<sub>Li</sub> | parallel: Q = &Sigma;Q<sub>i</sub>, h<sub>L</sub> same"
+"series: Q same, h<sub>f</sub> = &Sigma;h<sub>Li</sub> | parallel: Q = &Sigma;Q<sub>i</sub>, h<sub>f</sub> same"
 ]
 ],
 "file": "js/subjects/pipe-b1.js"
@@ -47133,14 +47133,14 @@
 },
 "pp-fm-drag": {
 "title": "Fluid Drag Force",
-"latex": "F_d = C_d \\gamma A_p \\frac{v^2}{2g}",
-"fallbackHtml": "F<sub>d</sub> = C<sub>d</sub> &gamma; A<sub>p</sub> (v&sup2;/2g)",
+"latex": "F_D = C_D \\gamma A_p \\frac{v^2}{2g}",
+"fallbackHtml": "F<sub>D</sub> = C<sub>D</sub> &gamma; A<sub>p</sub> (v&sup2;/2g)",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"C<sub>d</sub>",
-"drag coefficient (use C<sub>d</sub> = 1 if not given); note &gamma;/(2g) = &frac12;&rho;"
+"C<sub>D</sub>",
+"drag coefficient (use C<sub>D</sub> = 1 if not given); note &gamma;/(2g) = &frac12;&rho;"
 ],
 [
 "A<sub>p</sub>, v",
@@ -47295,8 +47295,8 @@
 },
 "pp-gc-vd": {
 "title": "Cylinder Displacement Volume",
-"latex": "V_d = \\frac{\\pi}{4}D^2 L",
-"fallbackHtml": "V<sub>d</sub> = (&pi;/4) D&sup2; L",
+"latex": "V_D = \\frac{\\pi}{4}D^2 L",
+"fallbackHtml": "V<sub>D</sub> = (&pi;/4) D&sup2; L",
 "category": "2d",
 "measure": "volume",
 "legend": [
@@ -47306,15 +47306,15 @@
 ],
 [
 "V<sub>c</sub>",
-"clearance volume above TDC: V<sub>c</sub> = c V<sub>d</sub>"
+"clearance volume above TDC: V<sub>c</sub> = c V<sub>D</sub>"
 ]
 ],
 "file": "js/subjects/pipe-b1.js"
 },
 "pp-gc-rk": {
 "title": "Compression Ratio & Fractional Clearance",
-"latex": "r_k = \\frac{V_d + V_c}{V_c} = \\frac{1 + c}{c}",
-"fallbackHtml": "r<sub>k</sub> = (V<sub>d</sub> + V<sub>c</sub>)/V<sub>c</sub> = (1 + c)/c",
+"latex": "r_k = \\frac{V_D + V_c}{V_c} = \\frac{1 + c}{c}",
+"fallbackHtml": "r<sub>k</sub> = (V<sub>D</sub> + V<sub>c</sub>)/V<sub>c</sub> = (1 + c)/c",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -47324,21 +47324,21 @@
 ],
 [
 "c",
-"fractional clearance V<sub>c</sub>/V<sub>d</sub> (decimal, e.g. 5% = 0.05)"
+"fractional clearance V<sub>c</sub>/V<sub>D</sub> (decimal, e.g. 5% = 0.05)"
 ]
 ],
 "file": "js/subjects/pipe-b1.js"
 },
 "pp-gc-mep": {
 "title": "Mean Effective Pressure (MEP)",
-"latex": "MEP = \\frac{W_{\\text{net}}}{V_d}",
-"fallbackHtml": "MEP = W<sub>net</sub> / V<sub>d</sub>",
+"latex": "MEP = \\frac{W_{\\text{net}}}{V_D}",
+"fallbackHtml": "MEP = W<sub>net</sub> / V<sub>D</sub>",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
 "W<sub>net</sub>",
-"net cycle work Q<sub>A</sub> &minus; Q<sub>R</sub> (kJ with V<sub>d</sub> in m³ &rarr; kPa)"
+"net cycle work Q<sub>A</sub> &minus; Q<sub>R</sub> (kJ with V<sub>D</sub> in m³ &rarr; kPa)"
 ],
 [
 "e",
@@ -48321,7 +48321,7 @@
 },
 "pp-gt-regen-eff": {
 "title": "Gas Turbine Regenerator Effectiveness",
-"latex": "\\epsilon = \\frac{h_5 - h_2}{h_4 - h_2} \\approx \\frac{T_5 - T_2}{T_4 - T_2}",
+"latex": "\\varepsilon = \\frac{h_5 - h_2}{h_4 - h_2} \\approx \\frac{T_5 - T_2}{T_4 - T_2}",
 "fallbackHtml": "&epsilon; = (h<sub>5</sub> &minus; h<sub>2</sub>)/(h<sub>4</sub> &minus; h<sub>2</sub>) &approx; (T<sub>5</sub> &minus; T<sub>2</sub>)/(T<sub>4</sub> &minus; T<sub>2</sub>)",
 "category": "2d",
 "measure": "other",
@@ -48501,7 +48501,7 @@
 },
 "pp-cc-hrsg-eps": {
 "title": "HRSG Temperature Effectiveness",
-"latex": "\\epsilon = \\frac{T_4 - T_5}{T_4 - T_{fw}}",
+"latex": "\\varepsilon = \\frac{T_4 - T_5}{T_4 - T_{fw}}",
 "fallbackHtml": "&epsilon; = (T<sub>4</sub> &minus; T<sub>5</sub>) / (T<sub>4</sub> &minus; T<sub>fw</sub>)",
 "category": "2d",
 "measure": "other",
@@ -49635,8 +49635,8 @@
 },
 "pp-so-pv-eff": {
 "title": "Photovoltaic Panel Efficiency",
-"latex": "\\eta_{pv} = \\frac{P_{\\max}}{GA}",
-"fallbackHtml": "&eta;<sub>pv</sub> = P<sub>max</sub> / (G A)",
+"latex": "e_{pv} = \\frac{P_{\\max}}{GA}",
+"fallbackHtml": "e<sub>pv</sub> = P<sub>max</sub> / (G A)",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -49743,8 +49743,8 @@
 },
 "pp-wi-pout": {
 "title": "Wind Turbine Electrical Power Output",
-"latex": "P_{\\text{out}} = C_p\\left(\\frac{1}{2}\\rho_a A v_a^3\\right)\\eta_m \\eta_g",
-"fallbackHtml": "P<sub>out</sub> = C<sub>p</sub>(&frac12;&rho;<sub>a</sub>Av<sub>a</sub>³) &eta;<sub>m</sub> &eta;<sub>g</sub>",
+"latex": "P_{\\text{out}} = C_p\\left(\\frac{1}{2}\\rho_a A v_a^3\\right)e_m e_{gen}",
+"fallbackHtml": "P<sub>out</sub> = C<sub>p</sub>(&frac12;&rho;<sub>a</sub>Av<sub>a</sub>³) e<sub>m</sub> e<sub>gen</sub>",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -49753,7 +49753,7 @@
 "actual rotor power coefficient (always &le; 0.593)"
 ],
 [
-"&eta;<sub>m</sub>, &eta;<sub>g</sub>",
+"e<sub>m</sub>, e<sub>gen</sub>",
 "drivetrain/gearbox mechanical efficiency and generator efficiency"
 ]
 ],
@@ -50355,7 +50355,7 @@
 },
 "pp-ht-rad": {
 "title": "Thermal Radiation (Stefan-Boltzmann Law)",
-"latex": "Q_{\\text{rad}} = \\epsilon\\sigma A(T_1^4 - T_2^4)",
+"latex": "Q_{\\text{rad}} = \\varepsilon\\sigma A(T_1^4 - T_2^4)",
 "fallbackHtml": "Q<sub>rad</sub> = &epsilon; &sigma; A (T<sub>1</sub>⁴ &minus; T<sub>2</sub>⁴)",
 "category": "2d",
 "measure": "other",
@@ -50427,8 +50427,8 @@
 },
 "pp-ht-pr": {
 "title": "Prandtl Number (Pr)",
-"latex": "Pr = \\frac{\\mu_d C_p}{k}",
-"fallbackHtml": "Pr = (&mu;<sub>d</sub> C<sub>p</sub>) / k",
+"latex": "Pr = \\frac{\\mu C_p}{k}",
+"fallbackHtml": "Pr = (μ C<sub>p</sub>) / k",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -50437,7 +50437,7 @@
 "ratio of momentum diffusivity (&nu;) to thermal diffusivity (&alpha;)"
 ],
 [
-"&mu;<sub>d</sub>, C<sub>p</sub>, k",
+"μ, C<sub>p</sub>, k",
 "fluid dynamic viscosity, specific heat, and thermal conductivity"
 ]
 ],
@@ -50445,8 +50445,8 @@
 },
 "pp-ht-gr": {
 "title": "Grashof Number (Natural Convection)",
-"latex": "Gr = \\frac{D^3 \\rho^2 \\beta g \\Delta t}{\\mu_d^2}",
-"fallbackHtml": "Gr = D³ &rho;² &beta; g &Delta;t / &mu;<sub>d</sub>²",
+"latex": "Gr = \\frac{D^3 \\rho^2 \\beta g \\Delta t}{\\mu^2}",
+"fallbackHtml": "Gr = D³ &rho;² &beta; g &Delta;t / μ²",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -50505,7 +50505,7 @@
 "measure": "other",
 "legend": [
 [
-"f<sub>d</sub> = 4f<sub>f</sub>",
+"f = 4f<sub>f</sub>",
 "Darcy friction factor equals 4 times Fanning friction factor"
 ],
 [
@@ -50553,13 +50553,13 @@
 },
 "pp-pm-ep": {
 "title": "Pump Efficiency",
-"latex": "e_p = \\frac{\\gamma Q H}{2\\pi T N} = \\frac{P_{\\text{liquid}}}{P_{\\text{brake}}}",
-"fallbackHtml": "e<sub>p</sub> = (&gamma;QH) / (2&pi;TN) = P<sub>liquid</sub> / P<sub>brake</sub>",
+"latex": "e_p = \\frac{\\gamma Q H}{2\\pi T N} = \\frac{P_{\\text{liquid}}}{P_b}",
+"fallbackHtml": "e<sub>p</sub> = (&gamma;QH) / (2&pi;TN) = P<sub>liquid</sub> / P<sub>b</sub>",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"P<sub>brake</sub>",
+"P<sub>b</sub>",
 "shaft input power 2&pi;TN (T in kN&middot;m, N in rev/s for kW)"
 ],
 [
@@ -50578,7 +50578,7 @@
 "legend": [
 [
 "e<sub>M</sub>",
-"electric motor efficiency P<sub>brake</sub> / P<sub>input</sub>"
+"electric motor efficiency P<sub>b</sub> / P<sub>input</sub>"
 ],
 [
 "e<sub>p</sub>",
@@ -50679,8 +50679,8 @@
 },
 "pp-pm-recip-vd": {
 "title": "Reciprocating Pump Piston Displacement",
-"latex": "V_d = \\frac{\\pi}{4}D^2 L N",
-"fallbackHtml": "V<sub>d</sub> = (&pi;/4) D² L N",
+"latex": "V_D = \\frac{\\pi}{4}D^2 L N",
+"fallbackHtml": "V<sub>D</sub> = (&pi;/4) D² L N",
 "category": "2d",
 "measure": "volume",
 "legend": [
@@ -50697,31 +50697,31 @@
 },
 "pp-pm-recip-q": {
 "title": "Reciprocating Pump Actual Discharge",
-"latex": "Q = e_v V_d = V_d(1 - \\text{slip})",
-"fallbackHtml": "Q = e<sub>v</sub> V<sub>d</sub> = V<sub>d</sub>(1 &minus; slip)",
+"latex": "Q = e_v V_D = V_D(1 - \\text{slip})",
+"fallbackHtml": "Q = e<sub>v</sub> V<sub>D</sub> = V<sub>D</sub>(1 &minus; slip)",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
 "e<sub>v</sub>",
-"volumetric efficiency (Q / V<sub>d</sub>) &times; 100%"
+"volumetric efficiency (Q / V<sub>D</sub>) &times; 100%"
 ],
 [
 "slip",
-"fractional leakage loss (volume slip = V<sub>d</sub> &minus; Q)"
+"fractional leakage loss (volume slip = V<sub>D</sub> &minus; Q)"
 ]
 ],
 "file": "js/subjects/pipe-b5.js"
 },
 "pp-pm-slip": {
 "title": "Reciprocating Pump Percent Slip",
-"latex": "\\%\\text{slip} = \\frac{V_d - Q}{V_d}\\times 100",
-"fallbackHtml": "%slip = [(V<sub>d</sub> &minus; Q) / V<sub>d</sub>] &times; 100",
+"latex": "\\%\\text{slip} = \\frac{V_D - Q}{V_D}\\times 100",
+"fallbackHtml": "%slip = [(V<sub>D</sub> &minus; Q) / V<sub>D</sub>] &times; 100",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"V<sub>d</sub>, Q",
+"V<sub>D</sub>, Q",
 "theoretical piston displacement and actual delivered flow"
 ],
 [
@@ -51039,8 +51039,8 @@
 },
 "pp-fn-em": {
 "title": "Fan Total (Mechanical) Efficiency",
-"latex": "e_m = \\frac{P_{\\text{air}}}{P_{\\text{brake}}}",
-"fallbackHtml": "e<sub>m</sub> = P<sub>air</sub> / P<sub>brake</sub>",
+"latex": "e_m = \\frac{P_{\\text{air}}}{P_b}",
+"fallbackHtml": "e<sub>m</sub> = P<sub>air</sub> / P<sub>b</sub>",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -51049,7 +51049,7 @@
 "total air power output &gamma;<sub>a</sub> Q H"
 ],
 [
-"P<sub>brake</sub>",
+"P<sub>b</sub>",
 "shaft brake power driving the fan wheel"
 ]
 ],
@@ -51189,7 +51189,7 @@
 "measure": "other",
 "legend": [
 [
-"&eta;<sub>R</sub>",
+"e<sub>R</sub>",
 "refrigeration efficiency = (COP<sub>sys</sub> / COP<sub>Carnot</sub>) &times; 100%"
 ],
 [
@@ -51579,13 +51579,13 @@
 },
 "pp-ac-ql": {
 "title": "Room Latent Heat Load",
-"latex": "Q_L = m_s h_v(W_2 - W_1)",
-"fallbackHtml": "Q<sub>L</sub> = m<sub>s</sub> h<sub>v</sub>(W<sub>2</sub> &minus; W<sub>1</sub>)",
+"latex": "Q_L = m_s h_{fg}(W_2 - W_1)",
+"fallbackHtml": "Q<sub>L</sub> = m<sub>s</sub> h<sub>fg</sub>(W<sub>2</sub> &minus; W<sub>1</sub>)",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"h<sub>v</sub>",
+"h<sub>fg</sub>",
 "latent heat of vaporization (~2442 kJ/kg at room conditions)"
 ],
 [
@@ -52029,13 +52029,13 @@
 },
 "pp-pi-sched": {
 "title": "Pipe Schedule Number",
-"latex": "\\text{SCHED} = \\frac{1000P}{S}",
-"fallbackHtml": "SCHED = 1000 P / S",
+"latex": "\\text{SCHED} = \\frac{1000P}{\\sigma_t}",
+"fallbackHtml": "SCHED = 1000 P / σt",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"P, S",
+"P, σ<sub>t</sub>",
 "internal design pressure and allowable working stress (both in psi)"
 ],
 [
@@ -52047,8 +52047,8 @@
 },
 "pp-pi-tmin": {
 "title": "Pipe Minimum Wall Thickness",
-"latex": "t_{\\min} = \\frac{PD}{2S + yP} + C",
-"fallbackHtml": "t<sub>min</sub> = PD / (2S + yP) + C",
+"latex": "t_{\\min} = \\frac{PD}{2\\sigma_t + yP} + C",
+"fallbackHtml": "t<sub>min</sub> = PD / (2σ<sub>t</sub> + yP) + C",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -52245,13 +52245,13 @@
 },
 "pp-el-emf": {
 "title": "DC Generator Generated EMF",
-"latex": "E = \\frac{PNZ\\Phi}{60a}",
-"fallbackHtml": "E = (P N Z &Phi;) / (60 a)",
+"latex": "E = \\frac{P_oNZ\\Phi}{60a}",
+"fallbackHtml": "E = (P<sub>o</sub> N Z &Phi;) / (60 a)",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"P, N, Z",
+"P<sub>o</sub>, N, Z",
 "magnetic poles, speed (rpm), and total armature conductors (coils N<sub>c</sub> = Z/2)"
 ],
 [
@@ -52263,14 +52263,14 @@
 },
 "pp-el-paths": {
 "title": "Armature Parallel Paths (Lap Winding)",
-"latex": "a_{\\text{lap}} = mP",
-"fallbackHtml": "a<sub>lap</sub> = m P",
+"latex": "a_{\\text{lap}} = mP_o",
+"fallbackHtml": "a<sub>lap</sub> = m P<sub>o</sub>",
 "category": "2d",
 "measure": "other",
 "legend": [
 [
-"m, P",
-"winding plex (simplex m = 1, duplex m = 2) and number of poles (brushes = P)"
+"m, P<sub>o</sub>",
+"winding plex (simplex m = 1, duplex m = 2) and number of poles (brushes = Po)"
 ],
 [
 "Pitch",
@@ -52715,8 +52715,8 @@
 },
 "pp-th-ideal-gas": {
 "title": "Ideal Gas Law",
-"latex": "PV = mRT = n\\bar{R}T",
-"fallbackHtml": "PV = mRT = nR&#772;T",
+"latex": "PV = mRT = nR_uT",
+"fallbackHtml": "PV = mRT = nR̅T",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -52726,10 +52726,10 @@
 ],
 [
 "R",
-"specific gas constant R = R&#772;/MW (R<sub>air</sub> = 0.287 kJ/kg&middot;K)"
+"specific gas constant R = Ru/MW (R<sub>air</sub> = 0.287 kJ/kg&middot;K)"
 ],
 [
-"R&#772;, n",
+"R<sub>u</sub>, n",
 "universal gas constant 8.314 kJ/kmol&middot;K and moles n = m/MW"
 ]
 ],
@@ -53155,8 +53155,8 @@
 },
 "pp-th-eta-exp": {
 "title": "Isentropic Expansion Efficiency",
-"latex": "\\eta_{\\text{exp}} = \\frac{h_1 - h_{2'}}{h_1 - h_2}",
-"fallbackHtml": "&eta;<sub>exp</sub> = (h<sub>1</sub> &minus; h<sub>2'</sub>)/(h<sub>1</sub> &minus; h<sub>2</sub>)",
+"latex": "e_{\\text{exp}} = \\frac{h_1 - h_{2'}}{h_1 - h_2}",
+"fallbackHtml": "e<sub>exp</sub> = (h<sub>1</sub> &minus; h<sub>2'</sub>)/(h<sub>1</sub> &minus; h<sub>2</sub>)",
 "category": "2d",
 "measure": "other",
 "legend": [
@@ -53173,8 +53173,8 @@
 },
 "pp-th-eta-comp": {
 "title": "Isentropic Compression Efficiency",
-"latex": "\\eta_{\\text{comp}} = \\frac{h_2 - h_1}{h_{2'} - h_1}",
-"fallbackHtml": "&eta;<sub>comp</sub> = (h<sub>2</sub> &minus; h<sub>1</sub>)/(h<sub>2'</sub> &minus; h<sub>1</sub>)",
+"latex": "e_{\\text{comp}} = \\frac{h_2 - h_1}{h_{2'} - h_1}",
+"fallbackHtml": "e<sub>comp</sub> = (h<sub>2</sub> &minus; h<sub>1</sub>)/(h<sub>2'</sub> &minus; h<sub>1</sub>)",
 "category": "2d",
 "measure": "other",
 "legend": [

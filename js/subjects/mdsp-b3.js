@@ -54,7 +54,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Compression Coupling Friction Torque",
-    "latex": "T = F_f \\left(\\frac{d}{2}\\right)",
+    "latex": "T = F_f \\left(\\frac{D}{2}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Compression Coupling Friction Torque</span>",
     "legend": [
       [
@@ -66,7 +66,7 @@
         "tangential friction force on shaft"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ]
     ]
@@ -80,7 +80,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Compression Coupling Clamping Pressure",
-    "latex": "P = \\frac{F}{\\frac{1}{2} L d}",
+    "latex": "P = \\frac{F}{\\frac{1}{2} L D}",
     "fallbackHtml": "<span class=\"math-var\">Compression Coupling Clamping Pressure</span>",
     "legend": [
       [
@@ -96,7 +96,7 @@
         "coupling sleeve length"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ]
     ]
@@ -110,7 +110,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Compression Coupling Friction Force",
-    "latex": "F_f = \\mu P A",
+    "latex": "F_f = f P A",
     "fallbackHtml": "<span class=\"math-var\">Compression Coupling Friction Force</span>",
     "legend": [
       [
@@ -118,7 +118,7 @@
         "total tangential friction force"
       ],
       [
-        "μ",
+        "f",
         "coefficient of friction (0.3 if not given)"
       ],
       [
@@ -140,7 +140,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Compression Coupling Contact Area",
-    "latex": "A = \\frac{1}{2}\\pi d L",
+    "latex": "A = \\frac{1}{2}\\pi D L",
     "fallbackHtml": "<span class=\"math-var\">Compression Coupling Contact Area</span>",
     "legend": [
       [
@@ -148,7 +148,7 @@
         "cylindrical contact area per shaft"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ],
       [
@@ -166,7 +166,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Compression Coupling Force per Bolt",
-    "latex": "F_b = \\frac{\\pi}{4} d_b^2 S_t",
+    "latex": "F_b = \\frac{\\pi}{4} d_b^2 \\sigma_t",
     "fallbackHtml": "<span class=\"math-var\">Compression Coupling Force per Bolt</span>",
     "legend": [
       [
@@ -178,7 +178,7 @@
         "bolt core / nominal diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "permissible tensile stress of bolt"
       ]
     ]
@@ -218,7 +218,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Muff Coupling Torque (Key Shear)",
-    "latex": "T = b S_s \\left(\\frac{L}{2}\\right)\\left(\\frac{d}{2}\\right)",
+    "latex": "T = b \\tau \\left(\\frac{L}{2}\\right)\\left(\\frac{D}{2}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Muff Coupling Torque (Key Shear)</span>",
     "legend": [
       [
@@ -230,7 +230,7 @@
         "key width"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "allowable key shear stress"
       ],
       [
@@ -238,7 +238,7 @@
         "total muff length"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ]
     ]
@@ -252,7 +252,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Muff Coupling Torque (Key Crushing)",
-    "latex": "T = S_c \\left(\\frac{L}{2}\\right)\\left(\\frac{t}{2}\\right)\\left(\\frac{d}{2}\\right)",
+    "latex": "T = \\sigma_c \\left(\\frac{L}{2}\\right)\\left(\\frac{t}{2}\\right)\\left(\\frac{D}{2}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Muff Coupling Torque (Key Crushing)</span>",
     "legend": [
       [
@@ -260,7 +260,7 @@
         "torque capacity based on key crushing"
       ],
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "allowable crushing (bearing) stress"
       ],
       [
@@ -272,7 +272,7 @@
         "key thickness"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ]
     ]
@@ -286,11 +286,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Muff Coupling Sleeve Shear Stress",
-    "latex": "S_s = \\frac{16 T D}{\\pi (D^4 - d^4)}",
+    "latex": "\\tau = \\frac{16 T D_o}{\\pi (D_o^4 - D^4)}",
     "fallbackHtml": "<span class=\"math-var\">Muff Coupling Sleeve Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "torsional shear stress in hollow muff"
       ],
       [
@@ -298,11 +298,11 @@
         "transmitted torque"
       ],
       [
-        "D",
+        "D<sub>o</sub>",
         "muff outside diameter"
       ],
       [
-        "d",
+        "D",
         "shaft (inside) diameter"
       ]
     ]
@@ -316,15 +316,15 @@
     "category": "2d",
     "measure": "length",
     "title": "Muff Coupling Empirical Outer Diameter",
-    "latex": "D = 2d + 13\\text{ mm}",
+    "latex": "D_o = 2D + 13\\text{ mm}",
     "fallbackHtml": "<span class=\"math-var\">Muff Coupling Empirical Outer Diameter</span>",
     "legend": [
       [
-        "D",
+        "D<sub>o</sub>",
         "muff outside diameter (mm)"
       ],
       [
-        "d",
+        "D",
         "shaft diameter (mm)"
       ]
     ]
@@ -338,7 +338,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Muff Coupling Empirical Length",
-    "latex": "L = 3.5\\,d",
+    "latex": "L = 3.5\\,D",
     "fallbackHtml": "<span class=\"math-var\">Muff Coupling Empirical Length</span>",
     "legend": [
       [
@@ -346,7 +346,7 @@
         "total muff sleeve length"
       ],
       [
-        "d",
+        "D",
         "shaft diameter"
       ]
     ]
@@ -412,11 +412,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Flange Coupling Bolt Bearing Stress",
-    "latex": "S_c = \\frac{2T}{n d_b t D_{bc}} = \\frac{F_b}{t d_b}",
+    "latex": "\\sigma_c = \\frac{2T}{n d_b t D_{bc}} = \\frac{F_b}{t d_b}",
     "fallbackHtml": "<span class=\"math-var\">Flange Coupling Bolt Bearing Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "compressive (bearing) stress on bolt/flange"
       ],
       [
@@ -450,11 +450,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Flange Coupling Bolt Shear Stress",
-    "latex": "S_s = \\frac{8T}{\\pi d_b^2 n D_{bc}} = \\frac{F_b}{\\frac{\\pi}{4} d_b^2}",
+    "latex": "\\tau = \\frac{8T}{\\pi d_b^2 n D_{bc}} = \\frac{F_b}{\\frac{\\pi}{4} d_b^2}",
     "fallbackHtml": "<span class=\"math-var\">Flange Coupling Bolt Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "bolt direct shearing stress"
       ],
       [
@@ -574,11 +574,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bushed-Pin Direct Shear Stress",
-    "latex": "S_s = \\frac{W_b}{\\frac{\\pi}{4} d_1^2}",
+    "latex": "\\tau = \\frac{W_b}{\\frac{\\pi}{4} d_1^2}",
     "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Direct Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "direct shear stress in steel pin"
       ],
       [
@@ -626,7 +626,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Bushed-Pin Max Principal Stress",
-    "latex": "\\sigma_{\\max} = \\frac{1}{2}\\left(\\sigma_b + \\sqrt{\\sigma_b^2 + 4 S_s^2}\\right)",
+    "latex": "\\sigma_{\\max} = \\frac{1}{2}\\left(\\sigma_b + \\sqrt{\\sigma_b^2 + 4 \\tau^2}\\right)",
     "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Max Principal Stress</span>",
     "legend": [
       [
@@ -638,7 +638,7 @@
         "pin bending stress"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "pin direct shear stress"
       ]
     ]
@@ -652,11 +652,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bushed-Pin Max Shear Stress",
-    "latex": "S_{s,\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4 S_s^2}",
+    "latex": "\\tau_{\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4 \\tau^2}",
     "fallbackHtml": "<span class=\"math-var\">Bushed-Pin Max Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s,max</sub>",
+        "τ<sub>max</sub>",
         "maximum combined shear stress in pin"
       ],
       [
@@ -664,7 +664,7 @@
         "pin bending stress"
       ],
       [
-        "S<sub>s</sub>",
+        "τ",
         "pin direct shear stress"
       ]
     ]
@@ -678,11 +678,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Rod Tensile Stress",
-    "latex": "S_t = \\frac{F}{\\frac{\\pi}{4} D^2}",
+    "latex": "\\sigma_t = \\frac{F}{\\frac{\\pi}{4} D^2}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Rod Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "tensile stress in solid rod"
       ],
       [
@@ -704,11 +704,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Eye Net Tensile Stress",
-    "latex": "S_{t1} = \\frac{F}{(d_o - d) b}",
+    "latex": "\\sigma_t = \\frac{F}{(d_o - d) b}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Eye Net Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>t1</sub>",
+        "σ<sub>t</sub>",
         "tensile stress across eye net section"
       ],
       [
@@ -738,11 +738,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Fork (Clevis) Tensile Stress",
-    "latex": "S_{t2} = \\frac{F}{2 a (d_o - d)}",
+    "latex": "\\sigma_t = \\frac{F}{2 a (d_o - d)}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Fork (Clevis) Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>t2</sub>",
+        "σ<sub>t</sub>",
         "tensile stress across double-eye fork"
       ],
       [
@@ -772,11 +772,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Pin-on-Eye Bearing Stress",
-    "latex": "S_c = \\frac{F}{d b}",
+    "latex": "\\sigma_c = \\frac{F}{d b}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin-on-Eye Bearing Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "crushing/bearing stress on central eye"
       ],
       [
@@ -802,11 +802,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Pin-on-Fork Bearing Stress",
-    "latex": "S_{c1} = \\frac{F}{2 a d}",
+    "latex": "\\sigma_c = \\frac{F}{2 a d}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin-on-Fork Bearing Stress</span>",
     "legend": [
       [
-        "S<sub>c1</sub>",
+        "σ<sub>c</sub>",
         "crushing/bearing stress on fork jaws"
       ],
       [
@@ -832,11 +832,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Pin Double Shear Stress",
-    "latex": "S_s = \\frac{2F}{\\pi d^2}",
+    "latex": "\\tau = \\frac{2F}{\\pi d^2}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin Double Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "pin shear stress (double shear)"
       ],
       [
@@ -858,11 +858,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Eye Tear-Out Shear",
-    "latex": "S_{s1} = \\frac{F}{(d_o - d) b}",
+    "latex": "\\tau = \\frac{F}{(d_o - d) b}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Eye Tear-Out Shear</span>",
     "legend": [
       [
-        "S<sub>s1</sub>",
+        "τ",
         "tear-out shear stress in central eye"
       ],
       [
@@ -888,11 +888,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Fork Tear-Out Shear",
-    "latex": "S_{s2} = \\frac{F}{2 a (d_o - d)}",
+    "latex": "\\tau = \\frac{F}{2 a (d_o - d)}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Fork Tear-Out Shear</span>",
     "legend": [
       [
-        "S<sub>s2</sub>",
+        "τ",
         "tear-out shear stress in fork jaws"
       ],
       [
@@ -918,11 +918,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Knuckle Joint Pin Bending Stress",
-    "latex": "S_b = \\frac{M c}{I},\\quad M = \\frac{F b}{8}",
+    "latex": "\\sigma_b = \\frac{M c}{I},\\quad M = \\frac{F b}{8}",
     "fallbackHtml": "<span class=\"math-var\">Knuckle Joint Pin Bending Stress</span>",
     "legend": [
       [
-        "S<sub>b</sub>",
+        "σ<sub>b</sub>",
         "maximum bending stress at pin center"
       ],
       [
@@ -948,7 +948,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Taper Pin Diameter (from HP & RPM)",
-    "latex": "d = 283\\left(\\frac{\\text{HP}}{N D S}\\right)^{0.5}",
+    "latex": "d = 283\\left(\\frac{\\text{HP}}{N D \\tau}\\right)^{0.5}",
     "fallbackHtml": "<span class=\"math-var\">Taper Pin Diameter (from HP & RPM)</span>",
     "legend": [
       [
@@ -968,7 +968,7 @@
         "shaft diameter (in.)"
       ],
       [
-        "S",
+        "τ",
         "safe shear stress (psi)"
       ]
     ]
@@ -982,7 +982,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Taper Pin Diameter (from Torque)",
-    "latex": "d = 1.13\\left(\\frac{T}{D S}\\right)^{0.5}",
+    "latex": "d = 1.13\\left(\\frac{T}{D \\tau}\\right)^{0.5}",
     "fallbackHtml": "<span class=\"math-var\">Taper Pin Diameter (from Torque)</span>",
     "legend": [
       [
@@ -998,7 +998,7 @@
         "shaft diameter (in.)"
       ],
       [
-        "S",
+        "τ",
         "safe shear stress (psi)"
       ]
     ]
@@ -1012,11 +1012,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Taper Pin Shear Stress",
-    "latex": "S = \\frac{1.27\\,T}{D d^2}",
+    "latex": "\\tau = \\frac{1.27\\,T}{D d^2}",
     "fallbackHtml": "<span class=\"math-var\">Taper Pin Shear Stress</span>",
     "legend": [
       [
-        "S",
+        "τ",
         "shear stress in taper pin"
       ],
       [
@@ -1076,7 +1076,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Disc Clutch Axial Force (Uniform Pressure)",
-    "latex": "F = p\\,\\pi (r_o^2 - r_i^2)",
+    "latex": "F = P\\,\\pi (r_o^2 - r_i^2)",
     "fallbackHtml": "<span class=\"math-var\">Disc Clutch Axial Force (Uniform Pressure)</span>",
     "legend": [
       [
@@ -1084,8 +1084,8 @@
         "axial engaging force"
       ],
       [
-        "p",
-        "uniform contact pressure (p = Pmax)"
+        "P",
+        "uniform contact pressure (P = Pmax)"
       ],
       [
         "r<sub>o</sub>, r<sub>i</sub>",
@@ -1102,7 +1102,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Mean Friction Radius (Uniform Pressure)",
-    "latex": "R_m = \\frac{2}{3}\\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2} = \\frac{1}{3}\\frac{D^3 - d^3}{D^2 - d^2}",
+    "latex": "R_m = \\frac{2}{3}\\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2} = \\frac{1}{3}\\frac{D_o^3 - D_i^3}{D_o^2 - D_i^2}",
     "fallbackHtml": "<span class=\"math-var\">Mean Friction Radius (Uniform Pressure)</span>",
     "legend": [
       [
@@ -1114,7 +1114,7 @@
         "outer and inner radii"
       ],
       [
-        "D, d",
+        "D<sub>o</sub>, D<sub>i</sub>",
         "outer and inner diameters"
       ]
     ]
@@ -1241,7 +1241,7 @@
     "legend": [
       [
         "C",
-        "uniform wear constant (p·r)"
+        "uniform wear constant (P·r)"
       ],
       [
         "F",
@@ -1546,7 +1546,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Clutch Slip Energy Dissipated",
-    "latex": "\\Delta E = \\frac{I_m (\\omega_1^2 - \\omega_2^2)}{2g}",
+    "latex": "\\Delta E = \\frac{I_m (\\omega_o^2 - \\omega_f^2)}{2g}",
     "fallbackHtml": "<span class=\"math-var\">Clutch Slip Energy Dissipated</span>",
     "legend": [
       [
@@ -1558,7 +1558,7 @@
         "weight moment of inertia (W k²)"
       ],
       [
-        "ω<sub>1</sub>, ω<sub>2</sub>",
+        "ω<sub>o</sub>, ω<sub>f</sub>",
         "initial and final angular speeds (rad/s)"
       ],
       [
@@ -1748,11 +1748,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Centrifugal Clutch Shoe Pressure",
-    "latex": "p = \\frac{F_{\\text{net}}}{A_c},\\quad A_c = R\\theta_{\\text{rad}} b",
+    "latex": "P = \\frac{F_{\\text{net}}}{A_c},\\quad A_c = R\\theta_{\\text{rad}} b",
     "fallbackHtml": "<span class=\"math-var\">Centrifugal Clutch Shoe Pressure</span>",
     "legend": [
       [
-        "p",
+        "P",
         "lining contact pressure"
       ],
       [
@@ -2062,11 +2062,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Band Brake Tensile Stress",
-    "latex": "S_t = \\frac{F_1}{b t}",
+    "latex": "\\sigma_t = \\frac{F_1}{b t}",
     "fallbackHtml": "<span class=\"math-var\">Band Brake Tensile Stress</span>",
     "legend": [
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "tensile stress in steel band"
       ],
       [
@@ -2122,7 +2122,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Band Thickness from Lining Pressure",
-    "latex": "t = \\frac{P_{\\max} D}{2 S_t}",
+    "latex": "t = \\frac{P_{\\max} D}{2 \\sigma_t}",
     "fallbackHtml": "<span class=\"math-var\">Band Thickness from Lining Pressure</span>",
     "legend": [
       [
@@ -2138,7 +2138,7 @@
         "drum diameter"
       ],
       [
-        "S<sub>t</sub>",
+        "σ<sub>t</sub>",
         "allowable band tensile stress"
       ]
     ]
@@ -2152,7 +2152,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Single Block Brake Lever Force (CCW)",
-    "latex": "R = \\frac{P a + F c}{a + b}",
+    "latex": "R = \\frac{N a + F c}{a + b}",
     "fallbackHtml": "<span class=\"math-var\">Single Block Brake Lever Force (CCW)</span>",
     "legend": [
       [
@@ -2160,7 +2160,7 @@
         "applied lever force"
       ],
       [
-        "P",
+        "N",
         "normal force on block"
       ],
       [
@@ -2182,7 +2182,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Single Block Brake Lever Force (CW)",
-    "latex": "R = \\frac{P a - F c}{a + b}",
+    "latex": "R = \\frac{N a - F c}{a + b}",
     "fallbackHtml": "<span class=\"math-var\">Single Block Brake Lever Force (CW)</span>",
     "legend": [
       [
@@ -2190,7 +2190,7 @@
         "applied lever force"
       ],
       [
-        "P",
+        "N",
         "normal force on block"
       ],
       [
@@ -2212,7 +2212,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Long-Shoe Block Brake Friction Force",
-    "latex": "F = P f\\left[\\frac{4\\sin\\theta}{2\\theta_{\\text{rad}} + \\sin 2\\theta}\\right]",
+    "latex": "F = N f\\left[\\frac{4\\sin\\theta}{2\\theta_{\\text{rad}} + \\sin 2\\theta}\\right]",
     "fallbackHtml": "<span class=\"math-var\">Long-Shoe Block Brake Friction Force</span>",
     "legend": [
       [
@@ -2220,7 +2220,7 @@
         "equivalent tangential friction force"
       ],
       [
-        "P",
+        "N",
         "normal force on shoe"
       ],
       [
@@ -2268,19 +2268,19 @@
     "category": "2d",
     "measure": "length",
     "title": "Block Brake Normal Force (from Max Pressure)",
-    "latex": "P = \\frac{p_{\\max} w r (2\\theta_{\\text{rad}} + \\sin 2\\theta)}{2}",
+    "latex": "N = \\frac{P_{\\max} b r (2\\theta_{\\text{rad}} + \\sin 2\\theta)}{2}",
     "fallbackHtml": "<span class=\"math-var\">Block Brake Normal Force (from Max Pressure)</span>",
     "legend": [
       [
-        "P",
+        "N",
         "resultant normal force on block"
       ],
       [
-        "p<sub>max</sub>",
+        "P<sub>max</sub>",
         "maximum lining pressure (at center of shoe)"
       ],
       [
-        "w",
+        "b",
         "shoe face width"
       ],
       [
@@ -2302,7 +2302,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Block Brake Torque (from Max Pressure)",
-    "latex": "T = 2 f p_{\\max} w r^2 \\sin\\theta",
+    "latex": "T = 2 f P_{\\max} b r^2 \\sin\\theta",
     "fallbackHtml": "<span class=\"math-var\">Block Brake Torque (from Max Pressure)</span>",
     "legend": [
       [
@@ -2314,11 +2314,11 @@
         "coefficient of friction"
       ],
       [
-        "p<sub>max</sub>",
+        "P<sub>max</sub>",
         "maximum lining pressure"
       ],
       [
-        "w",
+        "b",
         "shoe width"
       ],
       [
@@ -2366,7 +2366,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Brake Kinetic Energy (Translation)",
-    "latex": "E_k = \\frac{1}{2} m (v_1^2 - v_2^2)",
+    "latex": "E_k = \\frac{1}{2} m (v_o^2 - v_f^2)",
     "fallbackHtml": "<span class=\"math-var\">Brake Kinetic Energy (Translation)</span>",
     "legend": [
       [
@@ -2378,7 +2378,7 @@
         "moving mass (W / g)"
       ],
       [
-        "v<sub>1</sub>, v<sub>2</sub>",
+        "v<sub>o</sub>, v<sub>f</sub>",
         "initial and final velocities"
       ]
     ]
@@ -2392,7 +2392,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Brake Kinetic Energy (Rotation)",
-    "latex": "E_k = \\frac{1}{2} I (\\omega_1^2 - \\omega_2^2)",
+    "latex": "E_k = \\frac{1}{2} I_m (\\omega_o^2 - \\omega_f^2)",
     "fallbackHtml": "<span class=\"math-var\">Brake Kinetic Energy (Rotation)</span>",
     "legend": [
       [
@@ -2400,11 +2400,11 @@
         "rotational kinetic energy absorbed"
       ],
       [
-        "I",
+        "I<sub>m</sub>",
         "mass moment of inertia (m k²)"
       ],
       [
-        "ω<sub>1</sub>, ω<sub>2</sub>",
+        "ω<sub>o</sub>, ω<sub>f</sub>",
         "initial and final angular speeds (rad/s)"
       ]
     ]
@@ -2444,7 +2444,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Friction Heat Generation Rate",
-    "latex": "H_g = f P_N A v",
+    "latex": "H_g = f P_n A v",
     "fallbackHtml": "<span class=\"math-var\">Friction Heat Generation Rate</span>",
     "legend": [
       [
@@ -2456,7 +2456,7 @@
         "coefficient of friction"
       ],
       [
-        "P<sub>N</sub>",
+        "P<sub>n</sub>",
         "normal lining pressure"
       ],
       [
@@ -2508,7 +2508,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Internal Shoe Brake Torque (Both Shoes)",
-    "latex": "T = f w r^2 \\frac{\\cos\\theta_1 - \\cos\\theta_2}{\\sin\\theta_m}(P_R + P_L)",
+    "latex": "T = f b r^2 \\frac{\\cos\\theta_1 - \\cos\\theta_2}{\\sin\\theta_m}(P_R + P_L)",
     "fallbackHtml": "<span class=\"math-var\">Internal Shoe Brake Torque (Both Shoes)</span>",
     "legend": [
       [
@@ -2516,7 +2516,7 @@
         "total braking torque"
       ],
       [
-        "f, w, r",
+        "f, b, r",
         "friction coeff., shoe width, drum radius"
       ],
       [
@@ -2542,11 +2542,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Internal Shoe Lining Pressure at Angle θ",
-    "latex": "p = P_R \\frac{\\sin\\theta}{\\sin\\theta_m}",
+    "latex": "P = P_R \\frac{\\sin\\theta}{\\sin\\theta_m}",
     "fallbackHtml": "<span class=\"math-var\">Internal Shoe Lining Pressure at Angle θ</span>",
     "legend": [
       [
-        "p",
+        "P",
         "local normal pressure at angle θ"
       ],
       [
@@ -2572,7 +2572,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Internal Shoe Friction Moment (Mf)",
-    "latex": "M_f = \\frac{f P_R w r}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin\\theta\\,(r - a\\cos\\theta)\\,d\\theta",
+    "latex": "M_f = \\frac{f P_R b r}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin\\theta\\,(r - a\\cos\\theta)\\,d\\theta",
     "fallbackHtml": "<span class=\"math-var\">Internal Shoe Friction Moment (Mf)</span>",
     "legend": [
       [
@@ -2580,7 +2580,7 @@
         "moment of friction forces about shoe pivot"
       ],
       [
-        "f, P<sub>R</sub>, w, r",
+        "f, P<sub>R</sub>, b, r",
         "friction, max pressure, width, drum radius"
       ],
       [
@@ -2602,7 +2602,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Internal Shoe Normal Moment (Mn)",
-    "latex": "M_n = \\frac{P_R w r a}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin^2\\theta\\,d\\theta",
+    "latex": "M_n = \\frac{P_R b r a}{\\sin\\theta_m}\\int_{\\theta_1}^{\\theta_2} \\sin^2\\theta\\,d\\theta",
     "fallbackHtml": "<span class=\"math-var\">Internal Shoe Normal Moment (Mn)</span>",
     "legend": [
       [
@@ -2610,7 +2610,7 @@
         "moment of normal lining forces about shoe pivot"
       ],
       [
-        "P<sub>R</sub>, w, r",
+        "P<sub>R</sub>, b, r",
         "max pressure, shoe width, drum radius"
       ],
       [
@@ -2956,7 +2956,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Minimum Oil Film Thickness",
-    "latex": "h_o = R - (r + e) = C_r(1 - \\epsilon)",
+    "latex": "h_o = R - (r + e) = C_r(1 - \\varepsilon)",
     "fallbackHtml": "<span class=\"math-var\">Minimum Oil Film Thickness</span>",
     "legend": [
       [
@@ -2986,7 +2986,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Journal Bearing Eccentricity Ratio",
-    "latex": "\\epsilon = \\frac{e}{C_r} = 1 - \\frac{h_o}{C_r}",
+    "latex": "\\varepsilon = \\frac{e}{C_r} = 1 - \\frac{h_o}{C_r}",
     "fallbackHtml": "<span class=\"math-var\">Journal Bearing Eccentricity Ratio</span>",
     "legend": [
       [
@@ -3413,7 +3413,7 @@
   },
   "md-cpl-comp-ff": {
     "intuition": "Substituting P = F/(½Ld) and A = ½πdL yields Ff = πμF for a split compression muff.",
-    "trap": "Assume μ = 0.30 for cast iron on steel if no friction coefficient is stated."
+    "trap": "Assume f = 0.30 for cast iron on steel if no friction coefficient is stated."
   },
   "md-cpl-comp-a": {
     "intuition": "Curved cylindrical contact surface gripping one shaft over half the sleeve length (L/2).",
@@ -3428,24 +3428,24 @@
     "trap": "Always divide total bolts n by 2 to get clamping force per side."
   },
   "md-cpl-muff-ts": {
-    "intuition": "Each shaft engages half of the sleeve key (length L/2), shearing across width b at radius d/2.",
+    "intuition": "Each shaft engages half of the sleeve key (length L/2), shearing across width b at radius D/2.",
     "trap": "Do not use the full sleeve length L for a single shaft — each shaft only gets L/2."
   },
   "md-cpl-muff-tc": {
-    "intuition": "Crushing acts over embedded half-thickness (t/2) along half-sleeve length (L/2) at radius d/2.",
-    "trap": "Contains three ½ factors (L/2, t/2, d/2) → overall factor 1/8."
+    "intuition": "Crushing acts over embedded half-thickness (t/2) along half-sleeve length (L/2) at radius D/2.",
+    "trap": "Contains three ½ factors (L/2, t/2, D/2) → overall factor 1/8."
   },
   "md-cpl-muff-ss": {
     "intuition": "Treats the sleeve coupling as a hollow circular shaft transmitting torque T.",
     "trap": "Check against allowable shear stress of cast iron (~15 MPa) when muff is cast iron."
   },
   "md-cpl-muff-dim": {
-    "intuition": "Standard cast-iron sleeve coupling proportioning rule when D is not given.",
+    "intuition": "Standard cast-iron sleeve coupling proportioning rule when Do is not given.",
     "trap": "The +13 mm constant is strictly in MILLIMETERS (+0.5 in. in English units)."
   },
   "md-cpl-muff-len": {
-    "intuition": "Empirical sleeve length ensuring adequate key engagement (L/2 = 1.75d per shaft).",
-    "trap": "Remember each mating shaft penetrates L/2 = 1.75d into the sleeve."
+    "intuition": "Empirical sleeve length ensuring adequate key engagement (L/2 = 1.75D per shaft).",
+    "trap": "Remember each mating shaft penetrates L/2 = 1.75D into the sleeve."
   },
   "md-cpl-flg-t": {
     "intuition": "Total bolt tangential resistance acts at the bolt circle radius Dbc / 2.",
@@ -3485,11 +3485,11 @@
   },
   "md-cpl-bpin-smax": {
     "intuition": "Uniaxial bending + direct shear principal stress check for flexible coupling pins.",
-    "trap": "Remember the factor of 4 inside the radical (4 Ss²)."
+    "trap": "Remember the factor of 4 inside the radical (4 τ²)."
   },
   "md-cpl-bpin-ssmax": {
     "intuition": "Maximum shear stress (Mohr’s radius) combining bending and direct shear on the pin.",
-    "trap": "Equivalent to √((σb/2)² + Ss²)."
+    "trap": "Equivalent to √((σb/2)² + τ²)."
   },
   "md-pin-kn-rod": {
     "intuition": "Direct axial tension in the main circular rods of the knuckle joint.",
@@ -3525,15 +3525,15 @@
   },
   "md-pin-kn-bend": {
     "intuition": "Uniformly distributed load across eye thickness b gives max bending moment Fb/8 (with loose fit, F(b/4 + a/3)/2).",
-    "trap": "Substituting c = d/2 and I = πd⁴/64 simplifies to Sb = 4Fb / (πd³)."
+    "trap": "Substituting c = d/2 and I = πd⁴/64 simplifies to σb = 4Fb / (πd³)."
   },
   "md-pin-taper-hp": {
     "intuition": "Machinery’s Handbook sizing for a radial taper pin passing completely through a hub and shaft (double shear).",
-    "trap": "Strictly English units: d and D in inches, N in rpm, S in psi."
+    "trap": "Strictly English units: d and D in inches, N in rpm, τ in psi."
   },
   "md-pin-taper-t": {
-    "intuition": "Derived from double-shear torque T = 2(πd²/4 · S)(D/2) → d = √(4T / πDS) ≈ 1.128 √(T/DS).",
-    "trap": "Constant 1.13 is dimensionless — works in SI too if T (N·mm), D (mm), S (MPa)!"
+    "intuition": "Derived from double-shear torque T = 2(πd²/4 · τ)(D/2) → d = √(4T / πDS) ≈ 1.128 √(T/DS).",
+    "trap": "Constant 1.13 is dimensionless — works in SI too if T (N·mm), D (mm), τ (MPa)!"
   },
   "md-pin-taper-s": {
     "intuition": "Rearranged form of double-shear pin torque (4/π ≈ 1.273).",
@@ -3549,7 +3549,7 @@
   },
   "md-clt-up-rm": {
     "intuition": "Always slightly larger than the arithmetic mean (ro + ri)/2.",
-    "trap": "Watch the leading fraction: 2/3 for radii (r) vs. 1/3 for diameters (D)."
+    "trap": "Watch the leading fraction: 2/3 for radii (r) vs. 1/3 for diameters (Do)."
   },
   "md-clt-uw-t": {
     "intuition": "Standard design basis for worn clutches (wear rate ∝ p·v ⇒ p·r = constant).",
@@ -3692,8 +3692,8 @@
     "trap": "Minimum pressure occurs at the slack end: Pmin = 2 F2 / (D b)."
   },
   "md-brk-band-thick": {
-    "intuition": "Directly combines F1 = Pmax D b / 2 and F1 = St b t so band width b cancels out.",
-    "trap": "Ensure Pmax and St use identical stress units (both psi or both MPa)."
+    "intuition": "Directly combines F1 = Pmax D b / 2 and F1 = σt b t so band width b cancels out.",
+    "trap": "Ensure Pmax and σt use identical stress units (both psi or both MPa)."
   },
   "md-brk-blk-ccw": {
     "intuition": "Moment equilibrium about the lever pivot when friction torque opposes lever application (de-energizing).",
@@ -3701,7 +3701,7 @@
   },
   "md-brk-blk-cw": {
     "intuition": "Self-energizing rotation where friction force F assists clamping the block onto the drum.",
-    "trap": "Self-locks if F c ≥ P a (i.e. f_eq · c ≥ a)."
+    "trap": "Self-locks if F c ≥ N a (i.e. f_eq · c ≥ a)."
   },
   "md-brk-blk-f": {
     "intuition": "Use whenever total block contact angle 2θ > 40°–60° (replaces f with equivalent friction f’ = f·[4sinθ/(2θ+sin2θ)]).",
@@ -3712,11 +3712,11 @@
     "trap": "For short blocks (2θ ≤ 40°), F = f P directly."
   },
   "md-brk-blk-pmax-p": {
-    "intuition": "Integrates cosine pressure distribution p = p_max cos α across −θ to +θ.",
+    "intuition": "Integrates cosine pressure distribution p = P_max cos α across −θ to +θ.",
     "trap": "Remember 2θ inside parentheses is in RADIANS."
   },
   "md-brk-blk-pmax-t": {
-    "intuition": "Direct torque capacity from allowable lining pressure p_max without computing P first.",
+    "intuition": "Direct torque capacity from allowable lining pressure P_max without computing P first.",
     "trap": "θ is HALF the total contact angle of the block."
   },
   "md-brk-dbl-t": {
@@ -3724,8 +3724,8 @@
     "trap": "Never assume FL = FR unless the linkage is symmetric with c = 0."
   },
   "md-brk-ek-trans": {
-    "intuition": "Energy absorbed when decelerating a linearly moving mass (hoist, crane, vehicle) from v1 to v2.",
-    "trap": "For a complete stop, v2 = 0."
+    "intuition": "Energy absorbed when decelerating a linearly moving mass (hoist, crane, vehicle) from vo to vf.",
+    "trap": "For a complete stop, vf = 0."
   },
   "md-brk-ek-rot": {
     "intuition": "Energy absorbed when slowing rotating drums, flywheels, or shafts.",
@@ -3736,7 +3736,7 @@
     "trap": "Convert mechanical work (ft-lb or J) to heat units if comparing with Btu or kJ."
   },
   "md-brk-hg-rate": {
-    "intuition": "Instantaneous frictional power dissipated at the lining interface (since f·PN·A = friction force F).",
+    "intuition": "Instantaneous frictional power dissipated at the lining interface (since f·Pn·A = friction force F).",
     "trap": "Match power units with dissipation rate Hd to ensure steady-state temperature stays safe."
   },
   "md-brk-hd": {

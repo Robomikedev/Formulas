@@ -59,7 +59,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Poisson's Ratio",
-    "latex": "\\nu = \\frac{\\epsilon_{\\text{lat}}}{\\epsilon_{\\text{axial}}} = \\frac{\\Delta D / D_o}{\\delta / L_o}",
+    "latex": "\\nu = \\frac{\\varepsilon_{\\text{lat}}}{\\varepsilon_{\\text{axial}}} = \\frac{\\Delta D / D_o}{\\delta / L_o}",
     "fallbackHtml": "<span class=\"math-var\">Poisson's Ratio</span>",
     "legend": [
       [
@@ -89,7 +89,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Modulus of Resilience (Yield Strain)",
-    "latex": "U_R = \\frac{1}{2} S_y \\epsilon_y",
+    "latex": "U_R = \\frac{1}{2} S_y \\varepsilon_y",
     "fallbackHtml": "<span class=\"math-var\">Modulus of Resilience (Yield Strain)</span>",
     "legend": [
       [
@@ -115,7 +115,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Modulus of Resilience (from E)",
-    "latex": "U_R = \\frac{\\sigma_y^2}{2E}",
+    "latex": "U_R = \\frac{S_y^2}{2E}",
     "fallbackHtml": "<span class=\"math-var\">Modulus of Resilience (from E)</span>",
     "legend": [
       [
@@ -123,8 +123,8 @@
         "modulus of resilience"
       ],
       [
-        "σ<sub>y</sub>",
-        "yield stress"
+        "S<sub>y</sub>",
+        "yield strength"
       ],
       [
         "E",
@@ -141,7 +141,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Strain Energy per Unit Volume",
-    "latex": "U = \\int_0^{\\epsilon_{\\text{final}}} \\sigma \\, d\\epsilon",
+    "latex": "U = \\int_0^{\\varepsilon_{\\text{final}}} \\sigma \\, d\\varepsilon",
     "fallbackHtml": "<span class=\"math-var\">Strain Energy per Unit Volume</span>",
     "legend": [
       [
@@ -453,7 +453,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Unit Axial Strain",
-    "latex": "\\epsilon = \\frac{\\delta}{L}",
+    "latex": "\\varepsilon = \\frac{\\delta}{L}",
     "fallbackHtml": "<span class=\"math-var\">Unit Axial Strain</span>",
     "legend": [
       [
@@ -479,7 +479,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Axial Deformation (Hooke's Law)",
-    "latex": "\\delta = \\frac{FL}{AE}",
+    "latex": "\\delta = \\frac{PL}{AE}",
     "fallbackHtml": "<span class=\"math-var\">Axial Deformation (Hooke's Law)</span>",
     "legend": [
       [
@@ -487,7 +487,7 @@
         "axial elongation / contraction"
       ],
       [
-        "F",
+        "P",
         "axial force"
       ],
       [
@@ -513,7 +513,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Shear Deformation",
-    "latex": "\\delta = \\frac{FL}{AG}",
+    "latex": "\\delta = \\frac{PL}{AG}",
     "fallbackHtml": "<span class=\"math-var\">Shear Deformation</span>",
     "legend": [
       [
@@ -521,7 +521,7 @@
         "shear displacement"
       ],
       [
-        "F",
+        "P",
         "shear force"
       ],
       [
@@ -573,7 +573,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Direct Shear Stress",
-    "latex": "\\tau = \\frac{F}{A}",
+    "latex": "\\tau = \\frac{P}{A}",
     "fallbackHtml": "<span class=\"math-var\">Direct Shear Stress</span>",
     "legend": [
       [
@@ -581,7 +581,7 @@
         "average shear stress"
       ],
       [
-        "F",
+        "P",
         "shear force"
       ],
       [
@@ -647,15 +647,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Bearing (Contact) Stress",
-    "latex": "\\sigma_b = \\frac{F}{d t}",
+    "latex": "\\sigma_c = \\frac{P}{d t}",
     "fallbackHtml": "<span class=\"math-var\">Bearing (Contact) Stress</span>",
     "legend": [
       [
-        "σ<sub>b</sub>",
+        "σ<sub>c</sub>",
         "bearing (crushing) stress"
       ],
       [
-        "F",
+        "P",
         "transmitted load"
       ],
       [
@@ -677,11 +677,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bolt / Rivet Group Shear Stress",
-    "latex": "S_s = \\frac{F_s}{n\\, n_s\\, A_s}",
+    "latex": "\\tau = \\frac{F_s}{n\\, n_s\\, A_s}",
     "fallbackHtml": "<span class=\"math-var\">Bolt / Rivet Group Shear Stress</span>",
     "legend": [
       [
-        "S<sub>s</sub>",
+        "τ",
         "shear stress per bolt/rivet"
       ],
       [
@@ -789,7 +789,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Torsional Stress (Hollow Circular Shaft)",
-    "latex": "\\tau = \\frac{16 T D}{\\pi (D^4 - d^4)}",
+    "latex": "\\tau = \\frac{16 T D_o}{\\pi (D_o^4 - D_i^4)}",
     "fallbackHtml": "<span class=\"math-var\">Torsional Stress (Hollow Circular Shaft)</span>",
     "legend": [
       [
@@ -801,11 +801,11 @@
         "torque"
       ],
       [
-        "D",
+        "D<sub>o</sub>",
         "outside diameter"
       ],
       [
-        "d",
+        "D<sub>i</sub>",
         "inside diameter"
       ]
     ]
@@ -819,7 +819,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Polar Moment of Inertia (Hollow Circle)",
-    "latex": "J = \\frac{\\pi}{32}(D^4 - d^4)",
+    "latex": "J = \\frac{\\pi}{32}(D_o^4 - D_i^4)",
     "fallbackHtml": "<span class=\"math-var\">Polar Moment of Inertia (Hollow Circle)</span>",
     "legend": [
       [
@@ -827,11 +827,11 @@
         "polar moment of inertia"
       ],
       [
-        "D",
+        "D<sub>o</sub>",
         "outside diameter"
       ],
       [
-        "d",
+        "D<sub>i</sub>",
         "inside diameter"
       ]
     ]
@@ -905,11 +905,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Flexure Formula (Bending Stress)",
-    "latex": "\\sigma = \\frac{Mc}{I}",
+    "latex": "\\sigma_b = \\frac{Mc}{I}",
     "fallbackHtml": "<span class=\"math-var\">Flexure Formula (Bending Stress)</span>",
     "legend": [
       [
-        "σ",
+        "σ<sub>b</sub>",
         "bending (flexural) normal stress"
       ],
       [
@@ -935,11 +935,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bending Stress (Solid Round Shaft)",
-    "latex": "\\sigma = \\frac{32M}{\\pi D^3}",
+    "latex": "\\sigma_b = \\frac{32M}{\\pi D^3}",
     "fallbackHtml": "<span class=\"math-var\">Bending Stress (Solid Round Shaft)</span>",
     "legend": [
       [
-        "σ",
+        "σ<sub>b</sub>",
         "maximum bending stress"
       ],
       [
@@ -961,11 +961,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bending Stress (Hollow Round Shaft)",
-    "latex": "\\sigma = \\frac{32 M D}{\\pi (D^4 - d^4)}",
+    "latex": "\\sigma_b = \\frac{32 M D_o}{\\pi (D_o^4 - D_i^4)}",
     "fallbackHtml": "<span class=\"math-var\">Bending Stress (Hollow Round Shaft)</span>",
     "legend": [
       [
-        "σ",
+        "σ<sub>b</sub>",
         "maximum outer-fiber bending stress"
       ],
       [
@@ -973,11 +973,11 @@
         "bending moment"
       ],
       [
-        "D",
+        "D<sub>o</sub>",
         "outside diameter"
       ],
       [
-        "d",
+        "D<sub>i</sub>",
         "inside diameter"
       ]
     ]
@@ -991,11 +991,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Bending Stress (Rectangular Section)",
-    "latex": "\\sigma = \\frac{M}{Z} = \\frac{6M}{b h^2}",
+    "latex": "\\sigma_b = \\frac{M}{Z} = \\frac{6M}{b h^2}",
     "fallbackHtml": "<span class=\"math-var\">Bending Stress (Rectangular Section)</span>",
     "legend": [
       [
-        "σ",
+        "σ<sub>b</sub>",
         "maximum bending stress"
       ],
       [
@@ -1025,7 +1025,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Cantilever Max Moment (End Load)",
-    "latex": "M_{\\max} = FL",
+    "latex": "M_{\\max} = PL",
     "fallbackHtml": "<span class=\"math-var\">Cantilever Max Moment (End Load)</span>",
     "legend": [
       [
@@ -1033,7 +1033,7 @@
         "maximum bending moment (at fixed wall)"
       ],
       [
-        "F",
+        "P",
         "concentrated end load"
       ],
       [
@@ -1051,7 +1051,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Cantilever Max Deflection (End Load)",
-    "latex": "\\delta_{\\max} = \\frac{FL^3}{3EI}",
+    "latex": "\\delta_{\\max} = \\frac{PL^3}{3EI}",
     "fallbackHtml": "<span class=\"math-var\">Cantilever Max Deflection (End Load)</span>",
     "legend": [
       [
@@ -1059,7 +1059,7 @@
         "maximum deflection (at free end)"
       ],
       [
-        "F",
+        "P",
         "concentrated end load"
       ],
       [
@@ -1205,7 +1205,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Simply Supported Max Moment (Midspan Load)",
-    "latex": "M_{\\max} = \\frac{FL}{4}",
+    "latex": "M_{\\max} = \\frac{PL}{4}",
     "fallbackHtml": "<span class=\"math-var\">Simply Supported Max Moment (Midspan Load)</span>",
     "legend": [
       [
@@ -1213,7 +1213,7 @@
         "maximum moment (at midspan)"
       ],
       [
-        "F",
+        "P",
         "concentrated midspan load"
       ],
       [
@@ -1231,7 +1231,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Simply Supported Max Deflection (Midspan Load)",
-    "latex": "\\delta_{\\max} = \\frac{FL^3}{48EI}",
+    "latex": "\\delta_{\\max} = \\frac{PL^3}{48EI}",
     "fallbackHtml": "<span class=\"math-var\">Simply Supported Max Deflection (Midspan Load)</span>",
     "legend": [
       [
@@ -1239,7 +1239,7 @@
         "maximum deflection (at midspan)"
       ],
       [
-        "F",
+        "P",
         "concentrated midspan load"
       ],
       [
@@ -1385,7 +1385,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Fixed-End Beam Max Moment (Midspan Load)",
-    "latex": "M_{\\max} = \\frac{FL}{8}",
+    "latex": "M_{\\max} = \\frac{PL}{8}",
     "fallbackHtml": "<span class=\"math-var\">Fixed-End Beam Max Moment (Midspan Load)</span>",
     "legend": [
       [
@@ -1393,7 +1393,7 @@
         "max moment (at fixed ends and midspan)"
       ],
       [
-        "F",
+        "P",
         "concentrated midspan load"
       ],
       [
@@ -1411,7 +1411,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Fixed-End Beam Max Deflection (Midspan Load)",
-    "latex": "\\delta_{\\max} = \\frac{FL^3}{192EI}",
+    "latex": "\\delta_{\\max} = \\frac{PL^3}{192EI}",
     "fallbackHtml": "<span class=\"math-var\">Fixed-End Beam Max Deflection (Midspan Load)</span>",
     "legend": [
       [
@@ -1419,7 +1419,7 @@
         "maximum deflection (at midspan)"
       ],
       [
-        "F",
+        "P",
         "concentrated midspan load"
       ],
       [
@@ -1661,11 +1661,11 @@
     "category": "2d",
     "measure": "area",
     "title": "Euler Critical Buckling Load (Long Column)",
-    "latex": "F_c = \\frac{\\pi^2 E A}{(L_e / k)^2}",
+    "latex": "P_{cr} = \\frac{\\pi^2 E A}{(L_e / k)^2}",
     "fallbackHtml": "<span class=\"math-var\">Euler Critical Buckling Load (Long Column)</span>",
     "legend": [
       [
-        "F<sub>c</sub>",
+        "P<sub>cr</sub>",
         "critical elastic buckling load"
       ],
       [
@@ -1717,11 +1717,11 @@
     "category": "2d",
     "measure": "area",
     "title": "J.B. Johnson Critical Load (Intermediate Column)",
-    "latex": "F_c = S_y A \\left(1 - \\frac{S_y (L_e / k)^2}{4\\pi^2 E}\\right)",
+    "latex": "P_{cr} = S_y A \\left(1 - \\frac{S_y (L_e / k)^2}{4\\pi^2 E}\\right)",
     "fallbackHtml": "<span class=\"math-var\">J.B. Johnson Critical Load (Intermediate Column)</span>",
     "legend": [
       [
-        "F<sub>c</sub>",
+        "P<sub>cr</sub>",
         "critical column load"
       ],
       [
@@ -1751,15 +1751,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Equivalent Column Stress",
-    "latex": "S_c = \\frac{F}{A}\\,\\alpha",
+    "latex": "\\sigma_c = \\frac{P}{A}\\,\\alpha",
     "fallbackHtml": "<span class=\"math-var\">Equivalent Column Stress</span>",
     "legend": [
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "equivalent column compressive stress"
       ],
       [
-        "F",
+        "P",
         "applied compressive load"
       ],
       [
@@ -1841,7 +1841,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Column Factor of Safety",
-    "latex": "FS = \\frac{F_c}{F} = \\frac{S_y}{S_c}",
+    "latex": "FS = \\frac{P_{cr}}{P} = \\frac{S_y}{\\sigma_c}",
     "fallbackHtml": "<span class=\"math-var\">Column Factor of Safety</span>",
     "legend": [
       [
@@ -1849,11 +1849,11 @@
         "factor of safety"
       ],
       [
-        "F<sub>c</sub>",
+        "P<sub>cr</sub>",
         "critical buckling load"
       ],
       [
-        "F",
+        "P",
         "applied axial load"
       ],
       [
@@ -1861,7 +1861,7 @@
         "yield strength"
       ],
       [
-        "S<sub>c</sub>",
+        "σ<sub>c</sub>",
         "equivalent column stress"
       ]
     ]
@@ -1875,7 +1875,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Secant Formula: Eccentric Column Deflection",
-    "latex": "\\delta_{\\max} = e\\left[\\sec\\left(\\frac{L}{2}\\sqrt{\\frac{F}{EI}}\\right) - 1\\right]",
+    "latex": "\\delta_{\\max} = e\\left[\\sec\\left(\\frac{L}{2}\\sqrt{\\frac{P}{EI}}\\right) - 1\\right]",
     "fallbackHtml": "<span class=\"math-var\">Secant Formula: Eccentric Column Deflection</span>",
     "legend": [
       [
@@ -1891,7 +1891,7 @@
         "column length"
       ],
       [
-        "F",
+        "P",
         "axial load"
       ],
       [
@@ -1909,15 +1909,15 @@
     "category": "2d",
     "measure": "area",
     "title": "Secant Formula: Eccentric Column Max Stress",
-    "latex": "S_{\\max} = \\frac{F}{A}\\left[1 + \\frac{e c}{k^2}\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{F}{EA}}\\right)\\right]",
+    "latex": "\\sigma_{\\max} = \\frac{P}{A}\\left[1 + \\frac{e c}{k^2}\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{P}{EA}}\\right)\\right]",
     "fallbackHtml": "<span class=\"math-var\">Secant Formula: Eccentric Column Max Stress</span>",
     "legend": [
       [
-        "S<sub>max</sub>",
+        "σ<sub>max</sub>",
         "maximum combined compressive stress"
       ],
       [
-        "F, A",
+        "P, A",
         "axial load and area"
       ],
       [
@@ -2197,7 +2197,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Stress Concentration Factor",
-    "latex": "K_t = \\frac{S_{\\max}}{S_{\\text{ave}}}",
+    "latex": "K_t = \\frac{\\sigma_{\\max}}{\\sigma_{\\text{ave}}}",
     "fallbackHtml": "<span class=\"math-var\">Stress Concentration Factor</span>",
     "legend": [
       [
@@ -2205,11 +2205,11 @@
         "geometric stress concentration factor"
       ],
       [
-        "S<sub>max</sub>",
+        "σ<sub>max</sub>",
         "peak localized stress at discontinuity"
       ],
       [
-        "S<sub>ave</sub>",
+        "σ<sub>ave</sub>",
         "nominal (average) stress on net section"
       ]
     ]
@@ -2337,7 +2337,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Dry Friction Force (Impending Motion)",
-    "latex": "F_f = \\mu N",
+    "latex": "F_f = f N",
     "fallbackHtml": "<span class=\"math-var\">Dry Friction Force (Impending Motion)</span>",
     "legend": [
       [
@@ -2345,7 +2345,7 @@
         "maximum static (or kinetic) friction force"
       ],
       [
-        "μ",
+        "f",
         "coefficient of friction"
       ],
       [
@@ -2363,15 +2363,15 @@
     "category": "2d",
     "measure": "angle",
     "title": "Angle of Friction / Repose",
-    "latex": "\\mu = \\tan\\theta",
+    "latex": "f = \\tan\\phi",
     "fallbackHtml": "<span class=\"math-var\">Angle of Friction / Repose</span>",
     "legend": [
       [
-        "μ",
+        "f",
         "coefficient of static friction"
       ],
       [
-        "θ",
+        "φ",
         "maximum incline angle before sliding (angle of repose φ)"
       ]
     ]
@@ -2385,23 +2385,23 @@
     "category": "2d",
     "measure": "length",
     "title": "Belt / Rope Friction on a Drum",
-    "latex": "\\frac{T_1}{T_2} = e^{\\mu \\beta}",
+    "latex": "\\frac{F_1}{F_2} = e^{f \\theta}",
     "fallbackHtml": "<span class=\"math-var\">Belt / Rope Friction on a Drum</span>",
     "legend": [
       [
-        "T<sub>1</sub>",
+        "F<sub>1</sub>",
         "tight-side tension"
       ],
       [
-        "T<sub>2</sub>",
+        "F<sub>2</sub>",
         "slack-side tension"
       ],
       [
-        "μ",
+        "f",
         "coefficient of friction"
       ],
       [
-        "β",
+        "θ",
         "angle of contact (radians)"
       ]
     ]
@@ -2739,7 +2739,7 @@
     "category": "2d",
     "measure": "area",
     "title": "Parallel-Axis (Transfer) Theorem",
-    "latex": "I = I_g + A d^2",
+    "latex": "I = \\bar{I} + A d^2",
     "fallbackHtml": "<span class=\"math-var\">Parallel-Axis (Transfer) Theorem</span>",
     "legend": [
       [
@@ -2747,7 +2747,7 @@
         "moment of inertia about new parallel axis"
       ],
       [
-        "I<sub>g</sub>",
+        "Ī",
         "centroidal moment of inertia"
       ],
       [
@@ -2799,11 +2799,11 @@
     "category": "2d",
     "measure": "length",
     "title": "Centrifugal Force",
-    "latex": "CF = \\frac{W}{g} \\omega^2 r",
+    "latex": "F_c = \\frac{W}{g} \\omega^2 r",
     "fallbackHtml": "<span class=\"math-var\">Centrifugal Force</span>",
     "legend": [
       [
-        "CF",
+        "F<sub>c</sub>",
         "outward centrifugal force"
       ],
       [
@@ -2867,11 +2867,11 @@
     "category": "2d",
     "measure": "length",
     "title": "Uniform Rectilinear Motion",
-    "latex": "s = v t",
+    "latex": "S = v t",
     "fallbackHtml": "<span class=\"math-var\">Uniform Rectilinear Motion</span>",
     "legend": [
       [
-        "s",
+        "S",
         "distance traveled"
       ],
       [
@@ -2893,11 +2893,11 @@
     "category": "2d",
     "measure": "length",
     "title": "Velocity-Time Relation (Constant Accel.)",
-    "latex": "v_2 = v_1 \\pm a t",
+    "latex": "v_f = v_o \\pm a t",
     "fallbackHtml": "<span class=\"math-var\">Velocity-Time Relation (Constant Accel.)</span>",
     "legend": [
       [
-        "v<sub>2</sub>, v<sub>1</sub>",
+        "v<sub>f</sub>, v<sub>o</sub>",
         "final and initial velocity"
       ],
       [
@@ -2919,11 +2919,11 @@
     "category": "2d",
     "measure": "length",
     "title": "Velocity-Distance Relation (Constant Accel.)",
-    "latex": "v_2^2 = v_1^2 \\pm 2 a s",
+    "latex": "v_f^2 = v_o^2 \\pm 2 a S",
     "fallbackHtml": "<span class=\"math-var\">Velocity-Distance Relation (Constant Accel.)</span>",
     "legend": [
       [
-        "v<sub>2</sub>, v<sub>1</sub>",
+        "v<sub>f</sub>, v<sub>o</sub>",
         "final and initial velocity"
       ],
       [
@@ -2931,7 +2931,7 @@
         "constant acceleration"
       ],
       [
-        "s",
+        "S",
         "displacement"
       ]
     ]
@@ -2945,15 +2945,15 @@
     "category": "2d",
     "measure": "length",
     "title": "Displacement-Time Relation (Constant Accel.)",
-    "latex": "s = v_1 t \\pm \\frac{1}{2} a t^2",
+    "latex": "S = v_o t \\pm \\frac{1}{2} a t^2",
     "fallbackHtml": "<span class=\"math-var\">Displacement-Time Relation (Constant Accel.)</span>",
     "legend": [
       [
-        "s",
+        "S",
         "displacement"
       ],
       [
-        "v<sub>1</sub>",
+        "v<sub>o</sub>",
         "initial velocity"
       ],
       [
@@ -2975,15 +2975,15 @@
     "category": "2d",
     "measure": "length",
     "title": "Vertical Throw Maximum Height",
-    "latex": "s_{\\max} = \\frac{v_1^2}{2g}",
+    "latex": "S_{\\max} = \\frac{v_o^2}{2g}",
     "fallbackHtml": "<span class=\"math-var\">Vertical Throw Maximum Height</span>",
     "legend": [
       [
-        "s<sub>max</sub>",
+        "S<sub>max</sub>",
         "maximum height reached"
       ],
       [
-        "v<sub>1</sub>",
+        "v<sub>o</sub>",
         "initial upward velocity"
       ],
       [
@@ -3001,7 +3001,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Vertical Throw Total Time of Flight",
-    "latex": "t = \\frac{2 v_1}{g}",
+    "latex": "t = \\frac{2 v_o}{g}",
     "fallbackHtml": "<span class=\"math-var\">Vertical Throw Total Time of Flight</span>",
     "legend": [
       [
@@ -3009,7 +3009,7 @@
         "total time up and back to launch level"
       ],
       [
-        "v<sub>1</sub>",
+        "v<sub>o</sub>",
         "initial upward velocity"
       ],
       [
@@ -3151,7 +3151,7 @@
     "category": "2d",
     "measure": "length",
     "title": "Impulse-Momentum Theorem",
-    "latex": "F \\Delta t = m v_2 - m v_1",
+    "latex": "F \\Delta t = m v_f - m v_o",
     "fallbackHtml": "<span class=\"math-var\">Impulse-Momentum Theorem</span>",
     "legend": [
       [
@@ -3163,7 +3163,7 @@
         "mass"
       ],
       [
-        "v<sub>1</sub>, v<sub>2</sub>",
+        "v<sub>o</sub>, v<sub>f</sub>",
         "initial and final velocity"
       ]
     ]
@@ -3268,7 +3268,7 @@
       ],
       [
         "φ",
-        "angle of friction (tan φ = μ)"
+        "angle of friction (tan φ = f)"
       ],
       [
         "v",
@@ -3525,8 +3525,8 @@
     "trap": "Valid only up to the proportional/yield limit — do not substitute ultimate stress Su here."
   },
   "md-mat-resilience-e": {
-    "intuition": "Use when only yield stress σy and Young’s modulus E are given (derived by substituting εy = σy / E).",
-    "trap": "Match units of σy and E (both MPa or both psi) so U_R comes out in MJ/m³ (J/cm³) or in-lb/in³."
+    "intuition": "Use when only yield strength Sy and Young’s modulus E are given (derived by substituting εy = Sy / E).",
+    "trap": "Match units of Sy and E (both MPa or both psi) so U_R comes out in MJ/m³ (J/cm³) or in-lb/in³."
   },
   "md-mat-strain-energy": {
     "intuition": "Total internal work per unit volume equals the total area under the stress-strain curve up to the final strain.",
@@ -3585,7 +3585,7 @@
     "trap": "Valid only within the linear elastic range (σ ≤ Sy)."
   },
   "md-str-shear-def": {
-    "intuition": "Transverse displacement of a block subjected to uniform direct shear stress τ = F/A.",
+    "intuition": "Transverse displacement of a block subjected to uniform direct shear stress τ = P/A.",
     "trap": "Uses shear modulus G, not Young’s modulus E."
   },
   "md-str-shear-modulus": {
@@ -3626,11 +3626,11 @@
   },
   "md-str-torsion-hollow": {
     "intuition": "Outer-surface torsional shear stress for a hollow circular shaft.",
-    "trap": "Denominator is (D⁴ − d⁴), NOT (D − d)⁴."
+    "trap": "Denominator is (Do⁴ − Di⁴), NOT (Do − Di)⁴."
   },
   "md-str-polar-hollow": {
     "intuition": "Difference of outer and inner circular polar moments of inertia.",
-    "trap": "Never compute (D − d)⁴ — raise each diameter to the 4th power first."
+    "trap": "Never compute (Do − Di)⁴ — raise each diameter to the 4th power first."
   },
   "md-str-angle-twist": {
     "intuition": "Elastic angular twist between shaft ends over length L.",
@@ -3649,19 +3649,19 @@
     "trap": "Numerator is 32 for bending vs. 16 for torsion."
   },
   "md-str-bending-hollow": {
-    "intuition": "Substitutes c = D/2 and I = π(D⁴ − d⁴)/64 for a hollow circular shaft.",
-    "trap": "Uses D⁴ − d⁴ in the denominator and outer D in the numerator."
+    "intuition": "Substitutes c = Do/2 and I = π(Do⁴ − Di⁴)/64 for a hollow circular shaft.",
+    "trap": "Uses Do⁴ − Di⁴ in the denominator and outer Do in the numerator."
   },
   "md-str-bending-rect": {
     "intuition": "Fast flexure formula for rectangular beams using section modulus Z = bh²/6.",
     "trap": "h is the dimension parallel to the bending load (squared), b is perpendicular."
   },
   "md-str-beam-cant-c-m": {
-    "intuition": "Concentrated load F at the free end of a cantilever creates maximum moment at the fixed support.",
+    "intuition": "Concentrated load P at the free end of a cantilever creates maximum moment at the fixed support.",
     "trap": "For a load at distance a from the fixed end, replace L with a."
   },
   "md-str-beam-cant-c-d": {
-    "intuition": "Maximum tip deflection of a cantilever carrying a concentrated load F at its free end.",
+    "intuition": "Maximum tip deflection of a cantilever carrying a concentrated load P at its free end.",
     "trap": "Deflection scales with L³ — doubling length increases tip deflection 8×."
   },
   "md-str-beam-cant-d-m": {
@@ -3681,8 +3681,8 @@
     "trap": "Denominator is 30EI (much stiffer than UDL’s 8EI since load sits closer to the support)."
   },
   "md-str-beam-ss-c-m": {
-    "intuition": "Reactions are F/2 each, producing peak triangular moment (F/2)(L/2) = FL/4 at midspan.",
-    "trap": "Only valid when F is centered at L/2 (off-center load uses Fab/L)."
+    "intuition": "Reactions are P/2 each, producing peak triangular moment (P/2)(L/2) = FL/4 at midspan.",
+    "trap": "Only valid when P is centered at L/2 (off-center load uses Fab/L)."
   },
   "md-str-beam-ss-c-d": {
     "intuition": "Classic midspan deflection for a simply supported beam with a central point load.",
@@ -3709,7 +3709,7 @@
     "trap": "Magnitude is identical at both supports and at midspan."
   },
   "md-str-beam-fix-c-d": {
-    "intuition": "Midspan deflection of a both-ends-fixed beam with central concentrated load F.",
+    "intuition": "Midspan deflection of a both-ends-fixed beam with central concentrated load P.",
     "trap": "Four times stiffer than a simply supported beam (192EI vs. 48EI)."
   },
   "md-str-beam-fix-d-m": {
@@ -3754,10 +3754,10 @@
   },
   "md-str-col-johnson": {
     "intuition": "Parabolic formula for INTERMEDIATE columns (30 < Le/k < Cc) transitioning smoothly into Euler at Le/k = Cc.",
-    "trap": "Matches Fc = 0.5 Sy A exactly at Le/k = Cc."
+    "trap": "Matches Pcr = 0.5 Sy A exactly at Le/k = Cc."
   },
   "md-str-col-eq-stress": {
-    "intuition": "Amplifies direct compressive stress F/A by the column-action factor α to compare directly against Sy.",
+    "intuition": "Amplifies direct compressive stress P/A by the column-action factor α to compare directly against Sy.",
     "trap": "Ensure α is selected from the correct range (Euler vs. Johnson)."
   },
   "md-str-col-alpha-euler": {
@@ -3770,7 +3770,7 @@
   },
   "md-str-col-fs": {
     "intuition": "Ratio of critical buckling load to actual load (equivalently yield strength over equivalent column stress).",
-    "trap": "For eccentrically loaded secant columns, FS must be applied to the load F, NOT linearly to stress."
+    "trap": "For eccentrically loaded secant columns, FS must be applied to the load P, NOT linearly to stress."
   },
   "md-str-col-secant-def": {
     "intuition": "Lateral deflection of a pinned-pinned column loaded at eccentricity e from the centroidal axis.",
@@ -3818,7 +3818,7 @@
   },
   "md-str-kt": {
     "intuition": "Quantifies stress peaking at fillets, holes, keyways, and grooves.",
-    "trap": "Always compute S_ave using the NET cross-section at the notch, not the gross section."
+    "trap": "Always compute σ_ave using the NET cross-section at the notch, not the gross section."
   },
   "md-mech-res-collinear": {
     "intuition": "Algebraic sum of forces acting along the same line of action.",
@@ -3845,12 +3845,12 @@
     "trap": "On an incline, N = W cos θ, NOT W — and if static equilibrium holds below slip, Ff ≤ μs N."
   },
   "md-mech-friction-angle": {
-    "intuition": "Maximum inclination of a plane at which a block stays at rest under gravity alone (φ = θ).",
+    "intuition": "Maximum inclination of a plane at which a block stays at rest under gravity alone (φ = φ).",
     "trap": "Independent of the block’s weight."
   },
   "md-mech-belt-friction": {
     "intuition": "Tension ratio across a stationary drum or flat pulley at impending slip.",
-    "trap": "β MUST be in RADIANS (multiply degrees by π/180; 1 full wrap = 2π rad)."
+    "trap": "θ MUST be in RADIANS (multiply degrees by π/180; 1 full wrap = 2π rad)."
   },
   "md-mech-cable-t": {
     "intuition": "Vector resultant of vertical support reaction (wL/2) and constant horizontal tension H.",
@@ -3902,14 +3902,14 @@
   },
   "md-mech-parallel-axis": {
     "intuition": "Transfers centroidal MOI to any parallel axis for built-up beams (I-beams, T-sections, channels).",
-    "trap": "Only valid when Ig is about the shape’s OWN centroid — never transfer directly between two non-centroidal axes."
+    "trap": "Only valid when Ī is about the shape’s OWN centroid — never transfer directly between two non-centroidal axes."
   },
   "md-mech-ref": {
     "intuition": "Fictitious inertia force applied opposite to acceleration to convert dynamics problems into static equilibrium.",
     "trap": "Always point REF in the OPPOSITE direction of acceleration a."
   },
   "md-mech-cf": {
-    "intuition": "Outward inertia force on a rotating mass (also written CF = W v² / (g r)).",
+    "intuition": "Outward inertia force on a rotating mass (also written Fc = W v² / (g r)).",
     "trap": "ω must be in rad/s (multiply RPM by 2π/60)."
   },
   "md-mech-tangential-f": {
@@ -3926,19 +3926,19 @@
   },
   "md-mech-rect-v2": {
     "intuition": "Use when time t is unknown or not required; also applies to rotation (ω2² = ω1² ± 2αθ).",
-    "trap": "Remember to square both velocities before solving for s or a."
+    "trap": "Remember to square both velocities before solving for S or a."
   },
   "md-mech-rect-s": {
     "intuition": "Area under the velocity-time trapezoid; also applies to vertical motion (a → g) and rotation (θ = ω1 t ± ½αt²).",
-    "trap": "For starting from rest (v1 = 0), simplifies to s = ½at²."
+    "trap": "For starting from rest (vo = 0), simplifies to S = ½at²."
   },
   "md-mech-vert-hmax": {
-    "intuition": "Peak elevation where instantaneous vertical velocity hits zero (v2 = 0).",
-    "trap": "Use consistent units for v1 and g (m/s with 9.81 m/s², or ft/s with 32.2 ft/s²)."
+    "intuition": "Peak elevation where instantaneous vertical velocity hits zero (vf = 0).",
+    "trap": "Use consistent units for vo and g (m/s with 9.81 m/s², or ft/s with 32.2 ft/s²)."
   },
   "md-mech-vert-time": {
-    "intuition": "Double the ascent time (v1/g) when landing at the same elevation as launch.",
-    "trap": "Time to peak height alone is half this value (v1/g)."
+    "intuition": "Double the ascent time (vo/g) when landing at the same elevation as launch.",
+    "trap": "Time to peak height alone is half this value (vo/g)."
   },
   "md-mech-proj-x": {
     "intuition": "Neglecting air drag, horizontal velocity vox = vo cos θ stays constant throughout flight.",
@@ -3958,7 +3958,7 @@
   },
   "md-mech-impulse": {
     "intuition": "Linear impulse applied over interval Δt equals the net change in linear momentum.",
-    "trap": "Track velocity signs carefully when impact reverses direction (v2 = −|v2|)."
+    "trap": "Track velocity signs carefully when impact reverses direction (vf = −|vf|)."
   },
   "md-mech-momentum": {
     "intuition": "Holds in all collisions (elastic or inelastic) whenever net external impulse is zero.",
@@ -3973,7 +3973,7 @@
     "trap": "Convert km/h to m/s (÷ 3.6) or mph to ft/s (× 5280/3600) to match g and R."
   },
   "md-mech-bank-fric": {
-    "intuition": "Maximum speed before skidding outward up a banked curve with friction μ = tan φ.",
+    "intuition": "Maximum speed before skidding outward up a banked curve with friction f = tan φ.",
     "trap": "For minimum speed before sliding inward down the bank, use tan(θ − φ)."
   },
   "md-sm-work-bal": {
