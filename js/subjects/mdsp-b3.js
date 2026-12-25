@@ -26,24 +26,6 @@
     "group": "Couplings, Friction & Bearings"
   }
 ],
-    topicVisuals: {
-  "md-couplings-pins": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"15\" width=\"11\" height=\"10\" rx=\"1\"/><rect x=\"17\" y=\"10\" width=\"6\" height=\"20\" rx=\"1\"/><rect x=\"23\" y=\"15\" width=\"11\" height=\"10\" rx=\"1\"/><line x1=\"15\" y1=\"13\" x2=\"25\" y2=\"13\"/><line x1=\"15\" y1=\"27\" x2=\"25\" y2=\"27\"/></svg>"
-  },
-  "md-clutches": {
-    "tint": "tint-amber",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><circle cx=\"20\" cy=\"20\" r=\"12\"/><circle cx=\"20\" cy=\"20\" r=\"5.5\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"14.5\"/><line x1=\"20\" y1=\"25.5\" x2=\"20\" y2=\"32\"/></svg>"
-  },
-  "md-brakes": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"20\" cy=\"21\" r=\"10\"/><path d=\"M 10,21 A 10,10 0 0 1 30,21\"/><line x1=\"10\" y1=\"21\" x2=\"10\" y2=\"33\"/><line x1=\"30\" y1=\"21\" x2=\"30\" y2=\"33\"/></svg>"
-  },
-  "md-bearings": {
-    "tint": "tint-mint",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"20\" cy=\"20\" r=\"12.5\"/><circle cx=\"20\" cy=\"20\" r=\"6\"/><circle cx=\"20\" cy=\"10.8\" r=\"2.2\"/><circle cx=\"20\" cy=\"29.2\" r=\"2.2\"/><circle cx=\"10.8\" cy=\"20\" r=\"2.2\"/><circle cx=\"29.2\" cy=\"20\" r=\"2.2\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-cpl-comp-t",

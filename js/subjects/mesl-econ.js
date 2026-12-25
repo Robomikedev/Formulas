@@ -8,27 +8,6 @@
       { id: 'econ-eval',         name: 'Bonds & Evaluation',   group: 'Engineering Economics' }
     ].map(t => Object.assign({}, t, { group: 'Engineering Economics' })));
 
-  if (window.MeslDiagrams && typeof window.MeslDiagrams.registerTopicVisuals === 'function') {
-    window.MeslDiagrams.registerTopicVisuals({
-      'econ-interest': {
-        tint: 'tint-emerald',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7,29 16,21 22,25 33,11"/><polyline points="26,11 33,11 33,18"/></svg>'
-      },
-      'econ-annuities': {
-        tint: 'tint-indigo',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="26" x2="34" y2="26"/><line x1="12" y1="26" x2="12" y2="12"/><line x1="20" y1="26" x2="20" y2="12"/><line x1="28" y1="26" x2="28" y2="12"/></svg>'
-      },
-      'econ-depreciation': {
-        tint: 'tint-rose',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7,12 17,19 24,17 33,29"/><polyline points="26,29 33,29 33,22"/></svg>'
-      },
-      'econ-eval': {
-        tint: 'tint-amber',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="26" height="20" rx="3"/><line x1="13" y1="17" x2="27" y2="17"/><line x1="13" y1="23" x2="22" y2="23"/></svg>'
-      }
-    });
-  }
-
   const SLIDES = [
     // ==================== INTEREST & DISCOUNT (11 SLIDES) ====================
     {
@@ -400,8 +379,5 @@
   ];
 
   window.MeslData.addSlides(SLIDES);
-
-  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (36) ====================
-  if (!window.MeslDiagrams) return;
 
 })();

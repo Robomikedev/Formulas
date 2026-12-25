@@ -31,28 +31,6 @@
     "group": "Ropes, Fasteners & Shop"
   }
 ],
-    topicVisuals: {
-  "md-wire-ropes": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><circle cx=\"20\" cy=\"14\" r=\"7.5\"/><line x1=\"12.5\" y1=\"14\" x2=\"12.5\" y2=\"33\"/><line x1=\"27.5\" y1=\"14\" x2=\"27.5\" y2=\"28\"/><rect x=\"8.5\" y=\"29\" width=\"8\" height=\"6\" rx=\"1\"/></svg>"
-  },
-  "md-screw-fastenings": {
-    "tint": "tint-amber",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"7\" width=\"20\" height=\"7\" rx=\"1.5\"/><rect x=\"15\" y=\"14\" width=\"10\" height=\"19\" rx=\"1\"/><line x1=\"15\" y1=\"19\" x2=\"25\" y2=\"17\"/><line x1=\"15\" y1=\"24\" x2=\"25\" y2=\"22\"/><line x1=\"15\" y1=\"29\" x2=\"25\" y2=\"27\"/></svg>"
-  },
-  "md-riveted-joints": {
-    "tint": "tint-emerald",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><rect x=\"6\" y=\"14\" width=\"20\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"20\" width=\"20\" height=\"6\" rx=\"1\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"30\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M 16,13 A 4,3 0 0 1 24,13\"/><path d=\"M 16,27 A 4,3 0 0 0 24,27\"/></svg>"
-  },
-  "md-welded-joints": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"22\" width=\"28\" height=\"8\" rx=\"1\"/><rect x=\"16\" y=\"8\" width=\"8\" height=\"14\" rx=\"1\"/><polygon points=\"16,22 10,22 16,16\" fill=\"currentColor\"/><polygon points=\"24,22 30,22 24,16\" fill=\"currentColor\"/></svg>"
-  },
-  "md-machine-shop": {
-    "tint": "tint-sky",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"14\" width=\"18\" height=\"12\" rx=\"1.5\"/><polygon points=\"24,20 34,15 34,25\"/><line x1=\"6\" y1=\"20\" x2=\"24\" y2=\"20\" stroke-dasharray=\"3 2.5\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-wr-tension",

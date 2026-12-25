@@ -31,28 +31,6 @@
     "group": "Energy, Belts & Vessels"
   }
 ],
-    topicVisuals: {
-  "md-flywheels": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><circle cx=\"20\" cy=\"20\" r=\"13\"/><circle cx=\"20\" cy=\"20\" r=\"9\"/><circle cx=\"20\" cy=\"20\" r=\"3.2\"/><line x1=\"20\" y1=\"11\" x2=\"20\" y2=\"16.8\"/><line x1=\"12.2\" y1=\"24.5\" x2=\"17.2\" y2=\"21.6\"/><line x1=\"27.8\" y1=\"24.5\" x2=\"22.8\" y2=\"21.6\"/></svg>"
-  },
-  "md-springs": {
-    "tint": "tint-emerald",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"7\" x2=\"28\" y2=\"7\"/><polyline points=\"20,7 27,12 13,17 27,22 13,27 20,33\"/><line x1=\"12\" y1=\"33\" x2=\"28\" y2=\"33\"/></svg>"
-  },
-  "md-belts": {
-    "tint": "tint-amber",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><circle cx=\"12\" cy=\"23\" r=\"6\"/><circle cx=\"28\" cy=\"17\" r=\"8\"/><line x1=\"10.2\" y1=\"17.2\" x2=\"25.5\" y2=\"9.4\"/><line x1=\"13.8\" y1=\"28.8\" x2=\"30.5\" y2=\"24.6\"/></svg>"
-  },
-  "md-roller-chains": {
-    "tint": "tint-sky",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><rect x=\"6\" y=\"15\" width=\"12\" height=\"10\" rx=\"5\"/><rect x=\"22\" y=\"15\" width=\"12\" height=\"10\" rx=\"5\"/><line x1=\"14\" y1=\"20\" x2=\"26\" y2=\"20\"/><circle cx=\"11\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"29\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/></svg>"
-  },
-  "md-pressure-vessels": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><rect x=\"7\" y=\"12\" width=\"26\" height=\"16\" rx=\"8\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"28\" stroke-dasharray=\"3 2.5\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-fw-cf",

@@ -31,28 +31,6 @@
     "group": "Gears & Gear Trains"
   }
 ],
-    topicVisuals: {
-  "md-spur-gears": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"20\" r=\"6\"/><circle cx=\"20\" cy=\"20\" r=\"11.5\" stroke-dasharray=\"3.5 2.5\"/><path d=\"M 18,5 L 22,5 L 23,8.5 M 35,18 L 35,22 L 31.5,23 M 22,35 L 18,35 L 17,31.5 M 5,22 L 5,18 L 8.5,17\"/></svg>"
-  },
-  "md-helical-gears": {
-    "tint": "tint-sky",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><rect x=\"9\" y=\"10\" width=\"22\" height=\"20\" rx=\"2\"/><line x1=\"13\" y1=\"10\" x2=\"18\" y2=\"30\"/><line x1=\"20\" y1=\"10\" x2=\"25\" y2=\"30\"/><line x1=\"27\" y1=\"10\" x2=\"31\" y2=\"26\"/></svg>"
-  },
-  "md-bevel-gears": {
-    "tint": "tint-amber",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><polygon points=\"8,11 22,15 22,25 8,29\"/><polygon points=\"22,15 29,29 15,29\" transform=\"translate(3,0)\"/><line x1=\"5\" y1=\"20\" x2=\"26\" y2=\"20\" stroke-dasharray=\"2.5 2.5\"/></svg>"
-  },
-  "md-worm-gears": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><rect x=\"7\" y=\"8\" width=\"26\" height=\"8\" rx=\"2\"/><line x1=\"13\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"20\" y1=\"8\" x2=\"23\" y2=\"16\"/><line x1=\"27\" y1=\"8\" x2=\"30\" y2=\"16\"/><circle cx=\"20\" cy=\"27\" r=\"8\"/></svg>"
-  },
-  "md-gear-trains": {
-    "tint": "tint-emerald",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><circle cx=\"13\" cy=\"24\" r=\"6.5\"/><circle cx=\"26.5\" cy=\"15.5\" r=\"9\"/><circle cx=\"13\" cy=\"24\" r=\"2\"/><circle cx=\"26.5\" cy=\"15.5\" r=\"2.5\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-sg-pc",

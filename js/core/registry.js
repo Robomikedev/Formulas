@@ -217,16 +217,11 @@ window.FormulaRegistry = (() => {
     return total;
   }
 
-  const topicVisuals = new Map();
   const pendingPacks = [];
 
   function flushPacks() {
     for (let i = pendingPacks.length - 1; i >= 0; i--) {
       const p = pendingPacks[i];
-      if (p.diagrams && window.MeslDiagrams && typeof window.MeslDiagrams.register === 'function') {
-        window.MeslDiagrams.register(p.diagrams);
-        delete p.diagrams;
-      }
       if (p.drills && window.FormulaDrill && typeof window.FormulaDrill.register === 'function') {
         window.FormulaDrill.register(p.drills);
         delete p.drills;
@@ -269,13 +264,7 @@ window.FormulaRegistry = (() => {
     if (Array.isArray(pack.formulas) && pack.formulas.length) {
       registerFormulas(pack.formulas.map(f => Object.assign({ subject: subId, category: '2d' }, f)));
     }
-    if (pack.topicVisuals && typeof pack.topicVisuals === 'object') {
-      Object.entries(pack.topicVisuals).forEach(([id, vis]) => {
-        if (id && vis) topicVisuals.set(id, vis);
-      });
-    }
     const deferred = {};
-    if (pack.diagrams) deferred.diagrams = pack.diagrams;
     if (pack.drills) deferred.drills = pack.drills;
     if (pack.examples) deferred.examples = pack.examples;
     if (pack.notes) deferred.notes = pack.notes;
@@ -286,10 +275,6 @@ window.FormulaRegistry = (() => {
       pendingPacks.push(deferred);
       flushPacks();
     }
-  }
-
-  function getTopicVisual(topicId) {
-    return topicVisuals.get(topicId) || null;
   }
 
   return {
@@ -304,7 +289,6 @@ window.FormulaRegistry = (() => {
     getSubject,
     getTopics,
     getTopicLabel,
-    getTopicVisual,
     getCalcSlides,
     getFormulas,
     getFormulaById,

@@ -31,24 +31,6 @@
     "group": "Materials & Mechanics"
   }
 ],
-    topicVisuals: {
-  "md-materials": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"7,32 7,8\"/><polyline points=\"7,32 34,32\"/><path d=\"M 7,32 L 16,15 Q 23,11 32,18\"/></svg>"
-  },
-  "md-strength": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><rect x=\"11\" y=\"15\" width=\"18\" height=\"10\" rx=\"2\"/><line x1=\"4\" y1=\"20\" x2=\"11\" y2=\"20\"/><line x1=\"29\" y1=\"20\" x2=\"36\" y2=\"20\"/><polyline points=\"7,17 4,20 7,23\"/><polyline points=\"33,17 36,20 33,23\"/></svg>"
-  },
-  "md-mechanics": {
-    "tint": "tint-mint",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"8\" y1=\"30\" x2=\"31\" y2=\"11\"/><polyline points=\"24,11 31,11 30,18\"/><line x1=\"8\" y1=\"30\" x2=\"31\" y2=\"30\" stroke-dasharray=\"3 3\"/><line x1=\"8\" y1=\"30\" x2=\"8\" y2=\"12\" stroke-dasharray=\"3 3\"/></svg>"
-  },
-  "md-simple-machines": {
-    "tint": "tint-amber",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><polygon points=\"6,31 34,31 34,13\"/><rect x=\"17\" y=\"18\" width=\"8\" height=\"6\" transform=\"rotate(-33 21 21)\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-mat-poisson",

@@ -124,6 +124,8 @@ window.FormulaDetails = (() => {
       if (w > el.clientWidth + 1) k.style.fontSize = `${Math.max(10, (base * el.clientWidth) / w * 0.97).toFixed(1)}px`;
     }));
   }
+  // "(x1, y1)" is typed as two numbers, so each keeps only its own half: drop the bracket left alone
+  const bare = (s) => (/\(/.test(s) !== /\)/.test(s) ? s.replace(/[()]/g, '') : s);
   const label = (t, extra = '') => `<div class="dt-label"><span>${t}</span>${extra}</div>`;
 
   const show = (v) => (Math.abs(v) >= 1e4 && Math.abs(v) < 1e12 ? v.toLocaleString('en-US') : String(v));
@@ -143,7 +145,7 @@ window.FormulaDetails = (() => {
     const values = { ...start };
     host.innerHTML = `${label('Given', '<button type="button" class="ex-reset" hidden>Reset</button>')}
       <div class="ex-given">${d.g.map(([sym, k, v, u, desc], i) => `
-        <label class="ex-row" for="exIn${i}"><span class="dt-sym">${sym}</span>
+        <label class="ex-row" for="exIn${i}"><span class="dt-sym">${bare(sym)}</span>
           <span class="ex-field">${u === '₱' ? '<span class="ex-unit">₱</span>' : ''}<input id="exIn${i}" data-k="${esc(k)}" type="text" inputmode="decimal" autocomplete="off" value="${show(v)}" />${u && u !== '₱' ? `<span class="ex-unit">${unitText(u).trim()}</span>` : ''}</span>
           <span class="dt-desc">${desc}</span></label>`).join('')}</div>
       ${label('Solution')}<div class="ex-steps"></div><div class="ex-answers"></div>
@@ -199,7 +201,7 @@ window.FormulaDetails = (() => {
       const [x, list] = d.k;
       out.push(`<section class="dt-sec">${label('If one value doubles')}<div class="dt-chips">${list.map(([s, p]) => {
         const f = POW[p] || `${text(2 ** p)}×`;
-        return `<span class="dt-chip"><span class="dt-sym">${s}</span> × 2 <span class="dt-arrow">→</span> <span class="dt-sym">${x}</span> becomes <b>${f}</b></span>`;
+        return `<span class="dt-chip"><span class="dt-sym">${s}</span> × 2 <span class="dt-arrow">→</span> <span class="dt-sym">${x}</span> <b>× ${f.replace('×', '')}</b></span>`;
       }).join('')}</div></section>`);
     }
     if (d.q) out.push(`<section class="dt-sec">${label('Solve for another variable')}<div class="dt-solve">${d.q.map((_, i) => `<div data-ex-box class="dt-solve-row"><div class="ex-step-math" data-ex-math="${i}"></div></div>`).join('')}</div></section>`);

@@ -26,24 +26,6 @@
     "group": "Kinematics & Design Core"
   }
 ],
-    topicVisuals: {
-  "md-theory-machines": {
-    "tint": "tint-sky",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"25\" r=\"4\"/><line x1=\"14.5\" y1=\"22.5\" x2=\"29\" y2=\"14\"/><rect x=\"27\" y=\"10\" width=\"8\" height=\"8\" rx=\"1.5\"/><line x1=\"7\" y1=\"31\" x2=\"34\" y2=\"31\" stroke-dasharray=\"3 3\"/></svg>"
-  },
-  "md-failure": {
-    "tint": "tint-rose",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><line x1=\"6\" y1=\"20\" x2=\"34\" y2=\"20\"/><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"34\"/><ellipse cx=\"20\" cy=\"20\" rx=\"11\" ry=\"6.5\" transform=\"rotate(-45 20 20)\"/></svg>"
-  },
-  "md-shafting": {
-    "tint": "tint-indigo",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"7\" y=\"15\" width=\"22\" height=\"10\" rx=\"1.5\"/><ellipse cx=\"29\" cy=\"20\" rx=\"3\" ry=\"5\"/><path d=\"M 34,13 A 5,8 0 0 1 34,27\"/></svg>"
-  },
-  "md-keys-splines": {
-    "tint": "tint-emerald",
-    "svg": "<svg viewBox=\"0 0 40 40\" class=\"w-full h-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\"><circle cx=\"20\" cy=\"21\" r=\"11\"/><rect x=\"16.5\" y=\"7\" width=\"7\" height=\"7\" rx=\"1\"/></svg>"
-  }
-},
     formulas: [
   {
     "id": "md-tm-chain-pairs",

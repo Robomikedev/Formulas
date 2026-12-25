@@ -94,12 +94,6 @@ function get2DSVG(id) {
     });
     if (extraSvg) return extraSvg;
   }
-  if (window.MeslDiagrams && typeof window.MeslDiagrams.get2DSVG === 'function') {
-    const meslSvg = window.MeslDiagrams.get2DSVG(id, {
-      dark, stroke, fill, fillHighlight, accent, aux, bgHole, labelColor, vc, wrap, txt, subTxt
-    });
-    if (meslSvg) return meslSvg;
-  }
   return '';
 }
 
@@ -220,7 +214,7 @@ let activeDetailTab = 'vars';
 let wantedDetailTab = 'vars';   // the tab the user picked, kept while moving between slides
 
 // DOM Elements
-// Wide screens show the variables under the formula all the time, so Details holds only Guide and Example
+// On a wide screen Details opens beside the diagram, not as a pull-up sheet
 const wideScreen = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
@@ -331,9 +325,12 @@ function isDetailSheetOpen() {
 
 function openDetailSheet(tab = null) {
   if (!detailCard) return;
+  // the variables already show under the formula on a wide screen, so Details starts at the Guide
+  if (!tab && wideScreen.matches && !isDetailSheetOpen() && activeDetailTab === 'vars' && !(studyMode && !isFormulaRevealed)) tab = 'guide';
   if (tab) setDetailTab(tab);
   detailCard.classList.add('is-sheet-open');
   document.body.classList.add('details-open');
+  placeVariables();
   if (detailSheetBackdrop && window.innerWidth < 1024) {
     detailSheetBackdrop.classList.remove('hidden');
   }
@@ -345,6 +342,7 @@ function openDetailSheet(tab = null) {
     fitAllMath();
     if (window.FormulaExamples) window.FormulaExamples.fitMath();
     if (window.FormulaDetails && guideExtras) window.FormulaDetails.fit(guideExtras);
+    fitDetails();
   }, 30);
 }
 
@@ -352,6 +350,7 @@ function closeDetailSheet() {
   if (!detailCard) return;
   detailCard.classList.remove('is-sheet-open');
   document.body.classList.remove('details-open');
+  placeVariables();
   if (detailSheetBackdrop) detailSheetBackdrop.classList.add('hidden');
   if (mobileDetailsBtn) {
     mobileDetailsBtn.setAttribute('aria-expanded', 'false');
@@ -524,41 +523,6 @@ function getActiveDeckLabel() {
 }
 
 // ==================== HOME LAUNCHER SCREEN ====================
-const TOPIC_VISUALS = {
-  'triangles': {
-    tint: 'tint-indigo',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="14,4 4,23 24,23"/><line x1="14" y1="4" x2="14" y2="23" stroke-dasharray="2.5 2.5"/></svg>`
-  },
-  'quadrilaterals': {
-    tint: 'tint-amber',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="7,7 24,7 21,21 4,21"/></svg>`
-  },
-  'polygons': {
-    tint: 'tint-violet',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="14,3 23,8.5 23,19.5 14,25 5,19.5 5,8.5"/></svg>`
-  },
-  'circles': {
-    tint: 'tint-mint',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="9.5"/><line x1="14" y1="14" x2="23.5" y2="14"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/></svg>`
-  },
-  'prisms-cylinders': {
-    tint: 'tint-sky',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><ellipse cx="14" cy="7.5" rx="8" ry="3.2"/><path d="M6,7.5 V20.5 C6,22.3 9.6,23.7 14,23.7 C18.4,23.7 22,22.3 22,20.5 V7.5"/></svg>`
-  },
-  'pyramids-cones': {
-    tint: 'tint-rose',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14,4 L5,21 C5,22.8 9,24 14,24 C19,24 23,22.8 23,21 Z"/><ellipse cx="14" cy="21" rx="9" ry="2.8" stroke-dasharray="2.5 2.5"/></svg>`
-  },
-  'spheres': {
-    tint: 'tint-mint',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="9.5"/><ellipse cx="14" cy="14" rx="9.5" ry="3.6"/></svg>`
-  },
-  'solids-general': {
-    tint: 'tint-indigo',
-    svg: `<svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="14" cy="14" rx="10" ry="6"/><ellipse cx="14" cy="14" rx="4.2" ry="2.2"/></svg>`
-  }
-};
-
 function syncHeaderForScreen() {
   document.body.dataset.screen = currentScreen;
   if (currentScreen !== 'slides') document.body.classList.remove('calc-slide');
@@ -641,7 +605,7 @@ function buildHomeGrid() {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           ${items.map(t => {
             const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
-            const vis = TOPIC_VISUALS[t.id] || (window.FormulaRegistry && window.FormulaRegistry.getTopicVisual(t.id)) || (window.MeslDiagrams && window.MeslDiagrams.getTopicVisual(t.id)) || { tint: 'tint-indigo', svg: '' };
+            const vis = window.TopicIcons.get(t.id);
             return `
               <div class="bento-wrap" data-topic-card="${t.id}">
                 <button type="button" data-home-topic="${t.id}" class="bento-card">
@@ -1132,8 +1096,8 @@ function renderMath(slide) {
   }
   if (window.katex && typeof window.katex.render === 'function') {
     try {
-      // On a narrow screen, long lists may also break after their commas
-      const latex = wideScreen.matches ? slide.latex : slide.latex.replace(/, \}(?=\d)|\},\\;(?=\d)/g, m => `${m}\\allowbreak `);
+      // Long lists may break after their commas
+      const latex = slide.latex.replace(/, \}(?=\d)|\},\\;(?=\d)/g, m => `${m}\\allowbreak `);
       const parts = wideScreen.matches ? [] : lineParts(latex);
       formulaOutput.classList.toggle('is-parts', parts.length > 1 || latex !== slide.latex);
       window.katex.render(parts.length > 1 ? parts.map(p => `\\enspace{${p}}\\enspace`).join('\\allowbreak ') : latex, formulaOutput, {
@@ -1245,16 +1209,49 @@ function renderLegend(slide) {
   });
 }
 
+// Makes the open tab fit its card without scrolling: as it is, then in two columns, then with smaller text
+const detailPanels = detailCard ? detailCard.querySelector('.detail-panels') : null;
+const DETAIL_FITS = ['', 'is-two', 'is-tight', 'is-two is-pairs', 'is-two is-tight', 'is-two is-pairs is-tight', 'is-two is-pairs is-tighter', 'is-two is-pairs is-least'];
+const varsDock = document.getElementById('varsDock');
+// Closed on a wide screen: the variables sit under the formula. Otherwise they are the first tab
 function placeVariables() {
-  const home = wideScreen.matches ? document.getElementById('varsDock') : panelVars;
+  const home = wideScreen.matches && !isDetailSheetOpen() ? varsDock : panelVars;
   if (home && variableLegend.parentNode !== home) home.appendChild(variableLegend);
+  fitVariables();
+}
+function fitVariables() {
+  if (!varsDock || variableLegend.parentNode !== varsDock) return;
+  const pane = varsDock.closest('.right-pane');
+  for (const cls of ['', 'is-two', 'is-two is-tight', 'is-two is-tighter']) {
+    varsDock.className = cls;
+    if (pane.scrollHeight <= pane.clientHeight + 1) return;
+  }
+}
+function fitDetails() {
+  fitVariables();
+  if (!detailPanels || (wideScreen.matches && !isDetailSheetOpen())) return;
+  const use = (cls) => {
+    detailPanels.className = `detail-panels ${cls}`;
+    if (activeDetailTab === 'example' && window.FormulaExamples) window.FormulaExamples.fitMath();
+    if (activeDetailTab === 'guide' && window.FormulaDetails && guideExtras) window.FormulaDetails.fit(guideExtras);
+    const inner = detailPanels.querySelector(':scope > :not(.hidden) #exampleContent') || detailPanels.querySelector(':scope > :not(.hidden)');
+    if (inner && inner.scrollWidth > inner.clientWidth + 1) return 9999; // a third column would sit out of sight
+    return detailPanels.scrollHeight - detailPanels.clientHeight;
+  };
+  if (use('') <= 1 || !wideScreen.matches || !detailPanels.clientHeight) return;
+  let best = ''; let least = Infinity;
+  for (const cls of DETAIL_FITS) {
+    const over = use(cls);
+    if (over <= 1) return;
+    if (over < least) { least = over; best = cls; }
+  }
+  use(best);
 }
 
 function setDetailTab(tab, auto = false) {
   if (!auto) wantedDetailTab = tab;
   const masked = studyMode && !isFormulaRevealed;
-  let target = (masked && tab !== 'vars') ? 'vars' : tab;
-  if (wideScreen.matches && target === 'vars') target = 'guide';
+  const target = (masked && tab !== 'vars') ? 'vars' : tab;
   activeDetailTab = target;
 
   const tabs = [
@@ -1271,12 +1268,7 @@ function setDetailTab(tab, auto = false) {
     if (panel) panel.classList.toggle('hidden', !active);
   });
 
-  if (target === 'example' && window.FormulaExamples) {
-    setTimeout(() => window.FormulaExamples.fitMath(), 20);
-  }
-  if (target === 'guide' && window.FormulaDetails && guideExtras) {
-    setTimeout(() => window.FormulaDetails.fit(guideExtras), 20);
-  }
+  setTimeout(fitDetails, 20);
 }
 
 function renderSlideNotes(slide) {
@@ -1486,8 +1478,8 @@ function renderSlide(direction = 'fade') {
   updateMeasurePill(slide);
   renderLegend(slide);
   renderSlideNotes(slide);
+  if (keepDetails) detailCard.querySelectorAll('.detail-panels, .detail-panels > *').forEach((el) => { el.scrollTop = 0; });
   if (keepDetails) {
-    detailCard.querySelectorAll('.detail-panels, .detail-panels > *').forEach((el) => { el.scrollTop = 0; });
     openDetailSheet();
   }
 
@@ -2090,7 +2082,7 @@ window.addEventListener('DOMContentLoaded', () => {
   loadMasteredIds();
   loadStarred();
   placeVariables();
-  if (wideScreen.addEventListener) wideScreen.addEventListener('change', () => { placeVariables(); setDetailTab(wantedDetailTab, true); });
+  if (wideScreen.addEventListener) wideScreen.addEventListener('change', () => { closeDetailSheet(); fitDetails(); });
   if (window.DiagramEditor) window.DiagramEditor.init();
   if (window.FormulaEditor) window.FormulaEditor.init();
   if (window.Studio3D) window.Studio3D.init();
@@ -2157,6 +2149,7 @@ if (typeof ResizeObserver !== 'undefined') {
 
 window.addEventListener('resize', () => {
   fitAllMath();
+  if (currentScreen === 'slides') fitDetails();
   if (currentScreen === 'slides' && activeDetailTab === 'example' && window.FormulaExamples) {
     window.FormulaExamples.fitMath();
   }

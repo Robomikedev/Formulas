@@ -8,27 +8,6 @@
       { id: 'sci-fluids-shop', name: 'Fluid Mechanics', group: 'Engineering Sciences' }
     ].map(t => Object.assign({}, t, { group: 'Engineering Sciences' })));
 
-  if (window.MeslDiagrams && typeof window.MeslDiagrams.registerTopicVisuals === 'function') {
-    window.MeslDiagrams.registerTopicVisuals({
-      'sci-statics': {
-        tint: 'tint-indigo',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="30" x2="32" y2="30"/><line x1="8" y1="30" x2="27" y2="11"/><polyline points="21,11 27,11 27,17"/></svg>'
-      },
-      'sci-dynamics': {
-        tint: 'tint-rose',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="31" x2="35" y2="31"/><path d="M 8,31 Q 20,6 32,31"/></svg>'
-      },
-      'sci-thermo-ee': {
-        tint: 'tint-amber',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,20 12,20 15,12 19,28 23,12 27,28 30,20 34,20"/></svg>'
-      },
-      'sci-fluids-shop': {
-        tint: 'tint-emerald',
-        svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M 6,12 L 16,12 L 20,16 L 24,12 L 34,12 M 6,28 L 16,28 L 20,24 L 24,28 L 34,28"/></svg>'
-      }
-    });
-  }
-
   const SLIDES = [
     // ==================== STATICS & FRICTION (5 SLIDES) ====================
     {
@@ -540,8 +519,5 @@
   ];
 
   window.MeslData.addSlides(SLIDES);
-
-  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS (50) ====================
-  if (!window.MeslDiagrams) return;
 
 })();

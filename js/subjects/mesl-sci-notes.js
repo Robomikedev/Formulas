@@ -201,7 +201,4 @@
 
   window.MeslData.addSlides(SLIDES);
 
-  // ==================== 1-TO-1 FORMULA-MATCHED SVG DIAGRAMS ====================
-  if (!window.MeslDiagrams) return;
-
 })();
