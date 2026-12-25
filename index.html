@@ -28,7 +28,7 @@
 <body class="app-shell select-none">
 
   <!-- ==================== COMPACT MOBILE-SAFE TOP BAR ==================== -->
-  <header class="nb-bar safe-top shrink-0 border-b-[1.5px] z-20">
+  <header class="nb-bar safe-top shrink-0 border-b z-20">
     <div class="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 max-w-7xl mx-auto">
       <!-- Left: Brand on Home | Back + Topic Chip on Slides -->
       <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -94,8 +94,9 @@
   <section id="homeView" class="home-view">
     <div class="home-scroll">
       <div class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <span id="homeMasteryPill" class="text-[11px] font-bold nb-muted shrink-0 tabular-nums">—</span>
+        <div id="homeMasteryRow" class="mastery-row">
+          <span class="mastery-track"><span id="homeMasteryFill"></span></span>
+          <span id="homeMasteryPill" class="tabular-nums">—</span>
         </div>
 
         <!-- ==================== FORMULAS SECTION ==================== -->
@@ -103,7 +104,7 @@
           <div id="homeSubjectChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
 
           <!-- Global Formula Search -->
-          <div class="relative">
+          <div id="homeSearchBox" class="relative">
             <svg class="w-4 h-4 nb-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -116,10 +117,20 @@
             <div class="space-y-4">
               <div id="homeSelectedBar" class="home-status-bar">
                 <span id="homeSelectedLabel" class="text-xs font-semibold nb-muted truncate">All topics</span>
-                <button id="homeClearTopicsBtn" type="button" class="text-xs font-bold nb-accent opacity-0 pointer-events-none shrink-0">Clear</button>
+                <button id="homeClearTopicsBtn" type="button" class="hidden text-xs font-bold nb-accent shrink-0">Clear</button>
+                <button id="homeStartAllBtn" type="button" class="hidden text-xs font-bold nb-accent shrink-0">All</button>
               </div>
               <div id="homeTopicGroups" class="space-y-4"></div>
             </div>
+          </div>
+
+          <!-- One topic (or the starred formulas): every formula with its small diagram -->
+          <div id="topicPage" class="hidden space-y-4">
+            <div class="topic-head">
+              <h2 id="topicPageTitle"></h2>
+              <span id="topicPageCount" class="tabular-nums"></span>
+            </div>
+            <div id="topicPageGrid" class="topic-grid"></div>
           </div>
 
           <!-- Formula Search Results List -->
@@ -261,6 +272,10 @@
 
         <div id="svgContainer" class="w-full h-full flex items-center justify-center"></div>
 
+        <button id="zoomBtn" type="button" class="zoom-btn hidden" aria-label="Bigger diagram" title="Bigger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+        </button>
+
         <div id="canvas3dWrapper" class="hidden w-full h-full relative">
           <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none" title="Drag to orbit | Double-tap to reset"></canvas>
         </div>
@@ -273,9 +288,14 @@
             <span id="slideHiddenTopicSwatch" class="measure-swatch"></span>
             <span id="slideHiddenTopicLabel">Area</span>
           </div>
-          <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight">
-            Area of a Triangle
-          </h2>
+          <div class="slide-title-row">
+            <h2 id="slideTitle" class="text-lg sm:text-3xl font-bold tracking-tight leading-tight">
+              Area of a Triangle
+            </h2>
+            <button id="starBtn" type="button" class="star-btn" aria-pressed="false" aria-label="Star this formula" title="Star">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>
+            </button>
+          </div>
 
           <div id="formulaBox" class="nb-well formula-box w-full py-5 sm:py-6 px-3 sm:px-5 flex flex-col items-center justify-center">
             <div id="formulaOutput" class="formula-display shrink-0"></div>
@@ -290,6 +310,9 @@
             </div>
             <div id="spotNote" class="spot-note" aria-live="polite"></div>
           </div>
+
+          <!-- Wide screens: the list of variables sits here (app.js moves it out of Details) -->
+          <div id="varsDock"></div>
 
           <div id="detailCard" class="nb-card w-full overflow-hidden">
             <div id="detailSheetHead" class="detail-sheet-head">
@@ -341,7 +364,7 @@
     </div>
   </main>
   <!-- ==================== MINIMAL BOTTOM BAR ==================== -->
-  <footer id="slideFooter" class="hidden nb-bar safe-bottom shrink-0 border-t-[1.5px] z-20">
+  <footer id="slideFooter" class="hidden nb-bar safe-bottom shrink-0 border-t z-20">
     <div id="progressBarTrack" class="w-full h-1.5 border-b cursor-pointer relative" style="background-color: var(--surface-alt); border-color: var(--border-muted);">
       <div id="progressBarFill" class="h-full transition-all duration-200" style="width: 2%; background-color: var(--progress-fill);"></div>
     </div>
@@ -385,6 +408,14 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== BIG DIAGRAM ==================== -->
+  <div id="zoomView" class="zoom-view hidden" role="dialog" aria-label="Diagram">
+    <div id="zoomArt" class="zoom-art"></div>
+    <button id="zoomCloseBtn" type="button" class="nb-btn zoom-close" aria-label="Close">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
 
   <!-- ==================== RECALL SUMMARY MODAL ==================== -->
   <div id="recallSummaryModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-4">
@@ -447,7 +478,7 @@
   <!-- ==================== LOCAL DIAGRAM EDITOR MODAL (DESIGN ONLY) ==================== -->
   <div id="diagramEditModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2 sm:p-4">
     <div class="nb-card w-full max-w-6xl h-[90dvh] flex flex-col overflow-hidden anim-fade">
-      <div class="px-3.5 py-2 border-b-[1.5px] flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border); background-color: var(--surface);">
+      <div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border); background-color: var(--surface);">
         <div class="min-w-0 flex-1">
           <h3 id="diagramEditTitle" class="text-sm font-bold truncate leading-tight">2D Diagram</h3>
           <p id="diagramEditPath" class="text-[11px] font-mono nb-muted truncate"></p>
@@ -575,7 +606,7 @@
   <!-- ==================== LOCAL FORMULA & SYMBOL STUDIO MODAL ==================== -->
   <div id="formulaEditModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2.5 sm:p-5">
     <div class="nb-card w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden anim-fade">
-      <div class="px-4 sm:px-5 py-3 border-b-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border);">
+      <div class="px-4 sm:px-5 py-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border);">
         <div class="min-w-0">
           <h3 class="text-sm sm:text-base font-bold truncate">Edit Formula</h3>
           <p id="formulaEditSub" class="text-[11px] font-mono nb-muted truncate"></p>
@@ -662,7 +693,7 @@
         </div>
       </div>
 
-      <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t-[1.5px] flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
+      <div class="studio-edit-surface px-4 sm:px-5 py-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border); background-color: var(--surface);">
         <span id="formulaEditStatus" class="text-xs font-semibold nb-muted truncate"></span>
         <button id="formulaSaveBtn" type="button" class="nb-btn-primary h-9 px-4 text-xs sm:text-sm font-bold shrink-0">Save</button>
       </div>
@@ -672,7 +703,7 @@
   <!-- ==================== LOCAL 3D SCENE STUDIO MODAL (XYZ AXES) ==================== -->
   <div id="studio3dModal" class="fixed inset-0 z-50 hidden items-center justify-center nb-modal-backdrop p-2 sm:p-4">
     <div class="nb-card w-full max-w-6xl h-[90dvh] flex flex-col overflow-hidden anim-fade">
-      <div class="px-3.5 py-2 border-b-[1.5px] flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border); background-color: var(--surface);">
+      <div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border); background-color: var(--surface);">
         <div class="min-w-0 flex-1">
           <h3 id="studio3dTitle" class="text-sm font-bold truncate leading-tight">3D Scene</h3>
           <p id="studio3dSub" class="text-[11px] font-mono nb-muted truncate"></p>

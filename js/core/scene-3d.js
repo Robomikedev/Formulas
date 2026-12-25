@@ -862,6 +862,13 @@ window.Scene3D = (() => {
     setSpotlightProvider(fn) {
       spotlightProvider = fn;
       if (baseEngine && typeof baseEngine.setSpotlightProvider === 'function') baseEngine.setSpotlightProvider(fn);
+    },
+    renderThumbnail(id, cv) {
+      if (hasOverride(id)) {
+        renderSceneToCanvas(cv, getOverride(id), { slideId: id });
+      } else if (baseEngine && typeof baseEngine.renderThumbnail === 'function') {
+        baseEngine.renderThumbnail(id, cv);
+      }
     }
   };
 

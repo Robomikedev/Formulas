@@ -121,6 +121,9 @@ let currentScreen = 'home'; // 'home' | 'slides' | 'drill'
 let homeMode = 'view';      // 'view' | 'recall' | 'drill'
 let homeDrillKind = 'mix';  // 'mix' | 'match' | 'blank'
 let homeSelectedTopics = [];
+const STARRED = '*starred';
+let homeOpenTopic = null;   // the topic page that is open on Home (a topic id, or STARRED)
+let starredIds = new Set();
 let homeShuffle = false;
 let homeFormulaQuery = '';
 let homeStateReady = false;
@@ -217,6 +220,8 @@ let activeDetailTab = 'vars';
 let wantedDetailTab = 'vars';   // the tab the user picked, kept while moving between slides
 
 // DOM Elements
+// Wide screens show the variables under the formula all the time, so Details holds only Guide and Example
+const wideScreen = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
 const svgContainer = document.getElementById('svgContainer');
 const canvas3dWrapper = document.getElementById('canvas3dWrapper');
 const autoRotateBtn = document.getElementById('autoRotateBtn');
@@ -293,6 +298,15 @@ const homeDrillKindBar = document.getElementById('homeDrillKindBar');
 const diagramToggleBtn = document.getElementById('diagramToggleBtn');
 const drillStageEl = document.getElementById('drillStage');
 const homeStartBtn = document.getElementById('homeStartBtn');
+const homeStartAllBtn = document.getElementById('homeStartAllBtn');
+const homeMasteryRow = document.getElementById('homeMasteryRow');
+const homeMasteryFill = document.getElementById('homeMasteryFill');
+const homeSearchBox = document.getElementById('homeSearchBox');
+const topicPage = document.getElementById('topicPage');
+const topicPageTitle = document.getElementById('topicPageTitle');
+const topicPageCount = document.getElementById('topicPageCount');
+const topicPageGrid = document.getElementById('topicPageGrid');
+const starBtn = document.getElementById('starBtn');
 
 const studyAgainBtn = document.getElementById('studyAgainBtn');
 const studyGotItBtn = document.getElementById('studyGotItBtn');
@@ -413,6 +427,27 @@ function saveMasteredIds() {
   } catch (e) {}
 }
 
+function loadStarred() {
+  try { starredIds = new Set(JSON.parse(localStorage.getItem('formulas-starred') || '[]')); } catch (e) {}
+}
+function starredList() {
+  return [...starredIds].map(id => window.FormulaRegistry.getFormulaById(id)).filter(Boolean);
+}
+function syncStar(slide) {
+  if (!starBtn || !slide) return;
+  const on = starredIds.has(slide.id);
+  starBtn.classList.toggle('is-on', on);
+  starBtn.setAttribute('aria-pressed', String(on));
+}
+function toggleStar() {
+  const slide = filteredSlides[currentIndex];
+  if (!slide) return;
+  haptic(8);
+  if (!starredIds.delete(slide.id)) starredIds.add(slide.id);
+  try { localStorage.setItem('formulas-starred', JSON.stringify([...starredIds])); } catch (e) {}
+  syncStar(slide);
+}
+
 function saveSessionState() {
   if (currentScreen !== 'slides') return;
   try {
@@ -422,6 +457,7 @@ function saveSessionState() {
       subject: searchDeck && slide ? slide.subject : activeSubject,
       topics: !searchDeck ? selectedTopics : slide && slide.calc ? [slide.topics[0]] : [],
       slideId: slide ? slide.id : null,
+      title: slide ? slide.title : '',
       shuffle: shuffleMode,
       studyMode
     };
@@ -536,8 +572,9 @@ function syncHeaderForScreen() {
   if (drillStageEl) drillStageEl.classList.toggle('hidden', !onDrill);
 
   if (homeBackBtn) {
-    homeBackBtn.classList.toggle('hidden', onHome);
-    homeBackBtn.classList.toggle('flex', !onHome);
+    const back = !onHome || !!homeOpenTopic;
+    homeBackBtn.classList.toggle('hidden', !back);
+    homeBackBtn.classList.toggle('flex', back);
   }
   if (homeBrandBtn) {
     homeBrandBtn.classList.remove('hidden');
@@ -606,23 +643,18 @@ function buildHomeGrid() {
             const cnt = window.FormulaRegistry.getTopicCount(t.id, activeSubject);
             const vis = TOPIC_VISUALS[t.id] || (window.FormulaRegistry && window.FormulaRegistry.getTopicVisual(t.id)) || (window.MeslDiagrams && window.MeslDiagrams.getTopicVisual(t.id)) || { tint: 'tint-indigo', svg: '' };
             return `
-              <button type="button" data-home-topic="${t.id}" class="bento-card">
-                <div class="flex items-start justify-between gap-2 w-full">
-                  <div class="bento-art ${vis.tint}">${vis.svg}</div>
-                  <div class="bento-badge-row">
-                    <span class="bento-count tabular-nums">${cnt}</span>
-                    <span class="bento-check" aria-hidden="true">
-                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </span>
-                  </div>
-                </div>
-                <div class="w-full space-y-1.5">
-                  <p class="text-xs sm:text-sm font-bold leading-tight truncate">${t.name}</p>
-                  <div class="bento-bar-track">
-                    <div class="bento-bar-fill" style="width:0%"></div>
-                  </div>
-                </div>
-              </button>
+              <div class="bento-wrap" data-topic-card="${t.id}">
+                <button type="button" data-home-topic="${t.id}" class="bento-card">
+                  <span class="bento-art ${vis.tint}">${vis.svg}</span>
+                  <span class="block w-full space-y-1.5">
+                    <span class="block text-xs sm:text-sm font-bold leading-tight truncate">${t.name}</span>
+                    <span class="bento-foot"><span class="bento-bar-track"><span class="bento-bar-fill"></span></span><span class="bento-count tabular-nums">${cnt}</span></span>
+                  </span>
+                </button>
+                <button type="button" data-pick-topic="${t.id}" class="bento-pick" aria-pressed="false" aria-label="Add ${t.name} to a set">
+                  <span><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                </button>
+              </div>
             `;
           }).join('')}
         </div>
@@ -632,8 +664,11 @@ function buildHomeGrid() {
   homeTopicGroups.innerHTML = topicsHtml;
 
   homeTopicGroups.querySelectorAll('[data-home-topic]').forEach(btn => {
+    btn.addEventListener('click', () => openTopic(btn.dataset.homeTopic));
+  });
+  homeTopicGroups.querySelectorAll('[data-pick-topic]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.homeTopic;
+      const id = btn.dataset.pickTopic;
       if (homeSelectedTopics.includes(id)) {
         homeSelectedTopics = homeSelectedTopics.filter(x => x !== id);
       } else {
@@ -644,12 +679,91 @@ function buildHomeGrid() {
   });
 }
 
+// ---- One topic: all its formulas, each with a small diagram
+let topicThumbs = null;
+function scrollHomeTop() {
+  const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
+  if (scroller) scroller.scrollTop = 0;
+}
+let homeScrollBack = 0; // where Home was before a topic opened
+function openTopic(id) {
+  const scroller = homeView.querySelector('.home-scroll');
+  homeScrollBack = scroller ? scroller.scrollTop : 0;
+  homeOpenTopic = id;
+  renderHomeView();
+  syncHeaderForScreen();
+  scrollHomeTop();
+}
+function closeTopic() {
+  homeOpenTopic = null;
+  renderHomeView();
+  syncHeaderForScreen();
+  const scroller = homeView.querySelector('.home-scroll');
+  if (scroller) scroller.scrollTop = homeScrollBack;
+}
+
+// Zoom in on the drawing itself, without the caption. Returns its width ÷ height
+function cropToDrawing(box) {
+  const svg = box.querySelector('svg'); const body = svg && svg.querySelector('.body');
+  if (!body || !body.getScreenCTM()) return 4 / 3;
+  // the drawing can be moved or scaled inside the picture, so measure it in the picture's own units
+  const q = body.getBBox(); const m = svg.getScreenCTM().inverse().multiply(body.getScreenCTM());
+  const P = [[q.x, q.y], [q.x + q.width, q.y], [q.x, q.y + q.height], [q.x + q.width, q.y + q.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+  const x = Math.min(...P.map(p => p.x)); const y = Math.min(...P.map(p => p.y));
+  const w = Math.max(...P.map(p => p.x)) - x; const h = Math.max(...P.map(p => p.y)) - y;
+  if (w < 10 || h < 10) return 4 / 3;
+  svg.setAttribute('viewBox', `${x - 10} ${y - 10} ${w + 20} ${h + 20}`);
+  return w / h;
+}
+
+function drawThumb(box) {
+  const item = window.FormulaRegistry.getFormulaById(box.dataset.thumb);
+  if (!item) return;
+  if (item.category === '3d') {
+    const cv = document.createElement('canvas');
+    cv.className = 'w-full h-full block';
+    box.replaceChildren(cv);
+    Engine3D.renderThumbnail(item.id, cv);
+    return;
+  }
+  window.DiagramLoader.renderInto(box, item.id, {
+    scope: 'thumb', variantBar: false, fallbackFn: get2DSVG,
+    onRendered: () => cropToDrawing(box)
+  });
+}
+
+function renderTopicPage(list) {
+  const starred = homeOpenTopic === STARRED;
+  topicPageTitle.textContent = starred ? 'Starred' : window.FormulaRegistry.getTopicLabel(homeOpenTopic);
+  const plain = list.filter(f => !f.calc);
+  topicPageCount.textContent = plain.length ? `${plain.filter(f => masteredIds.has(f.id)).length} of ${plain.length} mastered` : `${list.length} techniques`;
+  topicPageGrid.classList.toggle('is-text', !plain.length);
+  topicPageGrid.innerHTML = list.map(f => `
+    <button type="button" data-open-in-topic="${f.id}" class="topic-item${f.calc ? ' is-calc' : ''}">
+      ${f.calc ? '' : `<span class="topic-thumb" data-thumb="${f.id}"></span>`}
+      <span class="topic-item-text">
+        <b>${f.title}</b>
+        ${f.calc ? `<small>${f.when}</small>` : ''}
+        ${starredIds.has(f.id) && !starred ? '<i class="topic-star" aria-label="Starred">★</i>' : ''}
+        ${masteredIds.has(f.id) ? '<i class="topic-done" aria-label="Mastered">✓</i>' : ''}
+      </span>
+    </button>`).join('') || '<div class="nb-well p-6 text-center"><p class="text-xs sm:text-sm font-bold">Nothing here yet</p></div>';
+  topicPageGrid.querySelectorAll('[data-open-in-topic]').forEach(btn => btn.addEventListener('click', () => startFromHome(btn.dataset.openInTopic)));
+  if (topicThumbs) topicThumbs.disconnect();
+  topicThumbs = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    topicThumbs.unobserve(en.target);
+    drawThumb(en.target);
+  }), { root: homeView.querySelector('.home-scroll'), rootMargin: '300px 0px' });
+  topicPageGrid.querySelectorAll('[data-thumb]').forEach(el => topicThumbs.observe(el));
+}
+
 function getFilteredHomeFormulas() {
   const q = homeFormulaQuery.trim().toLowerCase();
   if (!q) {
-    const list = queryDeckSlides({
+    const list = homeOpenTopic === STARRED ? starredList() : queryDeckSlides({
       subject: activeSubject,
-      topics: homeSelectedTopics,
+      topics: homeOpenTopic ? [homeOpenTopic] : homeSelectedTopics,
       doShuffle: false
     });
     return homeMode === 'drill' ? list.filter(f => !f.calc) : list; // calculator slides have no drills
@@ -729,10 +843,10 @@ function renderHomeView() {
     if (homeTopicGroups) {
       homeTopicGroups.innerHTML = `<div class="nb-well p-6 text-center"><p class="text-xs font-bold nb-muted">Loading ${subLabel} formulas...</p></div>`;
     }
-    if (homeMasteryPill) homeMasteryPill.textContent = '…';
     if (homeStartBtn) {
       homeStartBtn.textContent = 'Loading...';
       homeStartBtn.disabled = true;
+      homeStartBtn.dataset.continue = '';
     }
     window.PackLoader.ensure(loadGroup).then(() => {
       builtHomeSubject = null;
@@ -748,85 +862,42 @@ function renderHomeView() {
   const subjectFormulas = window.FormulaRegistry.getFormulas({ subjectId: activeSubject });
   const masteredCount = subjectFormulas.filter(f => masteredIds.has(f.id)).length;
   if (homeMasteryPill) {
-    homeMasteryPill.textContent = `${masteredCount}/${subjectFormulas.length} mastered`;
+    homeMasteryPill.textContent = `${masteredCount} of ${subjectFormulas.length} mastered`;
   }
-
-  const quickPills = [];
-  const resumeSlide = (lastSavedSession && lastSavedSession.slideId)
-    ? (window.FormulaRegistry.getFormulaById(lastSavedSession.slideId) || ((lastSavedSession.subject === 'power-plant' || lastSavedSession.subject === 'machine-design') ? { id: lastSavedSession.slideId } : null))
-    : null;
-  if (resumeSlide) {
-    quickPills.push(`<button type="button" id="homeQuickResumeBtn" class="quick-pill">&#9654; Resume</button>`);
-  }
+  if (homeMasteryFill) homeMasteryFill.style.width = `${subjectFormulas.length ? masteredCount / subjectFormulas.length * 100 : 0}%`;
 
   if (homeQuickRow) {
-    if (quickPills.length > 0) {
-      homeQuickRow.innerHTML = quickPills.join('');
-      homeQuickRow.classList.remove('hidden');
-
-      const resBtn = document.getElementById('homeQuickResumeBtn');
-      if (resBtn) {
-        resBtn.addEventListener('click', () => {
-          if (!lastSavedSession) return;
-          const rawSub = lastSavedSession.subject;
-          const savedSub = (rawSub === 'eng-econ' || rawSub === 'eng-sciences') ? 'math' : rawSub;
-          const runResume = () => {
-            const subDef = (savedSub && window.FormulaRegistry) ? window.FormulaRegistry.getSubject(savedSub) : null;
-            if (subDef && subDef.status === 'active') {
-              activeSubject = subDef.id;
-            }
-            const validTopicIds = new Set((window.FormulaRegistry ? window.FormulaRegistry.getTopics(activeSubject) : []).map(t => t.id));
-            const safeTopics = Array.isArray(lastSavedSession.topics)
-              ? lastSavedSession.topics.filter(t => validTopicIds.has(t))
-              : [];
-            studyMode = !!lastSavedSession.studyMode;
-            homeMode = studyMode ? 'recall' : 'view';
-            showSlideView();
-            applyDeckSelection({
-              topics: safeTopics,
-              doShuffle: !!lastSavedSession.shuffle,
-              targetSlideId: lastSavedSession.slideId || null
-            });
-          };
-          if ((savedSub === 'power-plant' || savedSub === 'machine-design') && window.PackLoader && !window.PackLoader.isLoaded(savedSub)) {
-            window.PackLoader.ensure(savedSub).then(runResume);
-            return;
-          }
-          runResume();
-        });
-      }
-    } else {
-      homeQuickRow.classList.add('hidden');
-      homeQuickRow.innerHTML = '';
-    }
+    homeQuickRow.classList.toggle('hidden', !starredIds.size);
+    homeQuickRow.innerHTML = starredIds.size ? `<button type="button" id="homeStarredBtn" class="quick-pill"><i>★</i> Starred <span class="nb-muted tabular-nums">${starredIds.size}</span></button>` : '';
+    const st = document.getElementById('homeStarredBtn');
+    if (st) st.addEventListener('click', () => openTopic(STARRED));
   }
 
   const selectedSet = new Set(homeSelectedTopics);
-  homeTopicGroups.querySelectorAll('[data-home-topic]').forEach(btn => {
-    const id = btn.dataset.homeTopic;
-    btn.classList.toggle('is-selected', selectedSet.has(id));
+  homeTopicGroups.querySelectorAll('[data-topic-card]').forEach(card => {
+    const id = card.dataset.topicCard;
+    const on = selectedSet.has(id);
+    card.classList.toggle('is-selected', on);
+    card.querySelector('[data-pick-topic]').setAttribute('aria-pressed', String(on));
     const list = window.FormulaRegistry.getFormulas({ subjectId: activeSubject, topics: [id] });
     const cnt = list.length;
     const done = list.filter(f => masteredIds.has(f.id)).length;
     const pct = cnt > 0 ? Math.round((done / cnt) * 100) : 0;
-    const fill = btn.querySelector('.bento-bar-fill');
-    if (fill) fill.style.width = `${pct}%`;
+    card.querySelector('.bento-bar-fill').style.width = `${pct}%`;
+    const calc = cnt > 0 && !!list[0].calc;
+    card.querySelector('.bento-bar-track').classList.toggle('hidden', calc);
+    card.querySelector('.bento-count').textContent = calc ? `${cnt} techniques` : `${done} of ${cnt}`;
   });
 
+  const picked = homeSelectedTopics.length > 0;
   if (homeSelectedLabel) {
-    if (homeSelectedTopics.length > 0) {
-      const names = homeSelectedTopics.map(t => window.FormulaRegistry.getTopicLabel(t)).join(' + ');
-      homeSelectedLabel.textContent = names;
-      homeSelectedLabel.classList.remove('nb-muted');
-      homeSelectedLabel.classList.add('nb-accent');
-      if (homeClearTopicsBtn) homeClearTopicsBtn.classList.remove('opacity-0', 'pointer-events-none');
-    } else {
-      homeSelectedLabel.textContent = 'All topics';
-      homeSelectedLabel.classList.add('nb-muted');
-      homeSelectedLabel.classList.remove('nb-accent');
-      if (homeClearTopicsBtn) homeClearTopicsBtn.classList.add('opacity-0', 'pointer-events-none');
-    }
+    homeSelectedLabel.textContent = picked
+      ? homeSelectedTopics.map(t => window.FormulaRegistry.getTopicLabel(t)).join(' + ')
+      : 'Tap a topic to open it, or tick a few to mix them';
+    homeSelectedLabel.classList.toggle('nb-muted', !picked);
+    homeSelectedLabel.classList.toggle('nb-accent', picked);
   }
+  if (homeClearTopicsBtn) homeClearTopicsBtn.classList.toggle('hidden', !picked);
 
   if (homeModeViewBtn) homeModeViewBtn.classList.toggle('is-active', homeMode === 'view');
   if (homeModeRecallBtn) homeModeRecallBtn.classList.toggle('is-active', homeMode === 'recall');
@@ -843,16 +914,82 @@ function renderHomeView() {
 
   const isSearchingFormulas = homeFormulaQuery.trim().length > 0;
   const formulaMatches = getFilteredHomeFormulas();
-  if (homeFormulaBrowseWrap) homeFormulaBrowseWrap.classList.toggle('hidden', isSearchingFormulas);
+  const onTopic = !!homeOpenTopic;
+  [homeMasteryRow, homeSubjectChips, homeSearchBox].forEach(el => { if (el) el.classList.toggle('hidden', onTopic); });
+  if (topicPage) topicPage.classList.toggle('hidden', !onTopic);
+  if (homeFormulaBrowseWrap) homeFormulaBrowseWrap.classList.toggle('hidden', isSearchingFormulas || onTopic);
   if (homeFormulaSearchWrap) homeFormulaSearchWrap.classList.toggle('hidden', !isSearchingFormulas);
   if (isSearchingFormulas) {
     renderHomeFormulaSearch(formulaMatches);
   }
+  if (onTopic) {
+    if (homeOpenTopic === STARRED && formulaMatches.length < starredIds.size && window.PackLoader && !window.PackLoader.areAllFormulasLoaded()) {
+      window.PackLoader.ensureAll(['power-plant', 'machine-design']).then(() => { if (currentScreen === 'home' && homeOpenTopic === STARRED) renderHomeView(); });
+    }
+    renderTopicPage(homeOpenTopic === STARRED ? starredList() : window.FormulaRegistry.getFormulas({ subjectId: activeSubject, topics: [homeOpenTopic] }));
+  }
 
   const matchCount = formulaMatches.length;
   const verb = homeMode === 'drill' ? 'Drill' : homeMode === 'recall' ? 'Recall' : 'Start';
-  homeStartBtn.textContent = `${verb} (${matchCount})`;
-  homeStartBtn.disabled = matchCount === 0;
+  // Nothing picked: the big button goes back to the last formula, and the whole subject is a small link
+  const wholeSubject = !isSearchingFormulas && !onTopic && !picked;
+  const canContinue = wholeSubject && homeMode !== 'drill' && lastSavedSession && lastSavedSession.slideId && !!lastSavedSession.studyMode === (homeMode === 'recall');
+  homeStartBtn.dataset.continue = canContinue ? '1' : '';
+  homeStartBtn.textContent = canContinue ? `Continue${lastSavedSession.title ? `: ${lastSavedSession.title}` : ''}` : `${verb} (${matchCount})`;
+  homeStartBtn.disabled = !canContinue && matchCount === 0;
+  if (homeStartAllBtn) {
+    homeStartAllBtn.classList.toggle('hidden', !canContinue);
+    homeStartAllBtn.textContent = `${verb} all ${matchCount}`;
+  }
+}
+
+// Goes back to the formula that was open last
+function resumeSession() {
+  if (!lastSavedSession) return;
+  const rawSub = lastSavedSession.subject;
+  const savedSub = (rawSub === 'eng-econ' || rawSub === 'eng-sciences') ? 'math' : rawSub;
+  const run = () => {
+    const subDef = savedSub ? window.FormulaRegistry.getSubject(savedSub) : null;
+    if (subDef && subDef.status === 'active') activeSubject = subDef.id;
+    const validTopicIds = new Set(window.FormulaRegistry.getTopics(activeSubject).map(t => t.id));
+    studyMode = !!lastSavedSession.studyMode;
+    homeMode = studyMode ? 'recall' : 'view';
+    showSlideView();
+    applyDeckSelection({
+      topics: Array.isArray(lastSavedSession.topics) ? lastSavedSession.topics.filter(t => validTopicIds.has(t)) : [],
+      doShuffle: !!lastSavedSession.shuffle,
+      targetSlideId: lastSavedSession.slideId || null
+    });
+  };
+  if ((savedSub === 'power-plant' || savedSub === 'machine-design') && window.PackLoader && !window.PackLoader.isLoaded(savedSub)) {
+    window.PackLoader.ensure(savedSub).then(run);
+    return;
+  }
+  run();
+}
+
+// Starts what Home shows now: a search, an open topic, the ticked topics or the whole subject
+function startFromHome(targetId = null) {
+  saveHomeState();
+  const list = getFilteredHomeFormulas();
+  if (homeMode === 'drill' && !targetId) {
+    if (list.length) showDrillView(shuffleArray(list));
+    return;
+  }
+  studyMode = homeMode === 'recall' && !targetId;
+  showSlideView();
+  const doShuffle = homeShuffle && !targetId;
+  if (homeFormulaQuery.trim() || homeOpenTopic === STARRED) {
+    searchDeck = homeOpenTopic === STARRED ? starredList() : list.slice();
+    shuffleMode = doShuffle;
+    filteredSlides = rebuildDeck();
+    baseDeckCount = filteredSlides.length;
+    currentIndex = targetId ? Math.max(0, filteredSlides.findIndex(s => s.id === targetId)) : 0;
+    sessionMastered.clear();
+    renderSlide('fade');
+    return;
+  }
+  applyDeckSelection({ topics: homeOpenTopic ? [homeOpenTopic] : homeSelectedTopics, doShuffle, targetSlideId: targetId });
 }
 
 function showHomeView() {
@@ -874,8 +1011,9 @@ function showHomeView() {
   } catch (e) {}
   syncHeaderForScreen();
   renderHomeView();
-  const scroller = homeView ? homeView.querySelector('.home-scroll') : null;
-  if (scroller) scroller.scrollTop = 0;
+  if (!homeOpenTopic) { scrollHomeTop(); return; }
+  const last = topicPageGrid.querySelector(`[data-open-in-topic="${filteredSlides[currentIndex]?.id}"]`);
+  if (last) last.scrollIntoView({ block: 'center' }); else scrollHomeTop();
 }
 
 function showSlideView() {
@@ -898,8 +1036,6 @@ function applyDeckSelection({ topics = [], doShuffle = shuffleMode, targetSlideI
   searchDeck = null;
   selectedTopics = [...topics];
   shuffleMode = doShuffle;
-  homeSelectedTopics = [...selectedTopics];
-  homeShuffle = shuffleMode;
   sessionMastered.clear();
 
   filteredSlides = queryDeckSlides({
@@ -928,7 +1064,7 @@ function getSlideMeta(slide) {
 function fitMathToBox(boxEl, innerEl) {
   if (!boxEl || !innerEl || boxEl.classList.contains('hidden') || innerEl.querySelector('.cv-info')) return;
   const target = innerEl.querySelector('.katex') || innerEl.querySelector('.math-fallback') || innerEl;
-  target.style.fontSize = '';
+  target.style.removeProperty('font-size');
   innerEl.style.transform = '';
 
   const style = getComputedStyle(boxEl);
@@ -936,18 +1072,28 @@ function fitMathToBox(boxEl, innerEl) {
   const availW = boxEl.clientWidth - padX - 4;
   if (availW <= 40) return;
 
-  const contentW = innerEl.scrollWidth;
+  let contentW = innerEl.scrollWidth;
+  if (contentW > availW && innerEl === formulaOutput && !innerEl.classList.contains('is-parts')
+    && (parseFloat(getComputedStyle(target).fontSize) || 24) * availW / contentW < 13) {
+    innerEl.classList.add('is-parts'); // too long for one line: break it after = or + instead of making it tiny
+    contentW = innerEl.scrollWidth;
+  }
   if (contentW > availW) {
     const ratio = (availW / contentW) * 0.96;
     const basePx = parseFloat(getComputedStyle(target).fontSize) || 24;
     const nextPx = Math.max(12, basePx * ratio);
-    target.style.fontSize = `${nextPx.toFixed(2)}px`;
+    target.style.setProperty('font-size', `${nextPx.toFixed(2)}px`, 'important'); // the phone styles set a size with !important
 
     const afterW = innerEl.scrollWidth;
     if (afterW > availW) {
       const scale = Math.max(0.55, (availW / afterW) * 0.97);
       innerEl.style.transform = `scale(${scale.toFixed(3)})`;
     }
+  }
+  const availH = boxEl.clientHeight - 12;
+  if (innerEl.classList.contains('is-parts') && innerEl.offsetHeight > availH) {
+    const now = parseFloat(getComputedStyle(target).fontSize) || 24;
+    target.style.setProperty('font-size', `${Math.max(11, now * availH / innerEl.offsetHeight * 0.97).toFixed(2)}px`, 'important');
   }
 }
 
@@ -958,15 +1104,39 @@ function fitAllMath() {
   });
 }
 
+// A formula with several parts (split by a wide space) may put each part on its own line on a narrow screen
+function lineParts(latex) {
+  const parts = []; let depth = 0; let from = 0;
+  for (let i = 0; i < latex.length; i++) {
+    const c = latex[i];
+    if (c === '{') depth++;
+    else if (c === '}') depth--;
+    else if (c === '\\') {
+      const word = (/^\\(begin|end|left|right|qquad|quad)(?![a-zA-Z])/.exec(latex.slice(i, i + 9)) || [])[1];
+      if (word === 'begin' || word === 'left') depth++;
+      else if (word === 'end' || word === 'right') depth--;
+      else if (depth === 0 && word) { parts.push(latex.slice(from, i)); from = i + word.length + 1; i = from - 1; continue; }
+      i++;
+    }
+  }
+  parts.push(latex.slice(from));
+  return parts.map(p => p.trim()).filter(Boolean);
+}
+
 function renderMath(slide) {
   if (!slide) return;
   if (slide.calc) {
+    formulaOutput.classList.remove('is-parts');
     window.CalcView.renderInfo(formulaOutput, slide, jumpToSlideById);
     return;
   }
   if (window.katex && typeof window.katex.render === 'function') {
     try {
-      window.katex.render(slide.latex, formulaOutput, {
+      // On a narrow screen, long lists may also break after their commas
+      const latex = wideScreen.matches ? slide.latex : slide.latex.replace(/, \}(?=\d)|\},\\;(?=\d)/g, m => `${m}\\allowbreak `);
+      const parts = wideScreen.matches ? [] : lineParts(latex);
+      formulaOutput.classList.toggle('is-parts', parts.length > 1 || latex !== slide.latex);
+      window.katex.render(parts.length > 1 ? parts.map(p => `\\enspace{${p}}\\enspace`).join('\\allowbreak ') : latex, formulaOutput, {
         displayMode: true,
         throwOnError: false
       });
@@ -1075,10 +1245,16 @@ function renderLegend(slide) {
   });
 }
 
+function placeVariables() {
+  const home = wideScreen.matches ? document.getElementById('varsDock') : panelVars;
+  if (home && variableLegend.parentNode !== home) home.appendChild(variableLegend);
+}
+
 function setDetailTab(tab, auto = false) {
   if (!auto) wantedDetailTab = tab;
   const masked = studyMode && !isFormulaRevealed;
-  const target = (masked && tab !== 'vars') ? 'vars' : tab;
+  let target = (masked && tab !== 'vars') ? 'vars' : tab;
+  if (wideScreen.matches && target === 'vars') target = 'guide';
   activeDetailTab = target;
 
   const tabs = [
@@ -1300,6 +1476,7 @@ function renderSlide(direction = 'fade') {
   slideContainer.classList.add(animClass);
 
   slideTitle.textContent = slide.title;
+  syncStar(slide);
   document.body.classList.toggle('calc-slide', !!slide.calc);
   renderMath(slide);
   isFormulaRevealed = !studyMode;
@@ -1314,6 +1491,7 @@ function renderSlide(direction = 'fade') {
     openDetailSheet();
   }
 
+  if (zoomBtn) zoomBtn.classList.toggle('hidden', !!slide.calc || slide.category !== '2d');
   if (window.DiagramEditor) window.DiagramEditor.syncButtonForSlide(slide);
   if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(slide.calc ? null : slide);
   if (slide.calc) {
@@ -1382,6 +1560,7 @@ function jumpToSlideById(targetId) {
       activeSubject = subDef.id;
       homeSelectedTopics = [];
       selectedTopics = [];
+      if (homeOpenTopic !== STARRED) homeOpenTopic = null;
     }
   }
   showSlideView();
@@ -1438,11 +1617,13 @@ function applyDiagramVisibility(visible, save = true) {
 prevBtn.addEventListener('click', goPrev);
 nextBtn.addEventListener('click', goNext);
 
-if (homeBackBtn) homeBackBtn.addEventListener('click', showHomeView);
+if (homeBackBtn) homeBackBtn.addEventListener('click', () => { if (currentScreen === 'home') closeTopic(); else showHomeView(); });
 if (homeBrandBtn) {
   homeBrandBtn.addEventListener('click', () => {
     homeFormulaQuery = '';
     if (homeFormulaSearch) homeFormulaSearch.value = '';
+    homeOpenTopic = null;
+    syncHeaderForScreen();
     if (currentScreen !== 'home') {
       showHomeView();
     } else {
@@ -1479,41 +1660,28 @@ document.querySelectorAll('[data-home-drill-kind]').forEach(btn => {
   });
 });
 if (homeStartBtn) {
-  homeStartBtn.addEventListener('click', () => {
-    saveHomeState();
-    const isSearching = homeFormulaQuery.trim().length > 0;
-    const matched = isSearching ? getFilteredHomeFormulas() : null;
-
-    if (homeMode === 'drill') {
-      const drillSlides = isSearching
-        ? shuffleArray(matched)
-        : queryDeckSlides({
-            subject: activeSubject,
-            topics: homeSelectedTopics,
-            doShuffle: true
-          }).filter(f => !f.calc);
-      if (!drillSlides.length) return;
-      showDrillView(drillSlides);
-      return;
-    }
-    studyMode = (homeMode === 'recall');
-    showSlideView();
-    if (isSearching) {
-      searchDeck = matched.slice();
-      shuffleMode = homeShuffle;
-      filteredSlides = rebuildDeck();
-      baseDeckCount = filteredSlides.length;
-      currentIndex = 0;
-      sessionMastered.clear();
-      renderSlide('fade');
-      return;
-    }
-    applyDeckSelection({
-      topics: homeSelectedTopics,
-      doShuffle: homeShuffle
-    });
+  homeStartBtn.addEventListener('click', () => { if (homeStartBtn.dataset.continue) resumeSession(); else startFromHome(); });
+}
+// ---- The drawing alone, as big as the screen allows
+const zoomBtn = document.getElementById('zoomBtn');
+const zoomView = document.getElementById('zoomView');
+const zoomArt = document.getElementById('zoomArt');
+const isZoomOpen = () => !!zoomView && !zoomView.classList.contains('hidden');
+function openZoom() {
+  const slide = filteredSlides[currentIndex];
+  if (!slide || slide.category !== '2d') return;
+  zoomView.classList.remove('hidden');
+  window.DiagramLoader.renderInto(zoomArt, slide.id, {
+    scope: 'zoom', variantBar: false, fallbackFn: get2DSVG,
+    onRendered: () => zoomArt.classList.toggle('is-wide', cropToDrawing(zoomArt) > 1.15)
   });
 }
+function closeZoom() { zoomView.classList.add('hidden'); zoomArt.innerHTML = ''; }
+if (zoomBtn) zoomBtn.addEventListener('click', openZoom);
+if (zoomView) zoomView.addEventListener('click', closeZoom);
+
+if (homeStartAllBtn) homeStartAllBtn.addEventListener('click', () => startFromHome());
+if (starBtn) starBtn.addEventListener('click', toggleStar);
 
 if (homeFormulaSearch) {
   let formulaSearchTimer = null;
@@ -1689,6 +1857,7 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (isZoomOpen()) { if (e.key === 'Escape') closeZoom(); return; }
   const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
 
   const diagEditOpen = !!(window.DiagramEditor && window.DiagramEditor.isOpen());
@@ -1724,11 +1893,12 @@ window.addEventListener('keydown', (e) => {
       return;
     }
     if (currentScreen !== 'home') { showHomeView(); return; }
+    if (homeOpenTopic) { closeTopic(); return; }
   }
   if (isTyping || viewDoneOpen || recallDoneOpen) return;
 
   if (currentScreen === 'home') {
-    if (e.key === '/' && homeFormulaSearch) { e.preventDefault(); homeFormulaSearch.focus(); homeFormulaSearch.select(); }
+    if (e.key === '/' && homeFormulaSearch) { e.preventDefault(); if (homeOpenTopic) closeTopic(); homeFormulaSearch.focus(); homeFormulaSearch.select(); }
     return;
   }
   if (currentScreen === 'drill') {
@@ -1861,9 +2031,9 @@ const PLACE_PACKS = ['machine-design', 'power-plant'];
 function savePlace() {
   try {
     const slide = filteredSlides[currentIndex];
-    if (currentScreen !== 'slides' || !slide) { sessionStorage.removeItem('formulas-place'); return; }
+    if (currentScreen !== 'slides' || !slide) { sessionStorage.setItem('formulas-place', JSON.stringify({ topic: homeOpenTopic })); return; }
     sessionStorage.setItem('formulas-place', JSON.stringify({
-      id: slide.id, ids: filteredSlides.map(s => s.id), base: baseDeckCount, subject: activeSubject, topics: selectedTopics, search: searchDeck ? searchDeck.map(s => s.id) : null,
+      topic: homeOpenTopic, id: slide.id, ids: filteredSlides.map(s => s.id), base: baseDeckCount, subject: activeSubject, topics: selectedTopics, search: searchDeck ? searchDeck.map(s => s.id) : null,
       shuffle: shuffleMode, study: studyMode, shown: isFormulaRevealed, mastered: [...sessionMastered],
       packs: PLACE_PACKS.filter(p => window.PackLoader && window.PackLoader.isLoaded(p)),
       details: isDetailSheetOpen(), detailTab: activeDetailTab, wanted: wantedDetailTab,
@@ -1874,7 +2044,9 @@ function savePlace() {
 function restorePlace() {
   let at = null;
   try { at = JSON.parse(sessionStorage.getItem('formulas-place') || 'null'); sessionStorage.removeItem('formulas-place'); } catch (e) {}
-  if (!at || !at.id || !Array.isArray(at.ids)) return;
+  if (!at) return;
+  if (at.topic) { homeOpenTopic = at.topic; renderHomeView(); syncHeaderForScreen(); }
+  if (!at.id || !Array.isArray(at.ids)) return;
   const go = () => {
     const deck = at.ids.map(id => window.FormulaRegistry.getFormulaById(id)).filter(Boolean);
     const i = deck.findIndex(s => s.id === at.id);
@@ -1916,6 +2088,9 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   loadMasteredIds();
+  loadStarred();
+  placeVariables();
+  if (wideScreen.addEventListener) wideScreen.addEventListener('change', () => { placeVariables(); setDetailTab(wantedDetailTab, true); });
   if (window.DiagramEditor) window.DiagramEditor.init();
   if (window.FormulaEditor) window.FormulaEditor.init();
   if (window.Studio3D) window.Studio3D.init();

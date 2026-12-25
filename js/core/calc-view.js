@@ -233,15 +233,16 @@ window.CalcView = (() => {
         <div class="cv-keys">${c.keys.map(keys).join('')}</div></div></li>`;
     }).join('');
     const dec = steps.some((s) => /\.\d/.test(s[2] || '')) && !/MODE [3-8]/.test(steps.map((s) => s[1]).join(' '));
-    return `<div class="cv-head"><h3>${esc(title)}</h3></div>
+    return `<div class="cv-head"><h3>${esc(title)}</h3><button type="button" class="cv-toggle" aria-pressed="${withKeys}">${withKeys ? 'Hide' : 'Show'} buttons</button></div>
+      <div class="cv-facts">
       ${goal ? `<p class="cv-ex"><span>Goal</span><b>${pretty(goal)}</b></p>` : ''}
       <p class="cv-ex"><span>Example</span><b class="cv-prob">${example(ex)}</b></p>
       ${C.meta ? `<p class="cv-ex"><span>Start</span><b class="cv-start">${C.meta}</b></p>` : ''}
+      </div>
       <ol class="cv-steps">${body}</ol>
       <p class="cv-ans"><span>Answer</span><b>${pretty(ans)}</b></p>
       ${tip ? `<p class="cv-tip">${pretty(tip)}</p>` : ''}
-      ${dec ? '<p class="cv-tip">If your screen shows a fraction or a root first, press F↔D to get this decimal.</p>' : ''}
-      <button type="button" class="cv-toggle" aria-pressed="${withKeys}">${withKeys ? 'Hide' : 'Show'} the buttons to press</button>`;
+      ${dec ? '<p class="cv-tip">If your screen shows a fraction or a root first, press F↔D to get this decimal.</p>' : ''}`;
   }
   // Long lines get a smaller font so that the whole input fits
   function fit(root) {
@@ -301,7 +302,7 @@ window.CalcView = (() => {
       if (!e.target.closest('.cv-toggle')) return;
       withKeys = !withKeys;
       try { localStorage.setItem('formulas-calc-keys', withKeys ? '1' : '0'); } catch (err) { /* private mode */ }
-      const y = panel.scrollHeight - panel.scrollTop; if (slide) drawSlide(); else draw(); panel.scrollTop = panel.scrollHeight - y;
+      if (slide) drawSlide(); else draw();
     });
     window.addEventListener('resize', () => { if (open) fit(panel); });
     panel.addEventListener('pointerover', (e) => e.stopPropagation());

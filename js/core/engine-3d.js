@@ -8,6 +8,7 @@ window.Engine3D = (() => {
   let canvas = mainCanvas;
   let ctx = mainCanvas ? mainCanvas.getContext('2d') : null;
   let spotlightProvider = () => ({ active: false, has: () => false, getColor: (_, __, dark) => (dark ? '#E87452' : '#D45432') });
+  let inThumbnail = false;
   let currentId = null;
   let yaw = -0.58;
   let pitch = 0.36;
@@ -381,7 +382,7 @@ window.Engine3D = (() => {
     const pal = getPalette(meta3d ? meta3d.measure : 'volume');
     activeSpotColors.clear();
     const sp = spotlightProvider();
-    const hasSpot = sp.active;
+    const hasSpot = !inThumbnail && sp.active;
     spotPulse = hasSpot ? (0.5 + 0.5 * Math.sin(performance.now() * 0.0085)) : 0;
     const vc = (v, fb = pal.accentLabel) => {
       const baseCol = window.VarColors ? window.VarColors.getColor(currentId, v, fb) : fb;
@@ -842,6 +843,32 @@ window.Engine3D = (() => {
     },
     requestRender() {
       wake();
+    },
+    renderThumbnail(id, targetCanvas) {
+      if (!targetCanvas) return;
+      const targetCtx = targetCanvas.getContext('2d');
+      if (!targetCtx) return;
+      const prevCanvas = canvas;
+      const prevCtx = ctx;
+      const prevId = currentId;
+      const prevYaw = yaw;
+      const prevPitch = pitch;
+      try {
+        inThumbnail = true;
+        canvas = targetCanvas;
+        ctx = targetCtx;
+        currentId = id;
+        yaw = -0.58;
+        pitch = 0.36;
+        renderScene();
+      } finally {
+        inThumbnail = false;
+        canvas = prevCanvas;
+        ctx = prevCtx;
+        currentId = prevId;
+        yaw = prevYaw;
+        pitch = prevPitch;
+      }
     }
   };
 })();
