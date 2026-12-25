@@ -866,7 +866,7 @@ body[data-screen="drill"] #installBtn {
 .cv-ans b { font-size: 1.05rem; color: var(--accent-text); }
 .cv-tip { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.45; color: var(--text-muted); }
 .cv-screens { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
-.cv-rows { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; align-items: center; gap: 0.4rem 0.8rem; margin-top: 0.55rem; font-size: 0.84rem; line-height: 1.3; color: var(--text); }
+.cv-rows { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.55rem; font-size: 0.84rem; line-height: 1.3; color: var(--text); }
 .cv-rows .is-save { font-weight: 700; color: var(--accent-text); }
 .cv-why { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
 .cv-start { font-weight: 400; }
@@ -923,6 +923,9 @@ body[data-screen="drill"] #installBtn {
 .cmx { display: inline-grid; gap: 0 0.6rem; padding: 0 0.35rem; border: solid currentColor; border-width: 0 1px; border-radius: 4px; vertical-align: middle; text-align: right; line-height: 1.35; }
 .ck { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 .ck i { height: 0.86rem; font-size: 0.66rem; font-weight: 600; font-style: normal; line-height: 0.82rem; white-space: pre; color: var(--text-muted); }
+/* no small labels above the keys: no empty line for them */
+.cv-keys:not(:has(.ck i:not(:empty))) { padding-top: 0.55rem; }
+.cv-keys:not(:has(.ck i:not(:empty))) .ck i { display: none; }
 .ck b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.95rem; height: 1.5rem; padding: 0 0.38rem; border-radius: 5px; background-color: #74787c; color: #fff; font-size: 0.76rem; font-weight: 500; white-space: nowrap; }
 .ck.is-num b { background-color: #0f1012; }
 .ck.is-dark b { background-color: #0f1012; }
