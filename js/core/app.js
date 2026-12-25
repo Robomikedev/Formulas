@@ -235,6 +235,7 @@ let baseDeckCount = filteredSlides.length;
 let shuffleMode = false;
 let showDiagrams = true;
 let activeDetailTab = 'vars';
+let wantedDetailTab = 'vars';   // the tab the user picked, kept while moving between slides
 
 // DOM Elements
 const svgContainer = document.getElementById('svgContainer');
@@ -1368,7 +1369,8 @@ function renderLegend(slide) {
   });
 }
 
-function setDetailTab(tab) {
+function setDetailTab(tab, auto = false) {
+  if (!auto) wantedDetailTab = tab;
   const masked = studyMode && !isFormulaRevealed;
   const target = (masked && tab !== 'vars') ? 'vars' : tab;
   activeDetailTab = target;
@@ -1438,11 +1440,8 @@ function renderSlideNotes(slide) {
     window.FormulaExamples.render(slide, masked);
   }
 
-  if ((masked && activeDetailTab !== 'vars') || (!hasEx && activeDetailTab === 'example')) {
-    setDetailTab('vars');
-  } else {
-    setDetailTab(activeDetailTab);
-  }
+  // a slide without an example shows Variables, and the next one goes back to the picked tab
+  setDetailTab(!hasEx && wantedDetailTab === 'example' ? 'vars' : wantedDetailTab, true);
 }
 
 function refreshCurrentSlideColors() {
@@ -1570,8 +1569,10 @@ function markGotIt() {
 // ==================== CORE SLIDE RENDERING ====================
 function renderSlide(direction = 'fade') {
   clearSpotlight(true);
-  closeDetailSheet();
   const slide = filteredSlides[currentIndex];
+  // Next and Prev leave Details open; anything else starts with it closed
+  const keepDetails = isDetailSheetOpen() && !!slide && !slide.calc && !studyMode && (direction === 'next' || direction === 'prev');
+  if (!keepDetails) closeDetailSheet();
   if (!slide) return;
 
   if (slideStageEl) slideStageEl.scrollTop = 0; // phones scroll the whole slide
@@ -1602,6 +1603,10 @@ function renderSlide(direction = 'fade') {
   updateMeasurePill(slide);
   renderLegend(slide);
   renderSlideNotes(slide);
+  if (keepDetails) {
+    detailCard.querySelectorAll('.detail-panels, .detail-panels > *').forEach((el) => { el.scrollTop = 0; });
+    openDetailSheet();
+  }
 
   if (window.DiagramEditor) window.DiagramEditor.syncButtonForSlide(slide);
   if (window.FormulaEditor) window.FormulaEditor.syncButtonForSlide(slide.calc ? null : slide);
