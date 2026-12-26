@@ -10,6 +10,7 @@ one-line JetBrains Mono caption at y = 405, colours from the theme-mapped palett
 | `latex2chip.py` | Turns each formula's LaTeX into the chip text |
 | `build.py` | Builds topic files into `diagrams/…` (uses `js/core/diagram-manifest.js` for paths) |
 | `topics/*.py` | One file per group of topics; each defines `D[id] = (svg_body, caption)` |
+| `angles.py` | Checks angle arcs: how far each end is from its line (0 = correct). Arrows showing rotation are marked `mk` and can be ignored |
 | `qa.py` | Layout checker: overlapping labels, labels over lines, clipping, chip collisions, off-style fonts |
 | `center.py` | Centres every diagram on its drawing (shapes weigh more than side labels, so a label hanging off one side no longer pulls the picture off-centre; chip and caption excluded) and shifts it into the middle of the canvas, inside a `<g class="body">` wrapper. Safe to run repeatedly |
 | `labelfix.py` | Finds labels that sit on lines, overlap other labels, the chip or the caption, or run off the canvas, and moves each to the nearest clear spot (a light halo is added if no clear spot exists). `check` mode only reports |
