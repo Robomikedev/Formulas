@@ -793,6 +793,7 @@ window.DiagramManifest = {
     "md-mat-mvhn": "diagrams/formulas/machine-design/md-materials/md-mat-mvhn.svg",
     "md-mat-notch-sensitivity": "diagrams/formulas/machine-design/md-materials/md-mat-notch-sensitivity.svg",
     "md-mat-poisson": "diagrams/formulas/machine-design/md-materials/md-mat-poisson.svg",
+    "md-mat-q-radius": "diagrams/formulas/machine-design/md-materials/md-mat-q-radius.svg",
     "md-mat-resilience-e": "diagrams/formulas/machine-design/md-materials/md-mat-resilience-e.svg",
     "md-mat-resilience-sy": "diagrams/formulas/machine-design/md-materials/md-mat-resilience-sy.svg",
     "md-mat-rhn": "diagrams/formulas/machine-design/md-materials/md-mat-rhn.svg",
